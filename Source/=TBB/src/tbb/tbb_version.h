@@ -33,7 +33,11 @@
 #ifndef ENDL
 #define ENDL "\n"
 #endif
+#if !defined(RC_INVOKED) && defined(__has_include)
+#if __has_include("version_string.tmp")
 #include "version_string.tmp"
+#endif
+#endif
 
 #ifndef __TBB_VERSION_STRINGS
 #pragma message("Warning: version_string.tmp isn't generated properly by version_info.sh script!")

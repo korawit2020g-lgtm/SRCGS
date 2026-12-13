@@ -32,3 +32,8 @@ ipch/
 *.log
 *.exp
 *.tmp
+
+# Build-generated runtime/backup files
+Source/=CryptoPP/adhoc.cpp.copied
+Source/Tools/native-runtime-staging.json
+Source/Tools/Backups/
