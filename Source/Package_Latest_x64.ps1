@@ -57,6 +57,13 @@ if (Test-Path $cacheControlExe) {
     Write-Warning "Missing CacheControl.exe: $cacheControlExe"
 }
 
+$geoIpSrc = Join-Path $PSScriptRoot "RanStatistics\Bin\GeoIP.dat"
+if (Test-Path $geoIpSrc) {
+    Copy-Item -Path $geoIpSrc -Destination (Join-Path $serverDir "cVerGeo.dat") -Force
+} else {
+    Write-Warning "Missing GeoIP.dat: $geoIpSrc"
+}
+
 Write-Host "Packaging Client binaries -> $clientDir"
 foreach ($f in $clientFiles) {
     $src = Join-Path $BinDir $f
