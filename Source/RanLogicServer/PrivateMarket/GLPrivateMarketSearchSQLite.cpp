@@ -1626,9 +1626,32 @@ namespace private_market
 	int GLPrivateMarketSearchSQLite::openDatabase()
 	{
 		SUBPATH Path( SP_OFFICE_TEST );
+		std::string dbSuffix;
+		{
+			char envBuf[MAX_PATH] = { 0 };
+			DWORD envLen = GetEnvironmentVariableA( "GS_CACHE_CONFIG_FILE", envBuf, MAX_PATH );
+			if ( envLen > 0 && envLen < MAX_PATH )
+			{
+				std::string cfgName( envBuf );
+				if ( _stricmp( cfgName.c_str(), "CacheServer.xml" ) != 0 )
+				{
+					size_t dotPos = cfgName.find_last_of( '.' );
+					if ( dotPos != std::string::npos )
+						cfgName = cfgName.substr( 0, dotPos );
+					if ( !cfgName.empty() &&
+						 cfgName.find( '\\' ) == std::string::npos &&
+						 cfgName.find( '/' ) == std::string::npos &&
+						 cfgName.find( ".." ) == std::string::npos )
+					{
+						dbSuffix = "_" + cfgName;
+					}
+				}
+			}
+		}
+
 		std::string strFile = sc::getAppPath();
 		strFile.append( Path.Cache() );
-		strFile.append( "\\private_market.db3" );
+		strFile.append( "\\private_market" + dbSuffix + ".db3" );
 		int nResult = m_SaleItem.Open( strFile.c_str() );
 		if ( SQLITE_OK != nResult )
 		{
@@ -1640,7 +1663,7 @@ namespace private_market
 
 		std::string strFilePath = sc::getAppPath();
 		strFilePath.append( Path.Cache() );
-		strFilePath.append( "\\private_market_log.db3" );
+		strFilePath.append( "\\private_market_log" + dbSuffix + ".db3" );
 
 		// 기존 private_market_log.db3 백업
 		struct tm today;
