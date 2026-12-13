@@ -50,6 +50,13 @@ foreach ($f in $serverFiles) {
     }
 }
 
+$cacheControlExe = Join-Path $PSScriptRoot "Tools\GSCacheControl\bin\CacheControl.exe"
+if (Test-Path $cacheControlExe) {
+    Copy-Item -Path $cacheControlExe -Destination (Join-Path $serverDir "CacheControl.exe") -Force
+} else {
+    Write-Warning "Missing CacheControl.exe: $cacheControlExe"
+}
+
 Write-Host "Packaging Client binaries -> $clientDir"
 foreach ($f in $clientFiles) {
     $src = Join-Path $BinDir $f

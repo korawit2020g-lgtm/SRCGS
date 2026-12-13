@@ -1,5 +1,6 @@
 #include "../pch.h"
 #include <process.h>
+#include <sstream>
 #include "../../SigmaCore/Util/SystemInfo.h"
 #include "../../SigmaCore/Net/NetUtil.h"
 #include "../../SigmaCore/Math/SeqUniqueGuid.h"
@@ -20,11 +21,66 @@
 // ----------------------------------------------------------------------------
 
 //! 설정파일을 읽는다.
+namespace
+{
+std::string ResolveCacheConfigFileName()
+{
+    std::string configFile("CacheServer.xml");
+
+    const char* cmdLine = GetCommandLineA();
+    if (cmdLine)
+    {
+        std::istringstream iss(cmdLine);
+        std::string token;
+        while (iss >> token)
+        {
+            if (_stricmp(token.c_str(), "-cfg") == 0 || _stricmp(token.c_str(), "--cfg") == 0)
+            {
+                std::string value;
+                if (iss >> value)
+                {
+                    if (value.size() >= 2 && value.front() == '"' && value.back() == '"')
+                        value = value.substr(1, value.size() - 2);
+                    if (!value.empty() &&
+                        value.find('\\') == std::string::npos &&
+                        value.find('/') == std::string::npos &&
+                        value.find("..") == std::string::npos)
+                    {
+                        configFile = value;
+                    }
+                }
+                break;
+            }
+        }
+    }
+
+    if (configFile == "CacheServer.xml")
+    {
+        char envBuf[MAX_PATH] = { 0 };
+        DWORD envLen = GetEnvironmentVariableA("GS_CACHE_CONFIG_FILE", envBuf, MAX_PATH);
+        if (envLen > 0 && envLen < MAX_PATH)
+        {
+            std::string value(envBuf);
+            if (!value.empty() &&
+                value.find('\\') == std::string::npos &&
+                value.find('/') == std::string::npos &&
+                value.find("..") == std::string::npos)
+            {
+                configFile = value;
+            }
+        }
+    }
+
+    return configFile;
+}
+}
+
 bool CacheServer::ReadConfig()
 {
     SAFE_DELETE(m_pConfig);
     m_pConfig = new CacheServerConfigXml;
-    if (!m_pConfig->Load(std::string("CacheServer.xml")))
+    const std::string configFile = ResolveCacheConfigFileName();
+    if (!m_pConfig->Load(configFile))
     {
         SAFE_DELETE(m_pConfig);
         return false;

@@ -81,19 +81,29 @@ namespace GSCacheControl {
         }
     }
     sealed class CacheSpec {
-        public readonly string Name; public readonly int Type,Port;
-        public string Folder,Exe,Log,SessionAddress; public int SessionPort;
-        public CacheSpec(string name,int type,int port) {Name=name; Type=type; Port=port;}
+        public readonly string Name,DefaultConfigFile; public readonly int Type,Port;
+        public string Folder,Exe,Log,ConfigFile,ConfigPath,SessionAddress; public int SessionPort; public bool SingleFolderMode;
+        public CacheSpec(string name,int type,int port,string defaultConfigFile="CacheServer.xml") {Name=name; Type=type; Port=port; DefaultConfigFile=defaultConfigFile;}
         public void Prepare(string root) {
-            Folder=Native.RealDirectory(Path.Combine(root,Name)); Exe=Path.Combine(Folder,"CacheServer.exe"); Log=Path.Combine(Folder,"log");
-            foreach(string relative in new [] {"CacheServer.exe",@"cfg\CacheServer.xml","country.luc","param.ini",@"Data\Glogic\UseFeatures_gs.luc"})
-                if(!File.Exists(Path.Combine(Folder,relative))) throw new IOException(Name+" ขาดไฟล์ "+relative);
+            string canonicalRoot=Native.RealDirectory(root);
+            string singleConfig=Path.Combine(canonicalRoot,"cfg",DefaultConfigFile);
+            string singleExe=Path.Combine(canonicalRoot,"CacheServer.exe");
+            if(File.Exists(singleExe) && File.Exists(singleConfig)) {
+                SingleFolderMode=true; Folder=canonicalRoot; Exe=singleExe; Log=Path.Combine(Folder,"log");
+                ConfigFile=DefaultConfigFile; ConfigPath=singleConfig;
+            } else {
+                SingleFolderMode=false; Folder=Native.RealDirectory(Path.Combine(canonicalRoot,Name)); Exe=Path.Combine(Folder,"CacheServer.exe"); Log=Path.Combine(Folder,"log");
+                ConfigFile="CacheServer.xml"; ConfigPath=Path.Combine(Folder,@"cfg\CacheServer.xml");
+            }
+            foreach(string relative in new [] {"CacheServer.exe","country.luc","param.ini",@"Data\Glogic\UseFeatures_gs.luc"})
+                if(!File.Exists(Path.Combine(Folder,relative))) throw new IOException(Name+" ขาดไฟล์ "+relative+" ใน "+Folder);
+            if(!File.Exists(ConfigPath)) throw new IOException(Name+" ขาดไฟล์ config: "+ConfigPath);
             if(!HasProtocol(Exe)) throw new IOException(Name+": ต้องใช้ CacheServer.exe รุ่น CacheControl ที่แนบมาด้วย");
             var settings=new XmlReaderSettings {DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null};
             var doc=new XmlDocument {XmlResolver=null};
-            using(var reader=XmlReader.Create(Path.Combine(Folder,@"cfg\CacheServer.xml"),settings)) doc.Load(reader);
+            using(var reader=XmlReader.Create(ConfigPath,settings)) doc.Load(reader);
             if(ReadInt(doc,"SERVER_TYPE")!=Type || ReadInt(doc,"SERVICE_PORT")!=Port)
-                throw new IOException(Name+": SERVER_TYPE / SERVICE_PORT ไม่ตรงกับหน้าที่ของ Cache");
+                throw new IOException(Name+": SERVER_TYPE / SERVICE_PORT ใน "+ConfigFile+" ไม่ตรงกับหน้าที่ของ Cache (ต้องการ Type="+Type+", Port="+Port+")");
             XmlNodeList sessions=doc.SelectNodes("/RAN_SERVER/SESSION_SERVER");
             if(sessions.Count!=1) throw new IOException(Name+": ไม่พบ SESSION_SERVER ที่ถูกต้อง");
             XmlNode session=sessions[0];
@@ -133,12 +143,14 @@ namespace GSCacheControl {
         public void CheckCanStart(Dictionary<int,HashSet<int>> listeners) {
             if(Alive) return;
             if(listeners.ContainsKey(Spec.Port)) throw new IOException("พอร์ต "+Spec.Port+" ถูกใช้งานอยู่ (PID "+String.Join(",",listeners[Spec.Port])+") — ไม่เปิดซ้ำ");
-            foreach(var candidate in Process.GetProcessesByName("CacheServer")) {
-                try {
-                    string folder=Native.RealDirectory(Path.GetDirectoryName(candidate.MainModule.FileName));
-                    if(String.Equals(folder,Spec.Folder,StringComparison.OrdinalIgnoreCase)) throw new IOException(Spec.Name+" เปิดอยู่แล้ว PID "+candidate.Id+" — หยุดตัวเดิมก่อนใช้ตัวควบคุม");
-                } catch(Win32Exception) {throw new IOException("ตรวจ Cache ที่เปิดอยู่ไม่ได้ กรุณาใช้สิทธิ์เดียวกันหรือ Run as administrator");}
-                finally {candidate.Dispose();}
+            if(!Spec.SingleFolderMode) {
+                foreach(var candidate in Process.GetProcessesByName("CacheServer")) {
+                    try {
+                        string folder=Native.RealDirectory(Path.GetDirectoryName(candidate.MainModule.FileName));
+                        if(String.Equals(folder,Spec.Folder,StringComparison.OrdinalIgnoreCase)) throw new IOException(Spec.Name+" เปิดอยู่แล้ว PID "+candidate.Id+" — หยุดตัวเดิมก่อนใช้ตัวควบคุม");
+                    } catch(Win32Exception) {throw new IOException("ตรวจ Cache ที่เปิดอยู่ไม่ได้ กรุณาใช้สิทธิ์เดียวกันหรือ Run as administrator");}
+                    finally {candidate.Dispose();}
+                }
             }
         }
         public void Start(string extraArguments) {
@@ -147,7 +159,10 @@ namespace GSCacheControl {
             logBaseline.Clear();
             if(Directory.Exists(Spec.Log)) foreach(string file in Directory.GetFiles(Spec.Log,"LOG_*.csv")) logBaseline[file]=new FileInfo(file).Length;
             if(Process!=null) Process.Dispose();
-            Process=Process.Start(new ProcessStartInfo(Spec.Exe,"start cachecontrol"+extraArguments) {WorkingDirectory=Spec.Folder,UseShellExecute=false,CreateNoWindow=true,WindowStyle=ProcessWindowStyle.Hidden});
+            string cfgArg=Spec.SingleFolderMode ? " -cfg "+Spec.ConfigFile : "";
+            var psi=new ProcessStartInfo(Spec.Exe,"start cachecontrol"+cfgArg+extraArguments) {WorkingDirectory=Spec.Folder,UseShellExecute=false,CreateNoWindow=true,WindowStyle=ProcessWindowStyle.Hidden};
+            if(Spec.SingleFolderMode) psi.EnvironmentVariables["GS_CACHE_CONFIG_FILE"]=Spec.ConfigFile;
+            Process=Process.Start(psi);
             State="กำลังเริ่มบริการ...";
         }
         public void Poll(Dictionary<int,HashSet<int>> listeners) {
@@ -213,7 +228,7 @@ namespace GSCacheControl {
     sealed class ControlForm : Form {
         readonly TextBox root=new TextBox(),events=new TextBox(); readonly Label summary=new Label();
         readonly Button start=new Button(),stop=new Button(),browse=new Button();
-        readonly CacheRun[] runs={new CacheRun(new CacheSpec("Cache7105",6,7105)),new CacheRun(new CacheSpec("Cache7106",10,7106))};
+        readonly CacheRun[] runs={new CacheRun(new CacheSpec("Cache7105",6,7105,"CacheServer.xml")),new CacheRun(new CacheSpec("Cache7106",10,7106,"CacheServer_7106.xml"))};
         readonly Label[] statuses={new Label(),new Label()}; readonly System.Windows.Forms.Timer timer=new System.Windows.Forms.Timer();
         Mutex rootMutex; string leasedRoot;
         public ControlForm() {
@@ -231,7 +246,8 @@ namespace GSCacheControl {
             } grid.Controls.Add(rows,0,2);
             var commands=new FlowLayoutPanel {Dock=DockStyle.Fill}; start.Text="เปิด Cache ทั้งคู่"; start.Size=new Size(180,34); start.Click+=delegate {StartBoth();}; stop.Text="หยุด Cache ทั้งคู่"; stop.Size=new Size(180,34); stop.Click+=delegate {if(MessageBox.Show(this,"หยุด Cache ทั้งคู่? การเชื่อมต่อของ Field/Agent จะได้รับผลกระทบ\nจะรอ cleanup ตามปกติ ไม่บังคับปิด",Text,MessageBoxButtons.YesNo,MessageBoxIcon.Warning)==DialogResult.Yes) StopBoth();}; commands.Controls.Add(start); commands.Controls.Add(stop); grid.Controls.Add(commands,0,3);
             summary.Dock=DockStyle.Fill; summary.TextAlign=ContentAlignment.MiddleLeft; grid.Controls.Add(summary,0,4); events.Multiline=true; events.ReadOnly=true; events.ScrollBars=ScrollBars.Vertical; events.Dock=DockStyle.Fill; events.BackColor=Color.White; grid.Controls.Add(events,0,5);
-            string local=AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\'); root.Text=Directory.Exists(Path.Combine(local,"Cache7105")) ? local : @"C:\Ranrebirth-reborn";
+            string local=AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
+            root.Text=(File.Exists(Path.Combine(local,"CacheServer.exe")) || Directory.Exists(Path.Combine(local,"Cache7105"))) ? local : @"C:\Ranrebirth-reborn";
             string prefs=Preferences(); if(File.Exists(prefs)) try {root.Text=File.ReadAllText(prefs,Encoding.UTF8).Trim();} catch {}
             timer.Interval=1000; timer.Tick+=delegate {RefreshState();}; timer.Start(); FormClosing+=OnClosing;
             Notice("เปิด SessionServer ให้พร้อมก่อน แล้วกดเปิด Cache ทั้งคู่\r\nเครื่องมือนี้ไม่แก้ config / SQL / ข้อมูลเกม และไม่เริ่มบริการจนกดเปิด"); RefreshState();
@@ -247,7 +263,7 @@ namespace GSCacheControl {
         void StartBoth() {
             try {
                 string canonical=Native.RealDirectory(root.Text); foreach(var run in runs) run.Spec.Prepare(canonical);
-                if(String.Equals(runs[0].Spec.Folder,runs[1].Spec.Folder,StringComparison.OrdinalIgnoreCase)) throw new IOException("Cache ทั้งสองชี้ไปโฟลเดอร์เดียวกัน (รวม junction) — ต้องแยก cfg");
+                if(String.Equals(runs[0].Spec.ConfigPath,runs[1].Spec.ConfigPath,StringComparison.OrdinalIgnoreCase)) throw new IOException("Cache ทั้งสองชี้ไปไฟล์ config เดียวกัน — ต้องแยก CacheServer.xml และ CacheServer_7106.xml");
                 var listeners=Native.Listeners(); foreach(var run in runs) run.CheckCanStart(listeners);
                 AcquireRoot(canonical); root.Text=canonical; string prefs=Preferences(); Directory.CreateDirectory(Path.GetDirectoryName(prefs)); File.WriteAllText(prefs,canonical,Encoding.UTF8);
                 foreach(var run in runs) {if(run.Alive) continue; run.Start(""); Notice(run.Spec.Name+" เริ่ม PID "+run.Process.Id+" — รอพอร์ตและ Server Start OK");}
