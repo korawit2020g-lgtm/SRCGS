@@ -1,0 +1,1265 @@
+{
+  "log": "D:\\srcgs\\Client_Player_x64\\log\\LOG_21988_261006_0025.csv",
+  "logged_missing_unique": 186,
+  "names_with_available_source": 171,
+  "drm_cfg_names": 168,
+  "files": [
+    {
+      "name": "a_m_drm_agi_00_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_00_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_00_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_00_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_run.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_00_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_00_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_00_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_00_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_00_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_00_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_00_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_00_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_att02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_att02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_att02.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_att03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_att03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_att03.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_certification.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_certification.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_certification.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_run.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_safezone.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_safezone.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_safezone.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_agi_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_agi_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_00_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_00_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_00_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_00_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_run.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_00_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_00_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_00_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_00_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_00_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_00_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_00_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_00_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_att02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_att02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_att02.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_att03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_att03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_att03.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_certification.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_certification.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_certification.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_run.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_safezone.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_safezone.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_safezone.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_pow_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_pow_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_00_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_00_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_00_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_00_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_run.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_00_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_00_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_00_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_00_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_00_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_00_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_00_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_00_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_att02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_att02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_att02.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_att03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_att03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_att03.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_certification.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_certification.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_certification.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_run.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_safezone.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_safezone.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_safezone.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_m_drm_spr_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_drm_spr_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_m_e_058.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_e_058.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_e_058.cfg"
+      ]
+    },
+    {
+      "name": "a_m_skinpose.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_m_skinpose.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_skinpose.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_00_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_00_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_00_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_00_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_run.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_00_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_00_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_00_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_00_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_00_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_00_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_00_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_00_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_att02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_att02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_att02.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_att03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_att03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_att03.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_certification.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_certification.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_certification.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_run.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_safezone.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_safezone.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_safezone.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_agi_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_agi_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_00_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_00_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_00_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_00_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_run.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_00_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_00_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_00_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_00_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_00_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_00_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_00_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_00_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_att02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_att02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_att02.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_att03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_att03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_att03.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_certification.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_certification.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_certification.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_run.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_safezone.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_safezone.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_safezone.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_pow_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_pow_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_00_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_00_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_00_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_00_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_run.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_00_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_00_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_00_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_00_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_00_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_00_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_00_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_00_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_att01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_att01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_att01.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_att02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_att02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_att02.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_att03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_att03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_att03.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_certification.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_certification.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_certification.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_run.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_run.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_run.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_safezone.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_safezone.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_safezone.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_stay.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_stay.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_stay.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_stemina.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_stemina.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_stemina.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_strock.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_strock.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_strock.cfg"
+      ]
+    },
+    {
+      "name": "a_w_drm_spr_walk.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_drm_spr_walk.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_walk.cfg"
+      ]
+    },
+    {
+      "name": "a_w_skinpose.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::a_w_skinpose.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_skinpose.cfg"
+      ]
+    },
+    {
+      "name": "club_nomark.bmp",
+      "found_locations": []
+    },
+    {
+      "name": "dreamflyv2-1_m_idle_o_m9.cfg",
+      "found_locations": []
+    },
+    {
+      "name": "dreamflyv2-1_m_run_o_m9.cfg",
+      "found_locations": []
+    },
+    {
+      "name": "dreamflyv2-1_m_walk_o_m9.cfg",
+      "found_locations": []
+    },
+    {
+      "name": "m_drm_a2_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_a2_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_01.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_a2_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_a2_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_02.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_a2_03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_a2_03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_03.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_a2_04.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_a2_04.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_04.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_a2_05.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_a2_05.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_05.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_a2_06.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_a2_06.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_06.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_a2_07.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_a2_07.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_07.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_a2_08.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_a2_08.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_08.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_a2_09.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_a2_09.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_09.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_b2_00.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_b2_00.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_00.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_b2_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_b2_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_01.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_b2_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_b2_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_02.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_b2_03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_b2_03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_03.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_b2_04.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_b2_04.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_04.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_b2_05.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_b2_05.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_05.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_b2_06.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_b2_06.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_06.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_b2_07.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_b2_07.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_07.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_b2_08.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_b2_08.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_08.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_c2_00.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_c2_00.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_00.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_c2_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_c2_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_01.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_c2_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_c2_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_02.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_c2_03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_c2_03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_03.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_c2_04.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_c2_04.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_04.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_c2_05.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_c2_05.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_05.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_c2_06.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_c2_06.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_06.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_c2_07.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_c2_07.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_07.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_c2_08.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_c2_08.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_08.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_d2_00.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_d2_00.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d2_00.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_d2_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_d2_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d2_01.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_d2_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_d2_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d2_02.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_d3_00.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_d3_00.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d3_00.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_d3_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_d3_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d3_01.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_d3_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_d3_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d3_02.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_d4_00.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_d4_00.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d4_00.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_d4_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_d4_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d4_01.cfg"
+      ]
+    },
+    {
+      "name": "m_drm_d4_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::m_drm_d4_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d4_02.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_a2_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_a2_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_01.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_a2_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_a2_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_02.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_a2_03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_a2_03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_03.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_a2_04.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_a2_04.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_04.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_a2_05.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_a2_05.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_05.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_a2_06.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_a2_06.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_06.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_a2_07.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_a2_07.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_07.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_a2_08.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_a2_08.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_08.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_a2_09.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_a2_09.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_09.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_b2_00.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_b2_00.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_00.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_b2_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_b2_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_01.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_b2_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_b2_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_02.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_b2_03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_b2_03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_03.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_b2_04.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_b2_04.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_04.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_b2_05.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_b2_05.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_05.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_b2_06.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_b2_06.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_06.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_b2_07.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_b2_07.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_07.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_b2_08.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_b2_08.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_08.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_c2_00.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_c2_00.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_00.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_c2_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_c2_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_01.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_c2_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_c2_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_02.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_c2_03.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_c2_03.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_03.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_c2_04.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_c2_04.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_04.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_c2_05.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_c2_05.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_05.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_c2_06.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_c2_06.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_06.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_c2_07.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_c2_07.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_07.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_c2_08.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_c2_08.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_08.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_d2_00.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_d2_00.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d2_00.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_d2_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_d2_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d2_01.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_d2_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_d2_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d2_02.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_d3_00.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_d3_00.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d3_00.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_d3_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_d3_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d3_01.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_d3_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_d3_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d3_02.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_d4_00.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_d4_00.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d4_00.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_d4_01.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_d4_01.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d4_01.cfg"
+      ]
+    },
+    {
+      "name": "w_drm_d4_02.cfg",
+      "found_locations": [
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\Animation.rcc::w_drm_d4_02.cfg",
+        "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d4_02.cfg"
+      ]
+    },
+    {
+      "name": "w_hair00_a.dds",
+      "found_locations": []
+    },
+    {
+      "name": "w_hair00_a_rb.dds",
+      "found_locations": []
+    },
+    {
+      "name": "w_hair01_a.dds",
+      "found_locations": []
+    },
+    {
+      "name": "w_hair02_a.dds",
+      "found_locations": []
+    },
+    {
+      "name": "w_hair03_a.dds",
+      "found_locations": []
+    },
+    {
+      "name": "w_hair03_a_rb.dds",
+      "found_locations": []
+    },
+    {
+      "name": "w_hair04_a.dds",
+      "found_locations": []
+    },
+    {
+      "name": "w_hair05_a.dds",
+      "found_locations": []
+    },
+    {
+      "name": "w_hair06_a.dds",
+      "found_locations": []
+    },
+    {
+      "name": "w_hair07_a.dds",
+      "found_locations": []
+    },
+    {
+      "name": "w_hair08_a.dds",
+      "found_locations": []
+    }
+  ]
+}

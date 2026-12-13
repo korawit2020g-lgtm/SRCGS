@@ -1,0 +1,596 @@
+[
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\ggsrv30lib_x64_MD.lib",
+    "machines": {
+      "0x8664": 2
+    },
+    "native_x64": true,
+    "sha256": "9a5804630e42be9bf40862b9760ddd63309a5934e48664438a7da2c4c581dff1",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\ggsrv30lib_x86_MD.lib",
+    "machines": {
+      "0x14c": 2
+    },
+    "native_x64": false,
+    "sha256": "8add3940157d18dc5737c63c2c19786eace8c34f13a93e3abf8e0f912bd0b530",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\ggsrvlib25_32_MD.lib",
+    "machines": {
+      "0x14c": 4
+    },
+    "native_x64": false,
+    "sha256": "d86bdf2e95c2d06beaac4c02729e50265ef948992c0b32ac2b437187aca689e5",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\ggsrvlib25_32_MDd.lib",
+    "machines": {
+      "0x14c": 4
+    },
+    "native_x64": false,
+    "sha256": "8fe9068a8471647babc22c85299f546f4c5a1e4eda683047978ccffc6b71ce47",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 9
+    },
+    "native_x64": false,
+    "sha256": "ade6fa9cd856cfac072bc2fb275f36471ec9a0991dc80cbae0636521b4143488",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\NPGameLib_103_MD_DE.lib",
+    "machines": {
+      "0x14c": 9
+    },
+    "native_x64": false,
+    "sha256": "1350f13cb8f43648bae4acc4026ff2091ff29fd210a8b7babc1acbe986da5b01",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\NPGameLib_20120326.lib",
+    "machines": {
+      "0x14c": 9
+    },
+    "native_x64": false,
+    "sha256": "f654ad78ba8f499a4b0fc23cb714dc80492cdeec005b2aec11d1bacd04d2e71e",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\NPGameLib_20160624.lib",
+    "machines": {
+      "0x14c": 15
+    },
+    "native_x64": false,
+    "sha256": "8488c58cbe57466e050b5a69cb235e4e7ecc6783d12033dec77839f9de9ea4b0",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Library\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 16
+    },
+    "native_x64": false,
+    "sha256": "eeb4b2092ad44e3acf4142cd26977f7018754b4894c7bb5550c0d2cb75ebf1dd",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Library\\dbghelp.lib",
+    "machines": {
+      "0x14c": 122
+    },
+    "native_x64": false,
+    "sha256": "33dab36fbc5532c9486ec1de2cb7891516b22453b12ea1193fb597042efb3236",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Library\\FCI.LIB",
+    "machines": {
+      "0x14c": 19
+    },
+    "native_x64": false,
+    "sha256": "103680b41646cbef38f4adaefbe2ae8ec9cbad50f9faadf24840280fd2a2f11d",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Library\\Fdi.lib",
+    "machines": {
+      "0x14c": 21
+    },
+    "native_x64": false,
+    "sha256": "af68b4daa591e2557adf039cb66131959792824a36efc57204c6fb75962a024f",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\XtremeToolKit\\Lib\\ToolkitPro1502vc90DS.lib",
+    "machines": {
+      "0x14c": 518
+    },
+    "native_x64": false,
+    "sha256": "5448146e72125ebe8e20364f762860d9bf6cb2a520755ac687bfe4319a3364e0",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\d3d9.lib",
+    "machines": {
+      "0x8664": 17
+    },
+    "native_x64": true,
+    "sha256": "7bcf59e6508e44817f83f9569b40f64a94cfa00a107a5b3324d818f9cf6b19f0",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\d3dx9.lib",
+    "machines": {
+      "0x8664": 330
+    },
+    "native_x64": true,
+    "sha256": "26a19d7410c1e2b476b03259b9573d06a1eb024aad1f679734c6e58d8c207cf3",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\d3dx9d.lib",
+    "machines": {
+      "0x8664": 330
+    },
+    "native_x64": true,
+    "sha256": "7ab5202c1cf29fdfe88708a22b0f305962866d129f00d7b9f110f1bef46f1537",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\d3dxof.lib",
+    "machines": {
+      "0x8664": 4
+    },
+    "native_x64": true,
+    "sha256": "934db71dec748707819c4189f43b49e0c57fa043f9b3f8dda349ff7bb4ad66a6",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\ddraw.lib",
+    "machines": {
+      "0x8664": 16
+    },
+    "native_x64": true,
+    "sha256": "52cf94fc5e04c40a690f100bac300108921f14e9963e8fe7c92d03de1561e88a",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\dinput.lib",
+    "machines": {
+      "0x8664": 11
+    },
+    "native_x64": true,
+    "sha256": "4461a0f2b24a12ab603461889a7140ee09f39fdac637ce63ec95c2c7056719aa",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\dinput8.lib",
+    "machines": {
+      "0x8664": 9
+    },
+    "native_x64": true,
+    "sha256": "cfcace951931e617efd9e1fd8a16d88a3a4e3aa93f44946a953f76ebc874dd5a",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\dplayx.lib",
+    "machines": {
+      "0x8664": 10
+    },
+    "native_x64": true,
+    "sha256": "f4b76cc1bcc97d7d57ca637ec76d3cda845f41cbbbf1bb050a7912b40669d136",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\dsound.lib",
+    "machines": {
+      "0x8664": 13
+    },
+    "native_x64": true,
+    "sha256": "68635bf95749e014288735e1fbd443741f8b0517fd775130524da887f1708939",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\DxErr8.lib",
+    "machines": {
+      "0x8664": 1
+    },
+    "native_x64": true,
+    "sha256": "5b2ee7ab80292e75e1fac340eaae44ba429c11c5fa87bfe7f24c193bef2446ff",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\DxErr9.lib",
+    "machines": {
+      "0x8664": 1
+    },
+    "native_x64": true,
+    "sha256": "7735ff22a5e88fbfe1dec0e23fbf8956421461a2b0b06e3809fb50334a47411b",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\dxguid.lib",
+    "machines": {
+      "0x8664": 3
+    },
+    "native_x64": true,
+    "sha256": "2ffbcce4b2259da507eacb3d46d6b254b038b5fd82f2915e8f97fa5bc3583c85",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\DirectX\\Lib\\x64\\dxtrans.lib",
+    "machines": {
+      "0x8664": 9
+    },
+    "native_x64": true,
+    "sha256": "c587258a95313015d2884acb36b725d4330587c18b678574f4afae5e41c6e388",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Debug\\libAS2.lib",
+    "machines": {
+      "0x8664": 49
+    },
+    "native_x64": true,
+    "sha256": "4c17c4579625da7a6222ae643119bfa3e3347d184cffdc2e04c770c6eff26fd8",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Debug\\libAS3.lib",
+    "machines": {
+      "0x8664": 265
+    },
+    "native_x64": true,
+    "sha256": "7b4ce64ebe84c3984fbf7c1e0c55bbf857c58fb65c9eec60c5983da0c6f732fb",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Debug\\libgfx.lib",
+    "machines": {
+      "0x8664": 378
+    },
+    "native_x64": true,
+    "sha256": "95adfa25b40ec1ace3b47c53188781783af82b2e71517dd8159b61b6562f2232",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Debug\\libgfxexpat.lib",
+    "machines": {
+      "0x8664": 6
+    },
+    "native_x64": true,
+    "sha256": "fd03f8dd2bd379a30d95696085dfa84ede65b9599ec7d17afb93af60d32220bb",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Debug\\libgfxrender_d3d9.lib",
+    "machines": {
+      "0x8664": 5
+    },
+    "native_x64": true,
+    "sha256": "96f9c722b1cc9e9b54d988397763fb00f4ef30af5e2908e998bb906385d97d61",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Debug\\libgfxrender_gl.lib",
+    "machines": {
+      "0x8664": 6
+    },
+    "native_x64": true,
+    "sha256": "a24256f6328389b8d4e3123fba30270e2ad4d2d35b89c6519b739c0471a8cb7a",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Debug\\libgfxsound_fmod.lib",
+    "machines": {
+      "0x8664": 3
+    },
+    "native_x64": true,
+    "sha256": "7ab3f550f97ed9868454d7e40fe143978f7b989548bb3111b3702338d3f3a717",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\DebugOpt\\libAS2.lib",
+    "machines": {
+      "0x8664": 49
+    },
+    "native_x64": true,
+    "sha256": "437a4676d2d93f7c01f1c8a25c6b43542699e4f44a4044d65f31ae88a0c0e014",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\DebugOpt\\libAS3.lib",
+    "machines": {
+      "0x8664": 265
+    },
+    "native_x64": true,
+    "sha256": "055e21a086a28ee87fd15a6683560c310f7b9f46bfecd6f13b3d7bdaa6b8b746",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\DebugOpt\\libgfx.lib",
+    "machines": {
+      "0x8664": 378
+    },
+    "native_x64": true,
+    "sha256": "24df8919343fe894d541d84af91ebb940ad4fc64a6e2290f49ffc5e712371e1f",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\DebugOpt\\libgfxexpat.lib",
+    "machines": {
+      "0x8664": 6
+    },
+    "native_x64": true,
+    "sha256": "78b957d3cfeb2d0c364197ce7ae9a255c17e0f4fa7d73f4fc33ecf9a7faa3ed1",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\DebugOpt\\libgfxrender_d3d9.lib",
+    "machines": {
+      "0x8664": 5
+    },
+    "native_x64": true,
+    "sha256": "408a59dd487ddbaeff11dae15a51a966f5bbc2930054f9552fc06aea5c037ea7",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\DebugOpt\\libgfxrender_gl.lib",
+    "machines": {
+      "0x8664": 6
+    },
+    "native_x64": true,
+    "sha256": "f565149fdc976c297d2cf7d0b65f5f2ee57ab5f863e06418c8a13406428f4869",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\DebugOpt\\libgfxsound_fmod.lib",
+    "machines": {
+      "0x8664": 3
+    },
+    "native_x64": true,
+    "sha256": "767ac193e56b3f09b13bf8dbc989d8b04f9fda9e3ef73b946cac7a0698ea4c1d",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Release\\libAS2.lib",
+    "machines": {
+      "0x8664": 49
+    },
+    "native_x64": true,
+    "sha256": "d01955d3b60ff90ae9831574215080a5e3cea0933f5c993c7618c3028a41a29d",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Release\\libAS3.lib",
+    "machines": {
+      "0x8664": 265
+    },
+    "native_x64": true,
+    "sha256": "94acb553f9b2ba099c3625f0fe2ae6df4f89b0adecc5948b390f2fcee159a8f9",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Release\\libgfx.lib",
+    "machines": {
+      "0x8664": 378
+    },
+    "native_x64": true,
+    "sha256": "e03991a2857d7bffcdac3386c6536de2974cef04c4095d22cd2e87882fff424f",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Release\\libgfxexpat.lib",
+    "machines": {
+      "0x8664": 6
+    },
+    "native_x64": true,
+    "sha256": "f5079e8815a03c085b00fecc67e0c6512231a03787685399b03f7a146b77cabc",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Release\\libgfxrender_d3d9.lib",
+    "machines": {
+      "0x8664": 5
+    },
+    "native_x64": true,
+    "sha256": "3a52c2bba1946356742482ea8df14c1e90b162cbe4208371e9b1805c1e2a4d3e",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Release\\libgfxrender_gl.lib",
+    "machines": {
+      "0x8664": 6
+    },
+    "native_x64": true,
+    "sha256": "6cf712f51c15584a9f677f52186bc7acbeb0acda777a1908f3ddb3254a8b440e",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Lib\\x64\\Msvc90\\Release\\libgfxsound_fmod.lib",
+    "machines": {
+      "0x8664": 3
+    },
+    "native_x64": true,
+    "sha256": "e62e432909b22cad2ff85087ef9514daabd83d0cc63439b819f3597e41747dc3",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\OpenSSL\\lib\\release\\libeay32.lib",
+    "machines": {
+      "0x14c": 3043
+    },
+    "native_x64": false,
+    "sha256": "07d0e0b9ab6a6309ea8cf39c8dee3725f5551ee8d634bb22b9d1d1d3a982724e",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\OpenSSL\\lib\\release\\ssleay32.lib",
+    "machines": {
+      "0x14c": 225
+    },
+    "native_x64": false,
+    "sha256": "05db891e606e142ebb88c217a9cf3abb4e61770d5e16b315ecb4c89f7cf88340",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\OpenSSL\\lib\\libcrypto.a",
+    "machines": {
+      "0x8664": 636
+    },
+    "native_x64": true,
+    "sha256": "bf5b56cf2ad301721eb7ccb06d24be6ae633c3d24b1df28ac925e8abb089326c",
+    "abi_status": "MinGW 1.0.2j archives: reference MinGW/legacy CRT symbols; MSVC compatibility not verified."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\OpenSSL\\lib\\libssl.a",
+    "machines": {
+      "0x8664": 50
+    },
+    "native_x64": true,
+    "sha256": "7ea1c478a2ecd43e6b92068ee9b33660ea88cdfa1af99f983ada6e677ce1f142",
+    "abi_status": "MinGW 1.0.2j archives: reference MinGW/legacy CRT symbols; MSVC compatibility not verified."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\LibXl\\lib\\libxl.lib",
+    "machines": {
+      "0x14c": 621
+    },
+    "native_x64": false,
+    "sha256": "05572c762ae5a681220c0b2d8c111a86d1ddaea47c41e73fb99f5f93f31e99d4",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=vld\\lib\\Win64\\vld.lib",
+    "machines": {
+      "0x8664": 23
+    },
+    "native_x64": true,
+    "sha256": "4c91e1d8198bab8bd0fccfaed06ef256a4106530d9bce153f37cde9c3669ccd0",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\WindowsSDK_v6.1\\Lib\\strmbase.lib",
+    "machines": {
+      "0x14c": 33
+    },
+    "native_x64": false,
+    "sha256": "6dbc0d8ef04d79a2ebb5546163a89487a5a64eec0a63cef7dedea971ac4587e7",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\WindowsSDK_v6.1\\Lib\\strmbase_Multibyte.lib",
+    "machines": {
+      "0x14c": 33
+    },
+    "native_x64": false,
+    "sha256": "6dbc0d8ef04d79a2ebb5546163a89487a5a64eec0a63cef7dedea971ac4587e7",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_atomic-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 1
+    },
+    "native_x64": true,
+    "sha256": "c448f9c71f3f5b65689b30a38168b4323b0dbe8f80f0202aa79115acf387e703",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_chrono-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 3
+    },
+    "native_x64": true,
+    "sha256": "96bcf31904ece7e4c765e6ebdf3ffa79ffb1ce5836182dc354e4434a63a3460b",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_date_time-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 3
+    },
+    "native_x64": true,
+    "sha256": "2d50f74e7aaa03d0d1fc9cfc27a1b7beeb49d5b51dfdec208861a77ce56d554e",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_filesystem-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 8
+    },
+    "native_x64": true,
+    "sha256": "43eec14783b305c6302b285d439690741e4f6fdd2635b581fdd1890f84f425cc",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_random-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 1
+    },
+    "native_x64": true,
+    "sha256": "b9a473a74adcadcf7faa41f1952be1dd8b1d23aa43a996e48860d472750802b3",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_regex-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 17
+    },
+    "native_x64": true,
+    "sha256": "a789b3dfa748d0a4bd5d15e020ad53e63a1e44eb5e5381dd5a180cc7ba853cdb",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_serialization-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 27
+    },
+    "native_x64": true,
+    "sha256": "8bd4d737e3e9e0a04346883d90683aa74fc02f23abda4b195f38e7d5ed3176cd",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_signals-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 5
+    },
+    "native_x64": true,
+    "sha256": "cf435fd7618cae5d6e2630192e58706a0162e03cca0e7a345fe8e235afa43062",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_system-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 1
+    },
+    "native_x64": true,
+    "sha256": "5321a1da5d4f133232965ffe7d04aa6e9a3616d588fcb893ca35efb963d0ef74",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_thread-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 4
+    },
+    "native_x64": true,
+    "sha256": "06fac791e4cafd4e4478dd6ccf3642e1f9943718b386b170d2a3c2c3e2417075",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_wserialization-vc145-mt-1_56.lib",
+    "machines": {
+      "0x8664": 9
+    },
+    "native_x64": true,
+    "sha256": "4c5f9460d6f48af5260f7b64c0c74ad209357514037275622d98b781cd682ee8",
+    "abi_status": "Architecture evidence only; compiler/runtime ABI not verified by this inspection."
+  }
+]

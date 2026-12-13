@@ -1,0 +1,34 @@
+# Excluded top-level & third-party directories
+/RanThirdParty/
+/XtremeToolKit/
+/RuntimeTest/
+Source/XtremeToolKit/
+
+# Build output directories
+Source/_Bin/
+Source/_Lib/
+Source/_Obj/
+Source/_DBuildData/
+Source/_RBuildData/
+Source/Debug/
+
+# Visual Studio & C++ build/IDE artifacts
+.vs/
+ipch/
+*.obj
+*.pdb
+*.idb
+*.ilk
+*.pch
+*.ipch
+*.aps
+*.ncb
+*.sdf
+*.opensdf
+*.suo
+*.user
+*.tlog
+*.lastbuildstate
+*.log
+*.exp
+*.tmp

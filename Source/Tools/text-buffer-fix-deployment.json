@@ -1,0 +1,275 @@
+{
+  "created_at": "2026-10-04T21:19:43.800253",
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261004-211939-text-buffer-fix",
+  "files": [
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AgentServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\AgentServer.exe",
+      "before_sha256": "dfa1f0179241c347d507f47e003d9584e339aa413e01763aa5a84edb3d0d9fd5",
+      "sha256": "f4ff468570f651ec5ef5d2a71fa2eac636098a04be461d37e83b37b582baba21",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AuthServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\AuthServer.exe",
+      "before_sha256": "376d0fd681c2dda10b803e93cfa8d45167105175f3b13bf0efb1486fc80d25e4",
+      "sha256": "b4e6c9537ca7d2d765c489d407c48a26605d47665ac7270b2af4fadc64ebfadd",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CacheServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\CacheServer.exe",
+      "before_sha256": "5fab19e5d8659f3355f530458d654bb15c6be9f28a42a5f57d29c185be914d96",
+      "sha256": "f4600f20b42baf85963994fdaa35c0d92b5ce3e24a2a95890f4a0dc58dc4a73a",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CommentTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\CommentTool.exe",
+      "before_sha256": "585d9a8def1cd490c9c2eab82c768938d4503d5fa0acb7aa4419ea000a4790ec",
+      "sha256": "0acfeeb110d797ec41eb6b44b47c219303665364efc2bdf4d58b0709a530576e",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CompareTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\CompareTool.exe",
+      "before_sha256": "9106ccebee1f1b5caa57e3c105dde434799b7bde257a51f19f43e3f8a0af9f14",
+      "sha256": "7e910a777a42c94ab069da9dc4f5d859fe47d65eb08166c09ee33088cb6db965",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\DataCheckTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\DataCheckTool.exe",
+      "before_sha256": "58aa4025eba44b19470b97a291a5d23477f18617de352ac07f822c08af5d379e",
+      "sha256": "82be02a28b6ec5e9f2db60cfc119a555511aa8a90e3d535a906852586eda51ee",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Emulator.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Emulator.exe",
+      "before_sha256": "74af45d7197d56373b01f101a1cb4cd945e62c70cbeee065bd0c1676792a4f7e",
+      "sha256": "5f6d77dcb9cb7ddf977a34ed30c9b223fcb7e344a20ea22252eac5bdb6d7468a",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FieldServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\FieldServer.exe",
+      "before_sha256": "4051bba39014aa462b16d3aa8f82bd2e230d0f7d5f1a3def61b69403e6555aba",
+      "sha256": "3a654763ebe5a48cbd2f6f3829d3dc6bcffc0d00d5dfc9f090c090fd052696cf",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FileSystem.exe",
+      "destination": "D:\\srcgs\\Client EP9\\FileSystem.exe",
+      "before_sha256": "64796dca6351e527ad0e06200d859149b34830f2132eb650b604abb94b689dd9",
+      "sha256": "c462b4b17d158d590d70792a0a62f91ec1581b3f49dd938d4ea8c3bbe192228c",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Game.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Game.exe",
+      "before_sha256": "8b82ee437717f47e0b6833f74ec68369ea5902519918510e30711c33cabbcb99",
+      "sha256": "f9331cd7151727ff688eed780463819bf75537ab90f37b9aa0a2ab0259f29fbe",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\GMCharEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\GMCharEdit.exe",
+      "before_sha256": "13a1884bd06a36d40a1659feb5048ea779ef4740744372bd7eb77fe47c564510",
+      "sha256": "c340266b1f03269f1dee6542ab90c6033c3110ca21adcd2084798ce45a8b9838",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\HelpEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\HelpEdit.exe",
+      "before_sha256": "219ebf8cb85bc524e99aed48824a72853a946d9e1c23b559bf20997a4d5623da",
+      "sha256": "7ca983bfec44e46b6329b14c821b86de9a1ee5b8b35595ec202f1f2ad8cb9e57",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ItemDataMergerTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\ItemDataMergerTool.exe",
+      "before_sha256": "103938397f41e9c84103420fb7bf7f5650359244aaa0f7e206fdf38e7b64f17b",
+      "sha256": "43e12212da85995a883d5e539e0fb58ab1e121477e8587522ec8a3420c1db134",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LevelEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\LevelEdit.exe",
+      "before_sha256": "221eb36e5895c578c8ac9baac778af2187b10776ac81e5e42b13aa02f49ca880",
+      "sha256": "c90abd772e74f855978efc82c1e7a3f287a38d30678d0632612c4e1638a2f016",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LoginServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\LoginServer.exe",
+      "before_sha256": "fa03cf849c6f65fe84e5ce59d2d76d30ce6878d70866224bc8d71d0674fa89ba",
+      "sha256": "c5b08fed29d9bc043f3ef29001d9b32dbbb26dc8c0012c55e9905b641f5406f0",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MMPC.exe",
+      "destination": "D:\\srcgs\\Client EP9\\MMPC.exe",
+      "before_sha256": "540edb77a16aba1e6d053b753c29726971cac97e0ddb839a4e95ac480605b089",
+      "sha256": "0e7600e9b0824701bb2ffdb4861d5031cbccff67c20e5c39d27e1577abd86e0e",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MoneyManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\MoneyManager.exe",
+      "before_sha256": "5bb38daf0965c109ded0313aeb2ce54787e56e536614f68b554ff94aa0e8fc16",
+      "sha256": "d67912087f78d716930cdbd50e063c1dc7710033a56101acddc455eedf0b0214",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PreDownloader.exe",
+      "destination": "D:\\srcgs\\Client EP9\\PreDownloader.exe",
+      "before_sha256": "0cf17d34ea08a388efd43cbcfd7181c2f52212b0d8dd744c81967b043735987f",
+      "sha256": "4945cf4c3a8e83bd8766a2e21a27896899544835b8b93b1d4646cf9dfe4b43a7",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\RandomOptionEdit.exe",
+      "before_sha256": "8e2ca16ad7b757348c2238aff7de823785529314f20c9721cb2c435c6128250d",
+      "sha256": "de38f08ef790b2eba190747d13c5f80d7e3e2afa1202950ac7c00d73dcf96329",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\RandomOptionTool.exe",
+      "before_sha256": "9756527091a9c2b84224a7108052860e98832469eb590575686a31fd1802952e",
+      "sha256": "e3eae9be00b5ed6a8bf2a970afbc937e21666d9e34795855034fd89a8bbb891f",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineEd.exe",
+      "destination": "D:\\srcgs\\Client EP9\\RanOnlineEd.exe",
+      "before_sha256": "9dbafb2b8e4225adc3708bfa990953559a2922dba09906abb58f05f9769d09b8",
+      "sha256": "baeda31c4b5c38438456c7e0d163aa77c39a4da3ec785fe9552798100f17c5d6",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineInstaller.exe",
+      "destination": "D:\\srcgs\\Client EP9\\RanOnlineInstaller.exe",
+      "before_sha256": "5d2c98d688f0442191f29bba6d126d3ef285f5ff78da2e84fe0d92e424b1bd24",
+      "sha256": "a4c34c5efa1d99236cd17838beaa9139e30bc36a6bace8e12d48e30b53f1af7b",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanStatistics.exe",
+      "destination": "D:\\srcgs\\Client EP9\\RanStatistics.exe",
+      "before_sha256": "0c8c46bab1cfefc2d80b7f495a11cbfd0f07b764c594e0d94603fb801bc037e3",
+      "sha256": "97aae63301f8d44dde24911b62d731a80ba30adafad26f03ec1e4e2b84af1b7f",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\REditor.exe",
+      "destination": "D:\\srcgs\\Client EP9\\REditor.exe",
+      "before_sha256": "78241f3fc7c2d60ed137ba134a5d9e3165ebe1f982f00163b33623385904ce33",
+      "sha256": "ce61b468f8569592151f1ca31d9b0151dc38ed83b18950a896fac58e4971ac50",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ReportFiles.exe",
+      "destination": "D:\\srcgs\\Client EP9\\ReportFiles.exe",
+      "before_sha256": "5e854fde5bdc9daba856e647ee4a6f2ac4980045bf1d6a5ecf35eb9eba2852d0",
+      "sha256": "1ba1b2e934f87ad78fcd0d9691f6df96ad01d108f01c28ea294fcb8fc9e52b48",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ServerManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\ServerManager.exe",
+      "before_sha256": "bdac21b8d7bf12ac78bdd3bedbd224136c2131c87b18ef1b0ec6819cb567e327",
+      "sha256": "443c9d748b52af86e0fbfb22d4b2a63081dd255bd43fde9aee08d00b5b0ceaeb",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SessionServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SessionServer.exe",
+      "before_sha256": "0b814f9b324660d799decadfb050b10dd8c91e3fe5bd43402c0ed889761b9ff0",
+      "sha256": "df2f67aec13a75c66417516c922a3dbbd917e36f65b5587856bcff9b7fee205d",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SNSTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SNSTool.exe",
+      "before_sha256": "2052519111832e137ee7dee104513a0f9c248efcfc8917b099923ed68cb5ef6e",
+      "sha256": "faa645a809fdbd24cef7a90b10866471c18679f8ff408d0cab0ddf4947c95dad",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SoundSourceManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SoundSourceManager.exe",
+      "before_sha256": "f663656d186baf27566ff352200cc87dc0840a5530a172203a6601342a1dd2e0",
+      "sha256": "b3f31efdea43363a0e0ef069b057c289bc7dc7f9139167fc2ce1132b85fe0b49",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SpecialTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SpecialTool.exe",
+      "before_sha256": "7af56e34dacbf15b63182d9d0878a66d3106d4b441cc17ef97d413e7133337eb",
+      "sha256": "20b78daf7cd7a3a6e2f332a1fc9a4c06d542b026a24948ee46868aac3d534707",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\StringEncrypt.exe",
+      "destination": "D:\\srcgs\\Client EP9\\StringEncrypt.exe",
+      "before_sha256": "5415163fd1bc997b0e81b66777538cec8b9cc55e8f53fac8f983a7fa13db67ec",
+      "sha256": "b40dbc225c5116616f0232cf55aa083924e27b47cef70caf159793841a0b7164",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SymbolServer.exe",
+      "before_sha256": "b22d98c09b86c1eaabb1b168fc8621bfb92ec41f3f99f997f4d672ef17324120",
+      "sha256": "b22d98c09b86c1eaabb1b168fc8621bfb92ec41f3f99f997f4d672ef17324120",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServerForLauncher.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SymbolServerForLauncher.exe",
+      "before_sha256": "0be92b6e278bb02d1ddc7b876ac6893ec0a91ff7c36052aeaf10b8f41125bd95",
+      "sha256": "0be92b6e278bb02d1ddc7b876ac6893ec0a91ff7c36052aeaf10b8f41125bd95",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServerForTools.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SymbolServerForTools.exe",
+      "before_sha256": "049ebd4ce219b28259b3acc5694b8014499541c5e23881160b39252fd7c6ab68",
+      "sha256": "f61b03f3424e2b24b24deaf762a24062872165f6832d4d5cc82caab46ab51efa",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\TextureTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\TextureTool.exe",
+      "before_sha256": "dcd2e4677f88419ad66fb9f32f0de0280f28baa4b00b7118164dce134197e3b0",
+      "sha256": "6aa7723a78ad4943986a74320764e77b68841deff4bfc96be9e17eca82183cd4",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VerMan.exe",
+      "destination": "D:\\srcgs\\Client EP9\\VerMan.exe",
+      "before_sha256": "eed2bdab2c905769e5b1590b4ade45124b7265d7fd3dd5c76dd7139750ee4797",
+      "sha256": "1b687db11403cd2f9a6eb445df5cfd83400c7697e9a7e9d6f60e56764760cc8e",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VersionMaker.exe",
+      "destination": "D:\\srcgs\\Client EP9\\VersionMaker.exe",
+      "before_sha256": "3ba09fa72565ebc3ee10f1807f7b63b12e74f8c4ac719aa6a31909c71b9a3cb3",
+      "sha256": "3ba09fa72565ebc3ee10f1807f7b63b12e74f8c4ac719aa6a31909c71b9a3cb3",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VersionManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\VersionManager.exe",
+      "before_sha256": "8661c632df4a59f42a4a0cf1f96344879d24ce1c897b7778293c77225057a423",
+      "sha256": "7dea742674a870950bef8ca39ac8a7d10cbb8bf0f9184ee60981fbb86f784a3a",
+      "machine": "0x8664"
+    }
+  ],
+  "unrecognized_files_preserved": [],
+  "game_or_server_executed": false,
+  "original_files_deleted": false
+}

@@ -1,0 +1,481 @@
+{
+  "updated": "2026-10-05T11:35:17.077924",
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto",
+  "source_backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261005-105651-rcc-crypto",
+  "programs": [
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AgentServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\AgentServer.exe",
+      "sha256": "09c86be3d2a32503ce896d151b500a67a9cf791761d7e3b0ddd78b2e8ab4a5d4",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AuthServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\AuthServer.exe",
+      "sha256": "8825da57ec6a646ea9c7474b1543c69c40eb39480d650bbd792aea27f6817bdc",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CacheServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\CacheServer.exe",
+      "sha256": "4730ac9803ce340d50f9acc34fff4e089476f7eb3c47380f72261e5397c38253",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CommentTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\CommentTool.exe",
+      "sha256": "81a81a4226941df6842b6fb5d67f3dc50ea623d12d9d35623cfdc6a968823664",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CompareTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\CompareTool.exe",
+      "sha256": "88380195088c0ddc9550989e263a3757d5319211d21f3ce1fbe9cbd8c0ecd3fb",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\DataCheckTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\DataCheckTool.exe",
+      "sha256": "35ab90b318ee86f3d7fb72a513a51c992883c8a7bfbf712c55d6fad24ea9a7b5",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Emulator.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\Emulator.exe",
+      "sha256": "69bce19875b61f6aca2c8b86268c6c36f19ecff0727f75151fee1f4a533f9a3b",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FieldServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\FieldServer.exe",
+      "sha256": "cfb8e2062d741cc1777040d10892cc59a7dfcde7dc6d4dc9b8041f523a686543",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FileSystem.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\FileSystem.exe",
+      "sha256": "322d6a0556c262cb10235dc2e46c1b9fe7f9ab8ae1fd953c776c484bd265ab36",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Game.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\Game.exe",
+      "sha256": "7001f959d2becf41b69887147d5fd29ca52e761afb9b3dc40c0564667c08e235",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\GMCharEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\GMCharEdit.exe",
+      "sha256": "3dd75f17555bb2ea347fe72eaf5364239bf52ea3034f0532b51f1b30ce8d3cf0",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\HelpEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\HelpEdit.exe",
+      "sha256": "4da39f1832636ee795e46e23e39911672983f4b531279ab07322ee533ec563ee",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ItemDataMergerTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\ItemDataMergerTool.exe",
+      "sha256": "ceb76e23ccc8df2783d960760745527fa3a4b4ceedf6cb9ef1ed12a87757a63d",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LevelEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\LevelEdit.exe",
+      "sha256": "cdcc42fb29abb5dc0e37f0b74072fa232fabf6e128cabdf8e3b374bc2d8c441a",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LoginServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\LoginServer.exe",
+      "sha256": "aa490fcc574938f23b8c24c73bfc25f0cb339080cc116f99f6a928d618fcf061",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MMPC.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\MMPC.exe",
+      "sha256": "d7ff885ab1d47c1b25ddf0c033c2e74dcb1ee21bc64794b7a3f566ea6fe2bfc8",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MoneyManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\MoneyManager.exe",
+      "sha256": "599fc4e4b577fd9a0bbb7bc123b881238bc3b95c6b2218ba0322e51ef00c21d0",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PreDownloader.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\PreDownloader.exe",
+      "sha256": "a2787441ff284af52c84f2b6dc833add80518b9dfc94194fb1cc67cb23ae0ff2",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\RandomOptionEdit.exe",
+      "sha256": "8d1f10b8995740f3bc95616564638b8c9bb8f59d52721f11e2e54599c1ade6ef",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\RandomOptionTool.exe",
+      "sha256": "4e116be23c6b4065440aaeb10011515771a811da9f481aac970041e59e49f597",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineEd.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\RanOnlineEd.exe",
+      "sha256": "30979f7aebeff3ee5ddb4aa1bb65133be906dfe996794fce077e181df3590f69",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineInstaller.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\RanOnlineInstaller.exe",
+      "sha256": "a4c34c5efa1d99236cd17838beaa9139e30bc36a6bace8e12d48e30b53f1af7b",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanStatistics.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\RanStatistics.exe",
+      "sha256": "946f28b667ff1652765c9195fe3cf88ea4e84610a71ed80468e57bdbd75b6faa",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\REditor.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\REditor.exe",
+      "sha256": "bc6eabbfd250bfaba222bb1f28d6691230d5c4612003ccceebf4de052dab8b07",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ReportFiles.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\ReportFiles.exe",
+      "sha256": "2698cb57acb5bc744052f5c529f5e37dd799f7a4a1c0b8da9f0c04576df9744a",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ServerManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\ServerManager.exe",
+      "sha256": "4ecb439655c569693896fbb855a78ad8b84428f34d33774861804e421426a4f9",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SessionServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\SessionServer.exe",
+      "sha256": "1df38685e3c05975d55f80972ce3c4a1a92ea01d97a2012a4a8ab86bcab7fa2d",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SNSTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\SNSTool.exe",
+      "sha256": "f5a1c674c15315ce755c9030d19e27d7ce51e009deabddb7e176f6303dc83154",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SoundSourceManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\SoundSourceManager.exe",
+      "sha256": "388f9bab61c50e9da59bedc486fa85d2a3368607da5dd14a894229127f6c1c85",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SpecialTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\SpecialTool.exe",
+      "sha256": "2c8aebfc7b089bd112660a2932f914999da455c250903e373df9a739c536cb17",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\StringEncrypt.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\StringEncrypt.exe",
+      "sha256": "451598cfe8c00a27e5492e3368117e5d44db19fc90fce8242efbef3bbde5580f",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\SymbolServer.exe",
+      "sha256": "b22d98c09b86c1eaabb1b168fc8621bfb92ec41f3f99f997f4d672ef17324120",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServerForLauncher.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\SymbolServerForLauncher.exe",
+      "sha256": "0be92b6e278bb02d1ddc7b876ac6893ec0a91ff7c36052aeaf10b8f41125bd95",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServerForTools.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\SymbolServerForTools.exe",
+      "sha256": "f61b03f3424e2b24b24deaf762a24062872165f6832d4d5cc82caab46ab51efa",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\TextureTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\TextureTool.exe",
+      "sha256": "f1563770c1c9c627df89b589a20e8d431fa9878475574aeee4381029aad60f38",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VerMan.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\VerMan.exe",
+      "sha256": "1b687db11403cd2f9a6eb445df5cfd83400c7697e9a7e9d6f60e56764760cc8e",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VersionMaker.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\VersionMaker.exe",
+      "sha256": "3ba09fa72565ebc3ee10f1807f7b63b12e74f8c4ac719aa6a31909c71b9a3cb3",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VersionManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\VersionManager.exe",
+      "sha256": "1c7f2034ad212fabbc8ac495c0d479387686d039e1850ca32d8b9c59776b487c",
+      "arch": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\CharEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\CharEdit.exe",
+      "sha256": "554dc429aa1adef3091df962e41bdc6001395d3cce6e051fb3c4ddcd6854a2d2",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\EffectTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\EffectTool.exe",
+      "sha256": "b5003275507e6023934495992ff591cc12b868766b4052a43d1574e01add4b8f",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\GenItemTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\GenItemTool.exe",
+      "sha256": "5205a925a190c5c168054ca390b8c405a923c51636f8b9a73772b1a702d7f43e",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\ItemEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\ItemEdit.exe",
+      "sha256": "96eaafc048deb0770c66b7e07b2d25c9ee0afcee71ac05ecf7ca4770b858dd60",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\launcher.exe",
+      "destination": "D:\\srcgs\\Client EP9\\launcher.exe",
+      "sha256": "a9763f3306d7d62ddc5f2f8b8c5a68d39fb3144a74db38a7949d6b93bea1359e",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\MobNpcEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\MobNpcEdit.exe",
+      "sha256": "96ab0b1f76a7521ecae1dc30250765befbdf03dc44c4efe996304e6c94158c72",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\NpcAction.exe",
+      "destination": "D:\\srcgs\\Client EP9\\NpcAction.exe",
+      "sha256": "15f752f4afcabfce370cdbabb50e0a7b4d120508947ba46db77aced1cf4f0297",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\QuestEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\QuestEdit.exe",
+      "sha256": "f6a8b1e075b66bb65188e9e301b0bbd5b6df052f0ee7d6431335476fd57689ce",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\SkillEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SkillEdit.exe",
+      "sha256": "57da6f67d73a314294bc3b918d530ee786308e1e24255a6e15155ebcee34566f",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\WorldEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\WorldEdit.exe",
+      "sha256": "9f587250600fbda1e911e4880997a61429d61841ba49a4c3321f64a86b48eb8d",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\XmlConvert.exe",
+      "destination": "D:\\srcgs\\Client EP9\\XmlConvert.exe",
+      "sha256": "20efbf3adccb54af7cddff449f9184f9b7638fa8d82cc70cbb71f7de41655bf7",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\CharEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\CharEdit.exe",
+      "sha256": "554dc429aa1adef3091df962e41bdc6001395d3cce6e051fb3c4ddcd6854a2d2",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\EffectTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\EffectTool.exe",
+      "sha256": "b5003275507e6023934495992ff591cc12b868766b4052a43d1574e01add4b8f",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\GenItemTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\GenItemTool.exe",
+      "sha256": "5205a925a190c5c168054ca390b8c405a923c51636f8b9a73772b1a702d7f43e",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\ItemEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\ItemEdit.exe",
+      "sha256": "96eaafc048deb0770c66b7e07b2d25c9ee0afcee71ac05ecf7ca4770b858dd60",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\launcher.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\launcher.exe",
+      "sha256": "a9763f3306d7d62ddc5f2f8b8c5a68d39fb3144a74db38a7949d6b93bea1359e",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\MobNpcEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\MobNpcEdit.exe",
+      "sha256": "96ab0b1f76a7521ecae1dc30250765befbdf03dc44c4efe996304e6c94158c72",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\NpcAction.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\NpcAction.exe",
+      "sha256": "15f752f4afcabfce370cdbabb50e0a7b4d120508947ba46db77aced1cf4f0297",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\QuestEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\QuestEdit.exe",
+      "sha256": "f6a8b1e075b66bb65188e9e301b0bbd5b6df052f0ee7d6431335476fd57689ce",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\SkillEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\SkillEdit.exe",
+      "sha256": "57da6f67d73a314294bc3b918d530ee786308e1e24255a6e15155ebcee34566f",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\WorldEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\WorldEdit.exe",
+      "sha256": "9f587250600fbda1e911e4880997a61429d61841ba49a4c3321f64a86b48eb8d",
+      "arch": "0x14c"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\XmlConvert.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\XmlConvert.exe",
+      "sha256": "20efbf3adccb54af7cddff449f9184f9b7638fa8d82cc70cbb71f7de41655bf7",
+      "arch": "0x14c"
+    }
+  ],
+  "archives": [
+    {
+      "relative": "Animation\\animation.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Animation\\animation.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Animation\\animation.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Animation\\animation.rcc",
+      "original_sha256": "9b99a6407c85783ee128e2607c36d5852fe070627bc8acf3b7f2989894282051",
+      "protected_sha256": "af98324aac555d8ff4bc86741db92a94ba89fb8f1e4657dbece7d49b2a571e5a",
+      "checks": [
+        "Protected 4887 entries",
+        "Verified 4887 entries, 5043695 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Effect\\Char\\effectchar.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Effect\\Char\\effectchar.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Effect\\Char\\effectchar.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Effect\\Char\\effectchar.rcc",
+      "original_sha256": "d1da5b21070a17591babffa47d667bece60f0cfc43a2a05824c41514c9ccc979",
+      "protected_sha256": "9e6658883ad1e8f150c949c49abb3181de1f6c298fee26093b82ce12d0e27991",
+      "checks": [
+        "Protected 195 entries",
+        "Verified 195 entries, 215356 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Effect\\effect.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Effect\\effect.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Effect\\effect.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Effect\\effect.rcc",
+      "original_sha256": "111e7c6c5edc9786aab7a68d5b30aebb9438c28803630f8e6165e6514f0298da",
+      "protected_sha256": "3bb9d83139cd6f3849b502d9c69463f7c3a334ab72ee67081dca199466043798",
+      "checks": [
+        "Protected 2550 entries",
+        "Verified 2550 entries, 15738179 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Glogic\\Activity\\activity.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Glogic\\Activity\\activity.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Glogic\\Activity\\activity.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Glogic\\Activity\\activity.rcc",
+      "original_sha256": "9571f461d98eb081377f58d5c2fb5928ecacbb4411a5ac672b06ce1d8ebf5d82",
+      "protected_sha256": "2255171e013df5af3739b62a69cbeacb77c467b3fa5f60d9fe3ce9854694567e",
+      "checks": [
+        "Protected 1 entries",
+        "Verified 1 entries, 590368 original bytes; authentication checks 1"
+      ]
+    },
+    {
+      "relative": "Glogic\\glogic.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Glogic\\glogic.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Glogic\\glogic.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Glogic\\glogic.rcc",
+      "original_sha256": "12a1a07d96ac41a3627117e295bfc24a9d7605d31d6fd730f00fe95743aec63f",
+      "protected_sha256": "90be8a3507fe6f06a39656e45a7c36563eab5ffc3841b6299904861c72b1a1a3",
+      "checks": [
+        "Protected 2433 entries",
+        "Verified 2433 entries, 57746755 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Glogic\\Quest\\quest.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Glogic\\Quest\\quest.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Glogic\\Quest\\quest.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Glogic\\Quest\\quest.rcc",
+      "original_sha256": "1abfa2b663c3ef82822a3aa7a6dfca8811bf94a6c3208089c5ae4c410b0bda20",
+      "protected_sha256": "c6181c368a3c0dffa5a9f17ce11378e90fa76f6012ca1a2ed8462bdf7646347e",
+      "checks": [
+        "Protected 1037 entries",
+        "Verified 1037 entries, 1840611 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Glogicserver\\glogicserver.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Glogicserver\\glogicserver.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Glogicserver\\glogicserver.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Glogicserver\\glogicserver.rcc",
+      "original_sha256": "455c77b1fd672e86a7b28a0252dd95b227a9db383660e6a35b4e731ae7c4bce2",
+      "protected_sha256": "a712e6887614d638181758cf5f84ed60f59e673b64af3509410645fd7bede874",
+      "checks": [
+        "Protected 865 entries",
+        "Verified 865 entries, 3808689 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Map\\Map.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Map\\Map.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Map\\Map.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Map\\Map.rcc",
+      "original_sha256": "a094967ccf125394aee1efbabbfca284df44bb0b84efc94efe38938a94543fef",
+      "protected_sha256": "ac3b80f397abddfcbc0d907c10cc91eaf8f08a076c65d0b6f63e9658e916f0b0",
+      "checks": [
+        "Protected 392 entries",
+        "Verified 392 entries, 54451 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "SkinObject\\SkinObject.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\SkinObject\\SkinObject.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\SkinObject\\SkinObject.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\SkinObject\\SkinObject.rcc",
+      "original_sha256": "09c6450261d6372d125f2b468dcd9e1c6c4975af61289f39ddc99d88d32391c7",
+      "protected_sha256": "f6a0dda8b63da0f7128e07fbcc4368da91b0b5c2fbced1b30323e5900e064273",
+      "checks": [
+        "Protected 10652 entries",
+        "Verified 10652 entries, 21623639 original bytes; authentication checks 3"
+      ]
+    }
+  ],
+  "files_deleted": false,
+  "gui_verified": false,
+  "complete": true,
+  "unrelated_files_preserved": true
+}

@@ -1,0 +1,63 @@
+Current solution and its user-selected build mappings preserved (--projects-only).
+Legacy publishing event retained in vcproj, disabled in x64: MinWebLauncher/Debug
+Legacy publishing event retained in vcproj, disabled in x64: SymbolServer/Release
+Legacy publishing event retained in vcproj, disabled in x64: SymbolServer/ReleaseD
+Legacy publishing event retained in vcproj, disabled in x64: SymbolServerForLauncher/Release
+Legacy publishing event retained in vcproj, disabled in x64: SymbolServerForTools/Release
+Legacy publishing event retained in vcproj, disabled in x64: SymbolServerForTools/ReleaseD
+Legacy publishing event retained in vcproj, disabled in x64: VersionMaker/Release
+Retired option: ClCompile.BrowseInformation=0
+Retired option: ClCompile.BrowseInformation=1
+Retired option: ClCompile.Detect64BitPortabilityProblems=false
+Retired option: ClCompile.Detect64BitPortabilityProblems=true
+Retired option: ClCompile.EnableFiberSafeOptimizations=false
+Retired option: ClCompile.EnableFiberSafeOptimizations=true
+Retired option: ClCompile.MinimalRebuild=false
+Retired option: ClCompile.MinimalRebuild=true
+Retired option: ClCompile.SmallerTypeCheck=false
+Retired option: Lib.UseUnicodeResponseFiles=true
+Retired option: Link.OptimizeForWindows98=0
+Retired option: Link.OptimizeForWindows98=1
+Retired tool: SoundTouch/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Debug/SoundTouch.bsc'}
+Retired tool: SoundTouch/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/SoundTouch.bsc'}
+Retired tool: SoundTouch/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/SoundTouch.bsc'}
+Retired tool: jpeglib/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Debug/jpeglib.bsc'}
+Retired tool: jpeglib/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/jpeglib.bsc'}
+Retired tool: jpeglib/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/jpeglib.bsc'}
+Retired tool: libFLAC_static/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Debug/libFLAC_static.bsc'}
+Retired tool: libFLAC_static/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/libFLAC_static.bsc'}
+Retired tool: libFLAC_static/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/libFLAC_static.bsc'}
+Retired tool: liba52/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Debug/liba52.bsc'}
+Retired tool: liba52/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/liba52.bsc'}
+Retired tool: liba52/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/liba52.bsc'}
+Retired tool: libfaac/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Debug/libfaac.bsc'}
+Retired tool: libfaac/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/libfaac.bsc'}
+Retired tool: libfaac/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/libfaac.bsc'}
+Retired tool: libfaad/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Debug/libfaad.bsc'}
+Retired tool: libfaad/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/libfaad.bsc'}
+Retired tool: libfaad/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/libfaad.bsc'}
+Retired tool: libmad/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Debug/libmad.bsc'}
+Retired tool: libmad/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/libmad.bsc'}
+Retired tool: libmad/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/libmad.bsc'}
+Retired tool: libmp3lame/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\..\\output\\Debug/libmp3lame_vc6.bsc'}
+Retired tool: libmp3lame/Release NASM/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\..\\output\\Release_NASM/libmp3lame_vc6.bsc'}
+Retired tool: libmp3lame/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\..\\output\\Release/libmp3lame_vc6.bsc'}
+Retired tool: libmp3lame/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\..\\output\\Release/libmp3lame_vc6.bsc'}
+Retired tool: libzplay_pf_static/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Debug/libzplay_pf_static.bsc'}
+Retired tool: libzplay_pf_static/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/libzplay_pf_static.bsc'}
+Retired tool: libzplay_pf_static/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/libzplay_pf_static.bsc'}
+Retired tool: sqstdlib/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Debug/sqstdlib.bsc'}
+Retired tool: sqstdlib/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/sqstdlib.bsc'}
+Retired tool: sqstdlib/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/sqstdlib.bsc'}
+Retired tool: squirrel/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Debug/squirrel.bsc'}
+Retired tool: squirrel/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/squirrel.bsc'}
+Retired tool: squirrel/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Release/squirrel.bsc'}
+Retired tool: vorbis_static/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Vorbis_Static_Debug/vorbis_static.bsc'}
+Retired tool: vorbis_static/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Vorbis_Static_Release/vorbis_static.bsc'}
+Retired tool: vorbis_static/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\Vorbis_Static_Release/vorbis_static.bsc'}
+Retired tool: vorbisenc_static/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\VorbisEnc_Static_Debug/vorbisenc_static.bsc'}
+Retired tool: vorbisenc_static/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\VorbisEnc_Static_Release/vorbisenc_static.bsc'}
+Retired tool: vorbisenc_static/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\VorbisEnc_Static_Release/vorbisenc_static.bsc'}
+Retired tool: vorbisfile_static/Debug/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\VorbisFile_Static_Debug/vorbisfile_static.bsc'}
+Retired tool: vorbisfile_static/Release/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\VorbisFile_Static_Release/vorbisfile_static.bsc'}
+Retired tool: vorbisfile_static/ReleaseD/VCBscMakeTool: {'SuppressStartupBanner': 'true', 'OutputFile': '.\\VorbisFile_Static_Release/vorbisfile_static.bsc'}

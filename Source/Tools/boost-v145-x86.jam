@@ -1,0 +1,2 @@
+using msvc : 14.5 : "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x86/cl.exe"
+ : <setup>"D:/srcgs/SourceGS64bit/Source/Tools/Setup-GS-v145-x86.cmd" ;

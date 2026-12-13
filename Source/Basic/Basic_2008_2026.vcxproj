@@ -1,0 +1,512 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseD|x64">
+      <Configuration>ReleaseD</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseD_GFx|x64">
+      <Configuration>ReleaseD_GFx</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseD_VLD|x64">
+      <Configuration>ReleaseD_VLD</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{6FAC775F-87A3-4C20-9EE6-4713C2C9A6E9}</ProjectGuid>
+    <ProjectName>Basic</ProjectName>
+    <RootNamespace>Basic</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <VCToolsVersion>14.50.35717</VCToolsVersion>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <SolutionDir Condition="'$(SolutionDir)'=='' Or '$(SolutionDir)'=='*Undefined*'">D:\srcgs\SourceGS64bit\Source\</SolutionDir>
+    <IntDir>$(SolutionDir)_Obj\x64\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <TargetName>GameD</TargetName>
+    <TargetExt>.exe</TargetExt>
+    <OutDir>$(SolutionDir)_Bin\x64\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Link>
+      <AdditionalDependencies>winmm.lib;imm32.lib;ws2_32.lib;dbghelp.lib;Version.lib;wldap32.lib;"$(SolutionDir)../RanThirdParty/OpenSSL/LIB/Debug/libeay32.lib";"$(SolutionDir)../RanThirdParty/OpenSSL/LIB/Debug/ssleay32.lib";"$(SolutionDir)=vld/lib\Win64\vld.lib";"$(SolutionDir)../RanThirdParty/Boost_1_56\stage-v145-x64\lib\libboost_chrono-vc145-mt-gd-1_56.lib";"$(SolutionDir)../RanThirdParty/Boost_1_56\stage-v145-x64\lib\libboost_thread-vc145-mt-gd-1_56.lib";"$(SolutionDir)../RanThirdParty/Boost_1_56\stage-v145-x64\lib\libboost_date_time-vc145-mt-gd-1_56.lib";"$(SolutionDir)../RanThirdParty/Boost_1_56\stage-v145-x64\lib\libboost_filesystem-vc145-mt-gd-1_56.lib";"$(SolutionDir)../RanThirdParty/Boost_1_56\stage-v145-x64\lib\libboost_system-vc145-mt-gd-1_56.lib";"$(SolutionDir)../RanThirdParty/Boost_1_56\stage-v145-x64\lib\libboost_random-vc145-mt-gd-1_56.lib";"$(SolutionDir)../RanThirdParty/Boost_1_56\stage-v145-x64\lib\libboost_serialization-vc145-mt-gd-1_56.lib";"$(SolutionDir)../RanThirdParty/Boost_1_56\stage-v145-x64\lib\libboost_regex-vc145-mt-gd-1_56.lib";"$(SolutionDir)../RanThirdParty/Boost_1_56\stage-v145-x64\lib\libboost_signals-vc145-mt-gd-1_56.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\strmbase_Multibyte.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dsound.lib";"$(WindowsSdkDir)Lib\$(WindowsTargetPlatformVersion)\um\x64\dinput8.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dxerr9.lib";"$(SolutionDir)..\RanThirdParty\DirectX43\lib\x64\d3dx9.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\d3d9.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dxguid.lib";"$(SolutionDir)../RanThirdParty/GFx\stage-v145-x64\Debug\libGFx_AS2.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Debug/libgfx_as3.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Debug/libgfx_air.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Debug/libgfx.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Debug/libgfxrender_d3d9.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Debug/libgfx_ime.lib";"$(SolutionDir)../RanThirdParty/GFx\stage-v145-x64\Debug\libgfxexpat.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/jpeg_8d/Debug/libjpeg.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/pcre/Debug/pcre.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/zlib_1.2.7/Debug/zlib.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/libpng_1.5.13/Debug/libpng.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3DEBUG_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3CommonDEBUG_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3CookingDEBUG_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PxTaskDEBUG.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysXVisualDebuggerSDKDEBUG.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\PhysX3Extensions_native.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\PhysXProfileSDK_native.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\libpng14_native.lib";%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <IgnoreSpecificDefaultLibraries>libc.lib;libcmt.lib;msvcrt.lib;libcd.lib;libcmtd.lib;libci.lib;libc.lib;libcmt.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x64\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x64\$(Configuration)\$(TargetName).lib</ImportLibrary>
+    </Link>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_DEBUG;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>Level4</WarningLevel>
+      <AdditionalOptions>/MP %(AdditionalOptions)</AdditionalOptions>
+      <StringPooling>true</StringPooling>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <OpenMPSupport>true</OpenMPSupport>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Manifest />
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <TargetName>Game</TargetName>
+    <TargetExt>.exe</TargetExt>
+    <OutDir>$(SolutionDir)_Bin\x64\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Link>
+      <AdditionalDependencies>"$(SolutionDir)=VTC/release/vt_launcher_mtdll_111209.lib";"$(SolutionDir)=vld/lib\Win64\vld.lib";winmm.lib;imm32.lib;ws2_32.lib;dbghelp.lib;Version.lib;wldap32.lib;"$(SolutionDir)_Lib\x64\Release\libeay32_native.lib";"$(SolutionDir)_Lib\x64\Release\ssleay32_native.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_chrono-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_thread-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_date_time-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_filesystem-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_system-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_random-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_serialization-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_regex-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_signals-vc145-mt-1_56.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\strmbase_Multibyte.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dsound.lib";"$(WindowsSdkDir)Lib\$(WindowsTargetPlatformVersion)\um\x64\dinput8.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dxerr9.lib";"$(SolutionDir)..\RanThirdParty\DirectX43\lib\x64\d3dx9.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\d3d9.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dxguid.lib";"$(SolutionDir)../RanThirdParty/GFx\stage-v145-x64\Release\libGFx_AS2.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_as3.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_air.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfxrender_d3d9.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_ime.lib";"$(SolutionDir)../RanThirdParty/GFx\stage-v145-x64\Release\libgfxexpat.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/jpeg_8d/Release/libjpeg.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/pcre/Release/pcre.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/zlib_1.2.7/Release/zlib.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/libpng_1.5.13/Release/libpng.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/freetype-2.4.10/objs/win32/vc2008/freetype2410.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3Common_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3Cooking_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PxTask.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysXVisualDebuggerSDK.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\PhysX3Extensions_native.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\PhysXProfileSDK_native.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\libpng14_native.lib";crypt32.lib;advapi32.lib;user32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <IgnoreSpecificDefaultLibraries>libcmt.lib;libcd.lib;libcmtd.lib;;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x64\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x64\$(Configuration)\$(TargetName).lib</ImportLibrary>
+    </Link>
+    <ClCompile>
+      <Optimization>MinSpace</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)=XtremeToolkitInclude";"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_NP30;NDEBUG;_XTP_STATICLINK;_XTPLIB_NOAUTOLINK;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>Level3</WarningLevel>
+      <OpenMPSupport>true</OpenMPSupport>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <AdditionalIncludeDirectories>$(SolutionDir)..\RanThirdParty\NativeSources\openssl-1.0.2j\inc32;$(SolutionDir)..\RanThirdParty\NativeSources\openssl-1.0.2j\inc32\openssl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Manifest />
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">
+    <TargetName>GameR</TargetName>
+    <TargetExt>.exe</TargetExt>
+    <OutDir>$(SolutionDir)_Bin\x64\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">
+    <Link>
+      <AdditionalDependencies>"$(SolutionDir)=vld/lib\Win64\vld.lib";winmm.lib;imm32.lib;ws2_32.lib;dbghelp.lib;Version.lib;wldap32.lib;"$(SolutionDir)_Lib\x64\Release\libeay32_native.lib";"$(SolutionDir)_Lib\x64\Release\ssleay32_native.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_chrono-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_thread-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_date_time-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_filesystem-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_system-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_random-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_serialization-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_regex-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_signals-vc145-mt-1_56.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\strmbase_Multibyte.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dsound.lib";"$(WindowsSdkDir)Lib\$(WindowsTargetPlatformVersion)\um\x64\dinput8.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dxerr9.lib";"$(SolutionDir)..\RanThirdParty\DirectX43\lib\x64\d3dx9.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\d3d9.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dxguid.lib";"$(SolutionDir)../RanThirdParty/GFx\stage-v145-x64\Release\libGFx_AS2.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_as3.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_air.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfxrender_d3d9.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_ime.lib";"$(SolutionDir)../RanThirdParty/GFx\stage-v145-x64\Release\libgfxexpat.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/jpeg_8d/Release/libjpeg.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/pcre/Release/pcre.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/zlib_1.2.7/Release/zlib.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/libpng_1.5.13/Release/libpng.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/freetype-2.4.10/objs/win32/vc2008/freetype2410.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3Common_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3Cooking_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PxTask.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysXVisualDebuggerSDK.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\PhysX3Extensions_native.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\PhysXProfileSDK_native.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\libpng14_native.lib";%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OptimizeReferences>true</OptimizeReferences>
+      <IgnoreSpecificDefaultLibraries>libcmt.lib;libcd.lib;libcmtd.lib;;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x64\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x64\$(Configuration)\$(TargetName).lib</ImportLibrary>
+    </Link>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_NP30;_RELEASED;NDEBUG;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>Level4</WarningLevel>
+      <StringPooling>true</StringPooling>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Manifest>
+      <EmbedManifest>true</EmbedManifest>
+    </Manifest>
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">
+    <TargetName>GameR_GFx</TargetName>
+    <TargetExt>.exe</TargetExt>
+    <OutDir>$(SolutionDir)_Bin\x64\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">
+    <Link>
+      <AdditionalDependencies>"$(SolutionDir)=vld/lib\Win64\vld.lib";winmm.lib;imm32.lib;ws2_32.lib;dbghelp.lib;Version.lib;wldap32.lib;"$(SolutionDir)_Lib\x64\Release\libeay32_native.lib";"$(SolutionDir)_Lib\x64\Release\ssleay32_native.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_chrono-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_thread-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_date_time-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_filesystem-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_system-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_random-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_serialization-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_regex-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_signals-vc145-mt-1_56.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\strmbase_Multibyte.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dsound.lib";"$(WindowsSdkDir)Lib\$(WindowsTargetPlatformVersion)\um\x64\dinput8.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dxerr9.lib";"$(SolutionDir)..\RanThirdParty\DirectX43\lib\x64\d3dx9.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\d3d9.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dxguid.lib";"$(SolutionDir)../RanThirdParty/GFx\stage-v145-x64\Release\libGFx_AS2.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_as3.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_air.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfxrender_d3d9.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_ime.lib";"$(SolutionDir)../RanThirdParty/GFx\stage-v145-x64\Release\libgfxexpat.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/jpeg_8d/Release/libjpeg.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/pcre/Release/pcre.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/zlib_1.2.7/Release/zlib.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/libpng_1.5.13/Release/libpng.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/freetype-2.4.10/objs/win32/vc2008/freetype2410.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3Common_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3Cooking_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PxTask.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysXVisualDebuggerSDK.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\PhysX3Extensions_native.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\PhysXProfileSDK_native.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\libpng14_native.lib";%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OptimizeReferences>true</OptimizeReferences>
+      <IgnoreSpecificDefaultLibraries>libcmt.lib;libcd.lib;libcmtd.lib;;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x64\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x64\$(Configuration)\$(TargetName).lib</ImportLibrary>
+    </Link>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>INCLUDE_SCALEFORM;_RELEASED;NDEBUG;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>Level4</WarningLevel>
+      <StringPooling>true</StringPooling>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Manifest>
+      <EmbedManifest>true</EmbedManifest>
+    </Manifest>
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">
+    <TargetName>GameR</TargetName>
+    <TargetExt>.exe</TargetExt>
+    <OutDir>$(SolutionDir)_Bin\x64\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">
+    <Link>
+      <AdditionalDependencies>"$(SolutionDir)=vld/lib\Win64\vld.lib";winmm.lib;imm32.lib;ws2_32.lib;dbghelp.lib;Version.lib;wldap32.lib;"$(SolutionDir)_Lib\x64\Release\libeay32_native.lib";"$(SolutionDir)_Lib\x64\Release\ssleay32_native.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_chrono-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_thread-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_date_time-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_filesystem-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_system-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_random-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_serialization-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_regex-vc145-mt-1_56.lib";"$(SolutionDir)../RanThirdParty/boost_1_56\stage-v145-x64\lib\libboost_signals-vc145-mt-1_56.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\strmbase_Multibyte.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dsound.lib";"$(WindowsSdkDir)Lib\$(WindowsTargetPlatformVersion)\um\x64\dinput8.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dxerr9.lib";"$(SolutionDir)..\RanThirdParty\DirectX43\lib\x64\d3dx9.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\d3d9.lib";"$(SolutionDir)../RanThirdParty/DirectX/Lib\x64\dxguid.lib";"$(SolutionDir)../RanThirdParty/GFx\stage-v145-x64\Release\libGFx_AS2.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_as3.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_air.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfxrender_d3d9.lib";"$(SolutionDir)../RanThirdParty/GFx/Lib/Release/libgfx_ime.lib";"$(SolutionDir)../RanThirdParty/GFx\stage-v145-x64\Release\libgfxexpat.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/jpeg_8d/Release/libjpeg.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/pcre/Release/pcre.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/zlib_1.2.7/Release/zlib.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/libpng_1.5.13/Release/libpng.lib";"$(SolutionDir)../RanThirdParty/GFx/LibExternal/freetype-2.4.10/objs/win32/vc2008/freetype2410.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3Common_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysX3Cooking_x64.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PxTask.lib";"$(SolutionDir)..\RanThirdParty\PhysX_3_2\Lib\win64\PhysXVisualDebuggerSDK.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\PhysX3Extensions_native.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\PhysXProfileSDK_native.lib";"$(SolutionDir)_Lib\x64\$(Configuration)\libpng14_native.lib";%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OptimizeReferences>true</OptimizeReferences>
+      <IgnoreSpecificDefaultLibraries>libcmt.lib;libcd.lib;libcmtd.lib;;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x64\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x64\$(Configuration)\$(TargetName).lib</ImportLibrary>
+    </Link>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_RELEASED;NDEBUG;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>Level4</WarningLevel>
+      <StringPooling>true</StringPooling>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Manifest>
+      <EmbedManifest>true</EmbedManifest>
+    </Manifest>
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include=".\Basic.cpp" />
+    <ClCompile Include=".\BasicWnd.cpp" />
+    <ClCompile Include=".\BasicWndD3d.cpp" />
+    <ClCompile Include=".\Protection.cpp" />
+    <ClCompile Include=".\StdAfx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include=".\Basic.h" />
+    <ClInclude Include=".\BasicWnd.h" />
+    <ClInclude Include=".\Protection.h" />
+    <ClInclude Include=".\Resource.h" />
+    <ClInclude Include=".\resource1.h" />
+    <ClInclude Include=".\resrc1.h" />
+    <ClInclude Include=".\StdAfx.h" />
+    <ResourceCompile Include=".\Basic.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\=TBB\build\vsproject\tbbmalloc_proxy_2008_2026.vcxproj">
+      <Project>{02F61511-D5B6-46E6-B4BB-DEAA96E6BCC7}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\ThirdParty\jpeglib\jpeglib_2008_2026.vcxproj">
+      <Project>{87C70515-FE5A-4CBB-B1C9-8333E6C5343E}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\ThirdParty\a52dec\vc++\liba52_2008_2026.vcxproj">
+      <Project>{84013315-DB4A-44AB-842F-D4CA5354199E}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\=TBB\build\vsproject\tbbmalloc_2008_2026.vcxproj">
+      <Project>{B15F131E-328A-4D42-ADC2-9FF4CA6306D8}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\RanLogicClient\RanLogicClient_2008_2026.vcxproj">
+      <Project>{D3CFE623-0D5C-4154-BA1E-BD417E4F5852}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\BugTrap\BugTrap_2026.vcxproj">
+      <Project>{F652B926-3DC9-4E49-86A6-91FD6D71E51F}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\ThirdParty\lame\libmp3lame\libmp3lame_vc6_2008_2026.vcxproj">
+      <Project>{78C37135-7117-47ED-BB41-22F42A044654}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\=GoogleProtocolBuffer\vsprojects\libprotobuf_2008_2026.vcxproj">
+      <Project>{3E283F37-A4ED-41B7-A3E6-A2D89D131A30}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\SNSLib\libSNS_2008_2026.vcxproj">
+      <Project>{65204558-1C86-46D3-92DD-FE881A8EB5C2}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\MfcExLib\MfcExLib_2008_2026.vcxproj">
+      <Project>{D94E8461-50B9-46AC-A08F-EFA6811CE2F5}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\ThirdParty\faad\libfaad\libfaad_2008_2026.vcxproj">
+      <Project>{FC8D0291-9C82-4476-8C35-3A5F9C5D32B1}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\=MsgPack\msgpack_vc8_2008_2026.vcxproj">
+      <Project>{122A2EA4-B283-4241-9655-786DE78283B2}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\=cURL\libcurl_2008_2026.vcxproj">
+      <Project>{87EE9DA4-DE1E-4448-8324-183C98DCA588}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\ThirdParty\faac\libfaac\libfaac_2008_2026.vcxproj">
+      <Project>{56DFCBB3-E006-453A-9895-79F9D169DA52}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\ThirdParty\libFLAC\libFLAC_static_2008_2026.vcxproj">
+      <Project>{ADF45FC5-456D-4544-A24C-19487C74E34A}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\ThirdParty\LibZplay\vc++\libzplay_pf_static\libzplay_pf_static_2008_2026.vcxproj">
+      <Project>{8192E7CF-F0DB-4A10-9360-4F27AC6D247E}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\=TBB\build\vsproject\tbb_2008_2026.vcxproj">
+      <Project>{F62787DD-1327-448B-9818-030062BCFAA5}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\ThirdParty\libmad\msvc++\libmad_2008_2026.vcxproj">
+      <Project>{943D1FE8-A5DA-4882-A733-EF0FE6D16F15}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\libogg-1.1.3\libogg_2008_2026.vcxproj">
+      <Project>{15CBFEFF-7965-41F5-B4E2-21E8795C9159}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
+    <ClCompile>
+      <PreprocessorDefinitions>GS_EP9_CORE_PROFILE;NO_GAMEGUARD;NO_GAMEGARD;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

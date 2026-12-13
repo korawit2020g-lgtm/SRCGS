@@ -1,0 +1,40 @@
+GS native x64 core profile following srcep9
+
+Build configuration: Release | x64, Visual Studio 2026 (v145).
+Open: Source\Core_2026_x64.sln
+Build: Source\Build_Core_x64.cmd
+Outputs: Source\_Bin\x64\Release
+
+Required executables:
+AgentServer.exe, FieldServer.exe, LoginServer.exe, SessionServer.exe,
+Game.exe (Basic project), Emulator.exe.
+
+GS_EP9_CORE_PROFILE temporarily omits these integrations from the native client:
+1. nProtect GameGuard client initialization, callbacks, checks and authentication timers.
+2. Apex client startup, shutdown and SDK data forwarding.
+3. CrowList Excel export from the game client. The command reports that export is
+   unavailable. CrowList mob/npc listing with parameters remains available.
+
+The server authentication code and genuine GameGuard Server x64 SDK are retained.
+Server authentication rules were not changed to accept the unprotected client.
+Build success does not confirm that the client can log into the current server;
+runtime/login compatibility has not been checked.
+
+Original SDK branches remain in source behind compile conditions. No replacement
+SDK implementations or fabricated authentication results were added.
+The profile macro is defined only in the generated native Basic, Emulator and
+RanLogicClient projects. Separately generated x86 tool projects retain their
+original SDK integrations and Excel export.
+
+The converter preserves this profile for subsequent native metadata refreshes.
+To restore the omitted native integrations, supply matching genuine x64 SDKs,
+restore their link inputs and remove the profile definitions in both the converter
+and these native projects.
+
+All changed files and the four previous server executables were backed up under:
+Source\Tools\Backups\20261004-173114-ep9-core-profile
+No original source, project or SDK files were deleted.
+
+Actual build results and PE architecture:
+Source\Tools\core-x64-status.json
+Source\Tools\build-AgentServer-FieldServer-LoginServer-SessionServer-Basic-Emulator-Release-x64.log

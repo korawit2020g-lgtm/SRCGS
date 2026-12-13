@@ -1,0 +1,612 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{766515C9-2320-407C-8FB0-29399C001C65}</ProjectGuid>
+    <ProjectName>SigmaCore</ProjectName>
+    <RootNamespace>SigmaCore</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <VCToolsVersion>14.50.35717</VCToolsVersion>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <SolutionDir Condition="'$(SolutionDir)'=='' Or '$(SolutionDir)'=='*Undefined*'">D:\srcgs\SourceGS64bit\Source\</SolutionDir>
+    <IntDir>$(SolutionDir)_Obj\x86\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetExt>.lib</TargetExt>
+    <OutDir>$(SolutionDir)_Lib\x86\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>MinSpace</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)../RanThirdParty/DirectX/Include";"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>TIXML_USE_TICPP;_USE_TBB;NDEBUG;_LIB;_CRT_SECURE_NO_WARNINGS;BOOST_TYPEOF_SILENT;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <OmitFramePointers>false</OmitFramePointers>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <StringPooling>true</StringPooling>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <OpenMPSupport>true</OpenMPSupport>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <AdditionalIncludeDirectories>$(SolutionDir)..\RanThirdParty\NativeSources\openssl-1.0.2j-x86\inc32;$(SolutionDir)..\RanThirdParty\NativeSources\openssl-1.0.2j-x86\inc32\openssl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX86</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x86\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x86\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x86\$(Configuration)\$(TargetName).lib</ImportLibrary>
+      <IgnoreSpecificDefaultLibraries>PhysX3Extensions.lib;PhysXProfileSDK.lib;../../RanThirdParty/PhysX_3_2/Lib/win32/PhysX3Extensions.lib;../../RanThirdParty/PhysX_3_2/Lib/win32/PhysXProfileSDK.lib;ToolkitPro1502vc90DS.lib;libjpeg.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+    </Link>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>Win32</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Lib>
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include=".\String\BaseString.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\String\BaseString.h" />
+    <ClCompile Include=".\String\charset.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\String\charset.h" />
+    <ClCompile Include=".\String\MinGuid.cpp" />
+    <ClInclude Include=".\String\MinGuid.h" />
+    <ClInclude Include=".\String\StringDefine.h" />
+    <ClCompile Include=".\String\StringFormat.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\String\StringFormat.h" />
+    <ClCompile Include=".\String\StringFormatW.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\String\StringFormatW.h" />
+    <ClCompile Include=".\String\StringUtil.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\String\StringUtil.h" />
+    <ClCompile Include=".\String\StringUtils.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\String\StringUtils.h" />
+    <ClCompile Include=".\Util\AssetList.cpp" />
+    <ClInclude Include=".\Util\AssetList.h" />
+    <ClCompile Include=".\Util\CBit.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Util\CBit.h" />
+    <ClInclude Include=".\Util\ColorConsole.h" />
+    <ClCompile Include=".\Util\DateTime.cpp" />
+    <ClInclude Include=".\Util\DateTime.h" />
+    <ClCompile Include=".\Util\DateTime2.cpp" />
+    <ClInclude Include=".\Util\DateTime2.h" />
+    <ClCompile Include=".\Util\EBTime.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Util\EBTime.h" />
+    <ClCompile Include=".\Util\FrameSkip.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Util\FrameSkip.h" />
+    <ClInclude Include=".\Util\GLSingletone.h" />
+    <ClCompile Include=".\Util\Lock.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Util\Lock.h" />
+    <ClCompile Include=".\Util\MinMessageBox.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Util\MinMessageBox.h" />
+    <ClCompile Include=".\Util\minTea.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Util\minTea.h" />
+    <ClCompile Include=".\Util\SystemInfo.cpp" />
+    <ClInclude Include=".\Util\SystemInfo.h" />
+    <ClCompile Include=".\Util\Util.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Util\Util.h" />
+    <ClCompile Include=".\Util\vstscanf.cpp" />
+    <ClInclude Include=".\Util\vstscanf.h" />
+    <ClInclude Include=".\Memory\CMemPool.h" />
+    <ClCompile Include=".\Memory\CMemPooler.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Memory\CMemPooler.h" />
+    <ClCompile Include=".\Memory\ObjectPool.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Memory\ObjectPool.h" />
+    <ClCompile Include=".\Memory\SharedMemoryPool.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Memory\SharedMemoryPool.h" />
+    <ClInclude Include=".\Memory\SmartPtr.h" />
+    <ClInclude Include=".\Container\GLList.h" />
+    <ClInclude Include=".\Container\MinTr1.h" />
+    <ClInclude Include=".\Container\MList.h" />
+    <ClCompile Include=".\File\AutoTxtFile.cpp" />
+    <ClInclude Include=".\File\AutoTxtFile.h" />
+    <ClCompile Include=".\File\BaseStream.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\BaseStream.h" />
+    <ClCompile Include=".\File\ByteCrypt.cpp" />
+    <ClInclude Include=".\File\ByteCrypt.h" />
+    <ClInclude Include=".\File\ByteCryptDef.h" />
+    <ClInclude Include=".\File\ByteCryptDefVer1.h" />
+    <ClInclude Include=".\File\ByteCryptDefVer2.h" />
+    <ClCompile Include=".\File\DepthWithTextToFile.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\DepthWithTextToFile.h" />
+    <ClCompile Include=".\File\FileFind.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\FileFind.h" />
+    <ClCompile Include=".\File\FileUtil.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\FileUtil.h" />
+    <ClCompile Include=".\File\IsValidFileName.cpp" />
+    <ClInclude Include=".\File\IsValidFileName.h" />
+    <ClCompile Include=".\File\ReportFiles.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\ReportFiles.h" />
+    <ClCompile Include=".\File\ReportFilesXml.cpp" />
+    <ClInclude Include=".\File\ReportFilesXml.h" />
+    <ClCompile Include=".\File\SerialArchiveFile.cpp" />
+    <ClInclude Include=".\File\SerialArchiveFile.h" />
+    <ClCompile Include=".\File\SerialFile.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\SerialFile.h" />
+    <ClCompile Include=".\File\SerialMemory.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\SerialMemory.h" />
+    <ClCompile Include=".\File\SFileSystem.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\SFileSystem.h" />
+    <ClCompile Include=".\File\StringFile.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\StringFile.h" />
+    <ClCompile Include=".\File\StringMemory.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\StringMemory.h" />
+    <ClCompile Include=".\File\TxtFile.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\TxtFile.h" />
+    <ClCompile Include=".\File\Excel\BasicExcel.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\Excel\BasicExcel.hpp" />
+    <ClCompile Include=".\File\Excel\ExcelAdo.cpp" />
+    <ClInclude Include=".\File\Excel\ExcelAdo.h" />
+    <ClCompile Include=".\File\Excel\ExcelFormat.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\Excel\ExcelFormat.h" />
+    <ClCompile Include=".\File\Excel\MinExcel.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\File\Excel\MinExcel.h" />
+    <ClCompile Include=".\Compress\MinLzo.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Compress\MinLzo.h" />
+    <ClCompile Include=".\Compress\Unzipper.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Compress\Unzipper.h" />
+    <ClCompile Include=".\Compress\ZipMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Compress\ZipMan.h" />
+    <ClCompile Include=".\Compress\Zipper.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Compress\Zipper.h" />
+    <ClInclude Include=".\Compress\Cabinet\Blowfish.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\Cache.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\Compress.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\Defines.h" />
+    <ClInclude Include=".\Compress\Cabinet\Error.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\Extract.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\ExtractMemory.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\ExtractResource.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\ExtractStream.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\ExtractUrl.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\FCI.H" />
+    <ClInclude Include=".\Compress\Cabinet\FDI.H" />
+    <ClInclude Include=".\Compress\Cabinet\File.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\Internet.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\Map.hpp" />
+    <ClCompile Include=".\Compress\Cabinet\Static.cpp" />
+    <ClInclude Include=".\Compress\Cabinet\Static.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\String.hpp" />
+    <ClInclude Include=".\Compress\Cabinet\Trace.hpp" />
+    <ClCompile Include=".\Net\MsgList.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Net\MsgList.h" />
+    <ClInclude Include=".\Net\NetDefine.h" />
+    <ClCompile Include=".\Net\NetUtil.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Net\NetUtil.h" />
+    <ClCompile Include=".\Net\Overlapped.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Net\Overlapped.h" />
+    <ClCompile Include=".\Database\DbDefine.cpp" />
+    <ClInclude Include=".\Database\DbDefine.h" />
+    <ClInclude Include=".\Database\Odbc\OdbcDefine.h" />
+    <ClCompile Include=".\Database\Sqlite\shell.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include=".\Database\Sqlite\SQLite.cpp" />
+    <ClInclude Include=".\Database\Sqlite\SQLite.h" />
+    <ClCompile Include=".\Database\Sqlite\sqlite3.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include=".\Database\Sqlite\sqlite3.h" />
+    <ClInclude Include=".\Database\Sqlite\sqlite3ext.h" />
+    <None Include=".\Database\Sqlite\version.txt">
+      </None>
+    <ClCompile Include=".\Database\Ado\AdoClass.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\Ado\AdoClass.h" />
+    <ClCompile Include=".\Database\Ado\AdoConnectionString.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\Ado\AdoConnectionString.h" />
+    <ClCompile Include=".\Encrypt\Aes.cpp" />
+    <ClInclude Include=".\Encrypt\Aes.h" />
+    <ClCompile Include=".\Encrypt\CompByte.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Encrypt\CompByte.h" />
+    <ClCompile Include=".\Encrypt\DbEncrypt.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Encrypt\DbEncrypt.h" />
+    <ClCompile Include=".\Encrypt\DoubleBuffering.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Encrypt\DoubleBuffering.h" />
+    <ClCompile Include=".\Encrypt\IMethod.cpp" />
+    <ClInclude Include=".\Encrypt\IMethod.h" />
+    <ClCompile Include=".\Encrypt\RandomRC5Encrypt.cpp" />
+    <ClInclude Include=".\Encrypt\RandomRC5Encrypt.h" />
+    <ClCompile Include=".\Encrypt\RC5Encrypt.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Encrypt\RC5Encrypt.h" />
+    <ClCompile Include=".\Encrypt\Rijndael.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Encrypt\Rijndael.h" />
+    <ClCompile Include=".\Encrypt\Sha.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Encrypt\Sha.h" />
+    <ClCompile Include=".\Hash\CHash.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Hash\CHash.h" />
+    <ClCompile Include=".\Hash\CRC32.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-e7f60dd098cf.obj</ObjectFileName>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Hash\CRC32.h" />
+    <ClCompile Include=".\Hash\gosthash.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Hash\gosthash.h" />
+    <ClInclude Include=".\Hash\HashCommon.h" />
+    <ClCompile Include=".\Hash\md2.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Hash\md2.h" />
+    <ClCompile Include=".\Hash\md4.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Hash\md4.h" />
+    <ClCompile Include=".\Hash\md5.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Hash\md5.h" />
+    <ClCompile Include=".\Hash\MD52.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Hash\MD52.h" />
+    <ClCompile Include=".\Hash\sha1.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Hash\sha1.h" />
+    <ClCompile Include=".\Hash\sha2.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Hash\sha2.h" />
+    <ClCompile Include=".\Log\LogBase.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Log\LogBase.h" />
+    <ClCompile Include=".\Log\LogConsole.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Log\LogConsole.h" />
+    <ClCompile Include=".\Log\LogDatabase.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Log\LogDatabase.h" />
+    <ClCompile Include=".\Log\LogDefine.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Log\LogDefine.h" />
+    <ClCompile Include=".\Log\LogEditBox.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Log\LogEditBox.h" />
+    <ClCompile Include=".\Log\LogFile.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Log\LogFile.h" />
+    <ClCompile Include=".\Log\LogMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Log\LogMan.h" />
+    <ClCompile Include=".\Log\LogPacket.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Log\LogPacket.h" />
+    <ClCompile Include=".\Log\LogWindowsEvent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Log\LogWindowsEvent.h" />
+    <ClCompile Include=".\Log\LogXML.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Log\LogXML.h" />
+    <ClCompile Include=".\Xml\XMLEncrypt.cpp" />
+    <ClInclude Include=".\Xml\XMLEncrypt.h" />
+    <ClCompile Include=".\Xml\2.5.2\tinyxml.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-0b069bdbf60e.obj</ObjectFileName>
+    </ClCompile>
+    <ClInclude Include=".\Xml\2.5.2\tinyxml.h" />
+    <ClCompile Include=".\Xml\2.5.2\tinyxmlerror.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-90983f6c1c62.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include=".\Xml\2.5.2\tinyxmlparser.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-f8016872ed1a.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include=".\Xml\2.5.3\ticpp.cpp" />
+    <ClInclude Include=".\Xml\2.5.3\ticpp.h" />
+    <ClInclude Include=".\Xml\2.5.3\ticpprc.h" />
+    <ClCompile Include=".\Xml\2.5.3\tinystr.cpp" />
+    <ClInclude Include=".\Xml\2.5.3\tinystr.h" />
+    <ClCompile Include=".\Xml\2.5.3\tinyxml.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-480bccea0308.obj</ObjectFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)\%(Filename)1.xdc</XMLDocumentationFileName>
+    </ClCompile>
+    <ClInclude Include=".\Xml\2.5.3\tinyxml.h" />
+    <ClCompile Include=".\Xml\2.5.3\tinyxmlerror.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-82c7f33d9839.obj</ObjectFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)\%(Filename)1.xdc</XMLDocumentationFileName>
+    </ClCompile>
+    <ClCompile Include=".\Xml\2.5.3\tinyxmlparser.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-1007a9868a90.obj</ObjectFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)\%(Filename)1.xdc</XMLDocumentationFileName>
+    </ClCompile>
+    <ClInclude Include=".\Math\Math.h" />
+    <ClCompile Include=".\Math\Random.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Math\Random.h" />
+    <ClCompile Include=".\Math\SeqUniqueGuid.cpp" />
+    <ClInclude Include=".\Math\SeqUniqueGuid.h" />
+    <ClCompile Include=".\Lua\lua_tinker.cpp" />
+    <ClInclude Include=".\Lua\lua_tinker.h" />
+    <ClInclude Include=".\Lua\LuaGameDelegate.h" />
+    <ClCompile Include=".\Lua\MinLua.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Lua\MinLua.h" />
+    <ClInclude Include=".\Lua\MinLua.hpp" />
+    <ClInclude Include=".\Json\json_spirit.h" />
+    <ClCompile Include=".\Json\json_spirit_reader.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Json\json_spirit_reader.h" />
+    <ClInclude Include=".\Json\json_spirit_utils.h" />
+    <ClCompile Include=".\Json\json_spirit_value.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Json\json_spirit_value.h" />
+    <ClCompile Include=".\Json\json_spirit_writer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Json\json_spirit_writer.h" />
+    <ClInclude Include=".\Json\MinJson.h" />
+    <ClCompile Include=".\Thread\EventThread.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Thread\EventThread.h" />
+    <ClCompile Include=".\Thread\FrameThread.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Thread\FrameThread.h" />
+    <ClCompile Include=".\Thread\TickThread.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Thread\TickThread.h" />
+    <ClCompile Include="..\=ZipArchive\zlib\adler32.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\=ZipArchive\zlib\compress.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\=ZipArchive\zlib\crc32.c">
+      <ObjectFileName>$(IntDir)%(Filename)-f42a01d665e7.obj</ObjectFileName>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)\%(Filename)1.xdc</XMLDocumentationFileName>
+    </ClCompile>
+    <ClInclude Include="..\=ZipArchive\zlib\crc32.h" />
+    <ClCompile Include="..\=ZipArchive\zlib\deflate.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZipArchive\zlib\deflate.h" />
+    <ClCompile Include="..\=ZipArchive\zlib\infback.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\=ZipArchive\zlib\inffast.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZipArchive\zlib\inffast.h" />
+    <ClInclude Include="..\=ZipArchive\zlib\inffixed.h" />
+    <ClCompile Include="..\=ZipArchive\zlib\inflate.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZipArchive\zlib\inflate.h" />
+    <ClCompile Include="..\=ZipArchive\zlib\inftrees.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZipArchive\zlib\inftrees.h" />
+    <ClCompile Include="..\=ZipArchive\zlib\trees.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZipArchive\zlib\trees.h" />
+    <ClCompile Include="..\=ZipArchive\zlib\uncompr.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZipArchive\zlib\zconf.h" />
+    <ClInclude Include="..\=ZipArchive\zlib\zlib.h" />
+    <ClCompile Include="..\=ZipArchive\zlib\zutil.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZipArchive\zlib\zutil.h" />
+    <ClInclude Include="..\=ZLIB\crypt.h" />
+    <ClCompile Include="..\=ZLIB\ioapi.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZLIB\ioapi.h" />
+    <ClCompile Include="..\=ZLIB\iowin32.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZLIB\iowin32.h" />
+    <ClCompile Include="..\=ZLIB\mztools.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZLIB\mztools.h" />
+    <ClCompile Include="..\=ZLIB\unzip.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZLIB\unzip.h" />
+    <ClCompile Include="..\=ZLIB\zip.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="..\=ZLIB\zip.h" />
+    <ClInclude Include=".\Loading\LoadingDirect.h" />
+    <ClCompile Include=".\Loading\NSLoadingDirect.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Loading\NSLoadingDirect.h" />
+    <ClInclude Include=".\MsgPack\MinMsgPack.h" />
+    <ClCompile Include=".\SSE2\SSE2.cpp" />
+    <ClInclude Include=".\SSE2\SSE2.h" />
+    <ClCompile Include=".\SSE2\SSE2_m128_4.cpp" />
+    <ClInclude Include=".\SSE2\SSE2Define.h" />
+    <ClInclude Include=".\CoreCommon.h" />
+    <ClInclude Include=".\DebugInclude.h" />
+    <ClCompile Include=".\DebugSet.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\DebugSet.h" />
+    <ClCompile Include=".\gassert.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\gassert.h" />
+    <ClInclude Include=".\LibInclude.h" />
+    <None Include=".\ReadMe.txt" />
+    <ClCompile Include=".\SigmaCore.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\SigmaCore.h" />
+    <ClCompile Include=".\stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include=".\stdafx.h" />
+    <ClCompile Include=".\UnityBuildSigmaCore.cpp" />
+    <ClCompile Include=".\UnityBuildSigmaCoreCompress.cpp" />
+    <ClCompile Include=".\UnityBuildSigmaCoreEncrypt.cpp" />
+    <ClCompile Include=".\UnityBuildSigmaCoreFile.cpp" />
+    <ClCompile Include=".\UnityBuildSigmaCoreHash.cpp" />
+    <ClCompile Include=".\UnityBuildSigmaCoreJson.cpp" />
+    <ClCompile Include=".\UnityBuildSigmaCoreLog.cpp" />
+    <ClCompile Include=".\UnityBuildSigmaCoreString.cpp" />
+    <ClCompile Include=".\unityBuildSigmaCoreThread.cpp" />
+    <ClCompile Include=".\UnityBuildSigmaCoreUtil.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\XLib_lzo\XLib_lzo_2008_2026_x86.vcxproj">
+      <Project>{BDB82024-E788-40BB-B79A-5852032ED690}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\=CryptoPP\cryptlib_2008_2026_x86.vcxproj">
+      <Project>{591F45C0-560F-415B-AE74-D414E5F1CC46}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

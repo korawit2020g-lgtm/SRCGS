@@ -1,0 +1,257 @@
+{
+  "created_at": "2026-10-04T21:11:51.505461",
+  "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-211147-text-buffer-termination",
+  "files": [
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\SigmaCore\\File\\StringMemory.cpp",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-211147-text-buffer-termination\\sources\\SigmaCore\\File\\StringMemory.cpp",
+      "before_sha256": "7c90823a31654b60a811b29e5c630d0fec110a057e7f730200d5d189765c952d",
+      "after_sha256": "1b553da0670b31f7f00a1ee4d39e3710b922c4622798867eb21355408a2411c1"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\SigmaCore\\Compress\\ZipMan.cpp",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-211147-text-buffer-termination\\sources\\SigmaCore\\Compress\\ZipMan.cpp",
+      "before_sha256": "bc1054052ea4154b98c320796649a4362e14a5eb4cd2dc7034c12b0a53e77e10",
+      "after_sha256": "1d5cab4222391ae8af7341f83f66834142829e997c12c4606e143b12a42f7769"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\GUInterface\\RanXMLParser.cpp",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-211147-text-buffer-termination\\sources\\EngineLib\\GUInterface\\RanXMLParser.cpp",
+      "before_sha256": "a0dc69ba29fe7b081de5f197ffea6db988a479283e847607113781481f71f3a1",
+      "after_sha256": "81a900b899f2d83e225277d264c1e5e6df3fb53571750b3c1c1a907681e7811e"
+    }
+  ],
+  "client_executable_preimages": [
+    {
+      "path": "D:\\srcgs\\Client EP9\\AgentServer.exe",
+      "sha256": "dfa1f0179241c347d507f47e003d9584e339aa413e01763aa5a84edb3d0d9fd5"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\AuthServer.exe",
+      "sha256": "376d0fd681c2dda10b803e93cfa8d45167105175f3b13bf0efb1486fc80d25e4"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\CacheServer.exe",
+      "sha256": "5fab19e5d8659f3355f530458d654bb15c6be9f28a42a5f57d29c185be914d96"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\CharEdit.exe",
+      "sha256": "2953a6e0656b720282ee20beb3bf0a656b50b9ea78fa4d7bdbc143b84880dfbb"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\CommentTool.exe",
+      "sha256": "585d9a8def1cd490c9c2eab82c768938d4503d5fa0acb7aa4419ea000a4790ec"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\CompareTool.exe",
+      "sha256": "9106ccebee1f1b5caa57e3c105dde434799b7bde257a51f19f43e3f8a0af9f14"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\DataCheckTool.exe",
+      "sha256": "58aa4025eba44b19470b97a291a5d23477f18617de352ac07f822c08af5d379e"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\EffectTool.exe",
+      "sha256": "96f22fa5b0c7856146e4fd13516a66c9afd26f32fb506ddb321ddd74948f25fc"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Emulator.exe",
+      "sha256": "74af45d7197d56373b01f101a1cb4cd945e62c70cbeee065bd0c1676792a4f7e"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\FieldServer.exe",
+      "sha256": "4051bba39014aa462b16d3aa8f82bd2e230d0f7d5f1a3def61b69403e6555aba"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\FileSystem.exe",
+      "sha256": "64796dca6351e527ad0e06200d859149b34830f2132eb650b604abb94b689dd9"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Game.exe",
+      "sha256": "8b82ee437717f47e0b6833f74ec68369ea5902519918510e30711c33cabbcb99"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\GenItemTool.exe",
+      "sha256": "2f518c39b27b03bcec079471b509fb4ec0fd6d7bb0f793810465fc057ca0b998"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\GMCharEdit.exe",
+      "sha256": "13a1884bd06a36d40a1659feb5048ea779ef4740744372bd7eb77fe47c564510"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\HelpEdit.exe",
+      "sha256": "219ebf8cb85bc524e99aed48824a72853a946d9e1c23b559bf20997a4d5623da"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\ItemDataMergerTool.exe",
+      "sha256": "103938397f41e9c84103420fb7bf7f5650359244aaa0f7e206fdf38e7b64f17b"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\ItemEdit.exe",
+      "sha256": "023a9f0fa0b7aa819c192c436bbdfde4c750eb171e387c2b932f71bab90e06a9"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\launcher.exe",
+      "sha256": "8aad345ce6152878bc4920cae95fe65cf1fc3a2d816cecdf7998ccaf2ead81cf"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\launcher4d.exe",
+      "sha256": "8aad345ce6152878bc4920cae95fe65cf1fc3a2d816cecdf7998ccaf2ead81cf"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\LevelEdit.exe",
+      "sha256": "221eb36e5895c578c8ac9baac778af2187b10776ac81e5e42b13aa02f49ca880"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\LoginServer.exe",
+      "sha256": "fa03cf849c6f65fe84e5ce59d2d76d30ce6878d70866224bc8d71d0674fa89ba"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\MMPC.exe",
+      "sha256": "540edb77a16aba1e6d053b753c29726971cac97e0ddb839a4e95ac480605b089"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\MobNpcEdit.exe",
+      "sha256": "3b4aeff632756fd781e744e6a1605539488bfaa08b85c9428013313f0d9b5781"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\MoneyManager.exe",
+      "sha256": "5bb38daf0965c109ded0313aeb2ce54787e56e536614f68b554ff94aa0e8fc16"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\NpcAction.exe",
+      "sha256": "56e8b841bb4d673735bf7d28fea19198974e58acb25659f972fe69ca28095b90"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\PreDownloader.exe",
+      "sha256": "0cf17d34ea08a388efd43cbcfd7181c2f52212b0d8dd744c81967b043735987f"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\QuestEdit.exe",
+      "sha256": "93e1f7ef69c6f690567b87467fd9774cde769d9148f34570cded1c095cce1e7a"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RandomOptionEdit.exe",
+      "sha256": "8e2ca16ad7b757348c2238aff7de823785529314f20c9721cb2c435c6128250d"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RandomOptionTool.exe",
+      "sha256": "9756527091a9c2b84224a7108052860e98832469eb590575686a31fd1802952e"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanOnline.exe",
+      "sha256": "4b8fec1607bba9287a341f5515d5b860edb352dd01180fdd7504023583f3e37d"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanOnlineEd.exe",
+      "sha256": "9dbafb2b8e4225adc3708bfa990953559a2922dba09906abb58f05f9769d09b8"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanOnlineGS.exe",
+      "sha256": "4b8fec1607bba9287a341f5515d5b860edb352dd01180fdd7504023583f3e37d"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanOnlineInstaller.exe",
+      "sha256": "5d2c98d688f0442191f29bba6d126d3ef285f5ff78da2e84fe0d92e424b1bd24"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanOnlineInstallerD.exe",
+      "sha256": "106fbe3fba52c3be3ce5145200e2b357b4c26c0674b13bcbc4b85ab8b551181b"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanStatistics.exe",
+      "sha256": "0c8c46bab1cfefc2d80b7f495a11cbfd0f07b764c594e0d94603fb801bc037e3"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\REditor.exe",
+      "sha256": "78241f3fc7c2d60ed137ba134a5d9e3165ebe1f982f00163b33623385904ce33"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\ReportFiles.exe",
+      "sha256": "5e854fde5bdc9daba856e647ee4a6f2ac4980045bf1d6a5ecf35eb9eba2852d0"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\ServerManager.exe",
+      "sha256": "bdac21b8d7bf12ac78bdd3bedbd224136c2131c87b18ef1b0ec6819cb567e327"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SessionServer.exe",
+      "sha256": "0b814f9b324660d799decadfb050b10dd8c91e3fe5bd43402c0ed889761b9ff0"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SkillEdit.exe",
+      "sha256": "7ffa624814dcc40d7bcc3c0a226efd08434bb4d3cd475ec3899c1da145ffcce9"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SNSTool.exe",
+      "sha256": "2052519111832e137ee7dee104513a0f9c248efcfc8917b099923ed68cb5ef6e"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SoundSourceManager.exe",
+      "sha256": "f663656d186baf27566ff352200cc87dc0840a5530a172203a6601342a1dd2e0"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SpecialTool.exe",
+      "sha256": "7af56e34dacbf15b63182d9d0878a66d3106d4b441cc17ef97d413e7133337eb"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\StringEncrypt.exe",
+      "sha256": "5415163fd1bc997b0e81b66777538cec8b9cc55e8f53fac8f983a7fa13db67ec"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SymbolServer.exe",
+      "sha256": "b22d98c09b86c1eaabb1b168fc8621bfb92ec41f3f99f997f4d672ef17324120"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SymbolServerForLauncher.exe",
+      "sha256": "0be92b6e278bb02d1ddc7b876ac6893ec0a91ff7c36052aeaf10b8f41125bd95"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SymbolServerForTools.exe",
+      "sha256": "049ebd4ce219b28259b3acc5694b8014499541c5e23881160b39252fd7c6ab68"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\TextureTool.exe",
+      "sha256": "dcd2e4677f88419ad66fb9f32f0de0280f28baa4b00b7118164dce134197e3b0"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\VerMan.exe",
+      "sha256": "eed2bdab2c905769e5b1590b4ade45124b7265d7fd3dd5c76dd7139750ee4797"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\VerManD.exe",
+      "sha256": "4111e18375ebf946ee33bae857d596448f3ac17a55495807ad2949b141590d32"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\VersionMaker.exe",
+      "sha256": "3ba09fa72565ebc3ee10f1807f7b63b12e74f8c4ac719aa6a31909c71b9a3cb3"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\VersionManager.exe",
+      "sha256": "8661c632df4a59f42a4a0cf1f96344879d24ce1c897b7778293c77225057a423"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\WorldEdit.exe",
+      "sha256": "06158f37215a4369870991a79b1074fbab2b3e7c885cb97d9b5acabd06d9e03a"
+    }
+  ],
+  "data_files": [
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Glogic\\glogic.rcc",
+      "sha256": "12a1a07d96ac41a3627117e295bfc24a9d7605d31d6fd730f00fe95743aec63f"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Glogic\\Filter_Name.xml",
+      "sha256": "0d10584a66a7395a1ed3c2575abd502bccb6241161d4765d130d1c486525a376"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Glogic\\Filter_Chat.xml",
+      "sha256": "c7b1bb1f9ca97e54ccefa71f5bccd72142d3384f2b5ac571933d40cec6b63ade"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\country.luc",
+      "sha256": "892c04e3c965dff14376978721d1cfe4631d9b1fc4b1b0fc505efd77bc063c38"
+    }
+  ],
+  "baseline_probe": "Both valid XML files had allocation == payload length and no terminating byte."
+}

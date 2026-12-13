@@ -1,0 +1,114 @@
+{
+  "updated_at": "2026-10-04T20:31:08.148827",
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261004-203107-directx-x64-runtime",
+  "files": [
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AgentServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\AgentServer.exe",
+      "machine": "0x8664",
+      "before_sha256": "dfa1f0179241c347d507f47e003d9584e339aa413e01763aa5a84edb3d0d9fd5",
+      "sha256": "dfa1f0179241c347d507f47e003d9584e339aa413e01763aa5a84edb3d0d9fd5"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FieldServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\FieldServer.exe",
+      "machine": "0x8664",
+      "before_sha256": "4051bba39014aa462b16d3aa8f82bd2e230d0f7d5f1a3def61b69403e6555aba",
+      "sha256": "4051bba39014aa462b16d3aa8f82bd2e230d0f7d5f1a3def61b69403e6555aba"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LoginServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\LoginServer.exe",
+      "machine": "0x8664",
+      "before_sha256": "fa03cf849c6f65fe84e5ce59d2d76d30ce6878d70866224bc8d71d0674fa89ba",
+      "sha256": "fa03cf849c6f65fe84e5ce59d2d76d30ce6878d70866224bc8d71d0674fa89ba"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SessionServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SessionServer.exe",
+      "machine": "0x8664",
+      "before_sha256": "0b814f9b324660d799decadfb050b10dd8c91e3fe5bd43402c0ed889761b9ff0",
+      "sha256": "0b814f9b324660d799decadfb050b10dd8c91e3fe5bd43402c0ed889761b9ff0"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Game.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Game.exe",
+      "machine": "0x8664",
+      "before_sha256": "8b82ee437717f47e0b6833f74ec68369ea5902519918510e30711c33cabbcb99",
+      "sha256": "8b82ee437717f47e0b6833f74ec68369ea5902519918510e30711c33cabbcb99"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Emulator.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Emulator.exe",
+      "machine": "0x8664",
+      "before_sha256": "c88d361e85623b7b300df6c6db1bdf5542329220d285bd6acb7573f9e3f410b6",
+      "sha256": "74af45d7197d56373b01f101a1cb4cd945e62c70cbeee065bd0c1676792a4f7e"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\D3DCompiler_43.dll",
+      "destination": "D:\\srcgs\\Client EP9\\D3DCompiler_43.dll",
+      "machine": "0x8664",
+      "before_sha256": "ffedb064adc25328b24dcf145b04045a867a5574c931516d7845babf2a08937f",
+      "sha256": "ffedb064adc25328b24dcf145b04045a867a5574c931516d7845babf2a08937f"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\tbbmalloc_proxy.dll",
+      "destination": "D:\\srcgs\\Client EP9\\tbbmalloc_proxy.dll",
+      "machine": "0x8664",
+      "before_sha256": "3f41d563ff8ac849268f7b5c2add3ce1e64cbf20878b848aca14694cd52f1fc5",
+      "sha256": "3f41d563ff8ac849268f7b5c2add3ce1e64cbf20878b848aca14694cd52f1fc5"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\tbb.dll",
+      "destination": "D:\\srcgs\\Client EP9\\tbb.dll",
+      "machine": "0x8664",
+      "before_sha256": "f90cc9b0849c7857bb204f2f0731d1975f03306fcf12b0c33f8775afbb3fd715",
+      "sha256": "f90cc9b0849c7857bb204f2f0731d1975f03306fcf12b0c33f8775afbb3fd715"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VCRUNTIME140.dll",
+      "destination": "D:\\srcgs\\Client EP9\\VCRUNTIME140.dll",
+      "machine": "0x8664",
+      "before_sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\d3dx9_43.dll",
+      "destination": "D:\\srcgs\\Client EP9\\d3dx9_43.dll",
+      "machine": "0x8664",
+      "before_sha256": "36b84dfa0ef9d3ff3549a7ad54d2a8032bd22c879219ee1a959137c4ef8786c4",
+      "sha256": "36b84dfa0ef9d3ff3549a7ad54d2a8032bd22c879219ee1a959137c4ef8786c4"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PhysX3_x64.dll",
+      "destination": "D:\\srcgs\\Client EP9\\PhysX3_x64.dll",
+      "machine": "0x8664",
+      "before_sha256": "0232a7cf2cd80061905a43e25bcd94c89a69ab24a48c1edf962ee0b5d42a1cb4",
+      "sha256": "0232a7cf2cd80061905a43e25bcd94c89a69ab24a48c1edf962ee0b5d42a1cb4"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PhysX3Common_x64.dll",
+      "destination": "D:\\srcgs\\Client EP9\\PhysX3Common_x64.dll",
+      "machine": "0x8664",
+      "before_sha256": "ca7990265d7fb679a4604f108676e979c688ba1558d31c0dbfe0188a6b4c90b6",
+      "sha256": "ca7990265d7fb679a4604f108676e979c688ba1558d31c0dbfe0188a6b4c90b6"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PhysX3Cooking_x64.dll",
+      "destination": "D:\\srcgs\\Client EP9\\PhysX3Cooking_x64.dll",
+      "machine": "0x8664",
+      "before_sha256": "4478b2511a0b248969a9f255bef06d928f602cbebaa4f0e9320af687c9657f49",
+      "sha256": "4478b2511a0b248969a9f255bef06d928f602cbebaa4f0e9320af687c9657f49"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\BugTrap-x64.dll",
+      "destination": "D:\\srcgs\\Client EP9\\BugTrap-x64.dll",
+      "machine": "0x8664",
+      "before_sha256": "88be2de5d6b85d65cc1c6f8f525299699932b69812a947bf23ae104ffad84d54",
+      "sha256": "88be2de5d6b85d65cc1c6f8f525299699932b69812a947bf23ae104ffad84d54"
+    }
+  ],
+  "unrecognized_executable_copies_left_unchanged": [],
+  "runtime_executed": false,
+  "legacy_d3dx9_26_preserved": true
+}

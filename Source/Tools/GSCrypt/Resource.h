@@ -1,0 +1,23 @@
+#pragma once
+#define IDD_RCC 101
+#define IDD_FILECRYPT 102
+#define IDD_FOLDER_PATH 103
+#define IDC_FOLDER_PATH 1018
+#define IDC_BROWSE_PATH 1019
+#define IDC_LOG 1001
+#define IDC_INPUT 1002
+#define IDC_OUTPUT 1003
+#define IDC_PICK_INPUT 1004
+#define IDC_PICK_OUTPUT 1005
+#define IDC_ENCRYPT 1006
+#define IDC_DECRYPT 1007
+#define IDC_MODE 1008
+#define IDC_KIND 1009
+#define IDC_SWAP 1010
+#define IDC_COPY 1011
+#define IDC_PACK 1012
+#define IDC_NOTE 1013
+#define IDC_ENCODE 1014
+#define IDC_BYPASS 1015
+#define IDC_INPLACE 1016
+#define IDC_CONVERT 1017

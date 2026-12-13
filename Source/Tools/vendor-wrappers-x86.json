@@ -1,0 +1,20 @@
+[
+  {
+    "sdk": "D:\\srcgs\\SourceGS64bit\\Source\\=Library\\AHClientInterface.lib",
+    "sdk_sha256": "eeb4b2092ad44e3acf4142cd26977f7018754b4894c7bb5550c0d2cb75ebf1dd",
+    "module": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\GS_Apex90.dll",
+    "module_sha256": "0b8671855a560850d019a48eff0794d912f3605c9f86fcacd77d1803ea784572",
+    "machine": "0x14c",
+    "api_forwarded_unchanged": true,
+    "runtime_verified": false
+  },
+  {
+    "sdk": "D:\\srcgs\\SourceGS64bit\\Source\\=VTC\\release\\vt_launcher_mtdll_130719.lib",
+    "sdk_sha256": "f3d1fdba1b78080768571cf2fb23d3ad928962be981e66094b9ca9649ef10450",
+    "module": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\GS_VTC90.dll",
+    "module_sha256": "4e56c5e92bb2147a31d53c6f95959775c620a5af0aca0b66233ffa41a525246d",
+    "machine": "0x14c",
+    "api_forwarded_unchanged": true,
+    "runtime_verified": false
+  }
+]

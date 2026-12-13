@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-10-04T21:45:05.334199",
+  "executables": {
+    "SpecialTool.exe": {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SpecialTool.exe",
+      "sha256": "0612d5ba90a98f536576d34b9ea553e71beeaab436ce0ebaf5862d1663c14753",
+      "dll": "dbghelp.dll",
+      "resolved_system_path": "C:\\Windows\\System32\\dbghelp.dll",
+      "system_dll_sha256": "6357f697069e90b475f78520f235aae782da79d32a0e70c733168082cb933c25",
+      "compiled_delay_hook_verified": true
+    },
+    "TextureTool.exe": {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\TextureTool.exe",
+      "sha256": "a64d9357602160dc597b07afbd2e6aaad6ccb540f8f0401aca84403ea377199c",
+      "dll": "dbghelp.dll",
+      "resolved_system_path": "C:\\Windows\\System32\\dbghelp.dll",
+      "system_dll_sha256": "6357f697069e90b475f78520f235aae782da79d32a0e70c733168082cb933c25",
+      "compiled_delay_hook_verified": true
+    },
+    "SymbolServer.exe": {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServer.exe",
+      "sha256": "b22d98c09b86c1eaabb1b168fc8621bfb92ec41f3f99f997f4d672ef17324120",
+      "dll": "dbghelp.dll",
+      "resolved_system_path": "C:\\Windows\\System32\\dbghelp.dll",
+      "system_dll_sha256": "6357f697069e90b475f78520f235aae782da79d32a0e70c733168082cb933c25",
+      "compiled_delay_hook_verified": true
+    }
+  },
+  "applications_executed": false
+}

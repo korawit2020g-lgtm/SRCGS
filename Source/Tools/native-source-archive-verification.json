@@ -1,0 +1,16 @@
+[
+  {
+    "package": "jsoncpp-0.5.0",
+    "origin": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\source-origin.json",
+    "archive": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-svn-release-0.5.0.zip",
+    "archive_sha256": "2d920cda0cd44c43b513854c60a0c04928b5ed0dbb035a5f9909f7c33db1664f",
+    "archive_hash_matches": true
+  },
+  {
+    "package": "openssl-1.0.2j",
+    "origin": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\openssl-1.0.2j\\source-origin.json",
+    "archive": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\openssl-OpenSSL_1_0_2j.zip",
+    "archive_sha256": "83e89e5d3e5d95a6aed29dc3ac57c75c1a6b77d4a4e7e2d5bdaf01ace468fa82",
+    "archive_hash_matches": true
+  }
+]

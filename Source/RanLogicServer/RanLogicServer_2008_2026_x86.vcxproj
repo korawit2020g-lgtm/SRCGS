@@ -1,0 +1,1484 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{2275C7BE-4A8E-4999-B1D9-63D858997C2F}</ProjectGuid>
+    <ProjectName>RanLogicServer</ProjectName>
+    <RootNamespace>RanLogicServer</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <VCToolsVersion>14.50.35717</VCToolsVersion>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <SolutionDir Condition="'$(SolutionDir)'=='' Or '$(SolutionDir)'=='*Undefined*'">D:\srcgs\SourceGS64bit\Source\</SolutionDir>
+    <IntDir>$(SolutionDir)_Obj\x86\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetExt>.lib</TargetExt>
+    <OutDir>$(SolutionDir)_Lib\x86\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>MinSpace</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)../RanThirdParty/OpenSSL";"$(SolutionDir)=DX_Include";"$(SolutionDir)=TBB\include";"$(SolutionDir)=Squirrel/include";"$(SolutionDir)=Squirrel/squirrel";"$(SolutionDir)SNSLib";"$(ProjectDir)";"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>CURL_STATICLIB;TIXML_USE_TICPP;HAVE_CURL;_USE_TBB;TBB_USE_DEBUG=0;_USE_AUTH;_NP30;NDEBUG;_LIB;_CRT_SECURE_NO_WARNINGS;BOOST_TYPEOF_SILENT;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <AdditionalOptions>/MP %(AdditionalOptions)</AdditionalOptions>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <OmitFramePointers>false</OmitFramePointers>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <StringPooling>true</StringPooling>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <OpenMPSupport>true</OpenMPSupport>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <AdditionalIncludeDirectories>$(SolutionDir)..\RanThirdParty\NativeSources\openssl-1.0.2j-x86\inc32;$(SolutionDir)..\RanThirdParty\NativeSources\openssl-1.0.2j-x86\inc32\openssl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <AdditionalDependencies>"$(SolutionDir)_Lib\x86\$(Configuration)\libpng14_native.lib";"$(SolutionDir)=nProtect/ggsrv30lib_x86_MD.lib";%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX86</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x86\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x86\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x86\$(Configuration)\$(TargetName).lib</ImportLibrary>
+      <IgnoreSpecificDefaultLibraries>PhysX3Extensions.lib;PhysXProfileSDK.lib;../../RanThirdParty/PhysX_3_2/Lib/win32/PhysX3Extensions.lib;../../RanThirdParty/PhysX_3_2/Lib/win32/PhysXProfileSDK.lib;ToolkitPro1502vc90DS.lib;libjpeg.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+    </Link>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>Win32</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Lib>
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include=".\AgentServer\AgentClientMan.cpp" />
+    <ClInclude Include=".\AgentServer\AgentClientMan.h" />
+    <ClCompile Include=".\AgentServer\GLAgentServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\AgentServer\GLAgentServer.h" />
+    <ClCompile Include=".\AgentServer\GLAgentServerCaptureTheField.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\AgentServer\GLAgentServerChar.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerChat.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerClub.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\AgentServer\GLAgentServerClubAlliance.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerClubDeathMatch.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\AgentServer\GLAgentServerCountry.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\AgentServer\GLAgentServerFriend.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerGuidance.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\AgentServer\GLAgentServerInstance.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerLottoSystem.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerMap.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\AgentServer\GLAgentServerNotify.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerParty.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\AgentServer\GLAgentServerPointShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\AgentServer\GLAgentServerPrivateMarket.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerProduct.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerPVE.cpp" />
+    <ClCompile Include=".\AgentServer\GLAgentServerWorldBattle.cpp" />
+    <ClCompile Include=".\AgentServer\UnityBuildRanLogicServerAgentServer.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-50fb2e9f4a24.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include=".\AgentServer\StateFieldServer\StateFieldServer.cpp" />
+    <ClInclude Include=".\AgentServer\StateFieldServer\StateFieldServer.h" />
+    <ClInclude Include=".\AgentServer\StateFieldServer\StateFieldServerDefine.h" />
+    <ClCompile Include=".\AutoLevel\GLAutoLevel.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\AutoLevel\GLAutoLevel.h" />
+    <ClCompile Include=".\AutoLevel\GLAutoLevelMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\AutoLevel\GLAutoLevelMan.h" />
+    <ClCompile Include=".\AutoLevel\UnityBuildRanLogicServerAutoLevel.cpp" />
+    <ClCompile Include=".\ClubDeathMatch\GLClubDeathMatch.cpp" />
+    <ClInclude Include=".\ClubDeathMatch\GLClubDeathMatch.h" />
+    <ClCompile Include=".\Crow\GLCrow.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Crow\GLCrow.h" />
+    <ClCompile Include=".\Crow\GLCrowGenerateReward.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Crow\GLCrowReAction.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Crow\GLCrowSkill.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Crow\GLCrowSkillTarget.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Crow\GLMobScheduleManServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Crow\GLMobScheduleManServer.h" />
+    <ClInclude Include=".\Crow\ICrowCompField.h" />
+    <ClCompile Include=".\Crow\UnityBuildRanLogicServerCrow.cpp" />
+    <ClCompile Include=".\Event\GLEventProc.cpp" />
+    <ClInclude Include=".\Event\GLEventProc.h" />
+    <ClCompile Include=".\Event\EventAgent\EventAgent.cpp" />
+    <ClInclude Include=".\Event\EventAgent\EventAgent.h" />
+    <ClInclude Include=".\Event\EventAgent\EventAgent.hpp" />
+    <ClInclude Include=".\Event\EventAgent\EventAgentDefine.h" />
+    <ClCompile Include=".\Event\EventAgent\EventAgentMessageProcedure.cpp" />
+    <ClCompile Include=".\Event\EventAgent\List\EventAgentItem.cpp" />
+    <ClInclude Include=".\Event\EventAgent\List\EventAgentItem.h" />
+    <ClInclude Include=".\Event\EventAgent\List\EventAgentItem.hpp" />
+    <ClInclude Include=".\Event\EventAgent\List\EventAgentItemDefine.h" />
+    <ClCompile Include=".\Event\EventField\EventField.cpp" />
+    <ClInclude Include=".\Event\EventField\EventField.h" />
+    <ClInclude Include=".\Event\EventField\EventField.hpp" />
+    <ClInclude Include=".\Event\EventField\EventFieldDefine.h" />
+    <ClCompile Include=".\Event\EventField\EventFieldMessageProcedure.cpp" />
+    <ClCompile Include=".\FieldServer\CharManField.cpp" />
+    <ClInclude Include=".\FieldServer\CharManField.h" />
+    <ClCompile Include=".\FieldServer\GLGaeaServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\FieldServer\GLGaeaServer.h" />
+    <ClCompile Include=".\FieldServer\GLGaeaServerActivity.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerCaptureTheField.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerChat.cpp" />
+    <ClCompile Include=".\FieldServer\GLGaeaServerClub.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerClubDeathMatch.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerCountry.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerFriend.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerGuidance.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerInstantMap.cpp" />
+    <ClCompile Include=".\FieldServer\GLGaeaServerInven.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerItemRepair.cpp" />
+    <ClCompile Include=".\FieldServer\GLGaeaServerLottoSystem.cpp" />
+    <ClCompile Include=".\FieldServer\GLGaeaServerMap.cpp" />
+    <ClCompile Include=".\FieldServer\GLGaeaServerMiniGame.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerMsgInstance.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerParty.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerPet.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerPointShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerPost.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerPrivateMarket.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerProduct.cpp" />
+    <ClCompile Include=".\FieldServer\GLGaeaServerPVE.cpp" />
+    <ClCompile Include=".\FieldServer\GLGaeaServerQuest.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerSchoolFreePk.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerSend.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerSkill.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerStorage.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerSummon.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerVehicle.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FieldServer\UnityBuildRanLogicServerFieldServer.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-80c9315d6279.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include=".\Guidance\GLGuidance.cpp" />
+    <ClInclude Include=".\Guidance\GLGuidance.h" />
+    <ClCompile Include=".\Guidance\GuidanceAgent.cpp" />
+    <ClInclude Include=".\Guidance\GuidanceAgent.h" />
+    <ClCompile Include=".\Guidance\GuidanceField.cpp" />
+    <ClInclude Include=".\Guidance\GuidanceField.h" />
+    <ClCompile Include=".\Land\GLAGLandMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Land\GLAGLandMan.h" />
+    <ClCompile Include=".\Land\GLLandMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Land\GLLandMan.h" />
+    <ClInclude Include=".\Land\GLLandMan.hpp" />
+    <ClCompile Include=".\Land\GLLandManager.cpp">
+      </ClCompile>
+    <ClCompile Include=".\Land\GLLandManInstantMap.cpp" />
+    <ClCompile Include=".\Land\GLLandManSet.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Land\GLLandPool.cpp">
+      </ClCompile>
+    <ClCompile Include=".\Land\GLMapListServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Land\GLMapListServer.h" />
+    <ClCompile Include=".\Land\UnityBuildRanLogicServerLand.cpp" />
+    <ClCompile Include=".\Land\Faction\FactionManagerField.cpp" />
+    <ClInclude Include=".\Land\Faction\FactionManagerField.h" />
+    <ClInclude Include=".\Land\Faction\FactionManagerFieldDefine.h" />
+    <ClCompile Include=".\Material\GLMaterial.cpp" />
+    <ClInclude Include=".\Material\GLMaterial.h" />
+    <ClCompile Include=".\PK\GLFreePK.cpp" />
+    <ClInclude Include=".\PK\GLFreePK.h" />
+    <ClCompile Include=".\PK\GLSchoolFreePK.cpp" />
+    <ClInclude Include=".\PK\GLSchoolFreePK.h" />
+    <ClCompile Include=".\Pet\GLPetField.cpp" />
+    <ClInclude Include=".\Pet\GLPetField.h" />
+    <ClCompile Include=".\Pet\GLPetFieldMsg.cpp" />
+    <ClCompile Include=".\Period\GLAGPeriod.cpp" />
+    <ClInclude Include=".\Period\GLAGPeriod.h" />
+    <ClInclude Include=".\Party\FunctionChecker.h" />
+    <ClCompile Include=".\Party\GLPartyAgent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Party\GLPartyAgent.h" />
+    <ClCompile Include=".\Party\GLPartyField.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Party\GLPartyField.h" />
+    <ClCompile Include=".\Party\GLPartyManagerAgent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Party\GLPartyManagerAgent.h" />
+    <ClCompile Include=".\Party\GLPartyManagerField.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Party\GLPartyManagerField.h" />
+    <ClCompile Include=".\Party\GLPartyNotifier.cpp" />
+    <ClInclude Include=".\Party\GLPartyNotifier.h" />
+    <ClCompile Include=".\Party\GLPartyTenderManagerField.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Party\GLPartyTenderManagerField.h" />
+    <ClCompile Include=".\Party\UnityBuildRanLogicServerParty.cpp" />
+    <ClCompile Include=".\Party\MessageProcedure\MessageProcedureField.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Summon\CSummonCompField.cpp" />
+    <ClInclude Include=".\Summon\CSummonCompField.h" />
+    <ClCompile Include=".\Summon\GLSummonControl.cpp" />
+    <ClCompile Include=".\Summon\GLSummonField.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Summon\GLSummonField.h" />
+    <ClCompile Include=".\Summon\GLSummonFieldMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Summon\GLSummonSkill.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Summon\GLSummonSkillTarget.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Summon\UnityBuildRanLogicServerSummon.cpp" />
+    <ClCompile Include=".\Client\NetAgentClientMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Client\NetAgentClientMan.h" />
+    <ClCompile Include=".\Client\NetAgentClientManNProtect.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Client\NetAuthClientMan.cpp" />
+    <ClInclude Include=".\Client\NetAuthClientMan.h" />
+    <ClCompile Include=".\Client\NetClientManager.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Client\NetClientManager.h" />
+    <ClCompile Include=".\Client\NetFieldClientMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Client\NetFieldClientMan.h" />
+    <ClCompile Include=".\Client\NetInstanceClientMan.cpp" />
+    <ClInclude Include=".\Client\NetInstanceClientMan.h" />
+    <ClCompile Include=".\Client\NetLoginClientMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Client\NetLoginClientMan.h" />
+    <ClCompile Include=".\Client\NetMatchClientMan.cpp" />
+    <ClInclude Include=".\Client\NetMatchClientMan.h" />
+    <ClInclude Include=".\Client\NetServerDefine.h" />
+    <ClCompile Include=".\Client\NetSessionClientMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Client\NetSessionClientMan.h" />
+    <ClCompile Include=".\Client\NetUser.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Client\NetUser.h" />
+    <ClCompile Include=".\Client\NetUserAes.cpp">
+      </ClCompile>
+    <ClCompile Include=".\Client\NetUserNProtect.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Client\UnityBuildRanLogicServerClient.cpp" />
+    <ClInclude Include=".\Database\DbDefine.h" />
+    <ClInclude Include=".\Database\DbDefineLog.h" />
+    <ClCompile Include=".\Database\DbManager.cpp" />
+    <ClInclude Include=".\Database\DbManager.h" />
+    <ClCompile Include=".\Database\EmulDbMan.cpp" />
+    <ClInclude Include=".\Database\EmulDbMan.h" />
+    <ClCompile Include=".\Database\DBAction\DbAction.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbAction.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionAuth.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionAuth.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGame.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGame.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameActivity.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGameActivity.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameAttendance.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGameAttendance.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameBetting.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGameBetting.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameClub.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGameClub.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameClubLog.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionGameClubLog.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameCompetition.cpp">
+      </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGameCompetition.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameConsignmentSale.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionGameConsignmentSale.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameCountry.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionGameCountry.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameFriend.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionGameFriend.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameItem.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionGameItem.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameLottoSystem.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGameLottoSystem.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameNotify.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionGameNotify.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGamePet.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGamePet.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGamePointShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGamePointShop.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGamePost.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGamePost.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameProduct.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionGameProduct.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameProvideRewardSystem.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionGameProvideRewardSystem.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameSNS.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGameSNS.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameTexasHoldem.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionGameTexasHoldem.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionGameVehicle.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionGameVehicle.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionItemPeriodEx.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionItemPeriodEx.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionLog.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionLog.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionLogInstantDungeon.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionLogInstantDungeon.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionMacro.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionMacro.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionMatchingSystem.cpp" />
+    <ClInclude Include=".\Database\DBAction\DbActionMatchingSystem.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionShop.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionUser.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbActionUser.h" />
+    <ClCompile Include=".\Database\DBAction\DbActionUserWorldBattle.cpp" />
+    <ClCompile Include=".\Database\DBAction\DbExecuter.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\DBAction\DbExecuter.h" />
+    <ClCompile Include=".\Database\DBAction\UnityBuildRanLogicServerDatabaseDbAction.cpp" />
+    <ClCompile Include=".\Database\ODBC\OdbcStmt.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\ODBC\OdbcStmt.h" />
+    <ClCompile Include=".\Database\ODBC\s_COdbcActivity.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcAttendance.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcEnv.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\ODBC\s_COdbcEnv.h" />
+    <ClCompile Include=".\Database\ODBC\s_COdbcGame.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameChaCreate.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameChaDelete.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameChaGet.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameChaHair.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameChaRename.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameChaSave.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameClub.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameFriend.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameInven.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGamePet.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameProduct.cpp" />
+    <ClCompile Include=".\Database\ODBC\s_COdbcGameSNS.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcLog.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcLogEvent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcLogItem.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcManager.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\ODBC\s_COdbcManager.h" />
+    <ClCompile Include=".\Database\ODBC\s_COdbcShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcSMS.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcSupervisor.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\ODBC\s_COdbcSupervisor.h" />
+    <ClCompile Include=".\Database\ODBC\s_COdbcUser.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcUserCheck.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_COdbcUserGetUserInfo.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_OdbcGamePost.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\s_OdbcGameVehicle.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ODBC\UnityBuildRanLogicServerDatabaseOdbc.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoExt.cpp" />
+    <ClInclude Include=".\Database\ADO\AdoExt.h" />
+    <ClCompile Include=".\Database\ADO\AdoManager.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Database\ADO\AdoManager.h" />
+    <ClCompile Include=".\Database\ADO\AdoManagerActivity.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerAttendance.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerAuth.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerCompetition.cpp">
+      </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerGame.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerGameBetting.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerGameCharLoad.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerGameCharSave.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerGameClub.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerGameConsignmentSale.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerGameCountry.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerGameFriend.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerGameItem.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerGameNotify.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerGamePet.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerGamePointShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerGamePost.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerGameProduct.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerGameProvideReward.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerGameVehicle.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerLog.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerLogInspectionReward.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerLogInstantDungeon.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerLogMatchingSystem.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerLottoSystem.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerSns.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\AdoManagerTexasHoldem.cpp" />
+    <ClCompile Include=".\Database\ADO\AdoManagerUser.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Database\ADO\UnityBuildRanLogicServerDatabaseAdo.cpp" />
+    <ClCompile Include=".\Server\NetServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\NetServer.h" />
+    <ClCompile Include=".\Server\NetServerHelper.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\NetServerHelper.h" />
+    <ClCompile Include=".\Server\ServerCfg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\ServerCfg.h" />
+    <ClInclude Include=".\Server\ServerConfigDefine.h" />
+    <ClCompile Include=".\Server\ServerConfigHelper.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\ServerConfigHelper.h" />
+    <ClCompile Include=".\Server\ServerConfigXml.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\ServerConfigXml.h" />
+    <ClCompile Include=".\Server\UnityBuildRanLogicServerServer.cpp" />
+    <ClCompile Include=".\Server\AgentServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\AgentServer.h" />
+    <ClCompile Include=".\Server\AgentServerAgent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerApex.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\AgentServerApex.h" />
+    <ClCompile Include=".\Server\AgentServerCache.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerChannel.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerClub.cpp" />
+    <ClCompile Include=".\Server\AgentServerConfigXml.cpp" />
+    <ClInclude Include=".\Server\AgentServerConfigXml.h" />
+    <ClCompile Include=".\Server\AgentServerIO.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerLoginWorldBattle.cpp" />
+    <ClCompile Include=".\Server\AgentServerMatch.cpp" />
+    <ClCompile Include=".\Server\AgentServerMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerMsgActivity.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerMsgAttendance.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerMsgCharacterDelete.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerMsgChat.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerMsgEx.cpp" />
+    <ClCompile Include=".\Server\AgentServerMsgGameJoin.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerMsgLogin.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerMsgNPROTECT.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerMsgPost.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerMsgSns.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerPointShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerPrivateMarket.cpp" />
+    <ClCompile Include=".\Server\AgentServerSession.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\AgentServerThread.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\UnityBuildRanLogicServerAgentServer.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-ea843dd567f9.obj</ObjectFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)\%(Filename)1.xdc</XMLDocumentationFileName>
+    </ClCompile>
+    <ClCompile Include=".\Server\UnityBuildRanLogicServerAgentServer2.cpp" />
+    <ClCompile Include=".\Server\FieldServerAgent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\FieldServerCache.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\FieldServerChar.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\FieldServerClub.cpp" />
+    <ClCompile Include=".\Server\FieldServerConfigXml.cpp" />
+    <ClInclude Include=".\Server\FieldServerConfigXml.h" />
+    <ClCompile Include=".\Server\FieldServerIo.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\FieldServerMsgEx.cpp" />
+    <ClCompile Include=".\Server\FieldServerPointShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\FieldServerPrivateMarket.cpp" />
+    <ClCompile Include=".\Server\s_CFieldServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\s_CFieldServer.h" />
+    <ClCompile Include=".\Server\s_CFieldServerMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\s_CFieldServerMsgNPROTECT.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\s_CFieldServerSession.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\s_CFieldServerThread.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\UnityBuildRanLogicServerFieldServer.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)-c5071676bcef.obj</ObjectFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)\%(Filename)1.xdc</XMLDocumentationFileName>
+    </ClCompile>
+    <ClCompile Include=".\Server\LoginServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\LoginServer.h" />
+    <ClCompile Include=".\Server\LoginServerConfigXml.cpp" />
+    <ClInclude Include=".\Server\LoginServerConfigXml.h" />
+    <ClCompile Include=".\Server\LoginServerIO.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\LoginServerMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\LoginServerMsgEx.cpp" />
+    <ClCompile Include=".\Server\LoginServerSession.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\UnityBuildRanLogicServerLoginServer.cpp" />
+    <ClCompile Include=".\Server\SessionServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\SessionServer.h" />
+    <ClCompile Include=".\Server\SessionServerAuth.cpp" />
+    <ClCompile Include=".\Server\SessionServerConfigXml.cpp" />
+    <ClInclude Include=".\Server\SessionServerConfigXml.h" />
+    <ClCompile Include=".\Server\SessionServerIO.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\SessionServerMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\SessionServerMsgEx.cpp" />
+    <ClCompile Include=".\Server\SessionServerPointShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\SessionServerThread.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\UnityBuildRanLogicServerSessionServer.cpp" />
+    <ClCompile Include=".\Server\CacheServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\CacheServer.h" />
+    <ClCompile Include=".\Server\CacheServerClub.cpp" />
+    <ClCompile Include=".\Server\CacheServerConfig.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\CacheServerConfig.h" />
+    <ClCompile Include=".\Server\CacheServerConfigXml.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\CacheServerConfigXml.h" />
+    <ClCompile Include=".\Server\CacheServerConsignmentSale.cpp" />
+    <ClCompile Include=".\Server\CacheServerEx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\CacheServerInspectionReward.cpp" />
+    <ClCompile Include=".\Server\CacheServerIO.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\CacheServerIO.h" />
+    <ClCompile Include=".\Server\CacheServerMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\CacheServerMsgEx.cpp" />
+    <ClCompile Include=".\Server\CacheServerMsgGame.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\CacheServerMsgGamePost.cpp" />
+    <ClCompile Include=".\Server\CacheServerMsgLog.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\CacheServerPointShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Server\CacheServerPrivateMarket.cpp" />
+    <ClCompile Include=".\Server\NetCacheClientMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Server\NetCacheClientMan.h" />
+    <ClCompile Include=".\Server\UnityBuildRanLogicServerCacheServer.cpp" />
+    <ClCompile Include=".\Server\MatchServer.cpp" />
+    <ClInclude Include=".\Server\MatchServer.h" />
+    <ClCompile Include=".\Server\MatchServerConfigXml.cpp" />
+    <ClInclude Include=".\Server\MatchServerConfigXml.h" />
+    <ClCompile Include=".\Server\MatchServerEx.cpp" />
+    <ClCompile Include=".\Server\MatchServerMsg.cpp" />
+    <ClCompile Include=".\Server\InstanceServer.cpp" />
+    <ClInclude Include=".\Server\InstanceServer.h" />
+    <ClCompile Include=".\Server\InstanceServerConfigXml.cpp" />
+    <ClInclude Include=".\Server\InstanceServerConfigXml.h" />
+    <ClCompile Include=".\Server\InstanceServerEx.cpp" />
+    <ClCompile Include=".\Server\InstanceServerMsg.cpp" />
+    <ClCompile Include=".\Server\InstanceServerThread.cpp" />
+    <ClCompile Include=".\Server\AuthServer.cpp" />
+    <ClInclude Include=".\Server\AuthServer.h" />
+    <ClCompile Include=".\Server\AuthServerConfigXml.cpp" />
+    <ClInclude Include=".\Server\AuthServerConfigXml.h" />
+    <ClCompile Include=".\Server\AuthServerIO.cpp" />
+    <ClCompile Include=".\Server\AuthServerMsg.cpp" />
+    <ClCompile Include=".\Server\AuthServerMsgEx.cpp" />
+    <ClCompile Include=".\Server\AuthServerThread.cpp" />
+    <ClCompile Include=".\AroundSlot\GLARoundSlot.cpp" />
+    <ClInclude Include=".\AroundSlot\GLARoundSlot.h" />
+    <ClCompile Include=".\Club\ClubLogMan.cpp" />
+    <ClInclude Include=".\Club\ClubLogMan.h" />
+    <ClCompile Include=".\Club\GLClubAgent.cpp" />
+    <ClInclude Include=".\Club\GLClubAgent.h" />
+    <ClCompile Include=".\Club\GLClubField.cpp" />
+    <ClInclude Include=".\Club\GLClubField.h" />
+    <ClCompile Include=".\Club\GLClubMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Club\GLClubMan.h" />
+    <ClCompile Include=".\Club\GLClubManAgent.cpp" />
+    <ClInclude Include=".\Club\GLClubManAgent.h" />
+    <ClCompile Include=".\Club\GLClubManField.cpp" />
+    <ClInclude Include=".\Club\GLClubManField.h" />
+    <ClCompile Include=".\Club\GLClubServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Club\GLClubServer.h" />
+    <ClCompile Include=".\Club\UnityBuildRanLogicServerClub.cpp" />
+    <ClCompile Include=".\Club\WorldBattleClubCountry.cpp" />
+    <ClInclude Include=".\Club\WorldBattleClubCountry.h" />
+    <ClCompile Include=".\Util\GLItemCheck.cpp" />
+    <ClInclude Include=".\Util\GLItemCheck.h" />
+    <ClCompile Include=".\Util\GLItemLimit.cpp" />
+    <ClInclude Include=".\Util\GLItemLimit.h" />
+    <ClCompile Include=".\Util\GLogicExServer.cpp" />
+    <ClInclude Include=".\Util\GLogicExServer.h" />
+    <ClCompile Include=".\Util\GLUserLockerLockMgr.cpp" />
+    <ClInclude Include=".\Util\GLUserLockerLockMgr.h" />
+    <ClCompile Include=".\Util\IpAddressChecker.cpp" />
+    <ClInclude Include=".\Util\IpAddressChecker.h" />
+    <ClInclude Include=".\Util\StlFuncServer.h" />
+    <ClCompile Include=".\Util\TxtToLogDbInserter.cpp" />
+    <ClInclude Include=".\Util\TxtToLogDbInserter.h" />
+    <ClCompile Include=".\LandEvent\GLLandEventNodeServer.cpp" />
+    <ClInclude Include=".\LandEvent\GLLandEventNodeServer.h" />
+    <ClCompile Include=".\LandEvent\GLLandEventServer.cpp" />
+    <ClInclude Include=".\LandEvent\GLLandEventServer.h" />
+    <ClCompile Include=".\Vehicle\GLVehicleField.cpp" />
+    <ClInclude Include=".\Vehicle\GLVehicleField.h" />
+    <ClCompile Include=".\Vehicle\VehicleCacheField.cpp" />
+    <ClInclude Include=".\Vehicle\VehicleCacheField.h" />
+    <ClCompile Include=".\Level\GLLevelFileServer.cpp" />
+    <ClInclude Include=".\Level\GLLevelFileServer.h" />
+    <ClCompile Include=".\Activity\ActivityManager.cpp" />
+    <ClInclude Include=".\Activity\ActivityManager.h" />
+    <ClInclude Include=".\Net\NetCachePacket.h" />
+    <ClInclude Include=".\Net\NetLogDefine.h" />
+    <ClCompile Include=".\PointShop\PointShopAgent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\PointShop\PointShopAgent.h" />
+    <ClCompile Include=".\PointShop\PointShopCache.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\PointShop\PointShopCache.h" />
+    <ClCompile Include=".\PointShop\PointShopField.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\PointShop\PointShopField.h" />
+    <ClCompile Include=".\PointShop\UnityBuildRanLogicServerPointShop.cpp" />
+    <ClCompile Include=".\Attendance\AttendanceManager.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Attendance\AttendanceManager.h" />
+    <ClCompile Include=".\Attendance\AttendanceScriptMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Attendance\AttendanceScriptMan.h" />
+    <ClCompile Include=".\Attendance\UnityBuildRanLogicServerAttendance.cpp" />
+    <ClCompile Include=".\Cache\CacheRandomboxChance.cpp" />
+    <ClInclude Include=".\Cache\CacheRandomboxChance.h" />
+    <ClCompile Include=".\Cache\CacheUserLobby.cpp" />
+    <ClInclude Include=".\Cache\CacheUserLobby.h" />
+    <ClCompile Include=".\CaptureTheField\CaptureTheFieldManager.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\CaptureTheField\CaptureTheFieldManager.h" />
+    <ClCompile Include=".\CaptureTheField\CaptureTheFieldManagerAgt.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\CaptureTheField\CaptureTheFieldManagerFld.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\CaptureTheField\CaptureTheFieldScriptMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\CaptureTheField\CaptureTheFieldScriptMan.h" />
+    <ClCompile Include=".\CaptureTheField\UnityBuildRanLogicServerCtf.cpp" />
+    <ClCompile Include=".\BuffManager\GLBuffManager.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\BuffManager\GLBuffManager.h" />
+    <ClCompile Include=".\BuffManager\GLBuffManagerAG.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\BuffManager\GLBuffManagerAG.h" />
+    <ClCompile Include=".\BuffManager\GLBuffManagerFD.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\BuffManager\GLBuffManagerFD.h" />
+    <ClCompile Include=".\BuffManager\UnityBuildRanLogicServerBuffManager.cpp" />
+    <ClCompile Include=".\TriggerManager\GLTriggerManagerAG.cpp">
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)\</XMLDocumentationFileName>
+    </ClCompile>
+    <ClInclude Include=".\TriggerManager\GLTriggerManagerAG.h" />
+    <ClCompile Include=".\TriggerManager\GLTriggerManagerFD.cpp">
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)\%(Filename)1.xdc</XMLDocumentationFileName>
+    </ClCompile>
+    <ClInclude Include=".\TriggerManager\GLTriggerManagerFD.h" />
+    <ClInclude Include=".\TriggerManager\GLTriggerManagerFD_Bind.h" />
+    <ClCompile Include=".\Log\LogItemMan.cpp" />
+    <ClInclude Include=".\Log\LogItemMan.h" />
+    <ClCompile Include=".\MatchSystem\MatchingRoom.cpp">
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)\%(Filename)1.xdc</XMLDocumentationFileName>
+    </ClCompile>
+    <ClCompile Include=".\MatchSystem\MatchScriptMan.cpp" />
+    <ClInclude Include=".\MatchSystem\MatchScriptMan.h" />
+    <ClCompile Include=".\MatchSystem\MatchSystem.cpp">
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)\%(Filename)1.xdc</XMLDocumentationFileName>
+    </ClCompile>
+    <ClInclude Include=".\MatchSystem\MatchSystem.h" />
+    <ClCompile Include=".\Damage\ServerDamage.cpp" />
+    <ClInclude Include=".\Damage\ServerDamage.h" />
+    <ClCompile Include=".\Friend\FriendAgent.cpp" />
+    <ClInclude Include=".\Friend\FriendAgent.h" />
+    <ClCompile Include=".\Msg\AgentMsg.cpp" />
+    <ClInclude Include=".\Msg\AgentMsg.h" />
+    <ClCompile Include=".\Msg\GLMsgMgr.cpp" />
+    <ClInclude Include=".\Msg\GLMsgMgr.h" />
+    <ClCompile Include=".\Notify\NotifyManAgent.cpp" />
+    <ClInclude Include=".\Notify\NotifyManAgent.h" />
+    <ClCompile Include=".\GroupChat\GroupChatMan.cpp" />
+    <ClInclude Include=".\GroupChat\GroupChatMan.h" />
+    <ClCompile Include=".\GroupChat\GroupChatScriptMan.cpp" />
+    <ClInclude Include=".\GroupChat\GroupChatScriptMan.h" />
+    <ClCompile Include=".\PrivateMarket\GLConsignmentSaleField.cpp" />
+    <ClInclude Include=".\PrivateMarket\GLConsignmentSaleField.h" />
+    <ClCompile Include=".\PrivateMarket\GLConsignmentSaleMan.cpp" />
+    <ClInclude Include=".\PrivateMarket\GLConsignmentSaleMan.h" />
+    <ClCompile Include=".\PrivateMarket\GLPrivateMarketSearchMan.cpp" />
+    <ClInclude Include=".\PrivateMarket\GLPrivateMarketSearchMan.h" />
+    <ClCompile Include=".\PrivateMarket\GLPrivateMarketSearchSQLite.cpp" />
+    <ClInclude Include=".\PrivateMarket\GLPrivateMarketSearchSQLite.h" />
+    <ClInclude Include=".\PrivateMarket\IPrivateMarketSearch.h" />
+    <ClCompile Include=".\PrivateMarket\PrivateMarketField.cpp" />
+    <ClInclude Include=".\PrivateMarket\PrivateMarketField.h" />
+    <ClCompile Include=".\PrivateMarket\PrivateMarketMan.cpp" />
+    <ClInclude Include=".\PrivateMarket\PrivateMarketMan.h" />
+    <ClCompile Include=".\Product\GLProductAgent.cpp" />
+    <ClInclude Include=".\Product\GLProductAgent.h" />
+    <ClCompile Include=".\Product\GLProductField.cpp" />
+    <ClInclude Include=".\Product\GLProductField.h" />
+    <ClCompile Include=".\TriggerSystem\ServerTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerTrigger.h" />
+    <ClInclude Include=".\TriggerSystem\ServerTriggerDecleare.h" />
+    <ClCompile Include=".\TriggerSystem\ServerTriggerFinger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerTriggerFinger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerTriggerInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerTriggerInstance.h" />
+    <None Include=".\TriggerSystem\ServerTriggerInstance.inl" />
+    <ClCompile Include=".\TriggerSystem\ServerTriggerScript.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerTriggerScript.h" />
+    <ClCompile Include=".\TriggerSystem\ServerTriggerScriptList.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerTriggerScriptList.h" />
+    <ClCompile Include=".\TriggerSystem\ServerTriggerSystem.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerTriggerSystem.h" />
+    <ClCompile Include=".\TriggerSystem\ServerMapInfoTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerMapInfoTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerReadyInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerReadyInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerReadyTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerReadyTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerRewardInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerRewardInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerRewardTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerRewardTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerStartStageInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerStartStageInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerStartStageTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerStartStageTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerRecognizeInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerRecognizeInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerRecognizeTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerRecognizeTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPostStageInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPostStageInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPostStageTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPostStageTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerWaitTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerWaitTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerStageInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerStageInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerStageTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerStageTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerRetryInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerRetryInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerRetryTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerRetryTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPartyInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPartyInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPartyTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPartyTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPortalCloseInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPortalCloseInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPortalCloseTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPortalCloseTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPortalOpenInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPortalOpenInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPortalOpenTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPortalOpenTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPositioningClearInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPositioningClearInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPositioningClearTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPositioningClearTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerMonsterClearInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerMonsterClearInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerMonsterClearTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerMonsterClearTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerMsgInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerMsgInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ServerMsgTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerMsgTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerLayerTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerLayerTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerLevelTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerLevelTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerDifficultyTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerDifficultyTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ServerActionMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerActionMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerDamageMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerDamageMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerDieCrowMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerDieCrowMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerDieMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerDieMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerEntryMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerEntryMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerExitMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerExitMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerFindTriggerMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerFindTriggerMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerHealMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerHealMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerLevelMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerLevelMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerMapInfoMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerMapInfoMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPartyOutMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPartyOutMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerPortalMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerPortalMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerRetryMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerRetryMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerReturnMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerReturnMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerRewardMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerRewardMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerSavePosMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerSavePosMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ServerStageMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ServerStageMessage.h" />
+    <ClInclude Include=".\PVE\Internal.hpp" />
+    <ClCompile Include=".\PVE\PVEInDun.cpp" />
+    <ClInclude Include=".\PVE\PVEInDun.h" />
+    <ClCompile Include=".\PVE\PVEInDunParty.cpp" />
+    <ClInclude Include=".\PVE\PVEInDunParty.h" />
+    <ClCompile Include=".\PVE\PVESystem.cpp" />
+    <ClInclude Include=".\PVE\PVESystem.h" />
+    <ClInclude Include=".\PVE\PVESystemQuery.h" />
+    <ClCompile Include=".\PVE\PVETimer.cpp" />
+    <ClInclude Include=".\PVE\PVETimer.h" />
+    <ClCompile Include=".\MiniGame\GLMiniGameFactory.cpp" />
+    <ClInclude Include=".\MiniGame\GLMiniGameFactory.h" />
+    <ClCompile Include=".\MiniGame\GLMiniGameManager.cpp" />
+    <ClInclude Include=".\MiniGame\GLMiniGameManager.h" />
+    <ClInclude Include=".\MiniGame\GLMiniGameManagerDefine.h" />
+    <ClCompile Include=".\MiniGame\GLMiniGameMessageProcedure.cpp" />
+    <ClCompile Include=".\MiniGame\OddEven\GLOddEven.cpp" />
+    <ClInclude Include=".\MiniGame\OddEven\GLOddEven.h" />
+    <ClInclude Include=".\InstantMap\InstantMapTypes.h" />
+    <ClCompile Include=".\PacketObserver\GLPacketObserver.cpp" />
+    <ClInclude Include=".\PacketObserver\GLPacketObserver.h" />
+    <ClCompile Include=".\InstanceSystem\InstanceSystem.cpp" />
+    <ClInclude Include=".\InstanceSystem\InstanceSystem.h" />
+    <ClInclude Include=".\InstanceSystem\InstanceSystemDefine.h" />
+    <ClCompile Include=".\InstanceSystem\LogicAgent\InstanceSystemAgent.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicAgent\InstanceSystemAgent.h" />
+    <ClInclude Include=".\InstanceSystem\LogicAgent\InstanceSystemAgent.hpp" />
+    <ClCompile Include=".\InstanceSystem\LogicAgent\InstanceSystemAgentFrameMove.cpp" />
+    <ClCompile Include=".\InstanceSystem\LogicAgent\InstanceSystemAgentGMCommand.cpp" />
+    <ClCompile Include=".\InstanceSystem\LogicAgent\InstanceSystemAgentMessageProcedure.cpp" />
+    <ClCompile Include=".\InstanceSystem\LogicAgent\InstanceSystemAgentScript.cpp" />
+    <ClCompile Include=".\InstanceSystem\LogicAgent\InvokeFunctionAgent.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicAgent\InvokeFunctionAgent.h" />
+    <ClCompile Include=".\InstanceSystem\LogicAgent\InvokeFunctionAgentInstance.cpp" />
+    <ClCompile Include=".\InstanceSystem\LogicField\InstanceSystemField.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicField\InstanceSystemField.h" />
+    <ClInclude Include=".\InstanceSystem\LogicField\InstanceSystemField.hpp" />
+    <ClCompile Include=".\InstanceSystem\LogicField\InstanceSystemFieldGMCommand.cpp" />
+    <ClCompile Include=".\InstanceSystem\LogicField\InstanceSystemFieldMessageProcedure.cpp" />
+    <ClCompile Include=".\InstanceSystem\LogicField\InstanceSystemFieldScript.cpp" />
+    <ClCompile Include=".\InstanceSystem\LogicField\InvokeFunctionField.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicField\InvokeFunctionField.h" />
+    <ClCompile Include=".\InstanceSystem\LogicField\InvokeFunctionFieldInstance.cpp" />
+    <ClCompile Include=".\InstanceSystem\LogicField\CertificationMachineClubMode.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicField\CertificationMachineClubMode.h" />
+    <ClCompile Include=".\InstanceSystem\LogicField\CertificationMachineCountryMode.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicField\CertificationMachineCountryMode.h" />
+    <ClCompile Include=".\InstanceSystem\LogicField\IInstanceFieldMode.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicField\IInstanceFieldMode.h" />
+    <ClInclude Include=".\InstanceSystem\LogicField\InstanceFieldModeDefine.h" />
+    <ClInclude Include=".\InstanceSystem\LogicField\IInstanceDungeonMode.h" />
+    <ClInclude Include=".\InstanceSystem\LogicField\InstanceDungeonModeDefine.h" />
+    <ClCompile Include=".\InstanceSystem\LogicField\CertificationMachineMode\Accelerator.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicField\CertificationMachineMode\Accelerator.h" />
+    <ClCompile Include=".\InstanceSystem\LogicField\CertificationMachineMode\CertificationCharacter.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicField\CertificationMachineMode\CertificationCharacter.h" />
+    <ClCompile Include=".\InstanceSystem\LogicField\CertificationMachineMode\CertificationDungeonFaction.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicField\CertificationMachineMode\CertificationDungeonFaction.h" />
+    <ClCompile Include=".\InstanceSystem\LogicField\CertificationMachineMode\CertificationMachine.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicField\CertificationMachineMode\CertificationMachine.h" />
+    <ClCompile Include=".\InstanceSystem\LogicField\CertificationMachineMode\InstanceDungeon_CertificationMachine.cpp" />
+    <ClInclude Include=".\InstanceSystem\LogicField\CertificationMachineMode\InstanceDungeon_CertificationMachine.h" />
+    <ClInclude Include=".\InstanceSystem\LogicField\CertificationMachineMode\InstanceDungeon_CertificationMachine_Define.h" />
+    <ClCompile Include=".\InstanceSystem\InvokeUI\InvokeFunctionUI.cpp" />
+    <ClInclude Include=".\InstanceSystem\InvokeUI\InvokeFunctionUI.h" />
+    <ClCompile Include=".\InstanceSystem\Contents\ClubDeathMatch\RnClubDeathMatch.cpp" />
+    <ClInclude Include=".\InstanceSystem\Contents\ClubDeathMatch\RnClubDeathMatch.h" />
+    <ClCompile Include=".\InstanceSystem\Contents\CaptureTheFlag\CaptureTheFlag.cpp" />
+    <ClInclude Include=".\InstanceSystem\Contents\CaptureTheFlag\CaptureTheFlag.h" />
+    <ClCompile Include=".\InstanceSystem\Contents\GuidanceClubBattle\GuidanceClubBattle.cpp" />
+    <ClInclude Include=".\InstanceSystem\Contents\GuidanceClubBattle\GuidanceClubBattle.h" />
+    <ClCompile Include=".\InstanceSystem\Contents\CountryBattle\CountryBattle.cpp" />
+    <ClInclude Include=".\InstanceSystem\Contents\CountryBattle\CountryBattle.h" />
+    <ClCompile Include=".\InstanceSystem\InvokeDBLog\InvokeFunctionDBLog.cpp" />
+    <ClInclude Include=".\InstanceSystem\InvokeDBLog\InvokeFunctionDBLog.h" />
+    <ClCompile Include=".\MatchSystem\MatchingCore.cpp" />
+    <ClCompile Include=".\MatchSystem\MatchingCoreMessageProcedureAgent.cpp" />
+    <ClCompile Include=".\MatchSystem\MatchingCoreMessageProcedureField.cpp" />
+    <ClInclude Include=".\MatchSystem\MatchingDefine.h" />
+    <ClInclude Include=".\MatchSystem\MatchingManager.h" />
+    <ClCompile Include=".\MatchSystem\MatchingGameBase.cpp" />
+    <ClInclude Include=".\MatchSystem\MatchingGameBase.h" />
+    <ClCompile Include=".\MatchSystem\MatchingGameBaseInvoke.cpp" />
+    <ClCompile Include=".\MatchSystem\CompetitionRatingMananger.cpp" />
+    <ClCompile Include=".\MatchSystem\LobbyFieldManagerBase.cpp" />
+    <ClCompile Include=".\MatchSystem\LobbyManagerbase.cpp" />
+    <ClInclude Include=".\MatchSystem\LobbyManagerBase.h" />
+    <ClCompile Include=".\MatchSystem\MatchingInstanceBase.cpp" />
+    <ClInclude Include=".\MatchSystem\MatchingInstanceBase.h" />
+    <ClCompile Include=".\MatchSystem\MatchingInstanceBaseCallback.cpp" />
+    <ClCompile Include=".\MatchSystem\MatchingInstanceBaseInvoke.cpp" />
+    <ClCompile Include=".\MatchSystem\MatchingModeImmediately.cpp" />
+    <ClInclude Include=".\MatchSystem\MatchingModeImmediately.h" />
+    <ClCompile Include=".\MatchSystem\MatchingModeSustained.cpp" />
+    <ClInclude Include=".\MatchSystem\MatchingModeSustained.h" />
+    <ClCompile Include=".\MatchSystem\RoomManagerBase.cpp" />
+    <ClCompile Include=".\MatchSystem\InvokeFunctionAgentMatching.cpp" />
+    <ClInclude Include=".\MatchSystem\InvokeFunctionAgentMatching.h" />
+    <ClCompile Include=".\MatchSystem\InvokeFunctionFieldMatching.cpp" />
+    <ClInclude Include=".\MatchSystem\InvokeFunctionFieldMatching.h" />
+    <ClInclude Include=".\MatchSystem\MatchingCallbackTriggerDefine.h" />
+    <ClCompile Include=".\MatchSystem\MatchingCallbackTriggerManager.cpp" />
+    <ClInclude Include=".\MatchSystem\MatchingCallbackTriggerManager.h" />
+    <ClCompile Include=".\TournamentManager\GLMatchingScriptManager.cpp" />
+    <ClInclude Include=".\TournamentManager\GLMatchingScriptManager.h" />
+    <ClCompile Include=".\TournamentManager\MatchingJoinManager.cpp" />
+    <ClInclude Include=".\TournamentManager\MatchingJoinManager.h" />
+    <ClCompile Include=".\MatchSystem\Tournament\GLTournamentBetting.cpp" />
+    <ClInclude Include=".\MatchSystem\Tournament\GLTournamentBetting.h" />
+    <ClCompile Include=".\TexasHoldem\GLTexasHoldemAgent.cpp" />
+    <ClInclude Include=".\TexasHoldem\GLTexasHoldemAgent.h" />
+    <ClCompile Include=".\TexasHoldem\GLTexasHoldemField.cpp" />
+    <ClInclude Include=".\TexasHoldem\GLTexasHoldemField.h" />
+    <ClCompile Include=".\TexasHoldem\GLTexasHoldemWeb.cpp" />
+    <ClInclude Include=".\TexasHoldem\GLTexasHoldemWeb.h" />
+    <ClInclude Include=".\LottoSystem\GLLottoDataTypeServer.h" />
+    <ClCompile Include=".\LottoSystem\GLLottoGlobalData.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\GLLottoGlobalData.h" />
+    <ClCompile Include=".\LottoSystem\GLLottoSystemManAgent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\GLLottoSystemManAgent.h" />
+    <ClCompile Include=".\LottoSystem\GLLottoSystemManField.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\GLLottoSystemManField.h" />
+    <ClInclude Include=".\LottoSystem\ILottoSystemState.h" />
+    <ClCompile Include=".\LottoSystem\LottoSystem.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\LottoSystem.h" />
+    <ClCompile Include=".\LottoSystem\LottoSystemBasicState.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\LottoSystemBasicState.h" />
+    <ClCompile Include=".\LottoSystem\LottoSystemDrawingState.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\LottoSystemDrawingState.h" />
+    <ClCompile Include=".\LottoSystem\LottoSystemState.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\LottoSystemState.h" />
+    <ClCompile Include=".\LottoSystem\LottoSystemStateMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\LottoSystem\LottoSystemWaitState.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\LottoSystemWaitState.h" />
+    <ClCompile Include=".\LottoSystem\UnityBuildRanLogicServerLottoSystem.cpp" />
+    <ClCompile Include=".\MapLayer\GLMapLayerMan.cpp" />
+    <ClInclude Include=".\MapLayer\GLMapLayerMan.h" />
+    <ClCompile Include=".\CharacterRecovery\CharacterBackup.cpp" />
+    <ClInclude Include=".\CharacterRecovery\CharacterBackup.h" />
+    <ClCompile Include=".\AI\CAICompField.cpp" />
+    <ClInclude Include=".\AI\CAICompField.h" />
+    <ClCompile Include=".\AI\GLBasicAIFSM.cpp" />
+    <ClInclude Include=".\AI\GLBasicAIFSM.h" />
+    <ClCompile Include=".\AI\GLChannelingAIFSM.cpp" />
+    <ClInclude Include=".\AI\GLChannelingAIFSM.h" />
+    <ClCompile Include=".\AI\GLDelayedInvokeAIFSM.cpp" />
+    <ClInclude Include=".\AI\GLDelayedInvokeAIFSM.h" />
+    <ClCompile Include=".\AI\GLFSMContainer.cpp" />
+    <ClInclude Include=".\AI\GLFSMContainer.h" />
+    <ClCompile Include=".\AI\GLScriptedFSM.cpp" />
+    <ClInclude Include=".\AI\GLScriptedFSM.h" />
+    <ClCompile Include=".\AI\GLTrapAIFSM.cpp" />
+    <ClInclude Include=".\AI\GLTrapAIFSM.h" />
+    <ClCompile Include=".\Mob\CMobCompField.cpp" />
+    <ClInclude Include=".\Mob\CMobCompField.h" />
+    <ClCompile Include=".\SkillTargetSystem\SkillTargetSystem.cpp" />
+    <ClInclude Include=".\SkillTargetSystem\SkillTargetSystem.h" />
+    <ClCompile Include=".\PostRenew\PostRenewCache.cpp" />
+    <ClInclude Include=".\PostRenew\PostRenewCache.h" />
+    <ClCompile Include=".\PostRenew\PostRenewField.cpp" />
+    <ClInclude Include=".\PostRenew\PostRenewField.h" />
+    <ClCompile Include=".\PingManager\Field\PingManagerField.cpp" />
+    <ClInclude Include=".\PingManager\Field\PingManagerField.h" />
+    <ClInclude Include=".\PingManager\Field\PingManagerField.hpp" />
+    <ClInclude Include=".\PingManager\Field\PingManagerFieldDefine.h" />
+    <ClCompile Include=".\CountRecorder\CountRecorder.cpp" />
+    <ClInclude Include=".\CountRecorder\CountRecorder.h" />
+    <ClCompile Include=".\Country\GLCountryManServer.cpp" />
+    <ClInclude Include=".\Country\GLCountryManServer.h" />
+    <ClCompile Include=".\Country\GLVictoriousCountryManField.cpp" />
+    <ClInclude Include=".\Country\GLVictoriousCountryManField.h" />
+    <ClCompile Include=".\Country\GLVictoriousCountryManServer.cpp" />
+    <ClInclude Include=".\Country\GLVictoriousCountryManServer.h" />
+    <ClInclude Include=".\ProvideRewardSystem\GLProvideRewardDefine.h" />
+    <ClCompile Include=".\ProvideRewardSystem\GLProvideRewardManager.cpp" />
+    <ClInclude Include=".\ProvideRewardSystem\GLProvideRewardManager.h" />
+    <ClCompile Include=".\Move\MoveManagerField.cpp" />
+    <ClInclude Include=".\Move\MoveManagerField.h" />
+    <ClCompile Include=".\Move\MoveManagerServer.cpp" />
+    <ClInclude Include=".\Move\MoveManagerServer.h" />
+    <ClInclude Include=".\Move\MoveSystemServerDefine.h" />
+    <ClCompile Include=".\Money\MoneyManagerCache.cpp" />
+    <ClInclude Include=".\Money\MoneyManagerCache.h" />
+    <ClCompile Include=".\Money\MoneyManagerField.cpp" />
+    <ClInclude Include=".\Money\MoneyManagerField.h" />
+    <ClCompile Include=".\Jackpot\GLJackpotDefine.cpp" />
+    <ClInclude Include=".\Jackpot\GLJackpotDefine.h" />
+    <ClCompile Include=".\RandomChance\RandomChanceCtrl.cpp" />
+    <ClInclude Include=".\RandomChance\RandomChanceCtrl.h" />
+    <ClCompile Include=".\Character\CharNameCache.cpp" />
+    <ClInclude Include=".\Character\CharNameCache.h" />
+    <ClCompile Include=".\Character\GLChar.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Character\GLChar.h" />
+    <ClCompile Include=".\Character\GLChar_Rebuild.cpp" />
+    <ClCompile Include=".\Character\GLCharAG.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Character\GLCharAG.h" />
+    <ClCompile Include=".\Character\GLCharAGClub.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharAgFriend.cpp">
+      </ClCompile>
+    <ClCompile Include=".\Character\GLCharAgNotify.cpp">
+      </ClCompile>
+    <ClCompile Include=".\Character\GLCharAgProduct.cpp">
+      </ClCompile>
+    <ClCompile Include=".\Character\GLCharCache.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Character\GLCharCache.h" />
+    <ClCompile Include=".\Character\GLCharClubMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharDamage.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharDeath.cpp">
+      </ClCompile>
+    <ClCompile Include=".\Character\GLCharEx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharInven.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharInvenMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharPMarketMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharPointShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharQuest.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharQuestMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharResurrection.cpp">
+      </ClCompile>
+    <ClCompile Include=".\Character\GLCharSkillMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharSkillMsg_SetTarget.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharStorageMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharVehicle.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Character\GLCharViewAround.cpp">
+      </ClCompile>
+    <ClCompile Include=".\Character\GLWorkingSkill_S.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Character\GLWorkingSkill_S.h">
+      </ClInclude>
+    <ClCompile Include=".\Character\UnityBuildRanLogicServerCharacter.cpp" />
+    <ClCompile Include=".\DxServerInstance.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\DxServerInstance.h" />
+    <ClCompile Include=".\DxServerInstanceCommon.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\EmulServer.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\EmulServer.h" />
+    <ClCompile Include=".\pch.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">pch.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <ClInclude Include=".\pch.h" />
+    <ClCompile Include=".\ServerActor.cpp" />
+    <ClInclude Include=".\ServerActor.h" />
+    <ClInclude Include=".\ServerInterface.h" />
+    <ClCompile Include=".\stdafx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include=".\stdafx.h" />
+    <ClCompile Include=".\UnityBuildRanLogicServer.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SNSLib\libSNS_2008_2026_x86.vcxproj">
+      <Project>{65204558-1C86-46D3-92DD-FE881A8EB5C2}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\=GeoIPLib\GeoIPLib_2008_2026_x86.vcxproj">
+      <Project>{9A78F367-39E1-4BAC-9015-2DF683CE3CE1}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\RanLogic\RanLogic_2008_2026_x86.vcxproj">
+      <Project>{36F1AF73-B733-41ED-9DC2-F35DA5A1D073}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\=cURL\libcurl_2008_2026_x86.vcxproj">
+      <Project>{87EE9DA4-DE1E-4448-8324-183C98DCA588}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

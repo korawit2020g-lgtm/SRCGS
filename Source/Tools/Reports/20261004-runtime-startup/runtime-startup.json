@@ -1,0 +1,2307 @@
+{
+  "created_at": "2026-10-04T21:33:34.854766",
+  "test_type": "real_process_startup_via_computer_use",
+  "complete": false,
+  "passed": [],
+  "attempts": [
+    {
+      "exe": "Emulator.exe",
+      "pid": 37624,
+      "started_at": "2026-10-04T21:30:28",
+      "window_title": "Emulator",
+      "window_id": 9180114,
+      "status": "started_but_interactive_result_unverified",
+      "log": "LOG_37624_261004_2130.csv",
+      "path": "D:\\srcgs\\Client EP9\\Emulator.exe",
+      "sha256": "5f6d77dcb9cb7ddf977a34ed30c9b223fcb7e344a20ea22252eac5bdb6d7468a"
+    },
+    {
+      "exe": "CommentTool.exe",
+      "pid": 38824,
+      "started_at": "2026-10-04T21:29:16",
+      "window_title": "CommentTool",
+      "window_id": 1118392,
+      "status": "started_but_interactive_result_unverified",
+      "log": null,
+      "path": "D:\\srcgs\\Client EP9\\CommentTool.exe",
+      "sha256": "0acfeeb110d797ec41eb6b44b47c219303665364efc2bdf4d58b0709a530576e"
+    }
+  ],
+  "blocker": {
+    "component": "Computer Use window capture/accessibility",
+    "errors": [
+      "FrameArrived timed out: timed out waiting on channel",
+      "window capture timed out: timed out waiting on channel"
+    ],
+    "accessibility": null,
+    "recovery": "Fresh window selection, activation, retry, kernel reset and retry failed.",
+    "consequence": "Cannot inspect dialogs or verify startup completion; further UI input stopped."
+  },
+  "untested": [
+    "AgentServer.exe",
+    "AuthServer.exe",
+    "CacheServer.exe",
+    "CharEdit.exe",
+    "CompareTool.exe",
+    "DataCheckTool.exe",
+    "EffectTool.exe",
+    "FieldServer.exe",
+    "FileSystem.exe",
+    "GMCharEdit.exe",
+    "Game.exe",
+    "GenItemTool.exe",
+    "HelpEdit.exe",
+    "ItemDataMergerTool.exe",
+    "ItemEdit.exe",
+    "LevelEdit.exe",
+    "LoginServer.exe",
+    "MMPC.exe",
+    "MobNpcEdit.exe",
+    "MoneyManager.exe",
+    "NpcAction.exe",
+    "PreDownloader.exe",
+    "QuestEdit.exe",
+    "REditor.exe",
+    "RanOnline.exe",
+    "RanOnlineEd.exe",
+    "RanOnlineGS.exe",
+    "RanOnlineInstaller.exe",
+    "RanOnlineInstallerD.exe",
+    "RanStatistics.exe",
+    "RandomOptionEdit.exe",
+    "RandomOptionTool.exe",
+    "ReportFiles.exe",
+    "SNSTool.exe",
+    "ServerManager.exe",
+    "SessionServer.exe",
+    "SkillEdit.exe",
+    "SoundSourceManager.exe",
+    "SpecialTool.exe",
+    "StringEncrypt.exe",
+    "SymbolServer.exe",
+    "SymbolServerForLauncher.exe",
+    "SymbolServerForTools.exe",
+    "TextureTool.exe",
+    "VerMan.exe",
+    "VerManD.exe",
+    "VersionMaker.exe",
+    "VersionManager.exe",
+    "WorldEdit.exe",
+    "launcher.exe",
+    "launcher4d.exe"
+  ],
+  "logs": [
+    {
+      "path": "D:\\srcgs\\Client EP9\\log\\LOG_37624_261004_2130.csv",
+      "sha256": "b829ecc6eadae09aeb2c7f7d3fa20be8f89fdc6b5ee1a69d5a71e92fa32cdb65",
+      "scope": "current_attempt",
+      "last_line": "[2026-10-04 21:30:29][ERROR]\tGLGaeaServer::AddGameAdoJob m_pAdoMan NULL class CProvideRewardInitializeAction",
+      "error_count": 1,
+      "errors": [
+        {
+          "count": 1,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class CProvideRewardInitializeAction"
+        }
+      ],
+      "filter_xml_failure_present": false
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\log\\LOG_43396_261004_2123.csv",
+      "sha256": "e3228359aa7bd0c4bad43d1701542807cf3032a33fcb9a9a2e429cd2472d2cba",
+      "scope": "preexisting_unassigned_run",
+      "last_line": "[2026-10-04 21:26:14][INFO ]\tobject_pool Name [SINVENITEM] Create Max Object [6357]",
+      "error_count": 772,
+      "errors": [
+        {
+          "count": 40,
+          "message": "Error : D:\\srcgs\\Client EP9\\Data\\Shaders\\LightmapLitBlend.fx"
+        },
+        {
+          "count": 39,
+          "message": "Error : D:\\srcgs\\Client EP9\\Data\\Shaders\\WaterCube.fx"
+        },
+        {
+          "count": 26,
+          "message": "Item random option file load failed 20917 D:\\srcgs\\Client EP9\\Data\\GLogic\\item.isf randomOption_LV200_RARE_ZIN_SoeJiA.bin"
+        },
+        {
+          "count": 24,
+          "message": "[INTERFACE] SKILLEFFECT_SLOT22 not found"
+        },
+        {
+          "count": 22,
+          "message": "Item random option file load failed 20917 D:\\srcgs\\Client EP9\\Data\\GLogic\\item.isf randomOption_LV200_RARE_ZIN_Zeita_jr.bin"
+        },
+        {
+          "count": 17,
+          "message": "Item random option file load failed 20917 D:\\srcgs\\Client EP9\\Data\\GLogic\\item.isf randomOption_LV200_RARE_ZIN_Zeita.bin"
+        },
+        {
+          "count": 16,
+          "message": "CGENITEM::AddFile crow.mnsf gen item file not exist 3event_boss.genitem"
+        },
+        {
+          "count": 11,
+          "message": "[INTERFACE] CTF_RESULT_RANKSLOT_IMAGE_BASE_CLUB not found"
+        },
+        {
+          "count": 10,
+          "message": "[INTERFACE] COMPETITION_TOPRANKING_SLOT_IMAGE_BASE_CLUB not found"
+        },
+        {
+          "count": 8,
+          "message": "Error : D:\\srcgs\\Client EP9\\Data\\Shaders\\textured_00.fx"
+        },
+        {
+          "count": 7,
+          "message": "Error : D:\\srcgs\\Client EP9\\Data\\Shaders\\WaterStreamADD.fx"
+        },
+        {
+          "count": 7,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class CProvideRewardClearDeleteFlagAction"
+        },
+        {
+          "count": 5,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class db::ItemInsert"
+        },
+        {
+          "count": 3,
+          "message": "SaleInvenLoadFile Inven_TH_Sale.crowsale"
+        },
+        {
+          "count": 3,
+          "message": "Error : D:\\srcgs\\Client EP9\\Data\\Shaders\\LightmapLitBlendNM2.fx"
+        },
+        {
+          "count": 2,
+          "message": "CGENITEM::AddFile crow.mnsf gen item file not exist Event_Revenge_of_God.genitem"
+        },
+        {
+          "count": 2,
+          "message": "file open fail : club_nomark.bmp"
+        },
+        {
+          "count": 2,
+          "message": "Error : D:\\srcgs\\Client EP9\\Data\\Shaders\\WaterStream.fx"
+        },
+        {
+          "count": 2,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class db::ItemDelete"
+        },
+        {
+          "count": 1,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class CProvideRewardInitializeAction"
+        },
+        {
+          "count": 1,
+          "message": "SaleInvenLoadFile inven_newbie.crowsale"
+        },
+        {
+          "count": 1,
+          "message": "CGENITEM::AddFile crow.mnsf gen item file not exist Event_Revenge_of_God_1.genitem"
+        },
+        {
+          "count": 1,
+          "message": "CGENITEM::AddFile crow.mnsf gen item file not exist Event_EarthDay.genitem"
+        },
+        {
+          "count": 1,
+          "message": "SaleInvenLoadFile() inven_SP_blueEvil_3.crowsale ������ ���� �ε� ����"
+        },
+        {
+          "count": 1,
+          "message": "CGENITEM::AddFile crow.mnsf gen item file not exist event_2014_Guidance_1.genitem"
+        },
+        {
+          "count": 1,
+          "message": "CGENITEM::AddFile crow.mnsf gen item file not exist event_2014_Guidance_2.genitem"
+        },
+        {
+          "count": 1,
+          "message": "SaleInvenLoadFile inven_event_guidance.crowsale"
+        },
+        {
+          "count": 1,
+          "message": "SaleInvenLoadFile inven_2015_3events.crowsale"
+        },
+        {
+          "count": 1,
+          "message": "CGENITEM::AddFile crow.mnsf gen item file not exist 3event_1.genitem"
+        },
+        {
+          "count": 1,
+          "message": "SaleInvenLoadFile 2017_May_Event_Exchange.crowsale"
+        },
+        {
+          "count": 1,
+          "message": "class0I.charset Quest (1420/0) not exist"
+        },
+        {
+          "count": 1,
+          "message": "class0J.charset Quest (1420/0) not exist"
+        },
+        {
+          "count": 1,
+          "message": "class1I.charset Quest (1420/0) not exist"
+        },
+        {
+          "count": 1,
+          "message": "class1J.charset Quest (1420/0) not exist"
+        },
+        {
+          "count": 1,
+          "message": "class2I.charset Quest (1420/0) not exist"
+        },
+        {
+          "count": 1,
+          "message": "class2J.charset Quest (1420/0) not exist"
+        },
+        {
+          "count": 1,
+          "message": "ReadLogItem m_pDBMan NULL"
+        },
+        {
+          "count": 1,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class CLoadFieldVictoriousCountryAction"
+        },
+        {
+          "count": 1,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class CActivityLoad"
+        },
+        {
+          "count": 1,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class CAttendanceLoad"
+        },
+        {
+          "count": 1,
+          "message": "Error : D:\\srcgs\\Client EP9\\Data\\Shaders\\TexColorUpDown.fx"
+        },
+        {
+          "count": 1,
+          "message": "Error : D:\\srcgs\\Client EP9\\Data\\Shaders\\textured_00_add.fx"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_skinpose.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_e_058.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_skinpose.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : dreamflyv2-1_m_idle_o_m9.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : dreamflyv2-1_m_run_o_m9.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : dreamflyv2-1_m_walk_o_m9.cfg"
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_archer.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_knight.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_magic.dds "
+        },
+        {
+          "count": 1,
+          "message": "[INTERFACE] MARKET_RP_PAGE_R_BG2_CHECKBOX3 not found"
+        },
+        {
+          "count": 1,
+          "message": "[INTERFACE] MARKET_RP_PAGE_R_BG2_CHECKBOX4 not found"
+        },
+        {
+          "count": 1,
+          "message": "[INTERFACE] THAI_CCAFE_MARK_IMAGE not found"
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : interface_main.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_attend_record.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : quest_ui.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : ingame_map_icons.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : activities_gui.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_item_preview.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : sc_battle_ui_set.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_combination.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : outgui_character.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : sc_battle_ui_text02.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : number.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : charinven03.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : mapnameback.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : charinven.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : outgui_character_lga.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : rncdm.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : q_icon.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : chatting_group_aa.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : sns_ran.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_inven_slots.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : activites_arrow.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : ingame_description.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : post_interface.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : certification.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : loading_st.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : expedition.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_combination_progress.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_assassin_0_3.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : commercialset04_2_6.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : pass_keyboard.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : 2ndpassword_button.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : 2ndpassword_number.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : party_text.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_rotatequickskill.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_skilltray_lock.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_nextskill_over.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : charinven02.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : bonustime.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : friend_edits_lga.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : private_shops_character.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_color_select_pannel.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_color_select_button.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_color_select.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_color_select_lock.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : w_hair_form.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : w_face_form.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : pet_style.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : pet_style02.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : pet_style03.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : petmixf.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : petaround.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : sc_battle_ui_text.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : bt_warning.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : question_text.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : progress.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_5.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_6.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_7.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_8.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_9.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_10.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_1.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_2.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_3.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_6_4.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : supplies_set_6_3.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : srcui.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : backgroundcar.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : backgroundrickshaw.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : tutorial_gui.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : tutorial_gui_fa.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_attend_complete_back.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_activities_button.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : odd_even_click.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : infinitystairs.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : pvp_back.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : tournament_info_texture.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_trick.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : min_a-tree01.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : s_min_bus_01.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : s_min_bus_04.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : s_min_bus_03.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : s_min_bus_02.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : s_min_bus_06.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : s_min_bus_05.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : metal2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : city_gujo01(lights).dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : k-sc_gujo003.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : k_city_01smparklight03.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : k_city_01smparklight02.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : k_city_01smparklight01a.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : deco6.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : metal1.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : woodsilinder.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : metal223.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : _wa_water1.bmp "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : waterdot3_256.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : oceangradient.bmp "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : circle.bmp "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : circlez.bmp "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : _snow_rain.bmp "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : leaf_02.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : pile_sand_1.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : pile_rain_1.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : pile_snow_1.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 01city-ongwall2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 01city-gazon2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 01city-gazon.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 01city-ban.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : playgroundstair.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : keep.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : keep2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : playgroundstair2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : deco5.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : kwall1.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : kwall1-3.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : kwall1-4.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : waterfloor.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : streetfloor3.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : streetfloor.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : streetfloor2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : s_mainfloor7.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : stwindow4.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : stwindow3.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : stwindow2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : s_mainfloor11.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : s_mainfloor4.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : roof_c05.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : outwall.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : kwall6.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : metal.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : grassfloor2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : ganil4.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : ganil3.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : ganil1.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : ganil2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : linestone.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : mainsilinder-deco2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : in_dun_lights03.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : mainwall.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : mainsilinder.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : maindoor2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : conwall4.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 2mainwall2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 01city-billding12-1deco3.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : k-sc_gujo002.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : k-sc_bench001.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : fence.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : deco.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : dragonstone3.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : dragonstone2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : dragon2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : dragon.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : crif.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 2maindoor.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 3stwindow.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : buda.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : black.jpg "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : d_n_jallsteelwall.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : 3school_01wen00a.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : fance.dds "
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_00_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_00_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_00_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_00_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_00_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_00_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_att02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_att03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_certification.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_safezone.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_spr_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_c2_00.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_c2_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_c2_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_c2_03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_c2_04.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_c2_05.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_c2_06.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_c2_07.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_c2_08.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_d4_00.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_d4_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_d4_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_00_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_00_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_00_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_00_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_00_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_00_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_att02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_att03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_certification.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_safezone.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_spr_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_c2_00.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_c2_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_c2_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_c2_03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_c2_04.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_c2_05.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_c2_06.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_c2_07.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_c2_08.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_d4_00.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_d4_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_d4_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_00_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_00_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_00_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_00_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_00_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_00_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_att02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_att03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_certification.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_safezone.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_pow_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_b2_00.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_b2_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_b2_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_b2_03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_b2_04.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_b2_05.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_b2_06.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_b2_07.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_b2_08.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_d3_00.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_d3_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_d3_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_00_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_00_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_00_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_00_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_00_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_00_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_att02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_att03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_certification.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_safezone.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_pow_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_b2_00.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_b2_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_b2_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_b2_03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_b2_04.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_b2_05.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_b2_06.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_b2_07.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_b2_08.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_d3_00.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_d3_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_d3_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_00_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_00_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_00_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_00_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_00_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_00_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_att02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_att03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_certification.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_safezone.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_m_drm_agi_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_a2_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_a2_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_a2_03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_a2_04.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_a2_05.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_a2_06.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_a2_07.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_a2_08.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_a2_09.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_d2_00.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_d2_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : m_drm_d2_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_00_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_00_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_00_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_00_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_00_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_00_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_att01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_att02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_att03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_certification.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_run.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_safezone.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_stay.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_stemina.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_strock.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : a_w_drm_agi_walk.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_a2_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_a2_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_a2_03.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_a2_04.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_a2_05.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_a2_06.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_a2_07.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_a2_08.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_a2_09.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_d2_00.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_d2_01.cfg"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_drm_d2_02.cfg"
+        },
+        {
+          "count": 1,
+          "message": "NSEffectLua::LuaLoad(), File Open D:\\srcgs\\Client EP9\\Data\\Effect\\effect.lua"
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_3_2.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_3_3.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : supplies_set_0_12.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : national_flag_16x11.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : _eff_flare.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : k-sc_scflag.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : eff05.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : eff02.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : commercialset03_0_6.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gui_attend_calender_number.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : _eff_flare03.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : min_trade_car_01.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : _wa_water5.bmp "
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_hair01_a.dds"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_hair00_a.dds"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_hair05_a.dds"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_hair08_a.dds"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_hair07_a.dds"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_hair04_a.dds"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_hair02_a.dds"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_hair03_a.dds"
+        },
+        {
+          "count": 1,
+          "message": "file open fail : w_hair06_a.dds"
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : dust_001.bmp "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : eff01.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : 1d_lighting.bmp "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : f_sd_001.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : ud_t01.jpg "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : sfx_arrow.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : _eff_flare.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 01city-brick2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : sfx_st_001.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : sfx_002.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : eff10.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : stick_001.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : staff_head_03.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : eff02.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : s_circle.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : eff09.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : sfx_014.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : light_sp06.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : sfx_shock_02.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : lu_ef01.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : gd_blood.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : light_sp08.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : light_001.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : sclog.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : condoor.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : conwall1.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : conwall5.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : k-sc_gujo001.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : condoor3.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : conwall6.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : condoor2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : grassfloor.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : d_n_jallchain.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : k-sc_crossnet.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : ssirum1.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : ssirum3.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : ssirum2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : commercialset_3_10.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : conwall2.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : src_item_0_6.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : commercialset_0_9.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : supplies_set_3_4.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : commercialset_0_12.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : supplies_set_2_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_0_11.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : pet_item_0_5.png "
+        },
+        {
+          "count": 1,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class db::ItemUpdatePos"
+        },
+        {
+          "count": 1,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class db::InvenAddNumSet"
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_0_11.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_1.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_2.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_3.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_4.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_5.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_6.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_4_7.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_5_8.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_10.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_13.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_8.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_9.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_10.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_11.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_12.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_5_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_5_6.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_1.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_2.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_3.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_4.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_5.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_6.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_7.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_8.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_9.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_10.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_11.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_12.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_3_8.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_1_13.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_1.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_2.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_5_1.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_2_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_3.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_4.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_5.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_6.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_7.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_8.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_5_4.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_2_7.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_9.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_11.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_3_9.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_4_10.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_2_12.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_7.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_4_13.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_3_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_3_1.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : passive_3_4.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_3_4.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_3_10.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_0_7.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_3_6.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : passive_3_5.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : passive_5_4.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : passive_3_6.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_3_7.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_3_8.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_3_9.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_3_10.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : passive_3_7.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : passive_6_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_02_0_13.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : skill_fighter_5_10.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : school_uniform_0_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : school_uniform_1_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : school_uniform_2_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_X8R8G8B8 || �����̸� : exclusive_fighter_4_0.png "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : blood_01.tga "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 01city-brick1.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : min_su_01.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 01city-road1-1.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 01city-crossban.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : 3school_city_01busstation02.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_A8R8G8B8 || �����̸� : 2school_city_01busstation01a.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : in_3cabinet03.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : in_3cabinet02.dds "
+        },
+        {
+          "count": 1,
+          "message": "compress || Format : D3DFMT_R5G6B5 || �����̸� : k_city_gujo_1japan05.dds "
+        },
+        {
+          "count": 1,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class CActivitySave"
+        },
+        {
+          "count": 1,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class CAttendanceSave"
+        },
+        {
+          "count": 1,
+          "message": "GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class db::CharacterSave"
+        }
+      ],
+      "filter_xml_failure_present": false
+    }
+  ],
+  "notes": [
+    "No EXE is marked passed solely because a window exists.",
+    "No file was deleted or executable changed during these attempts.",
+    "The Android SDK emulator PID 31112 predates testing and is unrelated.",
+    "m_pAdoMan NULL is a logged condition, not proof of a fatal startup failure.",
+    "Preexisting log errors are not attributed to this test run.",
+    "Emulator and CommentTool were not closed by automation because UI capture failed."
+  ]
+}

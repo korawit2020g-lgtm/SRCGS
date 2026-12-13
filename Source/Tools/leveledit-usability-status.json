@@ -1,0 +1,23 @@
+{
+  "deployed_at": "2026-10-05T09:18:14.092875",
+  "executable": "D:\\srcgs\\Client EP9\\Native_x64\\LevelEdit.exe",
+  "sha256": "03eb40f994789595a6c97573938ea31306ffa2ca9a668aa53570b68132a9ce94",
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-091813-leveledit-usability",
+  "architecture": "x64",
+  "dialogs_verified": 32,
+  "local_import_dlls_x64": [
+    "d3dx9_43.dll",
+    "tbbmalloc_proxy.dll",
+    "vcruntime140.dll",
+    "physx3_x64.dll",
+    "physx3common_x64.dll",
+    "physx3cooking_x64.dll",
+    "bugtrap-x64.dll",
+    "tbb.dll"
+  ],
+  "other_native_files_preserved": 49,
+  "gui_verified": false,
+  "game_assets_changed": false,
+  "files_deleted": false,
+  "gui_verification_note": "Computer Use app approval timed out while launching the deployed LevelEdit.exe; startup and map editing have not been verified."
+}

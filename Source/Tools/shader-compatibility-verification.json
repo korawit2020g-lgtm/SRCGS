@@ -1,0 +1,191 @@
+{
+  "created_at": "2026-10-04T21:40:18.126944",
+  "diagnostic": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\ShaderCompilerDiagnostic\\probe.exe",
+  "runtime_sha256": "36b84dfa0ef9d3ff3549a7ad54d2a8032bd22c879219ee1a959137c4ef8786c4",
+  "files": [
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\decalblendps.fx",
+      "sha256": "97388c92e724252f7da15ff1f33f18019f696584b9f33c10d3f2d26098e8af52",
+      "baseline": {
+        "exit_code": 0,
+        "output": "compile flags=0x00000000 hr=0x00000000 bytes=20496\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=20496\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\fxaa.fx",
+      "sha256": "8d5200297c16e0567259be67ab38bdb499cd41d993fa13e3918a78b8bc9aadea",
+      "baseline": {
+        "exit_code": 0,
+        "output": "compile flags=0x00000000 hr=0x00000000 bytes=6824\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\fxaa.fx(2263,10): warning X3576: semantics in type overridden by variable/function or enclosing type\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=6824\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\fxaa.fx(2263,10): warning X3576: semantics in type overridden by variable/function or enclosing type\r\n\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\lightmaplitblend.fx",
+      "sha256": "f768fca674e47a8ffc1b39d0a9114d88f489ef8d972392a728e235982ae66658",
+      "baseline": {
+        "exit_code": 1,
+        "output": "compile flags=0x00000000 hr=0x80004001 bytes=0\r\nerror X3539: ps_1_x is no longer supported; use /Gec in fxc to automatically upgrade to ps_2_0\r\nerror X3539: Alternately, fxc's /LD option allows use of the old compiler DLL\r\n\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\lightmaplitblend.fx(491,17): ID3DXEffectCompiler::CompileEffect: There was an error compiling expression\r\nID3DXEffectCompiler: Compilation failed\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=40964\r\nwarning X3561: ps_1_x is no longer supported; using ps_2_0\r\n\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\lightmaplitblend_02.fx",
+      "sha256": "76825dda83566376bcaf5b8643e058d3297349361c3228e1019df5f530fd1e88",
+      "baseline": {
+        "exit_code": 1,
+        "output": "compile flags=0x00000000 hr=0x80004001 bytes=0\r\nerror X3539: ps_1_x is no longer supported; use /Gec in fxc to automatically upgrade to ps_2_0\r\nerror X3539: Alternately, fxc's /LD option allows use of the old compiler DLL\r\n\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\lightmaplitblend_02.fx(470,17): ID3DXEffectCompiler::CompileEffect: There was an error compiling expression\r\nID3DXEffectCompiler: Compilation failed\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=19180\r\nwarning X3561: ps_1_x is no longer supported; using ps_2_0\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\lightmaplitblend_02.fx(281,26): warning X3571: pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them\r\n\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\lightmaplitblendnm.fx",
+      "sha256": "2d9f8b88539534f31972ea85286386491be318059cbdde07680dae1feb93bdb9",
+      "baseline": {
+        "exit_code": 1,
+        "output": "compile flags=0x00000000 hr=0x80004001 bytes=0\r\nerror X3539: ps_1_x is no longer supported; use /Gec in fxc to automatically upgrade to ps_2_0\r\nerror X3539: Alternately, fxc's /LD option allows use of the old compiler DLL\r\n\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\lightmaplitblendnm.fx(563,17): ID3DXEffectCompiler::CompileEffect: There was an error compiling expression\r\nID3DXEffectCompiler: Compilation failed\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=49256\r\nwarning X3561: ps_1_x is no longer supported; using ps_2_0\r\n\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\lightmaplitblendnm2.fx",
+      "sha256": "256ec700055205383d8093aed3860895fb11e86163fe0a20d13d5549f8b39f9d",
+      "baseline": {
+        "exit_code": 1,
+        "output": "compile flags=0x00000000 hr=0x80004001 bytes=0\r\nerror X3539: ps_1_x is no longer supported; use /Gec in fxc to automatically upgrade to ps_2_0\r\nerror X3539: Alternately, fxc's /LD option allows use of the old compiler DLL\r\n\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\lightmaplitblendnm2.fx(555,17): ID3DXEffectCompiler::CompileEffect: There was an error compiling expression\r\nID3DXEffectCompiler: Compilation failed\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=51280\r\nwarning X3561: ps_1_x is no longer supported; using ps_2_0\r\n\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\ScreenBrokenGrass.fx",
+      "sha256": "af3bc46f3e4c7ab2962d6b664200ef5bd9fef62ff08713661de350b8c536d176",
+      "baseline": {
+        "exit_code": 0,
+        "output": "compile flags=0x00000000 hr=0x00000000 bytes=1512\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=1512\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\smaa.fx",
+      "sha256": "defb0599c0799186a0731b12806ba8c53a672d17bd4cef5b77d99bdb281b6aed",
+      "baseline": {
+        "exit_code": 0,
+        "output": "compile flags=0x00000000 hr=0x00000000 bytes=15616\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=15616\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\ssao.fx",
+      "sha256": "e0344660c4b2b15a09d5d4af7af18b745e49b415bfbb62b42df61a5b97efd318",
+      "baseline": {
+        "exit_code": 0,
+        "output": "compile flags=0x00000000 hr=0x00000000 bytes=12540\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=12540\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\texcolorupdown.fx",
+      "sha256": "f3557b6c0f166dcc65700f088c5513bddf997ce07f7174cf45ced36d3e2db343",
+      "baseline": {
+        "exit_code": 1,
+        "output": "compile flags=0x00000000 hr=0x80004001 bytes=0\r\nerror X3539: ps_1_x is no longer supported; use /Gec in fxc to automatically upgrade to ps_2_0\r\nerror X3539: Alternately, fxc's /LD option allows use of the old compiler DLL\r\n\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\texcolorupdown.fx(164,17): ID3DXEffectCompiler::CompileEffect: There was an error compiling expression\r\nID3DXEffectCompiler: Compilation failed\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=6980\r\nwarning X3561: ps_1_x is no longer supported; using ps_2_0\r\n\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\textured_00.fx",
+      "sha256": "b0fd7150f5a4a512f79ad80d370c214c268ccf3daa790a1ae15d3e91bbdfdd2e",
+      "baseline": {
+        "exit_code": 1,
+        "output": "compile flags=0x00000000 hr=0x80004001 bytes=0\r\nerror X3539: ps_1_x is no longer supported; use /Gec in fxc to automatically upgrade to ps_2_0\r\nerror X3539: Alternately, fxc's /LD option allows use of the old compiler DLL\r\n\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\textured_00.fx(132,17): ID3DXEffectCompiler::CompileEffect: There was an error compiling expression\r\nID3DXEffectCompiler: Compilation failed\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=2304\r\nwarning X3561: ps_1_x is no longer supported; using ps_2_0\r\n\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\textured_00_add.fx",
+      "sha256": "fc65fdbee9f0cd5cfb39404d384f6db15f12479c673662e4cc71b7e7ff176882",
+      "baseline": {
+        "exit_code": 1,
+        "output": "compile flags=0x00000000 hr=0x80004001 bytes=0\r\nerror X3539: ps_1_x is no longer supported; use /Gec in fxc to automatically upgrade to ps_2_0\r\nerror X3539: Alternately, fxc's /LD option allows use of the old compiler DLL\r\n\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\textured_00_add.fx(135,17): ID3DXEffectCompiler::CompileEffect: There was an error compiling expression\r\nID3DXEffectCompiler: Compilation failed\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=2592\r\nwarning X3561: ps_1_x is no longer supported; using ps_2_0\r\n\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\watercube.fx",
+      "sha256": "eb2bad8d620373035b339e347dcb80d289b25e86767cd7e1a3a9c4beff346763",
+      "baseline": {
+        "exit_code": 1,
+        "output": "compile flags=0x00000000 hr=0x80004001 bytes=0\r\nerror X3539: ps_1_x is no longer supported; use /Gec in fxc to automatically upgrade to ps_2_0\r\nerror X3539: Alternately, fxc's /LD option allows use of the old compiler DLL\r\n\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\watercube.fx(329,17): ID3DXEffectCompiler::CompileEffect: There was an error compiling expression\r\nID3DXEffectCompiler: Compilation failed\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=16048\r\nwarning X3561: ps_1_x is no longer supported; using ps_2_0\r\n\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\waterstream.fx",
+      "sha256": "653b512f0f3d55981e0867d1e62e936251466aa65e9c61594467934e736fb63b",
+      "baseline": {
+        "exit_code": 1,
+        "output": "compile flags=0x00000000 hr=0x80004001 bytes=0\r\nerror X3539: ps_1_x is no longer supported; use /Gec in fxc to automatically upgrade to ps_2_0\r\nerror X3539: Alternately, fxc's /LD option allows use of the old compiler DLL\r\n\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\waterstream.fx(188,17): ID3DXEffectCompiler::CompileEffect: There was an error compiling expression\r\nID3DXEffectCompiler: Compilation failed\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=6188\r\nwarning X3561: ps_1_x is no longer supported; using ps_2_0\r\n\r\n"
+      }
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Data\\Shaders\\waterstreamadd.fx",
+      "sha256": "5b3893df11b1ea2422562ec0a180e4714600d158841a2f53becb578f5d7c6485",
+      "baseline": {
+        "exit_code": 1,
+        "output": "compile flags=0x00000000 hr=0x80004001 bytes=0\r\nerror X3539: ps_1_x is no longer supported; use /Gec in fxc to automatically upgrade to ps_2_0\r\nerror X3539: Alternately, fxc's /LD option allows use of the old compiler DLL\r\n\r\nD:\\srcgs\\Client EP9\\Data\\Shaders\\waterstreamadd.fx(194,17): ID3DXEffectCompiler::CompileEffect: There was an error compiling expression\r\nID3DXEffectCompiler: Compilation failed\r\n\r\n"
+      },
+      "compatibility": {
+        "exit_code": 0,
+        "output": "compile flags=0x00001000 hr=0x00000000 bytes=6416\r\nwarning X3561: ps_1_x is no longer supported; using ps_2_0\r\n\r\n"
+      }
+    }
+  ],
+  "baseline_passed": 5,
+  "compatibility_passed": 15,
+  "shader_data_changed": false,
+  "scope": "Offline effect compilation; not a GPU render or full EXE startup test."
+}

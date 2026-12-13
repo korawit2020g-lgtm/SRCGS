@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-10-18T01:37:42.404796",
+  "applications_executed": false,
+  "dll_load_tests": true,
+  "folders": [
+    {
+      "directory": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy",
+      "executables": 0,
+      "dlls": []
+    },
+    {
+      "directory": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026",
+      "executables": 0,
+      "dlls": []
+    }
+  ]
+}

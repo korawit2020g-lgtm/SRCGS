@@ -1,0 +1,790 @@
+{
+  "updated_at": "2026-10-04T22:26:04.332225",
+  "legacy": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy",
+  "current": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026",
+  "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-222547-isolated-tools",
+  "files": [
+    {
+      "source": "D:\\srcgs\\Client EP9\\CharEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\CharEdit.exe",
+      "sha256": "2953a6e0656b720282ee20beb3bf0a656b50b9ea78fa4d7bdbc143b84880dfbb",
+      "category": "original_tool"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\EffectTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\EffectTool.exe",
+      "sha256": "96f22fa5b0c7856146e4fd13516a66c9afd26f32fb506ddb321ddd74948f25fc",
+      "category": "original_tool"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\GenItemTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\GenItemTool.exe",
+      "sha256": "2f518c39b27b03bcec079471b509fb4ec0fd6d7bb0f793810465fc057ca0b998",
+      "category": "original_tool"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\ItemEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\ItemEdit.exe",
+      "sha256": "023a9f0fa0b7aa819c192c436bbdfde4c750eb171e387c2b932f71bab90e06a9",
+      "category": "original_tool"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\launcher.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\launcher.exe",
+      "sha256": "8aad345ce6152878bc4920cae95fe65cf1fc3a2d816cecdf7998ccaf2ead81cf",
+      "category": "original_tool"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\MobNpcEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\MobNpcEdit.exe",
+      "sha256": "3b4aeff632756fd781e744e6a1605539488bfaa08b85c9428013313f0d9b5781",
+      "category": "original_tool"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\NpcAction.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\NpcAction.exe",
+      "sha256": "56e8b841bb4d673735bf7d28fea19198974e58acb25659f972fe69ca28095b90",
+      "category": "original_tool"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\QuestEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\QuestEdit.exe",
+      "sha256": "93e1f7ef69c6f690567b87467fd9774cde769d9148f34570cded1c095cce1e7a",
+      "category": "original_tool"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\SkillEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\SkillEdit.exe",
+      "sha256": "7ffa624814dcc40d7bcc3c0a226efd08434bb4d3cd475ec3899c1da145ffcce9",
+      "category": "original_tool"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\WorldEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\WorldEdit.exe",
+      "sha256": "06158f37215a4369870991a79b1074fbab2b3e7c885cb97d9b5acabd06d9e03a",
+      "category": "original_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\CharEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\CharEdit.exe",
+      "sha256": "c4fa9acf8133dfd035848e3e72e281a0de4ef0058bab8132c2da1ce4d8fa5065",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\EffectTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\EffectTool.exe",
+      "sha256": "7d5230e814d1b71b281c9b6f0c4081a9aaef3702fe3cbe836fd3c1d8e2091034",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\GenItemTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\GenItemTool.exe",
+      "sha256": "a3293b2a78480a3d61238f1e6a8885f0d3516e0a667966bf41f94ed92d99af72",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\ItemEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\ItemEdit.exe",
+      "sha256": "d973ebc6e4b499aada9d05e4a7620eded44ba44eec72417bd6350e26ca718deb",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\launcher.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\launcher.exe",
+      "sha256": "04ef1145620437a8db30da42f98f36f61e8231c2fb54f80c62829f1edbae27c6",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\MobNpcEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\MobNpcEdit.exe",
+      "sha256": "19b1f115a653f8f39a54ee55e9b037c3bbab5a026eb2295e187df4ce22dcbc6d",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\NpcAction.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\NpcAction.exe",
+      "sha256": "6d3c8710559e36f3d19f57fd8dffc267a395d75823ec12a2bf0dec8fe64568c7",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\QuestEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\QuestEdit.exe",
+      "sha256": "5faa59c095510a94517648245db07a6a7d830259fffb653320bcf12a1bf1ca4b",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\SkillEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\SkillEdit.exe",
+      "sha256": "2f1be0c8c044dc21a4cf698bd45642e1b65ddbe804e6a3233c0524e1b095bfb2",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\WorldEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\WorldEdit.exe",
+      "sha256": "1ab37e50e47ef78cb7f70064ffdf13482bc9059bd77e3ea896cc3f23b40748d7",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\XmlConvert.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\XmlConvert.exe",
+      "sha256": "9b76f28ace9b1db6a45d308927e1259ba6bca3756cee7bfe1bb84b0b7fc29c08",
+      "category": "current_tool"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\BugTrap.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\BugTrap.dll",
+      "sha256": "40cb25e9cd6e3d82be6059547336076b5b35df9644e180f14605aa3b7c7ff972",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9d.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9d.dll",
+      "sha256": "ce7011768c6cf7abcb6a2d5424b07f3cad9f617899382d0394d2a57835042c2c",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9d_24.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9d_24.dll",
+      "sha256": "3d1696eb444379a89f06248f8c51896a54b461b798425489104e0e3b515b988e",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9d_25.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9d_25.dll",
+      "sha256": "f2b2f1c2f536ca38cff50fac06bc7e76f7fae5a7a7137329046adf28bb279e92",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9d_26.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9d_26.dll",
+      "sha256": "776ce5259a2d9720991278decf4472938ef35841872d7e6310003005078551b7",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9d_27.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9d_27.dll",
+      "sha256": "1baa0bc0e67e829b560e3bba1b1f9b1d1bebbcea0d98400e10e0a79eb1c138e1",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9d_28.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9d_28.dll",
+      "sha256": "6195552fee6e27e31f915e410ee8ea51eff32df6d7dfdff13071639ca1a325ed",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9d_43.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9d_43.dll",
+      "sha256": "8d866e7c6c998539a4451a7dd8aa97519fbc865deeb6b6b917b8f78e2ea2a80c",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9_24.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9_24.dll",
+      "sha256": "94ec67763f67932dd4273ef5cc12889a5cef090ffea3ee78a80c7b530272b1b5",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9_25.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9_25.dll",
+      "sha256": "4c54df27ce84d21b2924e64ff79b13e7876ce85d8e0c9c1d0abd8da73888187a",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9_26.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9_26.dll",
+      "sha256": "8ea96fe01c3c86a36fcb3795ae03eb12034003e335ef475571efaeda17c5bc78",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9_27.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9_27.dll",
+      "sha256": "a70d571cd675c97c9eeb4a234dba1d667ffb54ec3bb14defb36b3e2f605ae257",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9_28.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9_28.dll",
+      "sha256": "f3e391b5f1c1f9637cabf2b812b6f5d65e4776c89d779f506f6b643cc563176d",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9_29.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9_29.dll",
+      "sha256": "c5e21c18f8c79bc517da59e3192c39ea73bdcaf85867628187f6b3cca07dd21f",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\d3dx9_30.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9_30.dll",
+      "sha256": "5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\dbghelp.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\dbghelp.dll",
+      "sha256": "9a26ffaffb26fa6549c6da75f76238a903ca723f9dad356fba8d91067fe312fd",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\ijl15.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\ijl15.dll",
+      "sha256": "41d37bfb0a39017497e0aa373dc01f71ac9c5046c75f7cd269bee52112a5f3a1",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\libeay32.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\libeay32.dll",
+      "sha256": "86009d6253bf684d94b66ff140baf9c6efbdb812dfc61c4d1b514637188f848b",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\libxl.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\libxl.dll",
+      "sha256": "bc857e608337b4ca8d96de8201ff6dd583bcf5e08bd23c7da1a37761d2638221",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\MemDog.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\MemDog.dll",
+      "sha256": "a2d35617208fc1bbe766de1540fcc4400e4066cafe0cbc31e371e1ed89c5eb1d",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\mfc71.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\mfc71.dll",
+      "sha256": "4da5efdc46d126b45daeee8bc69c0ba2aa243589046b7dfd12a7e21b9bee6a32",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\mfc71enu.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\mfc71enu.dll",
+      "sha256": "177b0bac987e7882449bd7c5900406f61a997f97ea1797614c8d86f40f03648b",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\mfc71u.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\mfc71u.dll",
+      "sha256": "0c58f682e1b3af064963dd616e80609006e9317f2fcb0f3a51ed32fef13b1081",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\mfc80.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\mfc80.dll",
+      "sha256": "b4cb81e09ad0d537c776363b5ed6a4e8f57421a745b8c7974fb56e7b7ebe4baf",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\mfc80u.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\mfc80u.dll",
+      "sha256": "a2ac851f35066c2f13a7452b7a9a3fee05bfb42907ae77a6b85b212a2227fc36",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\mfcm80.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\mfcm80.dll",
+      "sha256": "54591e8634bf841f931ee38eac7872ed8474f07cd6642ae0e41b03aa7cfec853",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\mfcm80u.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\mfcm80u.dll",
+      "sha256": "3e20cdc123091703037ea364a5d9bd7fa0f32fb46a9f1403d07630e4e92d0f1b",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\msvcm80.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\msvcm80.dll",
+      "sha256": "e645846ffd536957f51fbe223e1dee0f834a5fc7043d956a71e6933c1ce5ad9e",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\msvcp71.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\msvcp71.dll",
+      "sha256": "df96156f6a548fd6fe5672918de5ae4509d3c810a57bffd2a91de45a3ed5b23b",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\msvcp80.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\msvcp80.dll",
+      "sha256": "384aaee2a103f7ed5c3ba59d4fb2ba22313aaa1fbc5d232c29dbc14d38e0b528",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\msvcr71.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\msvcr71.dll",
+      "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\msvcr80.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\msvcr80.dll",
+      "sha256": "9382aaed2db19cd75a70e38964f06c63f19f63c9dfb5a33b0c2d445bb41b6e46",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\physx3common_x86.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\physx3common_x86.dll",
+      "sha256": "ef78602513f0c3d383018c3e19a57b37334f8783dbb66421af3e066bc547ad1b",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\physx3cooking_x86.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\physx3cooking_x86.dll",
+      "sha256": "1918e186c788783dd17bed28ff3b3b18faec2089537bb938a27dbf0f8c0686a5",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\physx3_x86.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\physx3_x86.dll",
+      "sha256": "8b0ce49076ee8ca06742d12a092e8817187bebe0db01b520228c60882d0668c0",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\physxloader.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\physxloader.dll",
+      "sha256": "a6c291c97c33f017a2e8a3b7d3e4913fd8ac2e4e89e54ba8f2fb67f2406c837a",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\ssleay32.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\ssleay32.dll",
+      "sha256": "6e5b2ca72929ed61ba6ded61fd208fef74d36e76fa98eeab614bd8acf7e7a432",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\tbb.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\tbb.dll",
+      "sha256": "144a78ad2d7548b1bcd6f50fedda15101c17d1ee29f6b884d96d1de4b552c36e",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\tbbmalloc.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\tbbmalloc.dll",
+      "sha256": "c969e6f2f4e3ccd57736408872164b2ffa4aa0acdf0bee079b2f23b945153095",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\tbbmalloc_proxy.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\tbbmalloc_proxy.dll",
+      "sha256": "5c851c9092ce55c2c7bf41843abfa6f5f20680e4626db00de8bb021fce59a719",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\thaicheck.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\thaicheck.dll",
+      "sha256": "29ce41be212ec2f3546fe8fdecc7aa76794ffe1b58635a563c1b76e0a88ed7ac",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\vcomp.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\vcomp.dll",
+      "sha256": "3bb2505986c41c1b27b713baddd2b32cdb54e0cc693aeb4d33c0099eb107ae0c",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\GS Client\\GS Client\\vcruntime140.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\vcruntime140.dll",
+      "sha256": "ff9c1123cff493a8f5eacb91115611b6c1c808b30c82af9b6f388c0ef1f6b46d",
+      "category": "supplied_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\BugTrapD.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\BugTrapD.dll",
+      "sha256": "21e26967f0594eed419def2eb5799bcd268096bc07c8996edc895d3a71f10d8c",
+      "category": "existing_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\d3dxof.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dxof.dll",
+      "sha256": "ed4b421a10d24dc03b0372d11924b415ed0cdc8896490826344879d58dc0d11b",
+      "category": "existing_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\tbbmalloc_debug.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\tbbmalloc_debug.dll",
+      "sha256": "8bfe67deca95b08e165fc79b56518152298aaa6b837d540abacc7102c169be1d",
+      "category": "existing_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\tbbmalloc_proxy_debug.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\tbbmalloc_proxy_debug.dll",
+      "sha256": "c6dd362cf4c013cf5c3f6e18880419334829ed207f04a19c46bc7fa2cf43909c",
+      "category": "existing_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\tbb_debug.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\tbb_debug.dll",
+      "sha256": "681fa6aea61bdef8d9d0f16b174f11edd02289314db6446f4070962cf362a3c1",
+      "category": "existing_legacy_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\BugTrap.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\BugTrap.dll",
+      "sha256": "b81afe1887aca7c5dc6ead9a825f991480eaa576cbff6d3bef55f86a070236bd",
+      "category": "current_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\d3dx9_26.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\d3dx9_26.dll",
+      "sha256": "8ea96fe01c3c86a36fcb3795ae03eb12034003e335ef475571efaeda17c5bc78",
+      "category": "current_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\d3dxof.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\d3dxof.dll",
+      "sha256": "ed4b421a10d24dc03b0372d11924b415ed0cdc8896490826344879d58dc0d11b",
+      "category": "current_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\GS_Apex90.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\GS_Apex90.dll",
+      "sha256": "0b8671855a560850d019a48eff0794d912f3605c9f86fcacd77d1803ea784572",
+      "category": "current_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\GS_VTC90.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\GS_VTC90.dll",
+      "sha256": "4e56c5e92bb2147a31d53c6f95959775c620a5af0aca0b66233ffa41a525246d",
+      "category": "current_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\PhysX3Common_x86.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\PhysX3Common_x86.dll",
+      "sha256": "eb0c3a0cac707f470eb75b957b6bdac88f5b5815ad71cc821ddc96bf2470a557",
+      "category": "current_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\PhysX3Cooking_x86.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\PhysX3Cooking_x86.dll",
+      "sha256": "766dd47b52ca408a980621a1069854c296c41fd467d81589e36fd40bcdb69d2e",
+      "category": "current_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\PhysX3_x86.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\PhysX3_x86.dll",
+      "sha256": "726583d98914999c7812e45c45e592d626aabf119d90f2fcf5846b5ba9af063d",
+      "category": "current_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\tbb.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\tbb.dll",
+      "sha256": "8cee6b529508a2308e9fe4acd31a803423730a2a5bf66f0d1c361f551c680868",
+      "category": "current_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\tbbmalloc.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\tbbmalloc.dll",
+      "sha256": "be06ea4a0beace297ab2208127c171002d7f3ec818a12b0893e0ad9e5b1bed3d",
+      "category": "current_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\tbbmalloc_proxy.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\tbbmalloc_proxy.dll",
+      "sha256": "a5ae73fc5931482b2f4d0dc57d5dad420f33236222c4f4c0ce41c52ee0f1e51d",
+      "category": "current_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\mfc140.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\mfc140.dll",
+      "sha256": "32650fb886bf4a721a55883140fdaba285fb3829b91f3e4940e56fb8d2023410",
+      "category": "installed_microsoft_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\MSVCP140.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\MSVCP140.dll",
+      "sha256": "f0cda2a0cf1fe6fbbf579b9098462329d3aaa7513a207af2e0f33b01456e388a",
+      "category": "installed_microsoft_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\VCRUNTIME140.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\VCRUNTIME140.dll",
+      "sha256": "2fa6efc053203460a23d3a25158f227d895d2dadc63acc1a372da97c3a4281c3",
+      "category": "installed_microsoft_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\VCOMP140.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\VCOMP140.dll",
+      "sha256": "da9157373ab71f97f8920688f3d6f4057e3eb2ddd32895379ab9c15e69d598cd",
+      "category": "installed_microsoft_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\concrt140.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\concrt140.dll",
+      "sha256": "63de7cc3187265b1b1871b84a11b8a91d8f249018dcfb34e910bf3eb2a193d11",
+      "category": "installed_microsoft_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\msvcp140_1.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\msvcp140_1.dll",
+      "sha256": "b08edd7954ae9954d24eb344a8b0116a980c60179ff1b92d5219639e21028cc2",
+      "category": "installed_microsoft_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\msvcp140_2.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\msvcp140_2.dll",
+      "sha256": "5e3c52721f03d5f546d64dfdfa38302b1fc3eb79dc44a1ec7a3af69abb9653fe",
+      "category": "installed_microsoft_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\msvcp140_atomic_wait.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\msvcp140_atomic_wait.dll",
+      "sha256": "e1142584f337b9b650d6d888652cb24f7b16a7dd93476840a050047bb00f0463",
+      "category": "installed_microsoft_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\msvcp140_codecvt_ids.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\msvcp140_codecvt_ids.dll",
+      "sha256": "d4874db10c63990323696984eb2e2e799d952a1846437924c92153065b7259e4",
+      "category": "installed_microsoft_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\d3dxof.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dxof.dll",
+      "sha256": "ed4b421a10d24dc03b0372d11924b415ed0cdc8896490826344879d58dc0d11b",
+      "category": "installed_directx_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\d3dx9_26.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\d3dx9_26.dll",
+      "sha256": "8ea96fe01c3c86a36fcb3795ae03eb12034003e335ef475571efaeda17c5bc78",
+      "category": "installed_directx_x86_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\CharEdit.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\CharEdit.ini",
+      "sha256": "635a301b60b913e4e218654cf515b3462770a2f408ae249973ed8753d92193fb",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\country.luc",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\country.luc",
+      "sha256": "892c04e3c965dff14376978721d1cfe4631d9b1fc4b1b0fc505efd77bc063c38",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\Emulator.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\Emulator.ini",
+      "sha256": "b4c016bab7a0908883536d531fd84df130322c827e4820b4e57acce6d411935e",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\option.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\option.ini",
+      "sha256": "f3cf67fcc1592e3bd0d6f8ced3dcdf0bed8a47a508387abe9019b79830aad96c",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\param.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\param.ini",
+      "sha256": "ba961e5dc97726ca4200c667a63bf2e0510e6b9f33638f13b591685cce0520a7",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\QuestStrTable.xml",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\QuestStrTable.xml",
+      "sha256": "c34f37f8193c097acef4865c61a595fee82682ea8a6750cd49f3b281b2c149e0",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\ranonlineth.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\ranonlineth.ini",
+      "sha256": "821e9033642fab520fe3153a38190fc51cc99e17d02211ed4218ead065790146",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\WorldEdit.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\WorldEdit.ini",
+      "sha256": "071d185517b1c2da27ab0089b771669ec4769e03b2a795994fc93f20d8644370",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\xcrashreport.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\Legacy\\xcrashreport.ini",
+      "sha256": "d451753cfa1e3a95bc98ef812f1bbdff829022e0b5596425fb576dfba4bfe92a",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\d3dxof.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\d3dxof.dll",
+      "sha256": "ed4b421a10d24dc03b0372d11924b415ed0cdc8896490826344879d58dc0d11b",
+      "category": "installed_directx_x86_runtime"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\d3dx9_26.dll",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\d3dx9_26.dll",
+      "sha256": "8ea96fe01c3c86a36fcb3795ae03eb12034003e335ef475571efaeda17c5bc78",
+      "category": "installed_directx_x86_runtime"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\CharEdit.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\CharEdit.ini",
+      "sha256": "635a301b60b913e4e218654cf515b3462770a2f408ae249973ed8753d92193fb",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\country.luc",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\country.luc",
+      "sha256": "892c04e3c965dff14376978721d1cfe4631d9b1fc4b1b0fc505efd77bc063c38",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\Emulator.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\Emulator.ini",
+      "sha256": "b4c016bab7a0908883536d531fd84df130322c827e4820b4e57acce6d411935e",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\option.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\option.ini",
+      "sha256": "f3cf67fcc1592e3bd0d6f8ced3dcdf0bed8a47a508387abe9019b79830aad96c",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\param.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\param.ini",
+      "sha256": "ba961e5dc97726ca4200c667a63bf2e0510e6b9f33638f13b591685cce0520a7",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\QuestStrTable.xml",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\QuestStrTable.xml",
+      "sha256": "c34f37f8193c097acef4865c61a595fee82682ea8a6750cd49f3b281b2c149e0",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\ranonlineth.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\ranonlineth.ini",
+      "sha256": "821e9033642fab520fe3153a38190fc51cc99e17d02211ed4218ead065790146",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\WorldEdit.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\WorldEdit.ini",
+      "sha256": "071d185517b1c2da27ab0089b771669ec4769e03b2a795994fc93f20d8644370",
+      "category": "initial_configuration"
+    },
+    {
+      "source": "D:\\srcgs\\Client EP9\\xcrashreport.ini",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\xcrashreport.ini",
+      "sha256": "d451753cfa1e3a95bc98ef812f1bbdff829022e0b5596425fb576dfba4bfe92a",
+      "category": "initial_configuration"
+    }
+  ],
+  "root_exe_and_dll_unchanged": true,
+  "root_preimages": {
+    "D:\\srcgs\\Client EP9\\AgentServer.exe": "2566acefe4c9110480db4997ac39452cbd38f7d1d21bc89b9d6120cd4712492b",
+    "D:\\srcgs\\Client EP9\\AuthServer.exe": "7581f680cb7987510bd469ec9a1928fdd7090e79faf1d4e1c7eeaa10187d5b13",
+    "D:\\srcgs\\Client EP9\\CacheServer.exe": "4953695fccaa844f8cb0c3263e236276442894e33a1a8c5b7b8b04e9547e87ef",
+    "D:\\srcgs\\Client EP9\\CharEdit.exe": "2953a6e0656b720282ee20beb3bf0a656b50b9ea78fa4d7bdbc143b84880dfbb",
+    "D:\\srcgs\\Client EP9\\CommentTool.exe": "9b24b02675bc89641c7487a43edff312e3b577bd493198f4f6235b98d9551823",
+    "D:\\srcgs\\Client EP9\\CompareTool.exe": "c03666d549d93b4c0e9da88c6021420f6f91fbde3f9979fe4d912258484e8b52",
+    "D:\\srcgs\\Client EP9\\DataCheckTool.exe": "e296e7205f016d1904b013d942b312ffc2c7d230a72512afd970df5ac495e864",
+    "D:\\srcgs\\Client EP9\\EffectTool.exe": "96f22fa5b0c7856146e4fd13516a66c9afd26f32fb506ddb321ddd74948f25fc",
+    "D:\\srcgs\\Client EP9\\Emulator.exe": "fad9f498e58138d1763272e037b19574a917451fec93c6265a938031ad6b8863",
+    "D:\\srcgs\\Client EP9\\FieldServer.exe": "fd0afa3dbc7404973b7d5d60a2a0d62ee85f186702b3559001393e3021ddbb9d",
+    "D:\\srcgs\\Client EP9\\FileSystem.exe": "1f86c48a1fb0385658c8fb8648991fa16e4ca74d362fcb8a0caeca42b2ec0793",
+    "D:\\srcgs\\Client EP9\\Game.exe": "eadff2fd8f9a81ccb12185e3fe9305ca1058a7cc9b7a00ba70415f5503286700",
+    "D:\\srcgs\\Client EP9\\GenItemTool.exe": "2f518c39b27b03bcec079471b509fb4ec0fd6d7bb0f793810465fc057ca0b998",
+    "D:\\srcgs\\Client EP9\\GMCharEdit.exe": "9af009886b6e2faf59fcab2d70e4516d6403936b803eb5bdbc7a5c5729be2ed7",
+    "D:\\srcgs\\Client EP9\\HelpEdit.exe": "f5021b31fa6d2ed097cbc095450a952af045eeec5e74fa0712f57cf19a238677",
+    "D:\\srcgs\\Client EP9\\ItemDataMergerTool.exe": "a7eaaa6af50f2b7c5260afb3cd214e5303f95bafa20a1cf07aa5d2a21862a8a3",
+    "D:\\srcgs\\Client EP9\\ItemEdit.exe": "023a9f0fa0b7aa819c192c436bbdfde4c750eb171e387c2b932f71bab90e06a9",
+    "D:\\srcgs\\Client EP9\\launcher.exe": "8aad345ce6152878bc4920cae95fe65cf1fc3a2d816cecdf7998ccaf2ead81cf",
+    "D:\\srcgs\\Client EP9\\launcher4d.exe": "8aad345ce6152878bc4920cae95fe65cf1fc3a2d816cecdf7998ccaf2ead81cf",
+    "D:\\srcgs\\Client EP9\\LevelEdit.exe": "e315f149fdc6236b0e34ab3f6fba960ca0d278b9097ad1186d104e48dc835453",
+    "D:\\srcgs\\Client EP9\\LoginServer.exe": "128dc5e01d48d6283ab4f8a73b13e89f8a18c7cd122b8d766e0f80131cb56abc",
+    "D:\\srcgs\\Client EP9\\MMPC.exe": "f69f63033fad886cfd1e6bc1936c7cec980d1b3d509611d8e7066874671ad3f9",
+    "D:\\srcgs\\Client EP9\\MobNpcEdit.exe": "3b4aeff632756fd781e744e6a1605539488bfaa08b85c9428013313f0d9b5781",
+    "D:\\srcgs\\Client EP9\\MoneyManager.exe": "df042a4d460471a888a010bf6ab2f3db9fb7e76322eb4ff5c293a2219d80ed71",
+    "D:\\srcgs\\Client EP9\\NpcAction.exe": "56e8b841bb4d673735bf7d28fea19198974e58acb25659f972fe69ca28095b90",
+    "D:\\srcgs\\Client EP9\\PreDownloader.exe": "622589fa23a2ace18c7e9a741983041c5d11b8264e0aeb010d721a295eccfa4b",
+    "D:\\srcgs\\Client EP9\\QuestEdit.exe": "93e1f7ef69c6f690567b87467fd9774cde769d9148f34570cded1c095cce1e7a",
+    "D:\\srcgs\\Client EP9\\RandomOptionEdit.exe": "433cf4244f4d10676328f8eb109f38b865f3de6d355ad34d37aa62b9016b18b5",
+    "D:\\srcgs\\Client EP9\\RandomOptionTool.exe": "5ef3d4eef47e073063959a72650babdd87afd9bec6b8ca86972d1b8c0d319a62",
+    "D:\\srcgs\\Client EP9\\RanOnline.exe": "4b8fec1607bba9287a341f5515d5b860edb352dd01180fdd7504023583f3e37d",
+    "D:\\srcgs\\Client EP9\\RanOnlineEd.exe": "dabe124a97dd0ede56c964994355c4b9ee02dee5c4add9a5fad81e860feacf8c",
+    "D:\\srcgs\\Client EP9\\RanOnlineGS.exe": "4b8fec1607bba9287a341f5515d5b860edb352dd01180fdd7504023583f3e37d",
+    "D:\\srcgs\\Client EP9\\RanOnlineInstaller.exe": "a4c34c5efa1d99236cd17838beaa9139e30bc36a6bace8e12d48e30b53f1af7b",
+    "D:\\srcgs\\Client EP9\\RanOnlineInstallerD.exe": "106fbe3fba52c3be3ce5145200e2b357b4c26c0674b13bcbc4b85ab8b551181b",
+    "D:\\srcgs\\Client EP9\\RanStatistics.exe": "5815a25cb43ee08bd34b05f8bdce78fbeecd4d26fd72581084f62ba30711287f",
+    "D:\\srcgs\\Client EP9\\REditor.exe": "ce61b468f8569592151f1ca31d9b0151dc38ed83b18950a896fac58e4971ac50",
+    "D:\\srcgs\\Client EP9\\ReportFiles.exe": "74b5d5deb5753800f542dac3d35246453d3bbde599b1e4100af772b58b7afabc",
+    "D:\\srcgs\\Client EP9\\ServerManager.exe": "46c9017e4460bf15ffa1ee91db38599b3324134d63205038bd412b7a1c2a2fee",
+    "D:\\srcgs\\Client EP9\\SessionServer.exe": "172d88d6b04f020ff6f0b4a1f26ae658a94fd2213a9065a63760834f5a364d5a",
+    "D:\\srcgs\\Client EP9\\SkillEdit.exe": "7ffa624814dcc40d7bcc3c0a226efd08434bb4d3cd475ec3899c1da145ffcce9",
+    "D:\\srcgs\\Client EP9\\SNSTool.exe": "faa645a809fdbd24cef7a90b10866471c18679f8ff408d0cab0ddf4947c95dad",
+    "D:\\srcgs\\Client EP9\\SoundSourceManager.exe": "342048c260e35cd29658d1fbf4f174f6a9654f2c19d17b2018f8a28dd0f72f81",
+    "D:\\srcgs\\Client EP9\\SpecialTool.exe": "0612d5ba90a98f536576d34b9ea553e71beeaab436ce0ebaf5862d1663c14753",
+    "D:\\srcgs\\Client EP9\\StringEncrypt.exe": "07bb8e6c1f4b5a554d559519dedd039fc1f4301fdbbd099ad54eaa24f9924409",
+    "D:\\srcgs\\Client EP9\\SymbolServer.exe": "b22d98c09b86c1eaabb1b168fc8621bfb92ec41f3f99f997f4d672ef17324120",
+    "D:\\srcgs\\Client EP9\\SymbolServerForLauncher.exe": "0be92b6e278bb02d1ddc7b876ac6893ec0a91ff7c36052aeaf10b8f41125bd95",
+    "D:\\srcgs\\Client EP9\\SymbolServerForTools.exe": "f61b03f3424e2b24b24deaf762a24062872165f6832d4d5cc82caab46ab51efa",
+    "D:\\srcgs\\Client EP9\\TextureTool.exe": "a64d9357602160dc597b07afbd2e6aaad6ccb540f8f0401aca84403ea377199c",
+    "D:\\srcgs\\Client EP9\\VerMan.exe": "1b687db11403cd2f9a6eb445df5cfd83400c7697e9a7e9d6f60e56764760cc8e",
+    "D:\\srcgs\\Client EP9\\VerManD.exe": "4111e18375ebf946ee33bae857d596448f3ac17a55495807ad2949b141590d32",
+    "D:\\srcgs\\Client EP9\\VersionMaker.exe": "3ba09fa72565ebc3ee10f1807f7b63b12e74f8c4ac719aa6a31909c71b9a3cb3",
+    "D:\\srcgs\\Client EP9\\VersionManager.exe": "634a9194a7592fd34fcf918a1ab99872ee7dfee7dc7eefd655a0b2f7a5e8ad58",
+    "D:\\srcgs\\Client EP9\\WorldEdit.exe": "06158f37215a4369870991a79b1074fbab2b3e7c885cb97d9b5acabd06d9e03a",
+    "D:\\srcgs\\Client EP9\\BugTrap-x64.dll": "88be2de5d6b85d65cc1c6f8f525299699932b69812a947bf23ae104ffad84d54",
+    "D:\\srcgs\\Client EP9\\BugTrap.dll": "38063d56623307e1e15ded20f9333b59aa2b8019b7443abeeed6295c5d23b3a8",
+    "D:\\srcgs\\Client EP9\\BugTrapD.dll": "21e26967f0594eed419def2eb5799bcd268096bc07c8996edc895d3a71f10d8c",
+    "D:\\srcgs\\Client EP9\\D3DCompiler_43.dll": "ffedb064adc25328b24dcf145b04045a867a5574c931516d7845babf2a08937f",
+    "D:\\srcgs\\Client EP9\\d3dx9d.dll": "ce7011768c6cf7abcb6a2d5424b07f3cad9f617899382d0394d2a57835042c2c",
+    "D:\\srcgs\\Client EP9\\d3dx9d_24.dll": "3d1696eb444379a89f06248f8c51896a54b461b798425489104e0e3b515b988e",
+    "D:\\srcgs\\Client EP9\\d3dx9d_25.dll": "f2b2f1c2f536ca38cff50fac06bc7e76f7fae5a7a7137329046adf28bb279e92",
+    "D:\\srcgs\\Client EP9\\d3dx9d_26.dll": "776ce5259a2d9720991278decf4472938ef35841872d7e6310003005078551b7",
+    "D:\\srcgs\\Client EP9\\d3dx9d_27.dll": "1baa0bc0e67e829b560e3bba1b1f9b1d1bebbcea0d98400e10e0a79eb1c138e1",
+    "D:\\srcgs\\Client EP9\\d3dx9d_28.dll": "6195552fee6e27e31f915e410ee8ea51eff32df6d7dfdff13071639ca1a325ed",
+    "D:\\srcgs\\Client EP9\\d3dx9d_43.dll": "8d866e7c6c998539a4451a7dd8aa97519fbc865deeb6b6b917b8f78e2ea2a80c",
+    "D:\\srcgs\\Client EP9\\d3dx9_24.dll": "94ec67763f67932dd4273ef5cc12889a5cef090ffea3ee78a80c7b530272b1b5",
+    "D:\\srcgs\\Client EP9\\d3dx9_25.dll": "4c54df27ce84d21b2924e64ff79b13e7876ce85d8e0c9c1d0abd8da73888187a",
+    "D:\\srcgs\\Client EP9\\d3dx9_26.dll": "8ea96fe01c3c86a36fcb3795ae03eb12034003e335ef475571efaeda17c5bc78",
+    "D:\\srcgs\\Client EP9\\d3dx9_27.dll": "a70d571cd675c97c9eeb4a234dba1d667ffb54ec3bb14defb36b3e2f605ae257",
+    "D:\\srcgs\\Client EP9\\d3dx9_28.dll": "f3e391b5f1c1f9637cabf2b812b6f5d65e4776c89d779f506f6b643cc563176d",
+    "D:\\srcgs\\Client EP9\\d3dx9_29.dll": "c5e21c18f8c79bc517da59e3192c39ea73bdcaf85867628187f6b3cca07dd21f",
+    "D:\\srcgs\\Client EP9\\d3dx9_30.dll": "5edeed79f2359527a55b8189cfa8b9b121cd608d44eead905a0f3436938ad532",
+    "D:\\srcgs\\Client EP9\\d3dx9_43.dll": "36b84dfa0ef9d3ff3549a7ad54d2a8032bd22c879219ee1a959137c4ef8786c4",
+    "D:\\srcgs\\Client EP9\\d3dxof.dll": "ed4b421a10d24dc03b0372d11924b415ed0cdc8896490826344879d58dc0d11b",
+    "D:\\srcgs\\Client EP9\\dbghelp.dll": "9a26ffaffb26fa6549c6da75f76238a903ca723f9dad356fba8d91067fe312fd",
+    "D:\\srcgs\\Client EP9\\ijl15.dll": "41d37bfb0a39017497e0aa373dc01f71ac9c5046c75f7cd269bee52112a5f3a1",
+    "D:\\srcgs\\Client EP9\\libeay32.dll": "86009d6253bf684d94b66ff140baf9c6efbdb812dfc61c4d1b514637188f848b",
+    "D:\\srcgs\\Client EP9\\libxl.dll": "bc857e608337b4ca8d96de8201ff6dd583bcf5e08bd23c7da1a37761d2638221",
+    "D:\\srcgs\\Client EP9\\MemDog.dll": "a2d35617208fc1bbe766de1540fcc4400e4066cafe0cbc31e371e1ed89c5eb1d",
+    "D:\\srcgs\\Client EP9\\mfc71.dll": "4da5efdc46d126b45daeee8bc69c0ba2aa243589046b7dfd12a7e21b9bee6a32",
+    "D:\\srcgs\\Client EP9\\mfc71enu.dll": "177b0bac987e7882449bd7c5900406f61a997f97ea1797614c8d86f40f03648b",
+    "D:\\srcgs\\Client EP9\\mfc71u.dll": "0c58f682e1b3af064963dd616e80609006e9317f2fcb0f3a51ed32fef13b1081",
+    "D:\\srcgs\\Client EP9\\mfc80.dll": "b4cb81e09ad0d537c776363b5ed6a4e8f57421a745b8c7974fb56e7b7ebe4baf",
+    "D:\\srcgs\\Client EP9\\mfc80u.dll": "a2ac851f35066c2f13a7452b7a9a3fee05bfb42907ae77a6b85b212a2227fc36",
+    "D:\\srcgs\\Client EP9\\mfcm80.dll": "54591e8634bf841f931ee38eac7872ed8474f07cd6642ae0e41b03aa7cfec853",
+    "D:\\srcgs\\Client EP9\\mfcm80u.dll": "3e20cdc123091703037ea364a5d9bd7fa0f32fb46a9f1403d07630e4e92d0f1b",
+    "D:\\srcgs\\Client EP9\\msvcm80.dll": "e645846ffd536957f51fbe223e1dee0f834a5fc7043d956a71e6933c1ce5ad9e",
+    "D:\\srcgs\\Client EP9\\msvcp71.dll": "df96156f6a548fd6fe5672918de5ae4509d3c810a57bffd2a91de45a3ed5b23b",
+    "D:\\srcgs\\Client EP9\\msvcp80.dll": "384aaee2a103f7ed5c3ba59d4fb2ba22313aaa1fbc5d232c29dbc14d38e0b528",
+    "D:\\srcgs\\Client EP9\\msvcr71.dll": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe",
+    "D:\\srcgs\\Client EP9\\msvcr80.dll": "9382aaed2db19cd75a70e38964f06c63f19f63c9dfb5a33b0c2d445bb41b6e46",
+    "D:\\srcgs\\Client EP9\\msvcr90.dll": "15535ee0dc5f14284fbf1dd975ffece2ca45547e03752a6abacfc54b6099d2f5",
+    "D:\\srcgs\\Client EP9\\msvcr90d.dll": "49b324d3a9c6aa0ac43a0a0e6b987fe25ba70211c288926a5bbd43d9f6da0a1e",
+    "D:\\srcgs\\Client EP9\\PhysX3Common_x64.dll": "ca7990265d7fb679a4604f108676e979c688ba1558d31c0dbfe0188a6b4c90b6",
+    "D:\\srcgs\\Client EP9\\physx3common_x86.dll": "ef78602513f0c3d383018c3e19a57b37334f8783dbb66421af3e066bc547ad1b",
+    "D:\\srcgs\\Client EP9\\PhysX3Cooking_x64.dll": "4478b2511a0b248969a9f255bef06d928f602cbebaa4f0e9320af687c9657f49",
+    "D:\\srcgs\\Client EP9\\physx3cooking_x86.dll": "1918e186c788783dd17bed28ff3b3b18faec2089537bb938a27dbf0f8c0686a5",
+    "D:\\srcgs\\Client EP9\\PhysX3_x64.dll": "0232a7cf2cd80061905a43e25bcd94c89a69ab24a48c1edf962ee0b5d42a1cb4",
+    "D:\\srcgs\\Client EP9\\physx3_x86.dll": "8b0ce49076ee8ca06742d12a092e8817187bebe0db01b520228c60882d0668c0",
+    "D:\\srcgs\\Client EP9\\physxloader.dll": "a6c291c97c33f017a2e8a3b7d3e4913fd8ac2e4e89e54ba8f2fb67f2406c837a",
+    "D:\\srcgs\\Client EP9\\ssleay32.dll": "6e5b2ca72929ed61ba6ded61fd208fef74d36e76fa98eeab614bd8acf7e7a432",
+    "D:\\srcgs\\Client EP9\\tbb.dll": "f90cc9b0849c7857bb204f2f0731d1975f03306fcf12b0c33f8775afbb3fd715",
+    "D:\\srcgs\\Client EP9\\tbbmalloc.dll": "4ade944f283c17ee6e41da01e82291bfdfdd94f80e98b5f1d80b9d0de84d10fb",
+    "D:\\srcgs\\Client EP9\\tbbmalloc_debug.dll": "8bfe67deca95b08e165fc79b56518152298aaa6b837d540abacc7102c169be1d",
+    "D:\\srcgs\\Client EP9\\tbbmalloc_proxy.dll": "3f41d563ff8ac849268f7b5c2add3ce1e64cbf20878b848aca14694cd52f1fc5",
+    "D:\\srcgs\\Client EP9\\tbbmalloc_proxy_debug.dll": "c6dd362cf4c013cf5c3f6e18880419334829ed207f04a19c46bc7fa2cf43909c",
+    "D:\\srcgs\\Client EP9\\tbb_debug.dll": "681fa6aea61bdef8d9d0f16b174f11edd02289314db6446f4070962cf362a3c1",
+    "D:\\srcgs\\Client EP9\\thaicheck.dll": "29ce41be212ec2f3546fe8fdecc7aa76794ffe1b58635a563c1b76e0a88ed7ac",
+    "D:\\srcgs\\Client EP9\\vcomp.dll": "3bb2505986c41c1b27b713baddd2b32cdb54e0cc693aeb4d33c0099eb107ae0c",
+    "D:\\srcgs\\Client EP9\\vcruntime140.dll": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+  },
+  "current_missing_sdk": "LibXL 3.9.2 x86 DLL",
+  "legacy_tools_are_new_builds": false,
+  "applications_executed": false,
+  "original_files_deleted": false
+}

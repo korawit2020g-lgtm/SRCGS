@@ -1,0 +1,3431 @@
+{
+  "cfg_files": 171,
+  "versions": {
+    "0x115": 168,
+    "0x114": 3
+  },
+  "dependency_gaps": 171,
+  "without_reference": 1,
+  "files": [
+    {
+      "file": "a_m_drm_agi_00_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_att01.cfg",
+      "animation": "a_m_drm_agi_00_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_00_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_00_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_run.cfg",
+      "animation": "a_m_drm_agi_00_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_00_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_00_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_stay.cfg",
+      "animation": "a_m_drm_agi_00_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_00_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_00_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_stemina.cfg",
+      "animation": "a_m_drm_agi_00_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_00_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_00_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_strock.cfg",
+      "animation": "a_m_drm_agi_00_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_00_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_00_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_walk.cfg",
+      "animation": "a_m_drm_agi_00_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_00_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_00_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_att01.cfg",
+      "animation": "a_m_drm_agi_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_att02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_att02.cfg",
+      "animation": "a_m_drm_agi_att02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_att02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_att02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_att03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_att03.cfg",
+      "animation": "a_m_drm_agi_att03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_att03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_att03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_certification.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_certification.cfg",
+      "animation": "a_m_drm_agi_certification.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_certification.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_certification.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_run.cfg",
+      "animation": "a_m_drm_agi_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_safezone.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_safezone.cfg",
+      "animation": "a_m_drm_agi_safezone.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_safezone.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_safezone.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_stay.cfg",
+      "animation": "a_m_drm_agi_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_stemina.cfg",
+      "animation": "a_m_drm_agi_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_strock.cfg",
+      "animation": "a_m_drm_agi_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_agi_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_walk.cfg",
+      "animation": "a_m_drm_agi_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_agi_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_agi_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_00_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_att01.cfg",
+      "animation": "a_m_drm_pow_00_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_00_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_00_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_run.cfg",
+      "animation": "a_m_drm_pow_00_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_00_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_00_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_stay.cfg",
+      "animation": "a_m_drm_pow_00_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_00_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_00_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_stemina.cfg",
+      "animation": "a_m_drm_pow_00_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_00_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_00_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_strock.cfg",
+      "animation": "a_m_drm_pow_00_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_00_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_00_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_walk.cfg",
+      "animation": "a_m_drm_pow_00_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_00_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_00_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_att01.cfg",
+      "animation": "a_m_drm_pow_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_att02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_att02.cfg",
+      "animation": "a_m_drm_pow_att02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_att02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_att02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_att03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_att03.cfg",
+      "animation": "a_m_drm_pow_att03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_att03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_att03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_certification.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_certification.cfg",
+      "animation": "a_m_drm_pow_certification.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_certification.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_certification.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_run.cfg",
+      "animation": "a_m_drm_pow_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_safezone.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_safezone.cfg",
+      "animation": "a_m_drm_pow_safezone.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_safezone.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_safezone.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_stay.cfg",
+      "animation": "a_m_drm_pow_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_stemina.cfg",
+      "animation": "a_m_drm_pow_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_strock.cfg",
+      "animation": "a_m_drm_pow_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_pow_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_walk.cfg",
+      "animation": "a_m_drm_pow_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_pow_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_pow_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_00_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_att01.cfg",
+      "animation": "a_m_drm_spr_00_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_00_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_00_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_run.cfg",
+      "animation": "a_m_drm_spr_00_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_00_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_00_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_stay.cfg",
+      "animation": "a_m_drm_spr_00_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_00_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_00_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_stemina.cfg",
+      "animation": "a_m_drm_spr_00_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_00_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_00_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_strock.cfg",
+      "animation": "a_m_drm_spr_00_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_00_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_00_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_walk.cfg",
+      "animation": "a_m_drm_spr_00_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_00_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_00_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_att01.cfg",
+      "animation": "a_m_drm_spr_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_att02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_att02.cfg",
+      "animation": "a_m_drm_spr_att02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_att02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_att02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_att03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_att03.cfg",
+      "animation": "a_m_drm_spr_att03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_att03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_att03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_certification.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_certification.cfg",
+      "animation": "a_m_drm_spr_certification.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_certification.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_certification.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_run.cfg",
+      "animation": "a_m_drm_spr_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_safezone.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_safezone.cfg",
+      "animation": "a_m_drm_spr_safezone.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_safezone.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_safezone.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_stay.cfg",
+      "animation": "a_m_drm_spr_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_stemina.cfg",
+      "animation": "a_m_drm_spr_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_strock.cfg",
+      "animation": "a_m_drm_spr_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_drm_spr_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_walk.cfg",
+      "animation": "a_m_drm_spr_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_drm_spr_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_drm_spr_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_e_058.cfg",
+      "version": "0x114",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_e_058.cfg",
+      "animation": "a_m_e_058.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_e_058.bin",
+          "player": null,
+          "reference": null
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m.x"
+        }
+      ]
+    },
+    {
+      "file": "a_m_skinpose.cfg",
+      "version": "0x114",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_skinpose.cfg",
+      "animation": "a_m_skinpose.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_m_skinpose.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_m_skinpose.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_00_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_att01.cfg",
+      "animation": "a_w_drm_agi_00_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_00_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_00_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_run.cfg",
+      "animation": "a_w_drm_agi_00_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_00_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_00_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_stay.cfg",
+      "animation": "a_w_drm_agi_00_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_00_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_00_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_stemina.cfg",
+      "animation": "a_w_drm_agi_00_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_00_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_00_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_strock.cfg",
+      "animation": "a_w_drm_agi_00_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_00_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_00_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_walk.cfg",
+      "animation": "a_w_drm_agi_00_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_00_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_00_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_att01.cfg",
+      "animation": "a_w_drm_agi_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_att02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_att02.cfg",
+      "animation": "a_w_drm_agi_att02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_att02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_att02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_att03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_att03.cfg",
+      "animation": "a_w_drm_agi_att03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_att03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_att03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_certification.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_certification.cfg",
+      "animation": "a_w_drm_agi_certification.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_certification.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_certification.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_run.cfg",
+      "animation": "a_w_drm_agi_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_safezone.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_safezone.cfg",
+      "animation": "a_w_drm_agi_safezone.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_safezone.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_safezone.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_stay.cfg",
+      "animation": "a_w_drm_agi_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_stemina.cfg",
+      "animation": "a_w_drm_agi_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_strock.cfg",
+      "animation": "a_w_drm_agi_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_agi_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_walk.cfg",
+      "animation": "a_w_drm_agi_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_agi_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_agi_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_00_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_att01.cfg",
+      "animation": "a_w_drm_pow_00_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_00_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_00_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_run.cfg",
+      "animation": "a_w_drm_pow_00_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_00_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_00_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_stay.cfg",
+      "animation": "a_w_drm_pow_00_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_00_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_00_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_stemina.cfg",
+      "animation": "a_w_drm_pow_00_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_00_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_00_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_strock.cfg",
+      "animation": "a_w_drm_pow_00_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_00_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_00_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_walk.cfg",
+      "animation": "a_w_drm_pow_00_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_00_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_00_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_att01.cfg",
+      "animation": "a_w_drm_pow_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_att02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_att02.cfg",
+      "animation": "a_w_drm_pow_att02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_att02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_att02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_att03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_att03.cfg",
+      "animation": "a_w_drm_pow_att03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_att03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_att03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_certification.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_certification.cfg",
+      "animation": "a_w_drm_pow_certification.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_certification.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_certification.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_run.cfg",
+      "animation": "a_w_drm_pow_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_safezone.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_safezone.cfg",
+      "animation": "a_w_drm_pow_safezone.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_safezone.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_safezone.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_stay.cfg",
+      "animation": "a_w_drm_pow_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_stemina.cfg",
+      "animation": "a_w_drm_pow_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_strock.cfg",
+      "animation": "a_w_drm_pow_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_pow_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_walk.cfg",
+      "animation": "a_w_drm_pow_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_pow_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_pow_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_00_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_att01.cfg",
+      "animation": "a_w_drm_spr_00_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_00_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_00_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_run.cfg",
+      "animation": "a_w_drm_spr_00_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_00_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_00_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_stay.cfg",
+      "animation": "a_w_drm_spr_00_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_00_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_00_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_stemina.cfg",
+      "animation": "a_w_drm_spr_00_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_00_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_00_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_strock.cfg",
+      "animation": "a_w_drm_spr_00_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_00_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_00_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_walk.cfg",
+      "animation": "a_w_drm_spr_00_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_00_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_00_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_att01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_att01.cfg",
+      "animation": "a_w_drm_spr_att01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_att01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_att01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_att02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_att02.cfg",
+      "animation": "a_w_drm_spr_att02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_att02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_att02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_att03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_att03.cfg",
+      "animation": "a_w_drm_spr_att03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_att03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_att03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_certification.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_certification.cfg",
+      "animation": "a_w_drm_spr_certification.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_certification.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_certification.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_run.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_run.cfg",
+      "animation": "a_w_drm_spr_run.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_run.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_run.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_safezone.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_safezone.cfg",
+      "animation": "a_w_drm_spr_safezone.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_safezone.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_safezone.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_stay.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_stay.cfg",
+      "animation": "a_w_drm_spr_stay.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_stay.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_stay.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_stemina.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_stemina.cfg",
+      "animation": "a_w_drm_spr_stemina.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_stemina.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_stemina.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_strock.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_strock.cfg",
+      "animation": "a_w_drm_spr_strock.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_strock.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_strock.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_drm_spr_walk.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_walk.cfg",
+      "animation": "a_w_drm_spr_walk.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_drm_spr_walk.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_drm_spr_walk.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "a_w_skinpose.cfg",
+      "version": "0x114",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_skinpose.cfg",
+      "animation": "a_w_skinpose.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "a_w_skinpose.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\a_w_skinpose.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_a2_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_01.cfg",
+      "animation": "m_drm_a2_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_a2_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_a2_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_02.cfg",
+      "animation": "m_drm_a2_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_a2_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_a2_03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_03.cfg",
+      "animation": "m_drm_a2_03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_a2_03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_a2_04.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_04.cfg",
+      "animation": "m_drm_a2_04.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_a2_04.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_04.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_a2_05.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_05.cfg",
+      "animation": "m_drm_a2_05.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_a2_05.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_05.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_a2_06.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_06.cfg",
+      "animation": "m_drm_a2_06.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_a2_06.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_06.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_a2_07.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_07.cfg",
+      "animation": "m_drm_a2_07.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_a2_07.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_07.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_a2_08.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_08.cfg",
+      "animation": "m_drm_a2_08.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_a2_08.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_08.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_a2_09.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_09.cfg",
+      "animation": "m_drm_a2_09.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_a2_09.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_a2_09.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_b2_00.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_00.cfg",
+      "animation": "m_drm_b2_00.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_b2_00.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_00.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_b2_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_01.cfg",
+      "animation": "m_drm_b2_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_b2_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_b2_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_02.cfg",
+      "animation": "m_drm_b2_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_b2_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_b2_03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_03.cfg",
+      "animation": "m_drm_b2_03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_b2_03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_b2_04.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_04.cfg",
+      "animation": "m_drm_b2_04.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_b2_04.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_04.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_b2_05.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_05.cfg",
+      "animation": "m_drm_b2_05.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_b2_05.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_05.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_b2_06.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_06.cfg",
+      "animation": "m_drm_b2_06.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_b2_06.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_06.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_b2_07.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_07.cfg",
+      "animation": "m_drm_b2_07.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_b2_07.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_07.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_b2_08.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_08.cfg",
+      "animation": "m_drm_b2_08.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_b2_08.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_b2_08.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_c2_00.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_00.cfg",
+      "animation": "m_drm_c2_00.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_c2_00.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_00.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_c2_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_01.cfg",
+      "animation": "m_drm_c2_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_c2_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_c2_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_02.cfg",
+      "animation": "m_drm_c2_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_c2_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_c2_03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_03.cfg",
+      "animation": "m_drm_c2_03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_c2_03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_c2_04.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_04.cfg",
+      "animation": "m_drm_c2_04.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_c2_04.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_04.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_c2_05.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_05.cfg",
+      "animation": "m_drm_c2_05.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_c2_05.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_05.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_c2_06.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_06.cfg",
+      "animation": "m_drm_c2_06.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_c2_06.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_06.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_c2_07.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_07.cfg",
+      "animation": "m_drm_c2_07.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_c2_07.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_07.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_c2_08.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_08.cfg",
+      "animation": "m_drm_c2_08.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_c2_08.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_c2_08.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_d2_00.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d2_00.cfg",
+      "animation": "m_drm_d2_00.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_d2_00.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d2_00.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_d2_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d2_01.cfg",
+      "animation": "m_drm_d2_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_d2_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d2_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_d2_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d2_02.cfg",
+      "animation": "m_drm_d2_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_d2_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d2_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_d3_00.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d3_00.cfg",
+      "animation": "m_drm_d3_00.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_d3_00.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d3_00.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_d3_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d3_01.cfg",
+      "animation": "m_drm_d3_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_d3_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d3_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_d3_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d3_02.cfg",
+      "animation": "m_drm_d3_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_d3_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d3_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_d4_00.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d4_00.cfg",
+      "animation": "m_drm_d4_00.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_d4_00.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d4_00.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_d4_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d4_01.cfg",
+      "animation": "m_drm_d4_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_d4_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d4_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "m_drm_d4_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d4_02.cfg",
+      "animation": "m_drm_d4_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "m_drm_d4_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\m_drm_d4_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_m_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_a2_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_01.cfg",
+      "animation": "w_drm_a2_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_a2_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_a2_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_02.cfg",
+      "animation": "w_drm_a2_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_a2_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_a2_03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_03.cfg",
+      "animation": "w_drm_a2_03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_a2_03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_a2_04.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_04.cfg",
+      "animation": "w_drm_a2_04.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_a2_04.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_04.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_a2_05.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_05.cfg",
+      "animation": "w_drm_a2_05.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_a2_05.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_05.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_a2_06.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_06.cfg",
+      "animation": "w_drm_a2_06.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_a2_06.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_06.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_a2_07.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_07.cfg",
+      "animation": "w_drm_a2_07.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_a2_07.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_07.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_a2_08.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_08.cfg",
+      "animation": "w_drm_a2_08.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_a2_08.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_08.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_a2_09.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_09.cfg",
+      "animation": "w_drm_a2_09.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_a2_09.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_a2_09.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_b2_00.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_00.cfg",
+      "animation": "w_drm_b2_00.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_b2_00.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_00.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_b2_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_01.cfg",
+      "animation": "w_drm_b2_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_b2_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_b2_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_02.cfg",
+      "animation": "w_drm_b2_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_b2_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_b2_03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_03.cfg",
+      "animation": "w_drm_b2_03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_b2_03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_b2_04.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_04.cfg",
+      "animation": "w_drm_b2_04.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_b2_04.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_04.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_b2_05.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_05.cfg",
+      "animation": "w_drm_b2_05.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_b2_05.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_05.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_b2_06.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_06.cfg",
+      "animation": "w_drm_b2_06.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_b2_06.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_06.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_b2_07.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_07.cfg",
+      "animation": "w_drm_b2_07.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_b2_07.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_07.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_b2_08.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_08.cfg",
+      "animation": "w_drm_b2_08.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_b2_08.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_b2_08.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_c2_00.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_00.cfg",
+      "animation": "w_drm_c2_00.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_c2_00.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_00.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_c2_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_01.cfg",
+      "animation": "w_drm_c2_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_c2_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_c2_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_02.cfg",
+      "animation": "w_drm_c2_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_c2_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_c2_03.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_03.cfg",
+      "animation": "w_drm_c2_03.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_c2_03.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_03.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_c2_04.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_04.cfg",
+      "animation": "w_drm_c2_04.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_c2_04.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_04.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_c2_05.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_05.cfg",
+      "animation": "w_drm_c2_05.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_c2_05.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_05.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_c2_06.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_06.cfg",
+      "animation": "w_drm_c2_06.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_c2_06.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_06.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_c2_07.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_07.cfg",
+      "animation": "w_drm_c2_07.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_c2_07.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_07.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_c2_08.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_08.cfg",
+      "animation": "w_drm_c2_08.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_c2_08.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_c2_08.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_d2_00.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d2_00.cfg",
+      "animation": "w_drm_d2_00.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_d2_00.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d2_00.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_d2_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d2_01.cfg",
+      "animation": "w_drm_d2_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_d2_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d2_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_d2_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d2_02.cfg",
+      "animation": "w_drm_d2_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_d2_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d2_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_agi.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_d3_00.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d3_00.cfg",
+      "animation": "w_drm_d3_00.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_d3_00.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d3_00.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_d3_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d3_01.cfg",
+      "animation": "w_drm_d3_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_d3_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d3_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_d3_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d3_02.cfg",
+      "animation": "w_drm_d3_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_d3_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d3_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_pow.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_d4_00.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d4_00.cfg",
+      "animation": "w_drm_d4_00.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_d4_00.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d4_00.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_d4_01.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d4_01.cfg",
+      "animation": "w_drm_d4_01.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_d4_01.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d4_01.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    },
+    {
+      "file": "w_drm_d4_02.cfg",
+      "version": "0x115",
+      "source": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d4_02.cfg",
+      "animation": "w_drm_d4_02.x",
+      "dependencies": [
+        {
+          "kind": "bin",
+          "name": "w_drm_d4_02.bin",
+          "player": null,
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Animation\\w_drm_d4_02.bin"
+        },
+        {
+          "kind": "skeleton",
+          "name": "b_w_drm_spr.X",
+          "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+          "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+        }
+      ]
+    }
+  ]
+}

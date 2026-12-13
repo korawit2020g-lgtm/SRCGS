@@ -1,0 +1,33 @@
+Lua configuration compatibility for the native VS2026 build
+==========================================================
+
+The Client EP9 country.luc file exists. The original x64 loader rejected its
+Lua 5.1 header because the file stores string lengths using 32-bit size_t.
+GLogicFile previously reported every Lua load failure as "file missing".
+
+Changes:
+- On native Windows x64, LuaPlus accepts a matching Lua 5.1 chunk whose
+  serialized size_t width is 4 and reads both string and wide-string lengths
+  using that width. Other header fields must still match the loader.
+- Native chunks with 8-byte lengths and Lua source files remain supported.
+- The Win32 loader retains its original header compatibility.
+- GLogicFile reports the actual Lua loading error for country.luc failures.
+- No client data files were converted or removed.
+
+Verification:
+- The actual rebuilt x64 LuaPlus library loaded all 1,061 Client EP9 .luc files.
+- country.luc and all checked input files retained their SHA-256 hashes.
+- A native x64 chunk roundtrip passed. Invalid header widths and truncated
+  chunks were rejected.
+- Lua diagnostic loads chunks without executing their code. It does not
+  validate a complete game session or launch the client/server applications.
+
+Evidence and preservation records:
+Source\Tools\lua-chunk-verification.json
+Source\Tools\lua32-chunk-compat-origin.json
+Source\Tools\core-x64-status.json
+Source\Tools\client-directx-runtime-staging.json
+
+Original sources, previous native EXEs and the previous diagnostic are retained
+in Source\Tools\Backups\20261004-202545-lua32-chunk-compat.
+Original client EXEs are backed up under Client EP9\Backups before deployment.

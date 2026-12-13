@@ -1,0 +1,1014 @@
+{
+  "projects": 91,
+  "source_files": 8845,
+  "unique_source_files": 8839,
+  "duplicate_file_entries_merged": [
+    {
+      "file": ".\\MatchSystem\\MatchDefine.h",
+      "occurrences": 2,
+      "project": "RanLogic"
+    },
+    {
+      "file": ".\\OldUI\\Display\\DamageDisplay.cpp",
+      "occurrences": 2,
+      "project": "RanUI"
+    },
+    {
+      "file": ".\\OldUI\\Display\\DamageDisplay.h",
+      "occurrences": 2,
+      "project": "RanUI"
+    },
+    {
+      "file": ".\\OldUI\\Display\\DamageDisplayMan.cpp",
+      "occurrences": 2,
+      "project": "RanUI"
+    },
+    {
+      "file": ".\\OldUI\\Display\\DamageDisplayMan.h",
+      "occurrences": 2,
+      "project": "RanUI"
+    },
+    {
+      "file": ".\\stdafx.cpp",
+      "occurrences": 2,
+      "project": "RanUI"
+    }
+  ],
+  "metadata_failures": [],
+  "baseline_missing_files": [
+    "ItemEdit: already-missing source .\\splash.bmp",
+    "libmp3lame: already-missing source lameerror.h",
+    "libmp3lame: already-missing source i386\\scalar.nas",
+    "libFLAC_static: already-missing source ..\\..\\include\\FLAC\\all.h",
+    "libFLAC_static: already-missing source ..\\..\\include\\FLAC\\assert.h",
+    "libFLAC_static: already-missing source ..\\..\\include\\FLAC\\export.h",
+    "libFLAC_static: already-missing source ..\\..\\include\\FLAC\\format.h",
+    "libFLAC_static: already-missing source ..\\..\\include\\FLAC\\metadata.h",
+    "libFLAC_static: already-missing source ..\\..\\include\\FLAC\\ordinals.h",
+    "libFLAC_static: already-missing source ..\\..\\include\\FLAC\\stream_decoder.h",
+    "libFLAC_static: already-missing source ..\\..\\include\\FLAC\\stream_encoder.h",
+    "vorbis_static: already-missing source ..\\include\\vorbis\\backends.h",
+    "vorbis_static: already-missing source ..\\lib\\bitbuffer.h",
+    "vorbis_static: already-missing source ..\\include\\vorbis\\codebook.h",
+    "tbb: already-missing source ..\\..\\include\\tbb\\_tbb_windef.h",
+    "tbb: already-missing source ..\\..\\src\\tbb\\gate.h",
+    "tbbmalloc: already-missing source ..\\..\\include\\tbb\\_tbb_windef.h",
+    "tbbmalloc: already-missing source ..\\..\\src\\tbbmalloc\\LifoList.h",
+    "tbbmalloc: already-missing source ..\\..\\include\\tbb\\tbb_version.h",
+    "EngineLib: already-missing source .\\ClassDiagram1.cd",
+    "EngineLib: already-missing source .\\ClassDiagram11.cd",
+    "EngineLib: already-missing source .\\ClassDiagram12.cd",
+    "EngineLib: already-missing source .\\ClassDiagram41.cd",
+    "RanLogicClient: already-missing source .\\GLCharacterCDMUI.cpp",
+    "SigmaCore: already-missing source .\\Hash\\MD52.cpp",
+    "SigmaCore: already-missing source .\\Hash\\MD52.h",
+    "RanUI: already-missing source ..\\_bin\\Data\\Gui\\UIExtCfg.xml",
+    "RanUI: already-missing source ..\\_bin\\Data\\Gui\\uiinnercfg01.xml",
+    "RanUI: already-missing source ..\\_bin\\Data\\Gui\\uiinnercfg02.xml",
+    "RanUI: already-missing source ..\\_bin\\Data\\Gui\\uiinnercfg03.xml",
+    "RanUI: already-missing source ..\\_bin\\Data\\Gui\\UIOuterCfg.xml",
+    "RanUI: already-missing source ..\\_bin\\Data\\Gui\\UIXmlList.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Friend\\UIRnFriendWindow.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Notify\\UINotifyWindow.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Party\\CheckReadyWindow.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Party\\ExpeditionInviteWindow.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Party\\PartyDiceTenderWindow.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Party\\PartyDistributionWindow.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Party\\PartyStateWindow.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Party\\PartyTenderWindow.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Party\\PartyWindowRenewal.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Party\\PartyYesNoWindow.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\MarketSearch\\UIPrivateMarketSearchBuy.xml",
+    "RanUI: already-missing source ..\\_bin\\data\\gui\\UIInner\\Util\\UIUtil.xml",
+    "RanUI: already-missing source .\\OldUI\\Message\\BlockProgramAlarm.cpp",
+    "RanUI: already-missing source .\\OldUI\\Message\\BlockProgramAlarm.h",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleAgainBox.cpp",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleAgainBox.h",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleAnimationBox.cpp",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleAnimationBox.h",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleBox.cpp",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleBox.h",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleResultEvenBox.cpp",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleResultEvenBox.h",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleResultOddBox.cpp",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleResultOddBox.h",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleSelectBox.cpp",
+    "RanUI: already-missing source .\\OldUI\\Feature\\GambleSelectBox.h",
+    "RanUI: already-missing source .\\OldUI\\Display\\ItemInforTooltip.cpp",
+    "RanUI: already-missing source .\\OldUI\\Display\\ItemInforTooltip.h",
+    "RanUI: already-missing source .\\OldUI\\PrivateMarket\\ItemSlotPrivateMarket.cpp",
+    "RanUI: already-missing source .\\OldUI\\PrivateMarket\\ItemSlotPrivateMarket.h",
+    "RanUI: already-missing source .\\InnerInterfaceGambleBox.cpp"
+  ],
+  "active_missing_release_files": [],
+  "architecture": [
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\XtremeToolKit\\Lib\\ToolkitPro1502vc90DS.lib",
+      "machines": {
+        "0x14c": 518
+      },
+      "sha256": "5448146e72125ebe8e20364f762860d9bf6cb2a520755ac687bfe4319a3364e0"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_atomic-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "c448f9c71f3f5b65689b30a38168b4323b0dbe8f80f0202aa79115acf387e703"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_chrono-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 3
+      },
+      "sha256": "96bcf31904ece7e4c765e6ebdf3ffa79ffb1ce5836182dc354e4434a63a3460b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_date_time-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 3
+      },
+      "sha256": "2d50f74e7aaa03d0d1fc9cfc27a1b7beeb49d5b51dfdec208861a77ce56d554e"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_filesystem-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 8
+      },
+      "sha256": "43eec14783b305c6302b285d439690741e4f6fdd2635b581fdd1890f84f425cc"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_random-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "b9a473a74adcadcf7faa41f1952be1dd8b1d23aa43a996e48860d472750802b3"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_regex-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 17
+      },
+      "sha256": "a789b3dfa748d0a4bd5d15e020ad53e63a1e44eb5e5381dd5a180cc7ba853cdb"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_serialization-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 27
+      },
+      "sha256": "8bd4d737e3e9e0a04346883d90683aa74fc02f23abda4b195f38e7d5ed3176cd"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_signals-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 5
+      },
+      "sha256": "cf435fd7618cae5d6e2630192e58706a0162e03cca0e7a345fe8e235afa43062"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_system-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "5321a1da5d4f133232965ffe7d04aa6e9a3616d588fcb893ca35efb963d0ef74"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_thread-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 4
+      },
+      "sha256": "06fac791e4cafd4e4478dd6ccf3642e1f9943718b386b170d2a3c2c3e2417075"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\boost_1_56\\stage-v145-x64\\lib\\libboost_wserialization-vc145-mt-1_56.lib",
+      "machines": {
+        "0x8664": 9
+      },
+      "sha256": "4c5f9460d6f48af5260f7b64c0c74ad209357514037275622d98b781cd682ee8"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\stage-v145-x64\\Release\\GFx_expat_dependency.lib",
+      "machines": {
+        "0x8664": 5
+      },
+      "sha256": "d241018ec2aad847dc03eb8fe065bcfc07e6fb74889fd82eda17d13a70010682"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\stage-v145-x64\\Release\\GFx_jpeg_dependency.lib",
+      "machines": {
+        "0x8664": 46
+      },
+      "sha256": "56d34fd3f206627c060f01ebabb672ea9560558427299ca93a0bfaab77aacfe0"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\stage-v145-x64\\Release\\GFx_png_dependency.lib",
+      "machines": {
+        "0x8664": 15
+      },
+      "sha256": "1c1bd6d0bcdf3a4354c08b43f4fc0098b80ba1b32cc6a3a31c012bded05aeeaf"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\stage-v145-x64\\Release\\GFx_zlib_dependency.lib",
+      "machines": {
+        "0x8664": 13
+      },
+      "sha256": "3fcc113c2d3b919a47751136203a6c828f9d9d3abdd46b989fb49ca4e0fe0db0"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\stage-v145-x64\\Release\\libgfxexpat.lib",
+      "machines": {
+        "0x8664": 6
+      },
+      "sha256": "43e70c5f6560547dc91ed698b3851b43ce33c5cf2db22507dd00d7cbf8115f14"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\stage-v145-x64\\Release\\libGFx_AS2.lib",
+      "machines": {
+        "0x8664": 49
+      },
+      "sha256": "b43a6b2ae41b322ebc571604cab03f38a27c90091f2b901c40e4e123a97ff38b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Debug\\GUIBase.lib",
+      "machines": {
+        "0x8664": 21
+      },
+      "sha256": "56c73252d0ca448f9b89a05ea42b0df84ca6bb233757abc3f62a5a0f0c80f3f4"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\AgentServer.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "fac8b8ffb94a27430bf561d10cd26dbf9ae57074153a4ca4dee011cdbbce9bee"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\AuthServer.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "00cc20cdbe73c5871807c2c4228880d0f6e716014fbbc332e70c8010e2bdc5ac"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\BugTrap-x64.lib",
+      "machines": {
+        "0x8664": 87
+      },
+      "sha256": "d706bb6e973a7a8758e5cd3c5a192f65fe47e6d376156c516a61eeb3b1d22c47"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\CacheServer.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "4caae719c817052876a9313fcf603d5ff647cfaaf3dcad24d844321b3952a06e"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\cryptlib.lib",
+      "machines": {
+        "0x8664": 121
+      },
+      "sha256": "901fade0f3bf230636b2ee74ad95977e641b89808cd439d463f4113b93e37d16"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\DirectShowLib.lib",
+      "machines": {
+        "0x8664": 10
+      },
+      "sha256": "ad345c5e866e12708bc6e85a220bdaf1d90a57129101c125a99781bcbd30b377"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\Emulator.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "b7edd43911c477457c2545c75563d2db6ff0fcec8b79fe889829925a04faec60"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\EngineLib.lib",
+      "machines": {
+        "0x8664": 240
+      },
+      "sha256": "18f7a5544aa226802c13bd6558070882b2d648968f31a7da93754ab4d6c25c48"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\FieldServer.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "9b661cd7c168ebb00d4a2b47a2af12d8f164db11c8d927e178259a0a78c3c435"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\freetype2410.lib",
+      "machines": {
+        "0x8664": 39
+      },
+      "sha256": "6248459d4cbbcd79a57a6a909124616da8bbe194ab3b9f036ce3229e9fd869fa"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\GenItemTool.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "f69bdeb9d57c490c2b1b008952b7dce3adad8d977dd391f9248c1b07c981ace6"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\GeoIPLib.lib",
+      "machines": {
+        "0x8664": 862
+      },
+      "sha256": "181c6b74498a30a6daa910254418c212fe56ef37da57b03489806f457609e0a2"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\GMCharEdit.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "150ddb743e88e324cf0e2b8c1e06d49b2deba9910390be50171c3c58ccbc8b37"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\GUIBase.lib",
+      "machines": {
+        "0x8664": 24
+      },
+      "sha256": "312b1b7dc5d92c584df1f57124b89d60e301d5506394e389d6606f8d90d20170"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\InternalCommonLib.lib",
+      "machines": {
+        "0x8664": 9
+      },
+      "sha256": "e47d10d149d6a2d74db27cf029bc38c27ee3b7f7181006c1628506b926171a4f"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\ItemEdit.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "3656dda03890f17db8a442b3a1f02809e281bb2b8d848c88cf32d56402ecb76d"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\jpeglib.lib",
+      "machines": {
+        "0x8664": 53
+      },
+      "sha256": "c35d2ea7ad5d216b03db7ad72a7558b2b549363c48008fe1aed4c2614fa8c24b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\Json.lib",
+      "machines": {
+        "0x8664": 3
+      },
+      "sha256": "f452ccb118a0324e394ca23c78ac32367df2ac7ae30c60a5d34ff3edfad79b5f"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\LevelEdit.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "4925cae958b047c774459b6a939d31d6902e9e88c638e265a1bc9c22a1a49f6e"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\liba52.lib",
+      "machines": {
+        "0x8664": 5
+      },
+      "sha256": "df1443079c093035817b8822a1283cfd5e0e4f9d374678c49fe1edb6f79fd6f2"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libcurl.lib",
+      "machines": {
+        "0x8664": 92
+      },
+      "sha256": "29183f80dedd4c6c1e4609fac87370bd7afefe80f1753f8eb9d5104bdc6ee38b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libeay32_native.lib",
+      "machines": {
+        "0x8664": 614
+      },
+      "sha256": "04864a42986807e35968e6dd150708d2e6376e235f8abb5f7053017bff2d3334"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libfaac.lib",
+      "machines": {
+        "0x8664": 13
+      },
+      "sha256": "60b9b8c17c3027f2ae64bf9b1d418f82457520875b617eb26a2de63563ca3715"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libfaad.lib",
+      "machines": {
+        "0x8664": 38
+      },
+      "sha256": "9cd9036bd8dfa3612617996f7d7d36a324f9c06cb7d51df97911149d9ca5ff50"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libFLAC_static.lib",
+      "machines": {
+        "0x8664": 21
+      },
+      "sha256": "3f2ea6bf314bd535a67d5f730244865edd18c18a018f4fd4a98e6e596fd26f86"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libmad.lib",
+      "machines": {
+        "0x8664": 11
+      },
+      "sha256": "eeaa3904542ec004d21e040799be869e34b4df937ccd00b5214e9784b5d12200"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libmp3lame.lib",
+      "machines": {
+        "0x8664": 20
+      },
+      "sha256": "2b5859a400dc7616e8e176a125ee3c5c9c9ab0d649b6af80d7104425c1a82c4b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libogg.lib",
+      "machines": {
+        "0x8664": 2
+      },
+      "sha256": "e4acae0fd9fa84ea9d11613ed7614b8906a6a0fbbd84d1b4838001b9beba7799"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libpng14_native.lib",
+      "machines": {
+        "0x8664": 15
+      },
+      "sha256": "7667ae8feac2e6c82c8d609cb3faa09b790e9e7efce49b98675ca98d0ad42eed"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libprotobuf.lib",
+      "machines": {
+        "0x8664": 31
+      },
+      "sha256": "4a27ecea9445ef1915355c843ee98ad0792b76d89ae50f1267ec11c97ad68ed6"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\libzplay_pf_static.lib",
+      "machines": {
+        "0x8664": 31
+      },
+      "sha256": "6268baa45ace42d54e72988483ef9863eb75ca071dc54869222e2863e9dfc9c4"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\LuaPlus.lib",
+      "machines": {
+        "0x8664": 45
+      },
+      "sha256": "00a41171676dcee91843dea5bd24cc19178a09a75fbb5b6f5f02a48f485d1f7b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\Lzo.lib",
+      "machines": {
+        "0x8664": 67
+      },
+      "sha256": "b6ec016b6ec9272b8b9de32984c06ffd99d172258c1a95adcd9bde5c1b43bca2"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\MfcExLib.lib",
+      "machines": {
+        "0x8664": 48
+      },
+      "sha256": "2c379ebc8e5198e6051c461724f2ae2322b8c7df8f03691b6b2948807a23a0f6"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\MinWebLauncher.lib",
+      "machines": {
+        "0x8664": 3
+      },
+      "sha256": "dc9ea7fd5f6ee3e66458d3d3651e3ae85b3cfaf2a3d33c89cc843d11d1182117"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\MobNpcEdit.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "94c76bc50659351497bf146ab267ed174d3fc47f83070f3182c6f8f6b2a572ed"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\msgpack.lib",
+      "machines": {
+        "0x8664": 6
+      },
+      "sha256": "19b85e22595b195447430efe223ed0e29a26886cd3af97ad83b6880d93e21d67"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\NpcAction.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "389f7a18da6757831bbaea829425de8da2892e6627e604a99210b211d8279325"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\PhysX3Extensions_native.lib",
+      "machines": {
+        "0x8664": 30
+      },
+      "sha256": "f9c50a6b746d3884e95cecada176c20e371074faae36178ae0a5f82b9db87b06"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\PhysXProfileSDK_native.lib",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "74bb71fec76657bad5c90cb001f3a0a298a73cf19ac01caa569e178619a44ebc"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\QuestEdit.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "d8e7de2dc586e1d56e9bcd6437398da4fd1a3c6ce595ce983e32ce8748381092"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\RanLogic.lib",
+      "machines": {
+        "0x8664": 147
+      },
+      "sha256": "914f33ba1246310916d81c1a01e921440d0fe3cc0507f461dd96532eafd2b6f9"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\RanLogicClient.lib",
+      "machines": {
+        "0x8664": 176
+      },
+      "sha256": "41970b208c283f7678e2b0631eb0e7d40abb9d525427e0e081ba742f8ec18c62"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\RanLogicServer.lib",
+      "machines": {
+        "0x8664": 338
+      },
+      "sha256": "67f4b284b594abf89e6bc95faa3c6a47faab31e8db53e2257a803c14619f53c2"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\RanOnlineEd.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "e114b64d8552921ff65d7a3c581356140d143aed035fbb562b4c39465f77cac8"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\RanUI.lib",
+      "machines": {
+        "0x8664": 276
+      },
+      "sha256": "dd47923d231369fe117aa8b8cba1f7e9d13a30e463f7aaf20c27a122525d9323"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\SessionServer.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "c4401c0b50529ce734af4283923fd5df48ea72bcef165a9566ef24b390bfedcb"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\SigmaCore.lib",
+      "machines": {
+        "0x8664": 61
+      },
+      "sha256": "7bca42391f77485110072896aedd7ce2b9b66865780a6c363a38a7b37ca8eaab"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\SkillEdit.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "6d108ace80c7e7f328b54317f70fbd094bd965ec2dc06085947007869628e255"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\SNSLib.lib",
+      "machines": {
+        "0x8664": 9
+      },
+      "sha256": "7c5c1d1cab32b01c61ad1fbb33a7b36f3beb05834ceb0e3ba8f823b06ce87463"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\SoundTouch.lib",
+      "machines": {
+        "0x8664": 11
+      },
+      "sha256": "64efc1e487f4936ccf63ffb006c16cc3008b4de31419601fb15e7262dea3aace"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\SpecialTool.lib",
+      "machines": {
+        "0x8664": 1422
+      },
+      "sha256": "ccbbfce07ba6480a1980a4f6dd06bb6c3495c4b02473e9bcd1ea5fbb22b764f5"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\sqdbglib.lib",
+      "machines": {
+        "0x8664": 2
+      },
+      "sha256": "e612e1e2a0f945c2a5eae3f69597dcdc78eba6e8127b8b5687d74010ab13d840"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\sqstdlib.lib",
+      "machines": {
+        "0x8664": 8
+      },
+      "sha256": "5e33b61d2d2cd5e41d53845ca17e9abea07121094014d4c9bc2ef4e6911e3b8f"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\squirrel.lib",
+      "machines": {
+        "0x8664": 14
+      },
+      "sha256": "1311865713af613848351207df04b8d9a3427de5f92ee0f0a45c44a975204efa"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\ssleay32_native.lib",
+      "machines": {
+        "0x8664": 50
+      },
+      "sha256": "cdef415b550787014dfb7ce31e7df1424703a17e03e2cd48aae99eee1e420940"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\strmbase_Multibyte.lib",
+      "machines": {
+        "0x8664": 33
+      },
+      "sha256": "4a6db6bbcfa6f2b49e505659250cb16748875a04e48ab79715960adfbe18ea2f"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\tbb.lib",
+      "machines": {
+        "0x8664": 208
+      },
+      "sha256": "1e612079390a06c1c49db72f3f01c97a0ec0175a1fab753f6f5afba2819c84f7"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\tbbmalloc.lib",
+      "machines": {
+        "0x8664": 22
+      },
+      "sha256": "ecdee4b91a54d3926698a16f822a35e04996fb02506c355dd41fbfad9d12c85f"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\tbbmalloc_proxy.lib",
+      "machines": {
+        "0x8664": 4
+      },
+      "sha256": "8b371379dc6500c062e1fa65cec9d219fde501a793b18fa12c12067573c85644"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\ToolkitControls1502_native.lib",
+      "machines": {
+        "0x8664": 18
+      },
+      "sha256": "01cae3392bab15a49bd1104e7314cec7a112a79d97b1b6d1973ae3b489fdcfdd"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\VisualMaterialLib.lib",
+      "machines": {
+        "0x8664": 39
+      },
+      "sha256": "0e5c0161e653d4633ca46fc07fdeadcb4fc12ae8a03914eef3a2dac242e6cc69"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\vorbisenc_static.lib",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "c8560ce2f394182896a8d6d461b46e761d67360b419485e41a888cd0c1fd2d24"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\vorbisfile_static.lib",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "c6a0c783cdbbff81ea73704290cdcfded7db175c4b8b7c11ffa36f5bc025f940"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\vorbis_static.lib",
+      "machines": {
+        "0x8664": 20
+      },
+      "sha256": "621a83b11a029d48e92dc77e77584991223b033c841ce5e5edd142119af585b5"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Lib\\x64\\Release\\zlibS-x64.lib",
+      "machines": {
+        "0x8664": 17
+      },
+      "sha256": "3d04e464a939f00b53ab63227c3202a8612e453b61afe8d6898f34c895295b0e"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\BugTrap-x64.dll",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "88be2de5d6b85d65cc1c6f8f525299699932b69812a947bf23ae104ffad84d54"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PhysX3Common_x64.dll",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "ca7990265d7fb679a4604f108676e979c688ba1558d31c0dbfe0188a6b4c90b6"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PhysX3Cooking_x64.dll",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "4478b2511a0b248969a9f255bef06d928f602cbebaa4f0e9320af687c9657f49"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PhysX3_x64.dll",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "0232a7cf2cd80061905a43e25bcd94c89a69ab24a48c1edf962ee0b5d42a1cb4"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\tbb.dll",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "989f3931cd33f8c920cd9ef05284f14dfd3438b308d00cb07adaecda2e025056"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\tbbmalloc.dll",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "25c9a71ed1357c413815a6cafdc04ba0badc40ac0330efc906a6e4ac5d05c0dd"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\tbbmalloc_proxy.dll",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "3f41d563ff8ac849268f7b5c2add3ce1e64cbf20878b848aca14694cd52f1fc5"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AgentServer.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "a87a3aae910c9f0e0e89508d9fef2b4353ead1ef0d04f174bb48ef4cae18191a"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AuthServer.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "57c30bbef131e4838470713eb1f8d82f96ac0b7c10217ce90b2698965fa98f94"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CacheServer.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "1baeceab230b2d33e799499def055f0aae36965b408faf8da29888bf399674a6"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CommentTool.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "c9daaea164957528ae8fef4ddf19863ff5472193504c3eefc5aed57f4076cec9"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CompareTool.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "435a27546969372efbdced8883b85bbd308bf910046582ac55f6da3cc1fa4559"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\DataCheckTool.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "37908f1ad3bb966b3af77943311d6a089cc81156ebcc548b6e614daf9739d70d"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FieldServer.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "98158526e98a0beacd01fc82817982eebf4604401fd6f5570b294f2693b9242c"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FileSystem.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "64796dca6351e527ad0e06200d859149b34830f2132eb650b604abb94b689dd9"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\GMCharEdit.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "45b55466fa0c81af7a0ebef13cdbf3643fff7a32729afdfa55c7028518e30f38"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\HelpEdit.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "4c58157bfbd08caec81d88704e68d9b7939269fe7fad1690b6b6a356c6e074ab"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ItemDataMergerTool.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "fe69c27f6f5610405cf370af4e2ddef2a47807d77db6f7e931f6410b07da03fa"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LevelEdit.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "1b20dd18bbcea2c83d0c1f66aa6a62c0276796b79e71bd9107909cde4ca1c7ce"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LoginServer.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "b88bd5470364b349d101de2dbce754c8254a1671f7f8ca73bb4ba06346057a75"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MMPC.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "540edb77a16aba1e6d053b753c29726971cac97e0ddb839a4e95ac480605b089"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MoneyManager.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "db0d14add955dac614146038fc30eae562598909690abdf3503e38d7a4423314"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PreDownloader.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "1de1d2d62fad8f053ee823debc81ba1f940091118a059089533f8f4cc792a4db"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionEdit.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "aa9c053defd205d1bccdb68501c069ae6c4471308f522b70c9b8bb993a0b45b1"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionTool.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "330dbcd56819f62ee21b43815d3a00a3bcb1d1103aeb8e7de6ca72b5ef41c4bf"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineEd.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "1ec36322e717fc041928bdf174233d84956fead5066a21b9724d45dc6bcffba8"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineInstaller.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "5d2c98d688f0442191f29bba6d126d3ef285f5ff78da2e84fe0d92e424b1bd24"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanStatistics.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "0c8c46bab1cfefc2d80b7f495a11cbfd0f07b764c594e0d94603fb801bc037e3"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\REditor.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "78241f3fc7c2d60ed137ba134a5d9e3165ebe1f982f00163b33623385904ce33"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ReportFiles.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "5e854fde5bdc9daba856e647ee4a6f2ac4980045bf1d6a5ecf35eb9eba2852d0"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ServerManager.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "c019671bbb7f1a6aefd86843ecfbf068d640c7ed5a51e304b680437f0bdaca95"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SessionServer.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "8bcbcd5b2d1d5c0935158fced9da42cd65c5074ae3e742070edd93b4f1235d60"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SNSTool.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "2052519111832e137ee7dee104513a0f9c248efcfc8917b099923ed68cb5ef6e"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SoundSourceManager.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "b234a09f25b17c2a8b95075c7bfc017ea9ff8749a46c77d9961605c8fc216920"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SpecialTool.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "f81ba46e65c28567358466435aac5a7395bd39413cd02781ccab0fdf52386a57"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\StringEncrypt.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "5415163fd1bc997b0e81b66777538cec8b9cc55e8f53fac8f983a7fa13db67ec"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServer.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "5312d530641ff01467042c24ac8314bddd816f260dc0daaf6b58bb1152f72b3e"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServerForLauncher.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "0be92b6e278bb02d1ddc7b876ac6893ec0a91ff7c36052aeaf10b8f41125bd95"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServerForTools.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "537df2cfb6407bfb091dccf095b454bfb301ebc2c9b1d8c11e54d739ce989104"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\TextureTool.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "476acaa8901a243306c2a29eae55d449f8d40c5a70702f47c591157e7797ea2b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VerMan.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "eed2bdab2c905769e5b1590b4ade45124b7265d7fd3dd5c76dd7139750ee4797"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VersionMaker.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "3ba09fa72565ebc3ee10f1807f7b63b12e74f8c4ac719aa6a31909c71b9a3cb3"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VersionManager.exe",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "8661c632df4a59f42a4a0cf1f96344879d24ce1c897b7778293c77225057a423"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MinWebLauncher.ocx",
+      "machines": {
+        "0x8664": 1
+      },
+      "sha256": "fa34084bcd0f19707b6a0bd0f4f538df37808c8e7a50f1746f62bb31bc9008a5"
+    }
+  ],
+  "scope": "D:\\srcgs\\SourceGS64bit",
+  "references": [
+    "D:\\srcuf x64\\Tools\\Convert-LegacyProjects.ps1",
+    "D:\\srcep9x64\\X64_MIGRATION_STATUS.md"
+  ]
+}

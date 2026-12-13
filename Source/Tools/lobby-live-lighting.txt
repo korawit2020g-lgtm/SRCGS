@@ -1,0 +1,7 @@
+Opened log file 'D:\srcgs\SourceGS64bit\Source\Tools\lobby-live-lighting.txt'
+
+Microsoft (R) Windows Debugger Version 10.0.19041.5609 AMD64
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+Cannot debug pid 30916, Win32 error 0n5
+    "Access is denied."

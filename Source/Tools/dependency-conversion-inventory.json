@@ -1,0 +1,246 @@
+[
+  {
+    "name": "GFx_Core",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Projects\\Win32\\Msvc90\\SDK\\GFx\\GFx.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Projects\\Win32\\Msvc90\\SDK\\GFx\\GFx_2026_x64.vcxproj",
+    "guid": "{DC7569C0-4F5F-4852-86ED-9392044502B9}",
+    "files": 458,
+    "source_sha256": "7ce5b3a606e780c0ed01a0824000491d89601b092917d5fab518a45426442f8a",
+    "selected_configurations": {
+      "Release": "Release|x64",
+      "Debug": "Debug|x64"
+    },
+    "original_missing_files": [
+      "..\\..\\..\\..\\..\\Src\\Kernel\\HeapPT\\HeapPT_BitSet2.h",
+      "..\\..\\..\\..\\..\\Src\\Kernel\\HeapPT\\HeapPT_Types.h",
+      "..\\..\\..\\..\\..\\Src\\Kernel\\SF_RefCountCollector.h",
+      "..\\..\\..\\..\\..\\Include\\GFxConfigAddons_Blank.h",
+      "..\\..\\..\\..\\..\\Src\\GFx\\Text\\Text_SGMLParser.h",
+      "..\\..\\..\\..\\..\\Src\\Render\\Render_GlyphCacheParam.h",
+      "..\\..\\..\\..\\..\\Src\\Render\\Render_JPEGUtil.h",
+      "..\\..\\..\\..\\..\\Src\\Render\\Render_PathDataInt.h"
+    ],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [
+      {
+        "file": "..\\..\\..\\..\\..\\Src\\Kernel\\HeapPT\\HeapPT_SysAllocMalloc.cpp",
+        "reason": "Duplicate source entry"
+      },
+      {
+        "file": "..\\..\\..\\..\\..\\Src\\Render\\Render_TextureUtil.cpp",
+        "reason": "Duplicate source entry"
+      }
+    ],
+    "build_verified": false
+  },
+  {
+    "name": "GFx_AS2",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Projects\\Win32\\Msvc90\\SDK\\GFx\\AS2.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Projects\\Win32\\Msvc90\\SDK\\GFx\\AS2_2026_x64.vcxproj",
+    "guid": "{521D6A5E-21E0-4715-8087-76347F4C74D1}",
+    "files": 105,
+    "source_sha256": "4a598f4879b61a99bde015212ec7a60c5b2a61a83be61edac89ea05a2854e6aa",
+    "selected_configurations": {
+      "Release": "Release|x64",
+      "Debug": "Debug|x64"
+    },
+    "original_missing_files": [],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [
+      {
+        "file": "..\\..\\..\\..\\..\\Src\\GFx\\AS2\\AS2_AmpMarker.cpp",
+        "reason": "Duplicate source entry"
+      }
+    ],
+    "build_verified": false
+  },
+  {
+    "name": "GFx_AS3",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Projects\\Win32\\Msvc90\\SDK\\GFx\\AS3.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Projects\\Win32\\Msvc90\\SDK\\GFx\\AS3_2026_x64.vcxproj",
+    "guid": "{59006E75-D61D-4137-8C36-431D3638C50D}",
+    "files": 531,
+    "source_sha256": "bc53b92621d1781acc185394a41f9a4e2324a33d8f1f678f5fc720168708e1cf",
+    "selected_configurations": {
+      "Release": "Release|x64",
+      "Debug": "Debug|x64"
+    },
+    "original_missing_files": [],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [],
+    "build_verified": false
+  },
+  {
+    "name": "GFx_Expat",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Projects\\Win32\\Msvc90\\SDK\\GFxExpat\\GFxExpat.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Projects\\Win32\\Msvc90\\SDK\\GFxExpat\\GFxExpat_2026_x64.vcxproj",
+    "guid": "{BD51B3F4-AF58-4113-BD01-1630B80D0A81}",
+    "files": 2,
+    "source_sha256": "a957b86f514d99c12d294469f6ef3ab37e6ee22b98142104e3a5bb6e71da1927",
+    "selected_configurations": {
+      "Release": "Release|x64",
+      "Debug": "Debug|x64"
+    },
+    "original_missing_files": [],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [],
+    "build_verified": false
+  },
+  {
+    "name": "GFx_Render_D3D9",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Projects\\Win32\\Msvc90\\SDK\\Render\\Render_D3D9.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\Projects\\Win32\\Msvc90\\SDK\\Render\\Render_D3D9_2026_x64.vcxproj",
+    "guid": "{F42830AA-2EEE-472F-A622-F1AA1391106C}",
+    "files": 9,
+    "source_sha256": "c0d4c1ccdc8e10b5a6906a1a3a90b4850d19e704ed50b6a0420528dc18aa09ca",
+    "selected_configurations": {
+      "Release": "D3D9_Release|x64",
+      "Debug": "D3D9_Debug|x64"
+    },
+    "original_missing_files": [],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [
+      {
+        "file": "..\\..\\..\\..\\..\\Src\\Render\\D3D9\\D3D9_HALSetup.cpp",
+        "reason": "Setup implemented in supplied D3D9_HAL.cpp; old API file retained"
+      }
+    ],
+    "build_verified": false
+  },
+  {
+    "name": "GFx_expat_dependency",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\3rdParty\\expat-2.0.1\\gfx_projects\\Win32\\Msvc90\\expat.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\3rdParty\\expat-2.0.1\\gfx_projects\\Win32\\Msvc90\\expat_2026_x64.vcxproj",
+    "guid": "{00DC2DED-4EEB-4FCE-8913-155560DC304C}",
+    "files": 12,
+    "source_sha256": "801ab7cc0b389bd7fd120792c847252fd1a9ea9b991b44be126b12e4715e0b31",
+    "selected_configurations": {
+      "Release": "Release|x64",
+      "Debug": "Debug|x64"
+    },
+    "original_missing_files": [],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [],
+    "build_verified": false
+  },
+  {
+    "name": "GFx_zlib_dependency",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\3rdParty\\zlib-1.2.3\\gfx_projects\\win32\\Msvc90\\zlib.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\3rdParty\\zlib-1.2.3\\gfx_projects\\win32\\Msvc90\\zlib_2026_x64.vcxproj",
+    "guid": "{B4BC0D6C-6E0B-4FE1-BE3E-82F93B78D138}",
+    "files": 28,
+    "source_sha256": "a6281a689dfe4c04b84a2e4d399e6fb2a8b74793cc5edd3f614473d1839031e9",
+    "selected_configurations": {
+      "Release": "Release|x64",
+      "Debug": "Debug|x64"
+    },
+    "original_missing_files": [
+      "..\\..\\..\\contrib\\masmx86\\gvmat32.asm",
+      "..\\..\\..\\contrib\\masmx86\\gvmat32c.c",
+      "..\\..\\..\\contrib\\masmx86\\inffas32.asm",
+      "README.txt"
+    ],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [],
+    "build_verified": false
+  },
+  {
+    "name": "GFx_jpeg_dependency",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\3rdParty\\jpeg-6b\\gfx_projects\\Win32\\Msvc90\\libjpeg.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\3rdParty\\jpeg-6b\\gfx_projects\\Win32\\Msvc90\\libjpeg_2026_x64.vcxproj",
+    "guid": "{D79287E6-7ED3-47C9-B62A-F5AF6DC70B08}",
+    "files": 57,
+    "source_sha256": "6f79e8355c77726f9b981b8e1326825e34d35019518a772f90d8a900fcfc8f3a",
+    "selected_configurations": {
+      "Release": "Release|x64",
+      "Debug": "Debug|x64"
+    },
+    "original_missing_files": [],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [],
+    "build_verified": false
+  },
+  {
+    "name": "GFx_png_dependency",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\3rdParty\\libpng\\gfx_projects\\Win32\\Msvc90\\libpng.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\GFx\\3rdParty\\libpng\\gfx_projects\\Win32\\Msvc90\\libpng_2026_x64.vcxproj",
+    "guid": "{78950B2A-8FD2-4411-A5BD-872EE6199507}",
+    "files": 18,
+    "source_sha256": "ba0e5dba51ccfa28b2438d4cb425cd21e0d7caceb5e56447191afb3990ebc3fb",
+    "selected_configurations": {
+      "Release": "Release|x64",
+      "Debug": "Debug|x64"
+    },
+    "original_missing_files": [],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [],
+    "build_verified": false
+  },
+  {
+    "name": "DirectShow_BaseClasses",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\WindowsSDK_v6.1\\DirectShow\\BaseClasses\\baseclasses.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\WindowsSDK_v6.1\\DirectShow\\BaseClasses\\baseclasses_2026_x64.vcxproj",
+    "guid": "{E8A3F6FA-AE1C-4C8E-A0B6-9C8480324EAA}",
+    "files": 67,
+    "source_sha256": "3063aa294fe680b64773dc8de1d4135bf211f42486f480c353aded980c7497db",
+    "selected_configurations": {
+      "Release": "Release|x64",
+      "Debug": "Debug|x64"
+    },
+    "original_missing_files": [],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [],
+    "build_verified": false
+  },
+  {
+    "name": "LibZplay_PNG14",
+    "source": "D:\\srcgs\\SourceGS64bit\\Source\\ThirdParty\\lpng\\projects\\visualc71\\libpng_2008.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\Source\\ThirdParty\\lpng\\projects\\visualc71\\libpng_2008_2026_x64.vcxproj",
+    "guid": "{00BD34F9-5B4A-5D0E-9FAD-06333214603F}",
+    "files": 22,
+    "source_sha256": "5fd219389a117baad8869dc671373c7258cc9c1a665ee52af4eec5f2b0c96773",
+    "selected_configurations": {
+      "Release": "LIB Release|Win32",
+      "Debug": "LIB Debug|Win32"
+    },
+    "original_missing_files": [
+      "..\\..\\scripts\\pngwin.def",
+      "..\\..\\scripts\\pngwin.rc"
+    ],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [],
+    "build_verified": false
+  },
+  {
+    "name": "PhysX_Extensions",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\PhysX_3_2\\Source\\compiler\\vc9win64public\\PhysXExtensions.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\PhysX_3_2\\Source\\compiler\\vc9win64public\\PhysXExtensions_2026_x64.vcxproj",
+    "guid": "{FB1750EC-666E-5721-9DD7-93C9FB9B1D03}",
+    "files": 83,
+    "source_sha256": "7500737699db2e1e97cfd45ba7643c1cbf27f3712259cf096801292c8713eb36",
+    "selected_configurations": {
+      "Release": "release|x64",
+      "Debug": "debug|x64"
+    },
+    "original_missing_files": [],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [],
+    "build_verified": false
+  },
+  {
+    "name": "PhysX_Profile",
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\PhysX_3_2\\Source\\compiler\\vc9win32public\\PhysXProfileSDK\\PhysXProfileSDK.vcproj",
+    "converted": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\PhysX_3_2\\Source\\compiler\\vc9win32public\\PhysXProfileSDK\\PhysXProfileSDK_2026_x64.vcxproj",
+    "guid": "{53F51CF6-D02C-4CFF-8707-563D537B659F}",
+    "files": 18,
+    "source_sha256": "38e5011471688dd5bc9b2feb68b7beb01b2be543acc0681a35bbd3403a5b77b3",
+    "selected_configurations": {
+      "Release": "Release|Win32",
+      "Debug": "Debug|Win32"
+    },
+    "original_missing_files": [],
+    "runtime": "Release=/MD; Debug=/MDd",
+    "inactive_legacy_items": [],
+    "build_verified": false
+  }
+]

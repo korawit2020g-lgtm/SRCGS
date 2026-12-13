@@ -1,0 +1,619 @@
+{
+  "created_at": "2026-10-04T21:37:22.093863",
+  "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat",
+  "files": [
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxCommon9\\DXUTmisc.cpp",
+      "before_sha256": "d6d512ffedde0388944791968748e1ec1fe340af8dae900f5bf06295e712c2f9",
+      "after_sha256": "78b33a3f477b275034a892c7bdc002ad2e1459ab525fe64aab4435f824c1a84c",
+      "calls": 3,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxCommon9\\DXUTmisc.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxEffect\\DxPostEffect.cpp",
+      "before_sha256": "3155666f2ae38ef15056c7c38392ed4c9877a0cb758a8e73528642cee666a522",
+      "after_sha256": "0c96d05ad4dfd274c4fbef37271eaf5c99dd92537f2b16bd6b8e398ab06d11a8",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxEffect\\DxPostEffect.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\DxDepthOfField.cpp",
+      "before_sha256": "56c81ebba9116abb66e5e4e48738cfaf41655cdc4ab3464a57d2b018fb44c157",
+      "after_sha256": "0ffa5b207fe89d99914c69fc5e3e2e079b6639c6b526370861ccf81c23d022e2",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\DxDepthOfField.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\DxPostProcess.cpp",
+      "before_sha256": "e59b613667367968e75da3050bf11e3e2809ed0ceb48a9ff010cc269a42b6ddf",
+      "after_sha256": "d3a60f147c62890aeb9103fc3f7b6d930f7165555e17c60ea539045a7bb25fbd",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\DxPostProcess.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\DxShadowMap.cpp",
+      "before_sha256": "4ae7ecce68596b3e9f47e05519be647e1dae8dbd99a6ce099836a83429b9cd82",
+      "after_sha256": "457de9534ca314ca5ffd57e1a9685e0c664cfd816ad94fdec53ee0012675cf00",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\DxShadowMap.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxEffect\\Char\\DxEffCharHLSL.cpp",
+      "before_sha256": "264dde4748fee6321b6076ad8f77270da425ea129652fbd017f7e1595da27749",
+      "after_sha256": "2ded95f831d1027d2e3b18ef2b600e9b26c8e93f53bf65b38339e02b62aa178a",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxEffect\\Char\\DxEffCharHLSL.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxEffect\\Char\\DxEffCharNormal.cpp",
+      "before_sha256": "a6a41382e7301191fc71149da61ddda2e9603f017d88f1a658aa5165edcee45d",
+      "after_sha256": "d4177313c0b44bbed115c9928f37fbde4ef997bc5a4ee617c8c8045dc53a6dc8",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxEffect\\Char\\DxEffCharNormal.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxEffect\\Char\\DxEffCharOverlay.cpp",
+      "before_sha256": "b6c00fb2f6d29c7fc6a057fdc1637c41c6ec86304421e1db89f29b19a51b8c96",
+      "after_sha256": "6b9b606b495fa5b09ecb0df07de16b0a557571a854f88003757e4ff15b52a728",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxEffect\\Char\\DxEffCharOverlay.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxEffect\\Char\\DxEffCharTotalShader.cpp",
+      "before_sha256": "7c8cc116ee76a9851307d611f402f9ac61bd2992e8be5ba8187c80a3bc73c5a9",
+      "after_sha256": "dcfc0c280d3d4089f9ba972ef91b6269cf8290754ca35978c99f9764b0402046",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxEffect\\Char\\DxEffCharTotalShader.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxEffect\\EffProj\\DxEffProjTextureShader.cpp",
+      "before_sha256": "6d2142c83d3ea0daea02de18ea9017ea4b8dc3cb6cb40736aaeba66ba7a8cd9e",
+      "after_sha256": "8cb5ab4d4d498e9b136a7991650dae690c7994bfe44cd83a2c50da0bd6818112",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxEffect\\EffProj\\DxEffProjTextureShader.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxLand\\LightMap\\LightMapFX_Base.cpp",
+      "before_sha256": "7b8c79b9a3209c70c89c93b1404312f8391d4aae754987f16acfd523bc35f30d",
+      "after_sha256": "088a489c2c17b87db2281dc87dfb94d53fcfdddff821422acc2eaca157709fcd",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxLand\\LightMap\\LightMapFX_Base.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxMeshs\\FrameMesh\\NSVERTEXNORTEX_FX.cpp",
+      "before_sha256": "5a6a599015da70d21741afc6ba01902f23f84bf0c9b3199d709522d57dbdcca2",
+      "after_sha256": "fca66091e989b66f622f04a7b14899a4f26e85cdab13a4ca259118f39ab64787",
+      "calls": 3,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxMeshs\\FrameMesh\\NSVERTEXNORTEX_FX.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxMeshs\\SkinMesh\\DxSkinPieceContainer.cpp",
+      "before_sha256": "23f8de0abd8978f96c7cdea7806f920edc78b83670c23a7a6e3b484c14acaaf2",
+      "after_sha256": "ce465205d31d0d374c8b5c7139e3486219f5ed45dadbf36ee18d01d3e4d36ca6",
+      "calls": 2,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxMeshs\\SkinMesh\\DxSkinPieceContainer.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxMeshs\\SkinMesh\\_new\\DxSkinMesh9_HLSL.cpp",
+      "before_sha256": "982eb804b0ce8f1d5b33f937217ca11bc1686715017bac2de5e39e1b93265212",
+      "after_sha256": "0b42f6e4452027af1e06dda364a80a19595ab5188cb14c73d5d178ac7ac631f3",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxMeshs\\SkinMesh\\_new\\DxSkinMesh9_HLSL.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\Material\\NSMaterialManager.cpp",
+      "before_sha256": "613cc2c66293a39dcd1777a83108cd24e6964680554925dcf04a86e355aeb622",
+      "after_sha256": "659785e9d153948b5344ed332d42ba5fdefbef9c66bbf9ada13f0969a4d63ebe",
+      "calls": 2,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\Material\\NSMaterialManager.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\Material\\NSShadowRenderForMaterial.cpp",
+      "before_sha256": "ef863f0ed66d5d0cbf80ca97af8de771ed336305cd0caa897d74bccc40f35e2e",
+      "after_sha256": "2539ba2dc7de2fff6e89d9d94c10e5f3d86a6addae93ef6ec8e4af95be34de10",
+      "calls": 2,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\Material\\NSShadowRenderForMaterial.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\MaterialSkin\\NSMaterialSkinManager.cpp",
+      "before_sha256": "c26b7cacf58b1714f6fa15426663df39ef8f438f164f4f1cf3eab3a348b65458",
+      "after_sha256": "928a4c06f703fc4a2ae0a1f739d2418efaa4b1bdc9594ec5ef29611bcf9d8f50",
+      "calls": 2,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\MaterialSkin\\NSMaterialSkinManager.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\Occlusion\\NSOcclusionQueryFastRender.cpp",
+      "before_sha256": "d5e2982b8f1320f72faea9a426583a67b1578d5c75235d596c306cd2eed76906",
+      "after_sha256": "728b9fe61f95690e0c31b89e86da22c2d234cb28a603e59c42d3f47d9379b106",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\Occlusion\\NSOcclusionQueryFastRender.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\PostProcessing\\NSBloomHDR.cpp",
+      "before_sha256": "9c149714edef4acb6a58d7c2c8a4a59b9db0396ba692225cb30a74c89d42f41a",
+      "after_sha256": "113b876ff406932b2723eef59b0b5870727b1e5b8e989c7c7d2a4c89a820b565",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\PostProcessing\\NSBloomHDR.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\PostProcessing\\NSGlow.cpp",
+      "before_sha256": "f4a50e9c8e61380a6a41e51d0a6f58b4e8ef7e74fb40572e2d307ee4703c2105",
+      "after_sha256": "7b2442bb41a6f61301e314cc1f01a19c8b96a3a5641276634b1d84391dcf3cb6",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\PostProcessing\\NSGlow.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\PostProcessing\\NSLightShafts.cpp",
+      "before_sha256": "db55c0102ce22764965d5a1089e98eea1b37bf40f4d42a1181eca9384e4db272",
+      "after_sha256": "b4dbe102005d0c9099a7d071ce3c2d0a698d56cb89699fa8a1a81050b42f62fc",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\PostProcessing\\NSLightShafts.cpp"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EngineLib\\DxTools\\Texture\\NSTexCombine.cpp",
+      "before_sha256": "17acf218724fea20ede2f4192b4f69d342b4621e6a2fed95ebaebdaac0327aa9",
+      "after_sha256": "16b0974677ae2d9461ae93ec96c183216405a64a1306741f5ae73e783a0ddfe8",
+      "calls": 1,
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\EngineLib\\DxTools\\Texture\\NSTexCombine.cpp"
+    }
+  ],
+  "executable_preimages": [
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AgentServer.exe",
+      "sha256": "f4ff468570f651ec5ef5d2a71fa2eac636098a04be461d37e83b37b582baba21",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\AgentServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AuthServer.exe",
+      "sha256": "b4e6c9537ca7d2d765c489d407c48a26605d47665ac7270b2af4fadc64ebfadd",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\AuthServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CacheServer.exe",
+      "sha256": "f4600f20b42baf85963994fdaa35c0d92b5ce3e24a2a95890f4a0dc58dc4a73a",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\CacheServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CommentTool.exe",
+      "sha256": "0acfeeb110d797ec41eb6b44b47c219303665364efc2bdf4d58b0709a530576e",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\CommentTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CompareTool.exe",
+      "sha256": "7e910a777a42c94ab069da9dc4f5d859fe47d65eb08166c09ee33088cb6db965",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\CompareTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\DataCheckTool.exe",
+      "sha256": "82be02a28b6ec5e9f2db60cfc119a555511aa8a90e3d535a906852586eda51ee",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\DataCheckTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Emulator.exe",
+      "sha256": "5f6d77dcb9cb7ddf977a34ed30c9b223fcb7e344a20ea22252eac5bdb6d7468a",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\Emulator.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FieldServer.exe",
+      "sha256": "3a654763ebe5a48cbd2f6f3829d3dc6bcffc0d00d5dfc9f090c090fd052696cf",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\FieldServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FileSystem.exe",
+      "sha256": "c462b4b17d158d590d70792a0a62f91ec1581b3f49dd938d4ea8c3bbe192228c",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\FileSystem.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Game.exe",
+      "sha256": "f9331cd7151727ff688eed780463819bf75537ab90f37b9aa0a2ab0259f29fbe",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\Game.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\GMCharEdit.exe",
+      "sha256": "c340266b1f03269f1dee6542ab90c6033c3110ca21adcd2084798ce45a8b9838",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\GMCharEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\HelpEdit.exe",
+      "sha256": "7ca983bfec44e46b6329b14c821b86de9a1ee5b8b35595ec202f1f2ad8cb9e57",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\HelpEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ItemDataMergerTool.exe",
+      "sha256": "43e12212da85995a883d5e539e0fb58ab1e121477e8587522ec8a3420c1db134",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\ItemDataMergerTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LevelEdit.exe",
+      "sha256": "c90abd772e74f855978efc82c1e7a3f287a38d30678d0632612c4e1638a2f016",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\LevelEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LoginServer.exe",
+      "sha256": "c5b08fed29d9bc043f3ef29001d9b32dbbb26dc8c0012c55e9905b641f5406f0",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\LoginServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MMPC.exe",
+      "sha256": "0e7600e9b0824701bb2ffdb4861d5031cbccff67c20e5c39d27e1577abd86e0e",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\MMPC.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MoneyManager.exe",
+      "sha256": "d67912087f78d716930cdbd50e063c1dc7710033a56101acddc455eedf0b0214",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\MoneyManager.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PreDownloader.exe",
+      "sha256": "4945cf4c3a8e83bd8766a2e21a27896899544835b8b93b1d4646cf9dfe4b43a7",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\PreDownloader.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionEdit.exe",
+      "sha256": "de38f08ef790b2eba190747d13c5f80d7e3e2afa1202950ac7c00d73dcf96329",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\RandomOptionEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionTool.exe",
+      "sha256": "e3eae9be00b5ed6a8bf2a970afbc937e21666d9e34795855034fd89a8bbb891f",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\RandomOptionTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineEd.exe",
+      "sha256": "baeda31c4b5c38438456c7e0d163aa77c39a4da3ec785fe9552798100f17c5d6",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\RanOnlineEd.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineInstaller.exe",
+      "sha256": "a4c34c5efa1d99236cd17838beaa9139e30bc36a6bace8e12d48e30b53f1af7b",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\RanOnlineInstaller.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanStatistics.exe",
+      "sha256": "97aae63301f8d44dde24911b62d731a80ba30adafad26f03ec1e4e2b84af1b7f",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\RanStatistics.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\REditor.exe",
+      "sha256": "ce61b468f8569592151f1ca31d9b0151dc38ed83b18950a896fac58e4971ac50",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\REditor.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ReportFiles.exe",
+      "sha256": "1ba1b2e934f87ad78fcd0d9691f6df96ad01d108f01c28ea294fcb8fc9e52b48",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\ReportFiles.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ServerManager.exe",
+      "sha256": "443c9d748b52af86e0fbfb22d4b2a63081dd255bd43fde9aee08d00b5b0ceaeb",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\ServerManager.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SessionServer.exe",
+      "sha256": "df2f67aec13a75c66417516c922a3dbbd917e36f65b5587856bcff9b7fee205d",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\SessionServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SNSTool.exe",
+      "sha256": "faa645a809fdbd24cef7a90b10866471c18679f8ff408d0cab0ddf4947c95dad",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\SNSTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SoundSourceManager.exe",
+      "sha256": "b3f31efdea43363a0e0ef069b057c289bc7dc7f9139167fc2ce1132b85fe0b49",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\SoundSourceManager.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SpecialTool.exe",
+      "sha256": "20b78daf7cd7a3a6e2f332a1fc9a4c06d542b026a24948ee46868aac3d534707",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\SpecialTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\StringEncrypt.exe",
+      "sha256": "b40dbc225c5116616f0232cf55aa083924e27b47cef70caf159793841a0b7164",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\StringEncrypt.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServer.exe",
+      "sha256": "b22d98c09b86c1eaabb1b168fc8621bfb92ec41f3f99f997f4d672ef17324120",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\SymbolServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServerForLauncher.exe",
+      "sha256": "0be92b6e278bb02d1ddc7b876ac6893ec0a91ff7c36052aeaf10b8f41125bd95",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\SymbolServerForLauncher.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServerForTools.exe",
+      "sha256": "f61b03f3424e2b24b24deaf762a24062872165f6832d4d5cc82caab46ab51efa",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\SymbolServerForTools.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\TextureTool.exe",
+      "sha256": "6aa7723a78ad4943986a74320764e77b68841deff4bfc96be9e17eca82183cd4",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\TextureTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VerMan.exe",
+      "sha256": "1b687db11403cd2f9a6eb445df5cfd83400c7697e9a7e9d6f60e56764760cc8e",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\VerMan.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VersionMaker.exe",
+      "sha256": "3ba09fa72565ebc3ee10f1807f7b63b12e74f8c4ac719aa6a31909c71b9a3cb3",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\VersionMaker.exe"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VersionManager.exe",
+      "sha256": "7dea742674a870950bef8ca39ac8a7d10cbb8bf0f9184ee60981fbb86f784a3a",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\source-binaries\\VersionManager.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\AgentServer.exe",
+      "sha256": "f4ff468570f651ec5ef5d2a71fa2eac636098a04be461d37e83b37b582baba21",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\AgentServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\AuthServer.exe",
+      "sha256": "b4e6c9537ca7d2d765c489d407c48a26605d47665ac7270b2af4fadc64ebfadd",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\AuthServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\CacheServer.exe",
+      "sha256": "f4600f20b42baf85963994fdaa35c0d92b5ce3e24a2a95890f4a0dc58dc4a73a",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\CacheServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\CharEdit.exe",
+      "sha256": "2953a6e0656b720282ee20beb3bf0a656b50b9ea78fa4d7bdbc143b84880dfbb",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\CharEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\CommentTool.exe",
+      "sha256": "0acfeeb110d797ec41eb6b44b47c219303665364efc2bdf4d58b0709a530576e",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\CommentTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\CompareTool.exe",
+      "sha256": "7e910a777a42c94ab069da9dc4f5d859fe47d65eb08166c09ee33088cb6db965",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\CompareTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\DataCheckTool.exe",
+      "sha256": "82be02a28b6ec5e9f2db60cfc119a555511aa8a90e3d535a906852586eda51ee",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\DataCheckTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\EffectTool.exe",
+      "sha256": "96f22fa5b0c7856146e4fd13516a66c9afd26f32fb506ddb321ddd74948f25fc",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\EffectTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Emulator.exe",
+      "sha256": "5f6d77dcb9cb7ddf977a34ed30c9b223fcb7e344a20ea22252eac5bdb6d7468a",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\Emulator.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\FieldServer.exe",
+      "sha256": "3a654763ebe5a48cbd2f6f3829d3dc6bcffc0d00d5dfc9f090c090fd052696cf",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\FieldServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\FileSystem.exe",
+      "sha256": "c462b4b17d158d590d70792a0a62f91ec1581b3f49dd938d4ea8c3bbe192228c",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\FileSystem.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Game.exe",
+      "sha256": "f9331cd7151727ff688eed780463819bf75537ab90f37b9aa0a2ab0259f29fbe",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\Game.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\GenItemTool.exe",
+      "sha256": "2f518c39b27b03bcec079471b509fb4ec0fd6d7bb0f793810465fc057ca0b998",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\GenItemTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\GMCharEdit.exe",
+      "sha256": "c340266b1f03269f1dee6542ab90c6033c3110ca21adcd2084798ce45a8b9838",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\GMCharEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\HelpEdit.exe",
+      "sha256": "7ca983bfec44e46b6329b14c821b86de9a1ee5b8b35595ec202f1f2ad8cb9e57",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\HelpEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\ItemDataMergerTool.exe",
+      "sha256": "43e12212da85995a883d5e539e0fb58ab1e121477e8587522ec8a3420c1db134",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\ItemDataMergerTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\ItemEdit.exe",
+      "sha256": "023a9f0fa0b7aa819c192c436bbdfde4c750eb171e387c2b932f71bab90e06a9",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\ItemEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\launcher.exe",
+      "sha256": "8aad345ce6152878bc4920cae95fe65cf1fc3a2d816cecdf7998ccaf2ead81cf",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\launcher.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\launcher4d.exe",
+      "sha256": "8aad345ce6152878bc4920cae95fe65cf1fc3a2d816cecdf7998ccaf2ead81cf",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\launcher4d.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\LevelEdit.exe",
+      "sha256": "c90abd772e74f855978efc82c1e7a3f287a38d30678d0632612c4e1638a2f016",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\LevelEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\LoginServer.exe",
+      "sha256": "c5b08fed29d9bc043f3ef29001d9b32dbbb26dc8c0012c55e9905b641f5406f0",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\LoginServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\MMPC.exe",
+      "sha256": "0e7600e9b0824701bb2ffdb4861d5031cbccff67c20e5c39d27e1577abd86e0e",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\MMPC.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\MobNpcEdit.exe",
+      "sha256": "3b4aeff632756fd781e744e6a1605539488bfaa08b85c9428013313f0d9b5781",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\MobNpcEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\MoneyManager.exe",
+      "sha256": "d67912087f78d716930cdbd50e063c1dc7710033a56101acddc455eedf0b0214",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\MoneyManager.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\NpcAction.exe",
+      "sha256": "56e8b841bb4d673735bf7d28fea19198974e58acb25659f972fe69ca28095b90",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\NpcAction.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\PreDownloader.exe",
+      "sha256": "4945cf4c3a8e83bd8766a2e21a27896899544835b8b93b1d4646cf9dfe4b43a7",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\PreDownloader.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\QuestEdit.exe",
+      "sha256": "93e1f7ef69c6f690567b87467fd9774cde769d9148f34570cded1c095cce1e7a",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\QuestEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RandomOptionEdit.exe",
+      "sha256": "de38f08ef790b2eba190747d13c5f80d7e3e2afa1202950ac7c00d73dcf96329",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\RandomOptionEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RandomOptionTool.exe",
+      "sha256": "e3eae9be00b5ed6a8bf2a970afbc937e21666d9e34795855034fd89a8bbb891f",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\RandomOptionTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanOnline.exe",
+      "sha256": "4b8fec1607bba9287a341f5515d5b860edb352dd01180fdd7504023583f3e37d",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\RanOnline.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanOnlineEd.exe",
+      "sha256": "baeda31c4b5c38438456c7e0d163aa77c39a4da3ec785fe9552798100f17c5d6",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\RanOnlineEd.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanOnlineGS.exe",
+      "sha256": "4b8fec1607bba9287a341f5515d5b860edb352dd01180fdd7504023583f3e37d",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\RanOnlineGS.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanOnlineInstaller.exe",
+      "sha256": "a4c34c5efa1d99236cd17838beaa9139e30bc36a6bace8e12d48e30b53f1af7b",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\RanOnlineInstaller.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanOnlineInstallerD.exe",
+      "sha256": "106fbe3fba52c3be3ce5145200e2b357b4c26c0674b13bcbc4b85ab8b551181b",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\RanOnlineInstallerD.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\RanStatistics.exe",
+      "sha256": "97aae63301f8d44dde24911b62d731a80ba30adafad26f03ec1e4e2b84af1b7f",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\RanStatistics.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\REditor.exe",
+      "sha256": "ce61b468f8569592151f1ca31d9b0151dc38ed83b18950a896fac58e4971ac50",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\REditor.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\ReportFiles.exe",
+      "sha256": "1ba1b2e934f87ad78fcd0d9691f6df96ad01d108f01c28ea294fcb8fc9e52b48",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\ReportFiles.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\ServerManager.exe",
+      "sha256": "443c9d748b52af86e0fbfb22d4b2a63081dd255bd43fde9aee08d00b5b0ceaeb",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\ServerManager.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SessionServer.exe",
+      "sha256": "df2f67aec13a75c66417516c922a3dbbd917e36f65b5587856bcff9b7fee205d",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\SessionServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SkillEdit.exe",
+      "sha256": "7ffa624814dcc40d7bcc3c0a226efd08434bb4d3cd475ec3899c1da145ffcce9",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\SkillEdit.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SNSTool.exe",
+      "sha256": "faa645a809fdbd24cef7a90b10866471c18679f8ff408d0cab0ddf4947c95dad",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\SNSTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SoundSourceManager.exe",
+      "sha256": "b3f31efdea43363a0e0ef069b057c289bc7dc7f9139167fc2ce1132b85fe0b49",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\SoundSourceManager.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SpecialTool.exe",
+      "sha256": "20b78daf7cd7a3a6e2f332a1fc9a4c06d542b026a24948ee46868aac3d534707",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\SpecialTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\StringEncrypt.exe",
+      "sha256": "b40dbc225c5116616f0232cf55aa083924e27b47cef70caf159793841a0b7164",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\StringEncrypt.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SymbolServer.exe",
+      "sha256": "b22d98c09b86c1eaabb1b168fc8621bfb92ec41f3f99f997f4d672ef17324120",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\SymbolServer.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SymbolServerForLauncher.exe",
+      "sha256": "0be92b6e278bb02d1ddc7b876ac6893ec0a91ff7c36052aeaf10b8f41125bd95",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\SymbolServerForLauncher.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\SymbolServerForTools.exe",
+      "sha256": "f61b03f3424e2b24b24deaf762a24062872165f6832d4d5cc82caab46ab51efa",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\SymbolServerForTools.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\TextureTool.exe",
+      "sha256": "6aa7723a78ad4943986a74320764e77b68841deff4bfc96be9e17eca82183cd4",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\TextureTool.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\VerMan.exe",
+      "sha256": "1b687db11403cd2f9a6eb445df5cfd83400c7697e9a7e9d6f60e56764760cc8e",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\VerMan.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\VerManD.exe",
+      "sha256": "4111e18375ebf946ee33bae857d596448f3ac17a55495807ad2949b141590d32",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\VerManD.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\VersionMaker.exe",
+      "sha256": "3ba09fa72565ebc3ee10f1807f7b63b12e74f8c4ac719aa6a31909c71b9a3cb3",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\VersionMaker.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\VersionManager.exe",
+      "sha256": "7dea742674a870950bef8ca39ac8a7d10cbb8bf0f9184ee60981fbb86f784a3a",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\VersionManager.exe"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\WorldEdit.exe",
+      "sha256": "06158f37215a4369870991a79b1074fbab2b3e7c885cb97d9b5acabd06d9e03a",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat\\client\\WorldEdit.exe"
+    }
+  ],
+  "flag": 4096,
+  "original_files_deleted": false
+}

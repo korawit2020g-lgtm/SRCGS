@@ -1,0 +1,37 @@
+{
+  "updated_at": "2026-10-05T00:11:55.657642",
+  "executable": "D:\\srcgs\\Client EP9\\CharEdit.exe",
+  "source": "D:\\srcgs\\SourceGS64bit\\Source\\CharEdit\\CharEdit.rc",
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-001155-charedit-animation-font",
+  "font_changes": [
+    {
+      "language": 1042,
+      "before": {
+        "point": 9,
+        "weight": 0,
+        "italic": 0,
+        "charset": 1,
+        "face": "\uad74\ub9bc"
+      },
+      "after": {
+        "point": 9,
+        "weight": 400,
+        "italic": 0,
+        "charset": 0,
+        "face": "\uad74\ub9bc"
+      }
+    }
+  ],
+  "executable_before_sha256": "2953a6e0656b720282ee20beb3bf0a656b50b9ea78fa4d7bdbc143b84880dfbb",
+  "executable_after_sha256": "ba7f22dc049e641286442bd9fdea5701b37817de73459ed72ff6148d8272db6e",
+  "source_before_sha256": "29fbf41aeee6e8c3ed876ae197bc4d27c58c15b03fd4581670bd71f1dbf69007",
+  "source_after_sha256": "40df5b32eda29a73edb3cb8edaf0e6831d6ed6075c035f325da3e69f50c47843",
+  "changed_dialog_resource_ids": [
+    141
+  ],
+  "other_resources_preserved": true,
+  "code_and_other_sections_preserved": true,
+  "machine": "x86",
+  "gui_verified": false,
+  "files_deleted": false
+}

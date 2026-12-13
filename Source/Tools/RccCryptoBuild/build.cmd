@@ -1,0 +1,3 @@
+call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvarsall.bat" x64
+cd /d "D:\srcgs\SourceGS64bit\Source"
+cl /nologo /MD /O2 /EHsc /std:c++14 /D_WIN32_WINNT=0x0601 /D_CRT_SECURE_NO_WARNINGS /DWIN32 "D:\srcgs\SourceGS64bit\Source\Tools\RccProtect.cpp" "D:\srcgs\SourceGS64bit\Source\=zlib\zip.c" "D:\srcgs\SourceGS64bit\Source\=zlib\unzip.c" "D:\srcgs\SourceGS64bit\Source\=zlib\ioapi.c" "D:\srcgs\SourceGS64bit\Source\=zlib\iowin32.c" /Fo"D:\srcgs\SourceGS64bit\Source\Tools\RccCryptoBuild\" /Fe"D:\srcgs\SourceGS64bit\Source\Tools\RccProtect.exe" /link "D:\srcgs\SourceGS64bit\Source\_Lib\x64\Release\zlibS-x64.lib" bcrypt.lib

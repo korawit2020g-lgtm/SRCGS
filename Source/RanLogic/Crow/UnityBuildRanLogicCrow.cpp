@@ -1,0 +1,18 @@
+#include "pch.h"
+#include "CrowAction.cpp"
+#include "CrowAttack.cpp"
+#include "CrowBasic.cpp"
+#include "CrowGen.cpp"
+#include "GLCrowData.cpp"
+#include "GLCrowDataLoad.cpp"
+#include "GLCrowDefine.cpp"
+#include "GLCrowDataMan.cpp"
+#ifndef _WIN64
+#include "GLCrowDataManExcel.cpp"
+#endif // Native x64 compiles this implementation as a separate archive member.
+#include "GLMobSchedule.cpp"
+#include "GLMobScheduleMan.cpp"
+#include "ItemGen.cpp"
+#include "ItemGenType.cpp"
+#include "ItemGen_060417.cpp"
+#include "QuestionItemGen_060417.cpp"

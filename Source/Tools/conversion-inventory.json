@@ -1,0 +1,1425 @@
+[
+  {
+    "project": "EffectTool",
+    "source": "EffectTool\\EffectTool_2008.vcproj",
+    "converted": "EffectTool\\EffectTool_2008_2026.vcxproj",
+    "files": 102,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 33,
+    "unique_files": 102,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "c12655404f98333afba0e7b3a366bb76289714de1eff586401dab084cb3b53b4"
+  },
+  {
+    "project": "WorldEdit",
+    "source": "WorldEdit\\WorldEdit_2008.vcproj",
+    "converted": "WorldEdit\\WorldEdit_2008_2026.vcxproj",
+    "files": 230,
+    "configurations": [
+      "Release",
+      "Debug",
+      "ReleaseD"
+    ],
+    "dependencies": 33,
+    "unique_files": 230,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "798dc4e98d953b1f3890710fabf8df122872ee5dd2aa2bf1dc9532f06ac6bb3d"
+  },
+  {
+    "project": "LevelEdit",
+    "source": "LevelEdit\\LevelEdit_2008.vcproj",
+    "converted": "LevelEdit\\LevelEdit_2008_2026.vcxproj",
+    "files": 63,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 35,
+    "unique_files": 63,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "1db3772bf9d44f9af747131852dc7579ce6f017129db3334e969f0f98fe60d92"
+  },
+  {
+    "project": "SoundSourceManager",
+    "source": "SoundSourceManager\\SoundSourceManager_2008.vcproj",
+    "converted": "SoundSourceManager\\SoundSourceManager_2008_2026.vcxproj",
+    "files": 27,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 29,
+    "unique_files": 27,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "86c3d11c3f91c6b48a861516d93ddba515d06fa92a83b4a0c63f66e8007812ad"
+  },
+  {
+    "project": "ItemEdit",
+    "source": "ItemEdit\\ItemEdit_2008.vcproj",
+    "converted": "ItemEdit\\ItemEdit_2008_2026.vcxproj",
+    "files": 49,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 31,
+    "unique_files": 49,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "aa93981336ef8bdd41bbc7e330c795e37ade6131ae0dea66fd2a22ceabb90d19"
+  },
+  {
+    "project": "MobNpcEdit",
+    "source": "MobNpcEdit\\MobNpcEdit_2008.vcproj",
+    "converted": "MobNpcEdit\\MobNpcEdit_2008_2026.vcxproj",
+    "files": 28,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 32,
+    "unique_files": 28,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "99f491c36a8ca938a9a95a6abdc2b1138788e41a5da37f30956f3b42a8e0628d"
+  },
+  {
+    "project": "SkillEdit",
+    "source": "SkillEdit\\SkillEdit_2008.vcproj",
+    "converted": "SkillEdit\\SkillEdit_2008_2026.vcxproj",
+    "files": 35,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 33,
+    "unique_files": 35,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "f93301ab20a96c984105c534316232b6f8af57d1e53bafafb41d939eeab6bbe1"
+  },
+  {
+    "project": "VersionManager",
+    "source": "VersionManager\\VersionManager_2008.vcproj",
+    "converted": "VersionManager\\VersionManager_2008_2026.vcxproj",
+    "files": 58,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 23,
+    "unique_files": 58,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "06e53723612a33c39b065a24557ea4a1dd7206d49a59c2290b149cbb6f095c76"
+  },
+  {
+    "project": "NpcAction",
+    "source": "NpcAction\\NpcAction_2008.vcproj",
+    "converted": "NpcAction\\NpcAction_2008_2026.vcxproj",
+    "files": 50,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 32,
+    "unique_files": 50,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "5afb2380515f311acf426ff77d04be3a35083be1780be8d35cab0f8e42efcfb9"
+  },
+  {
+    "project": "ReportFiles",
+    "source": "ReportFiles\\ReportFiles_2008.vcproj",
+    "converted": "ReportFiles\\ReportFiles_2008_2026.vcxproj",
+    "files": 7,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 11,
+    "unique_files": 7,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "4f89aa34c14622d795cc91606f83c522d7cbcbbdd12ba2c95251cabfaf537cf8"
+  },
+  {
+    "project": "HelpEdit",
+    "source": "HelpEdit\\HelpEdit_2008.vcproj",
+    "converted": "HelpEdit\\HelpEdit_2008_2026.vcxproj",
+    "files": 14,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 31,
+    "unique_files": 14,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "97b67f8815bcf534e435a1aa9b6fc3aa936d8f1b540fd0742c6e760b392f480c"
+  },
+  {
+    "project": "QuestEdit",
+    "source": "QuestEdit\\QuestEdit_2008.vcproj",
+    "converted": "QuestEdit\\QuestEdit_2008_2026.vcxproj",
+    "files": 40,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 32,
+    "unique_files": 40,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "bae51ed5a9c313ec39d0195bfeaa63fff6c65cff5f7d431f7d3963edaf198246"
+  },
+  {
+    "project": "RanEditor",
+    "source": "superpad\\superpad_2008.vcproj",
+    "converted": "superpad\\superpad_2008_2026.vcxproj",
+    "files": 30,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 25,
+    "unique_files": 30,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "482adc3c1d723ae66b8a7b77ca406b6295d2ca1417e682b7582d3f99aa1d0e15"
+  },
+  {
+    "project": "MMPC",
+    "source": "MMPC\\MMPC_2008.vcproj",
+    "converted": "MMPC\\MMPC_2008_2026.vcxproj",
+    "files": 15,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 12,
+    "unique_files": 15,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "c3203a7dca08533d2367ba685caaa37172d319eb1afda2db312c10c7f5372624"
+  },
+  {
+    "project": "VerMan",
+    "source": "VerMan\\VerMan_2008.vcproj",
+    "converted": "VerMan\\VerMan_2008_2026.vcxproj",
+    "files": 13,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 1,
+    "unique_files": 13,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "a9bc44ecae06cbc7994bfc0d0d8d3b9bfb93cb6351564f0c6fc7299900d77f67"
+  },
+  {
+    "project": "GMCharEdit",
+    "source": "GMCharEdit\\GMCharEdit_2008.vcproj",
+    "converted": "GMCharEdit\\GMCharEdit_2008_2026.vcxproj",
+    "files": 119,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 35,
+    "unique_files": 119,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "5218a3840519424cf2ea425e2de838edbe83cb9d885a068a9e123c09c8e19bbb"
+  },
+  {
+    "project": "FileSystem",
+    "source": "RanFileSystem\\FileSystem_2008.vcproj",
+    "converted": "RanFileSystem\\FileSystem_2008_2026.vcxproj",
+    "files": 16,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 6,
+    "unique_files": 16,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "a11478722a96f2bb03fdd409c61335243a293ffed1290dd5af89c7a4847dd191"
+  },
+  {
+    "project": "RanOnlineInstaller",
+    "source": "RanOnlienInstaller\\RanOnlienInstaller_2008.vcproj",
+    "converted": "RanOnlienInstaller\\RanOnlienInstaller_2008_2026.vcxproj",
+    "files": 21,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 1,
+    "unique_files": 21,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "786d6ac30cd40717d5e46dd46a526f570408c7d78732f2885e410240ec920f58"
+  },
+  {
+    "project": "TextureTool",
+    "source": "TexEncrypt\\TexEncrypt_2008.vcproj",
+    "converted": "TexEncrypt\\TexEncrypt_2008_2026.vcxproj",
+    "files": 13,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 12,
+    "unique_files": 13,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "ae742e5c067828a0863b586f61195f6143fe12df894e1d4c5a372f9caa84ec82"
+  },
+  {
+    "project": "CompareTool",
+    "source": "CompareTool\\CompareTool_2008.vcproj",
+    "converted": "CompareTool\\CompareTool_2008_2026.vcxproj",
+    "files": 13,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 31,
+    "unique_files": 13,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "cadceadec5608fbbaa5acbb0b7c7d03c84a239c899273cc853c9b7f1ef42991f"
+  },
+  {
+    "project": "CommentTool",
+    "source": "CommentTool\\CommentTool_2008.vcproj",
+    "converted": "CommentTool\\CommentTool_2008_2026.vcxproj",
+    "files": 15,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 26,
+    "unique_files": 15,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "58e6a7057f2aab41d0bf8a4fae60b365339fab43712b73f63bd3e5bcbc99a684"
+  },
+  {
+    "project": "ItemDataMergerTool",
+    "source": "ItemDataMergerTool\\ItemDataMergerTool_2008.vcproj",
+    "converted": "ItemDataMergerTool\\ItemDataMergerTool_2008_2026.vcxproj",
+    "files": 17,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 31,
+    "unique_files": 17,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "e2c884ad9c117223a2a37bcb1c26c12c769a83d3be0f87365f85b1372a4647f9"
+  },
+  {
+    "project": "SpecialTool",
+    "source": "SpecialTool\\SpecialTool_2008.vcproj",
+    "converted": "SpecialTool\\SpecialTool_2008_2026.vcxproj",
+    "files": 37,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 37,
+    "unique_files": 37,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "4b3e1656348814c126e244c8b56af8c9dd66499f597968834063cb3a02737057"
+  },
+  {
+    "project": "DataCheckTool",
+    "source": "DataCheckTool\\DataCheckTool_2008.vcproj",
+    "converted": "DataCheckTool\\DataCheckTool_2008_2026.vcxproj",
+    "files": 15,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 31,
+    "unique_files": 15,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "ae59d3030a60d34782855b8cd1238303a93bb8c37c8596c5d784ffe2eb5061e0"
+  },
+  {
+    "project": "MoneyManager",
+    "source": "MoneyManager\\MoneyManager_2008.vcproj",
+    "converted": "MoneyManager\\MoneyManager_2008_2026.vcxproj",
+    "files": 20,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 12,
+    "unique_files": 20,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "d2e45f1c850b1fea4821f9d97a054144fbb703f0b9f9b4ad589d747e5c3c762a"
+  },
+  {
+    "project": "CharEdit",
+    "source": "CharEdit\\CharEdit_2008.vcproj",
+    "converted": "CharEdit\\CharEdit_2008_2026.vcxproj",
+    "files": 268,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 29,
+    "unique_files": 268,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "c5ab7f888af8c7183734aced5d42001332dd66ef3d166e36171654464be39eff"
+  },
+  {
+    "project": "VisualMaterialLib",
+    "source": "VisualMaterialLib\\VisualMaterialLib_2008.vcproj",
+    "converted": "VisualMaterialLib\\VisualMaterialLib_2008_2026.vcxproj",
+    "files": 73,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 1,
+    "unique_files": 73,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "b038dc091be7e7b885466ac8ff550a5599c4f7d75e81f4cc17a574d4d78b7120"
+  },
+  {
+    "project": "InternalCommonLib",
+    "source": "InternalCommonLib\\InternalCommonLib_2008.vcproj",
+    "converted": "InternalCommonLib\\InternalCommonLib_2008_2026.vcxproj",
+    "files": 29,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_VLD"
+    ],
+    "dependencies": 0,
+    "unique_files": 29,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "c7c29312b80bf709e91d2ab99c42f377deb67e0a39be8c842364f6beae0bc933"
+  },
+  {
+    "project": "RanOnlineEd",
+    "source": "RanOnlineEd\\RanOnlineEd_2008.vcproj",
+    "converted": "RanOnlineEd\\RanOnlineEd_2008_2026.vcxproj",
+    "files": 43,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 36,
+    "unique_files": 43,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "15a6a67dc9928befd71d2518adab6794f0a556b537c0994e75dbf236e19a05c0"
+  },
+  {
+    "project": "LuaPlus",
+    "source": "=LuaPlus\\XLib_LuaPlus_2008.vcproj",
+    "converted": "=LuaPlus\\XLib_LuaPlus_2008_2026.vcxproj",
+    "files": 92,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseMT"
+    ],
+    "dependencies": 0,
+    "unique_files": 92,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "4568b9ebe002dc4544165af73ba54feac16c252a7fb054966c9f489ba89925c5"
+  },
+  {
+    "project": "libcurl",
+    "source": "=cURL\\libcurl_2008.vcproj",
+    "converted": "=cURL\\libcurl_2008_2026.vcxproj",
+    "files": 185,
+    "configurations": [
+      "Release",
+      "Debug",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 185,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "24ed988148e261f7905d6212a1a98206a4f4f8046b652668a3bf4804ac8c8358"
+  },
+  {
+    "project": "SNSLib",
+    "source": "SNSLib\\libSNS_2008.vcproj",
+    "converted": "SNSLib\\libSNS_2008_2026.vcxproj",
+    "files": 16,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 2,
+    "unique_files": 16,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "9b2f1601b7933d975eb1ac4f16ee34a845d0fa3afafa4bbb868f319540c705a4"
+  },
+  {
+    "project": "SNSTool",
+    "source": "SNSTool\\SNSTool_2008.vcproj",
+    "converted": "SNSTool\\SNSTool_2008_2026.vcxproj",
+    "files": 24,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 9,
+    "unique_files": 24,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "624e4bd8317ed7f3e3524d2b25e8ea9e9cfa841e8c3b86ade80888f30bf44fbf"
+  },
+  {
+    "project": "libprotobuf",
+    "source": "=GoogleProtocolBuffer\\vsprojects\\libprotobuf_2008.vcproj",
+    "converted": "=GoogleProtocolBuffer\\vsprojects\\libprotobuf_2008_2026.vcxproj",
+    "files": 67,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 67,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "4303abfbbe7b540e5a2554d6b24bf7ed67399e62015f822238f05806c9ac76a9"
+  },
+  {
+    "project": "GeoIPLib",
+    "source": "=GeoIPLib\\GeoIPLib_2008.vcproj",
+    "converted": "=GeoIPLib\\GeoIPLib_2008_2026.vcxproj",
+    "files": 12,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 12,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "fbd38027fad8c933b1b7f2c60602307b811a147907a017eaf86dee2e693ccf36"
+  },
+  {
+    "project": "RanStatistics",
+    "source": "RanStatistics\\RanStatisticsCore\\RanStatistics_2008.vcproj",
+    "converted": "RanStatistics\\RanStatisticsCore\\RanStatistics_2008_2026.vcxproj",
+    "files": 51,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 30,
+    "unique_files": 51,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "339d7b260307c9143d512d581441d0b4722d178e8d5f8b1424dc971a7a50076d"
+  },
+  {
+    "project": "squirrel",
+    "source": "=Squirrel\\squirrel\\squirrel_2008.vcproj",
+    "converted": "=Squirrel\\squirrel\\squirrel_2008_2026.vcxproj",
+    "files": 58,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 58,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "5cf4ad11d49ebf5a38ac3ad880e25b365e854e4b50fa6ae9a4769ee2263085f0"
+  },
+  {
+    "project": "sqstdlib",
+    "source": "=Squirrel\\sqstdlib\\sqstdlib_2008.vcproj",
+    "converted": "=Squirrel\\sqstdlib\\sqstdlib_2008_2026.vcxproj",
+    "files": 10,
+    "configurations": [
+      "Release",
+      "Debug",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 10,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "ae73b7497175e806bb1a02e71fed9060b17ebf8f9f0e371876572d93d8d4331b"
+  },
+  {
+    "project": "sqdbglib",
+    "source": "=Squirrel\\sqdbglib\\sqdbglib_2008.vcproj",
+    "converted": "=Squirrel\\sqdbglib\\sqdbglib_2008_2026.vcxproj",
+    "files": 2,
+    "configurations": [
+      "Debug",
+      "Release",
+      "Debug - Unicode",
+      "Release - Unicode",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 2,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "80d1533d8b0946a8f5ae156e752c4951174364e3cd1ac0865180cc6d1f240fab"
+  },
+  {
+    "project": "libogg",
+    "source": "libogg-1.1.3\\libogg_2008.vcproj",
+    "converted": "libogg-1.1.3\\libogg_2008_2026.vcxproj",
+    "files": 4,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 4,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "3cae3433586b09870e8acc4a371548280c3f7fa5f82a49450466584203e56753"
+  },
+  {
+    "project": "Lzo",
+    "source": "XLib_lzo\\XLib_lzo_2008.vcproj",
+    "converted": "XLib_lzo\\XLib_lzo_2008_2026.vcxproj",
+    "files": 103,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 103,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "a5fe7678826a3bf63b9e032daa559f8c8ed65591df5cfbfeab364020328d449e"
+  },
+  {
+    "project": "liba52",
+    "source": "ThirdParty\\a52dec\\vc++\\liba52_2008.vcproj",
+    "converted": "ThirdParty\\a52dec\\vc++\\liba52_2008_2026.vcxproj",
+    "files": 9,
+    "configurations": [
+      "Release",
+      "Debug",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 9,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "517d97af93b2475bcd69b85c881d3182bf17e870238225c6d4c20e099ddc6c76"
+  },
+  {
+    "project": "libfaac",
+    "source": "ThirdParty\\faac\\libfaac\\libfaac_2008.vcproj",
+    "converted": "ThirdParty\\faac\\libfaac\\libfaac_2008_2026.vcxproj",
+    "files": 31,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 31,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "1a41f390d66b8475b5126ef7a22d393cfcd9f72f8ade7a523d27626727c567de"
+  },
+  {
+    "project": "libfaad",
+    "source": "ThirdParty\\faad\\libfaad\\libfaad_2008.vcproj",
+    "converted": "ThirdParty\\faad\\libfaad\\libfaad_2008_2026.vcxproj",
+    "files": 100,
+    "configurations": [
+      "Release",
+      "Debug",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 100,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "61e4b137cb2679f9a62aceb7369ea0778e0df4f09d5b594ed2ac8f68d0e76523"
+  },
+  {
+    "project": "jpeglib",
+    "source": "ThirdParty\\jpeglib\\jpeglib_2008.vcproj",
+    "converted": "ThirdParty\\jpeglib\\jpeglib_2008_2026.vcxproj",
+    "files": 64,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 64,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "a538ddae6d89ab4d18e6923cf5a230dbc00b0950a64531aab5eb438a1f05b4a5"
+  },
+  {
+    "project": "libmp3lame",
+    "source": "ThirdParty\\lame\\libmp3lame\\libmp3lame_vc6_2008.vcproj",
+    "converted": "ThirdParty\\lame\\libmp3lame\\libmp3lame_vc6_2008_2026.vcxproj",
+    "files": 50,
+    "configurations": [
+      "Release NASM",
+      "Release",
+      "Debug",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 50,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "514658d11241b8f867b2a3bfcb4ed134a1366d3aafa9d9b3df70672b328bfb5f"
+  },
+  {
+    "project": "libFLAC_static",
+    "source": "ThirdParty\\libFLAC\\libFLAC_static_2008.vcproj",
+    "converted": "ThirdParty\\libFLAC\\libFLAC_static_2008_2026.vcxproj",
+    "files": 51,
+    "configurations": [
+      "Release",
+      "Debug",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 51,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "c0d8dca7878b10aa634991ee251f3ebb0c6df1441b2ee4f81592b78567574a8a"
+  },
+  {
+    "project": "libmad",
+    "source": "ThirdParty\\libmad\\msvc++\\libmad_2008.vcproj",
+    "converted": "ThirdParty\\libmad\\msvc++\\libmad_2008_2026.vcxproj",
+    "files": 30,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 30,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "e34b94d962a798604e8df92475b9949671df9551b70af146a35395964ba5dd1e"
+  },
+  {
+    "project": "vorbis_static",
+    "source": "ThirdParty\\libvorbis\\win32\\vorbis_static_2008.vcproj",
+    "converted": "ThirdParty\\libvorbis\\win32\\vorbis_static_2008_2026.vcxproj",
+    "files": 41,
+    "configurations": [
+      "Release",
+      "Debug",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 41,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "ad648a29751817cc22fc71206965d251c394e50f46be3ec1167433eb1a13ea9a"
+  },
+  {
+    "project": "libzplay_pf_static",
+    "source": "ThirdParty\\LibZplay\\vc++\\libzplay_pf_static\\libzplay_pf_static_2008.vcproj",
+    "converted": "ThirdParty\\LibZplay\\vc++\\libzplay_pf_static\\libzplay_pf_static_2008_2026.vcxproj",
+    "files": 62,
+    "configurations": [
+      "Release",
+      "Debug",
+      "ReleaseD"
+    ],
+    "dependencies": 12,
+    "unique_files": 62,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "f4bf615b409c3539c92a973806d353657880e8946019e1bcbf27248c04d968bf"
+  },
+  {
+    "project": "vorbisfile_static",
+    "source": "ThirdParty\\libvorbis\\win32\\vorbisfile_static_2008.vcproj",
+    "converted": "ThirdParty\\libvorbis\\win32\\vorbisfile_static_2008_2026.vcxproj",
+    "files": 2,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 2,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "a0711e07c1ebc095a9e91855014ae4f5f26be9ef91f15eca20efbb8587067ae2"
+  },
+  {
+    "project": "vorbisenc_static",
+    "source": "ThirdParty\\libvorbis\\win32\\vorbisenc_static_2008.vcproj",
+    "converted": "ThirdParty\\libvorbis\\win32\\vorbisenc_static_2008_2026.vcxproj",
+    "files": 3,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 3,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "f615e48ce97a1665b1bed499c72df5afd465dbe84826e566e4cdf26c50da8d9e"
+  },
+  {
+    "project": "SoundTouch",
+    "source": "ThirdParty\\soundtouch\\source\\SoundTouch\\SoundTouch_2008.vcproj",
+    "converted": "ThirdParty\\soundtouch\\source\\SoundTouch\\SoundTouch_2008_2026.vcxproj",
+    "files": 20,
+    "configurations": [
+      "Release",
+      "Debug",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 20,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "961b829529c6c6d1b4b1a5000c198ca53c00569339a8dc6b776ac7d728914e9e"
+  },
+  {
+    "project": "tbb",
+    "source": "=TBB\\build\\vsproject\\tbb_2008.vcproj",
+    "converted": "=TBB\\build\\vsproject\\tbb_2008_2026.vcxproj",
+    "files": 127,
+    "configurations": [
+      "Debug",
+      "Release",
+      "Debug-MT",
+      "Release-MT",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 127,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "9130a94b3f0f762048e214f37939fd97e0a7e10bffc5dcc467112b089a835c4a"
+  },
+  {
+    "project": "tbbmalloc",
+    "source": "=TBB\\build\\vsproject\\tbbmalloc_2008.vcproj",
+    "converted": "=TBB\\build\\vsproject\\tbbmalloc_2008_2026.vcxproj",
+    "files": 67,
+    "configurations": [
+      "Debug",
+      "Release",
+      "Debug-MT",
+      "Release-MT",
+      "ReleaseD"
+    ],
+    "dependencies": 1,
+    "unique_files": 67,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "913e0c2d7895f0323cd213330289539f48c9fb482cb99021b3b0f63134631704"
+  },
+  {
+    "project": "tbbmalloc_proxy",
+    "source": "=TBB\\build\\vsproject\\tbbmalloc_proxy_2008.vcproj",
+    "converted": "=TBB\\build\\vsproject\\tbbmalloc_proxy_2008_2026.vcxproj",
+    "files": 5,
+    "configurations": [
+      "Debug",
+      "Release",
+      "Debug-MT",
+      "Release-MT",
+      "ReleaseD"
+    ],
+    "dependencies": 1,
+    "unique_files": 5,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "d70c03df632f5cddbfae47a86c60af52dcfdd56bd62c2855b89571150c959e1b"
+  },
+  {
+    "project": "SymbolServer",
+    "source": "SymbolServer\\SymbolServer_2008.vcproj",
+    "converted": "SymbolServer\\SymbolServer_2008_2026.vcxproj",
+    "files": 8,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 7,
+    "unique_files": 8,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "b0138d6455a9558685380ff7ffdf71721a54f906b5c1476f01448486c2f1cc97"
+  },
+  {
+    "project": "AgentServer",
+    "source": "AgentServer\\AgentServer_2008.vcproj",
+    "converted": "AgentServer\\AgentServer_2008_2026.vcxproj",
+    "files": 9,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_VLD",
+      "ReleaseD_GFx"
+    ],
+    "dependencies": 9,
+    "unique_files": 9,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "5305ce40f93358849ec94ffcefae9838314b25ede8b97c592f7eab2f6eb9f0bc"
+  },
+  {
+    "project": "AutoPatchMan",
+    "source": "AutoPatchMan\\AutoPatchMan_2008.vcproj",
+    "converted": "AutoPatchMan\\AutoPatchMan_2008_2026.vcxproj",
+    "files": 145,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 33,
+    "unique_files": 145,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "650f1edf89c765fd41dea0d8ea899c6858f9fd09eee29ec94ff027e73cd0c8d5"
+  },
+  {
+    "project": "Basic",
+    "source": "Basic\\Basic_2008.vcproj",
+    "converted": "Basic\\Basic_2008_2026.vcxproj",
+    "files": 13,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_GFx",
+      "ReleaseD_VLD"
+    ],
+    "dependencies": 19,
+    "unique_files": 13,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "63e46a648c593c963ecb018ffd396fa7b6184285779041b309102ba22290d171"
+  },
+  {
+    "project": "CacheServer",
+    "source": "CacheServer\\CacheServer_2008.vcproj",
+    "converted": "CacheServer\\CacheServer_2008_2026.vcxproj",
+    "files": 21,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_VLD",
+      "ReleaseD_GFx"
+    ],
+    "dependencies": 8,
+    "unique_files": 21,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "f3f2fbbf386a81b3805a16cef25e10b9169f0588bf58c1054e2d1f193f72c5c3"
+  },
+  {
+    "project": "Emulator",
+    "source": "Emulator\\Emulator_2008.vcproj",
+    "converted": "Emulator\\Emulator_2008_2026.vcxproj",
+    "files": 25,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_VLD"
+    ],
+    "dependencies": 36,
+    "unique_files": 25,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "9d7745a6673d8f40fba39280ea32a072d68c452426f1a3472288ae4f4ebde64c"
+  },
+  {
+    "project": "EngineLib",
+    "source": "enginelib\\enginelib_2008.vcproj",
+    "converted": "enginelib\\enginelib_2008_2026.vcxproj",
+    "files": 1312,
+    "configurations": [
+      "Release",
+      "Debug",
+      "ReleaseD",
+      "ReleaseD_VLD"
+    ],
+    "dependencies": 7,
+    "unique_files": 1312,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "bf5344691332c2436aa257b6bf274c62b4176ec60965eb001b8038259107223f"
+  },
+  {
+    "project": "FieldServer",
+    "source": "FieldServer\\FieldServer_2008.vcproj",
+    "converted": "FieldServer\\FieldServer_2008_2026.vcxproj",
+    "files": 12,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_VLD",
+      "ReleaseD_GFx"
+    ],
+    "dependencies": 8,
+    "unique_files": 12,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "9186bcfdc64032ad6f7f31566c8e1bcd88abd4649e22a5e17b3f736a2607388a"
+  },
+  {
+    "project": "LoginServer",
+    "source": "LoginServer\\LoginServer_2008.vcproj",
+    "converted": "LoginServer\\LoginServer_2008_2026.vcxproj",
+    "files": 10,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_VLD",
+      "ReleaseD_GFx"
+    ],
+    "dependencies": 7,
+    "unique_files": 10,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "40389bf532d90dafbd12ec532b2d6044a3cedc501cfe0e1077cd381325af4da4"
+  },
+  {
+    "project": "MfcExLib",
+    "source": "MfcExLib\\MfcExLib_2008.vcproj",
+    "converted": "MfcExLib\\MfcExLib_2008_2026.vcxproj",
+    "files": 99,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 99,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "c1ad22d5a5e64bbda8cc653afc11f62a658eaa29558974078e74f62520edbd89"
+  },
+  {
+    "project": "MinWebLauncher",
+    "source": "MinWebLauncher\\MinWebLauncher_2008.vcproj",
+    "converted": "MinWebLauncher\\MinWebLauncher_2008_2026.vcxproj",
+    "files": 22,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 22,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "2a373cd00f30f2e624cac6608b37b264310be9411ada08959ed7413e0b3e4abe"
+  },
+  {
+    "project": "RanLogic",
+    "source": "RanLogic\\RanLogic_2008.vcproj",
+    "converted": "RanLogic\\RanLogic_2008_2026.vcxproj",
+    "files": 646,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_VLD",
+      "ReleaseD_GFx"
+    ],
+    "dependencies": 9,
+    "unique_files": 645,
+    "duplicate_file_entries_merged": [
+      {
+        "file": ".\\MatchSystem\\MatchDefine.h",
+        "occurrences": 2
+      }
+    ],
+    "source_sha256": "bbe83995c63336ef158102b6573e582cdf243d79b7d67763035e8a93dd96e264"
+  },
+  {
+    "project": "RanLogicClient",
+    "source": "RanLogicClient\\RanLogicClient_2008.vcproj",
+    "converted": "RanLogicClient\\RanLogicClient_2008_2026.vcxproj",
+    "files": 455,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_GFx",
+      "ReleaseD_VLD"
+    ],
+    "dependencies": 4,
+    "unique_files": 455,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "735e39f5867598197e0d0c782f5a7a9b0a2b60fbcb4abca57ea96a257fec69d3"
+  },
+  {
+    "project": "RanLogicServer",
+    "source": "RanLogicServer\\RanLogicServer_2008.vcproj",
+    "converted": "RanLogicServer\\RanLogicServer_2008_2026.vcxproj",
+    "files": 899,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_VLD",
+      "ReleaseD_GFx"
+    ],
+    "dependencies": 4,
+    "unique_files": 899,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "5baf4585f164e0b784aa648bf4a8ab6efdc85fe2b9e90b6ca57ee612c707af7d"
+  },
+  {
+    "project": "ServerManager",
+    "source": "ServerManager\\ServerManager_2008.vcproj",
+    "converted": "ServerManager\\ServerManager_2008_2026.vcxproj",
+    "files": 73,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 11,
+    "unique_files": 73,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "660b14677c9ebdbc51d17a9f115f08ac6125f8e6bdbb52b84cfffa89eb5a6b5f"
+  },
+  {
+    "project": "SessionServer",
+    "source": "SessionServer\\SessionServer_2008.vcproj",
+    "converted": "SessionServer\\SessionServer_2008_2026.vcxproj",
+    "files": 7,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_VLD",
+      "ReleaseD_GFx"
+    ],
+    "dependencies": 8,
+    "unique_files": 7,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "82a28e57a0803634a4efcaf8d36ba56b43adddeef34858e4dcb98914b460717a"
+  },
+  {
+    "project": "SigmaCore",
+    "source": "SigmaCore\\SigmaCore_2008.vcproj",
+    "converted": "SigmaCore\\SigmaCore_2008_2026.vcxproj",
+    "files": 303,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_VLD"
+    ],
+    "dependencies": 2,
+    "unique_files": 303,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "9bba88dc1a18584f40e3636223b364199e69c8c745a0b3083c74292097051c8a"
+  },
+  {
+    "project": "cryptlib",
+    "source": "=CryptoPP\\cryptlib_2008.vcproj",
+    "converted": "=CryptoPP\\cryptlib_2008_2026.vcxproj",
+    "files": 256,
+    "configurations": [
+      "Release",
+      "ReleaseD",
+      "Debug"
+    ],
+    "dependencies": 0,
+    "unique_files": 256,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "b191630853223603dad7a3c1665eb37e296a647fff01a79e477c724626c93bb5"
+  },
+  {
+    "project": "freetype",
+    "source": "=Freetype\\builds\\win32\\vc2008\\freetype.vcproj",
+    "converted": "=Freetype\\builds\\win32\\vc2008\\freetype_2026.vcxproj",
+    "files": 45,
+    "configurations": [
+      "Release",
+      "Release Multithreaded",
+      "Release Singlethreaded",
+      "Debug",
+      "Debug Singlethreaded",
+      "Debug Multithreaded"
+    ],
+    "dependencies": 0,
+    "unique_files": 45,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "f4acf88343c2839e2494a5b8925f51e1fcc5110abd6b35aed142c1c641511e51"
+  },
+  {
+    "project": "MessagePack",
+    "source": "=MsgPack\\msgpack_vc8_2008.vcproj",
+    "converted": "=MsgPack\\msgpack_vc8_2008_2026.vcxproj",
+    "files": 13,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "dependencies": 0,
+    "unique_files": 13,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "9f9fba99f777077dda1d82ae827981a2b7e24f6a7e090ef7be051e73c03c7b88"
+  },
+  {
+    "project": "zlib",
+    "source": "zlib\\zlib.vcproj",
+    "converted": "zlib\\zlib_2026.vcxproj",
+    "files": 35,
+    "configurations": [
+      "ReleaseD",
+      "Release",
+      "Debug"
+    ],
+    "dependencies": 0,
+    "unique_files": 35,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "cee21ca4ec0e4d128eeff567085f611991b82c7db1b494b89df75c0fbdcd43ad"
+  },
+  {
+    "project": "BugTrap",
+    "source": "BugTrap\\BugTrap.vcproj",
+    "converted": "BugTrap\\BugTrap_2026.vcxproj",
+    "files": 120,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 1,
+    "unique_files": 120,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "ae2880086b17e05a54de864656c88ead9cdd679324836b30e4b2053f46b134c8"
+  },
+  {
+    "project": "GUIBase",
+    "source": "=Html5UI_Interface\\GUIBase\\GUIBase.vcproj",
+    "converted": "=Html5UI_Interface\\GUIBase\\GUIBase_2026.vcxproj",
+    "files": 52,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "dependencies": 0,
+    "unique_files": 52,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "fe48b2e841e42e8d9da2feefccf88cd2d308c39d66c48472ce60134fe16f6ba0"
+  },
+  {
+    "project": "DirectShowLib",
+    "source": "DirectShowLib\\DirectShowLib.vcproj",
+    "converted": "DirectShowLib\\DirectShowLib_2026.vcxproj",
+    "files": 21,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 0,
+    "unique_files": 21,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "531b25da782fba9e23affbe166db627f2d327d9fdc5e4bc70e07bd060af85f6d"
+  },
+  {
+    "project": "SymbolServerForTools",
+    "source": "SymbolServerForTools\\SymbolServerForTools_2008.vcproj",
+    "converted": "SymbolServerForTools\\SymbolServerForTools_2008_2026.vcxproj",
+    "files": 5,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 22,
+    "unique_files": 5,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "72fcfb8715d68ebd2f1a379c18aec012ca8761b1f520be9c3805d5c0d169006c"
+  },
+  {
+    "project": "SymbolServerForLauncher",
+    "source": "SymbolServerForLauncher\\SymbolServerForLauncher.vcproj",
+    "converted": "SymbolServerForLauncher\\SymbolServerForLauncher_2026.vcxproj",
+    "files": 5,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "dependencies": 0,
+    "unique_files": 5,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "c0bad8c2d34855f42bc6a243fa42e9e5cf347c6c8175b4796a32c71b58f0d9db"
+  },
+  {
+    "project": "StringEncrypt",
+    "source": "StringEncrypt\\StringEncrypt.vcproj",
+    "converted": "StringEncrypt\\StringEncrypt_2026.vcxproj",
+    "files": 12,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 7,
+    "unique_files": 12,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "fdfa2e8df3ca500701385c5f1cc5fbaa3b1237a6d2e40a5b9a013bc1046050a8"
+  },
+  {
+    "project": "AuthServer",
+    "source": "AuthServer\\AuthServer_2008.vcproj",
+    "converted": "AuthServer\\AuthServer_2008_2026.vcxproj",
+    "files": 7,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 8,
+    "unique_files": 7,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "e98e7d9da50b969bcd373ef2b8933bc1d3105d2dde62ef1fcd1b3269bdf38305"
+  },
+  {
+    "project": "RanUI",
+    "source": "RanGfxUI\\RanGfxUI.vcproj",
+    "converted": "RanGfxUI\\RanGfxUI_2026.vcxproj",
+    "files": 1376,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD",
+      "ReleaseD_GFx"
+    ],
+    "dependencies": 4,
+    "unique_files": 1371,
+    "duplicate_file_entries_merged": [
+      {
+        "file": ".\\OldUI\\Display\\DamageDisplay.cpp",
+        "occurrences": 2
+      },
+      {
+        "file": ".\\OldUI\\Display\\DamageDisplay.h",
+        "occurrences": 2
+      },
+      {
+        "file": ".\\OldUI\\Display\\DamageDisplayMan.cpp",
+        "occurrences": 2
+      },
+      {
+        "file": ".\\OldUI\\Display\\DamageDisplayMan.h",
+        "occurrences": 2
+      },
+      {
+        "file": ".\\stdafx.cpp",
+        "occurrences": 2
+      }
+    ],
+    "source_sha256": "afee80c7f7e20b4e9972b6b92443da95520fa0a50981d0ca9248bd356af2247a"
+  },
+  {
+    "project": "GenItemTool",
+    "source": "GenItemTool\\GenItemTool.vcproj",
+    "converted": "GenItemTool\\GenItemTool_2026.vcxproj",
+    "files": 25,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 31,
+    "unique_files": 25,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "eed69855fd386d4831af4e426de078c255d04ed516af71e630edc3a914c0723a"
+  },
+  {
+    "project": "VersionMaker",
+    "source": "VersionMaker\\VersionMaker.vcproj",
+    "converted": "VersionMaker\\VersionMaker_2026.vcxproj",
+    "files": 2,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "dependencies": 0,
+    "unique_files": 2,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "8dd3c72d863d69c5d024355483ab911a6ddbf20f1eacf0cece68fe6dd9d8cf07"
+  },
+  {
+    "project": "PreDownloadMan",
+    "source": "PreDownloadMan\\PreDownloadMan.vcproj",
+    "converted": "PreDownloadMan\\PreDownloadMan_2026.vcxproj",
+    "files": 26,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 32,
+    "unique_files": 26,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "af66dd29e22f0555f5ba7dacef37f9ce2e04ad2a0d76ac5be7031fc0cfde4c36"
+  },
+  {
+    "project": "XmlConvert",
+    "source": "XmlConvert\\XmlConvert.vcproj",
+    "converted": "XmlConvert\\XmlConvert_2026.vcxproj",
+    "files": 10,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 9,
+    "unique_files": 10,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "f1d1acaf320e8724eb7bfca5e6fddac3cfb19d244498fd73916c63305235414f"
+  },
+  {
+    "project": "RandomOptionTool",
+    "source": "RandomOptionTool\\RandomOptionTool.vcproj",
+    "converted": "RandomOptionTool\\RandomOptionTool_2026.vcxproj",
+    "files": 12,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 23,
+    "unique_files": 12,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "ef6b2cd995a50f9994f266c507cfaa28f0002f260cb8f13d1ec4def3f36810a0"
+  },
+  {
+    "project": "RandomOptionEdit",
+    "source": "RandomOptionEdit\\RandomOptionEdit.vcproj",
+    "converted": "RandomOptionEdit\\RandomOptionEdit_2026.vcxproj",
+    "files": 18,
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseD"
+    ],
+    "dependencies": 21,
+    "unique_files": 18,
+    "duplicate_file_entries_merged": [],
+    "source_sha256": "052d08509eda57404cba9dd9ac331a5a92635a57d4ac537c4f89e7054373f878"
+  }
+]

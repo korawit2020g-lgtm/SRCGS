@@ -1,0 +1,1524 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseD|x64">
+      <Configuration>ReleaseD</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseD_GFx|x64">
+      <Configuration>ReleaseD_GFx</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseD_VLD|x64">
+      <Configuration>ReleaseD_VLD</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D3CFE623-0D5C-4154-BA1E-BD417E4F5852}</ProjectGuid>
+    <ProjectName>RanLogicClient</ProjectName>
+    <RootNamespace>RanLogicClient</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <VCToolsVersion>14.50.35717</VCToolsVersion>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <SolutionDir Condition="'$(SolutionDir)'=='' Or '$(SolutionDir)'=='*Undefined*'">D:\srcgs\SourceGS64bit\Source\</SolutionDir>
+    <IntDir>$(SolutionDir)_Obj\x64\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetExt>.lib</TargetExt>
+    <OutDir>$(SolutionDir)_Lib\x64\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)=DaumCrypt";"$(SolutionDir)=zlib";"$(SolutionDir)../RanThirdParty/boost";"$(SolutionDir)../RanThirdParty/DirectX/Include";"$(SolutionDir)=include";"$(SolutionDir)=TbbLib";"$(SolutionDir)=Squirrel/include";"$(SolutionDir)SQL/Include";"$(SolutionDir)Vorbislib";"$(SolutionDir)";"$(SolutionDir)RanLogicClient";"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_DEBUG
+;_LIB;_CRT_SECURE_NO_WARNINGS;BOOST_TYPEOF_SILENT;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalOptions>/MP /Oy- %(AdditionalOptions)</AdditionalOptions>
+      <OmitFramePointers>false</OmitFramePointers>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <StringPooling>true</StringPooling>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x64\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x64\$(Configuration)\$(TargetName).lib</ImportLibrary>
+    </Link>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Lib>
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetExt>.lib</TargetExt>
+    <OutDir>$(SolutionDir)_Lib\x64\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <Optimization>MinSpace</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)=DaumCrypt";"$(SolutionDir)=zlib";"$(SolutionDir)../RanThirdParty/DirectX/Include";"$(SolutionDir)=include";"$(SolutionDir)=TbbLib";"$(SolutionDir)=LuaPlus/src";"$(SolutionDir)=Squirrel/include";"$(SolutionDir)SQL/Include";"$(SolutionDir)Vorbislib";"$(SolutionDir)RanLogicClient";"$(SolutionDir)";"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_NP30;NDEBUG;_LIB;_CRT_SECURE_NO_WARNINGS;BOOST_TYPEOF_SILENT;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <AdditionalOptions>/MP %(AdditionalOptions)</AdditionalOptions>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <OmitFramePointers>false</OmitFramePointers>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <StringPooling>true</StringPooling>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <OpenMPSupport>true</OpenMPSupport>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <AdditionalIncludeDirectories>$(SolutionDir)..\RanThirdParty\NativeSources\openssl-1.0.2j\inc32;$(SolutionDir)..\RanThirdParty\NativeSources\openssl-1.0.2j\inc32\openssl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x64\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x64\$(Configuration)\$(TargetName).lib</ImportLibrary>
+    </Link>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Lib>
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetExt>.lib</TargetExt>
+    <OutDir>$(SolutionDir)_Lib\x64\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)=DaumCrypt";"$(SolutionDir)=zlib";"$(SolutionDir)../RanThirdParty/DirectX/Include";"$(SolutionDir)=include";"$(SolutionDir)=TbbLib";"$(SolutionDir)=LuaPlus/src";"$(SolutionDir)=Squirrel/include";"$(SolutionDir)SQL/Include";"$(SolutionDir)Vorbislib";"$(SolutionDir)RanLogicClient";"$(SolutionDir)";"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_NP3;_RELEASED;_LIB;_CRT_SECURE_NO_WARNINGS;BOOST_TYPEOF_SILENT;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalOptions>/MP1 /Oy- %(AdditionalOptions)</AdditionalOptions>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <OmitFramePointers>false</OmitFramePointers>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <StringPooling>true</StringPooling>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x64\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x64\$(Configuration)\$(TargetName).lib</ImportLibrary>
+    </Link>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Lib>
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetExt>.lib</TargetExt>
+    <OutDir>$(SolutionDir)_Lib\x64\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)=DaumCrypt";"$(SolutionDir)=zlib";"$(SolutionDir)../RanThirdParty/boost";"$(SolutionDir)../RanThirdParty/DirectX/Include";"$(SolutionDir)=include";"$(SolutionDir)=TbbLib";"$(SolutionDir)=LuaPlus/src";"$(SolutionDir)=Squirrel/include";"$(SolutionDir)SQL/Include";"$(SolutionDir)Vorbislib";"$(SolutionDir)RanLogicClient";"$(SolutionDir)";"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_LIB;_RELEASED;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;INCLUDE_SCALEFORM;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalOptions>/MP /Oy- %(AdditionalOptions)</AdditionalOptions>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <OmitFramePointers>false</OmitFramePointers>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <StringPooling>true</StringPooling>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x64\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x64\$(Configuration)\$(TargetName).lib</ImportLibrary>
+    </Link>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Lib>
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">
+    <TargetName>$(ProjectName)</TargetName>
+    <TargetExt>.lib</TargetExt>
+    <OutDir>$(SolutionDir)_Lib\x64\$(Configuration)\</OutDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>"$(SolutionDir)=DaumCrypt";"$(SolutionDir)=zlib";"$(SolutionDir)../RanThirdParty/DirectX/Include";"$(SolutionDir)=include";"$(SolutionDir)=TbbLib";"$(SolutionDir)=LuaPlus/src";"$(SolutionDir)=Squirrel/include";"$(SolutionDir)SQL/Include";"$(SolutionDir)Vorbislib";"$(SolutionDir)RanLogicClient";"$(SolutionDir)";"$(SolutionDir)../RanThirdParty/boost_1_56";"$(SolutionDir)../RanThirdParty/OpenSSL/include";"$(SolutionDir)../RanThirdParty/OpenSSL/include/openssl";"$(SolutionDir)=Include";"$(SolutionDir)=DX_Include";"$(SolutionDir)=Squirrel/include";%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_RELEASED;_LIB;_CRT_SECURE_NO_WARNINGS;BOOST_TYPEOF_SILENT;WIN32;_WINDOWS;_SECURE_SCL_THROWS=0;BOOST_TYPEOF_SILENT;_BIND_TO_CURRENT_VCLIBS_VERSION=1;_NP30;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AssemblerListingLocation>$(IntDir)\</AssemblerListingLocation>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalOptions>/MP /Oy- %(AdditionalOptions)</AdditionalOptions>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <OmitFramePointers>false</OmitFramePointers>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <StringPooling>true</StringPooling>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(WindowsSDK_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;BOOST_LIB_TOOLSET="vc145";_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)_Lib\x64\$(Configuration);$(SolutionDir)..\RanThirdParty\boost_1_56\stage-v145-x64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(SolutionDir)_Lib\x64\$(Configuration)\$(TargetName).lib</ImportLibrary>
+    </Link>
+    <PreBuildEvent />
+    <CustomBuildStep />
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+      <OutputDirectory>$(IntDir)</OutputDirectory>
+    </Midl>
+    <ResourceCompile />
+    <PreLinkEvent />
+    <Lib>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Lib>
+    <PostBuildEvent />
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include=".\Apex\ClientApex.cpp" />
+    <ClInclude Include=".\Apex\ClientApex.h" />
+    <ClCompile Include=".\Char\CharNameDbNumCache.cpp" />
+    <ClInclude Include=".\Char\CharNameDbNumCache.h" />
+    <ClCompile Include=".\Char\DxCharSham.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Char\DxCharSham.h" />
+    <ClCompile Include=".\Char\GLCharacter.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Char\GLCharacter.h" />
+    <ClCompile Include=".\Char\GLCharacterActivity.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterAllianceMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterCallback.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLCharacterCDMUI.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterChat.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterChina.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterClubBattleMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterClubMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterConfrontMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterEvent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterEx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterFriend.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterInterface.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterInven.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterMsgEx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterNpc.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterParty.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterPost.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterPrivateMarket.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterQuestionItem.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterQuestMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterReqEx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLCharacterRnattendance.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterSkill.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterSkillTarget.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterStorage.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterTrade.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\char\GLCharacterUpdate_Action.cpp" />
+    <ClCompile Include=".\char\GLCharacterUpdate_Animation.cpp" />
+    <ClCompile Include=".\Char\GLCharacterVehicle.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharacterVietnam.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharactorReq.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Char\GLCharClient.h" />
+    <ClCompile Include=".\Char\GLCharClientEx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLCharClientMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Char\GLWorkingSkill.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Char\GLWorkingSkill.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClCompile Include=".\Char\NSGradeScriptMan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Char\NSGradeScriptMan.h" />
+    <ClCompile Include=".\Char\UnityBuildRanLogicClientChar.cpp" />
+    <ClCompile Include=".\Char\SkinCharMulti.cpp" />
+    <ClInclude Include=".\Char\SkinCharMulti.h" />
+    <ClCompile Include=".\Crow\GLCrowClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Crow\GLCrowClient.h" />
+    <ClCompile Include=".\Crow\GLCrowClientMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Crow\GLCrowRenList.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Crow\GLCrowRenList.h" />
+    <ClCompile Include=".\Crow\UnityBuildRanLogicClientCrow.cpp" />
+    <ClCompile Include=".\Effect\GLFactEffect.cpp" />
+    <ClInclude Include=".\Effect\GLFactEffect.h" />
+    <ClCompile Include=".\Emoticon\Emoticon.cpp" />
+    <ClInclude Include=".\Emoticon\Emoticon.h" />
+    <ClCompile Include=".\Etc\BaseStringParser.cpp" />
+    <ClInclude Include=".\Etc\BaseStringParser.h" />
+    <ClCompile Include=".\Etc\GameStateCheck.cpp" />
+    <ClInclude Include=".\Etc\GameStateCheck.h" />
+    <ClCompile Include=".\Friend\GLFriendClient.cpp" />
+    <ClInclude Include=".\Friend\GLFriendClient.h" />
+    <ClCompile Include=".\Land\GLLandManClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Land\GLLandManClient.h" />
+    <ClCompile Include=".\Land\GLMapListClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Land\GLMapListClient.h" />
+    <ClCompile Include=".\Land\UnityBuildRanLogicClientLand.cpp" />
+    <ClCompile Include=".\Land\Faction\FactionManagerClient.cpp" />
+    <ClInclude Include=".\Land\Faction\FactionManagerClient.h" />
+    <ClInclude Include=".\Land\Faction\FactionManagerClientDefine.h" />
+    <ClCompile Include=".\LandEvent\GLLandEventClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LandEvent\GLLandEventClient.h" />
+    <ClCompile Include=".\LandEvent\GLLandEventNodeClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LandEvent\GLLandEventNodeClient.h" />
+    <ClCompile Include=".\LandEvent\UnityBuildRanLogicClientLandEvent.cpp" />
+    <ClCompile Include=".\Material\GLMaterialClient.cpp" />
+    <ClInclude Include=".\Material\GLMaterialClient.h" />
+    <ClCompile Include=".\Party\GLPartyClient.cpp" />
+    <ClInclude Include=".\Party\GLPartyClient.h" />
+    <ClCompile Include=".\Party\GLPartyManagerClient.cpp" />
+    <ClInclude Include=".\Party\GLPartyManagerClient.h" />
+    <ClCompile Include=".\Party\GLPartyTenderManagerClient.cpp" />
+    <ClInclude Include=".\Party\GLPartyTenderManagerClient.h" />
+    <ClCompile Include=".\Party\PartyCacheClient.cpp" />
+    <ClInclude Include=".\Party\PartyCacheClient.h" />
+    <ClCompile Include=".\Party\MessageProcedure\MessageProcedure.cpp" />
+    <ClCompile Include=".\Pet\GLAnyPet.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Pet\GLAnyPet.h" />
+    <ClCompile Include=".\Pet\GLPetClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Pet\GLPetClient.h" />
+    <ClCompile Include=".\Pet\GLPetClientCallback.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Pet\GLPetClientMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Pet\GLPetClientReq.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Pet\UnityBuildRanLogicClientPet.cpp" />
+    <ClCompile Include=".\Stage\DxGameStage.cpp" />
+    <ClInclude Include=".\Stage\DxGameStage.h" />
+    <ClCompile Include=".\Stage\DxGlobalStage.cpp" />
+    <ClInclude Include=".\Stage\DxGlobalStage.h" />
+    <ClCompile Include=".\Stage\DxGlobalStageMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Stage\DxLobyStage.cpp" />
+    <ClInclude Include=".\Stage\DxLobyStage.h" />
+    <ClInclude Include=".\Stage\DxStage.h" />
+    <ClCompile Include=".\Stage\DxWBStage.cpp" />
+    <ClInclude Include=".\Stage\DxWBStage.h" />
+    <ClCompile Include=".\Stage\UnityBuildRanLogicClientStage.cpp" />
+    <ClCompile Include=".\Post\GLPostClient.cpp" />
+    <ClInclude Include=".\Post\GLPostClient.h" />
+    <ClInclude Include=".\Post\GLPostClientDefine.h" />
+    <ClCompile Include=".\Post\PostRnClient.cpp" />
+    <ClInclude Include=".\Post\PostRnClient.h" />
+    <ClInclude Include=".\Strike\GLStrikeM.h" />
+    <ClCompile Include=".\Summon\GLSummonClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Summon\GLSummonClient.h" />
+    <ClCompile Include=".\Summon\GLSummonClientMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Summon\UnityBuildRanLogicClientSummon.cpp" />
+    <ClCompile Include=".\Tool\DxParamSet.cpp" />
+    <ClInclude Include=".\Tool\DxParamSet.h" />
+    <ClCompile Include=".\Trade\GLTradeClient.cpp" />
+    <ClInclude Include=".\Trade\GLTradeClient.h" />
+    <ClCompile Include=".\Tutorial\GLBaseTutorial.cpp" />
+    <ClInclude Include=".\Tutorial\GLBaseTutorial.h" />
+    <ClCompile Include=".\NetWork\s_CPatch.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\NetWork\s_CPatch.h" />
+    <ClCompile Include=".\NetWork\s_NetClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\NetWork\s_NetClient.h" />
+    <ClCompile Include=".\NetWork\s_NetClientMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\NetWork\s_NetClientMsgDelCharacter.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\NetWork\s_NetClientMsgLogin.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\NetWork\s_NetLogPacket.cpp" />
+    <ClInclude Include=".\NetWork\s_NetLogPacket.h" />
+    <ClCompile Include=".\NetWork\UnityBuildRanLogicClientNetwork.cpp" />
+    <ClCompile Include=".\Level\GLLevelFileClient.cpp" />
+    <ClInclude Include=".\Level\GLLevelFileClient.h" />
+    <ClCompile Include=".\SNS\GLSNSClient.cpp" />
+    <ClInclude Include=".\SNS\GLSNSClient.h" />
+    <ClCompile Include=".\PointShop\PointShopClient.cpp" />
+    <ClInclude Include=".\PointShop\PointShopClient.h" />
+    <ClInclude Include=".\Attendance\GLAttendanceClient.h" />
+    <ClCompile Include=".\Attendance\GLAttendanceClientData.cpp" />
+    <ClCompile Include=".\Attendance\GLAttendanceClientUI.cpp" />
+    <ClCompile Include=".\CapturedTheField\GLCaptureTheFieldClient.cpp" />
+    <ClInclude Include=".\CapturedTheField\GLCaptureTheFieldClient.h" />
+    <ClCompile Include=".\LoadingThread\LoadingDirectClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LoadingThread\LoadingDirectClient.h" />
+    <ClCompile Include=".\LoadingThread\LoadingThread.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LoadingThread\LoadingThread.h" />
+    <ClCompile Include=".\LoadingThread\UnityBuildRanLogicClientLoadingThread.cpp" />
+    <ClCompile Include=".\TriggerManager\GLTriggerManagerClient.cpp">
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(IntDir)\</XMLDocumentationFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(IntDir)\</XMLDocumentationFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">$(IntDir)\</XMLDocumentationFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">$(IntDir)\</XMLDocumentationFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">$(IntDir)\</XMLDocumentationFileName>
+    </ClCompile>
+    <ClInclude Include=".\TriggerManager\GLTriggerManagerClient.h" />
+    <ClCompile Include=".\Input\GLInputManager.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Input\GLInputManager.h" />
+    <ClCompile Include=".\Input\GLInputManager_KeySetting.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Input\GLInputManager_KeySetting.h" />
+    <ClCompile Include=".\Input\GLInputManager_KeySetting_Binder.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Input\GLInputManager_KeySetting_Squirrel.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Input\UnityBuildRanLogicClientInput.cpp" />
+    <ClCompile Include=".\Input\GLControlBase.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Input\GLControlBase.h" />
+    <ClCompile Include=".\Input\GLControlBaseEvent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Input\GLControlBaseProc.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Input\GLControlTypeA.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Input\GLControlTypeA.h" />
+    <ClCompile Include=".\Input\GLControlTypeAEvent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Input\GLControlTypeAProc.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Input\GLControlTypeB.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Input\GLControlTypeB.h" />
+    <ClCompile Include=".\Input\GLControlTypeBEvent.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Input\GLControlTypeBProc.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Input\GLControlTypeFlyCamera.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Input\GLControlTypeFlyCamera.h" />
+    <ClCompile Include=".\Input\GLControlTypeFlyCameraProc.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Reservation\GLReaction.h" />
+    <ClCompile Include=".\Reservation\GLReservationAction.cpp" />
+    <ClInclude Include=".\Reservation\GLReservationAction.h" />
+    <ClCompile Include=".\Command\dxincommand.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Command\dxincommand.h" />
+    <ClCompile Include=".\Command\dxincommandEx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\Command\UnityBuildRanLogicClientCommand.cpp" />
+    <ClCompile Include=".\Club\ClubCountryClientMan.cpp" />
+    <ClInclude Include=".\Club\ClubCountryClientMan.h" />
+    <ClCompile Include=".\Club\GLClubClient.cpp" />
+    <ClInclude Include=".\Club\GLClubClient.h" />
+    <ClCompile Include=".\ReferChar\ReferChar.cpp" />
+    <ClInclude Include=".\ReferChar\ReferChar.h" />
+    <ClCompile Include=".\WishList\WishList.cpp" />
+    <ClInclude Include=".\WishList\WishList.h" />
+    <ClCompile Include=".\Script\LuaScript.cpp" />
+    <ClInclude Include=".\Script\LuaScript.h" />
+    <ClCompile Include=".\Script\ScriptManager.cpp" />
+    <ClInclude Include=".\Script\ScriptManager.h" />
+    <ClCompile Include=".\Notify\NotifyClientBase.cpp" />
+    <ClInclude Include=".\Notify\NotifyClientBase.h" />
+    <ClCompile Include=".\Notify\NotifyClientFactory.cpp" />
+    <ClInclude Include=".\Notify\NotifyClientFactory.h" />
+    <ClCompile Include=".\Notify\NotifyClientMan.cpp" />
+    <ClInclude Include=".\Notify\NotifyClientMan.h" />
+    <ClCompile Include=".\Notify\NotifyClientClubInvite.cpp" />
+    <ClInclude Include=".\Notify\NotifyClientClubInvite.h" />
+    <ClCompile Include=".\Notify\NotifyClientFriendAdd.cpp" />
+    <ClInclude Include=".\Notify\NotifyClientFriendAdd.h" />
+    <ClCompile Include=".\Notify\NotifyClientGroupChatInvite.cpp" />
+    <ClInclude Include=".\Notify\NotifyClientGroupChatInvite.h" />
+    <ClCompile Include=".\Notify\NotifyClientPartyInvite.cpp" />
+    <ClInclude Include=".\Notify\NotifyClientPartyInvite.h" />
+    <ClCompile Include=".\GroupChat\GroupChatClient.cpp" />
+    <ClInclude Include=".\GroupChat\GroupChatClient.h" />
+    <ClCompile Include=".\StaticHoldItem.cpp" />
+    <ClInclude Include=".\StaticHoldItem.h" />
+    <ClCompile Include=".\PrivateMarketSearchBuy\PrivateMarketClient.cpp" />
+    <ClInclude Include=".\PrivateMarketSearchBuy\PrivateMarketClient.h" />
+    <ClInclude Include=".\PrivateMarketSearchBuy\PrivateMarketClientDefine.h" />
+    <ClCompile Include="..\RanGfxUI\OldUI\PrivateMarketSearchBuy\MarketSearchLuaLoad.cpp" />
+    <ClInclude Include="..\RanGfxUI\OldUI\PrivateMarketSearchBuy\MarketSearchLuaLoad.h" />
+    <ClCompile Include=".\PrivateMarketSearchBuy\ConsignmentSaleClient.cpp" />
+    <ClInclude Include=".\PrivateMarketSearchBuy\ConsignmentSaleClient.h" />
+    <ClCompile Include=".\Product\GLProductCilent.cpp" />
+    <ClInclude Include=".\Product\GLProductClient.h" />
+    <ClCompile Include=".\DamageRecord\DamageRecord.cpp" />
+    <ClInclude Include=".\DamageRecord\DamageRecord.h" />
+    <ClCompile Include=".\DamageRecord\DamageRecordDefine.cpp" />
+    <ClInclude Include=".\DamageRecord\DamageRecordDefine.h" />
+    <ClCompile Include=".\DamageRecord\DamageRecordNode\DamageRecordNode.cpp" />
+    <ClInclude Include=".\DamageRecord\DamageRecordNode\DamageRecordNode.h" />
+    <ClCompile Include=".\MiniGame\GLMiniGameFactory.cpp" />
+    <ClInclude Include=".\MiniGame\GLMiniGameFactory.h" />
+    <ClCompile Include=".\MiniGame\GLMiniGameManager.cpp" />
+    <ClInclude Include=".\MiniGame\GLMiniGameManager.h" />
+    <ClInclude Include=".\MiniGame\GLMiniGameManagerDefine.h" />
+    <ClCompile Include=".\MiniGame\GLMiniGameManagerMessageProcedure.cpp" />
+    <ClCompile Include=".\MiniGame\GLMiniGameManagerOddEven.cpp" />
+    <ClCompile Include=".\MiniGame\Dice\IDice.cpp" />
+    <ClInclude Include=".\MiniGame\Dice\IDice.h" />
+    <ClInclude Include=".\MiniGame\Dice\IDiceDefine.h" />
+    <ClCompile Include=".\MiniGame\Dice\DiceLogic\Dice.cpp" />
+    <ClInclude Include=".\MiniGame\Dice\DiceLogic\Dice.h" />
+    <ClCompile Include=".\MiniGame\Dice\DiceLogic\DiceLogic.cpp" />
+    <ClInclude Include=".\MiniGame\Dice\DiceLogic\DiceLogic.h" />
+    <ClCompile Include=".\MiniGame\Dice\DiceLogicSSE2\DiceLogicSSE2.cpp" />
+    <ClInclude Include=".\MiniGame\Dice\DiceLogicSSE2\DiceLogicSSE2.h" />
+    <ClCompile Include=".\MiniGame\Dice\DiceLogicSSE2\DiceSSE2.cpp" />
+    <ClInclude Include=".\MiniGame\Dice\DiceLogicSSE2\DiceSSE2.h" />
+    <ClCompile Include=".\MiniGame\OddEven\GLOddEven.cpp" />
+    <ClInclude Include=".\MiniGame\OddEven\GLOddEven.h" />
+    <ClCompile Include=".\TriggerSystem\ClientTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientTrigger.h" />
+    <ClInclude Include=".\TriggerSystem\ClientTriggerDecleare.h" />
+    <ClCompile Include=".\TriggerSystem\ClientTriggerFinger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientTriggerFinger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientTriggerInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientTriggerInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ClientTriggerScript.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientTriggerScript.h" />
+    <ClCompile Include=".\TriggerSystem\ClientTriggerScriptList.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientTriggerScriptList.h" />
+    <ClCompile Include=".\TriggerSystem\ClientTriggerSystem.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientTriggerSystem.h" />
+    <ClCompile Include=".\TriggerSystem\ClientActionMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientActionMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientFindTriggerMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientFindTriggerMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientLevelMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientLevelMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientMapInfoMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientMapInfoMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientMonsterClearMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientMonsterClearMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientMsgMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientMsgMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientPositioningClearMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientPositioningClearMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientReadyMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientReadyMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientRebirthMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientRebirthMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientStageMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientStageMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientStartStageMessage.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientStartStageMessage.h" />
+    <ClCompile Include=".\TriggerSystem\ClientLevelTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientLevelTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientMapInfoTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientMapInfoTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientMonsterClearTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientMonsterClearTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientMsgTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientMsgTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientPortalCloseTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientPortalCloseTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientPositioningClearTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientPositioningClearTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientReadyTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientReadyTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientRetryTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientRetryTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientStageTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientStageTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientStartStageTrigger.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientStartStageTrigger.h" />
+    <ClCompile Include=".\TriggerSystem\ClientMonsterClearInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientMonsterClearInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ClientMsgInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientMsgInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ClientPositioningClearInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientPositioningClearInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ClientReadyInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientReadyInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ClientRetryInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientRetryInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ClientStageInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientStageInstance.h" />
+    <ClCompile Include=".\TriggerSystem\ClientStartStageInstance.cpp" />
+    <ClInclude Include=".\TriggerSystem\ClientStartStageInstance.h" />
+    <ClCompile Include=".\PVE\GLPVEClient.cpp" />
+    <ClInclude Include=".\PVE\GLPVEClient.h" />
+    <ClCompile Include=".\RnAttendance\GLGaeaClientRnAttendance.cpp" />
+    <ClCompile Include=".\RnAttendance\RnAttendanceClient.cpp" />
+    <ClInclude Include=".\RnAttendance\RnAttendanceClient.h" />
+    <ClCompile Include=".\InstanceSystem\InstanceSystemClient.cpp" />
+    <ClInclude Include=".\InstanceSystem\InstanceSystemClient.h" />
+    <ClInclude Include=".\InstanceSystem\InstanceSystemClientDefine.h" />
+    <ClCompile Include=".\InstanceSystem\InstanceSystemClientMsg.cpp" />
+    <ClCompile Include=".\InstanceSystem\InstanceSystemClientCaptureTheFlag.cpp" />
+    <ClCompile Include=".\InstanceSystem\InstanceSystemClientCTI.cpp" />
+    <ClCompile Include=".\InstanceSystem\InstanceSystemClientGuidanceClubBattle.cpp" />
+    <ClCompile Include=".\InstanceSystem\InstanceSystemClientRNCDM.cpp" />
+    <ClCompile Include=".\InstanceSystem\GLCTFlagEffectMan.cpp" />
+    <ClInclude Include=".\InstanceSystem\GLCTFlagEffectMan.h" />
+    <ClCompile Include=".\Tournament\GLTournamentClient.cpp" />
+    <ClInclude Include=".\Tournament\GLTournamentClient.h" />
+    <ClCompile Include=".\Tournament\MatchingJoinManagerClient.cpp" />
+    <ClInclude Include=".\Tournament\MatchingJoinManagerClient.h" />
+    <ClCompile Include=".\TexasHoldem\GLTexasHoldemClient.cpp" />
+    <ClInclude Include=".\TexasHoldem\GLTexasHoldemClient.h" />
+    <ClInclude Include=".\LottoSystem\GLLottoDataTypeClient.h" />
+    <ClCompile Include=".\LottoSystem\GLLottoGlobalDataClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\GLLottoGlobalDataClient.h" />
+    <ClCompile Include=".\LottoSystem\GLLottoSystemManClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\GLLottoSystemManClient.h" />
+    <ClCompile Include=".\LottoSystem\LottoSystemClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\LottoSystem\LottoSystemClient.h" />
+    <ClCompile Include=".\LottoSystem\LottoSystemClientMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\LottoSystem\UnityBuildRanLogicClientLottoSystem.cpp">
+      <ExceptionHandling Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Async</ExceptionHandling>
+      <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Default</BasicRuntimeChecks>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <DebugInformationFormat Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ProgramDatabase</DebugInformationFormat>
+      <CompileAsManaged Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</CompileAsManaged>
+      <ExceptionHandling Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Async</ExceptionHandling>
+      <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Default</BasicRuntimeChecks>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <DebugInformationFormat Condition="'$(Configuration)|$(Platform)'=='Release|x64'">ProgramDatabase</DebugInformationFormat>
+      <CompileAsManaged Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</CompileAsManaged>
+      <CompileAsManaged Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">false</CompileAsManaged>
+      <CompileAsManaged Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">false</CompileAsManaged>
+      <CompileAsManaged Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">false</CompileAsManaged>
+    </ClCompile>
+    <ClInclude Include=".\EventBox\EventBox.h" />
+    <ClInclude Include=".\Chat\GLChatDef.h" />
+    <ClCompile Include=".\FlyCameraControl\FlyCameraDefine.cpp" />
+    <ClInclude Include=".\FlyCameraControl\FlyCameraDefine.h" />
+    <ClCompile Include=".\FlyCameraControl\GLFlyCameraBaseMode.cpp" />
+    <ClInclude Include=".\FlyCameraControl\GLFlyCameraBaseMode.h" />
+    <ClCompile Include=".\FlyCameraControl\GLFlyCameraControl.cpp" />
+    <ClInclude Include=".\FlyCameraControl\GLFlyCameraControl.h" />
+    <ClCompile Include=".\FlyCameraControl\GLFlyCameraFixedMode.cpp" />
+    <ClInclude Include=".\FlyCameraControl\GLFlyCameraFixedMode.h" />
+    <ClCompile Include=".\FlyCameraControl\GLFlyCameraFollowMode.cpp" />
+    <ClInclude Include=".\FlyCameraControl\GLFlyCameraFollowMode.h" />
+    <ClCompile Include=".\PingManager\PingManagerClient.cpp" />
+    <ClInclude Include=".\PingManager\PingManagerClient.h" />
+    <ClInclude Include=".\PingManager\PingManagerClient.hpp" />
+    <ClInclude Include=".\PingManager\PingManagerClientDefine.h" />
+    <ClCompile Include=".\Activity\GLActivityClient.cpp" />
+    <ClInclude Include=".\Activity\GLActivityClient.h" />
+    <ClCompile Include=".\ItemPreview\GLItemPreviewClient.cpp" />
+    <ClInclude Include=".\ItemPreview\GLItemPreviewClient.h" />
+    <ClCompile Include=".\Event\EventClient.cpp" />
+    <ClInclude Include=".\Event\EventClient.h" />
+    <ClInclude Include=".\Event\EventClient.hpp" />
+    <ClInclude Include=".\Event\EventClientDefine.h" />
+    <ClCompile Include=".\Event\EventClientMessageProcedure.cpp" />
+    <ClCompile Include=".\Init\NSInitClientLua.cpp" />
+    <ClInclude Include=".\Init\NSInitClientLua.h" />
+    <ClCompile Include=".\Country\GLCountryManClient.cpp" />
+    <ClInclude Include=".\Country\GLCountryManClient.h" />
+    <ClCompile Include=".\Country\GLVictoriousCountryManClient.cpp" />
+    <ClInclude Include=".\Country\GLVictoriousCountryManClient.h" />
+    <ClCompile Include=".\CostumeStat\CotStatClient.cpp" />
+    <ClInclude Include=".\CostumeStat\CotStatClient.h" />
+    <ClCompile Include=".\Collision\NSSimpleCollisionClient.cpp" />
+    <ClInclude Include=".\Collision\NSSimpleCollisionClient.h" />
+    <ClCompile Include=".\Macro\AutomaticSkillMacro.cpp" />
+    <ClInclude Include=".\Macro\AutomaticSkillMacro.h" />
+    <ClCompile Include=".\Macro\BaseMacro.cpp" />
+    <ClInclude Include=".\Macro\BaseMacro.h" />
+    <ClCompile Include=".\ClientActor.cpp" />
+    <ClInclude Include=".\ClientActor.h" />
+    <ClCompile Include=".\Macro\CloseMacro.cpp" />
+    <ClInclude Include=".\Macro\CloseMacro.h" />
+    <ClCompile Include=".\Char\GLCharacter_Durability.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\FlyCameraControl\GLFlyCameraKeyFrameControl.cpp" />
+    <ClInclude Include=".\FlyCameraControl\GLFlyCameraKeyFrameControl.h" />
+    <ClCompile Include=".\GLGaeaClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\GLGaeaClient.h" />
+    <ClCompile Include=".\GLGaeaClientAttendance.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientCaptureTheField.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientChar.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientCharState.cpp" />
+    <ClCompile Include=".\GLGaeaClientClub.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientClubAlliance.cpp" />
+    <ClCompile Include=".\GLGaeaClientClubBattle.cpp" />
+    <ClCompile Include=".\GLGaeaClientClubEx.cpp" />
+    <ClCompile Include=".\GLGaeaClientClubGrade.cpp" />
+    <ClCompile Include=".\GLGaeaClientClubLog.cpp" />
+    <ClCompile Include=".\GLGaeaClientCountry.cpp" />
+    <ClCompile Include=".\GLGaeaClientDrop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientEx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Use</PrecompiledHeader>
+      <FunctionLevelLinking Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</FunctionLevelLinking>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+      <FunctionLevelLinking Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</FunctionLevelLinking>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">false</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">Use</PrecompiledHeader>
+      <FunctionLevelLinking Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</FunctionLevelLinking>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">false</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">Use</PrecompiledHeader>
+      <FunctionLevelLinking Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</FunctionLevelLinking>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">false</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">Use</PrecompiledHeader>
+      <FunctionLevelLinking Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</FunctionLevelLinking>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientFriend.cpp" />
+    <ClCompile Include=".\GLGaeaClientGm.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientInterface.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientItemPeriodEx.cpp" />
+    <ClCompile Include=".\GLGaeaClientItemRepair.cpp" />
+    <ClCompile Include=".\GLGaeaClientLottoSystem.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientMap.cpp" />
+    <ClCompile Include=".\GLGaeaClientMapList.cpp" />
+    <ClCompile Include=".\GLGaeaClientMiniGame.cpp" />
+    <ClCompile Include=".\GLGaeaClientMsg.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientNet.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientNotify.cpp" />
+    <ClCompile Include=".\GLGaeaClientParty.cpp" />
+    <ClCompile Include=".\GLGaeaClientPet.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientPointShop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientPost.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientPrivateMarket.cpp" />
+    <ClCompile Include=".\GLGaeaClientproduct.cpp" />
+    <ClCompile Include=".\GLGaeaClientPVE.cpp" />
+    <ClCompile Include=".\GLGaeaClientScript.cpp" />
+    <ClCompile Include=".\GLGaeaClientSns.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientSummon.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include=".\GLGaeaClientWorldBattle.cpp" />
+    <ClCompile Include=".\GLogicExClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\GLogicExClient.h" />
+    <ClCompile Include=".\InterfaceBase.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\InterfaceBase.h" />
+    <ClInclude Include=".\InterfaceBaseType.h" />
+    <ClInclude Include=".\Macro\MacroDefine.h" />
+    <ClCompile Include=".\Macro\MacroManager.cpp" />
+    <ClInclude Include=".\Macro\MacroManager.h" />
+    <ClCompile Include=".\Macro\MacroManager_Bind.cpp" />
+    <ClCompile Include=".\Macro\MacroManager_Procedure.cpp" />
+    <ClCompile Include=".\Macro\NearestTargetTraceMacro.cpp" />
+    <ClInclude Include=".\Macro\NearestTargetTraceMacro.h" />
+    <ClCompile Include=".\OutInterfaceBase.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\OutInterfaceBase.h" />
+    <ClCompile Include=".\pch.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include=".\pch.h" />
+    <ClCompile Include=".\RanParamClient.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\RanParamClient.h" />
+    <ClCompile Include=".\Macro\ReturnByOptionMacro.cpp" />
+    <ClInclude Include=".\Macro\ReturnByOptionMacro.h" />
+    <ClCompile Include=".\stdafx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">Create</PrecompiledHeader>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">Create</PrecompiledHeader>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include=".\stdafx.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+    <ClCompile Include=".\UnityBuildRanLogicClient.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RanGfxUI\RanGfxUI_2026.vcxproj">
+      <Project>{A7BEDF6F-94D7-405E-A7FA-C2E5671FFE6E}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\RanLogic\RanLogic_2008_2026.vcxproj">
+      <Project>{36F1AF73-B733-41ED-9DC2-F35DA5A1D073}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\SigmaCore\SigmaCore_2008_2026.vcxproj">
+      <Project>{766515C9-2320-407C-8FB0-29399C001C65}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">false</LinkLibraryDependencies>
+    </ProjectReference>
+    <ProjectReference Include="..\DirectShowLib\DirectShowLib_2026.vcxproj">
+      <Project>{5566D6F3-8958-4734-ACD0-5F43FDC97C33}</Project>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">false</LinkLibraryDependencies>
+      <LinkLibraryDependencies Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
+    <ClCompile>
+      <PreprocessorDefinitions>GS_EP9_CORE_PROFILE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

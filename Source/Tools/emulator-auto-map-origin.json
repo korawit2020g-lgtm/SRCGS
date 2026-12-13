@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-10-04T21:55:42.804042",
+  "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-215542-emulator-auto-map",
+  "files": [
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Emulator\\EmulatorViewD3d.cpp",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-215542-emulator-auto-map\\0-EmulatorViewD3d.cpp",
+      "sha256": "cd05c9e2c574e50942bd22ce7b0fe502eba02afda4b20a1a5e79a2a5575009b4"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Emulator.exe",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-215542-emulator-auto-map\\1-Emulator.exe",
+      "sha256": "65840d32df9cb0143625f200602da8efb63612bbb8e5cf5660534f2b36480648"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Emulator.exe",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-215542-emulator-auto-map\\2-Emulator.exe",
+      "sha256": "65840d32df9cb0143625f200602da8efb63612bbb8e5cf5660534f2b36480648"
+    },
+    {
+      "path": "D:\\srcgs\\Client EP9\\Emulator.ini",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-215542-emulator-auto-map\\3-Emulator.ini",
+      "sha256": "4fc30bf0a46434d9c2aaf5c12080af7b365f4710f1a857a10f27c0f2b331b82a"
+    }
+  ],
+  "source_after_sha256": "ab2b6d54a220f87c681f4e1e176cc6aeb20c068e8f7cd410c65499e862d631d1",
+  "map_file": "mapslist.luc",
+  "original_files_deleted": false
+}

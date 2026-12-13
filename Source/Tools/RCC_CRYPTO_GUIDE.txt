@@ -1,0 +1,81 @@
+ระบบ RCC ส่วนตัว — AES-256-GCM รุ่น 1
+
+ตำแหน่งใช้งาน
+- Client: D:\srcgs\Client EP9
+- EXE x64: Native_x64 (รวม Game, Emulator และ Server)
+- เครื่องมือ x86: โฟลเดอร์ Client หลัก และ Tools_x86\VS2026
+- รายงานการติดตั้ง/ที่อยู่สำรอง: Tools\rcc-crypto-deployment.json
+
+สิ่งที่เปลี่ยน
+แต่ละไฟล์ภายใน RCC ถูกบีบอัดก่อนเข้ารหัส AES-256-GCM ด้วยคีย์สุ่ม 256 บิต
+แต่ละครั้งที่แพ็กจะสร้าง nonce ใหม่ และตรวจ tag ก่อนคืนข้อมูลให้ตัวอ่านเดิม
+header และชื่อรายการภายใน RCC เป็นข้อมูลที่ตรวจด้วย tag ด้วย
+ชื่อรายการและ ZIP directory ยังมองเห็นได้; เนื้อหาไฟล์ถูกเข้ารหัส
+เครื่องมือที่สร้าง .rcc ผ่าน CZipper จะเข้ารหัสรูปแบบใหม่นี้อัตโนมัติ
+.zip สำหรับแพตช์ทั่วไปยังใช้รูปแบบเดิม
+การ append ใส่ RCC เก่าที่ไม่ได้แปลงจะถูกปฏิเสธ เพื่อไม่สร้างไฟล์ผสมผิดรูปแบบ
+RCC เก่ายังอ่านได้สำหรับงานแปลง/ข้อมูลเดิม; RCC ใหม่ต้องใช้ EXE ที่บิลด์ด้วยคีย์เดียวกัน
+ขนาดไฟล์หนึ่งรายการภายใน RCC สูงสุด 256 MiB
+
+คีย์ส่วนตัว
+Tools\Private\RccCryptoKey.private.h
+ไฟล์นี้เป็นคีย์จริง ต้องเก็บสำรองออฟไลน์ไว้ และไม่ส่งให้คนอื่น
+โฟลเดอร์ Private มี .gitignore แต่การ ZIP ซอร์สเองต้องกันโฟลเดอร์นี้ออกด้วย
+ห้ามส่ง RccProtect.exe, source build artifacts, PDB, หรือโฟลเดอร์ Tools ให้ผู้เล่น
+คีย์ถูกฝังใน EXE ที่ต้องอ่านข้อมูล จึงยังอาจถูกดึงจาก EXE/หน่วยความจำได้
+ระบบนี้ทำให้ซอร์สแจกเดิมและคีย์เดิมอ่านเนื้อหา RCC ใหม่ไม่ได้ ไม่รับประกันการป้องกันการแกะ EXE
+
+ข้อมูลที่ยังเป็นต้นฉบับ
+ไฟล์ loose เช่น .luc/.cfg/.xml สำหรับแก้ไข ยังคงใช้รูปแบบเดิม
+โฟลเดอร์ Backups เก็บ RCC และ EXE รุ่นก่อนเปลี่ยนคีย์
+อย่าแจก loose copies ของรายการที่อยู่ใน RCC หรือโฟลเดอร์ Backups ไปกับแพ็กสำหรับผู้เล่น
+การแจกต้นฉบับเหล่านี้จะทำให้คนอื่นได้เนื้อหาเดียวกันโดยไม่ต้องถอด RCC
+โปรแกรมรุ่นเก่าใน Tools_x86\Legacy และ LegacyPrograms_x86 ไม่ได้แก้ให้รองรับ RCC ใหม่นี้
+ให้เปิดโปรแกรมรุ่นที่บิลด์ใหม่สำหรับไฟล์ RCC ใหม่
+
+แปลง RCC เดิมเพิ่มเติม (Developer Command Prompt หรือ PowerShell)
+cd D:\srcgs\SourceGS64bit\Source\Tools
+.\RccProtect.exe migrate "D:\input\old.rcc" "D:\output\new.rcc"
+.\RccProtect.exe verify "D:\input\old.rcc" "D:\output\new.rcc"
+คำสั่ง migrate จะไม่เขียนทับต้นฉบับหรือไฟล์ปลายทางที่มีอยู่แล้ว
+verify เปรียบเทียบเนื้อหาทุกรายการกับต้นฉบับและตรวจการปฏิเสธ tag/nonce/ชื่อที่ถูกแก้
+เก็บไฟล์ต้นฉบับไว้; ใช้ปลายทางใหม่เมื่อ verify ผ่านเท่านั้น
+หลังแก้ไฟล์ loose ให้แพ็กข้อมูลด้วยชื่อ/โครงสร้างรายการภายในเหมือน RCC เดิม
+หากใช้ตัวแพ็ก ZIP ภายนอก ให้ migrate ZIP ชุดนั้นเป็น RCC ใหม่ด้วย RccProtect แล้ว verify ก่อนแทนไฟล์จริง
+การแก้ไฟล์ loose อย่างเดียวจะไม่ปรับเนื้อหาใน RCC ให้อัตโนมัติ
+
+การบิลด์ซ้ำ
+ใช้ Tools\Build-GS-x64.py --available และ Tools\Build-GSTools-x86.py --target Build
+ส่วนโปรเจกต์ที่ solution ข้ามไว้ ให้ใช้:
+Tools\Build-GS-x64.py --available --no-dependencies --target "Basic;Emulator;RanOnlineInstaller;SymbolServer;SymbolServerForLauncher;SymbolServerForTools;VerMan;VersionMaker"
+คำสั่งนี้ใช้ libraries ที่บิลด์แล้ว และไม่ดึงโปรเจกต์เครื่องมือเสริมที่ขาด SDK มาบิลด์
+ใช้คีย์ใน Private เดิม อย่าสร้างคีย์ใหม่ระหว่างบิลด์โปรแกรมคนละชุด
+Tools\Build-RccProtect.py ใช้คีย์เดียวกันในการบิลด์ตัวแปลง
+Prepare-RccCrypto.py, Apply-RccCrypto.py, Stage-RccCrypto.py และ Deploy-RccCrypto.py
+เป็นสคริปต์สำหรับการเปลี่ยนชุดนี้ มี snapshot/guard จึงไม่ควรรันซ้ำเพื่อการแพ็กทั่วไป
+
+หากต้องการเปลี่ยนคีย์อีกครั้ง
+ต้องมีข้อมูลต้นฉบับที่ยังอ่านได้หรือ RCC เดิมที่สำรองไว้
+สำรอง EXE/RCC/คีย์ชุดปัจจุบันก่อน แล้วแปลงจากต้นฉบับด้วยคีย์ใหม่ บิลด์ตัวอ่าน/ตัวเขียนทั้งหมดใหม่
+อย่าแก้เฉพาะคีย์และบิลด์ EXE โดยใช้ RCC ชุดเดิม เพราะจะอ่านไม่ได้
+
+ย้อนกลับ
+ดู path backup ใน rcc-crypto-deployment.json
+Programs เก็บ EXE ก่อนเปลี่ยน และ Data เก็บ RCC ก่อนเปลี่ยน
+ปิดโปรแกรมก่อน แล้วคัดลอก EXE และ RCC จากสำรองกลับพร้อมกันตามโครงสร้างโฟลเดอร์
+เก็บชุดใหม่ไว้ก่อนย้อนกลับ; ไม่ต้องลบไฟล์ใด ๆ
+
+ผลการตรวจ
+ดู rcc-crypto-stage.json และ rcc-crypto-deployment.json สำหรับจำนวนรายการ/hash/ผล verify
+การตรวจเปรียบเทียบไฟล์และการบิลด์ไม่เท่ากับการลองเล่นเกมหรือเชื่อมฐานข้อมูล Server
+
+วิธีลองใช้งาน
+1. เปิด D:\srcgs\Client EP9\Native_x64\Emulator.exe โดยใช้ working directory เป็น Native_x64
+2. ลองเปิดแผนที่/โมเดล/เอฟเฟกต์ตามเดิม และตรวจว่าไม่มีข้อความ RCC payload authentication/read failed ใน log
+3. ลองเปิด ItemEdit/SkillEdit ที่โฟลเดอร์ Client หลัก สำหรับแก้ไฟล์ loose ตามเดิม
+4. ก่อนส่งแพ็กให้ผู้เล่น ให้ทดสอบ Game.exe กับ Data ชุดที่กันต้นฉบับ/Backups/Tools ออกแล้ว
+5. Server ต้องทดสอบเชื่อมฐานข้อมูล/ตั้งค่าของเครื่องใช้งานจริงอีกครั้ง
+
+เอกสาร CNG ที่ใช้ในการพัฒนา
+https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptencrypt
+https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/ns-bcrypt-bcrypt_authenticated_cipher_mode_info

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <Import Project="LevelEdit_2008_2026.vcxproj" />
+  <PropertyGroup>
+    <ProjectGuid>{0D126EF7-ACD4-48A0-BF47-B209060F816C}</ProjectGuid>
+    <ProjectName>MonsterListNativeTests</ProjectName>
+    <TargetName>MonsterListNativeTests</TargetName>
+    <OutDir>$(BossScheduleBuildRoot)\MonsterListTests\</OutDir>
+    <IntDir>$(BossScheduleBuildRoot)\Obj\MonsterListNativeTests\</IntDir>
+    <TargetPath>$(OutDir)$(TargetName).exe</TargetPath>
+    <TargetDir>$(OutDir)</TargetDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Remove="@(ClCompile)" />
+    <ResourceCompile Remove="@(ResourceCompile)" />
+    <Manifest Remove="@(Manifest)" />
+    <ClCompile Include="D:\srcgs\Tools\LevelEditMonsterNamesTests\ListEntryNative.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>$(IntDir)native.pdb</ProgramDataBaseFileName>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <OutputFile>$(OutDir)$(TargetName).exe</OutputFile>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(OutDir)$(TargetName).lib</ImportLibrary>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

@@ -1,0 +1,24 @@
+﻿แก้ shader error X3539 สำหรับ Visual Studio 2026 x64
+
+สาเหตุ: D3DX9_43 ใช้ HLSL compiler ใหม่ แต่ effect เดิมยังระบุ ps_1_x
+แก้: เพิ่ม /Gec ที่จุดสร้าง effect ของ EngineLib ให้คอมไพล์เป็น ps_2_0
+รักษา flags อื่นไว้ และใช้ flags เดิมสำหรับ x86
+อ้างอิง: https://learn.microsoft.com/en-us/windows/win32/direct3d9/d3dxshader-flags
+
+แก้ 22 ไฟล์ / 30 จุด
+ทดสอบ offline กับ D3DX9_43.dll ตัวเดียวกับ Client EP9:
+ก่อนแก้ผ่าน 5/15
+หลังแก้ผ่าน 15/15
+ไม่มีการแก้ไฟล์ shader .fx
+
+บิลด์ EXE หลัก x64 ผ่าน 6/6
+บิลด์โปรไฟล์ Available ผ่าน 78 โปรเจกต์
+นำ EXE x64 38 ไฟล์ไปไว้ใน D:\srcgs\Client EP9 แล้ว
+สำรองซอร์ส: D:\srcgs\SourceGS64bit\Source\Tools\Backups\20261004-213719-shader-compile-compat
+สำรอง EXE ฝั่ง Client: D:\srcgs\Client EP9\Backups\20261004-214509-shader-compile-compat
+ไม่มีการลบไฟล์
+
+ผลนี้ยืนยันการคอมไพล์ effect, build และ hash ของ EXE ที่นำไปใช้
+ยังไม่ยืนยันการเปิดโปรแกรมจนจบหรือการแสดงผล GPU เพราะ Computer Use จับหน้าต่างไม่ได้
+ข้อมูล random-option/genitem/crowsale และ interface ที่หาไม่พบใน log ก่อนหน้ายังเป็นงานแยก
+รายละเอียด: Source\Tools\shader-compatibility-status.json

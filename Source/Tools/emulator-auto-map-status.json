@@ -1,0 +1,12 @@
+{
+  "updated_at": "2026-10-04T21:57:57.685626",
+  "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Emulator.exe",
+  "destination": "D:\\srcgs\\Client EP9\\Emulator.exe",
+  "sha256": "fad9f498e58138d1763272e037b19574a917451fec93c6265a938031ad6b8863",
+  "machine": "0x8664",
+  "map_file": "mapslist.luc",
+  "map_dialog_removed": true,
+  "source_backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-215542-emulator-auto-map",
+  "runtime_verified": false,
+  "original_files_deleted": false
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <!-- Reuse the editor's native include/library graph, without editor UI sources. -->
+  <Import Project="LevelEdit_2008_2026.vcxproj" />
+  <PropertyGroup>
+    <ProjectGuid>{7E51294B-F117-4F91-9C7E-20D263207732}</ProjectGuid>
+    <ProjectName>BossScheduleNativeTests</ProjectName>
+    <TargetName>BossScheduleNativeTests</TargetName>
+    <OutDir>$(BossScheduleBuildRoot)\Tests\</OutDir>
+    <IntDir>$(BossScheduleBuildRoot)\Obj\BossScheduleNativeTests\</IntDir>
+    <TargetPath>$(OutDir)$(TargetName).exe</TargetPath>
+    <TargetDir>$(OutDir)</TargetDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Remove="@(ClCompile)" />
+    <ResourceCompile Remove="@(ResourceCompile)" />
+    <Manifest Remove="@(Manifest)" />
+    <ClCompile Include="D:\srcgs\Tools\BossScheduleTests\BossScheduleNative.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>$(IntDir)native.pdb</ProgramDataBaseFileName>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <OutputFile>$(OutDir)$(TargetName).exe</OutputFile>
+      <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <ImportLibrary>$(OutDir)$(TargetName).lib</ImportLibrary>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

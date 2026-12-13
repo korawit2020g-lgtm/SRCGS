@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy beside GMCharEdit.exe as GMCharEdit.xml and replace CHANGE_ME. -->
+<groups>
+  <group>
+    <title>GS Server</title>
+    <userdb><name>plain:RanUser</name><ip>plain:127.0.0.1,14330</ip><id>plain:sa</id><pw>plain:CHANGE_ME</pw></userdb>
+    <gamedb><name>plain:RanGameS1</name><ip>plain:127.0.0.1,14330</ip><id>plain:sa</id><pw>plain:CHANGE_ME</pw></gamedb>
+    <logdb><name>plain:RanLogS1</name><ip>plain:127.0.0.1,14330</ip><id>plain:sa</id><pw>plain:CHANGE_ME</pw></logdb>
+  </group>
+</groups>

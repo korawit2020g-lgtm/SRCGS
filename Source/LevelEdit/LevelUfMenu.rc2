@@ -1,0 +1,60 @@
+// Included in every localized main menu. Original GS menus stay intact.
+    POPUP "Cursor Control"
+    BEGIN
+        MENUITEM "Select Position / Sphere", ID_VIEW_SELECT
+        POPUP "Sphere Matrix"
+        BEGIN
+            MENUITEM "Move", ID_UF_SPHERE_MOVE
+            MENUITEM "Rotate", ID_UF_SPHERE_ROTATE
+            MENUITEM "Scale", ID_UF_SPHERE_SCALE
+        END
+        POPUP "Box"
+        BEGIN
+            MENUITEM "Move", ID_UF_BOX_MOVE
+            MENUITEM "Scale", ID_UF_BOX_SCALE
+            MENUITEM "Select Scale", ID_UF_BOX_SELECTSCALE
+        END
+        POPUP "Matrix"
+        BEGIN
+            MENUITEM "Move", ID_UF_MATRIX_MOVE
+            MENUITEM "Rotate", ID_UF_MATRIX_ROTATE
+            MENUITEM "Scale", ID_UF_MATRIX_SCALE
+        END
+        MENUITEM "Detect Crow / Mob Schedule", ID_VIEW_SELECT_MOBSCH
+    END
+    POPUP "Render"
+    BEGIN
+        MENUITEM "Debug Info", ID_UF_RENDER_DEBUG
+        MENUITEM "Crow Model", ID_UF_RENDER_CROW
+        MENUITEM "Crow Schedule", ID_UF_RENDER_SCHEDULE
+        MENUITEM "Crow Generation Positions", ID_UF_RENDER_GENPOS
+        MENUITEM "Quad Tree", ID_UF_RENDER_QUAD
+        MENUITEM "Gate", ID_UF_RENDER_GATE
+        MENUITEM "Land Effect Areas", ID_UF_RENDER_LANDEFFECT
+    END
+    POPUP "Camera"
+    BEGIN
+        MENUITEM "Reset Position", ID_UF_CAMERA_RESET
+        POPUP "Movement Speed (W/A/S/D)"
+        BEGIN
+            MENUITEM "Default (GS)", ID_UF_CAMERA_DEFAULT
+            MENUITEM "500", ID_UF_CAMERA_500
+            MENUITEM "1000", ID_UF_CAMERA_1000
+            MENUITEM "1500", ID_UF_CAMERA_1500
+        END
+        MENUITEM "Jump to Selected Position / Sphere", ID_UF_CAMERA_JUMP
+    END
+    POPUP "Fog Range (Preview)"
+    BEGIN
+        MENUITEM "Default (Map)", ID_UF_FOG_DEFAULT
+        MENUITEM "5,000", ID_UF_FOG_5000
+        MENUITEM "10,000", ID_UF_FOG_10000
+        MENUITEM "20,000", ID_UF_FOG_20000
+        MENUITEM "50,000", ID_UF_FOG_50000
+    END
+    POPUP "Sound"
+    BEGIN
+        MENUITEM "BGM", ID_UF_SOUND_BGM
+        MENUITEM "Environment", ID_UF_SOUND_ENV
+        MENUITEM "Sound Effects", ID_UF_SOUND_SFX
+    END

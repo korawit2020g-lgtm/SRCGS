@@ -1,0 +1,171 @@
+Opened log file 'D:\srcgs\SourceGS64bit\Source\Tools\darkscene-dump2-symbols.txt'
+
+Microsoft (R) Windows Debugger Version 10.0.19041.5609 AMD64
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\atlmfc.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\concurrency.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\cpp_rest.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\stl.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Data.Json.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Media.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\windows.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\winrt.natvis'
+
+Loading Dump File [C:\Users\admin\Desktop\gs log\Client Error Log\2\crashdump.dmp]
+User Mini Dump File: Only registers, stack and portions of memory are available
+
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             D:\srcgs\SourceGS64bit\Source\Tools\Backups\20261005-222415-monster-outfit-render\_Bin\x64\Release
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             D:\srcgs\SourceGS64bit\Source\Tools\Backups\20261005-222415-monster-outfit-render\_Bin\x64\Release
+Symbol search path is: D:\srcgs\SourceGS64bit\Source\Tools\Backups\20261005-222415-monster-outfit-render\_Bin\x64\Release
+Executable search path is: D:\srcgs\SourceGS64bit\Source\Tools\Backups\20261005-222415-monster-outfit-render\_Bin\x64\Release
+Windows 10 Version 19045 MP (16 procs) Free x64
+Product: WinNt, suite: SingleUserTS
+19041.1.amd64fre.vb_release.191206-1406
+Machine Name:
+Debug session time: Mon Oct  5 22:30:54.000 2026 (UTC + 7:00)
+System Uptime: 0 days 15:47:01.868
+Process Uptime: 0 days 0:05:57.000
+................................................................
+................................................................
+..............................
+This dump file has an exception of interest stored in it.
+The stored exception information can be accessed via .ecxr.
+(4a4.1410): Access violation - code c0000005 (first/second chance not available)
+For analysis of this file, run !analyze -v
+ntdll!NtGetContextThread+0x14:
+00007ffb`242af3f4 c3              ret
+0:026> .ecxr; kb; lmv m Game; q
+*** WARNING: Unable to verify checksum for Game.exe
+rax=00000000ffbd7320 rbx=000000008f145e20 rcx=0042004200410060
+rdx=0000000000000000 rsi=0000000000000000 rdi=0042004200410060
+rip=00000001401fad2a rsp=000000000014d610 rbp=0000000045fdc760
+ r8=0042004200410060  r9=000000008f145e20 r10=0000000000000040
+r11=20002010000000c0 r12=000000008f145e20 r13=000000008f384680
+r14=0000000000000000 r15=0000000000000001
+iopl=0         nv up ei pl nz na pe nc
+cs=0033  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00010202
+Game!NSTEXTUREMAN::TextureManager::Resource::GetTexture+0x6:
+00000001`401fad2a 488b01          mov     rax,qword ptr [rcx] ds:00420042`00410060=????????????????
+  *** Stack trace for last set context - .thread/.cxr resets it
+RetAddr           : Args to Child                                                           : Call Site
+00000001`403730e2 : 00000000`00580000 00000000`0014d709 00000000`00000007 00007ffb`2423b3c7 : Game!NSTEXTUREMAN::TextureManager::Resource::GetTexture+0x6
+00000001`4044d515 : 00000000`8c252368 00007ffa`c6f70000 00000000`00000000 00000000`00000000 : Game!NSTexCombine::CreateOverlay+0x3a
+00000001`4044e9ed : 00000000`00000000 00007ffa`c6e6021e 00000000`00000000 00007ffa`c6f748b2 : Game!DxCharPart::MakeOverlayTex+0xc9
+00000001`4040a0a4 : 00000000`00000040 00000000`00000000 00000000`0014d840 00000000`0000013f : Game!DxCharPart::RestoreDeviceObjects+0x51
+00000001`40a553e0 : 00000004`00000017 00000000`45fdc760 00000000`0014d920 ffffffff`fffffffe : Game!DxSkinChar::RestoreDeviceObjects+0x2c
+(Inline Function) : --------`-------- --------`-------- --------`-------- --------`-------- : Game!MESHRDATAFUNC::RESTOREDEVICEOBJECTS::operator()+0x9
+00000001`40a4eb35 : 00000000`45fdc760 00000000`782e42a0 00000000`7706e6c0 00000000`7706e180 : Game!std::for_each<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<enum CUIMeshRender::MESH_ID const ,IUIMeshData *> > > >,MESHRDATAFUNC::RESTOREDEVICEOBJECTS>+0x28
+00000001`401d7be5 : 00000000`00000000 00000000`00000000 00000000`42280000 00000001`401cf706 : Game!CUIMeshRender::RestoreDeviceObjects+0xad
+00000001`40c9801c : 00000000`00000000 00000000`87ccf050 00000000`77f505c0 00000000`77f50ba0 : Game!CUIGroup::RestoreDeviceObjects+0x105
+00000001`401d7be5 : 00000000`00000000 00000000`00000000 00000000`77f50ba0 00000000`77f508a0 : Game!RnCharacterWearWindow::RestoreDeviceObjects+0x14
+00000001`401d7be5 : 00000000`00000000 00000000`8c2c8080 00000000`77f54240 00000000`77f507e0 : Game!CUIGroup::RestoreDeviceObjects+0x105
+00000001`401d193b : 00000001`41789f88 00000000`45fdc760 00000000`6d81ad30 00000000`77f4d8c0 : Game!CUIGroup::RestoreDeviceObjects+0x105
+00000001`406ec598 : 00000000`6d8224b0 00000000`03ef0010 00000000`0344fe60 00000000`00000556 : Game!CUIMan::RestoreDeviceObjects+0x5b
+00000001`40722889 : 00000000`89644338 00000000`45fdc760 00000000`00000556 00000000`00000001 : Game!GLGaeaClient::RestoreDeviceObjects+0x54
+00000001`4062cd1c : 00000000`89644338 00000000`037e0310 00000000`45fdc760 00000000`00000556 : Game!DxGameStage::RestoreDeviceObjects+0xdd
+00000001`40191425 : 00000000`03729370 00000000`81c5981a 00000000`81c59800 00000000`81c5981a : Game!DxGlobalStage::RestoreDeviceObjects+0x100
+00000001`40234f19 : 00000000`03729370 00000000`00000556 00000000`00000556 00000000`00000556 : Game!CBasicWnd::RestoreDeviceObjects+0x35
+00000001`401913ae : 00000000`89644338 00000000`03729370 00000000`03729270 00000000`00000000 : Game!CD3DApplication::Resize3DEnvironment+0x135
+00000001`401909e5 : 00000000`0014de10 00000000`00a70115 00000001`40190644 00000000`03729270 : Game!CBasicWnd::Resize3DEnvironment+0xe
+00000001`40190717 : 00000000`03729270 00000000`00000300 00000000`03000556 00007ffb`2309f163 : Game!CBasicWnd::ReSizeWindow+0x69
+00007ffa`0340bd1b : 00000000`00000001 00000001`40efeca0 00000000`00000005 00000000`00000005 : Game!CBasicWnd::OnSize+0xd3
+00000001`401907c1 : 00000000`00000000 00000000`023f0150 00000000`00a70115 00000000`00000001 : mfc140+0x28bd1b
+00007ffa`0340b5fa : 00000000`0000000a 00000000`0014e1d0 00000000`00008820 00007ffb`230af561 : Game!CBasicWnd::OnWndMsg+0x75
+00000001`4018ae1a : 00000000`00000000 00000000`00000000 0000000c`0000000a 00000003`00000013 : mfc140+0x28b5fa
+00000001`4018a573 : 00000000`03729270 fffd000d`00000060 27000000`000d000c 00000000`000000de : Game!MFC::BTWindow<CWnd>::SaveExceptionContext+0xe
+00000001`4018ae32 : 00000000`005bac10 00007ffa`03537040 00000000`00d40c7c 00000000`00000005 : Game!MFC::BTWindow<CWnd>::CppExceptionHandler+0x23
+00007ffa`03408f94 : 00000000`03729270 0001bf01`000004a4 00000000`00000000 00007ffa`032cb662 : Game!MFC::BTWindow<CWnd>::WindowProc+0xe
+00007ffa`03409349 : 00000000`005bac10 00000000`00d40c7c 00000000`00000005 00000000`005b37b0 : mfc140+0x288f94
+00007ffa`032b455a : 00000000`03000556 00000000`00000000 00000000`023f6140 00000000`00000000 : mfc140+0x289349
+00007ffb`2309ef5c : 00000000`00000000 00000000`00000001 00000000`00000001 00000000`00d40c7c : mfc140+0x13455a
+00007ffb`2309e8cc : 00000000`c0000388 00007ffa`032b4510 00000000`80000000 0000605e`326f813b : user32!CallWindowProcW+0x60c
+00007ffb`230b10e3 : 00000000`00000000 00000000`00000000 00000000`00000000 ffffffff`bf011fc6 : user32!DispatchMessageW+0x6ec
+00007ffb`242b1424 : 00000000`00000000 ffffffff`8d051afc 00000000`00000000 ffffffff`e0011bd6 : user32!SendMessageTimeoutW+0x143
+00007ffb`22101124 : 00007ffb`2309e0d3 ffffffff`ffe01bd6 0001e001`000004a4 00000000`45410840 : ntdll!KiUserCallbackDispatcher+0x24
+00007ffb`2309e0d3 : ffffffff`ffe01bd6 0001e001`000004a4 00000000`45410840 ffffffff`ffe01bd6 : win32u!NtUserMessageCall+0x14
+00007ffb`2309cca3 : 00000000`00d40c7c 00000001`40000000 00000000`00000000 00000000`00000001 : user32!SendMessageW+0xa43
+00007ffb`2309995d : 00000000`023f0bf0 00007ffb`1e343aba 00000000`00ebce80 00007ffb`1e34ec36 : user32!GetWindowTextW+0x913
+00007ffb`1e350119 : 00007ffb`23099920 00000000`00000047 00000000`023f0900 00000000`00000047 : user32!PeekMessageA+0x2dd
+00007ffb`1e346b6e : 00000000`00d40c7c 00000000`00000000 00000000`00000000 00000000`0014f560 : uxtheme!IsCompositionActive+0x2049
+00007ffb`230995b6 : 00000000`00000000 00007ffb`2309f163 00000000`00000000 00007ffb`230995c2 : uxtheme!GetThemePosition+0xfe
+00007ffb`2309ef5c : 00000000`00000001 00000000`00d40c7c 00000000`80006011 00000000`00000047 : user32!GetWindowTextA+0x3b6
+00007ffb`230e0e14 : 00007ffb`242ad260 00007ffb`242ad260 00000000`00d40c7c 00000000`00000000 : user32!CallWindowProcW+0x60c
+00007ffb`230e145b : 00000000`03729270 00000000`00000047 00000000`00000000 00007ffb`230e145b : user32!LoadMenuA+0x124
+00007ffa`0340a064 : 00000000`00d40c7c 00000000`00000047 00000000`00000000 00000000`0014f560 : user32!CallWindowProcA+0x1b
+00007ffa`0340b619 : 00000000`0b041e22 00000000`00000085 00000000`03729270 00007ffa`0340b619 : mfc140+0x28a064
+00000001`4018ae1a : 00000000`00000000 00000000`0b041e22 00000000`005baca8 00000001`4018ae1a : mfc140+0x28b619
+00000001`4018a573 : 00000000`03729270 00000000`00000000 00000000`00000000 00000001`4018a584 : Game!MFC::BTWindow<CWnd>::SaveExceptionContext+0xe
+00000001`4018ae32 : 00000000`005bac10 00007ffa`03537040 00000000`00d40c7c 00000000`00000047 : Game!MFC::BTWindow<CWnd>::CppExceptionHandler+0x23
+00007ffa`03408f94 : 00000000`03729270 00000000`00000085 00000000`00000000 00007ffa`032cb662 : Game!MFC::BTWindow<CWnd>::WindowProc+0xe
+00007ffa`03409349 : 00000000`005bac10 00000000`00d40c7c 00000000`00000047 00000000`005b37b0 : mfc140+0x288f94
+00007ffa`032b455a : 00000000`0014f560 00000000`00000000 00000000`00000000 00000000`00000000 : mfc140+0x289349
+00007ffb`2309ef5c : 00000000`00d40c7c 00000000`00000001 00000000`0014f560 00000000`00d40c7c : mfc140+0x13455a
+00007ffb`2309e8cc : 00000000`00000388 00007ffa`032b4510 00000000`80000000 0000605e`326f97bb : user32!CallWindowProcW+0x60c
+00007ffb`230b6250 : 00000000`00000000 00000000`00000000 00000000`00000000 00007ffb`230b10fb : user32!DispatchMessageW+0x6ec
+00007ffb`242b1424 : 00000000`00000000 00007ffb`23122070 00000000`00000060 00007ffb`242b1424 : user32!LookupIconIdFromDirectoryEx+0x2b0
+00007ffb`22101be4 : 00000001`4062cf99 00000000`00000300 00000000`00000780 00000000`00000438 : ntdll!KiUserCallbackDispatcher+0x24
+00000001`4062cf99 : 00000000`00000300 00000000`00000780 00000000`00000438 00000000`00000001 : win32u!NtUserMoveWindow+0x14
+00000001`4062afc6 : 00000000`00000001 00000001`401fd39d 00000000`82d25c00 00000000`82d25c00 : Game!DxGlobalStage::ToRestoreSize+0xf1
+00000001`40a88cda : 00000000`00000000 00000000`00000009 00000000`00000710 00000001`401d6d59 : Game!DxGlobalStage::ChangeWndMode+0x12
+00000001`401d7177 : 00000000`80a69160 00000000`77901ac0 00000000`00000001 00000000`00000001 : Game!CMiniMap::TranslateUIMessage+0x156
+00000001`40a88775 : 41b00000`44ed4000 00000000`8a469910 00000000`8dd14f68 00000000`3b2f251d : Game!CUIGroup::Update+0x1af
+00000001`401d2177 : 00000000`44ed4000 00000000`82d25ec0 00000000`68aa7a10 00000001`41789f20 : Game!CMiniMap::Update+0xa9
+00000001`401d1e4b : 00000000`03467960 00000001`0000003c 00000000`03719cf0 00000001`409c202e : Game!CUIMan::UpdateList+0x19f
+00000001`409b140b : 00000000`03719cf0 00007ffa`44dc5ec2 c447f110`c32664ba 00007ffa`44fb62b8 : Game!CUIMan::FrameMove+0x83
+00000001`4071ffed : 00000000`0014fc18 00000000`00000001 00000000`03729370 00000000`037e0310 : Game!CInnerInterface::FrameMove+0x187
+00000001`4062b4d6 : 00000000`00000001 00000000`00000040 00000000`041a8040 00000000`041a8040 : Game!DxGameStage::FrameMove+0x89
+00000001`4018dac4 : 00000000`0014fc90 00000000`00000001 00000000`03729370 00000001`4040bc16 : Game!DxGlobalStage::FrameMove+0x31a
+00000001`40235739 : 00000000`0014fce8 00000084`4b89d2de 00000000`0014fdb9 00000000`00000000 : Game!CBasicWnd::FrameMove+0x15c
+00000001`40190a28 : 00000000`00000000 00007ffb`2309a333 00000000`00000070 ffffffff`ffffffff : Game!CD3DApplication::Render3DEnvironment+0xe9
+00000001`40185a0f : 00000001`41451d80 00000001`41451d80 00000000`00000000 00000000`00583c97 : Game!CBasicWnd::Render3DEnvironment+0x30
+00007ffa`03424292 : 00000000`0000000a 00000000`00000000 00000000`005a8570 00000000`00000000 : Game!CBasicApp::Run+0xc3
+00000001`407e722a : 00000000`0000000a 00000000`00000000 00000000`00000000 00000000`00000000 : mfc140+0x2a4292
+(Inline Function) : --------`-------- --------`-------- --------`-------- --------`-------- : Game!invoke_main+0x21
+00007ffb`22f27374 : 00000000`00000000 00000000`00000000 00000000`00000000 00000000`00000000 : Game!__scrt_common_main_seh+0x106
+00007ffb`2425cc91 : 00000000`00000000 00000000`00000000 00000000`00000000 00000000`00000000 : kernel32!BaseThreadInitThunk+0x14
+00000000`00000000 : 00000000`00000000 00000000`00000000 00000000`00000000 00000000`00000000 : ntdll!RtlUserThreadStart+0x21
+start             end                 module name
+00000001`40000000 00000001`4193a000   Game     C (private pdb symbols)  d:\srcgs\sourcegs64bit\source\tools\backups\20261005-222415-monster-outfit-render\_bin\x64\release\Game.pdb
+    Loaded symbol image file: Game.exe
+    Mapped memory image file: d:\srcgs\sourcegs64bit\source\tools\backups\20261005-222415-monster-outfit-render\_bin\x64\release\Game.exe
+    Image path: D:\srcgs\Client_Player_x64\Game.exe
+    Image name: Game.exe
+    Timestamp:        Mon Oct  5 22:11:30 2026 (6AC3BE22)
+    CheckSum:         00000000
+    ImageSize:        0193A000
+    File version:     1.0.0.0
+    Product version:  1.0.0.0
+    File flags:       0 (Mask 3F)
+    File OS:          4 Unknown Win32
+    File type:        1.0 App
+    File date:        00000000.00000000
+    Translations:     0409.04b0
+    Information from resource tables:
+        CompanyName:      MIN COMMUNICATIONS, INC.
+        ProductName:      Game
+        InternalName:     Game
+        OriginalFilename: Game.exe
+        ProductVersion:   Version 1.0.0
+        FileVersion:      1.0.0.0
+        FileDescription:  Game
+        LegalCopyright:   Copyright (C) MIN COMMUNICATIONS, INC.
+quit:
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\winrt.natvis'

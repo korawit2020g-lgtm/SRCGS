@@ -1,0 +1,29 @@
+Fix for Emulator.exe: missing d3dxof.dll
+
+The installed legacy d3dxof.dll is x86 only. Copying that DLL beside x64 programs
+does not make it usable. Client EP9 also has an x86 d3dx9_26.dll.
+
+Applied the existing srcep9 x64 DirectXFile loading adapter to EngineLib.
+The six core native programs now use D3DX9_43.dll x64 and do not import either
+d3dxof.dll or d3dx9_26.dll. The D3DX43 library/runtime came from the local EP9 port;
+origin and hashes are in Source\Tools\directx-file-compat-origin.json.
+
+Core outputs: Source\_Bin\x64\Release
+Recognized copies of all six native EXEs were also updated in D:\srcgs\Client EP9.
+Native DLLs were staged there after architecture checks. Existing files were
+backed up under Client EP9\Backups\20261004-193430-directx-x64-runtime.
+The legacy x86 d3dx9_26.dll was retained.
+D3DCompiler_43.dll x64 was staged alongside D3DX9_43.dll for the DirectX runtime.
+An old x86 VCRUNTIME140.dll in Client EP9 was also backed up and replaced with
+the installed genuine x64 runtime. Its backup is under
+Client EP9\Backups\20261004-193851-directx-x64-runtime.
+
+The compatibility reader follows EP9. It supports the file/memory loading paths
+used by the game. Optional legacy DirectXFile save/export and binary-object APIs
+remain unsupported by this EP9 adapter (E_NOTIMPL). The original x86 source path
+and x86 exporter remain available. No runtime application tests were performed.
+
+Evidence:
+Source\Tools\core-x64-status.json
+Source\Tools\client-directx-runtime-staging.json
+Source\Tools\native-runtime-dependency-audit.json

@@ -1,0 +1,24 @@
+{
+  "updated_at": "2026-10-04T23:41:23.5749263+07:00",
+  "client_root": "D:\\srcgs\\Client EP9",
+  "native_directory": "D:\\srcgs\\Client EP9\\Native_x64",
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261004-234005-x86-editing-root",
+  "x86_editors": [
+    "ItemEdit",
+    "SkillEdit",
+    "MobNpcEdit",
+    "CharEdit",
+    "WorldEdit",
+    "QuestEdit",
+    "NpcAction",
+    "GenItemTool",
+    "EffectTool",
+    "launcher"
+  ],
+  "native_executables": 38,
+  "native_exe_and_dll_moved": 50,
+  "x86_exe_and_dll_placed": 58,
+  "original_files_deleted": false,
+  "applications_executed": false,
+  "x86_editors_are_legacy_builds": true
+}

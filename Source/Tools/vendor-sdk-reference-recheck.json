@@ -1,0 +1,284 @@
+[
+  {
+    "path": "F:\\RanOnline_INTEReSports\\libxl.dll",
+    "machines": {
+      "0x14c": 1
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=Library_CH\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 16
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=Library\\old\\NPGameLib_MTDLL.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=Library\\old\\NPGameLib_MD.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=Library\\old\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=Library\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 16
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=include_th\\NPGameLib_MTDLL.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=VTC\\release\\vt_launcher_mtdll_130719.lib",
+    "machines": {
+      "0x14c": 8
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=VTC\\release\\vt_launcher_mtdll_111219_2.lib",
+    "machines": {
+      "0x14c": 1
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=VTC\\release\\vt_launcher_mtdll_111209.lib",
+    "machines": {
+      "0x14c": 5
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=VTC\\release\\vt_launcher_mtdll_111005.lib",
+    "machines": {
+      "0x14c": 1
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=VTC\\debug\\vt_launcher_mtdll.lib",
+    "machines": {
+      "0x14c": 1
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=VTC\\debug\\vt_launcher_mt.lib",
+    "machines": {
+      "0x14c": 1
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=nProtect\\NPGameLib_20160624.lib",
+    "machines": {
+      "0x14c": 15
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=nProtect\\NPGameLib_20120326.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=nProtect\\NPGameLib_103_MD_DE.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=nProtect\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\Source\\=APEX\\interface\\client\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 16
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\RAN-GS_EP9\\RAN-GS_EP9\\RanThirdParty\\LibXl\\lib\\libxl.lib",
+    "machines": {
+      "0x14c": 621
+    }
+  },
+  {
+    "path": "F:\\EP1\\Remaster Online EP1\\libxl.dll",
+    "machines": {
+      "0x14c": 1
+    }
+  },
+  {
+    "path": "F:\\EP1\\EP1 Source New UPdaterV1\\=Library\\NPGameLib_MTDLL.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\EP1\\EP1 Source New UPdaterV1\\=Library\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 8
+    }
+  },
+  {
+    "path": "F:\\EP1\\EP1 Source New UPdaterV1\\=Library\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 10
+    }
+  },
+  {
+    "path": "F:\\EP1\\Online 210\\libxl.dll",
+    "machines": {
+      "0x14c": 1
+    }
+  },
+  {
+    "path": "F:\\GS EP9\\Client EP9\\Client EP9\\libxl.dll",
+    "machines": {
+      "0x14c": 1
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\s\\SourceCode\\SourceCode\\=Library\\NPGameLib_MTDLL.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\s\\SourceCode\\SourceCode\\=Library\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 8
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\s\\SourceCode\\SourceCode\\=Library\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 10
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\s\\devojuver Ares (source)\\devojuver\\=Library\\NPGameLib_MTDLL.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\s\\devojuver Ares (source)\\devojuver\\=Library\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 8
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\s\\devojuver Ares (source)\\devojuver\\=Library\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 10
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\RAN Online Metanoia Client\\libxl.dll",
+    "machines": {
+      "0x14c": 1
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ep7 2022\\Source 2022\\Source Code VS2022\\Tik\\Library\\NPGameLib_MTDLL.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ep7 2022\\Source 2022\\Source Code VS2022\\Tik\\Library\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 8
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ep7 2022\\Source 2022\\Source Code VS2022\\Tik\\Library\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 10
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ep7 2022\\Source 2022\\Source Code VS2022\\Tik\\=Library\\NPGameLib_MTDLL.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ep7 2022\\Source 2022\\Source Code VS2022\\Tik\\=Library\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 8
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ep7 2022\\Source 2022\\Source Code VS2022\\Tik\\=Library\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 10
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ASURA VS2022\\ASURA VS2022\\Tik\\Library\\NPGameLib_MTDLL.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ASURA VS2022\\ASURA VS2022\\Tik\\Library\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 8
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ASURA VS2022\\ASURA VS2022\\Tik\\Library\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 10
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ASURA VS2022\\ASURA VS2022\\Tik\\=Library\\NPGameLib_MTDLL.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ASURA VS2022\\ASURA VS2022\\Tik\\=Library\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 8
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\ASURA VS2022\\ASURA VS2022\\Tik\\=Library\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 10
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\Asura Ran Online EP9 TH\\SourceCode (1)\\SourceCode\\=Library\\NPGameLib_MTDLL.lib",
+    "machines": {
+      "0x14c": 9
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\Asura Ran Online EP9 TH\\SourceCode (1)\\SourceCode\\=Library\\NPGameLib.lib",
+    "machines": {
+      "0x14c": 8
+    }
+  },
+  {
+    "path": "F:\\Test Kongouchan Development\\ep7\\Asura Ran Online EP9 TH\\SourceCode (1)\\SourceCode\\=Library\\AHClientInterface.lib",
+    "machines": {
+      "0x14c": 10
+    }
+  }
+]

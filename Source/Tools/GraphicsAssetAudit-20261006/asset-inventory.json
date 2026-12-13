@@ -1,0 +1,1917 @@
+{
+  "archive_entries": {
+    "effectchar": 195,
+    "skinobject": 10652
+  },
+  "line2bone": [
+    {
+      "archive": "effectchar",
+      "file": "very_strong03_red.effskin_a",
+      "blob": "170.bin",
+      "offset": 164,
+      "version": "0x100",
+      "property_bytes": 204,
+      "outer_effect_bytes": 516,
+      "textures": [
+        "fire.dds",
+        "fire.dds"
+      ],
+      "first_following_count": 12,
+      "old_x64_following_count": 12,
+      "bone_stream_verified": true,
+      "effect_end": 680
+    },
+    {
+      "archive": "effectchar",
+      "file": "very_strong03_red.effskin_a",
+      "blob": "170.bin",
+      "offset": 684,
+      "version": "0x100",
+      "property_bytes": 204,
+      "outer_effect_bytes": 490,
+      "textures": [
+        "_Eff_flare.tga",
+        "_Eff_flare.tga"
+      ],
+      "first_following_count": 11,
+      "old_x64_following_count": 11,
+      "bone_stream_verified": true,
+      "effect_end": 1174
+    },
+    {
+      "archive": "effectchar",
+      "file": "very_strong.effskin_a_before",
+      "blob": "171.bin",
+      "offset": 212,
+      "version": "0x100",
+      "property_bytes": 204,
+      "outer_effect_bytes": 490,
+      "textures": [
+        "_Eff_flare.tga",
+        "_Eff_flare.tga"
+      ],
+      "first_following_count": 11,
+      "old_x64_following_count": 11,
+      "bone_stream_verified": true,
+      "effect_end": 702
+    },
+    {
+      "archive": "effectchar",
+      "file": "very_strong.effskin_a_before",
+      "blob": "171.bin",
+      "offset": 706,
+      "version": "0x100",
+      "property_bytes": 204,
+      "outer_effect_bytes": 516,
+      "textures": [
+        "fire.dds",
+        "fire.dds"
+      ],
+      "first_following_count": 12,
+      "old_x64_following_count": 12,
+      "bone_stream_verified": true,
+      "effect_end": 1222
+    },
+    {
+      "archive": "effectchar",
+      "file": "very_strong.effskin_a",
+      "blob": "172.bin",
+      "offset": 156,
+      "version": "0x100",
+      "property_bytes": 204,
+      "outer_effect_bytes": 490,
+      "textures": [
+        "_Eff_flare.tga",
+        "_Eff_flare.tga"
+      ],
+      "first_following_count": 11,
+      "old_x64_following_count": 11,
+      "bone_stream_verified": true,
+      "effect_end": 646
+    },
+    {
+      "archive": "effectchar",
+      "file": "very_strong.effskin_a",
+      "blob": "172.bin",
+      "offset": 650,
+      "version": "0x100",
+      "property_bytes": 204,
+      "outer_effect_bytes": 516,
+      "textures": [
+        "fire.dds",
+        "fire.dds"
+      ],
+      "first_following_count": 12,
+      "old_x64_following_count": 12,
+      "bone_stream_verified": true,
+      "effect_end": 1166
+    },
+    {
+      "archive": "effectchar",
+      "file": "transform_nomal.effskin_a",
+      "blob": "173.bin",
+      "offset": 156,
+      "version": "0x101",
+      "property_bytes": 232,
+      "outer_effect_bytes": 535,
+      "textures": [
+        "force_fire.dds",
+        "force_fire03.dds"
+      ],
+      "first_following_count": 12,
+      "old_x64_following_count": 1701998406,
+      "bone_stream_verified": true,
+      "effect_end": 691
+    },
+    {
+      "archive": "effectchar",
+      "file": "transform_nomal.effskin_a",
+      "blob": "173.bin",
+      "offset": 695,
+      "version": "0x101",
+      "property_bytes": 232,
+      "outer_effect_bytes": 535,
+      "textures": [
+        "force_fire02.dds",
+        "force_fire01.dds"
+      ],
+      "first_following_count": 12,
+      "old_x64_following_count": 1701998406,
+      "bone_stream_verified": true,
+      "effect_end": 1230
+    },
+    {
+      "archive": "skinobject",
+      "file": "sum_animal01.cps",
+      "blob": "296.bin",
+      "offset": 626,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "sun.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1170
+    },
+    {
+      "archive": "skinobject",
+      "file": "sum_animal02.cps",
+      "blob": "298.bin",
+      "offset": 613,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "sun.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1157
+    },
+    {
+      "archive": "skinobject",
+      "file": "sum_animal03.cps",
+      "blob": "300.bin",
+      "offset": 605,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "sun.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1149
+    },
+    {
+      "archive": "skinobject",
+      "file": "sum_human01.cps",
+      "blob": "323.bin",
+      "offset": 551,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "sun.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1095
+    },
+    {
+      "archive": "skinobject",
+      "file": "sum_human01.cps",
+      "blob": "323.bin",
+      "offset": 1095,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "sun.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1639
+    },
+    {
+      "archive": "skinobject",
+      "file": "sum_human02-1.cps",
+      "blob": "325.bin",
+      "offset": 243,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "sun.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 787
+    },
+    {
+      "archive": "skinobject",
+      "file": "sum_human02-1.cps",
+      "blob": "325.bin",
+      "offset": 787,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "sun.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1331
+    },
+    {
+      "archive": "skinobject",
+      "file": "sum_human03-1.cps",
+      "blob": "328.bin",
+      "offset": 243,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "sun.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 787
+    },
+    {
+      "archive": "skinobject",
+      "file": "sum_human03-1.cps",
+      "blob": "328.bin",
+      "offset": 787,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "sun.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1331
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_bs_body_enchent+7.cps",
+      "blob": "603.bin",
+      "offset": 226,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_new03.dds",
+        "lightning_new02.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 727
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_bs_body_enchent+7.cps",
+      "blob": "603.bin",
+      "offset": 727,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "eff_lightning11.dds",
+        "eff_lightning11.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1228
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_bs_foot_enchent+7.cps",
+      "blob": "605.bin",
+      "offset": 226,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_new03.dds",
+        "lightning_new02.dds"
+      ],
+      "first_following_count": 2,
+      "old_x64_following_count": 10,
+      "bone_stream_verified": true,
+      "effect_end": 806
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_bs_foot_enchent+7.cps",
+      "blob": "605.bin",
+      "offset": 806,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "eff_lightning11.dds",
+        "eff_lightning11.dds"
+      ],
+      "first_following_count": 2,
+      "old_x64_following_count": 10,
+      "bone_stream_verified": true,
+      "effect_end": 1365
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_bs_hand_enchent+7.cps",
+      "blob": "607.bin",
+      "offset": 226,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_new03.dds",
+        "lightning_new02.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 788
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_bs_hand_enchent+7.cps",
+      "blob": "607.bin",
+      "offset": 788,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "eff_lightning11.dds",
+        "eff_lightning11.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 1329
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_bs_leg_enchent+7.cps",
+      "blob": "609.bin",
+      "offset": 226,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_new03.dds",
+        "lightning_new02.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 12,
+      "bone_stream_verified": true,
+      "effect_end": 761
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_bs_leg_enchent+7.cps",
+      "blob": "609.bin",
+      "offset": 761,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "eff_lightning11.dds",
+        "eff_lightning11.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 12,
+      "bone_stream_verified": true,
+      "effect_end": 1296
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_cos_pirate_body_strong.cps",
+      "blob": "911.bin",
+      "offset": 692,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire.dds",
+        "force_fire03.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1211
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_cos_pirate_body_strong.cps",
+      "blob": "911.bin",
+      "offset": 1211,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire02.dds",
+        "force_fire01.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1730
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_cos_pirate_legs_strong.cps",
+      "blob": "917.bin",
+      "offset": 624,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire.dds",
+        "force_fire03.dds"
+      ],
+      "first_following_count": 2,
+      "old_x64_following_count": 9,
+      "bone_stream_verified": true,
+      "effect_end": 1111
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_cos_pirate_legs_strong.cps",
+      "blob": "917.bin",
+      "offset": 1111,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire02.dds",
+        "force_fire01.dds"
+      ],
+      "first_following_count": 3,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 1606
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_cos_rb_body01.cps",
+      "blob": "930.bin",
+      "offset": 666,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "_Eff_flare.tga",
+        "_Eff_flare.tga"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1160
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_cos_rb_body01.cps",
+      "blob": "930.bin",
+      "offset": 1160,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire.dds",
+        "fire.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1672
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_cos_rb_leg01.cps",
+      "blob": "937.bin",
+      "offset": 612,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "_Eff_flare.tga",
+        "_Eff_flare.tga"
+      ],
+      "first_following_count": 3,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 1090
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_cos_rb_leg01.cps",
+      "blob": "937.bin",
+      "offset": 1090,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire.dds",
+        "fire.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 1594
+    },
+    {
+      "archive": "skinobject",
+      "file": "w_make_knuckle_1-2-lightming.cps",
+      "blob": "1394.bin",
+      "offset": 2274,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "",
+        ""
+      ],
+      "first_following_count": 0,
+      "old_x64_following_count": 23,
+      "bone_stream_verified": true,
+      "effect_end": 2526
+    },
+    {
+      "archive": "skinobject",
+      "file": "CUN0401_M.cps",
+      "blob": "4014.bin",
+      "offset": 1154,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new13.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 2,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1504
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_bs_body_enchent+7.cps",
+      "blob": "5501.bin",
+      "offset": 222,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_new03.dds",
+        "lightning_new02.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 723
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_bs_body_enchent+7.cps",
+      "blob": "5501.bin",
+      "offset": 723,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "eff_lightning11.dds",
+        "eff_lightning11.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1224
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_bs_foot_enchent+7.cps",
+      "blob": "5503.bin",
+      "offset": 222,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_new03.dds",
+        "lightning_new02.dds"
+      ],
+      "first_following_count": 2,
+      "old_x64_following_count": 10,
+      "bone_stream_verified": true,
+      "effect_end": 802
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_bs_foot_enchent+7.cps",
+      "blob": "5503.bin",
+      "offset": 802,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "eff_lightning11.dds",
+        "eff_lightning11.dds"
+      ],
+      "first_following_count": 2,
+      "old_x64_following_count": 10,
+      "bone_stream_verified": true,
+      "effect_end": 1361
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_bs_hand_enchent+7.cps",
+      "blob": "5505.bin",
+      "offset": 222,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_new03.dds",
+        "lightning_new02.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 784
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_bs_hand_enchent+7.cps",
+      "blob": "5505.bin",
+      "offset": 784,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "eff_lightning11.dds",
+        "eff_lightning11.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 1325
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_bs_leg_enchent+7.cps",
+      "blob": "5507.bin",
+      "offset": 222,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_new03.dds",
+        "lightning_new02.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 12,
+      "bone_stream_verified": true,
+      "effect_end": 757
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_bs_leg_enchent+7.cps",
+      "blob": "5507.bin",
+      "offset": 757,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "eff_lightning11.dds",
+        "eff_lightning11.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 12,
+      "bone_stream_verified": true,
+      "effect_end": 1292
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_cos_pirate_body_strong.cps",
+      "blob": "5794.bin",
+      "offset": 700,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire.dds",
+        "force_fire03.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1219
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_cos_pirate_body_strong.cps",
+      "blob": "5794.bin",
+      "offset": 1219,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire02.dds",
+        "force_fire01.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1738
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_cos_pirate_legs_strong.cps",
+      "blob": "5800.bin",
+      "offset": 608,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire.dds",
+        "force_fire03.dds"
+      ],
+      "first_following_count": 2,
+      "old_x64_following_count": 9,
+      "bone_stream_verified": true,
+      "effect_end": 1095
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_cos_pirate_legs_strong.cps",
+      "blob": "5800.bin",
+      "offset": 1095,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire02.dds",
+        "force_fire01.dds"
+      ],
+      "first_following_count": 3,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 1590
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_cos_rb_body01.cps",
+      "blob": "5818.bin",
+      "offset": 684,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "_Eff_flare.tga",
+        "_Eff_flare.tga"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1178
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_cos_rb_body01.cps",
+      "blob": "5818.bin",
+      "offset": 1178,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire.dds",
+        "fire.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 2,
+      "bone_stream_verified": true,
+      "effect_end": 1690
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_cos_rb_leg01.cps",
+      "blob": "5823.bin",
+      "offset": 607,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "_Eff_flare.tga",
+        "_Eff_flare.tga"
+      ],
+      "first_following_count": 3,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 1085
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_cos_rb_leg01.cps",
+      "blob": "5823.bin",
+      "offset": 1085,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire.dds",
+        "fire.dds"
+      ],
+      "first_following_count": 4,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 1589
+    },
+    {
+      "archive": "skinobject",
+      "file": "m_ocmyeonsin_body.cps",
+      "blob": "6324.bin",
+      "offset": 280,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new13.dds",
+        "wavening_new12.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 802
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_beno_body.cps",
+      "blob": "6861.bin",
+      "offset": 239,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire.dds",
+        "force_fire03.dds"
+      ],
+      "first_following_count": 8,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 774
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_beno_body.cps",
+      "blob": "6861.bin",
+      "offset": 774,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire02.dds",
+        "force_fire01.dds"
+      ],
+      "first_following_count": 8,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1309
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_beno_body.cps",
+      "blob": "6861.bin",
+      "offset": 1309,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire.dds",
+        "force_fire03.dds"
+      ],
+      "first_following_count": 8,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1844
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_beno_body.cps",
+      "blob": "6861.bin",
+      "offset": 1844,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire02.dds",
+        "force_fire01.dds"
+      ],
+      "first_following_count": 8,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2379
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_beno_wing.cps",
+      "blob": "6865.bin",
+      "offset": 254,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire02.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 5,
+      "bone_stream_verified": true,
+      "effect_end": 697
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_beno_wing.cps",
+      "blob": "6865.bin",
+      "offset": 697,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "force_fire03.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 5,
+      "bone_stream_verified": true,
+      "effect_end": 1140
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_rusian_face.cps",
+      "blob": "7543.bin",
+      "offset": 244,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new13.dds",
+        "wavening_new13.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 711
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_rusian_face_n.cps",
+      "blob": "7544.bin",
+      "offset": 244,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new13.dds",
+        "wavening_new13.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 711
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_rusian_tiger.cps",
+      "blob": "7547.bin",
+      "offset": 234,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "cloud_eff.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 684
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_rusian_tiger_n.cps",
+      "blob": "7548.bin",
+      "offset": 302,
+      "version": "0x102",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "cloud_eff.dds",
+        "cloud_eff.dds"
+      ],
+      "first_following_count": 6,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 752
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_1_vicious_body.cps",
+      "blob": "7671.bin",
+      "offset": 540,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 1168
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_1_vicious_body.cps",
+      "blob": "7671.bin",
+      "offset": 1168,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 1764
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_1_vicious_body.cps",
+      "blob": "7671.bin",
+      "offset": 1764,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "smoke_eff01.dds",
+        "wavening_new11.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 2342
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_1_vicious_body.cps",
+      "blob": "7671.bin",
+      "offset": 2342,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 2970
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_1_vicious_body.cps",
+      "blob": "7671.bin",
+      "offset": 2970,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 7,
+      "bone_stream_verified": true,
+      "effect_end": 3598
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_2_bader_bady.cps",
+      "blob": "7679.bin",
+      "offset": 526,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1108
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_2_bader_bady.cps",
+      "blob": "7679.bin",
+      "offset": 1108,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1564
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_2_bader_bady.cps",
+      "blob": "7679.bin",
+      "offset": 1564,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "smoke_eff01.dds",
+        "wavening_new11.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2038
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_2_bader_bady.cps",
+      "blob": "7679.bin",
+      "offset": 2038,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2620
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_2_bader_bady.cps",
+      "blob": "7679.bin",
+      "offset": 2620,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3202
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_hanson.cps",
+      "blob": "7715.bin",
+      "offset": 1389,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1929
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_hanson.cps",
+      "blob": "7715.bin",
+      "offset": 1929,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2437
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_hanson.cps",
+      "blob": "7715.bin",
+      "offset": 2437,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "smoke_eff01.dds",
+        "wavening_new11.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2893
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_hanson.cps",
+      "blob": "7715.bin",
+      "offset": 2893,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3433
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp_hanson.cps",
+      "blob": "7715.bin",
+      "offset": 3433,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3925
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp0_hellkaizer.cps",
+      "blob": "7723.bin",
+      "offset": 549,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1167
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp0_hellkaizer.cps",
+      "blob": "7723.bin",
+      "offset": 1167,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1785
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp0_hellkaizer.cps",
+      "blob": "7723.bin",
+      "offset": 1785,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "smoke_eff01.dds",
+        "wavening_new11.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2241
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp0_hellkaizer.cps",
+      "blob": "7723.bin",
+      "offset": 2241,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_eff03.dds",
+        "lightning_aa.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2787
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp0_hellkaizer.cps",
+      "blob": "7723.bin",
+      "offset": 2787,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3405
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_sp0_hellkaizer.cps",
+      "blob": "7723.bin",
+      "offset": 3405,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_eff03.dds",
+        "lightning_aa.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3951
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v1_body.cps",
+      "blob": "7822.bin",
+      "offset": 652,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1160
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v1_body.cps",
+      "blob": "7822.bin",
+      "offset": 1160,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1668
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v1_body.cps",
+      "blob": "7822.bin",
+      "offset": 1668,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "smoke_eff01.dds",
+        "wavening_new11.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2124
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v1_body.cps",
+      "blob": "7822.bin",
+      "offset": 2124,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2632
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v1_body.cps",
+      "blob": "7822.bin",
+      "offset": 2632,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3140
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v2_body.cps",
+      "blob": "7825.bin",
+      "offset": 736,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1244
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v2_body.cps",
+      "blob": "7825.bin",
+      "offset": 1244,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1752
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v2_body.cps",
+      "blob": "7825.bin",
+      "offset": 1752,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "smoke_eff01.dds",
+        "wavening_new11.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2208
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v2_body.cps",
+      "blob": "7825.bin",
+      "offset": 2208,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_eff03.dds",
+        "lightning_aa.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2754
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v2_body.cps",
+      "blob": "7825.bin",
+      "offset": 2754,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3262
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v2_body.cps",
+      "blob": "7825.bin",
+      "offset": 3262,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3770
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v2_body.cps",
+      "blob": "7825.bin",
+      "offset": 3770,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_eff03.dds",
+        "lightning_aa.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 4316
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v3_body.cps",
+      "blob": "7828.bin",
+      "offset": 678,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 11,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1328
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v3_body.cps",
+      "blob": "7828.bin",
+      "offset": 1328,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 10,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1952
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v3_body.cps",
+      "blob": "7828.bin",
+      "offset": 1952,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "smoke_eff01.dds",
+        "wavening_new11.dds"
+      ],
+      "first_following_count": 7,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2606
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v3_body.cps",
+      "blob": "7828.bin",
+      "offset": 2606,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_eff03.dds",
+        "lightning_aa.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3204
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v3_body.cps",
+      "blob": "7828.bin",
+      "offset": 3204,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 11,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3854
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v3_body.cps",
+      "blob": "7828.bin",
+      "offset": 3854,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 10,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 4478
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_boss_v3_body.cps",
+      "blob": "7828.bin",
+      "offset": 4478,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_eff03.dds",
+        "lightning_aa.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 5076
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_dog.cps",
+      "blob": "7831.bin",
+      "offset": 1452,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 11,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2102
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_dog.cps",
+      "blob": "7831.bin",
+      "offset": 2102,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 10,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2726
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_dog.cps",
+      "blob": "7831.bin",
+      "offset": 2726,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "lightning_eff03.dds",
+        "lightning_aa.dds"
+      ],
+      "first_following_count": 9,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3324
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_sumo_body.cps",
+      "blob": "7847.bin",
+      "offset": 645,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 11,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1295
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_sumo_body.cps",
+      "blob": "7847.bin",
+      "offset": 1295,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 11,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 1945
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_sumo_body.cps",
+      "blob": "7847.bin",
+      "offset": 1945,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "smoke_eff01.dds",
+        "wavening_new11.dds"
+      ],
+      "first_following_count": 5,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 2401
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_sumo_body.cps",
+      "blob": "7847.bin",
+      "offset": 2401,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "fire_000.dds",
+        "fire_ball02.dds"
+      ],
+      "first_following_count": 11,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3051
+    },
+    {
+      "archive": "skinobject",
+      "file": "mob_yaku_sumo_body.cps",
+      "blob": "7847.bin",
+      "offset": 3051,
+      "version": "0x103",
+      "property_bytes": 232,
+      "outer_effect_bytes": null,
+      "textures": [
+        "wavening_new11.dds",
+        "smoke_eff02.dds"
+      ],
+      "first_following_count": 11,
+      "old_x64_following_count": 1,
+      "bone_stream_verified": true,
+      "effect_end": 3701
+    }
+  ],
+  "effect_types": {
+    "0:0x101": 46,
+    "0:0x102": 2,
+    "0:0x103": 53,
+    "0:0x104": 74,
+    "0:0x105": 25,
+    "0:0x106": 5,
+    "0:0x107": 1,
+    "1:0x104": 14,
+    "1:0x106": 20,
+    "4:0x101": 5,
+    "6:0x100": 4,
+    "6:0x101": 7,
+    "8:0x101": 4,
+    "8:0x103": 1,
+    "10:0x100": 7,
+    "10:0x102": 6,
+    "10:0x103": 7,
+    "11:0x104": 6,
+    "11:0x106": 2,
+    "13:0x101": 6,
+    "14:0x101": 2,
+    "15:0x103": 49,
+    "17:0x100": 10,
+    "17:0x102": 5,
+    "17:0x104": 1,
+    "17:0x106": 10,
+    "18:0x101": 45,
+    "21:0x102": 1,
+    "25:0x101": 9,
+    "27:0x100": 6,
+    "27:0x101": 2
+  },
+  "parse_errors": [],
+  "affected_line2bone": {
+    "records": 104,
+    "files": 41,
+    "verified_bone_streams": 104
+  }
+}

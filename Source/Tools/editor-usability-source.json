@@ -1,0 +1,130 @@
+{
+  "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261005-002919-editor-usability",
+  "source_files": [
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\SigmaCore\\File\\Excel\\MinExcel.h",
+      "before_sha256": "fb9761a6b84919ce79f13da5efc02dce1acbf79eca2d9fb4610070d3e7b579e0",
+      "after_sha256": "181781ce5bc986a07cd660aacac4d4e849a8c2dcaf3ce7b3b38d9e7adf5d3204"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanLogic\\EditorLoadProfile.h",
+      "before_sha256": "158554831036b3c2ff2567382f277040d5128ff13c932bc1311158f913d9a6ef",
+      "after_sha256": "809f6889838f5c1034d0e850ca3e75523c0175411ebab95d99d455aba36816db"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanLogic\\GLogicDataMan.cpp",
+      "before_sha256": "45e9af50935fe97e6e99c0b77b7e72d4374d29f7e9b4fa8901c085c7c50a4312",
+      "after_sha256": "042331d7a2b548d0a973976b60ba529f2f7562a2659488d3b28efcb629585340"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanLogic\\GLogicDataMan.h",
+      "before_sha256": "a5affe8f0d88792d25899c9fc6588e02f638de4408b722efc5735e6ff41ffead",
+      "after_sha256": "282232755fdbd0445bb6634a8a2ea139e41017123f57093660aa7dd61289499b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanLogic\\Quest\\GLQuestMan.cpp",
+      "before_sha256": "1a58062d3f5f9f77613f8400eb35b24e0441766036a57dce852d9a72260702e2",
+      "after_sha256": "ae766cf3c18aabc9c54aced1f6a8dfdb79877c7be194e6d333ba5e94ee33c49b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\GenItemTool\\GenItemToolDialogue.cpp",
+      "before_sha256": "d79e047d13d525647d1b5996a822c7a974b263862d3b88df6e655cd764c9b916",
+      "after_sha256": "0de449a2ee332c13d0a2eb8053712a01c5416a3c8a4625c96e5141679cd8b60b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\QuestEdit\\QuestEditDlg.cpp",
+      "before_sha256": "75bedaa9d047354856379f8ef97e313d5312f935860f2e15efa7d536609a8fb9",
+      "after_sha256": "6067eb4fdb8b8efac43810d83cc279d9317b9dafd8b0132ffdecdb70656dd4cb"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\NpcAction\\NpcActionDlg.cpp",
+      "before_sha256": "04f94e097760479ee745ee47efbd13d0cf35a4246634a6a63e73cf9e8841f943",
+      "after_sha256": "e2f4457a7853e5c0461d371b7af0dd45bee2869d7a7a22ec38ea07f0a20ed553"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\MfcExLib\\Splasher.h",
+      "before_sha256": "44e609be1aa78c10c8305c4513394fb41cc588388ad1863afc99f03db3b7df81",
+      "after_sha256": "25f3668a83f5edadbce4805de1f455b9a9fd52351c9770d895b5702b7d31b095"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\MfcExLib\\Splasher.cpp",
+      "before_sha256": "6f04c18e0a241ffb628b15e46693978b6c1e1c6449d3fb1ed206f243faa5276b",
+      "after_sha256": "8ceb6ea932ee3c15296b6a279e1850b309434fcf2ef87127a85481d49e498197"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\ItemEdit\\ItemEdit.rc",
+      "before_sha256": "adc58783be86c4e6fdb6974fe6da587b160b0152b6a47a79c7bb3a6a8bd13fef",
+      "after_sha256": "e96916537846678f8096e9acd54313ba23f4905974c09c913a82c74276461331"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\SkillEdit\\SkillEdit.rc",
+      "before_sha256": "c077ec524433dfb7021a74fd4f944cfc74f6214ebc0e021fbb5cc3804fa1bd4f",
+      "after_sha256": "da427dd3d7effe9454270d9eb718e44ea5f3d1a1223cad8752091e3207193713"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\MobNpcEdit\\MobNpcEdit.rc",
+      "before_sha256": "a9dc0950b47acaa84bb69deb3b42e785f881b42eebfe7fffc7b32ec7b7d17d57",
+      "after_sha256": "e2506218a3a6fd444a7e91a4ec0569c26b6779617a52a9a9c0bec1e347c03777"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\CharEdit\\CharEdit.rc",
+      "before_sha256": "40df5b32eda29a73edb3cb8edaf0e6831d6ed6075c035f325da3e69f50c47843",
+      "after_sha256": "771d00b0e0481f7f401a788f487cbd77fdffc80ef707cc8b5b123095c210a513"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\WorldEdit\\WorldEdit.rc",
+      "before_sha256": "38aeb0991aef7c05ba2b3a0fd7d339ff3f3adbf6f55ca7f1800b53ae67e26798",
+      "after_sha256": "bb91304ae31175f3f701c1192ba5df4819334d639a6e3636f6f8384a967020e6"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\QuestEdit\\QuestEdit.rc",
+      "before_sha256": "53c0e70eb8e76f6c801e7c463744d46a9a289c83ca1cfad6ecd710beab5d498e",
+      "after_sha256": "13c0dbca041afaacb61882754f2c0c359661d949a7525576eb42ab6a57ae37d3"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\NpcAction\\NpcAction.rc",
+      "before_sha256": "7d656936ead1819a56cffa643bd448e1239f427682aa2b4f15a2bb11967c0450",
+      "after_sha256": "7912dfee7a618c1cdf7a4371852e62777c9e78876bb188d628a226b9425db89b"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\GenItemTool\\GenItemTool.rc",
+      "before_sha256": "9e790273700546d9db6edb87f97d68d51f469fee7ddc0b4800d641cc10f94691",
+      "after_sha256": "22c2eb4f42c61192309110e573d9ebe83fb85c83b305a496b8f641110890da62"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\EffectTool.rc",
+      "before_sha256": "f36f15a67238708ad11db3d378e4fa6c758afd6c48e993c78f8f9581dcc384aa",
+      "after_sha256": "6cd0ec8010d3d53646b162388b247a14ce7373c1e3bbb30934c9b2280eb35508"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\AutoPatchMan.rc",
+      "before_sha256": "ce3aade65f6981ce463d2ce0d8e0a56e1f77aeddef0a506dd8588c2c16c7002f",
+      "after_sha256": "538a048cf9e042fc0b160465b056165c46cad32ed3860df6aebb9f8daf5e14a7"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanLogic\\Land\\GLMapList.cpp",
+      "before_sha256": "42de123f93c7348a407d27f756e1c487f8285adc63be594906b2d71fdf09b2f7",
+      "after_sha256": "06c01ce16a5fb384030c80780401ead3c1336920f5c207ad65a4df9e5d20840a"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanLogic\\Land\\MapAxisInfoMan.cpp",
+      "before_sha256": "c51f27799d52842ba2b98900ce9b53865aa35005736fc0b1c506d61bbd1ef2e3",
+      "after_sha256": "de51f50e478277c1fe28299b8d7bfc61815365321dcc486c4e2774fa08113ad9"
+    }
+  ],
+  "dialog_font_counts": {
+    "ItemEdit\\ItemEdit.rc": 30,
+    "SkillEdit\\SkillEdit.rc": 19,
+    "MobNpcEdit\\MobNpcEdit.rc": 16,
+    "CharEdit\\CharEdit.rc": 96,
+    "WorldEdit\\WorldEdit.rc": 80,
+    "QuestEdit\\QuestEdit.rc": 28,
+    "NpcAction\\NpcAction.rc": 55,
+    "GenItemTool\\GenItemTool.rc": 14,
+    "EffectTool\\EffectTool.rc": 35,
+    "AutoPatchMan\\AutoPatchMan.rc": 22
+  },
+  "source_only": true,
+  "deleted_files": false,
+  "added_header": "D:\\srcgs\\SourceGS64bit\\Source\\SigmaCore\\File\\Excel\\LibXLCBridge.h"
+}

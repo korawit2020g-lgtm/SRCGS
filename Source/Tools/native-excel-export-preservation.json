@@ -1,0 +1,66 @@
+[
+  {
+    "function": "void GLogicData::SaveQuestDataSimple(",
+    "original_file": "RanLogic/GLogicDataMan.cpp",
+    "native_member": "RanLogic/Quest/GLQuestManExcel.cpp",
+    "original_body_sha256": "0566867b9882c5d276183efdc315466f4f53773e9ba287ef64e997c703958bbe",
+    "body_retained_in_original": true,
+    "exact_body_preserved_in_native_member": true
+  },
+  {
+    "function": "void GLogicData::SaveItemDataSimple(",
+    "original_file": "RanLogic/GLogicDataMan.cpp",
+    "native_member": "RanLogic/Item/GLItemManExcel.cpp",
+    "original_body_sha256": "ecd6e4d1dc779146d5451b65ec698fbe0a390b1430dcf8ff2b699e0c95e6f3f0",
+    "body_retained_in_original": true,
+    "exact_body_preserved_in_native_member": true
+  },
+  {
+    "function": "void GLogicData::SaveSkillDataSimple(",
+    "original_file": "RanLogic/GLogicDataMan.cpp",
+    "native_member": "RanLogic/Skill/GLSkillManExcel.cpp",
+    "original_body_sha256": "63a23fb79a4192e6f9daf22f7e623114b06751971674b87c5c2a9ca3fefd4913",
+    "body_retained_in_original": true,
+    "exact_body_preserved_in_native_member": true
+  },
+  {
+    "function": "void GLogicData::SaveCrowDataSimple(",
+    "original_file": "RanLogic/GLogicDataMan.cpp",
+    "native_member": "RanLogic/Crow/GLCrowDataManExcel.cpp",
+    "original_body_sha256": "d924d2ba59f77e123d885758480f3dc80cea1aae08b01b4b158ce1d9c58805d9",
+    "body_retained_in_original": true,
+    "exact_body_preserved_in_native_member": true
+  },
+  {
+    "function": "bool GLogicData::SaveNpcTalkExcel(",
+    "original_file": "RanLogic/GLogicDataMan.cpp",
+    "native_member": "RanLogic/NpcTalk/NpcTalkManExcel.cpp",
+    "original_body_sha256": "cb864a532f10182a91a8e3a84c5a352075af5910a8d54c401387d6375c3598b4",
+    "body_retained_in_original": true,
+    "exact_body_preserved_in_native_member": true
+  },
+  {
+    "function": "void SaveEmCharClassExcel(",
+    "original_file": "RanLogic/Character/GLCharDefine.cpp",
+    "native_member": "RanLogic/NpcTalk/NpcTalkConditionExcel.cpp",
+    "original_body_sha256": "dd52423165bb03d1518ac686f651ca00b8416360ec66394153973d9c941d0472",
+    "body_retained_in_original": true,
+    "exact_body_preserved_in_native_member": true
+  },
+  {
+    "function": "void SaveEmSchoolFlagExcel(",
+    "original_file": "RanLogic/Character/GLCharDefine.cpp",
+    "native_member": "RanLogic/NpcTalk/NpcTalkConditionExcel.cpp",
+    "original_body_sha256": "c4b429d52cc2cf98f8d19beb8a21317c3effcd111a4ef29fe1faca168beec796",
+    "body_retained_in_original": true,
+    "exact_body_preserved_in_native_member": true
+  },
+  {
+    "function": "void SaveEmConditionSignExcel(",
+    "original_file": "RanLogic/NpcTalk/NpcTalkCondition.cpp",
+    "native_member": "RanLogic/NpcTalk/NpcTalkConditionExcel.cpp",
+    "original_body_sha256": "a771ebf685edf6ce23418d036a3caa435e3b1ceda2300c5dc4c6404206554704",
+    "body_retained_in_original": true,
+    "exact_body_preserved_in_native_member": true
+  }
+]

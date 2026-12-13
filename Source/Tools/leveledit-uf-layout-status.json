@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-06",
+  "runtime": "D:\\srcgs\\Client EP9\\Native_x64\\LevelEdit.exe",
+  "runtime_sha256": "6AB03CB4D862BF447F4479D88BD474E1228D12414A33E361B76B38BC533DAD9E",
+  "binary_backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\25691006-level-uf-layout-binary\\LevelEdit.exe",
+  "source_backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\25691006-142155-leveledit-uf-layout",
+  "build": { "configuration": "Release", "platform": "x64", "result": "passed" },
+  "checks": {
+    "mapped_control_identifiers": 128,
+    "uf_control_rectangles_within_286x390": 164,
+    "native_startup_ready": true,
+    "basic_page_and_navigation_controls_present": true,
+    "screenshot_verification": "unavailable: FrameArrived timed out",
+    "complete_navigation_and_save_roundtrip": "not verified; UI automation input/capture was unreliable",
+    "maplist_lua_luc_unchanged": true
+  },
+  "behavior": {
+    "navigation": "Choose UF or GS Extra, choose a page, then press Open.",
+    "save": "Existing GS Apply/Register followed by existing File/Save; no new level serializer.",
+    "gs_options": "Original complete GS forms remain available under GS Extra.",
+    "scope": "LevelEdit UI adapter only; no UF engine, database, or file format replacement."
+  }
+}

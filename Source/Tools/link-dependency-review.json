@@ -1,0 +1,232 @@
+{
+  "date": "2026-10-04T15:14:46.257876",
+  "full_solution_log": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\build-Build-Release-x64.log",
+  "full_solution_succeeded": false,
+  "non_link_error_diagnostics": 0,
+  "fixed_this_round": [
+    "Json.lib/GUIBase Release from exact JSONcpp 0.5.0 source",
+    "OpenSSL 1.0.2j native MSVC x64 /MD and matching generated headers",
+    "Toolkit 15.0.2 native controls with matching RanOnlineEd headers",
+    "AgentServer missing native GameGuard server link input",
+    "Unity-build Excel coupling: functions retained as native separate archive members"
+  ],
+  "targeted_success": [
+    "SNSTool",
+    "AgentServer",
+    "RanOnlineEd"
+  ],
+  "runtime_verified": false,
+  "diagnostics": [
+    {
+      "project": "ItemEdit_2008_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\ItemEdit\\ItemEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "ItemEdit_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ItemEdit.exe : fatal error LNK1120: 1 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\ItemEdit\\ItemEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "CharEdit_2008_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\CharEdit\\CharEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "CharEdit_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CharEdit.exe : fatal error LNK1120: 1 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\CharEdit\\CharEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "MobNpcEdit_2008_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\MobNpcEdit\\MobNpcEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "MobNpcEdit_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MobNpcEdit.exe : fatal error LNK1120: 1 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\MobNpcEdit\\MobNpcEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "NpcAction_2008_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\NpcAction\\NpcAction_2008_2026.vcxproj]"
+    },
+    {
+      "project": "NpcAction_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\NpcAction.exe : fatal error LNK1120: 1 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\NpcAction\\NpcAction_2008_2026.vcxproj]"
+    },
+    {
+      "project": "QuestEdit_2008_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\QuestEdit\\QuestEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "QuestEdit_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\QuestEdit.exe : fatal error LNK1120: 1 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\QuestEdit\\QuestEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "XmlConvert_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\XmlConvert\\XmlConvert_2026.vcxproj]"
+    },
+    {
+      "project": "XmlConvert_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\XmlConvert.exe : fatal error LNK1120: 1 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\XmlConvert\\XmlConvert_2026.vcxproj]"
+    },
+    {
+      "project": "SkillEdit_2008_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\SkillEdit\\SkillEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "SkillEdit_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SkillEdit.exe : fatal error LNK1120: 1 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\SkillEdit\\SkillEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Emulator_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "RanLogicClient.lib(ClientApex.obj) : error LNK2001: unresolved external symbol CHCStart [D:\\srcgs\\SourceGS64bit\\Source\\Emulator\\Emulator_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Emulator_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "RanLogicClient.lib(ClientApex.obj) : error LNK2001: unresolved external symbol CHCEnd [D:\\srcgs\\SourceGS64bit\\Source\\Emulator\\Emulator_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Emulator_2008_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\Emulator\\Emulator_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Emulator_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Emulator.exe : fatal error LNK1120: 3 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\Emulator\\Emulator_2008_2026.vcxproj]"
+    },
+    {
+      "project": "WorldEdit_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "RanLogicClient.lib(ClientApex.obj) : error LNK2001: unresolved external symbol CHCStart [D:\\srcgs\\SourceGS64bit\\Source\\WorldEdit\\WorldEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "WorldEdit_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "RanLogicClient.lib(ClientApex.obj) : error LNK2001: unresolved external symbol CHCEnd [D:\\srcgs\\SourceGS64bit\\Source\\WorldEdit\\WorldEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "WorldEdit_2008_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\WorldEdit\\WorldEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "WorldEdit_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\WorldEdit.exe : fatal error LNK1120: 3 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\WorldEdit\\WorldEdit_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "Basic.obj : error LNK2001: unresolved external symbol CloseNPGameMon [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "Basic.obj : error LNK2001: unresolved external symbol PreInitNPGameMonA [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "BasicWndD3d.obj : error LNK2001: unresolved external symbol CheckNPGameMon [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "BasicWndD3d.obj : error LNK2001: unresolved external symbol SetHwndToGameMon [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "BasicWndD3d.obj : error LNK2001: unresolved external symbol SendUserIDToGameMonA [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "BasicWndD3d.obj : error LNK2001: unresolved external symbol SendCSAuth3ToGameMon [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "BasicWndD3d.obj : error LNK2001: unresolved external symbol GetInfoFromGameMon [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "RanLogicClient.lib(ClientApex.obj) : error LNK2001: unresolved external symbol CHCStart [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "RanLogicClient.lib(ClientApex.obj) : error LNK2001: unresolved external symbol CHCEnd [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "Basic_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\Game.exe : fatal error LNK1120: 10 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\Basic\\Basic_2008_2026.vcxproj]"
+    },
+    {
+      "project": "AutoPatchMan_2008_2026",
+      "group": "VTC launcher matching x64 API",
+      "message": "AutoPatchManButtonMsg.obj : error LNK2001: unresolved external symbol \"bool __cdecl vt_run(char const *,char *)\" (?vt_run@@YA_NPEBDPEAD@Z) [D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\AutoPatchMan_2008_2026.vcxproj]"
+    },
+    {
+      "project": "AutoPatchMan_2008_2026",
+      "group": "VTC launcher matching x64 API",
+      "message": "AutoPatchManDlg.obj : error LNK2001: unresolved external symbol \"void __cdecl vt_Autoupdate(char const *,char const *,int,char const *,char *)\" (?vt_Autoupdate@@YAXPEBD0H0PEAD@Z) [D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\AutoPatchMan_2008_2026.vcxproj]"
+    },
+    {
+      "project": "AutoPatchMan_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\launcher.exe : fatal error LNK1120: 2 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\AutoPatchMan_2008_2026.vcxproj]"
+    },
+    {
+      "project": "GenItemTool_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\GenItemTool\\GenItemTool_2026.vcxproj]"
+    },
+    {
+      "project": "GenItemTool_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\GenItemTool.exe : fatal error LNK1120: 1 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\GenItemTool\\GenItemTool_2026.vcxproj]"
+    },
+    {
+      "project": "EffectTool_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "RanLogicClient.lib(ClientApex.obj) : error LNK2001: unresolved external symbol CHCStart [D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\EffectTool_2008_2026.vcxproj]"
+    },
+    {
+      "project": "EffectTool_2008_2026",
+      "group": "Client protection SDK x64",
+      "message": "RanLogicClient.lib(ClientApex.obj) : error LNK2001: unresolved external symbol CHCEnd [D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\EffectTool_2008_2026.vcxproj]"
+    },
+    {
+      "project": "EffectTool_2008_2026",
+      "group": "LibXL 3.9.0 x64",
+      "message": "SigmaCore.lib(MinExcel.obj) : error LNK2001: unresolved external symbol __imp_xlCreateBookA [D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\EffectTool_2008_2026.vcxproj]"
+    },
+    {
+      "project": "EffectTool_2008_2026",
+      "group": "Link summary",
+      "message": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\EffectTool.exe : fatal error LNK1120: 3 unresolved externals [D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\EffectTool_2008_2026.vcxproj]"
+    }
+  ],
+  "original_files_preserved": true
+}

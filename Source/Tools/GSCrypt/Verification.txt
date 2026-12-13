@@ -1,0 +1,54 @@
+GS CryptionRCC / FileCrypt verification — 2026-10-06
+
+Folder-path update (22:13): both tools now have editable main Input/Output
+fields and a dedicated Folder Path entry dialog (Open/Save in Folder Mode).
+Optional Browse uses IFileOpenDialog with a path-capable address bar. Pasted
+quoted paths and Thai paths tested. Existing-output and overlap guards unchanged.
+13 test groups passed after update; all three compiled dialog resources in both
+EXEs passed editability and control-bound checks. Main window accessibility
+confirmed Input/Output are now settable. Clicking Open through computer-use
+failed with "coordinate input geometry is unavailable", so the full picker
+interaction remains unverified. No input or conversion was performed through UI.
+Deployment: D:\srcgs\Tools\gscrypt-path-update-status.json
+Test log: D:\srcgs\Tools\gscrypt-path-selftest.log
+
+Build: Windows x64, MSVC 14.50, /MD, release /O2, /LTCG.
+Core codecs: actual GS SigmaCore and private-resource source bodies.
+No engine, client or server binary/data was replaced.
+
+12 self-test groups passed (exit 0):
+1. AES-GCM payload sizes including zero; wrong entry name and tamper rejected.
+2. Double RCC payload encryption rejected.
+3. Rijndael text length/padding boundaries; binary/NUL input rejected.
+4. Actual GS CStringFile reader opens encrypted text and reads both lines.
+5. All supported ByteCrypt algorithms and 0/128/132/136-byte bypass roundtrip.
+6. XML Gui UTF-8/Thai exact roundtrip; already encrypted XML rejected.
+7. MTF/MXF conversion checked by actual CPrivateResource reader.
+8. Four real GS source files copied into an isolated fixture folder; folder
+   encrypt/decrypt produced identical bytes, including Thai folder/entry names.
+9. Both plaintext and pre-encrypted fixture folders packed into new RCCs;
+   actual GS ReadEntry authenticated and byte-compared every entry.
+10. Existing output/RCC and nested input/output rejected without overwrite.
+11. CopySame folder success and exact byte preservation.
+12. Inplace on a fixture creates an exact original backup and verified replacement.
+
+Actual source fixtures: Glogic/mapslist.lua, Glogic/mapslist.luc,
+Glogic/Level/1w_square.lev, Effect/cwz_gate.egp.
+Data mapslist Lua/Luc and Glogic.rcc hashes remain unchanged from before work.
+Test artifacts retained: D:\srcgs\Tools\GSCryptTests-20261006-204859
+Log: D:\srcgs\Tools\gscrypt-selftest.log
+Installed CryptionRCC --verify against prepared fixture RCC passed (exit 0).
+Both deployed EXEs SHA256 verified; both shortcuts target Tools/x64 correctly.
+
+Native UI: both applications opened and exposed their expected dialog controls
+and type/path/button labels through computer-use accessibility observations.
+Screenshot capture failed: "FrameArrived timed out: timed out waiting on channel".
+Input attempt failed: "coordinate input geometry is unavailable".
+Therefore end-to-end button clicks and screenshot/layout visual QA remain
+unverified; do not claim an interactive GUI conversion or in-game rendering test.
+
+Format limits: max 256 MiB payload, RCC archive under legacy 2 GiB limit.
+Ran2 and UF Convert Encryption intentionally disabled. BIN/EGP use GS RCC
+payload protection without UF serialization; not directly usable as loose Data.
+Text/ByteCrypt/XML/MTF/MXF legacy formats are not authenticated like AES-GCM;
+users must choose the mode expected by the GS reader.

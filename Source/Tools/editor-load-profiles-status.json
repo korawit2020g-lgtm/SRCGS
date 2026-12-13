@@ -1,0 +1,33 @@
+{
+  "updated_at": "2026-10-04T23:19:33.158478",
+  "source_backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-230156-editor-load-profiles",
+  "build_log": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\build-tools-x86-ItemEdit-SkillEdit-MobNpcEdit.log",
+  "build_targets_succeeded": 3,
+  "files": [
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\ItemEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\ItemEdit.exe",
+      "sha256": "662b1d21e0f81a4236cef8bc279743e9c60ce800204a19178593df232946f676",
+      "machine": "x86"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\SkillEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\SkillEdit.exe",
+      "sha256": "ad2663eaf45c07c5567bac3e6c656f29406225723fd9315d7c7a8407b10951e9",
+      "machine": "x86"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\MobNpcEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Tools_x86\\VS2026\\MobNpcEdit.exe",
+      "sha256": "f3a92c40e0bb8fac700adf226975be0c644fa35e94e4f08a00ae8abfa9ab1c76",
+      "machine": "x86"
+    }
+  ],
+  "root_exe_and_dll_unchanged": true,
+  "legacy_tools_updated": false,
+  "applications_executed": false,
+  "startup_speed_measured": false,
+  "required_excel_runtime": "LibXL 3.9.2 x86 DLL",
+  "required_excel_runtime_present": false,
+  "original_files_deleted": false
+}

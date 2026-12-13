@@ -1,0 +1,46 @@
+Editor startup loading - current VS2026 source
+
+ItemEdit: primary items, item labels and associated item option definitions.
+SkillEdit: primary skills, skill labels, transformation and class definitions.
+MobNpcEdit: primary crow records and crow labels; selected models load on demand.
+GenItemTool: primary items and the tool's own GenItem data.
+QuestEdit: primary quest data and the map list; map geometry loads on demand.
+NpcAction: primary NPC dialogue data; related item/skill/crow/quest records load
+when requested. Other model editors already read their own selected assets.
+
+LevelEdit: common configuration first, related data requested by map/panel use.
+GMCharEdit: common configuration and character definitions first; item, skill and
+quest lookups load their tables when requested. Quest selection explicitly loads
+the quest collection before iterating it.
+RanOnlineEd and SpecialTool: common configuration first, then selected editor data.
+SpecialTool retains page-specific recipe/map/taxi/auto-level readers, and requests
+character definitions only for its crafting page. Selected data readers and
+existing save operations are retained.
+
+These profiles skip full game/server initialization. Related tables are reused
+once loaded; failed lazy loads are cached until the editor resets its data.
+Games and servers keep the original All profile.
+
+Dialog resources in the x86 editors, LevelEdit and the remaining native editors
+use Tahoma 8pt regular. CompareTool/DataCheckTool owner-drawn rows inherit the
+regular dialog font. REditor retains the user's selectable document font.
+The loading popup uses the
+same regular font, names its executable in the title, and is not globally topmost.
+Progress/text updates are posted to its own thread and coalesced, rather than
+blocking the data loader for each text row. Painting validates the region, and
+splash shutdown keeps input queues separate and restores focus after exit.
+
+The x86 spreadsheet helper calls the supplied genuine LibXL 3.3.1 C exports.
+It no longer calls a 3.9.2 C++ virtual interface against a 3.3.1 runtime. The
+original license call is retained. The x64 source still uses its original header.
+C API reference: https://www.libxl.com/documentation.html?lang=c
+
+Deployment targets Client EP9 root and Tools_x86/VS2026. Old optional x86 programs
+are preserved with old DLLs/configuration in LegacyPrograms_x86, with shared data
+junctions and shortcuts. Native editor updates replace only named editor EXEs;
+the core six EXEs, other native files, and existing x86 tools/DLLs are preserved.
+All replaced/moved originals are backed up. No files are deleted.
+See editor-usability-status.json and editor-usability-verification.json for actual
+build/deployment/check status. Source alone does not establish GUI success.
+See leveledit-usability-status.json and remaining-editor-usability-status.json
+for the separate native editor update records and their preimage backups.

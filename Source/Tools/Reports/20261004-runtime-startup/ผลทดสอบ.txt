@@ -1,0 +1,23 @@
+﻿ผลทดสอบเริ่มโปรแกรม 4 ตุลาคม 2026
+
+เปิดจริงผ่าน Computer Use:
+- Emulator.exe x64 (PID 37624): พบหน้าต่าง Emulator แต่ยังยืนยันจบการเริ่มโปรแกรมไม่ได้
+- CommentTool.exe x64 (PID 38824): พบหน้าต่าง CommentTool แต่ยังยืนยันจบการเริ่มโปรแกรมไม่ได้
+
+ระบบจับภาพและอ่านข้อความของหน้าต่างไม่ทำงาน:
+FrameArrived timed out / window capture timed out; accessibility = null
+ลองเลือกหน้าต่างใหม่ เปิดหน้าต่างขึ้นมา รีเซ็ต JavaScript และลองอีกครั้งแล้ว
+หยุดการควบคุม UI หลังการกู้คืนไม่สำเร็จ โปรแกรมสองตัวนี้อาจยังเปิดค้างอยู่
+
+Log ของ Emulator ที่เปิดครั้งนี้:
+GLGaeaServer::AddGameAdoJob m_pAdoMan NULL class CProvideRewardInitializeAction
+ข้อความนี้ระบุว่า ADO manager ยังไม่ได้ตั้งค่า ไม่เพียงพอที่จะสรุปว่าเป็นเหตุให้เปิดไม่ผ่าน
+
+Log ก่อนหน้า LOG_43396_261004_2123.csv (ไม่ใช่การเปิดครั้งนี้):
+มี shader .fx error, random-option .bin โหลดไม่สำเร็จ, genitem/crowsale ขาด
+และชื่อส่วนประกอบ interface บางตัวหาไม่พบ
+ไม่พบ Filter XML failure ใน log นี้ แต่ยังไม่ถือว่าการทดสอบ Emulator ผ่านครบ
+
+ยังไม่ได้ทดสอบ Game.exe และ server EXE ทั้งสี่จนจบ
+ไม่มีโปรแกรมใดได้รับสถานะผ่าน ไม่มีไฟล์ถูกลบหรือแก้ EXE ในการทดสอบครั้งนี้
+รายละเอียดและรายการไฟล์ที่ยังไม่ได้ทดสอบอยู่ใน runtime-startup.json

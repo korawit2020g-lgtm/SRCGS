@@ -1,0 +1,42 @@
+Emulator Filter XML startup fix
+==============================
+
+The first failure in the latest Emulator log was loading Filter_Name.xml.
+Filter initialization then returned failure, FieldCreate stopped, and the
+outer D3D application creation reported generic errors. That log does not
+establish a separate graphics driver failure.
+
+Filter_Name.xml and Filter_Chat.xml are valid UTF-8 XML. The entries in
+Data\Glogic\glogic.rcc exactly match the existing loose XML files.
+
+The actual native CStringMemory/ZipMan reader allocated exactly the file size,
+without a terminating byte, but RanXMLParser passes GetText() to UTF-8 and XML
+functions that expect null-terminated strings. This allowed reads beyond the
+file data and could make valid XML fail depending on adjacent heap contents.
+
+Fix:
+- Reserve one additional byte in ZIP and package text buffer allocations.
+- Write a zero terminator after the actual data, including after decryption.
+- Preserve the returned payload size and every original data byte.
+- Log the TinyXML error description, row, column and code on future failures.
+- Name/chat filtering stays enabled. No filter or XML data was removed.
+
+Read-only native diagnostic linked to the actual SigmaCore library:
+Filter_Chat.xml: 7,127 data bytes, 7,128 allocated, terminated; XML and UTF-8 pass.
+Filter_Name.xml: 9,286 data bytes, 9,287 allocated, terminated; XML and UTF-8 pass.
+The original archive, XML files and country.luc retained their SHA-256 hashes.
+
+This confirms the archive/text/UTF-8/XML pipeline. It does not launch a game
+or server and does not verify complete Field/D3D initialization. The log also
+contains missing event/quest data messages; those data files were retained.
+
+Evidence:
+Source\Tools\filter-xml-verification.json
+Source\Tools\text-buffer-termination-origin.json
+Source\Tools\text-buffer-fix-deployment.json
+Source\Tools\core-x64-status.json
+Source\Tools\available-x64-status.json
+
+Original sources and previous x64/x86 EXEs are preserved under
+Source\Tools\Backups\20261004-211147-text-buffer-termination.
+Client EXEs are backed up under Client EP9\Backups before replacement.

@@ -1,0 +1,65 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.0.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DirectShow_BaseClasses", "..\RanThirdParty\WindowsSDK_v6.1\DirectShow\BaseClasses\baseclasses_2026_x86.vcxproj", "{E8A3F6FA-AE1C-4C8E-A0B6-9C8480324EAA}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GFx_AS2", "..\RanThirdParty\GFx\Projects\Win32\Msvc90\SDK\GFx\AS2_2026_x86.vcxproj", "{521D6A5E-21E0-4715-8087-76347F4C74D1}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GFx_Expat", "..\RanThirdParty\GFx\Projects\Win32\Msvc90\SDK\GFxExpat\GFxExpat_2026_x86.vcxproj", "{BD51B3F4-AF58-4113-BD01-1630B80D0A81}"
+	ProjectSection(ProjectDependencies) = postProject
+		{00DC2DED-4EEB-4FCE-8913-155560DC304C} = {00DC2DED-4EEB-4FCE-8913-155560DC304C}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GFx_expat_dependency", "..\RanThirdParty\GFx\3rdParty\expat-2.0.1\gfx_projects\Win32\Msvc90\expat_2026_x86.vcxproj", "{00DC2DED-4EEB-4FCE-8913-155560DC304C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GFx_jpeg_dependency", "..\RanThirdParty\GFx\3rdParty\jpeg-6b\gfx_projects\Win32\Msvc90\libjpeg_2026_x86.vcxproj", "{D79287E6-7ED3-47C9-B62A-F5AF6DC70B08}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GFx_png_dependency", "..\RanThirdParty\GFx\3rdParty\libpng\gfx_projects\Win32\Msvc90\libpng_2026_x86.vcxproj", "{78950B2A-8FD2-4411-A5BD-872EE6199507}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B4BC0D6C-6E0B-4FE1-BE3E-82F93B78D138} = {B4BC0D6C-6E0B-4FE1-BE3E-82F93B78D138}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GFx_zlib_dependency", "..\RanThirdParty\GFx\3rdParty\zlib-1.2.3\gfx_projects\win32\Msvc90\zlib_2026_x86.vcxproj", "{B4BC0D6C-6E0B-4FE1-BE3E-82F93B78D138}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "JPEG8d", "Tools\NativeSDKs\JPEG8d_2026_x86.vcxproj", "{C361B021-90C9-53B6-949A-2B1ABC3D0361}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LibZplay_PNG14", "ThirdParty\lpng\projects\visualc71\libpng_2008_2026_x86.vcxproj", "{00BD34F9-5B4A-5D0E-9FAD-06333214603F}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "PhysX_Extensions", "..\RanThirdParty\PhysX_3_2\Source\compiler\vc9win64public\PhysXExtensions_2026_x86.vcxproj", "{FB1750EC-666E-5721-9DD7-93C9FB9B1D03}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "PhysX_Profile", "..\RanThirdParty\PhysX_3_2\Source\compiler\vc9win32public\PhysXProfileSDK\PhysXProfileSDK_2026_x86.vcxproj", "{53F51CF6-D02C-4CFF-8707-563D537B659F}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ToolkitControls", "Tools\NativeSDKs\ToolkitControls_2026_x86.vcxproj", "{8CBA9FED-93BB-53B6-8630-9A5FD84474CA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E8A3F6FA-AE1C-4C8E-A0B6-9C8480324EAA}.Release|Win32.ActiveCfg = Release|Win32
+		{E8A3F6FA-AE1C-4C8E-A0B6-9C8480324EAA}.Release|Win32.Build.0 = Release|Win32
+		{521D6A5E-21E0-4715-8087-76347F4C74D1}.Release|Win32.ActiveCfg = Release|Win32
+		{521D6A5E-21E0-4715-8087-76347F4C74D1}.Release|Win32.Build.0 = Release|Win32
+		{BD51B3F4-AF58-4113-BD01-1630B80D0A81}.Release|Win32.ActiveCfg = Release|Win32
+		{BD51B3F4-AF58-4113-BD01-1630B80D0A81}.Release|Win32.Build.0 = Release|Win32
+		{00DC2DED-4EEB-4FCE-8913-155560DC304C}.Release|Win32.ActiveCfg = Release|Win32
+		{00DC2DED-4EEB-4FCE-8913-155560DC304C}.Release|Win32.Build.0 = Release|Win32
+		{D79287E6-7ED3-47C9-B62A-F5AF6DC70B08}.Release|Win32.ActiveCfg = Release|Win32
+		{D79287E6-7ED3-47C9-B62A-F5AF6DC70B08}.Release|Win32.Build.0 = Release|Win32
+		{78950B2A-8FD2-4411-A5BD-872EE6199507}.Release|Win32.ActiveCfg = Release|Win32
+		{78950B2A-8FD2-4411-A5BD-872EE6199507}.Release|Win32.Build.0 = Release|Win32
+		{B4BC0D6C-6E0B-4FE1-BE3E-82F93B78D138}.Release|Win32.ActiveCfg = Release|Win32
+		{B4BC0D6C-6E0B-4FE1-BE3E-82F93B78D138}.Release|Win32.Build.0 = Release|Win32
+		{C361B021-90C9-53B6-949A-2B1ABC3D0361}.Release|Win32.ActiveCfg = Release|Win32
+		{C361B021-90C9-53B6-949A-2B1ABC3D0361}.Release|Win32.Build.0 = Release|Win32
+		{00BD34F9-5B4A-5D0E-9FAD-06333214603F}.Release|Win32.ActiveCfg = Release|Win32
+		{00BD34F9-5B4A-5D0E-9FAD-06333214603F}.Release|Win32.Build.0 = Release|Win32
+		{FB1750EC-666E-5721-9DD7-93C9FB9B1D03}.Release|Win32.ActiveCfg = Release|Win32
+		{FB1750EC-666E-5721-9DD7-93C9FB9B1D03}.Release|Win32.Build.0 = Release|Win32
+		{53F51CF6-D02C-4CFF-8707-563D537B659F}.Release|Win32.ActiveCfg = Release|Win32
+		{53F51CF6-D02C-4CFF-8707-563D537B659F}.Release|Win32.Build.0 = Release|Win32
+		{8CBA9FED-93BB-53B6-8630-9A5FD84474CA}.Release|Win32.ActiveCfg = Release|Win32
+		{8CBA9FED-93BB-53B6-8630-9A5FD84474CA}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+EndGlobal

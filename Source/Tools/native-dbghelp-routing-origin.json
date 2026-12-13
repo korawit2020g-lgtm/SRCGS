@@ -1,0 +1,61 @@
+{
+  "created_at": "2026-10-04T20:43:15.002106",
+  "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-204314-native-dbghelp-routing",
+  "files": [
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\SpecialTool\\SpecialTool_2008_2026.vcxproj",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-204314-native-dbghelp-routing\\SpecialTool\\SpecialTool_2008_2026.vcxproj",
+      "before_sha256": "33b2e013244fe68ca8367340a19dbcb0b966a7a17fc8cd982097a27b4b80202a",
+      "after_sha256": "5b2116b0b7953f188bb3d061a2e5922035a0f5715c681e31a810b2d3a48ec614"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\SpecialTool\\stdafx.cpp",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-204314-native-dbghelp-routing\\SpecialTool\\stdafx.cpp",
+      "before_sha256": "4bdcc494cf21de94e3278fdbe5b560c1a5c778e79c6a14b68f66fd03543d9196",
+      "after_sha256": "703ad56c77ee3f13bb7d7d51b3f372affdd646931b601c51918af168847fbcc7"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\TexEncrypt\\TexEncrypt_2008_2026.vcxproj",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-204314-native-dbghelp-routing\\TexEncrypt\\TexEncrypt_2008_2026.vcxproj",
+      "before_sha256": "3cfcb547c5692e0e2936ba2d1b1671c78e88bc52db6634130d3be8497336aa5b",
+      "after_sha256": "fb3061fe795c40dcafcaa71900d98629a33290c13371de19a3c4dbd94bc09f6c"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\TexEncrypt\\stdafx.cpp",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-204314-native-dbghelp-routing\\TexEncrypt\\stdafx.cpp",
+      "before_sha256": "0538eccfd4d968d27959f4a991d7cebbee835d900b1891aadabf657d4f768b95",
+      "after_sha256": "4037d91c3539a8ba3de68a6bd845ce7be562954a62587cc00fcd06bcf0ae537c"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\SymbolServer\\SymbolServer_2008_2026.vcxproj",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-204314-native-dbghelp-routing\\SymbolServer\\SymbolServer_2008_2026.vcxproj",
+      "before_sha256": "6bd16fc475d61eab48c16e9417e8355e9cb25bc4ccebbcbb066e414b8729f706",
+      "after_sha256": "04dec3ea1dfe134a9acf288d88aa10981706fb846694a2e055e9665fdafeff45"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\SymbolServer\\stdafx.cpp",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-204314-native-dbghelp-routing\\SymbolServer\\stdafx.cpp",
+      "before_sha256": "da7f5ea0df240842dc4a08c5d3e2902a604e9e4da2b3a1c180f832e94258c10a",
+      "after_sha256": "08ff5c568f448c56eb5372fa1d71d0b5f78fac5242a637a89460a8043cf2beb0"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\conversion-generated-hashes.json",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-204314-native-dbghelp-routing\\Tools\\conversion-generated-hashes.json",
+      "before_sha256": "6871547406b6f3e9a406d7d0e9a1ec287459b100e2531960904a19367fb70fb3",
+      "after_sha256": "344f93f6d79b174976a367e73f64dc29c7b6b4489745fd21154e09e57a8c74d0"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Convert-GSProjects.py",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-204314-native-dbghelp-routing\\Tools\\Convert-GSProjects.py",
+      "before_sha256": "43ce79f327ed470eb833ce4382a38d80ab72bc70fecca2f2696b75969b430fd9",
+      "after_sha256": "4d1f04c85c55411330f13123ce82b2a47be33f72a37dede0c44686643f8e8722"
+    }
+  ],
+  "projects": {
+    "SpecialTool": "SpecialTool/SpecialTool_2008_2026.vcxproj",
+    "TextureTool": "TexEncrypt/TexEncrypt_2008_2026.vcxproj",
+    "SymbolServer": "SymbolServer/SymbolServer_2008_2026.vcxproj"
+  },
+  "local_x86_dbghelp_preserved": true,
+  "applications_executed": false
+}

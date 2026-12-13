@@ -1,0 +1,12 @@
+{
+  "adapter_reference": "D:\\srcep9x64\\SourceCode\\SourceCode\\Lib_Engine\\DxCommon9\\DirectXFileCompat.cpp",
+  "adapter_reference_sha256": "d203a20e817449e3b4b38ce6b2e9b80f59e1a9eabadfc60668694a5a3c17129c",
+  "library_reference": "D:\\srcep9x64\\third_party\\Microsoft.DXSDK.D3DX.9.29.952.8\\build\\native\\release\\lib\\x64\\d3dx9.lib",
+  "runtime_reference": "D:\\srcep9x64\\SourceCode\\SourceCode\\_Bin\\Release\\D3DX9_43.dll",
+  "runtime_machine": "0x8664",
+  "runtime_sha256": "36b84dfa0ef9d3ff3549a7ad54d2a8032bd22c879219ee1a959137c4ef8786c4",
+  "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-192643-directx-file-compat",
+  "original_x86_projects_changed": false,
+  "compiler_runtime_reference": "D:\\srcep9x64\\SourceCode\\SourceCode\\_Bin\\Release\\D3DCompiler_43.dll",
+  "compiler_runtime_sha256": "ffedb064adc25328b24dcf145b04045a867a5574c931516d7845babf2a08937f"
+}

@@ -1,0 +1,165 @@
+param(
+    [string]$SourceRoot = (Split-Path -Parent $PSScriptRoot)
+)
+
+$ErrorActionPreference = 'Stop'
+$legacyEncoding = [System.Text.Encoding]::GetEncoding(949)
+
+function Set-DialogBlocks {
+    param(
+        [Parameter(Mandatory = $true)][string]$Path,
+        [Parameter(Mandatory = $true)][string]$DialogId,
+        [Parameter(Mandatory = $true)][string[]]$Blocks
+    )
+
+    $text = [System.IO.File]::ReadAllText($Path, $legacyEncoding)
+    $pattern = "(?ms)^$([regex]::Escape($DialogId))\s+DIALOGEX\b.*?^END\r?$"
+    $matches = [regex]::Matches($text, $pattern)
+
+    if ($matches.Count -ne $Blocks.Count) {
+        throw "Expected $($Blocks.Count) '$DialogId' blocks in '$Path', found $($matches.Count)."
+    }
+
+    for ($i = $matches.Count - 1; $i -ge 0; --$i) {
+        $match = $matches[$i]
+        $replacement = $Blocks[$i].TrimEnd("`r", "`n")
+        $text = $text.Remove($match.Index, $match.Length).Insert($match.Index, $replacement)
+    }
+
+    [System.IO.File]::WriteAllText($Path, $text, $legacyEncoding)
+    Write-Host "Updated $Path"
+}
+
+$itemKorean = @'
+IDD_ITEMEDIT_DIALOG DIALOGEX 0, 0, 904, 468
+STYLE DS_SETFONT | DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "EditorItem"
+MENU IDR_MENU_MAINFRAME
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "Load Item",ID_MENUITEM_LOAD,7,7,40,14
+    PUSHBUTTON      "Save Item",ID_MENUITEM_SAVE,48,7,40,14
+    PUSHBUTTON      "CSV Load",IDC_BTN_CSV_LOAD,92,7,40,14
+    PUSHBUTTON      "CSV Save",IDC_BTN_CSV_SAVE,133,7,40,14
+    COMBOBOX        IDC_ITEM_SEARCH_COMBO,622,8,75,95,CBS_DROPDOWNLIST | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_ITEM_SEARCH_EDIT,700,7,100,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "Search",IDC_ITEM_SEARCH_BUTTON,803,7,45,14
+    PUSHBUTTON      "Results",IDC_SEARCH_REPORT_BUTTON,851,7,46,14
+    PUSHBUTTON      "Data Sync",IDC_BUTTON_UPDATE_SYNC,7,25,55,14
+    PUSHBUTTON      "String Reload",IDC_BUTTON_RELOAD_STRTBL,64,25,68,14
+    PUSHBUTTON      "String Sync",IDC_BUTTON_STRTB_SYNC,134,25,58,14,WS_DISABLED
+    PUSHBUTTON      "Xml Convert",IDC_BUTTON_XMLCONVERT,194,25,52,14
+    PUSHBUTTON      "SQL Save",IDC_BTN_SQL_SAVE,248,25,50,14
+    PUSHBUTTON      "Excel Export",IDC_BUTTON_EXCEL_EXPORT,300,25,58,14
+    PUSHBUTTON      "String Export",IDC_BTN_EXCEL_STRTBL_EXPORT,360,25,64,14
+    PUSHBUTTON      "String Import",IDC_BTN_EXCEL_STRTBL_IMPORT,426,25,64,14
+    LTEXT           "Selected Icon",IDC_STATIC,495,17,50,8
+    CONTROL         "",IDC_ITEM_LIST_ICON_IMAGE,"Static",SS_OWNERDRAW,550,4,35,35
+    GROUPBOX        "",IDC_STATIC_CONTROL,7,42,890,419
+END
+'@
+
+$itemEnglish = $itemKorean.Replace('IDC_BTN_EXCEL_STRTBL_EXPORT', 'IDC_BTN_CSV_STRTBL_EXPORT').Replace('IDC_BTN_EXCEL_STRTBL_IMPORT', 'IDC_BTN_CSV_STRTBL_IMPORT')
+
+$skillShell = @'
+IDD_SKILLEDIT_DIALOG DIALOGEX 0, 0, 904, 468
+STYLE DS_SETFONT | DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "EditorSkill"
+MENU IDR_MENU_MAINFRAME
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "Load Skill",ID_MENUITEM_LOAD,7,7,40,14
+    PUSHBUTTON      "Save Skill",ID_MENUITEM_SAVE,48,7,40,14
+    PUSHBUTTON      "CSV Load",IDC_CSV_LOAD,92,7,40,14
+    PUSHBUTTON      "CSV Save",IDC_CSV_SAVE,133,7,40,14
+    PUSHBUTTON      "Data Sync",IDC_BUTTON_UPDATE_SYNC,7,25,55,14
+    PUSHBUTTON      "String Reload",IDC_BUTTON_RELOAD_STRTBL,64,25,68,14
+    PUSHBUTTON      "String Sync",IDC_BUTTON_STRTBL_SYNC,134,25,58,14,WS_DISABLED
+    PUSHBUTTON      "String Export",IDC_BTN_EXCEL_STRTBL_EXPORT,194,25,64,14
+    PUSHBUTTON      "String Import",IDC_BTN_EXCEL_STRTBL_IMPORT,260,25,64,14
+    PUSHBUTTON      "Xml Convert",IDC_BUTTON_XMLCONVERT,326,25,52,14
+    PUSHBUTTON      "DDS Cutting",IDC_ICON_PASER,380,25,55,14
+    PUSHBUTTON      "Excel Export",IDC_BUTTON_EXCEL_EXPORT,437,25,58,14
+    CONTROL         "1",IDC_CHECK_EXEXCEL_LV_1,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,505,27,17,10
+    CONTROL         "2",IDC_CHECK_EXEXCEL_LV_2,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,524,27,17,10
+    CONTROL         "3",IDC_CHECK_EXEXCEL_LV_3,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,543,27,17,10
+    CONTROL         "4",IDC_CHECK_EXEXCEL_LV_4,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,562,27,17,10
+    CONTROL         "5",IDC_CHECK_EXEXCEL_LV_5,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,581,27,17,10
+    CONTROL         "6",IDC_CHECK_EXEXCEL_LV_6,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,600,27,17,10
+    CONTROL         "7",IDC_CHECK_EXEXCEL_LV_7,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,619,27,17,10
+    CONTROL         "8",IDC_CHECK_EXEXCEL_LV_8,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,638,27,17,10
+    CONTROL         "9",IDC_CHECK_EXEXCEL_LV_9,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,657,27,17,10
+    GROUPBOX        "",IDC_STATIC_CONTROL,7,42,890,419
+END
+'@
+
+$mobShell = @'
+IDD_MOBNPCEDIT_DIALOG DIALOGEX 0, 0, 904, 450
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "EditorMobNpc"
+MENU IDR_MENU_MAINFRAME
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "Load",ID_MENUITEM_LOAD,7,7,40,14
+    PUSHBUTTON      "Save",ID_MENUITEM_SAVE,48,7,40,14
+    GROUPBOX        "",IDC_STATIC_CONTROL,7,25,890,400
+END
+'@
+
+$questShell = @'
+IDD_QUESTEDIT_DIALOG DIALOGEX 0, 0, 902, 450
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "EditorQuest"
+MENU IDR_MENU_MAINFRAME
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "New",ID_MENUITEM_NEW,7,7,40,14
+    PUSHBUTTON      "Load",ID_MENUITEM_LOAD,49,7,40,14
+    PUSHBUTTON      "Save",ID_MENUITEM_SAVE,91,7,40,14
+    GROUPBOX        "",IDC_STATIC_CONTROL,7,22,890,400
+END
+'@
+
+$npcActionShell = @'
+IDD_NPCACTION_DIALOG DIALOGEX 0, 0, 904, 468
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "EditorNpcAction"
+MENU IDR_MENU1
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "New",ID_MENUITEM_NEW,7,7,40,14
+    PUSHBUTTON      "Load",ID_MENUITEM_LOAD,49,7,40,14
+    PUSHBUTTON      "Save",ID_MENUITEM_SAVE,91,7,40,14
+    PUSHBUTTON      "Save All",IDC_ALLSAVE_BUTTON,133,7,50,14
+    PUSHBUTTON      "Check Data",IDC_BUTTON_CHECK_DATA,185,7,52,14
+    PUSHBUTTON      "Log Window",IDC_BUTTON_LOG_WINDOW,239,7,52,14
+    PUSHBUTTON      "Merge Data",IDC_BUTTON_MERGE_DATA,293,7,52,14
+    PUSHBUTTON      "Load Test",IDC_BUTTON_LOAD_TEST,347,7,48,14
+    PUSHBUTTON      "Save Test",IDC_BUTTON_SAVE_TEST,397,7,48,14
+    PUSHBUTTON      "Xml Convert",IDC_BUTTON_XMLCONVERT,447,7,55,14
+    PUSHBUTTON      "String Export",IDC_BTN_EXCEL_STRTBL_EXPORT,504,7,64,14
+    PUSHBUTTON      "String Import",IDC_BTN_EXCEL_STRTBL_IMPORT,570,7,64,14
+    PUSHBUTTON      "Excel Export",IDC_BUTTON_EXCEL_EXPORT,7,25,55,14
+    PUSHBUTTON      "Excel Import",IDC_BUTTON_EXCEL_IMPORT,64,25,55,14
+    PUSHBUTTON      "Simple Edit",IDC_CSV_SAVE_BUTTON,121,25,55,14
+    PUSHBUTTON      "CSV Export",IDC_CSVEXPORT_BUTTON,178,25,55,14
+    PUSHBUTTON      "CSV Import",IDC_CSVIMPORT_BUTTON,235,25,55,14
+    PUSHBUTTON      "CSV Export 2",IDC_CSVEXPORT_BUTTON2,292,25,60,14
+    PUSHBUTTON      "CSV Import 2",IDC_CSVIMPORT_BUTTON2,354,25,60,14
+    PUSHBUTTON      "Text Export",IDC_TEXTEXPORT_BUTTON,416,25,58,14
+    PUSHBUTTON      "All Text Export",IDC_TEXTEXPORT_BUTTON_ALL,476,25,70,14
+    PUSHBUTTON      "Text Import",IDC_TEXTIMPORT_BUTTON,548,25,58,14
+    GROUPBOX        "",IDC_STATIC_CONTROL,7,42,890,419
+END
+'@
+
+Set-DialogBlocks -Path (Join-Path $SourceRoot 'ItemEdit\ItemEdit.rc') -DialogId 'IDD_ITEMEDIT_DIALOG' -Blocks @($itemKorean, $itemEnglish)
+Set-DialogBlocks -Path (Join-Path $SourceRoot 'SkillEdit\SkillEdit.rc') -DialogId 'IDD_SKILLEDIT_DIALOG' -Blocks @($skillShell, $skillShell)
+Set-DialogBlocks -Path (Join-Path $SourceRoot 'MobNpcEdit\MobNpcEdit.rc') -DialogId 'IDD_MOBNPCEDIT_DIALOG' -Blocks @($mobShell, $mobShell)
+Set-DialogBlocks -Path (Join-Path $SourceRoot 'QuestEdit\QuestEdit.rc') -DialogId 'IDD_QUESTEDIT_DIALOG' -Blocks @($questShell, $questShell)
+Set-DialogBlocks -Path (Join-Path $SourceRoot 'NpcAction\NpcAction.rc') -DialogId 'IDD_NPCACTION_DIALOG' -Blocks @($npcActionShell, $npcActionShell, $npcActionShell)

@@ -1,0 +1,683 @@
+ tbbmalloc
+
+ Timestamp is 6ad44f47 (Sun Oct 18 11:47:03 2026)
+
+ Preferred load address is 10000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00006c53H .text$mn                CODE
+ 0002:00000000 000000a4H .idata$5                DATA
+ 0002:000000a4 00000008H .00cfg                  DATA
+ 0002:000000ac 00000004H .CRT$XCA                DATA
+ 0002:000000b0 00000004H .CRT$XCZ                DATA
+ 0002:000000b4 00000004H .CRT$XIA                DATA
+ 0002:000000b8 00000004H .CRT$XIZ                DATA
+ 0002:000000bc 00000004H .CRT$XPA                DATA
+ 0002:000000c0 00000004H .CRT$XPZ                DATA
+ 0002:000000c4 00000004H .CRT$XTA                DATA
+ 0002:000000c8 00000008H .CRT$XTZ                DATA
+ 0002:000000cc 00000000H .gfids$y                DATA
+ 0002:000000d0 000009f0H .rdata                  DATA
+ 0002:00000ac0 00000000H .rdata$CastGuardVftablesA DATA
+ 0002:00000ac0 00000000H .rdata$CastGuardVftablesC DATA
+ 0002:00000ac0 00000008H .rdata$sxdata           DATA
+ 0002:00000ac8 00000064H .rdata$voltmd           DATA
+ 0002:00000b2c 000002c0H .rdata$zzzdbg           DATA
+ 0002:00000dec 00000004H .rtc$IAA                DATA
+ 0002:00000df0 00000004H .rtc$IZZ                DATA
+ 0002:00000df4 00000004H .rtc$TAA                DATA
+ 0002:00000df8 00000008H .rtc$TZZ                DATA
+ 0002:00000e00 000000a0H .xdata$x                DATA
+ 0002:00000ea0 00000314H .edata                  DATA
+ 0002:000011b4 00000050H .idata$2                DATA
+ 0002:00001204 00000014H .idata$3                DATA
+ 0002:00001218 000000a4H .idata$4                DATA
+ 0002:000012bc 00000310H .idata$6                DATA
+ 0003:00000000 00000668H .data                   DATA
+ 0003:00000668 00009248H .bss                    DATA
+ 0004:00000000 000000a0H .rsrc$01                DATA
+ 0004:000000a0 000007d8H .rsrc$02                DATA
+
+  Address         Publics by Value              Rva+Base       Lib:Object
+
+ 0000:00000000       ___AbsoluteZero            00000000     <absolute>
+ 0000:00000000       ___arm64x_extra_rfe_table  00000000     <absolute>
+ 0000:00000000       ___arm64x_extra_rfe_table_size 00000000     <absolute>
+ 0000:00000000       ___arm64x_native_entrypoint 00000000     <absolute>
+ 0000:00000000       ___arm64x_redirection_metadata 00000000     <absolute>
+ 0000:00000000       ___arm64x_redirection_metadata_count 00000000     <absolute>
+ 0000:00000000       ___dynamic_value_reloc_table 00000000     <absolute>
+ 0000:00000000       ___enclave_config          00000000     <absolute>
+ 0000:00000000       ___guard_check_icall_a64n_fptr 00000000     <absolute>
+ 0000:00000000       ___guard_eh_cont_count     00000000     <absolute>
+ 0000:00000000       ___guard_eh_cont_table     00000000     <absolute>
+ 0000:00000000       ___guard_fids_count        00000000     <absolute>
+ 0000:00000000       ___guard_fids_table        00000000     <absolute>
+ 0000:00000000       ___guard_iat_count         00000000     <absolute>
+ 0000:00000000       ___guard_iat_table         00000000     <absolute>
+ 0000:00000000       ___guard_longjmp_count     00000000     <absolute>
+ 0000:00000000       ___guard_longjmp_table     00000000     <absolute>
+ 0000:00000000       ___hybrid_auxiliary_delayload_iat 00000000     <absolute>
+ 0000:00000000       ___hybrid_auxiliary_delayload_iat_copy 00000000     <absolute>
+ 0000:00000000       ___hybrid_auxiliary_iat    00000000     <absolute>
+ 0000:00000000       ___hybrid_auxiliary_iat_copy 00000000     <absolute>
+ 0000:00000000       ___hybrid_code_map         00000000     <absolute>
+ 0000:00000000       ___hybrid_code_map_count   00000000     <absolute>
+ 0000:00000000       ___hybrid_image_info_bitfield 00000000     <absolute>
+ 0000:00000000       ___x64_code_ranges_to_entry_points 00000000     <absolute>
+ 0000:00000000       ___x64_code_ranges_to_entry_points_count 00000000     <absolute>
+ 0000:00000002       ___safe_se_handler_count   00000002     <absolute>
+ 0000:00000100       ___guard_flags             00000100     <absolute>
+ 0000:00000000       ___ImageBase               10000000     <linker-defined>
+ 0001:00000000       ?__TBB_LockByte@@YAEAAE@Z  10001000 f i backend.obj
+ 0001:00000070       ?waitTillSignalled@ProcBlocks@internal@rml@@QAE_NH@Z 10001070 f i backend.obj
+ 0001:000000f0       ?getMinNonemptyBin@IndexedBins@Backend@internal@rml@@QBEHI@Z 100010f0 f i backend.obj
+ 0001:00000190       ?getBlock@IndexedBins@Backend@internal@rml@@QAEPAVFreeBlock@34@HPAVProcBlocks@34@I_N11PAH@Z 10001190 f   backend.obj
+ 0001:00000420       ?addBlock@IndexedBins@Backend@internal@rml@@QAEXHPAVFreeBlock@34@I@Z 10001420 f   backend.obj
+ 0001:000004d0       ?getFromBin@Backend@internal@rml@@AAEPAVFreeBlock@23@HHI_NPAH@Z 100014d0 f   backend.obj
+ 0001:00000620       ?getFromAlignedSpace@Backend@internal@rml@@AAEPAVFreeBlock@23@HHI_N0PAH@Z 10001620 f   backend.obj
+ 0001:00000730       ?genericGetBlock@Backend@internal@rml@@AAEPAXHI_N0@Z 10001730 f   backend.obj
+ 0001:00000be0       ?getLargeBlock@Backend@internal@rml@@QAEPAULargeMemoryBlock@23@I_N@Z 10001be0 f   backend.obj
+ 0001:00000e60       ?removeBlockFromBin@Backend@internal@rml@@AAEXPAVFreeBlock@23@@Z 10001e60 f   backend.obj
+ 0001:00000fa0       ?genericPutBlock@Backend@internal@rml@@AAEXPAVFreeBlock@23@I_N@Z 10001fa0 f   backend.obj
+ 0001:00001070       ?doCoalesc@Backend@internal@rml@@AAEPAVFreeBlock@23@PAV423@PAPAUMemRegion@23@@Z 10002070 f   backend.obj
+ 0001:000013c0       ?coalescAndPutList@Backend@internal@rml@@AAEXPAVFreeBlock@23@_N1@Z 100023c0 f   backend.obj
+ 0001:00001710       ?addNewRegion@Backend@internal@rml@@AAEII@Z 10002710 f   backend.obj
+ 0001:000018e0       ?newBackRef@BackRefIdx@internal@rml@@SA?AV123@_N@Z 100028e0 f   backref.obj
+ 0001:00001ac0       ___local_stdio_printf_options 10002ac0 f i frontend.obj
+ 0001:00001ad0       _fprintf                   10002ad0 f i frontend.obj
+ 0001:00001b00       ?reset@ExtMemoryPool@internal@rml@@QAEXXZ 10002b00 f i frontend.obj
+ 0001:00001c70       ?release16KBCaches@ExtMemoryPool@internal@rml@@QAE_NXZ 10002c70 f   frontend.obj
+ 0001:00001e20       ?getAllocationBin@MemoryPool@internal@rml@@QAEPAVBin@23@I@Z 10002e20 f   frontend.obj
+ 0001:00001fc0       ?getEmptyBlock@MemoryPool@internal@rml@@QAEPAVBlock@23@I@Z 10002fc0 f   frontend.obj
+ 0001:00002230       ?returnEmptyBlock@MemoryPool@internal@rml@@QAEXPAVBlock@23@_N@Z 10003230 f   frontend.obj
+ 0001:000023a0       ?freeOwnObject@Block@internal@rml@@QAEXPAVMemoryPool@23@PAUFreeObject@23@@Z 100033a0 f i frontend.obj
+ 0001:00002540       ?privatizePublicFreeList@Block@internal@rml@@QAEXXZ 10003540 f   frontend.obj
+ 0001:000025d0       ?initEmptyBlock@Block@internal@rml@@QAEXPAVBin@23@I@Z 100035d0 f   frontend.obj
+ 0001:00002780       ?get@OrphanedBlocks@internal@rml@@QAEPAVBlock@23@PAVBin@23@I@Z 10003780 f   frontend.obj
+ 0001:00002910       ?put@OrphanedBlocks@internal@rml@@QAEXPAVBin@23@PAVBlock@23@@Z 10003910 f   frontend.obj
+ 0001:00002a30       ?returnBlock@FreeBlockPool@internal@rml@@QAEXPAVBlock@23@@Z 10003a30 f   frontend.obj
+ 0001:00002bb0       ?releaseAllBlocks@FreeBlockPool@internal@rml@@QAE_NXZ 10003bb0 f   frontend.obj
+ 0001:00003810       ?pool_create@rml@@YAPAVMemoryPool@1@HPBUMemPoolPolicy@1@@Z 10004810 f   frontend.obj
+ 0001:00003990       ?pool_destroy@rml@@YA_NPAVMemoryPool@1@@Z 10004990 f   frontend.obj
+ 0001:00003b40       ?pool_reset@rml@@YA_NPAVMemoryPool@1@@Z 10004b40 f   frontend.obj
+ 0001:00003c50       ?pool_malloc@rml@@YAPAXPAVMemoryPool@1@I@Z 10004c50 f   frontend.obj
+ 0001:00003c60       ?pool_realloc@rml@@YAPAXPAVMemoryPool@1@PAXI@Z 10004c60 f   frontend.obj
+ 0001:00003d30       ?pool_free@rml@@YA_NPAVMemoryPool@1@PAX@Z 10004d30 f   frontend.obj
+ 0001:00003de0       _scalable_malloc           10004de0 f   frontend.obj
+ 0001:00003e30       _scalable_aligned_free     10004e30 f   frontend.obj
+ 0001:00003e30       _scalable_free             10004e30 f   frontend.obj
+ 0001:00003ee0       _safer_scalable_free       10004ee0 f   frontend.obj
+ 0001:00003ff0       _scalable_realloc          10004ff0 f   frontend.obj
+ 0001:00004100       _safer_scalable_realloc    10005100 f   frontend.obj
+ 0001:000042a0       _scalable_calloc           100052a0 f   frontend.obj
+ 0001:00004300       _scalable_posix_memalign   10005300 f   frontend.obj
+ 0001:00004340       _scalable_aligned_malloc   10005340 f   frontend.obj
+ 0001:00004390       _scalable_aligned_realloc  10005390 f   frontend.obj
+ 0001:000044b0       _safer_scalable_aligned_realloc 100054b0 f   frontend.obj
+ 0001:00004660       _scalable_msize            10005660 f   frontend.obj
+ 0001:00004700       _safer_scalable_msize      10005700 f   frontend.obj
+ 0001:00005780       ?releaseLastIfOld@CachedLargeBlocksL@internal@rml@@QAE_NPAUExtMemoryPool@23@I@Z 10006780 f   large_objects.obj
+ 0001:00005930       ?releaseAll@CachedLargeBlocksL@internal@rml@@QAE_NPAUExtMemoryPool@23@@Z 10006930 f   large_objects.obj
+ 0001:00005a90       ?mallocLargeObject@internal@rml@@YAPAXPAUExtMemoryPool@12@II_N@Z 10006a90 f   large_objects.obj
+ 0001:00005cb0       ?freeLargeObject@internal@rml@@YAXPAUExtMemoryPool@12@PAX@Z 10006cb0 f   large_objects.obj
+ 0001:00005ec0       _DllMain@12                10006ec0 f   tbbmalloc.obj
+ 0001:0000604d       __except_handler4          1000704d f   MSVCRT:chandler4gs.obj
+ 0001:000063c9       __DllMainCRTStartup@12     100073c9 f   MSVCRT:dll_dllmain.obj
+ 0001:000063ec       @__security_check_cookie@4 100073ec f   MSVCRT:secchk.obj
+ 0001:00006447       ___security_init_cookie    10007447 f   MSVCRT:gs_support.obj
+ 0001:00006492       ?__scrt_initialize_type_info@@YAXXZ 10007492 f   MSVCRT:tncleanup.obj
+ 0001:0000649e       ?__scrt_uninitialize_type_info@@YAXXZ 1000749e f   MSVCRT:tncleanup.obj
+ 0001:000064aa       ___local_stdio_scanf_options 100074aa f i MSVCRT:default_local_stdio_options.obj
+ 0001:000064b0       ___scrt_initialize_default_local_stdio_options 100074b0 f   MSVCRT:default_local_stdio_options.obj
+ 0001:0000650f       ___scrt_acquire_startup_lock 1000750f f   MSVCRT:utility.obj
+ 0001:00006541       ___scrt_dllmain_after_initialize_c 10007541 f   MSVCRT:utility.obj
+ 0001:0000656c       ___scrt_dllmain_before_initialize_c 1000756c f   MSVCRT:utility.obj
+ 0001:0000657a       ___scrt_dllmain_crt_thread_attach 1000757a f   MSVCRT:utility.obj
+ 0001:00006599       ___scrt_dllmain_crt_thread_detach 10007599 f   MSVCRT:utility.obj
+ 0001:000065a6       ___scrt_dllmain_exception_filter 100075a6 f   MSVCRT:utility.obj
+ 0001:000065da       ___scrt_dllmain_uninitialize_c 100075da f   MSVCRT:utility.obj
+ 0001:000065fd       ___scrt_dllmain_uninitialize_critical 100075fd f   MSVCRT:utility.obj
+ 0001:0000660a       ___scrt_initialize_crt     1000760a f   MSVCRT:utility.obj
+ 0001:00006643       ___scrt_initialize_onexit_tables 10007643 f   MSVCRT:utility.obj
+ 0001:000066ca       ___scrt_is_nonwritable_in_current_image 100076ca f   MSVCRT:utility.obj
+ 0001:00006761       ___scrt_release_startup_lock 10007761 f   MSVCRT:utility.obj
+ 0001:0000677e       ___scrt_uninitialize_crt   1000777e f   MSVCRT:utility.obj
+ 0001:000067a6       ___scrt_get_dyn_tls_init_callback 100077a6 f   MSVCRT:dyn_tls_init.obj
+ 0001:000067ac       ___scrt_fastfail           100077ac f   MSVCRT:utility_desktop.obj
+ 0001:000067b6       __RTC_Initialize           100077b6 f   MSVCRT:initsect.obj
+ 0001:000067e2       __RTC_Terminate            100077e2 f   MSVCRT:initsect.obj
+ 0001:00006810       __SEH_prolog4              10007810 f   MSVCRT:sehprolg4.obj
+ 0001:00006855       @_guard_check_icall_nop@4  10007855 f i MSVCRT:guard_support.obj
+ 0001:00006858       ___report_gsfailure        10007858 f   MSVCRT:gs_report.obj
+ 0001:0000685e       ___isa_available_init      1000785e f   MSVCRT:cpu_disp.obj
+ 0001:00006b78       __get_startup_argv_mode    10007b78 f   MSVCRT:argv_mode.obj
+ 0001:00006b7c       ___scrt_is_ucrt_dll_in_use 10007b7c f   MSVCRT:ucrt_detection.obj
+ 0001:00006b88       __except_handler4_common   10007b88 f   vcruntime:VCRUNTIME140.dll
+ 0001:00006b8e       ___std_type_info_destroy_list 10007b8e f   vcruntime:VCRUNTIME140.dll
+ 0001:00006b94       _memset                    10007b94 f   vcruntime:VCRUNTIME140.dll
+ 0001:00006b9a       __initterm                 10007b9a f   ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0001:00006ba0       __initterm_e               10007ba0 f   ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0001:00006ba6       __seh_filter_dll           10007ba6 f   ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0001:00006bac       __configure_narrow_argv    10007bac f   ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0001:00006bb2       __initialize_narrow_environment 10007bb2 f   ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0001:00006bb8       __initialize_onexit_table  10007bb8 f   ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0001:00006bbe       __execute_onexit_table     10007bbe f   ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0001:00006bc4       __cexit                    10007bc4 f   ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0001:00006bca       __filter_x86_sse2_floating_point_exception 10007bca f   MSVCRT:x86_exception_filter.obj
+ 0001:00006bca       __filter_x86_sse2_floating_point_exception_default 10007bca f   MSVCRT:x86_exception_filter.obj
+ 0001:00006c41       ___acrt_initialize         10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___acrt_thread_attach      10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___acrt_thread_detach      10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___acrt_uninitialize       10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___acrt_uninitialize_critical 10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___scrt_stub_for_acrt_initialize 10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___scrt_stub_for_acrt_thread_attach 10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___scrt_stub_for_acrt_thread_detach 10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___scrt_stub_for_acrt_uninitialize 10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___scrt_stub_for_acrt_uninitialize_critical 10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___vcrt_initialize         10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___vcrt_thread_attach      10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___vcrt_thread_detach      10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___vcrt_uninitialize       10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c41       ___vcrt_uninitialize_critical 10007c41 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c44       ___scrt_stub_for_is_c_termination_complete 10007c44 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c44       __is_c_termination_complete 10007c44 f   MSVCRT:ucrt_stubs.obj
+ 0001:00006c47       __except_handler3          10007c47 f   vcruntime:VCRUNTIME140.dll
+ 0001:00006c4d       _memcpy                    10007c4d f   vcruntime:VCRUNTIME140.dll
+ 0002:00000000       __imp__VirtualFree@12      10008000     kernel32:KERNEL32.dll
+ 0002:00000004       __imp__VirtualAlloc@16     10008004     kernel32:KERNEL32.dll
+ 0002:00000008       __imp__SwitchToThread@0    10008008     kernel32:KERNEL32.dll
+ 0002:0000000c       __imp__TlsSetValue@8       1000800c     kernel32:KERNEL32.dll
+ 0002:00000010       __imp__TlsAlloc@0          10008010     kernel32:KERNEL32.dll
+ 0002:00000014       __imp__TlsGetValue@4       10008014     kernel32:KERNEL32.dll
+ 0002:00000018       __imp__TlsFree@4           10008018     kernel32:KERNEL32.dll
+ 0002:0000001c       __imp__GetEnvironmentVariableA@12 1000801c     kernel32:KERNEL32.dll
+ 0002:00000020       __imp__GetCurrentThreadId@0 10008020     kernel32:KERNEL32.dll
+ 0002:00000024       __imp__lstrcmpA@8          10008024     kernel32:KERNEL32.dll
+ 0002:00000028       __imp__GetLastError@0      10008028     kernel32:KERNEL32.dll
+ 0002:0000002c       __imp__LoadLibraryA@4      1000802c     kernel32:KERNEL32.dll
+ 0002:00000030       __imp__GetProcAddress@8    10008030     kernel32:KERNEL32.dll
+ 0002:00000034       __imp__lstrcpynA@12        10008034     kernel32:KERNEL32.dll
+ 0002:00000038       __imp__SetErrorMode@4      10008038     kernel32:KERNEL32.dll
+ 0002:0000003c       __imp__QueryPerformanceCounter@4 1000803c     kernel32:KERNEL32.dll
+ 0002:00000040       __imp__GetCurrentProcessId@0 10008040     kernel32:KERNEL32.dll
+ 0002:00000044       __imp__GetSystemTimeAsFileTime@4 10008044     kernel32:KERNEL32.dll
+ 0002:00000048       __imp__InitializeSListHead@4 10008048     kernel32:KERNEL32.dll
+ 0002:0000004c       __imp__IsProcessorFeaturePresent@4 1000804c     kernel32:KERNEL32.dll
+ 0002:00000050       \177KERNEL32_NULL_THUNK_DATA 10008050     kernel32:KERNEL32.dll
+ 0002:00000054       __imp____std_type_info_destroy_list 10008054     vcruntime:VCRUNTIME140.dll
+ 0002:00000058       __imp__memcpy              10008058     vcruntime:VCRUNTIME140.dll
+ 0002:0000005c       __imp___except_handler4_common 1000805c     vcruntime:VCRUNTIME140.dll
+ 0002:00000060       __imp__memset              10008060     vcruntime:VCRUNTIME140.dll
+ 0002:00000064       __imp___except_handler3    10008064     vcruntime:VCRUNTIME140.dll
+ 0002:00000068       \177VCRUNTIME140_NULL_THUNK_DATA 10008068     vcruntime:VCRUNTIME140.dll
+ 0002:0000006c       __imp___initialize_narrow_environment 1000806c     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:00000070       __imp___initialize_onexit_table 10008070     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:00000074       __imp___configure_narrow_argv 10008074     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:00000078       __imp___cexit              10008078     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:0000007c       __imp___seh_filter_dll     1000807c     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:00000080       __imp___execute_onexit_table 10008080     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:00000084       __imp___initterm_e         10008084     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:00000088       __imp___initterm           10008088     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:0000008c       __imp___errno              1000808c     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:00000090       __imp__exit                10008090     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:00000094       \177api-ms-win-crt-runtime-l1-1-0_NULL_THUNK_DATA 10008094     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:00000098       __imp____stdio_common_vfprintf 10008098     ucrt:api-ms-win-crt-stdio-l1-1-0.dll
+ 0002:0000009c       __imp____acrt_iob_func     1000809c     ucrt:api-ms-win-crt-stdio-l1-1-0.dll
+ 0002:000000a0       \177api-ms-win-crt-stdio-l1-1-0_NULL_THUNK_DATA 100080a0     ucrt:api-ms-win-crt-stdio-l1-1-0.dll
+ 0002:000000a4       ___guard_check_icall_fptr  100080a4     MSVCRT:guard_support.obj
+ 0002:000000a8       ___castguard_check_failure_os_handled_fptr 100080a8     MSVCRT:guard_support.obj
+ 0002:000000ac       ___xc_a                    100080ac     MSVCRT:initializers.obj
+ 0002:000000b0       ___xc_z                    100080b0     MSVCRT:initializers.obj
+ 0002:000000b4       ___xi_a                    100080b4     MSVCRT:initializers.obj
+ 0002:000000b8       ___xi_z                    100080b8     MSVCRT:initializers.obj
+ 0002:000000bc       ___xp_a                    100080bc     MSVCRT:initializers.obj
+ 0002:000000c0       ___xp_z                    100080c0     MSVCRT:initializers.obj
+ 0002:000000c4       ___xt_a                    100080c4     MSVCRT:initializers.obj
+ 0002:000000c8       ___xt_z                    100080c8     MSVCRT:initializers.obj
+ 0002:000000d0       __pDefaultRawDllMain       100080d0     MSVCRT:dll_dllmain.obj
+ 0002:000000d0       __pRawDllMain              100080d0     MSVCRT:dll_dllmain.obj
+ 0002:000000d8       ??_C@_0EM@FEKCKKFG@The?5memory?5manager?5cannot?5acces@ 100080d8     frontend.obj
+ 0002:00000124       ?minLargeObjectSize@internal@rml@@3IB 10008124     frontend.obj
+ 0002:0000012c       ??_C@_0BB@GHDLJDEE@libittnotify?4dll@ 1000812c     itt_notify.obj
+ 0002:00000140       ??_C@_03NFKEKGGK@all@      10008140     itt_notify.obj
+ 0002:00000144       ??_C@_07MMBOFDEG@control@  10008144     itt_notify.obj
+ 0002:0000014c       ??_C@_06FJHNOCKE@thread@   1000814c     itt_notify.obj
+ 0002:00000154       ??_C@_04KJJCFCK@mark@      10008154     itt_notify.obj
+ 0002:0000015c       ??_C@_04JNABKDKF@sync@     1000815c     itt_notify.obj
+ 0002:00000164       ??_C@_05DEEMBJFM@fsync@    10008164     itt_notify.obj
+ 0002:0000016c       ??_C@_03IGHFHLNJ@jit@      1000816c     itt_notify.obj
+ 0002:00000170       ??_C@_05NCCFOPHA@model@    10008170     itt_notify.obj
+ 0002:00000178       ??_C@_07HDOCMLOI@counter@  10008178     itt_notify.obj
+ 0002:00000180       ??_C@_05MIJNFGED@frame@    10008180     itt_notify.obj
+ 0002:00000188       ??_C@_06LIGKBDMB@stitch@   10008188     itt_notify.obj
+ 0002:00000190       ??_C@_04PKENOLLO@heap@     10008190     itt_notify.obj
+ 0002:00000198       ??_C@_0BB@MEEBFJKA@KMP_FOR_TPROFILE@ 10008198     itt_notify.obj
+ 0002:000001ac       ??_C@_0P@PHKFPIJA@KMP_FOR_TCHECK@ 100081ac     itt_notify.obj
+ 0002:000001bc       ??_C@_0M@OBBFCECB@__itt_pause@ 100081bc     itt_notify.obj
+ 0002:000001c8       ??_C@_0N@PMDEDCGD@__itt_resume@ 100081c8     itt_notify.obj
+ 0002:000001d8       ??_C@_0BH@NLDAAGM@__itt_thread_set_nameA@ 100081d8     itt_notify.obj
+ 0002:000001f0       ??_C@_0BH@BBCLLFLL@__itt_thread_set_nameW@ 100081f0     itt_notify.obj
+ 0002:00000208       ??_C@_0BE@GBGGMKDN@__itt_thread_ignore@ 10008208     itt_notify.obj
+ 0002:0000021c       ??_C@_0BD@PFHNCEK@__itt_sync_createA@ 1000821c     itt_notify.obj
+ 0002:00000230       ??_C@_0BD@BDMPGHJN@__itt_sync_createW@ 10008230     itt_notify.obj
+ 0002:00000244       ??_C@_0BD@FKOJKJGJ@__itt_sync_renameA@ 10008244     itt_notify.obj
+ 0002:00000258       ??_C@_0BD@EGHBBMLO@__itt_sync_renameW@ 10008258     itt_notify.obj
+ 0002:0000026c       ??_C@_0BD@OFAHOGJG@__itt_sync_destroy@ 1000826c     itt_notify.obj
+ 0002:00000280       ??_C@_0BD@CPKFKJEO@__itt_sync_prepare@ 10008280     itt_notify.obj
+ 0002:00000294       ??_C@_0BC@MCENPEOO@__itt_sync_cancel@ 10008294     itt_notify.obj
+ 0002:000002a8       ??_C@_0BE@GIFMGCLF@__itt_sync_acquired@ 100082a8     itt_notify.obj
+ 0002:000002bc       ??_C@_0BF@DIEOIMOH@__itt_sync_releasing@ 100082bc     itt_notify.obj
+ 0002:000002d4       ??_C@_0BH@IDPLHABA@__itt_model_site_begin@ 100082d4     itt_notify.obj
+ 0002:000002ec       ??_C@_0BF@HJKONEDB@__itt_model_site_end@ 100082ec     itt_notify.obj
+ 0002:00000304       ??_C@_0BH@MIPMFKJM@__itt_model_task_begin@ 10008304     itt_notify.obj
+ 0002:0000031c       ??_C@_0BF@DBIHPNLD@__itt_model_task_end@ 1000831c     itt_notify.obj
+ 0002:00000334       ??_C@_0BJ@LAGBGFNL@__itt_model_lock_acquire@ 10008334     itt_notify.obj
+ 0002:00000350       ??_C@_0BJ@DKFLKCDG@__itt_model_lock_release@ 10008350     itt_notify.obj
+ 0002:0000036c       ??_C@_0BO@CMNEKAED@__itt_model_record_allocation@ 1000836c     itt_notify.obj
+ 0002:0000038c       ??_C@_0CA@BLKMEFKM@__itt_model_record_deallocation@ 1000838c     itt_notify.obj
+ 0002:000003ac       ??_C@_0BL@EMIILPPM@__itt_model_induction_uses@ 100083ac     itt_notify.obj
+ 0002:000003c8       ??_C@_0BL@JJCGLNKA@__itt_model_reduction_uses@ 100083c8     itt_notify.obj
+ 0002:000003e4       ??_C@_0BJ@ECNIEHOA@__itt_model_observe_uses@ 100083e4     itt_notify.obj
+ 0002:00000400       ??_C@_0BH@KLLGKJEK@__itt_model_clear_uses@ 10008400     itt_notify.obj
+ 0002:00000418       ??_C@_0BJ@MAMFFHFB@__itt_model_disable_push@ 10008418     itt_notify.obj
+ 0002:00000434       ??_C@_0BI@GMOGAHA@__itt_model_disable_pop@ 10008434     itt_notify.obj
+ 0002:0000044c       ??_C@_0BG@EMALNLPB@__itt_counter_createA@ 1000844c     itt_notify.obj
+ 0002:00000464       ??_C@_0BG@FAJDGOCG@__itt_counter_createW@ 10008464     itt_notify.obj
+ 0002:0000047c       ??_C@_0BG@KGFLOPCN@__itt_counter_destroy@ 1000847c     itt_notify.obj
+ 0002:00000494       ??_C@_0BC@JMKIDDKB@__itt_counter_inc@ 10008494     itt_notify.obj
+ 0002:000004a8       ??_C@_0BI@BNDIOJN@__itt_counter_inc_delta@ 100084a8     itt_notify.obj
+ 0002:000004c0       ??_C@_0BK@EPFIOCIO@__itt_stack_caller_create@ 100084c0     itt_notify.obj
+ 0002:000004dc       ??_C@_0BL@JHNLMFN@__itt_stack_caller_destroy@ 100084dc     itt_notify.obj
+ 0002:000004f8       ??_C@_0BJ@GAJNHHI@__itt_stack_callee_enter@ 100084f8     itt_notify.obj
+ 0002:00000514       ??_C@_0BJ@CKPCIJLD@__itt_stack_callee_leave@ 10008514     itt_notify.obj
+ 0002:00000530       ??_C@_0BE@BLJCOOCN@__itt_frame_createA@ 10008530     itt_notify.obj
+ 0002:00000544       ??_C@_0BE@HAKFLPK@__itt_frame_createW@ 10008544     itt_notify.obj
+ 0002:00000558       ??_C@_0BC@HCNKKGME@__itt_frame_begin@ 10008558     itt_notify.obj
+ 0002:0000056c       ??_C@_0BA@ECPMFCGG@__itt_frame_end@ 1000856c     itt_notify.obj
+ 0002:0000057c       ??_C@_0BE@PFMCBGMI@__itt_event_createA@ 1000857c     itt_notify.obj
+ 0002:00000590       ??_C@_0BE@OJFKKDBP@__itt_event_createW@ 10008590     itt_notify.obj
+ 0002:000005a4       ??_C@_0BC@CFNFCMCG@__itt_event_start@ 100085a4     itt_notify.obj
+ 0002:000005b8       ??_C@_0BA@IJAPHNDA@__itt_event_end@ 100085b8     itt_notify.obj
+ 0002:000005c8       ??_C@_0BM@JODLENCC@__itt_heap_function_createA@ 100085c8     itt_notify.obj
+ 0002:000005e4       ??_C@_0BM@ICKDPIPF@__itt_heap_function_createW@ 100085e4     itt_notify.obj
+ 0002:00000600       ??_C@_0BK@DMCMAEMK@__itt_heap_allocate_begin@ 10008600     itt_notify.obj
+ 0002:0000061c       ??_C@_0BI@BKGPODF@__itt_heap_allocate_end@ 1000861c     itt_notify.obj
+ 0002:00000634       ??_C@_0BG@NCFEDJCH@__itt_heap_free_begin@ 10008634     itt_notify.obj
+ 0002:0000064c       ??_C@_0BE@IBCGGMHF@__itt_heap_free_end@ 1000864c     itt_notify.obj
+ 0002:00000660       ??_C@_0BM@DNPPEBNN@__itt_heap_reallocate_begin@ 10008660     itt_notify.obj
+ 0002:0000067c       ??_C@_0BK@FIIKJCHI@__itt_heap_reallocate_end@ 1000867c     itt_notify.obj
+ 0002:00000698       ??_C@_0CB@KBHILEOD@__itt_heap_internal_access_begi@ 10008698     itt_notify.obj
+ 0002:000006bc       ??_C@_0BP@BFPCKPOF@__itt_heap_internal_access_end@ 100086bc     itt_notify.obj
+ 0002:000006dc       ??_C@_0BE@PKPGFCJA@__itt_thr_name_setA@ 100086dc     itt_notify.obj
+ 0002:000006f0       ??_C@_0BE@OGGOOHEH@__itt_thr_name_setW@ 100086f0     itt_notify.obj
+ 0002:00000704       ??_C@_0BB@NAOEIHEA@__itt_thr_ignore@ 10008704     itt_notify.obj
+ 0002:00000718       ??_C@_0BF@NPFOLKPO@__itt_sync_set_nameA@ 10008718     itt_notify.obj
+ 0002:00000730       ??_C@_0BF@MDMGAPCJ@__itt_sync_set_nameW@ 10008730     itt_notify.obj
+ 0002:00000748       ??_C@_0BI@CHABHBNF@__itt_notify_sync_nameA@ 10008748     itt_notify.obj
+ 0002:00000760       ??_C@_0BI@DLJJMEAC@__itt_notify_sync_nameW@ 10008760     itt_notify.obj
+ 0002:00000778       ??_C@_0BK@EPNEOEMG@__itt_notify_sync_prepare@ 10008778     itt_notify.obj
+ 0002:00000794       ??_C@_0BJ@DIOKJHB@__itt_notify_sync_cancel@ 10008794     itt_notify.obj
+ 0002:000007b0       ??_C@_0BL@ILFPBIOK@__itt_notify_sync_acquired@ 100087b0     itt_notify.obj
+ 0002:000007cc       ??_C@_0BM@MDHJMDPI@__itt_notify_sync_releasing@ 100087cc     itt_notify.obj
+ 0002:000007e8       ??_C@_0BC@FOINABEG@__itt_memory_read@ 100087e8     itt_notify.obj
+ 0002:000007fc       ??_C@_0BD@NMPEKHPI@__itt_memory_write@ 100087fc     itt_notify.obj
+ 0002:00000810       ??_C@_0BE@PDNEALBC@__itt_memory_update@ 10008810     itt_notify.obj
+ 0002:00000824       ??_C@_0BA@OOLJINGG@__itt_state_get@ 10008824     itt_notify.obj
+ 0002:00000834       ??_C@_0BA@DBMCENKO@__itt_state_set@ 10008834     itt_notify.obj
+ 0002:00000844       ??_C@_0BD@OMOHDNKK@__itt_obj_mode_set@ 10008844     itt_notify.obj
+ 0002:00000858       ??_C@_0BD@EBCLOJDM@__itt_thr_mode_set@ 10008858     itt_notify.obj
+ 0002:0000086c       ??_C@_0BD@PMJJPFNK@__itt_mark_createA@ 1000886c     itt_notify.obj
+ 0002:00000880       ??_C@_0BD@OAABEAAN@__itt_mark_createW@ 10008880     itt_notify.obj
+ 0002:00000894       ??_C@_0M@CAFHBOLD@__itt_markA@ 10008894     itt_notify.obj
+ 0002:000008a0       ??_C@_0M@DMMPKLGE@__itt_markW@ 100088a0     itt_notify.obj
+ 0002:000008ac       ??_C@_0P@CFDOAOOE@__itt_mark_off@ 100088ac     itt_notify.obj
+ 0002:000008bc       ??_C@_0BD@MBBPNJCH@__itt_mark_globalA@ 100088bc     itt_notify.obj
+ 0002:000008d0       ??_C@_0BD@NNIHGMPA@__itt_mark_globalW@ 100088d0     itt_notify.obj
+ 0002:000008e4       ??_C@_0BG@CDJIJGAC@__itt_mark_global_off@ 100088e4     itt_notify.obj
+ 0002:000008fc       ??_C@_0BC@LLDNPJMG@__itt_api_version@ 100088fc     itt_notify.obj
+ 0002:00000910       ??_C@_0BF@GACDPIDA@INTEL_LIBITTNOTIFY32@ 10008910     itt_notify.obj
+ 0002:00000928       ??_C@_0BH@BCIELMCH@INTEL_ITTNOTIFY_GROUPS@ 10008928     itt_notify.obj
+ 0002:00000940       ??_C@_03IJOFBOLG@?0?$DL?5@ 10008940     itt_notify.obj
+ 0002:00000944       ??_C@_0O@FOJJPCPH@tbbmalloc?4dll@ 10008944     tbbmalloc.obj
+ 0002:00000954       __real@463e8000            10008954     frontend.obj
+ 0002:00000960       __xmm@41f00000000000000000000000000000 10008960     frontend.obj
+ 0002:00000970       __load_config_used         10008970     MSVCRT:loadcfg.obj
+ 0002:00000ac0       ___safe_se_handler_table   10008ac0     <linker-defined>
+ 0002:00000ac8       ___volatile_metadata       10008ac8     <linker-defined>
+ 0002:00000dec       ___rtc_iaa                 10008dec     MSVCRT:initsect.obj
+ 0002:00000df0       ___rtc_izz                 10008df0     MSVCRT:initsect.obj
+ 0002:00000df4       ___rtc_taa                 10008df4     MSVCRT:initsect.obj
+ 0002:00000df8       ___rtc_tzz                 10008df8     MSVCRT:initsect.obj
+ 0002:000011b4       __IMPORT_DESCRIPTOR_KERNEL32 100091b4     kernel32:KERNEL32.dll
+ 0002:000011c8       __IMPORT_DESCRIPTOR_VCRUNTIME140 100091c8     vcruntime:VCRUNTIME140.dll
+ 0002:000011dc       __IMPORT_DESCRIPTOR_api-ms-win-crt-runtime-l1-1-0 100091dc     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:000011f0       __IMPORT_DESCRIPTOR_api-ms-win-crt-stdio-l1-1-0 100091f0     ucrt:api-ms-win-crt-stdio-l1-1-0.dll
+ 0002:00001204       __NULL_IMPORT_DESCRIPTOR   10009204     kernel32:KERNEL32.dll
+ 0003:00000000       ___security_cookie         1000a000     MSVCRT:gs_cookie.obj
+ 0003:00000040       ___security_cookie_complement 1000a040     MSVCRT:gs_cookie.obj
+ 0003:00000044       ___scrt_native_dllmain_reason 1000a044     MSVCRT:utility.obj
+ 0003:00000050       ___isa_enabled             1000a050     MSVCRT:cpu_disp.obj
+ 0003:00000058       ___isa_inverted            1000a058     MSVCRT:cpu_disp.obj
+ 0003:00000060       ___scrt_ucrt_dll_is_in_use 1000a060     MSVCRT:ucrt_stubs.obj
+ 0003:00000068       ___itt_notify_sync_prepare_ptr_ 1000a068     itt_notify.obj
+ 0003:0000006c       ___itt_notify_sync_releasing_ptr_ 1000a06c     itt_notify.obj
+ 0003:00000070       ___itt_notify_sync_acquired_ptr_ 1000a070     itt_notify.obj
+ 0003:00000074       ___itt_event_createA_ptr_  1000a074     itt_notify.obj
+ 0003:00000078       ___itt_heap_reallocate_end_ptr_ 1000a078     itt_notify.obj
+ 0003:0000007c       ___itt_thread_set_nameW_ptr_ 1000a07c     itt_notify.obj
+ 0003:00000080       ___itt_mark_globalA_ptr_   1000a080     itt_notify.obj
+ 0003:00000084       ___itt_heap_allocate_end_ptr_ 1000a084     itt_notify.obj
+ 0003:00000088       ___itt_heap_reallocate_begin_ptr_ 1000a088     itt_notify.obj
+ 0003:0000008c       ___itt_markA_ptr_          1000a08c     itt_notify.obj
+ 0003:00000090       ___itt_obj_mode_set_ptr_   1000a090     itt_notify.obj
+ 0003:00000094       ___itt_sync_createW_ptr_   1000a094     itt_notify.obj
+ 0003:00000098       ___itt_pause_ptr_          1000a098     itt_notify.obj
+ 0003:0000009c       ___itt_frame_createW_ptr_  1000a09c     itt_notify.obj
+ 0003:000000a0       ___itt_model_site_end_ptr_ 1000a0a0     itt_notify.obj
+ 0003:000000a4       ___itt_heap_free_begin_ptr_ 1000a0a4     itt_notify.obj
+ 0003:000000a8       ___itt_state_get_ptr_      1000a0a8     itt_notify.obj
+ 0003:000000ac       ___itt_stack_callee_enter_ptr_ 1000a0ac     itt_notify.obj
+ 0003:000000b0       ___itt_sync_prepare_ptr_   1000a0b0     itt_notify.obj
+ 0003:000000b4       ___itt_memory_update_ptr_  1000a0b4     itt_notify.obj
+ 0003:000000b8       ___itt_heap_internal_access_end_ptr_ 1000a0b8     itt_notify.obj
+ 0003:000000bc       ___itt_model_lock_release_ptr_ 1000a0bc     itt_notify.obj
+ 0003:000000c0       ___itt_mark_createW_ptr_   1000a0c0     itt_notify.obj
+ 0003:000000c4       ___itt_heap_internal_access_begin_ptr_ 1000a0c4     itt_notify.obj
+ 0003:000000c8       ___itt_model_record_deallocation_ptr_ 1000a0c8     itt_notify.obj
+ 0003:000000cc       ___itt_sync_acquired_ptr_  1000a0cc     itt_notify.obj
+ 0003:000000d0       ___itt_model_induction_uses_ptr_ 1000a0d0     itt_notify.obj
+ 0003:000000d4       ___itt_counter_inc_ptr_    1000a0d4     itt_notify.obj
+ 0003:000000d8       ___itt_model_task_end_ptr_ 1000a0d8     itt_notify.obj
+ 0003:000000dc       ___itt_event_start_ptr_    1000a0dc     itt_notify.obj
+ 0003:000000e0       ___itt_frame_begin_ptr_    1000a0e0     itt_notify.obj
+ 0003:000000e4       ___itt_model_lock_acquire_ptr_ 1000a0e4     itt_notify.obj
+ 0003:000000e8       ___itt_thread_ignore_ptr_  1000a0e8     itt_notify.obj
+ 0003:000000ec       ___itt_stack_caller_destroy_ptr_ 1000a0ec     itt_notify.obj
+ 0003:000000f0       ___itt_notify_sync_cancel_ptr_ 1000a0f0     itt_notify.obj
+ 0003:000000f4       ___itt_sync_cancel_ptr_    1000a0f4     itt_notify.obj
+ 0003:000000f8       ___itt_model_reduction_uses_ptr_ 1000a0f8     itt_notify.obj
+ 0003:000000fc       ___itt_api_version_ptr_    1000a0fc     itt_notify.obj
+ 0003:00000100       ___itt_model_task_begin_ptr_ 1000a100     itt_notify.obj
+ 0003:00000104       ___itt_notify_sync_nameA_ptr_ 1000a104     itt_notify.obj
+ 0003:00000108       ___itt_sync_set_nameW_ptr_ 1000a108     itt_notify.obj
+ 0003:0000010c       ___itt_thr_ignore_ptr_     1000a10c     itt_notify.obj
+ 0003:00000110       ___itt_model_disable_pop_ptr_ 1000a110     itt_notify.obj
+ 0003:00000114       ___itt_mark_globalW_ptr_   1000a114     itt_notify.obj
+ 0003:00000118       ___itt_fsync_prepare_ptr_  1000a118     itt_notify.obj
+ 0003:0000011c       ___itt_memory_write_ptr_   1000a11c     itt_notify.obj
+ 0003:00000120       ___itt_memory_read_ptr_    1000a120     itt_notify.obj
+ 0003:00000124       ___itt_stack_callee_leave_ptr_ 1000a124     itt_notify.obj
+ 0003:00000128       ___itt_model_observe_uses_ptr_ 1000a128     itt_notify.obj
+ 0003:0000012c       ___itt_sync_destroy_ptr_   1000a12c     itt_notify.obj
+ 0003:00000130       ___itt_sync_set_nameA_ptr_ 1000a130     itt_notify.obj
+ 0003:00000134       ___itt_counter_inc_delta_ptr_ 1000a134     itt_notify.obj
+ 0003:00000138       ___itt_thr_name_setA_ptr_  1000a138     itt_notify.obj
+ 0003:0000013c       ___itt_frame_createA_ptr_  1000a13c     itt_notify.obj
+ 0003:00000140       ___itt_mark_off_ptr_       1000a140     itt_notify.obj
+ 0003:00000144       ___itt_heap_function_createW_ptr_ 1000a144     itt_notify.obj
+ 0003:00000148       ___itt_counter_createW_ptr_ 1000a148     itt_notify.obj
+ 0003:0000014c       ___itt_notify_sync_nameW_ptr_ 1000a14c     itt_notify.obj
+ 0003:00000150       ___itt_fsync_cancel_ptr_   1000a150     itt_notify.obj
+ 0003:00000154       ___itt_counter_createA_ptr_ 1000a154     itt_notify.obj
+ 0003:00000158       ___itt_model_clear_uses_ptr_ 1000a158     itt_notify.obj
+ 0003:0000015c       ___itt_thread_set_nameA_ptr_ 1000a15c     itt_notify.obj
+ 0003:00000160       ___itt_model_record_allocation_ptr_ 1000a160     itt_notify.obj
+ 0003:00000164       ___itt_markW_ptr_          1000a164     itt_notify.obj
+ 0003:00000168       ___itt_thr_mode_set_ptr_   1000a168     itt_notify.obj
+ 0003:0000016c       ___itt_sync_releasing_ptr_ 1000a16c     itt_notify.obj
+ 0003:00000170       ___itt_sync_renameA_ptr_   1000a170     itt_notify.obj
+ 0003:00000174       ___itt_heap_free_end_ptr_  1000a174     itt_notify.obj
+ 0003:00000178       ___itt_event_end_ptr_      1000a178     itt_notify.obj
+ 0003:0000017c       ___itt_event_createW_ptr_  1000a17c     itt_notify.obj
+ 0003:00000180       ___itt_sync_renameW_ptr_   1000a180     itt_notify.obj
+ 0003:00000184       ___itt_fsync_acquired_ptr_ 1000a184     itt_notify.obj
+ 0003:00000188       ___itt_heap_function_createA_ptr_ 1000a188     itt_notify.obj
+ 0003:0000018c       ___itt_thr_name_setW_ptr_  1000a18c     itt_notify.obj
+ 0003:00000190       ___itt_mark_global_off_ptr_ 1000a190     itt_notify.obj
+ 0003:00000194       ___itt_frame_end_ptr_      1000a194     itt_notify.obj
+ 0003:00000198       ___itt_counter_destroy_ptr_ 1000a198     itt_notify.obj
+ 0003:0000019c       ___itt_mark_createA_ptr_   1000a19c     itt_notify.obj
+ 0003:000001a0       ___itt_state_set_ptr_      1000a1a0     itt_notify.obj
+ 0003:000001a4       ___itt_model_site_begin_ptr_ 1000a1a4     itt_notify.obj
+ 0003:000001a8       ___itt_sync_createA_ptr_   1000a1a8     itt_notify.obj
+ 0003:000001ac       ___itt_stack_caller_create_ptr_ 1000a1ac     itt_notify.obj
+ 0003:000001b0       ___itt_fsync_releasing_ptr_ 1000a1b0     itt_notify.obj
+ 0003:000001b4       ___itt_model_disable_push_ptr_ 1000a1b4     itt_notify.obj
+ 0003:000001b8       ___itt_resume_ptr_         1000a1b8     itt_notify.obj
+ 0003:000001bc       ___itt_heap_allocate_begin_ptr_ 1000a1bc     itt_notify.obj
+ 0003:00000664       __fltused                  1000a664     MSVCRT:fltused.obj
+ 0003:00000670       ?__type_info_root_node@@3U__type_info_node@@A 1000a670     MSVCRT:tncleanup.obj
+ 0003:00000678       ?_OptionsStorage@?1??__local_stdio_scanf_options@@9@4_KA 1000a678     MSVCRT:default_local_stdio_options.obj
+ 0003:00000680       ___scrt_current_native_startup_state 1000a680     MSVCRT:utility.obj
+ 0003:00000684       ___scrt_native_startup_lock 1000a684     MSVCRT:utility.obj
+ 0003:000006a4       ___scrt_debugger_hook_flag 1000a6a4     MSVCRT:utility_desktop.obj
+ 0003:000006a8       ___isa_available           1000a6a8     MSVCRT:cpu_disp.obj
+ 0003:000006ac       ___favor                   1000a6ac     MSVCRT:cpu_disp.obj
+ 0003:000006b0       ___avx10_version           1000a6b0     MSVCRT:cpu_disp.obj
+ 0003:000006b8       ?Tid_key@ThreadId@internal@rml@@0KA 1000a6b8     frontend.obj
+ 0003:000006bc       ?ThreadIdCount@ThreadId@internal@rml@@0HA 1000a6bc     frontend.obj
+ 0003:00008891       ?memPoolListLock@MemoryPool@internal@rml@@0VMallocMutex@@A 10012891     frontend.obj
+ 0003:000088a8       ?_OptionsStorage@?1??__local_stdio_printf_options@@9@4_KA 100128a8     frontend.obj
+ 0003:000098ac       ___dyn_tls_init_callback   100138ac     <common>
+
+ entry point at        0001:000063c9
+
+ Static symbols
+
+ 0000:fffea000       .debug$S                   10000000     tbbmalloc.exp
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-heap-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-heap-l1-1-0.dll
+ 0002:ffff8000       .idata$6                   10000000     ucrt:api-ms-win-crt-heap-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-stdio-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-stdio-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-stdio-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     ucrt:api-ms-win-crt-stdio-l1-1-0.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     kernel32:KERNEL32.dll
+ 0000:fffea000       .debug$S                   10000000     vcruntime:VCRUNTIME140.dll
+ 0000:fffea000       .debug$S                   10000000     vcruntime:VCRUNTIME140.dll
+ 0000:fffea000       .debug$S                   10000000     vcruntime:VCRUNTIME140.dll
+ 0000:fffea000       .debug$S                   10000000     vcruntime:VCRUNTIME140.dll
+ 0000:fffea000       .debug$S                   10000000     vcruntime:VCRUNTIME140.dll
+ 0000:fffea000       .debug$S                   10000000     vcruntime:VCRUNTIME140.dll
+ 0000:fffea000       .debug$S                   10000000     vcruntime:VCRUNTIME140.dll
+ 0001:00002d00       ?initMemoryManager@internal@rml@@YAXXZ 10003d00 f   frontend.obj
+ 0001:00002e80       ?doInitialization@internal@rml@@YAXXZ 10003e80 f   frontend.obj
+ 0001:00002ef0       ?allocateAligned@internal@rml@@YAPAXPAVMemoryPool@12@II@Z 10003ef0 f   frontend.obj
+ 0001:00003000       ?reallocAligned@internal@rml@@YAPAXPAVMemoryPool@12@PAXII@Z 10004000 f   frontend.obj
+ 0001:000031f0       ?safer_dereference@internal@rml@@YA?AVBackRefIdx@12@PBV312@@Z 100041f0 f   frontend.obj
+ 0001:00003280       ?isRecognized@internal@rml@@YA_NPAX@Z 10004280 f   frontend.obj
+ 0001:00003360       ?freeSmallObject@internal@rml@@YAXPAVMemoryPool@12@PAX@Z 10004360 f   frontend.obj
+ 0001:00003480       ?internalPoolMalloc@internal@rml@@YAPAXPAVMemoryPool@2@I@Z 10004480 f   frontend.obj
+ 0001:000047c0       ?__itt_pause_init@@YAXXZ   100057c0 f   itt_notify.obj
+ 0001:000047e0       ?__itt_resume_init@@YAXXZ  100057e0 f   itt_notify.obj
+ 0001:00004800       ?__itt_thread_set_nameA_init@@YAXPBD@Z 10005800 f   itt_notify.obj
+ 0001:00004820       ?__itt_thread_set_nameW_init@@YAXPB_W@Z 10005820 f   itt_notify.obj
+ 0001:00004840       ?__itt_thread_ignore_init@@YAXXZ 10005840 f   itt_notify.obj
+ 0001:00004860       ?__itt_sync_createA_init@@YAXPAXPBD1H@Z 10005860 f   itt_notify.obj
+ 0001:00004880       ?__itt_sync_createW_init@@YAXPAXPB_W1H@Z 10005880 f   itt_notify.obj
+ 0001:000048a0       ?__itt_sync_renameA_init@@YAXPAXPBD@Z 100058a0 f   itt_notify.obj
+ 0001:000048c0       ?__itt_sync_renameW_init@@YAXPAXPB_W@Z 100058c0 f   itt_notify.obj
+ 0001:000048e0       ?__itt_sync_destroy_init@@YAXPAX@Z 100058e0 f   itt_notify.obj
+ 0001:00004900       ?__itt_sync_prepare_init@@YAXPAX@Z 10005900 f   itt_notify.obj
+ 0001:00004920       ?__itt_sync_cancel_init@@YAXPAX@Z 10005920 f   itt_notify.obj
+ 0001:00004940       ?__itt_sync_acquired_init@@YAXPAX@Z 10005940 f   itt_notify.obj
+ 0001:00004960       ?__itt_sync_releasing_init@@YAXPAX@Z 10005960 f   itt_notify.obj
+ 0001:00004980       ?__itt_fsync_prepare_init@@YAXPAX@Z 10005980 f   itt_notify.obj
+ 0001:000049a0       ?__itt_fsync_cancel_init@@YAXPAX@Z 100059a0 f   itt_notify.obj
+ 0001:000049c0       ?__itt_fsync_acquired_init@@YAXPAX@Z 100059c0 f   itt_notify.obj
+ 0001:000049e0       ?__itt_fsync_releasing_init@@YAXPAX@Z 100059e0 f   itt_notify.obj
+ 0001:00004a00       ?__itt_model_site_begin_init@@YAXPAPAX0PBD@Z 10005a00 f   itt_notify.obj
+ 0001:00004a20       ?__itt_model_site_end_init@@YAXPAPAX0@Z 10005a20 f   itt_notify.obj
+ 0001:00004a40       ?__itt_model_task_begin_init@@YAXPAPAX0PBD@Z 10005a40 f   itt_notify.obj
+ 0001:00004a60       ?__itt_model_task_end_init@@YAXPAPAX0@Z 10005a60 f   itt_notify.obj
+ 0001:00004a80       ?__itt_model_lock_acquire_init@@YAXPAX@Z 10005a80 f   itt_notify.obj
+ 0001:00004aa0       ?__itt_model_lock_release_init@@YAXPAX@Z 10005aa0 f   itt_notify.obj
+ 0001:00004ac0       ?__itt_model_record_allocation_init@@YAXPAXI@Z 10005ac0 f   itt_notify.obj
+ 0001:00004ae0       ?__itt_model_record_deallocation_init@@YAXPAX@Z 10005ae0 f   itt_notify.obj
+ 0001:00004b00       ?__itt_model_induction_uses_init@@YAXPAXI@Z 10005b00 f   itt_notify.obj
+ 0001:00004b20       ?__itt_model_reduction_uses_init@@YAXPAXI@Z 10005b20 f   itt_notify.obj
+ 0001:00004b40       ?__itt_model_observe_uses_init@@YAXPAXI@Z 10005b40 f   itt_notify.obj
+ 0001:00004b60       ?__itt_model_clear_uses_init@@YAXPAX@Z 10005b60 f   itt_notify.obj
+ 0001:00004b80       ?__itt_model_disable_push_init@@YAXW4__itt_model_disable@@@Z 10005b80 f   itt_notify.obj
+ 0001:00004ba0       ?__itt_model_disable_pop_init@@YAXXZ 10005ba0 f   itt_notify.obj
+ 0001:00004bc0       ?__itt_counter_createA_init@@YAPAU___itt_counter@@PBD0@Z 10005bc0 f   itt_notify.obj
+ 0001:00004be0       ?__itt_counter_createW_init@@YAPAU___itt_counter@@PB_W0@Z 10005be0 f   itt_notify.obj
+ 0001:00004c00       ?__itt_counter_destroy_init@@YAXPAU___itt_counter@@@Z 10005c00 f   itt_notify.obj
+ 0001:00004c20       ?__itt_counter_inc_init@@YAXPAU___itt_counter@@@Z 10005c20 f   itt_notify.obj
+ 0001:00004c40       ?__itt_counter_inc_delta_init@@YAXPAU___itt_counter@@_K@Z 10005c40 f   itt_notify.obj
+ 0001:00004c70       ?__itt_stack_caller_create_init@@YAPAU___itt_caller@@XZ 10005c70 f   itt_notify.obj
+ 0001:00004c90       ?__itt_stack_caller_destroy_init@@YAXPAU___itt_caller@@@Z 10005c90 f   itt_notify.obj
+ 0001:00004cb0       ?__itt_stack_callee_enter_init@@YAXPAU___itt_caller@@@Z 10005cb0 f   itt_notify.obj
+ 0001:00004cd0       ?__itt_stack_callee_leave_init@@YAXPAU___itt_caller@@@Z 10005cd0 f   itt_notify.obj
+ 0001:00004cf0       ?__itt_frame_createA_init@@YAPAU__itt_frame_t@@PBD@Z 10005cf0 f   itt_notify.obj
+ 0001:00004d10       ?__itt_frame_createW_init@@YAPAU__itt_frame_t@@PB_W@Z 10005d10 f   itt_notify.obj
+ 0001:00004d30       ?__itt_frame_begin_init@@YAXPAU__itt_frame_t@@@Z 10005d30 f   itt_notify.obj
+ 0001:00004d50       ?__itt_frame_end_init@@YAXPAU__itt_frame_t@@@Z 10005d50 f   itt_notify.obj
+ 0001:00004d70       ?__itt_event_createA_init@@YAHPBDH@Z 10005d70 f   itt_notify.obj
+ 0001:00004d90       ?__itt_event_createW_init@@YAHPB_WH@Z 10005d90 f   itt_notify.obj
+ 0001:00004db0       ?__itt_event_start_init@@YAHH@Z 10005db0 f   itt_notify.obj
+ 0001:00004dd0       ?__itt_event_end_init@@YAHH@Z 10005dd0 f   itt_notify.obj
+ 0001:00004df0       ?__itt_heap_function_createA_init@@YAPAXPBD0@Z 10005df0 f   itt_notify.obj
+ 0001:00004e10       ?__itt_heap_function_createW_init@@YAPAXPB_W0@Z 10005e10 f   itt_notify.obj
+ 0001:00004e30       ?__itt_heap_allocate_begin_init@@YAXPAXIH@Z 10005e30 f   itt_notify.obj
+ 0001:00004e50       ?__itt_heap_allocate_end_init@@YAXPAX0IH@Z 10005e50 f   itt_notify.obj
+ 0001:00004e70       ?__itt_heap_free_begin_init@@YAXPAX0@Z 10005e70 f   itt_notify.obj
+ 0001:00004e90       ?__itt_heap_free_end_init@@YAXPAX0@Z 10005e90 f   itt_notify.obj
+ 0001:00004eb0       ?__itt_heap_reallocate_begin_init@@YAXPAX0IH@Z 10005eb0 f   itt_notify.obj
+ 0001:00004ed0       ?__itt_heap_reallocate_end_init@@YAXPAX00IH@Z 10005ed0 f   itt_notify.obj
+ 0001:00004ef0       ?__itt_heap_internal_access_begin_init@@YAXXZ 10005ef0 f   itt_notify.obj
+ 0001:00004f10       ?__itt_heap_internal_access_end_init@@YAXXZ 10005f10 f   itt_notify.obj
+ 0001:00004f30       ?__itt_thr_name_setA_init@@YAHPBDH@Z 10005f30 f   itt_notify.obj
+ 0001:00004f50       ?__itt_thr_name_setW_init@@YAHPB_WH@Z 10005f50 f   itt_notify.obj
+ 0001:00004f70       ?__itt_thr_ignore_init@@YAXXZ 10005f70 f   itt_notify.obj
+ 0001:00004f90       ?__itt_sync_set_nameA_init@@YAXPAXPBD1H@Z 10005f90 f   itt_notify.obj
+ 0001:00004fb0       ?__itt_sync_set_nameW_init@@YAXPAXPB_W1H@Z 10005fb0 f   itt_notify.obj
+ 0001:00004fd0       ?__itt_notify_sync_nameA_init@@YAHPAXPBDH1HH@Z 10005fd0 f   itt_notify.obj
+ 0001:00004ff0       ?__itt_notify_sync_nameW_init@@YAHPAXPB_WH1HH@Z 10005ff0 f   itt_notify.obj
+ 0001:00005010       ?__itt_notify_sync_prepare_init@@YAXPAX@Z 10006010 f   itt_notify.obj
+ 0001:00005030       ?__itt_notify_sync_cancel_init@@YAXPAX@Z 10006030 f   itt_notify.obj
+ 0001:00005050       ?__itt_notify_sync_acquired_init@@YAXPAX@Z 10006050 f   itt_notify.obj
+ 0001:00005070       ?__itt_notify_sync_releasing_init@@YAXPAX@Z 10006070 f   itt_notify.obj
+ 0001:00005090       ?__itt_memory_read_init@@YAXPAXI@Z 10006090 f   itt_notify.obj
+ 0001:000050b0       ?__itt_memory_write_init@@YAXPAXI@Z 100060b0 f   itt_notify.obj
+ 0001:000050d0       ?__itt_memory_update_init@@YAXPAXI@Z 100060d0 f   itt_notify.obj
+ 0001:000050f0       ?__itt_state_get_init@@YAHXZ 100060f0 f   itt_notify.obj
+ 0001:00005110       ?__itt_state_set_init@@YAHH@Z 10006110 f   itt_notify.obj
+ 0001:00005130       ?__itt_obj_mode_set_init@@YA?AW4__itt_obj_state@@W4__itt_obj_prop@@W41@@Z 10006130 f   itt_notify.obj
+ 0001:00005150       ?__itt_thr_mode_set_init@@YA?AW4__itt_thr_state@@W4__itt_thr_prop@@W41@@Z 10006150 f   itt_notify.obj
+ 0001:00005170       ?__itt_mark_createA_init@@YAHPBD@Z 10006170 f   itt_notify.obj
+ 0001:00005190       ?__itt_mark_createW_init@@YAHPB_W@Z 10006190 f   itt_notify.obj
+ 0001:000051b0       ?__itt_markA_init@@YAHHPBD@Z 100061b0 f   itt_notify.obj
+ 0001:000051d0       ?__itt_markW_init@@YAHHPB_W@Z 100061d0 f   itt_notify.obj
+ 0001:000051f0       ?__itt_mark_off_init@@YAHH@Z 100061f0 f   itt_notify.obj
+ 0001:00005210       ?__itt_mark_globalA_init@@YAHHPBD@Z 10006210 f   itt_notify.obj
+ 0001:00005230       ?__itt_mark_globalW_init@@YAHHPB_W@Z 10006230 f   itt_notify.obj
+ 0001:00005250       ?__itt_mark_global_off_init@@YAHH@Z 10006250 f   itt_notify.obj
+ 0001:00005270       ?__itt_api_version_init@@YAPBDXZ 10006270 f   itt_notify.obj
+ 0001:00005290       ?__itt_report_error@@YAXW4__itt_error_code@@ZZ 10006290 f   itt_notify.obj
+ 0001:000052b0       ?__itt_get_groups@@YA?AW4__itt_group_id_@@XZ 100062b0 f   itt_notify.obj
+ 0001:00005530       ?__itt_init_ittlib@@YAHPBDW4__itt_group_id_@@@Z 10006530 f   itt_notify.obj
+ 0001:0000607c       ?dllmain_crt_dispatch@@YGHQAUHINSTANCE__@@KQAX@Z 1000707c f   MSVCRT:dll_dllmain.obj
+ 0001:000060cf       ?dllmain_crt_process_attach@@YAHQAUHINSTANCE__@@QAX@Z 100070cf f   MSVCRT:dll_dllmain.obj
+ 0001:000061d9       ?dllmain_crt_process_detach@@YAH_N@Z 100071d9 f   MSVCRT:dll_dllmain.obj
+ 0001:00006290       ?dllmain_dispatch@@YAHQAUHINSTANCE__@@KQAX@Z 10007290 f   MSVCRT:dll_dllmain.obj
+ 0001:0000639e       ?dllmain_raw@@YGHQAUHINSTANCE__@@KQAX@Z 1000739e f   MSVCRT:dll_dllmain.obj
+ 0001:000063fa       ___get_entropy             100073fa f   MSVCRT:gs_support.obj
+ 0001:000064cd       ?find_pe_section@@YAPAU_IMAGE_SECTION_HEADER@@QAEI@Z 100074cd f   MSVCRT:utility.obj
+ 0001:00006810       $$000000                   10007810     MSVCRT:sehprolg4.obj
+ 0002:00000128       ?ittnotify_lib_name@@3PBDB 10008128     itt_notify.obj
+ 0002:00000e00       __sehtable$?safer_dereference@internal@rml@@YA?AVBackRefIdx@12@PBV312@@Z 10008e00     frontend.obj
+ 0002:00000e10       __sehtable$?dllmain_crt_process_attach@@YAHQAUHINSTANCE__@@QAX@Z 10008e10     MSVCRT:dll_dllmain.obj
+ 0002:00000e30       __sehtable$?dllmain_crt_process_detach@@YAH_N@Z 10008e30     MSVCRT:dll_dllmain.obj
+ 0002:00000e58       __sehtable$?dllmain_dispatch@@YAHQAUHINSTANCE__@@KQAX@Z 10008e58     MSVCRT:dll_dllmain.obj
+ 0002:00000e78       __sehtable$___scrt_is_nonwritable_in_current_image 10008e78     MSVCRT:utility.obj
+ 0002:00000ea0       .edata                     10008ea0     tbbmalloc.exp
+ 0002:00000ec8       rgpv                       10008ec8     tbbmalloc.exp
+ 0002:00000f14       rgszName                   10008f14     tbbmalloc.exp
+ 0002:00000f60       rgwOrd                     10008f60     tbbmalloc.exp
+ 0002:00000f86       szName                     10008f86     tbbmalloc.exp
+ 0002:00000f94       $N00001                    10008f94     tbbmalloc.exp
+ 0002:00000fcf       $N00002                    10008fcf     tbbmalloc.exp
+ 0002:00000ff9       $N00003                    10008ff9     tbbmalloc.exp
+ 0002:00001023       $N00004                    10009023     tbbmalloc.exp
+ 0002:0000104e       $N00005                    1000904e     tbbmalloc.exp
+ 0002:0000107d       $N00006                    1000907d     tbbmalloc.exp
+ 0002:000010a5       $N00007                    100090a5     tbbmalloc.exp
+ 0002:000010c4       $N00008                    100090c4     tbbmalloc.exp
+ 0002:000010d8       $N00009                    100090d8     tbbmalloc.exp
+ 0002:000010ed       $N00010                    100090ed     tbbmalloc.exp
+ 0002:00001104       $N00011                    10009104     tbbmalloc.exp
+ 0002:0000111a       $N00012                    1000911a     tbbmalloc.exp
+ 0002:00001132       $N00013                    10009132     tbbmalloc.exp
+ 0002:0000114b       $N00014                    1000914b     tbbmalloc.exp
+ 0002:0000115b       $N00015                    1000915b     tbbmalloc.exp
+ 0002:00001169       $N00016                    10009169     tbbmalloc.exp
+ 0002:00001179       $N00017                    10009179     tbbmalloc.exp
+ 0002:00001188       $N00018                    10009188     tbbmalloc.exp
+ 0002:000011a0       $N00019                    100091a0     tbbmalloc.exp
+ 0002:000013a8       .idata$6                   100093a8     kernel32:KERNEL32.dll
+ 0002:000013fa       .idata$6                   100093fa     vcruntime:VCRUNTIME140.dll
+ 0002:000014f0       .idata$6                   100094f0     ucrt:api-ms-win-crt-runtime-l1-1-0.dll
+ 0002:00001512       .idata$6                   10009512     ucrt:api-ms-win-crt-stdio-l1-1-0.dll
+ 0003:000001c0       ?defaultMemPool@internal@rml@@3PAVMemoryPool@12@A 1000a1c0     frontend.obj
+ 0003:000001c4       ?group_alias@@3PAU__itt_group_alias_@@A 1000a1c4     itt_notify.obj
+ 0003:000001e0       ?func_map@@3PAU__itt_func_map_@@A 1000a1e0     itt_notify.obj
+ 0003:000005f8       ?group_list@@3PAU__itt_group_list_@@A 1000a5f8     itt_notify.obj
+ 0003:00000660       ?env_value@?1??__itt_get_env_var@@YAPBDPBD@Z@4PADA 1000a660     itt_notify.obj
+ 0003:00000668       ?__proc_attached@@3HA      1000a668     MSVCRT:dll_dllmain.obj
+ 0003:00000688       ?is_initialized_as_dll@@3_NA 1000a688     MSVCRT:utility.obj
+ 0003:00000689       ?module_local_atexit_table_initialized@@3_NA 1000a689     MSVCRT:utility.obj
+ 0003:0000068c       ?module_local_atexit_table@@3U_onexit_table_t@@A 1000a68c     MSVCRT:utility.obj
+ 0003:00000698       ?module_local_at_quick_exit_table@@3U_onexit_table_t@@A 1000a698     MSVCRT:utility.obj
+ 0003:000006c0       ?defaultMemPool_space@internal@rml@@3PADA 1000a6c0     frontend.obj
+ 0003:0000888c       ?error_handler@@3P6AXW4__itt_error_code@@PAD@ZA 1001288c     itt_notify.obj
+ 0003:00008890       ?backRefMutex@internal@rml@@3VMallocMutex@@A 10012890     backref.obj
+ 0003:00008892       ?initMutex@internal@rml@@3VMallocMutex@@A 10012892     frontend.obj
+ 0003:00008894       ?backRefMaster@internal@rml@@3PAUBackRefMaster@12@A 10012894     backref.obj
+ 0003:00008898       ?mallocInitialized@internal@rml@@3HA 10012898     frontend.obj
+ 0003:0000889c       ?ittnotify_init@@3JC       1001289c     itt_notify.obj
+ 0003:000088a0       ?ittnotify_lib@@3PAUHINSTANCE__@@A 100128a0     itt_notify.obj
+ 0003:000088a4       ?loCacheStat@internal@rml@@3ULargeBlockCacheStat@12@A 100128a4     large_objects.obj
+ 0003:000088b0       ?env_buff@?1??__itt_get_env_var@@YAPBDPBD@Z@4PADA 100128b0     itt_notify.obj
+ 0003:000098a8       ?current_thread@?1??__itt_init_ittlib@@YAHPBDW4__itt_group_id_@@@Z@4KC 100138a8     itt_notify.obj
+ 0004:000000a0       $R000000                   100140a0     tbbmalloc.res
+ 0004:000006f8       $R000658                   100146f8     tbbmalloc.res

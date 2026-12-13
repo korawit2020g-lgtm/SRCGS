@@ -1,0 +1,552 @@
+[
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\BugTrap\\HyperLink.cpp",
+    "line": 290,
+    "diagnostic": "'type cast': conversion from 'BOOL' to 'HWND' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\BugTrap\\CMapi.cpp",
+    "line": 156,
+    "diagnostic": "'type cast': truncation from 'HWND' to 'ULONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\BugTrap\\CMapi.cpp",
+    "line": 501,
+    "diagnostic": "'type cast': truncation from 'HWND' to 'ULONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\BugTrap\\ColHelper.h",
+    "line": 304,
+    "diagnostic": "        ]"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\BugTrap\\SymEngine.cpp",
+    "line": 272,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'HANDLE' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 23,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 46,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 57,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 68,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 81,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 92,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 143,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 231,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 240,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 256,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdblob.cpp",
+    "line": 267,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdio.cpp",
+    "line": 187,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdio.cpp",
+    "line": 398,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdstream.cpp",
+    "line": 21,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdstream.cpp",
+    "line": 42,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdstream.cpp",
+    "line": 104,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdstream.cpp",
+    "line": 116,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdstream.cpp",
+    "line": 185,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdstream.cpp",
+    "line": 204,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdstream.cpp",
+    "line": 211,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdstream.cpp",
+    "line": 218,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdstream.cpp",
+    "line": 228,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=Squirrel\\sqstdlib\\sqstdstream.cpp",
+    "line": 262,
+    "diagnostic": "'type cast': conversion from 'unsigned int' to 'SQUserPointer' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\ThirdParty\\soundtouch\\source\\SoundTouch\\FIFOSampleBuffer.cpp",
+    "line": 178,
+    "diagnostic": "'type cast': conversion from 'unsigned long' to 'soundtouch::SAMPLETYPE *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\ThirdParty\\soundtouch\\source\\SoundTouch\\mmx_optimized.cpp",
+    "line": 230,
+    "diagnostic": "'type cast': conversion from 'ulong' to 'short *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\ThirdParty\\soundtouch\\source\\SoundTouch\\TDStretch.cpp",
+    "line": 713,
+    "diagnostic": "'type cast': conversion from 'unsigned long' to 'soundtouch::SAMPLETYPE *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanOnlienInstaller\\RanOnlienInstallerDlg.cpp",
+    "line": 339,
+    "diagnostic": "'type cast': truncation from 'HINSTANCE' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanFileSystem\\FileSystemDlg.cpp",
+    "line": 87,
+    "diagnostic": "'type cast': truncation from 'SFileHandle *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\NPGameLib_Ver30_20140731.h",
+    "line": 405,
+    "diagnostic": "'type cast': truncation from 'CNPDword *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\NPGameLib_Ver30_20140731.h",
+    "line": 413,
+    "diagnostic": "'type cast': truncation from 'CNPDword *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\NpcAction\\ActionPage\\NpcActionCondition.cpp",
+    "line": 623,
+    "diagnostic": "'type cast': truncation from 'POSITION' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanLogicServer\\FieldServer\\GLGaeaServer.h",
+    "line": 1168,
+    "diagnostic": "'<function-style-cast>': truncation from 'GLChar *const ' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanLogicServer\\FieldServer\\GLGaeaServer.h",
+    "line": 1173,
+    "diagnostic": "'<function-style-cast>': truncation from 'GLChar *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\NpcAction\\ActionPage\\TalkPage.cpp",
+    "line": 1010,
+    "diagnostic": "'type cast': truncation from 'POSITION' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\NpcAction\\SimpleEdit.cpp",
+    "line": 220,
+    "diagnostic": "'type cast': truncation from 'POSITION' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\NpcAction\\SimpleEdit.cpp",
+    "line": 368,
+    "diagnostic": "'type cast': truncation from 'POSITION' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RandomOptionTool\\RandomOptionTool.cpp",
+    "line": 193,
+    "diagnostic": "'type cast': truncation from 'LRESULT (__cdecl *)(const HWND,const unsigned int,const WPARAM,const LPARAM)' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RandomOptionTool\\RandomOptionTool.cpp",
+    "line": 194,
+    "diagnostic": "'type cast': truncation from 'LRESULT (__cdecl *)(const HWND,const unsigned int,const WPARAM,const LPARAM)' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RandomOptionTool\\RandomOptionTool.cpp",
+    "line": 195,
+    "diagnostic": "'type cast': truncation from 'LRESULT (__cdecl *)(const HWND,const unsigned int,const WPARAM,const LPARAM)' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RandomOptionTool\\RandomOptionTool.cpp",
+    "line": 196,
+    "diagnostic": "'type cast': truncation from 'LRESULT (__cdecl *)(const HWND,const unsigned int,const WPARAM,const LPARAM)' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RandomOptionTool\\RandomOptionTool.cpp",
+    "line": 197,
+    "diagnostic": "'type cast': truncation from 'LRESULT (__cdecl *)(const HWND,const unsigned int,const WPARAM,const LPARAM)' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RandomOptionTool\\RandomOptionTool.cpp",
+    "line": 522,
+    "diagnostic": "'type cast': truncation from 'WNDPROC' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RandomOptionTool\\RandomOptionTool.cpp",
+    "line": 523,
+    "diagnostic": "'type cast': truncation from 'WNDPROC' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RandomOptionTool\\RandomOptionTool.cpp",
+    "line": 524,
+    "diagnostic": "'type cast': truncation from 'WNDPROC' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RandomOptionTool\\RandomOptionTool.cpp",
+    "line": 525,
+    "diagnostic": "'type cast': truncation from 'WNDPROC' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\RandomOptionTool\\RandomOptionTool.cpp",
+    "line": 526,
+    "diagnostic": "'type cast': truncation from 'WNDPROC' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BitComboBox.cpp",
+    "line": 129,
+    "diagnostic": "'type cast': truncation from 'LRESULT (__cdecl *)(HWND,UINT,WPARAM,LPARAM)' to 'LONG'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1281,
+    "diagnostic": "'type cast': truncation from 'HICON' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1282,
+    "diagnostic": "'type cast': conversion from 'unsigned long' to 'HICON' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1284,
+    "diagnostic": "'type cast': truncation from 'HICON' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1285,
+    "diagnostic": "'type cast': conversion from 'unsigned long' to 'HICON' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1382,
+    "diagnostic": "'type cast': truncation from 'HICON' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1384,
+    "diagnostic": "'type cast': truncation from 'HICON' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1387,
+    "diagnostic": "'type cast': truncation from 'HICON' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1494,
+    "diagnostic": "'type cast': truncation from 'HICON' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1495,
+    "diagnostic": "'type cast': conversion from 'unsigned long' to 'HICON' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1497,
+    "diagnostic": "'type cast': truncation from 'HICON' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1498,
+    "diagnostic": "'type cast': conversion from 'unsigned long' to 'HICON' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1570,
+    "diagnostic": "'type cast': truncation from 'HBITMAP' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1572,
+    "diagnostic": "'type cast': truncation from 'HICON' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\BtnST.cpp",
+    "line": 1577,
+    "diagnostic": "'type cast': truncation from 'HICON' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\HyperLink.cpp",
+    "line": 139,
+    "diagnostic": "'type cast': truncation from 'HINSTANCE' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\HyperLink.cpp",
+    "line": 465,
+    "diagnostic": "'type cast': truncation from 'HINSTANCE' to 'UINT'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\HyperLink.cpp",
+    "line": 487,
+    "diagnostic": "'type cast': conversion from 'UINT' to 'HINSTANCE' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\SkinProgress.cpp",
+    "line": 249,
+    "diagnostic": "'type cast': truncation from 'CSkinProgress *' to 'UINT'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\SkinProgress.cpp",
+    "line": 341,
+    "diagnostic": "'type cast': truncation from 'CSkinProgress *' to 'UINT'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\SkinProgress.cpp",
+    "line": 458,
+    "diagnostic": "'type cast': truncation from 'CSkinProgress *' to 'UINT'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\SkinProgress.cpp",
+    "line": 525,
+    "diagnostic": "'type cast': truncation from 'CSkinProgress *' to 'UINT'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\SkinProgress.cpp",
+    "line": 3028,
+    "diagnostic": "'type cast': truncation from 'CSkinProgress *' to 'UINT'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\AutoPatchManButtonMsg.cpp",
+    "line": 174,
+    "diagnostic": "'type cast': truncation from 'HINSTANCE' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\AutoPatchManButtonMsg.cpp",
+    "line": 200,
+    "diagnostic": "'type cast': truncation from 'HINSTANCE' to 'int'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\AutoPatchMan\\AutoPatchManDlg.cpp",
+    "line": 763,
+    "diagnostic": "'type cast': conversion from 'UINT' to 'PVOID' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\NPGameLib_20160624.h",
+    "line": 407,
+    "diagnostic": "'type cast': truncation from 'CNPDword *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\=nProtect\\NPGameLib_20160624.h",
+    "line": 415,
+    "diagnostic": "'type cast': truncation from 'CNPDword *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\Basic\\BasicWndD3d.cpp",
+    "line": 154,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'GG_AUTH_DATA *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\Basic\\BasicWndD3d.cpp",
+    "line": 169,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'GG_AUTH_DATA *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\Basic\\BasicWndD3d.cpp",
+    "line": 176,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'GG_AUTH_DATA *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\Basic\\BasicWndD3d.cpp",
+    "line": 187,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'PCSAuth3Data' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Dialog\\EffEditBar.cpp",
+    "line": 69,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Dialog\\EffLiftTimeBar.cpp",
+    "line": 250,
+    "diagnostic": "'type cast': truncation from 'EFF_PROPERTY *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 158,
+    "diagnostic": "'type cast': truncation from 'EFF_PROPERTY *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 192,
+    "diagnostic": "'type cast': truncation from 'HTREEITEM' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 207,
+    "diagnostic": "'type cast': truncation from 'EFF_PROPERTY *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 265,
+    "diagnostic": "'type cast': truncation from 'HTREEITEM' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 282,
+    "diagnostic": "'type cast': truncation from 'HTREEITEM' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 291,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 317,
+    "diagnostic": "'type cast': truncation from 'HTREEITEM' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 341,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 358,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 360,
+    "diagnostic": "'type cast': truncation from 'HTREEITEM' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 367,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 467,
+    "diagnostic": "'type cast': truncation from 'HTREEITEM' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 472,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 488,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 537,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 633,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 658,
+    "diagnostic": "'type cast': truncation from 'HTREEITEM' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 678,
+    "diagnostic": "'type cast': truncation from 'HTREEITEM' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 687,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 911,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 917,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 919,
+    "diagnostic": "'type cast': truncation from 'EFF_PROPERTY *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 948,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Properties\\EffGroupPage.cpp",
+    "line": 950,
+    "diagnostic": "'type cast': truncation from 'EFF_PROPERTY *' to 'DWORD'"
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\EffectTool\\Static\\StProg.cpp",
+    "line": 495,
+    "diagnostic": "'type cast': conversion from 'DWORD' to 'EFF_PROPERTY *' of greater size"
+  }
+]

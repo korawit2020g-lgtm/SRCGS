@@ -1,0 +1,203 @@
+{
+  "created_at": "2026-10-04T15:24:55.006992",
+  "configuration": "Release|x64",
+  "solution": "D:\\srcgs\\SourceGS64bit\\Source\\Smtm_2026_x64_Available.sln",
+  "solution_guid": "{14453642-FEE5-4E82-AFBD-91FA35F1E875}",
+  "profile_sha256": "b18abe7953b9d63bcdd892204c45fb97086342d2a07a0e5a028c43a43494148c",
+  "full_solution": "D:\\srcgs\\SourceGS64bit\\Source\\Smtm_2026_x64.sln",
+  "full_solution_sha256": "28efd0078d68ce8739b164c1840df46f9080787bf3151275b3d2d441bcfc0c59",
+  "source_projects_retained": 91,
+  "selected_projects": [
+    "LevelEdit",
+    "SoundSourceManager",
+    "VersionManager",
+    "ReportFiles",
+    "HelpEdit",
+    "RanEditor",
+    "MMPC",
+    "VerMan",
+    "GMCharEdit",
+    "FileSystem",
+    "RanOnlineInstaller",
+    "TextureTool",
+    "CompareTool",
+    "CommentTool",
+    "ItemDataMergerTool",
+    "SpecialTool",
+    "DataCheckTool",
+    "MoneyManager",
+    "VisualMaterialLib",
+    "InternalCommonLib",
+    "RanOnlineEd",
+    "LuaPlus",
+    "libcurl",
+    "SNSLib",
+    "SNSTool",
+    "libprotobuf",
+    "GeoIPLib",
+    "RanStatistics",
+    "squirrel",
+    "sqstdlib",
+    "sqdbglib",
+    "libogg",
+    "Lzo",
+    "liba52",
+    "libfaac",
+    "libfaad",
+    "jpeglib",
+    "libmp3lame",
+    "libFLAC_static",
+    "libmad",
+    "vorbis_static",
+    "libzplay_pf_static",
+    "vorbisfile_static",
+    "vorbisenc_static",
+    "SoundTouch",
+    "tbb",
+    "tbbmalloc",
+    "tbbmalloc_proxy",
+    "SymbolServer",
+    "AgentServer",
+    "CacheServer",
+    "EngineLib",
+    "FieldServer",
+    "LoginServer",
+    "MfcExLib",
+    "MinWebLauncher",
+    "RanLogic",
+    "RanLogicClient",
+    "RanLogicServer",
+    "ServerManager",
+    "SessionServer",
+    "SigmaCore",
+    "cryptlib",
+    "freetype",
+    "MessagePack",
+    "zlib",
+    "BugTrap",
+    "GUIBase",
+    "DirectShowLib",
+    "SymbolServerForTools",
+    "SymbolServerForLauncher",
+    "StringEncrypt",
+    "AuthServer",
+    "RanUI",
+    "VersionMaker",
+    "PreDownloadMan",
+    "RandomOptionTool",
+    "RandomOptionEdit"
+  ],
+  "excluded_projects": [
+    {
+      "project": "EffectTool",
+      "path": "EffectTool\\EffectTool_2008_2026.vcxproj",
+      "guid": "{316D3C36-D78C-44C6-8827-B62E54FD6DD3}",
+      "requires": [
+        "Client protection SDK x64",
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "WorldEdit",
+      "path": "WorldEdit\\WorldEdit_2008_2026.vcxproj",
+      "guid": "{3819BD7D-472E-4DEC-86CE-D01DB608F423}",
+      "requires": [
+        "Client protection SDK x64",
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "ItemEdit",
+      "path": "ItemEdit\\ItemEdit_2008_2026.vcxproj",
+      "guid": "{45165A02-8F74-4217-9739-B66FBB0DDB4D}",
+      "requires": [
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "MobNpcEdit",
+      "path": "MobNpcEdit\\MobNpcEdit_2008_2026.vcxproj",
+      "guid": "{E473B321-F5A2-41D2-8431-0460EB36EB27}",
+      "requires": [
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "SkillEdit",
+      "path": "SkillEdit\\SkillEdit_2008_2026.vcxproj",
+      "guid": "{EBD40E3A-35AA-4D23-9CE9-E429C46F5922}",
+      "requires": [
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "NpcAction",
+      "path": "NpcAction\\NpcAction_2008_2026.vcxproj",
+      "guid": "{51E0953A-983F-4C2F-BA4C-DEBAD030174E}",
+      "requires": [
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "QuestEdit",
+      "path": "QuestEdit\\QuestEdit_2008_2026.vcxproj",
+      "guid": "{F6D2EE22-6103-44FC-8D08-A01471D16292}",
+      "requires": [
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "CharEdit",
+      "path": "CharEdit\\CharEdit_2008_2026.vcxproj",
+      "guid": "{EACC800B-04D5-4A6E-85B4-F1EA25699088}",
+      "requires": [
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "AutoPatchMan",
+      "path": "AutoPatchMan\\AutoPatchMan_2008_2026.vcxproj",
+      "guid": "{6E9734C8-97E2-45AB-B7F9-30ACDAF97B80}",
+      "requires": [
+        "VTC launcher matching x64 API"
+      ]
+    },
+    {
+      "project": "Basic",
+      "path": "Basic\\Basic_2008_2026.vcxproj",
+      "guid": "{6FAC775F-87A3-4C20-9EE6-4713C2C9A6E9}",
+      "requires": [
+        "Client protection SDK x64",
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "Emulator",
+      "path": "Emulator\\Emulator_2008_2026.vcxproj",
+      "guid": "{ABDFE1DD-5722-49A8-BD1C-AD572EDE73CD}",
+      "requires": [
+        "Client protection SDK x64",
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "GenItemTool",
+      "path": "GenItemTool\\GenItemTool_2026.vcxproj",
+      "guid": "{85E1BB36-FF43-4B64-9DD9-68F936225074}",
+      "requires": [
+        "LibXL 3.9.0 x64"
+      ]
+    },
+    {
+      "project": "XmlConvert",
+      "path": "XmlConvert\\XmlConvert_2026.vcxproj",
+      "guid": "{4C90D617-B5BD-46F2-87D8-33177DFBE618}",
+      "requires": [
+        "LibXL 3.9.0 x64"
+      ]
+    }
+  ],
+  "full_suite_complete": false,
+  "source_features_changed": false,
+  "description": "Excluded projects stay visible; only their automatic Release build selection is disabled. Original solution and project sources are unchanged."
+}

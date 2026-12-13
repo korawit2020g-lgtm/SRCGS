@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-10-04T20:25:46.010364",
+  "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-202545-lua32-chunk-compat",
+  "country_file": "D:\\srcgs\\Client EP9\\country.luc",
+  "country_sha256": "892c04e3c965dff14376978721d1cfe4631d9b1fc4b1b0fc505efd77bc063c38",
+  "original_error": "bad header in precompiled chunk",
+  "files": [
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\=LuaPlus\\src\\LuaPlus\\src\\lundump.c",
+      "before_sha256": "6be9c79ac06e6d748e15e9fead8fe01bca3324914a1187e23ff0b2f716854f19",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-202545-lua32-chunk-compat\\sources\\=LuaPlus\\src\\LuaPlus\\src\\lundump.c",
+      "after_sha256": "8e2061220441047486f0341614b3cc385878483103f32dae3eb083d137be805c"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\RanLogic\\GLogicFile.cpp",
+      "before_sha256": "e9cba3407735a7fcf8227794de8ede1b8809f6be6d00a8c402d3bbdd515f727c",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-202545-lua32-chunk-compat\\sources\\RanLogic\\GLogicFile.cpp",
+      "after_sha256": "887ce1a472f8107b6c2647244e2bb1e8cc9d5fe231deb970d207821fc2289e15"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Deploy-GSDirectXRuntimeClient.py",
+      "before_sha256": "337a5edb9c61b8929c579c137956653e552143cb819577c5cd41e73131e1c85d",
+      "backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-202545-lua32-chunk-compat\\sources\\Tools\\Deploy-GSDirectXRuntimeClient.py",
+      "after_sha256": "39c603155c20e2caec7b68abc41fb429b67a9d3f3968e933156049c9c8759029"
+    }
+  ],
+  "x86_loader_behavior_changed": false
+}

@@ -1,0 +1,28 @@
+ผลรีเช็ค Visual Studio 2026 x64 — 2026-10-04T15:14:52.142689
+
+แก้เพิ่มเติม 7 ไฟล์และสำรองไฟล์ก่อนแก้ครบ:
+- SoundTouch: จัดแนว buffer ด้วย uintptr_t เพื่อไม่ให้ address ถูกตัดเหลือ 32 บิต
+- FileSystem: เก็บ pointer ของไฟล์ด้วย DWORD_PTR
+- NpcAction: อ่านรายการที่เลือกผ่าน POSITION/GetNextSelectedItem และคง index แบบเริ่มที่ 1
+- BugTrap: ส่ง HWND ให้ MAPI ด้วย ULONG_PTR ตาม Windows SDK
+- แก้ซอร์สทางเลือก MMX/SSE ด้วย แต่ configuration x64 เดิมปิด SIMD จึงยังไม่ได้คอมไพล์ body ของทางเลือกนี้
+
+ผลตรวจ Release | x64:
+- ข้อผิดพลาด metadata: 0
+- input ที่ใช้งานจริงและหาไม่พบ: 0
+- ไฟล์ EXE/DLL/OCX ในโฟลเดอร์ native Release ผ่านการตรวจ PE x64: 44
+- compiler/MSBuild errors: 0
+- diagnostic errors ทั้งหมด: 42
+- DirectInput ใช้ dinput8.lib x64 จาก Windows SDK; เก็บไลบรารีเดิมไว้ครบ
+- คำเตือน LNK4078 ที่ยังเหลือ: 0
+
+ยังบิลด์ทั้ง solution ไม่ผ่าน เพราะ 13 โปรเจกต์ต้องใช้ SDK x64 ที่ตรงรุ่น:
+LibXL 3.9.0, NPGameLib/AHClientInterface พร้อม headers และ VTC launcher
+ไฟล์ SDK ที่ค้นพบเพิ่มเติมในไดรฟ์ E/F และ Downloads/Desktop จำนวน 47 ไฟล์ เป็น x86 ทั้งหมด
+รายชื่อโปรเจกต์และ symbol ที่ค้าง: LINK_DEPENDENCIES_x64.txt
+
+ไฟล์ก่อนแก้: Source\Tools\Backups\20261004-compiler-compatibility-r44 และ r45
+หลักฐาน source/backup hashes และ build: Source\Tools\x64-correctness-recheck.json
+หลักฐาน PE/SHA256: Source\Tools\native-executable-verification.json
+log ล่าสุด: Source\Tools\build-Build-Release-x64.log
+ยังไม่ได้รันเกม/เซิร์ฟเวอร์เพื่อทดสอบ runtime และยังไม่ได้ยืนยัน Debug/ReleaseD

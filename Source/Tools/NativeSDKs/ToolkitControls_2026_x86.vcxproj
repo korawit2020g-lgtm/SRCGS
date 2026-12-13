@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build" ToolsVersion="Current">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8CBA9FED-93BB-53B6-8630-9A5FD84474CA}</ProjectGuid>
+    <ProjectName>ToolkitControls</ProjectName>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <VCToolsVersion>14.50.35717</VCToolsVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <SolutionDir>D:\srcgs\SourceGS64bit\Source\</SolutionDir>
+    <IntDir>$(SolutionDir)_Obj\x86\$(Configuration)\$(ProjectName)\</IntDir>
+    <OutDir>$(SolutionDir)_Lib\x86\$(Configuration)\</OutDir>
+    <TargetName>ToolkitControls1502_native</TargetName>
+    <TargetExt>.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <Optimization>Disabled</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalIncludeDirectories>D:\srcgs\SourceGS64bit\Source\Tools\NativeSDKs;D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_DEBUG;_XTP_STATICLINK;_XTPLIB_NOAUTOLINK;GS_TOOLKIT_PNG14;WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Lib>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalIncludeDirectories>D:\srcgs\SourceGS64bit\Source\Tools\NativeSDKs;D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NDEBUG;_XTP_STATICLINK;_XTPLIB_NOAUTOLINK;GS_TOOLKIT_PNG14;WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Lib>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPColorManager.cpp">
+      <ObjectFileName>$(IntDir)XTPColorManager-ab53dc5352.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPDrawHelpers.cpp">
+      <ObjectFileName>$(IntDir)XTPDrawHelpers-ed40558abc.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPHookManager.cpp">
+      <ObjectFileName>$(IntDir)XTPHookManager-1698f1e70f.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPImageManager.cpp">
+      <ObjectFileName>$(IntDir)XTPImageManager-993c2b368b.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPMarkupRender.cpp">
+      <ObjectFileName>$(IntDir)XTPMarkupRender-0ecab2f8ea.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPNotifyConnection.cpp">
+      <ObjectFileName>$(IntDir)XTPNotifyConnection-8272142568.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPPropExchange.cpp">
+      <ObjectFileName>$(IntDir)XTPPropExchange-9d16ede581.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPResourceImage.cpp">
+      <ObjectFileName>$(IntDir)XTPResourceImage-9507e528dc.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPResourceManager.cpp">
+      <ObjectFileName>$(IntDir)XTPResourceManager-8db3199657.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPRichRender.cpp">
+      <ObjectFileName>$(IntDir)XTPRichRender-b382eeb032.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPSystemHelpers.cpp">
+      <ObjectFileName>$(IntDir)XTPSystemHelpers-41a4aa560a.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPToolTipContext.cpp">
+      <ObjectFileName>$(IntDir)XTPToolTipContext-47245ed99f.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Common\XTPWinThemeWrapper.cpp">
+      <ObjectFileName>$(IntDir)XTPWinThemeWrapper-53ec35f5ad.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Controls\ListBox\XTPShortcutListBox.cpp">
+      <ObjectFileName>$(IntDir)XTPShortcutListBox-7f0870234a.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Controls\ListBox\XTPShortcutListBoxTheme.cpp">
+      <ObjectFileName>$(IntDir)XTPShortcutListBoxTheme-032f73ee6a.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Controls\Scroll\XTPPageScroller.cpp">
+      <ObjectFileName>$(IntDir)XTPPageScroller-899b450d6c.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\Controls\Util\XTPControlTheme.cpp">
+      <ObjectFileName>$(IntDir)XTPControlTheme-4739f997b4.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\Source\=XtremeToolkitInclude\GraphicLibrary\XTPGraphicBitmapPng.cpp">
+      <ObjectFileName>$(IntDir)XTPGraphicBitmapPng-ef2baffead.obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

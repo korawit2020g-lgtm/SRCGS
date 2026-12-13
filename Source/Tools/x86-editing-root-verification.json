@@ -1,0 +1,253 @@
+{
+  "created_at": "2026-10-04T23:46:47.342190",
+  "root_x86_editors": 10,
+  "native_files_preserved": 50,
+  "native_directory": "D:\\srcgs\\Client EP9\\Native_x64",
+  "x86_dll_loads": [
+    {
+      "dll": "ADVAPI32.dll",
+      "path": "C:\\Windows\\SysWOW64\\ADVAPI32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "BugTrap.dll",
+      "path": "D:\\srcgs\\Client EP9\\BugTrap.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "COMCTL32.dll",
+      "path": "C:\\Windows\\SysWOW64\\COMCTL32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "COMDLG32.dll",
+      "path": "C:\\Windows\\SysWOW64\\COMDLG32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "d3d9.dll",
+      "path": "C:\\Windows\\SysWOW64\\d3d9.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "d3dx9_26.dll",
+      "path": "D:\\srcgs\\Client EP9\\d3dx9_26.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "d3dxof.dll",
+      "path": "D:\\srcgs\\Client EP9\\d3dxof.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "dbghelp.dll",
+      "path": "D:\\srcgs\\Client EP9\\dbghelp.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "DINPUT8.dll",
+      "path": "C:\\Windows\\SysWOW64\\DINPUT8.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "DSOUND.dll",
+      "path": "C:\\Windows\\SysWOW64\\DSOUND.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "GDI32.dll",
+      "path": "C:\\Windows\\SysWOW64\\GDI32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "IMM32.dll",
+      "path": "C:\\Windows\\SysWOW64\\IMM32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "path": "C:\\Windows\\SysWOW64\\KERNEL32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "LIBEAY32.dll",
+      "path": "D:\\srcgs\\Client EP9\\LIBEAY32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "libxl.dll",
+      "path": "D:\\srcgs\\Client EP9\\libxl.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "mfc90.dll",
+      "path": "C:\\Windows\\WinSxS\\x86_microsoft.vc90.mfc_1fc8b3b9a1e18e3b_9.0.30729.4974_none_4bf89ae8bf9a48c0\\mfc90.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "MSIMG32.dll",
+      "path": "C:\\Windows\\SysWOW64\\MSIMG32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "MSVCP90.dll",
+      "path": "C:\\Windows\\WinSxS\\x86_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9625_none_508ef7e4bcbbe589\\msvcp90.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "MSVCR90.dll",
+      "path": "C:\\Windows\\WinSxS\\x86_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9625_none_508ef7e4bcbbe589\\msvcr90.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "ole32.dll",
+      "path": "C:\\Windows\\SysWOW64\\ole32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "OLEAUT32.dll",
+      "path": "C:\\Windows\\SysWOW64\\OLEAUT32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "PhysX3_x86.dll",
+      "path": "D:\\srcgs\\Client EP9\\PhysX3_x86.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "PhysX3Common_x86.dll",
+      "path": "D:\\srcgs\\Client EP9\\PhysX3Common_x86.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "PhysX3Cooking_x86.dll",
+      "path": "D:\\srcgs\\Client EP9\\PhysX3Cooking_x86.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "PSAPI.DLL",
+      "path": "C:\\Windows\\SysWOW64\\PSAPI.DLL",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "RPCRT4.dll",
+      "path": "C:\\Windows\\SysWOW64\\RPCRT4.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "SHELL32.dll",
+      "path": "C:\\Windows\\SysWOW64\\SHELL32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "SHLWAPI.dll",
+      "path": "C:\\Windows\\SysWOW64\\SHLWAPI.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "SSLEAY32.dll",
+      "path": "D:\\srcgs\\Client EP9\\SSLEAY32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "tbb.dll",
+      "path": "D:\\srcgs\\Client EP9\\tbb.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "tbbmalloc_proxy.dll",
+      "path": "D:\\srcgs\\Client EP9\\tbbmalloc_proxy.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "urlmon.dll",
+      "path": "C:\\Windows\\SysWOW64\\urlmon.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "USER32.dll",
+      "path": "C:\\Windows\\SysWOW64\\USER32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "VCOMP90.DLL",
+      "path": "C:\\Windows\\WinSxS\\x86_microsoft.vc90.openmp_1fc8b3b9a1e18e3b_9.0.30729.4974_none_80bb23871e9ab973\\vcomp90.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "VERSION.dll",
+      "path": "C:\\Windows\\SysWOW64\\VERSION.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "WININET.dll",
+      "path": "C:\\Windows\\SysWOW64\\WININET.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "WINMM.dll",
+      "path": "C:\\Windows\\SysWOW64\\WINMM.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "WLDAP32.dll",
+      "path": "C:\\Windows\\SysWOW64\\WLDAP32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "WS2_32.dll",
+      "path": "C:\\Windows\\SysWOW64\\WS2_32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "WSOCK32.dll",
+      "path": "C:\\Windows\\SysWOW64\\WSOCK32.dll",
+      "status": "loaded",
+      "result": "x86_dll_load=success error=0"
+    }
+  ],
+  "failures": [],
+  "original_files_deleted": false,
+  "applications_executed": false,
+  "dll_load_tests": true,
+  "native_dependency_audit": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\all-native-runtime-dependency-audit.json"
+}

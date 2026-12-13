@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-10-04T21:45:58.614138",
+  "issue": "X3539: ps_1_x is no longer supported",
+  "fix": "GS_D3DXEffectFlags adds /Gec (bit 12) only for native x64 effect creation.",
+  "patched_files": 22,
+  "patched_calls": 30,
+  "header_sha256": "64b6fbcbcbf330c916a4e0da07020fd4c59758e67d2b93a1579cd9fd9a8b83a9",
+  "offline_effects_tested": 15,
+  "baseline_passed": 5,
+  "compatibility_passed": 15,
+  "shader_assets_changed": false,
+  "core_builds_passed": 6,
+  "available_projects_built": 78,
+  "client_executables_deployed": 38,
+  "full_runtime_verified": false,
+  "runtime_limitation": "Computer Use window capture failed; no complete GPU/startup test.",
+  "source_backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261004-213719-shader-compile-compat",
+  "deployment_backup": "D:\\srcgs\\Client EP9\\Backups\\20261004-214509-shader-compile-compat",
+  "reference_review": "srcep9 uses D3DX9_43; its EngineLib does not add this /Gec flag.",
+  "documentation": "https://learn.microsoft.com/en-us/windows/win32/direct3d9/d3dxshader-flags"
+}

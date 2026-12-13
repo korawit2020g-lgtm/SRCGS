@@ -1,0 +1,38 @@
+DirectX runtime fix for the remaining EXEs
+=========================================
+
+Cause: 18 additional native EXEs still came from earlier builds and imported
+the legacy d3dxof.dll and d3dx9_26.dll. The files available on this machine are
+x86 and cannot be loaded by an x64 process.
+
+All 18 affected x64 EXEs were relinked with the existing EP9 DirectXFile adapter
+and D3DX9_43 x64, then deployed to Client EP9 with backups. The 78-project
+Available build passed with 0 errors. All 38 current native EXEs in both the
+source Release folder and Client EP9 no longer import the legacy DirectX DLLs.
+
+Original x86 tools retain their legacy DirectX implementation. The real x86
+d3dxof.dll from Windows SysWOW64 was supplied in Client EP9 and the isolated
+Source\_Bin\x86\Release directory. A matching d3dx9_26.dll was also staged in
+that isolated directory; the existing x86 client copy was retained.
+
+TextureTool, SpecialTool and SymbolServer additionally use a compiled native
+delay-load hook to load the actual System32 dbghelp.dll by absolute path.
+This avoids the client's x86 dbghelp.dll, which remains available to WorldEdit.
+The original DLL was not replaced with a fake implementation or removed.
+
+The native EP9 adapter still does not implement optional legacy .x file
+save/export operations. The original x86 tools retain their implementation.
+No game, server or editor EXE was launched for runtime validation.
+
+Evidence:
+Source\Tools\available-x64-status.json
+Source\Tools\directx-executable-audit.json
+Source\Tools\all-native-runtime-dependency-audit.json
+Source\Tools\other-exes-directx-deployment.json
+Source\Tools\native-dbghelp-routing-status.json
+
+Preserved originals:
+Source\Tools\Backups\20261004-203429-other-exes-directx
+Source\Tools\Backups\20261004-204314-native-dbghelp-routing
+Client EP9\Backups\20261004-203816-other-exes-directx
+Later client update backups are listed in other-exes-directx-deployment.json.

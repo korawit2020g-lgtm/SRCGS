@@ -1,0 +1,12 @@
+#pragma once
+#include <afxwin.h>
+#include <afxext.h>
+#include <afxcmn.h>
+#include <afxdisp.h>
+#include <afxole.h>
+#include <afxpriv.h>
+#include <afxtempl.h>
+#include <afxcview.h>
+#include <atlbase.h>
+#include <shlwapi.h>
+#include "XTToolkitPro.h"

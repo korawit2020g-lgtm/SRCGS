@@ -1,0 +1,45 @@
+{
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261004-234005-x86-editing-root\\deployment-scripts",
+  "scripts": [
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Deploy-GSDirectXRuntimeClient.py",
+      "before": "39c603155c20e2caec7b68abc41fb429b67a9d3f3968e933156049c9c8759029",
+      "after": "2f3247a723d7ab534c73caf4cd91ff1334a493b87596d425513781818f8f6849"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Deploy-GSOtherDirectXExecutables.py",
+      "before": "20f7d6cdcac6454ff368c4d8650b962d7c20ba8558c8638df056e25d8052697c",
+      "after": "d71574aae8c14c191c3a7aadb91d3b6c9db122f2b9748f5603135cb86679dc56"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Deploy-GSShaderCompat.py",
+      "before": "55d0a11ab527c45311475704c6355fed0abd49839ac3129f976e894633a526a3",
+      "after": "6f782d97352d8bbad0cec16ce7599d7d6d49d5b46c912d271d3e70b2e1ccdda0"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Deploy-GSTextBufferFix.py",
+      "before": "d59b7376154c92b4013bd16a8423bdf95156d0dc9ac7286b4ac1ce6e05e0d295",
+      "after": "dcfdd1dd307a7d9ca484fab771847d3c338907eb7fc4f5409d7f1e01bca24ada"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Audit-GSNativeDependencies.py",
+      "before": "819c4ab04420e74c38fea90ae4fa0cabf9769d348ef134e98d9f714483421877",
+      "after": "9bc6892742480f2d52b54ef85ad74e187b5d1e5eb1078bd37f7ec9c2de225cf7"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Audit-GSDirectXExecutables.py",
+      "before": "3d0a894725a8cea6a6aad62b2803434502469db29912fdc8981edcca0737bae0",
+      "after": "fd7b9558b6dab413eafa0ab0f3bcd2e739c417b66fe2303a501b3055d7e038f6"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Deploy-GSEmulatorAutoMap.py",
+      "before": "30f714bd075172da798017a28bd52cddaee7db4e4df6f2fc3387e88dd76e78c0",
+      "after": "b4de736176a1b88a9738e6f2fab4ad9f742c4e70f2bf0cec08e3f72303b89872"
+    },
+    {
+      "path": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Deploy-GSEditorLoadProfiles.py",
+      "before": "4f0f90dbb8bb33b516f388fbc00fe54b28c1a84901fc26e26de8edf0628e1cd7",
+      "after": "01c8b72aa6b5d8d29ea5727f4dee1c6dee82aa0d065a96adde5e986977045b57"
+    }
+  ]
+}

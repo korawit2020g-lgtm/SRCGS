@@ -1,0 +1,66 @@
+[
+  {
+    "name": "autolink.h",
+    "original": "D:\\srcgs\\SourceGS64bit\\Source\\=Html5UI_Interface\\GUIBase\\json\\autolink.h",
+    "native_source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\include\\json\\autolink.h",
+    "original_sha256": "6094efd01ecb0ed0c776c41c57b482a5a2665fb5990d452e9ab9e77a2531e0a8",
+    "native_source_sha256": "6094efd01ecb0ed0c776c41c57b482a5a2665fb5990d452e9ab9e77a2531e0a8",
+    "code_matches_without_comments_or_whitespace": true
+  },
+  {
+    "name": "config.h",
+    "original": "D:\\srcgs\\SourceGS64bit\\Source\\=Html5UI_Interface\\GUIBase\\json\\config.h",
+    "native_source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\include\\json\\config.h",
+    "original_sha256": "ea27bcb8282e6e3e92617d02b4b833de88a9679b9dd741e2d166a0b9d9326221",
+    "native_source_sha256": "ea27bcb8282e6e3e92617d02b4b833de88a9679b9dd741e2d166a0b9d9326221",
+    "code_matches_without_comments_or_whitespace": true
+  },
+  {
+    "name": "features.h",
+    "original": "D:\\srcgs\\SourceGS64bit\\Source\\=Html5UI_Interface\\GUIBase\\json\\features.h",
+    "native_source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\include\\json\\features.h",
+    "original_sha256": "619e12a6d9671efacc47995255d1cd29861c879a80ac56fddaf9eab1ef28b7da",
+    "native_source_sha256": "ae42279a32e52d894c483057a8dbdf107742b54f3e35ffbc888181f8a7fa6751",
+    "code_matches_without_comments_or_whitespace": true
+  },
+  {
+    "name": "forwards.h",
+    "original": "D:\\srcgs\\SourceGS64bit\\Source\\=Html5UI_Interface\\GUIBase\\json\\forwards.h",
+    "native_source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\include\\json\\forwards.h",
+    "original_sha256": "1e8203651f400e3173a7cf3a1d2f504ae7d31aa590de279f14bf36b291808243",
+    "native_source_sha256": "1e8203651f400e3173a7cf3a1d2f504ae7d31aa590de279f14bf36b291808243",
+    "code_matches_without_comments_or_whitespace": true
+  },
+  {
+    "name": "json.h",
+    "original": "D:\\srcgs\\SourceGS64bit\\Source\\=Html5UI_Interface\\GUIBase\\json\\json.h",
+    "native_source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\include\\json\\json.h",
+    "original_sha256": "93da2930fb6e994f48e871dc8114c4c22731ccfc291d533050622c0d198d4c62",
+    "native_source_sha256": "93da2930fb6e994f48e871dc8114c4c22731ccfc291d533050622c0d198d4c62",
+    "code_matches_without_comments_or_whitespace": true
+  },
+  {
+    "name": "reader.h",
+    "original": "D:\\srcgs\\SourceGS64bit\\Source\\=Html5UI_Interface\\GUIBase\\json\\reader.h",
+    "native_source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\include\\json\\reader.h",
+    "original_sha256": "4f4e7ebd63a95d78aed9ac9d4ff8f3a5ffe5904c49d42e229d76a34b2c8d3da9",
+    "native_source_sha256": "4f4e7ebd63a95d78aed9ac9d4ff8f3a5ffe5904c49d42e229d76a34b2c8d3da9",
+    "code_matches_without_comments_or_whitespace": true
+  },
+  {
+    "name": "value.h",
+    "original": "D:\\srcgs\\SourceGS64bit\\Source\\=Html5UI_Interface\\GUIBase\\json\\value.h",
+    "native_source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\include\\json\\value.h",
+    "original_sha256": "a95a47b35004c3fac3e89f50fba51c2d9b17cc927e5000fdd0f2de6de97c0c1d",
+    "native_source_sha256": "a95a47b35004c3fac3e89f50fba51c2d9b17cc927e5000fdd0f2de6de97c0c1d",
+    "code_matches_without_comments_or_whitespace": true
+  },
+  {
+    "name": "writer.h",
+    "original": "D:\\srcgs\\SourceGS64bit\\Source\\=Html5UI_Interface\\GUIBase\\json\\writer.h",
+    "native_source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\include\\json\\writer.h",
+    "original_sha256": "5dd8a88630d278e2818e8563925ee81f276b317755ea5d4915d2c1a8e44d459d",
+    "native_source_sha256": "5dd8a88630d278e2818e8563925ee81f276b317755ea5d4915d2c1a8e44d459d",
+    "code_matches_without_comments_or_whitespace": true
+  }
+]

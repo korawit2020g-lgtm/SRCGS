@@ -1,0 +1,20 @@
+[
+  {
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\PhysX_3_2\\Bin\\win32\\PhysX3_x86.dll",
+    "destination": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\PhysX3_x86.dll",
+    "machine": "0x14c",
+    "sha256": "726583d98914999c7812e45c45e592d626aabf119d90f2fcf5846b5ba9af063d"
+  },
+  {
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\PhysX_3_2\\Bin\\win32\\PhysX3Common_x86.dll",
+    "destination": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\PhysX3Common_x86.dll",
+    "machine": "0x14c",
+    "sha256": "eb0c3a0cac707f470eb75b957b6bdac88f5b5815ad71cc821ddc96bf2470a557"
+  },
+  {
+    "source": "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\PhysX_3_2\\Bin\\win32\\PhysX3Cooking_x86.dll",
+    "destination": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\PhysX3Cooking_x86.dll",
+    "machine": "0x14c",
+    "sha256": "766dd47b52ca408a980621a1069854c296c41fd467d81589e36fd40bcdb69d2e"
+  }
+]

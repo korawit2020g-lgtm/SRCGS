@@ -1,0 +1,215 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build" ToolsVersion="Current">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C361B021-90C9-53B6-949A-2B1ABC3D0361}</ProjectGuid>
+    <ProjectName>JPEG8d</ProjectName>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <VCToolsVersion>14.50.35717</VCToolsVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <SolutionDir>D:\srcgs\SourceGS64bit\Source\</SolutionDir>
+    <IntDir>$(SolutionDir)_Obj\x86\$(Configuration)\$(ProjectName)\</IntDir>
+    <OutDir>$(SolutionDir)_Lib\x86\$(Configuration)\</OutDir>
+    <TargetName>jpeg8d_native</TargetName>
+    <TargetExt>.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <Optimization>Disabled</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalIncludeDirectories>D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NDEBUG;WIN32;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+    <Lib>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalIncludeDirectories>D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NDEBUG;WIN32;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ProgramDataBaseFileName>$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+      <AdditionalOptions>/FS %(AdditionalOptions)</AdditionalOptions>
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+    <Lib>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Lib>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ItemGroup>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jmemnobs.c">
+      <ObjectFileName>$(IntDir)jmemnobs.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jaricom.c">
+      <ObjectFileName>$(IntDir)jaricom.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcomapi.c">
+      <ObjectFileName>$(IntDir)jcomapi.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jutils.c">
+      <ObjectFileName>$(IntDir)jutils.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jerror.c">
+      <ObjectFileName>$(IntDir)jerror.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jmemmgr.c">
+      <ObjectFileName>$(IntDir)jmemmgr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcapimin.c">
+      <ObjectFileName>$(IntDir)jcapimin.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcapistd.c">
+      <ObjectFileName>$(IntDir)jcapistd.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcarith.c">
+      <ObjectFileName>$(IntDir)jcarith.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jctrans.c">
+      <ObjectFileName>$(IntDir)jctrans.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcparam.c">
+      <ObjectFileName>$(IntDir)jcparam.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdatadst.c">
+      <ObjectFileName>$(IntDir)jdatadst.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcinit.c">
+      <ObjectFileName>$(IntDir)jcinit.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcmaster.c">
+      <ObjectFileName>$(IntDir)jcmaster.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcmarker.c">
+      <ObjectFileName>$(IntDir)jcmarker.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcmainct.c">
+      <ObjectFileName>$(IntDir)jcmainct.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcprepct.c">
+      <ObjectFileName>$(IntDir)jcprepct.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jccoefct.c">
+      <ObjectFileName>$(IntDir)jccoefct.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jccolor.c">
+      <ObjectFileName>$(IntDir)jccolor.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcsample.c">
+      <ObjectFileName>$(IntDir)jcsample.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jchuff.c">
+      <ObjectFileName>$(IntDir)jchuff.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jcdctmgr.c">
+      <ObjectFileName>$(IntDir)jcdctmgr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jfdctfst.c">
+      <ObjectFileName>$(IntDir)jfdctfst.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jfdctflt.c">
+      <ObjectFileName>$(IntDir)jfdctflt.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jfdctint.c">
+      <ObjectFileName>$(IntDir)jfdctint.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdapimin.c">
+      <ObjectFileName>$(IntDir)jdapimin.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdapistd.c">
+      <ObjectFileName>$(IntDir)jdapistd.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdarith.c">
+      <ObjectFileName>$(IntDir)jdarith.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdtrans.c">
+      <ObjectFileName>$(IntDir)jdtrans.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdatasrc.c">
+      <ObjectFileName>$(IntDir)jdatasrc.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdmaster.c">
+      <ObjectFileName>$(IntDir)jdmaster.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdinput.c">
+      <ObjectFileName>$(IntDir)jdinput.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdmarker.c">
+      <ObjectFileName>$(IntDir)jdmarker.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdhuff.c">
+      <ObjectFileName>$(IntDir)jdhuff.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdmainct.c">
+      <ObjectFileName>$(IntDir)jdmainct.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdcoefct.c">
+      <ObjectFileName>$(IntDir)jdcoefct.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdpostct.c">
+      <ObjectFileName>$(IntDir)jdpostct.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jddctmgr.c">
+      <ObjectFileName>$(IntDir)jddctmgr.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jidctfst.c">
+      <ObjectFileName>$(IntDir)jidctfst.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jidctflt.c">
+      <ObjectFileName>$(IntDir)jidctflt.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jidctint.c">
+      <ObjectFileName>$(IntDir)jidctint.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdsample.c">
+      <ObjectFileName>$(IntDir)jdsample.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdcolor.c">
+      <ObjectFileName>$(IntDir)jdcolor.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jquant1.c">
+      <ObjectFileName>$(IntDir)jquant1.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jquant2.c">
+      <ObjectFileName>$(IntDir)jquant2.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="D:\srcgs\SourceGS64bit\RanThirdParty\NativeSources\jpeg-8d\jdmerge.c">
+      <ObjectFileName>$(IntDir)jdmerge.obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,52 @@
+﻿{
+  "updated_at": "2026-10-05T00:57:06.9835787+07:00",
+  "client_root": "D:\\srcgs\\Client EP9",
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-005641-editor-usability",
+  "source_backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261005-002919-editor-usability",
+  "updated_x86_tools": [
+    "ItemEdit",
+    "SkillEdit",
+    "MobNpcEdit",
+    "GenItemTool",
+    "QuestEdit",
+    "NpcAction",
+    "CharEdit",
+    "WorldEdit",
+    "EffectTool",
+    "launcher",
+    "XmlConvert"
+  ],
+  "preserved_legacy_programs": [
+    "D:\\srcgs\\Client EP9\\LegacyPrograms_x86\\launcher4d.exe",
+    "D:\\srcgs\\Client EP9\\LegacyPrograms_x86\\RanOnline.exe",
+    "D:\\srcgs\\Client EP9\\LegacyPrograms_x86\\RanOnlineGS.exe",
+    "D:\\srcgs\\Client EP9\\LegacyPrograms_x86\\RanOnlineInstallerD.exe",
+    "D:\\srcgs\\Client EP9\\LegacyPrograms_x86\\VerManD.exe"
+  ],
+  "legacy_directory": "D:\\srcgs\\Client EP9\\LegacyPrograms_x86",
+  "native_files_preserved": 50,
+  "font": "Tahoma 8pt regular",
+  "editor_loading_profiles": [
+    "ItemEdit",
+    "SkillEdit",
+    "MobNpcEdit",
+    "GenItemTool",
+    "QuestEdit",
+    "NpcAction"
+  ],
+  "excel_runtime": "Existing genuine LibXL 3.3.1 x86 via C API",
+  "gui_verified": false,
+  "files_deleted": false,
+  "runtime_startup_checks": [
+    {
+      "tool": "ItemEdit",
+      "exe": "D:\\srcgs\\Client EP9\\ItemEdit.exe",
+      "main_dialog_accessibility_verified": true,
+      "items_load_ms": 2062,
+      "screenshot_verified": false,
+      "log": "D:\\srcgs\\Client EP9\\log\\LOG_24992_261005_0058.csv",
+      "asset_issue": "Missing randomOption_LV200_RARE_ZIN_Zeita_jr.bin reported by item data loader"
+    }
+  ],
+  "screenshot_capture_error": "FrameArrived timed out: timed out waiting on channel"
+}

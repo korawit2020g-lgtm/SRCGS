@@ -1,0 +1,239 @@
+[
+  {
+    "name": "CommentTool",
+    "fonts": 8,
+    "nonstandard": 8,
+    "calls": []
+  },
+  {
+    "name": "CompareTool",
+    "fonts": 13,
+    "nonstandard": 13,
+    "calls": [
+      {
+        "file": "CompareTool\\CompareToolDlg.cpp",
+        "line": 774,
+        "text": "\tfontMain.CreateFont(16,                        // nHeight"
+      },
+      {
+        "file": "CompareTool\\CompareToolDlg.cpp",
+        "line": 778,
+        "text": "\t\t\t\t\t\tFW_BOLD,                   // nWeight"
+      },
+      {
+        "file": "CompareTool\\CompareToolDlg.cpp",
+        "line": 789,
+        "text": "\tfontSub.CreateFont(14,                        // nHeight"
+      }
+    ]
+  },
+  {
+    "name": "DataCheckTool",
+    "fonts": 2,
+    "nonstandard": 2,
+    "calls": [
+      {
+        "file": "DataCheckTool\\DataCheckToolDlg.cpp",
+        "line": 257,
+        "text": "\tfontMain.CreateFont(16,                        // nHeight"
+      },
+      {
+        "file": "DataCheckTool\\DataCheckToolDlg.cpp",
+        "line": 261,
+        "text": "\t\tFW_BOLD,                   // nWeight"
+      },
+      {
+        "file": "DataCheckTool\\DataCheckToolDlg.cpp",
+        "line": 272,
+        "text": "\tfontSub.CreateFont(14,                        // nHeight"
+      }
+    ]
+  },
+  {
+    "name": "FileSystem",
+    "fonts": 0,
+    "nonstandard": 0,
+    "calls": []
+  },
+  {
+    "name": "GMCharEdit",
+    "fonts": 69,
+    "nonstandard": 69,
+    "calls": [
+      {
+        "file": "GMCharEdit\\MainFrm.cpp",
+        "line": 367,
+        "text": "\t\tGMTOOL::Create(m_szAppPath, pApp->GetSubPath(), pApp->GetServiceProvider());"
+      }
+    ]
+  },
+  {
+    "name": "HelpEdit",
+    "fonts": 2,
+    "nonstandard": 2,
+    "calls": []
+  },
+  {
+    "name": "ItemDataMergerTool",
+    "fonts": 4,
+    "nonstandard": 4,
+    "calls": []
+  },
+  {
+    "name": "LevelEdit",
+    "fonts": 32,
+    "nonstandard": 0,
+    "calls": [
+      {
+        "file": "LevelEdit\\LevelEditViewD3d.cpp",
+        "line": 202,
+        "text": "    CSplashFactory factory;"
+      },
+      {
+        "file": "LevelEdit\\LevelEditViewD3d.cpp",
+        "line": 228,
+        "text": "    HRESULT logicResult = GMTOOL::Create(pFrame->m_szAppPath, pPath, pApp->GetServiceProvider(), NULL,"
+      },
+      {
+        "file": "LevelEdit\\LevelEditViewD3d.cpp",
+        "line": 229,
+        "text": "        boost::bind(&CSplashFactory::DisplayMessage, &factory, _1),"
+      },
+      {
+        "file": "LevelEdit\\LevelEditViewD3d.cpp",
+        "line": 230,
+        "text": "        boost::bind(&CSplashFactory::DisplayProgress, &factory, _1), EditorLoad::LevelEdit);"
+      },
+      {
+        "file": "LevelEdit\\Edit\\ToolBarEx.cpp",
+        "line": 81,
+        "text": "\tif( !CreateFont(m_lfHeight, m_lfWeight, m_strFaceName) )"
+      },
+      {
+        "file": "LevelEdit\\Edit\\ToolBarEx.cpp",
+        "line": 90,
+        "text": "BOOL CSmartComboBox::CreateFont(LONG lfHeight, LONG lfWeight, LPCTSTR lpszFaceName)"
+      }
+    ]
+  },
+  {
+    "name": "MMPC",
+    "fonts": 2,
+    "nonstandard": 2,
+    "calls": []
+  },
+  {
+    "name": "MoneyManager",
+    "fonts": 4,
+    "nonstandard": 4,
+    "calls": []
+  },
+  {
+    "name": "REditor",
+    "fonts": 0,
+    "nonstandard": 0,
+    "calls": []
+  },
+  {
+    "name": "RanOnlineEd",
+    "fonts": 11,
+    "nonstandard": 11,
+    "calls": [
+      {
+        "file": "RanOnlineEd\\RanOnlineEdMainFrm.cpp",
+        "line": 111,
+        "text": "    CSplashFactory factory;"
+      },
+      {
+        "file": "RanOnlineEd\\RanOnlineEdMainFrm.cpp",
+        "line": 164,
+        "text": "    GMTOOL::Create(AppPath.c_str(), pApp->GetSubPath(), pApp->GetServiceProvider(), NULL,"
+      },
+      {
+        "file": "RanOnlineEd\\RanOnlineEdMainFrm.cpp",
+        "line": 165,
+        "text": "        boost::bind(&CSplashFactory::DisplayMessage, &factory, _1),"
+      },
+      {
+        "file": "RanOnlineEd\\RanOnlineEdMainFrm.cpp",
+        "line": 166,
+        "text": "        boost::bind(&CSplashFactory::DisplayProgress, &factory, _1));"
+      }
+    ]
+  },
+  {
+    "name": "RanStatistics",
+    "fonts": 6,
+    "nonstandard": 6,
+    "calls": []
+  },
+  {
+    "name": "RandomOptionEdit",
+    "fonts": 3,
+    "nonstandard": 3,
+    "calls": []
+  },
+  {
+    "name": "RandomOptionTool",
+    "fonts": 2,
+    "nonstandard": 2,
+    "calls": []
+  },
+  {
+    "name": "ReportFiles",
+    "fonts": 0,
+    "nonstandard": 0,
+    "calls": []
+  },
+  {
+    "name": "SNSTool",
+    "fonts": 4,
+    "nonstandard": 4,
+    "calls": []
+  },
+  {
+    "name": "SoundSourceManager",
+    "fonts": 5,
+    "nonstandard": 5,
+    "calls": []
+  },
+  {
+    "name": "SpecialTool",
+    "fonts": 23,
+    "nonstandard": 23,
+    "calls": [
+      {
+        "file": "SpecialTool\\SpecialToolDlg.cpp",
+        "line": 137,
+        "text": "    CSplashFactory factory;"
+      },
+      {
+        "file": "SpecialTool\\SpecialToolDlg.cpp",
+        "line": 219,
+        "text": "    GMTOOL::Create(m_szAppPath, pApp->GetSubPath(), pApp->GetServiceProvider(), NULL,"
+      },
+      {
+        "file": "SpecialTool\\SpecialToolDlg.cpp",
+        "line": 220,
+        "text": "        boost::bind(&CSplashFactory::DisplayMessage, &factory, _1),"
+      },
+      {
+        "file": "SpecialTool\\SpecialToolDlg.cpp",
+        "line": 221,
+        "text": "        boost::bind(&CSplashFactory::DisplayProgress, &factory, _1));"
+      }
+    ]
+  },
+  {
+    "name": "StringEncrypt",
+    "fonts": 1,
+    "nonstandard": 1,
+    "calls": []
+  },
+  {
+    "name": "TextureTool",
+    "fonts": 0,
+    "nonstandard": 0,
+    "calls": []
+  }
+]

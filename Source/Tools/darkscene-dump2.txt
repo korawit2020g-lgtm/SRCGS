@@ -1,0 +1,86 @@
+Opened log file 'D:\srcgs\SourceGS64bit\Source\Tools\darkscene-dump2.txt'
+
+Microsoft (R) Windows Debugger Version 10.0.19041.5609 AMD64
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\atlmfc.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\concurrency.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\cpp_rest.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\stl.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Data.Json.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Media.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\windows.natvis'
+NatVis script successfully loaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\winrt.natvis'
+
+Loading Dump File [C:\Users\admin\Desktop\gs log\Client Error Log\2\crashdump.dmp]
+User Mini Dump File: Only registers, stack and portions of memory are available
+
+
+************* Path validation summary **************
+Response                         Time (ms)     Location
+OK                                             D:\srcgs\SourceGS64bit\Source\_Bin\x64\Release
+Symbol search path is: D:\srcgs\SourceGS64bit\Source\_Bin\x64\Release
+Executable search path is: 
+Windows 10 Version 19045 MP (16 procs) Free x64
+Product: WinNt, suite: SingleUserTS
+19041.1.amd64fre.vb_release.191206-1406
+Machine Name:
+Debug session time: Mon Oct  5 22:30:54.000 2026 (UTC + 7:00)
+System Uptime: 0 days 15:47:01.868
+Process Uptime: 0 days 0:05:57.000
+................................................................
+................................................................
+..............................
+This dump file has an exception of interest stored in it.
+The stored exception information can be accessed via .ecxr.
+(4a4.1410): Access violation - code c0000005 (first/second chance not available)
+For analysis of this file, run !analyze -v
+ntdll!NtGetContextThread+0x14:
+00007ffb`242af3f4 c3              ret
+0:026> .ecxr; kb; lmv m Game; q
+Unable to load image D:\srcgs\Client_Player_x64\Game.exe, Win32 error 0n2
+*** WARNING: Unable to verify timestamp for Game.exe
+rax=00000000ffbd7320 rbx=000000008f145e20 rcx=0042004200410060
+rdx=0000000000000000 rsi=0000000000000000 rdi=0042004200410060
+rip=00000001401fad2a rsp=000000000014d610 rbp=0000000045fdc760
+ r8=0042004200410060  r9=000000008f145e20 r10=0000000000000040
+r11=20002010000000c0 r12=000000008f145e20 r13=000000008f384680
+r14=0000000000000000 r15=0000000000000001
+iopl=0         nv up ei pl nz na pe nc
+cs=0033  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00010202
+Game+0x1fad2a:
+00000001`401fad2a 488b01          mov     rax,qword ptr [rcx] ds:00420042`00410060=????????????????
+  *** Stack trace for last set context - .thread/.cxr resets it
+RetAddr           : Args to Child                                                           : Call Site
+00000000`00000070 : 00000000`00140008 00000000`00000000 00000000`00000070 00000000`8f145e20 : Game+0x1fad2a
+00000000`00140008 : 00000000`00000000 00000000`00000070 00000000`8f145e20 00000001`403730e2 : 0x70
+00000000`00000000 : 00000000`00000070 00000000`8f145e20 00000001`403730e2 00000000`00580000 : 0x140008
+start             end                 module name
+00000001`40000000 00000001`4193a000   Game     T (no symbols)           
+    Loaded symbol image file: Game.exe
+    Image path: D:\srcgs\Client_Player_x64\Game.exe
+    Image name: Game.exe
+    Timestamp:        Mon Oct  5 22:11:30 2026 (6AC3BE22)
+    CheckSum:         00000000
+    ImageSize:        0193A000
+    File version:     1.0.0.0
+    Product version:  1.0.0.0
+    File flags:       0 (Mask 3F)
+    File OS:          4 Unknown Win32
+    File type:        1.0 App
+    File date:        00000000.00000000
+    Translations:     0000.04b0 0000.04e4 0409.04b0 0409.04e4
+    Information from resource tables:
+quit:
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers\winrt.natvis'

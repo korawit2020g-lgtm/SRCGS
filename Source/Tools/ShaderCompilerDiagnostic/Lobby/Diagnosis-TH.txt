@@ -1,0 +1,24 @@
+รายงานฉากดำจาก Client Error Log\2 (2026-10-05)
+
+customlog.txt เวลา 22:30:06-07 พบ VisualMaterial file not exist:
+bz_building_colorup_001.vm ซ้ำหลายครั้ง
+ไฟล์นี้มีอยู่จริงใน Client_Player_x64\Data\visualmaterial ขนาด 64,238 ไบต์
+ข้อความเดียวกันใช้กรณีคอมไพล์ shader ไม่ผ่านด้วย จึงไม่ได้หมายถึงไฟล์ขาดเสมอไป
+
+แยก shader 5 แบบจากไฟล์และใช้ D3DX9_43 compiler ตรวจ:
+โหมดปกติ: X3025 global variables are implicitly constant
+โหมด compatibility (0x1000 /Gec): ผ่านทั้ง object, color, lightmap, skin, skinobject
+VisualMaterialCompileCompat.h ที่แก้ไว้เปิดโหมดนี้สำหรับ x64 แล้ว
+
+รายงาน crashdump.dmp เป็น Game.exe timestamp 22:11:30
+ใช้ Game.pdb รุ่นเดียวกันใน Tools\Backups\20261005-222415-monster-outfit-render
+พบ crash ใน TextureManager::Resource::GetTexture -> NSTexCombine::CreateOverlay
+-> DxCharPart::MakeOverlayTex -> RestoreDeviceObjects ขณะเปลี่ยนขนาดหน้าต่าง
+ยังไม่ได้แก้ crash นี้ และยังไม่มีหลักฐานว่าเป็นสาเหตุเดียวกับฉากดำ
+
+Game.exe ใน Client_Player_x64 ณ เวลาอ่านรายงานมี SHA256 ตรงกับ binary
+ล่าสุดจาก _Bin\x64\Release และตรงกับแพ็ก MonsterOutfitFix-20261005-223055
+รายงานโฟลเดอร์ 2 จึงเกิดจากรุ่นก่อนติดตั้ง shader compatibility
+log เปิดเกมรอบใหม่ 22:49 ไม่พบ bz_building_colorup_001.vm โหลดล้มเหลว
+ยังพบ vEyeVector คอมไพล์ไม่ผ่านใน shader preview ของ command บางตัว
+ยังไม่ได้ตรวจภาพหลังติดตั้งหรือยืนยันว่าฉากกลับมาแสดงครบจากการเล่นจริง

@@ -1,0 +1,48 @@
+ผลบิลด์ Visual Studio 2026 Release | x64
+==========================================
+ไฟล์อ้างอิง: D:\srcgs\SourceGS64bit\Source\Tools\build-Build-Release-x64.log
+บิลด์ solution ทั้งชุดผ่าน: False
+error ที่ไม่ใช่ linker: 0
+
+แก้และยืนยันแล้ว:
+* Json.lib และ GUIBase Release x64 สร้างจาก JSONcpp 0.5.0 ที่ headers ตรงกัน
+* OpenSSL 1.0.2j สร้างด้วย MSVC v145 x64 /MD; Release ใช้ headers ชุดเดียวกัน
+* Xtreme Toolkit controls 15.0.2 สร้าง native x64 จาก implementation ที่มีอยู่
+* AgentServer เพิ่มการลิงก์ GameGuard server x64 ที่มีอยู่แล้ว
+* แยกนิยาม Excel จาก unity object โดยคงฟังก์ชันและ body เดิมครบ
+* SNSTool, AgentServer และ RanOnlineEd สร้าง .exe Release x64 ผ่านแล้ว
+
+ส่วนที่ยังต้องใช้ SDK:
+* LibXL: libxl.lib และ DLL x64 รุ่น 3.9.0 ที่ตรงกับ headers และ license เดิม
+  โปรแกรมที่เรียกอ่าน/เขียน Excel จริงยังต้องใช้ SDK นี้
+* Client protection: NPGameLib/AHClientInterface x64 พร้อม headers/ABI ที่ตรงกัน
+  ชุด client ที่พบเป็น x86; GameGuard server x64 แก้ link input แล้ว
+* VTC launcher: implementation x64 ที่ตรงกับ API vt_Autoupdate/ vt_run ปัจจุบัน
+  GuardUpdate.cpp เป็น API เก่า ไม่รองรับลายเซ็นปัจจุบัน
+* GFx Core/AS3/D3D9: implementation และ headers รุ่นเดียวกันสำหรับ source rebuild
+
+จำนวน diagnostic ที่ไม่ซ้ำในบิลด์ล่าสุด (รวม summary แยกต่างหาก):
+* Client protection SDK x64: 15
+* LibXL 3.9.0 x64: 12
+* Link summary: 13
+* VTC launcher matching x64 API: 2
+
+โปรเจกต์ที่ยังมี error:
+* AutoPatchMan_2008_2026
+* Basic_2008_2026
+* CharEdit_2008_2026
+* EffectTool_2008_2026
+* Emulator_2008_2026
+* GenItemTool_2026
+* ItemEdit_2008_2026
+* MobNpcEdit_2008_2026
+* NpcAction_2008_2026
+* QuestEdit_2008_2026
+* SkillEdit_2008_2026
+* WorldEdit_2008_2026
+* XmlConvert_2026
+
+รายละเอียด: Source\Tools\link-dependency-review.json
+ผลบิลด์เป้าหมายที่ผ่าน: Source\Tools\build-AgentServer-RanOnlineEd-Release-x64.log
+ยังไม่ได้ยืนยันการรันจริง หรือบิลด์ Debug/ReleaseD ทั้งชุด
+ไฟล์ต้นฉบับและ SDK เดิมคงอยู่ทั้งหมด; ไม่มีคำสั่งลบ/Clean/Rebuild

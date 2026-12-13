@@ -1,0 +1,4 @@
+LIBRARY GS_VTC90
+EXPORTS
+    ?vt_run@@YA_NPBDPAD@Z=?gs_vt_run@@YA_NPBDPAD@Z
+    ?vt_Autoupdate@@YAXPBD0H0PAD@Z=?gs_vt_Autoupdate@@YAXPBD0H0PAD@Z

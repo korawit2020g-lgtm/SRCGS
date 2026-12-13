@@ -1,0 +1,55 @@
+{
+  "skeletons": {
+    "b_m_drm_agi.X": {
+      "matching": true,
+      "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_agi.x",
+      "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_agi.x"
+    },
+    "b_m_drm_pow.X": {
+      "matching": false,
+      "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_pow.x",
+      "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_pow.x"
+    },
+    "b_m_drm_spr.X": {
+      "matching": false,
+      "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m_drm_spr.x",
+      "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m_drm_spr.x"
+    },
+    "b_m.X": {
+      "matching": false,
+      "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_m.x",
+      "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_m.x"
+    },
+    "b_w_drm_agi.X": {
+      "matching": false,
+      "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_agi.x",
+      "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_agi.x"
+    },
+    "b_w_drm_pow.X": {
+      "matching": false,
+      "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_pow.x",
+      "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_pow.x"
+    },
+    "b_w_drm_spr.X": {
+      "matching": false,
+      "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w_drm_spr.x",
+      "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w_drm_spr.x"
+    },
+    "b_w.X": {
+      "matching": false,
+      "player": "D:\\srcgs\\Client_Player_x64\\Data\\Skeleton\\b_w.x",
+      "reference": "D:\\srcuf-mobile\\client ran mobile classic\\Data\\Skeleton\\b_w.x"
+    }
+  },
+  "unresolved_dependencies": [
+    {
+      "cfg": "a_m_e_058.cfg",
+      "dependency": {
+        "kind": "bin",
+        "name": "a_m_e_058.bin",
+        "player": null,
+        "reference": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto",
+  "stage": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data",
+  "archives": [
+    {
+      "relative": "Animation\\animation.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Animation\\animation.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Animation\\animation.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Animation\\animation.rcc",
+      "original_sha256": "9b99a6407c85783ee128e2607c36d5852fe070627bc8acf3b7f2989894282051",
+      "protected_sha256": "af98324aac555d8ff4bc86741db92a94ba89fb8f1e4657dbece7d49b2a571e5a",
+      "checks": [
+        "Protected 4887 entries",
+        "Verified 4887 entries, 5043695 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Effect\\Char\\effectchar.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Effect\\Char\\effectchar.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Effect\\Char\\effectchar.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Effect\\Char\\effectchar.rcc",
+      "original_sha256": "d1da5b21070a17591babffa47d667bece60f0cfc43a2a05824c41514c9ccc979",
+      "protected_sha256": "9e6658883ad1e8f150c949c49abb3181de1f6c298fee26093b82ce12d0e27991",
+      "checks": [
+        "Protected 195 entries",
+        "Verified 195 entries, 215356 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Effect\\effect.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Effect\\effect.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Effect\\effect.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Effect\\effect.rcc",
+      "original_sha256": "111e7c6c5edc9786aab7a68d5b30aebb9438c28803630f8e6165e6514f0298da",
+      "protected_sha256": "3bb9d83139cd6f3849b502d9c69463f7c3a334ab72ee67081dca199466043798",
+      "checks": [
+        "Protected 2550 entries",
+        "Verified 2550 entries, 15738179 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Glogic\\Activity\\activity.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Glogic\\Activity\\activity.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Glogic\\Activity\\activity.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Glogic\\Activity\\activity.rcc",
+      "original_sha256": "9571f461d98eb081377f58d5c2fb5928ecacbb4411a5ac672b06ce1d8ebf5d82",
+      "protected_sha256": "2255171e013df5af3739b62a69cbeacb77c467b3fa5f60d9fe3ce9854694567e",
+      "checks": [
+        "Protected 1 entries",
+        "Verified 1 entries, 590368 original bytes; authentication checks 1"
+      ]
+    },
+    {
+      "relative": "Glogic\\glogic.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Glogic\\glogic.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Glogic\\glogic.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Glogic\\glogic.rcc",
+      "original_sha256": "12a1a07d96ac41a3627117e295bfc24a9d7605d31d6fd730f00fe95743aec63f",
+      "protected_sha256": "90be8a3507fe6f06a39656e45a7c36563eab5ffc3841b6299904861c72b1a1a3",
+      "checks": [
+        "Protected 2433 entries",
+        "Verified 2433 entries, 57746755 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Glogic\\Quest\\quest.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Glogic\\Quest\\quest.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Glogic\\Quest\\quest.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Glogic\\Quest\\quest.rcc",
+      "original_sha256": "1abfa2b663c3ef82822a3aa7a6dfca8811bf94a6c3208089c5ae4c410b0bda20",
+      "protected_sha256": "c6181c368a3c0dffa5a9f17ce11378e90fa76f6012ca1a2ed8462bdf7646347e",
+      "checks": [
+        "Protected 1037 entries",
+        "Verified 1037 entries, 1840611 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Glogicserver\\glogicserver.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Glogicserver\\glogicserver.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Glogicserver\\glogicserver.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Glogicserver\\glogicserver.rcc",
+      "original_sha256": "455c77b1fd672e86a7b28a0252dd95b227a9db383660e6a35b4e731ae7c4bce2",
+      "protected_sha256": "a712e6887614d638181758cf5f84ed60f59e673b64af3509410645fd7bede874",
+      "checks": [
+        "Protected 865 entries",
+        "Verified 865 entries, 3808689 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "Map\\Map.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\Map\\Map.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\Map\\Map.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\Map\\Map.rcc",
+      "original_sha256": "a094967ccf125394aee1efbabbfca284df44bb0b84efc94efe38938a94543fef",
+      "protected_sha256": "ac3b80f397abddfcbc0d907c10cc91eaf8f08a076c65d0b6f63e9658e916f0b0",
+      "checks": [
+        "Protected 392 entries",
+        "Verified 392 entries, 54451 original bytes; authentication checks 3"
+      ]
+    },
+    {
+      "relative": "SkinObject\\SkinObject.rcc",
+      "original": "D:\\srcgs\\Client EP9\\Data\\SkinObject\\SkinObject.rcc",
+      "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-110344-rcc-crypto\\Data\\SkinObject\\SkinObject.rcc",
+      "staged": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\RccCryptoStage\\20261005-110344\\Data\\SkinObject\\SkinObject.rcc",
+      "original_sha256": "09c6450261d6372d125f2b468dcd9e1c6c4975af61289f39ddc99d88d32391c7",
+      "protected_sha256": "f6a0dda8b63da0f7128e07fbcc4368da91b0b5c2fbced1b30323e5900e064273",
+      "checks": [
+        "Protected 10652 entries",
+        "Verified 10652 entries, 21623639 original bytes; authentication checks 3"
+      ]
+    }
+  ],
+  "verified": true
+}

@@ -1,0 +1,321 @@
+{
+  "updated_at": "2026-10-05T09:54:20.414599",
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261005-095420-remaining-editor-usability",
+  "source_backup": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\Backups\\20261005-093802-remaining-editor-usability",
+  "planned": [
+    {
+      "executable": "CommentTool",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CommentTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\CommentTool.exe",
+      "sha256": "5b04fa7ef03a3df491c78ce4ebf5a3fece46bab9367f7cf9c38b0daf6f374ebe",
+      "dialogs_verified": 8,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "CompareTool",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CompareTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\CompareTool.exe",
+      "sha256": "e6aa8f8793a14ab13b853fc46c0f2f0a913872383a315630f42dc93939417e7e",
+      "dialogs_verified": 13,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "DataCheckTool",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\DataCheckTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\DataCheckTool.exe",
+      "sha256": "13ba69cf9923921c081522376ca31973cd3dec464213adae41033929f7489f8c",
+      "dialogs_verified": 2,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "GMCharEdit",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\GMCharEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\GMCharEdit.exe",
+      "sha256": "4e942f8c75638ee66208a6b651c2f68d5c0b2cd06a6229f847f5872d32d8e0a7",
+      "dialogs_verified": 69,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "HelpEdit",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\HelpEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\HelpEdit.exe",
+      "sha256": "a7cf7cf8630a00ab3cce8fb62530c222a3a93b4b0b8d0b282f4686c4a0ce3503",
+      "dialogs_verified": 2,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "ItemDataMergerTool",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ItemDataMergerTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\ItemDataMergerTool.exe",
+      "sha256": "b7a8c2be33c7f9a1d6983ba7c9de8ed13a652d635128b416157f2785396f83cc",
+      "dialogs_verified": 4,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "bugtrap-x64.dll",
+        "tbbmalloc_proxy.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "MMPC",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MMPC.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\MMPC.exe",
+      "sha256": "bc83c413a8b3b496c9dd87c32ef37bda705a888196679ee27b11627ba7260499",
+      "dialogs_verified": 2,
+      "local_dlls_x64": [
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "executable": "MoneyManager",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MoneyManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\MoneyManager.exe",
+      "sha256": "d62457263ea3de9ec0fa6367fedc6efd5fbd78df71ad69ab7ace712adb73f3b4",
+      "dialogs_verified": 4,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "RanOnlineEd",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineEd.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\RanOnlineEd.exe",
+      "sha256": "e73b637b2348a645906f5cdced0b895cab80a17c04a529c8277a2718d31b2332",
+      "dialogs_verified": 11,
+      "local_dlls_x64": [
+        "bugtrap-x64.dll",
+        "tbbmalloc_proxy.dll",
+        "tbb.dll",
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll"
+      ]
+    },
+    {
+      "executable": "RanStatistics",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanStatistics.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\RanStatistics.exe",
+      "sha256": "6abb9b8b770e6940c97a62fecd2b83a2c37e30d454827b64cd1dc09275465422",
+      "dialogs_verified": 6,
+      "local_dlls_x64": [
+        "tbbmalloc_proxy.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "executable": "RandomOptionEdit",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\RandomOptionEdit.exe",
+      "sha256": "7fcea1a420fdd79233cb8faf8028b63b20e4462aaf350047c961c5222adc5fb3",
+      "dialogs_verified": 3,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "RandomOptionTool",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\RandomOptionTool.exe",
+      "sha256": "fee5537ce05e0c8261c7ec656d869f6bae8ae9f51604e6756e8807b693717d2c",
+      "dialogs_verified": 2,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll"
+      ]
+    },
+    {
+      "executable": "SNSTool",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SNSTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\SNSTool.exe",
+      "sha256": "b07380e4f41a10204b1575356ac6acbcf34f6e83099dcb04077310a179bb275f",
+      "dialogs_verified": 4,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "SoundSourceManager",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SoundSourceManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\SoundSourceManager.exe",
+      "sha256": "cbbba285a0ddda1ee05adbc5121d7789c612835ca1ec456187e1e8b8a8db7fb7",
+      "dialogs_verified": 5,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "SpecialTool",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SpecialTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\SpecialTool.exe",
+      "sha256": "b1434dce70165de37650e15f334f336cb85cb5e27ba7b342c2df47a10adfe59d",
+      "dialogs_verified": 23,
+      "local_dlls_x64": [
+        "tbbmalloc_proxy.dll",
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "StringEncrypt",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\StringEncrypt.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\StringEncrypt.exe",
+      "sha256": "caea9b7f9d84c3baef072eef3e68172a3da8f0b63241fe8062d70cc4fd9f6d4b",
+      "dialogs_verified": 1,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "tbbmalloc_proxy.dll"
+      ]
+    },
+    {
+      "executable": "FileSystem",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FileSystem.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\FileSystem.exe",
+      "sha256": "0ff026d84eb87cafdb05d03105463c449c3b72180c1c55d6ea454d4e53a1b00f",
+      "dialogs_verified": 3,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "tbbmalloc_proxy.dll"
+      ]
+    },
+    {
+      "executable": "TextureTool",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\TextureTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\TextureTool.exe",
+      "sha256": "eb1b8476d64dd17975d783c8e05c40a3b1394f66380a28636cefb6e76700e9f4",
+      "dialogs_verified": 1,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "d3dx9_43.dll",
+        "physx3_x64.dll",
+        "physx3common_x64.dll",
+        "physx3cooking_x64.dll",
+        "tbbmalloc_proxy.dll",
+        "bugtrap-x64.dll",
+        "tbb.dll"
+      ]
+    },
+    {
+      "executable": "REditor",
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\REditor.exe",
+      "destination": "D:\\srcgs\\Client EP9\\Native_x64\\REditor.exe",
+      "sha256": "4d4d1595e2515abd08917e94da3211e20b5c92f2366584adfe3c41d0f5009fab",
+      "dialogs_verified": 9,
+      "local_dlls_x64": [
+        "vcruntime140.dll",
+        "tbbmalloc_proxy.dll"
+      ]
+    }
+  ],
+  "copied": [
+    "CommentTool",
+    "CompareTool",
+    "DataCheckTool",
+    "GMCharEdit",
+    "HelpEdit",
+    "ItemDataMergerTool",
+    "MMPC",
+    "MoneyManager",
+    "RanOnlineEd",
+    "RanStatistics",
+    "RandomOptionEdit",
+    "RandomOptionTool",
+    "SNSTool",
+    "SoundSourceManager",
+    "SpecialTool",
+    "StringEncrypt",
+    "FileSystem",
+    "TextureTool",
+    "REditor"
+  ],
+  "files_deleted": false,
+  "gui_verified": false,
+  "other_deployed_files_preserved": 132,
+  "dialogs_verified": 172,
+  "core_six_preserved": true
+}

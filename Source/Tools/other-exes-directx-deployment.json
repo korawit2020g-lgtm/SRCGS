@@ -1,0 +1,176 @@
+{
+  "created_at": "2026-10-04T20:50:57.046819",
+  "backup": "D:\\srcgs\\Client EP9\\Backups\\20261004-205054-other-exes-directx",
+  "files": [
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AuthServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\AuthServer.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "376d0fd681c2dda10b803e93cfa8d45167105175f3b13bf0efb1486fc80d25e4",
+      "sha256": "376d0fd681c2dda10b803e93cfa8d45167105175f3b13bf0efb1486fc80d25e4",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CacheServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\CacheServer.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "5fab19e5d8659f3355f530458d654bb15c6be9f28a42a5f57d29c185be914d96",
+      "sha256": "5fab19e5d8659f3355f530458d654bb15c6be9f28a42a5f57d29c185be914d96",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CommentTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\CommentTool.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "585d9a8def1cd490c9c2eab82c768938d4503d5fa0acb7aa4419ea000a4790ec",
+      "sha256": "585d9a8def1cd490c9c2eab82c768938d4503d5fa0acb7aa4419ea000a4790ec",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CompareTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\CompareTool.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "9106ccebee1f1b5caa57e3c105dde434799b7bde257a51f19f43e3f8a0af9f14",
+      "sha256": "9106ccebee1f1b5caa57e3c105dde434799b7bde257a51f19f43e3f8a0af9f14",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\DataCheckTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\DataCheckTool.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "58aa4025eba44b19470b97a291a5d23477f18617de352ac07f822c08af5d379e",
+      "sha256": "58aa4025eba44b19470b97a291a5d23477f18617de352ac07f822c08af5d379e",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\GMCharEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\GMCharEdit.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "13a1884bd06a36d40a1659feb5048ea779ef4740744372bd7eb77fe47c564510",
+      "sha256": "13a1884bd06a36d40a1659feb5048ea779ef4740744372bd7eb77fe47c564510",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\HelpEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\HelpEdit.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "219ebf8cb85bc524e99aed48824a72853a946d9e1c23b559bf20997a4d5623da",
+      "sha256": "219ebf8cb85bc524e99aed48824a72853a946d9e1c23b559bf20997a4d5623da",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ItemDataMergerTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\ItemDataMergerTool.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "103938397f41e9c84103420fb7bf7f5650359244aaa0f7e206fdf38e7b64f17b",
+      "sha256": "103938397f41e9c84103420fb7bf7f5650359244aaa0f7e206fdf38e7b64f17b",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LevelEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\LevelEdit.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "221eb36e5895c578c8ac9baac778af2187b10776ac81e5e42b13aa02f49ca880",
+      "sha256": "221eb36e5895c578c8ac9baac778af2187b10776ac81e5e42b13aa02f49ca880",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MoneyManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\MoneyManager.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "5bb38daf0965c109ded0313aeb2ce54787e56e536614f68b554ff94aa0e8fc16",
+      "sha256": "5bb38daf0965c109ded0313aeb2ce54787e56e536614f68b554ff94aa0e8fc16",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PreDownloader.exe",
+      "destination": "D:\\srcgs\\Client EP9\\PreDownloader.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "0cf17d34ea08a388efd43cbcfd7181c2f52212b0d8dd744c81967b043735987f",
+      "sha256": "0cf17d34ea08a388efd43cbcfd7181c2f52212b0d8dd744c81967b043735987f",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionEdit.exe",
+      "destination": "D:\\srcgs\\Client EP9\\RandomOptionEdit.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "8e2ca16ad7b757348c2238aff7de823785529314f20c9721cb2c435c6128250d",
+      "sha256": "8e2ca16ad7b757348c2238aff7de823785529314f20c9721cb2c435c6128250d",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\RandomOptionTool.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "9756527091a9c2b84224a7108052860e98832469eb590575686a31fd1802952e",
+      "sha256": "9756527091a9c2b84224a7108052860e98832469eb590575686a31fd1802952e",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineEd.exe",
+      "destination": "D:\\srcgs\\Client EP9\\RanOnlineEd.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "9dbafb2b8e4225adc3708bfa990953559a2922dba09906abb58f05f9769d09b8",
+      "sha256": "9dbafb2b8e4225adc3708bfa990953559a2922dba09906abb58f05f9769d09b8",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ServerManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\ServerManager.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "bdac21b8d7bf12ac78bdd3bedbd224136c2131c87b18ef1b0ec6819cb567e327",
+      "sha256": "bdac21b8d7bf12ac78bdd3bedbd224136c2131c87b18ef1b0ec6819cb567e327",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SoundSourceManager.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SoundSourceManager.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "f663656d186baf27566ff352200cc87dc0840a5530a172203a6601342a1dd2e0",
+      "sha256": "f663656d186baf27566ff352200cc87dc0840a5530a172203a6601342a1dd2e0",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SpecialTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SpecialTool.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "7af56e34dacbf15b63182d9d0878a66d3106d4b441cc17ef97d413e7133337eb",
+      "sha256": "7af56e34dacbf15b63182d9d0878a66d3106d4b441cc17ef97d413e7133337eb",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\TextureTool.exe",
+      "destination": "D:\\srcgs\\Client EP9\\TextureTool.exe",
+      "kind": "updated x64 executable",
+      "before_sha256": "dcd2e4677f88419ad66fb9f32f0de0280f28baa4b00b7118164dce134197e3b0",
+      "sha256": "dcd2e4677f88419ad66fb9f32f0de0280f28baa4b00b7118164dce134197e3b0",
+      "machine": "0x8664"
+    },
+    {
+      "source": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServer.exe",
+      "destination": "D:\\srcgs\\Client EP9\\SymbolServer.exe",
+      "kind": "native system dbghelp routing",
+      "before_sha256": "14aa1ea473ea90cf479581ca86100abe2cf21183fee136d14e4e3f418d8489fb",
+      "sha256": "b22d98c09b86c1eaabb1b168fc8621bfb92ec41f3f99f997f4d672ef17324120",
+      "machine": "0x8664"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\d3dxof.dll",
+      "destination": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\d3dxof.dll",
+      "kind": "x86 DirectX runtime",
+      "before_sha256": "ed4b421a10d24dc03b0372d11924b415ed0cdc8896490826344879d58dc0d11b",
+      "sha256": "ed4b421a10d24dc03b0372d11924b415ed0cdc8896490826344879d58dc0d11b",
+      "machine": "0x14c"
+    },
+    {
+      "source": "C:\\Windows\\SysWOW64\\d3dx9_26.dll",
+      "destination": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x86\\Release\\d3dx9_26.dll",
+      "kind": "x86 DirectX runtime",
+      "before_sha256": "8ea96fe01c3c86a36fcb3795ae03eb12034003e335ef475571efaeda17c5bc78",
+      "sha256": "8ea96fe01c3c86a36fcb3795ae03eb12034003e335ef475571efaeda17c5bc78",
+      "machine": "0x14c"
+    }
+  ],
+  "applications_executed": false,
+  "original_files_deleted": false
+}

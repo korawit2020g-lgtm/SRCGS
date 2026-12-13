@@ -1,0 +1,266 @@
+[
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AgentServer.exe",
+    "machine": "0x8664",
+    "sha256": "a87a3aae910c9f0e0e89508d9fef2b4353ead1ef0d04f174bb48ef4cae18191a",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\AuthServer.exe",
+    "machine": "0x8664",
+    "sha256": "57c30bbef131e4838470713eb1f8d82f96ac0b7c10217ce90b2698965fa98f94",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\BugTrap-x64.dll",
+    "machine": "0x8664",
+    "sha256": "88be2de5d6b85d65cc1c6f8f525299699932b69812a947bf23ae104ffad84d54",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CacheServer.exe",
+    "machine": "0x8664",
+    "sha256": "1baeceab230b2d33e799499def055f0aae36965b408faf8da29888bf399674a6",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CommentTool.exe",
+    "machine": "0x8664",
+    "sha256": "c9daaea164957528ae8fef4ddf19863ff5472193504c3eefc5aed57f4076cec9",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\CompareTool.exe",
+    "machine": "0x8664",
+    "sha256": "435a27546969372efbdced8883b85bbd308bf910046582ac55f6da3cc1fa4559",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\DataCheckTool.exe",
+    "machine": "0x8664",
+    "sha256": "37908f1ad3bb966b3af77943311d6a089cc81156ebcc548b6e614daf9739d70d",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FieldServer.exe",
+    "machine": "0x8664",
+    "sha256": "98158526e98a0beacd01fc82817982eebf4604401fd6f5570b294f2693b9242c",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\FileSystem.exe",
+    "machine": "0x8664",
+    "sha256": "64796dca6351e527ad0e06200d859149b34830f2132eb650b604abb94b689dd9",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\GMCharEdit.exe",
+    "machine": "0x8664",
+    "sha256": "45b55466fa0c81af7a0ebef13cdbf3643fff7a32729afdfa55c7028518e30f38",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\HelpEdit.exe",
+    "machine": "0x8664",
+    "sha256": "4c58157bfbd08caec81d88704e68d9b7939269fe7fad1690b6b6a356c6e074ab",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ItemDataMergerTool.exe",
+    "machine": "0x8664",
+    "sha256": "fe69c27f6f5610405cf370af4e2ddef2a47807d77db6f7e931f6410b07da03fa",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LevelEdit.exe",
+    "machine": "0x8664",
+    "sha256": "1b20dd18bbcea2c83d0c1f66aa6a62c0276796b79e71bd9107909cde4ca1c7ce",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\LoginServer.exe",
+    "machine": "0x8664",
+    "sha256": "b88bd5470364b349d101de2dbce754c8254a1671f7f8ca73bb4ba06346057a75",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MinWebLauncher.ocx",
+    "machine": "0x8664",
+    "sha256": "fa34084bcd0f19707b6a0bd0f4f538df37808c8e7a50f1746f62bb31bc9008a5",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MMPC.exe",
+    "machine": "0x8664",
+    "sha256": "540edb77a16aba1e6d053b753c29726971cac97e0ddb839a4e95ac480605b089",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\MoneyManager.exe",
+    "machine": "0x8664",
+    "sha256": "db0d14add955dac614146038fc30eae562598909690abdf3503e38d7a4423314",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PhysX3_x64.dll",
+    "machine": "0x8664",
+    "sha256": "0232a7cf2cd80061905a43e25bcd94c89a69ab24a48c1edf962ee0b5d42a1cb4",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PhysX3Common_x64.dll",
+    "machine": "0x8664",
+    "sha256": "ca7990265d7fb679a4604f108676e979c688ba1558d31c0dbfe0188a6b4c90b6",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PhysX3Cooking_x64.dll",
+    "machine": "0x8664",
+    "sha256": "4478b2511a0b248969a9f255bef06d928f602cbebaa4f0e9320af687c9657f49",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\PreDownloader.exe",
+    "machine": "0x8664",
+    "sha256": "1de1d2d62fad8f053ee823debc81ba1f940091118a059089533f8f4cc792a4db",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionEdit.exe",
+    "machine": "0x8664",
+    "sha256": "aa9c053defd205d1bccdb68501c069ae6c4471308f522b70c9b8bb993a0b45b1",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RandomOptionTool.exe",
+    "machine": "0x8664",
+    "sha256": "330dbcd56819f62ee21b43815d3a00a3bcb1d1103aeb8e7de6ca72b5ef41c4bf",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineEd.exe",
+    "machine": "0x8664",
+    "sha256": "1ec36322e717fc041928bdf174233d84956fead5066a21b9724d45dc6bcffba8",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanOnlineInstaller.exe",
+    "machine": "0x8664",
+    "sha256": "5d2c98d688f0442191f29bba6d126d3ef285f5ff78da2e84fe0d92e424b1bd24",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\RanStatistics.exe",
+    "machine": "0x8664",
+    "sha256": "0c8c46bab1cfefc2d80b7f495a11cbfd0f07b764c594e0d94603fb801bc037e3",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\REditor.exe",
+    "machine": "0x8664",
+    "sha256": "78241f3fc7c2d60ed137ba134a5d9e3165ebe1f982f00163b33623385904ce33",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ReportFiles.exe",
+    "machine": "0x8664",
+    "sha256": "5e854fde5bdc9daba856e647ee4a6f2ac4980045bf1d6a5ecf35eb9eba2852d0",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\ServerManager.exe",
+    "machine": "0x8664",
+    "sha256": "c019671bbb7f1a6aefd86843ecfbf068d640c7ed5a51e304b680437f0bdaca95",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SessionServer.exe",
+    "machine": "0x8664",
+    "sha256": "8bcbcd5b2d1d5c0935158fced9da42cd65c5074ae3e742070edd93b4f1235d60",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SNSTool.exe",
+    "machine": "0x8664",
+    "sha256": "2052519111832e137ee7dee104513a0f9c248efcfc8917b099923ed68cb5ef6e",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SoundSourceManager.exe",
+    "machine": "0x8664",
+    "sha256": "b234a09f25b17c2a8b95075c7bfc017ea9ff8749a46c77d9961605c8fc216920",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SpecialTool.exe",
+    "machine": "0x8664",
+    "sha256": "f81ba46e65c28567358466435aac5a7395bd39413cd02781ccab0fdf52386a57",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\StringEncrypt.exe",
+    "machine": "0x8664",
+    "sha256": "5415163fd1bc997b0e81b66777538cec8b9cc55e8f53fac8f983a7fa13db67ec",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServer.exe",
+    "machine": "0x8664",
+    "sha256": "5312d530641ff01467042c24ac8314bddd816f260dc0daaf6b58bb1152f72b3e",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServerForLauncher.exe",
+    "machine": "0x8664",
+    "sha256": "0be92b6e278bb02d1ddc7b876ac6893ec0a91ff7c36052aeaf10b8f41125bd95",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\SymbolServerForTools.exe",
+    "machine": "0x8664",
+    "sha256": "537df2cfb6407bfb091dccf095b454bfb301ebc2c9b1d8c11e54d739ce989104",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\tbb.dll",
+    "machine": "0x8664",
+    "sha256": "989f3931cd33f8c920cd9ef05284f14dfd3438b308d00cb07adaecda2e025056",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\tbbmalloc.dll",
+    "machine": "0x8664",
+    "sha256": "25c9a71ed1357c413815a6cafdc04ba0badc40ac0330efc906a6e4ac5d05c0dd",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\tbbmalloc_proxy.dll",
+    "machine": "0x8664",
+    "sha256": "3f41d563ff8ac849268f7b5c2add3ce1e64cbf20878b848aca14694cd52f1fc5",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\TextureTool.exe",
+    "machine": "0x8664",
+    "sha256": "476acaa8901a243306c2a29eae55d449f8d40c5a70702f47c591157e7797ea2b",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VerMan.exe",
+    "machine": "0x8664",
+    "sha256": "eed2bdab2c905769e5b1590b4ade45124b7265d7fd3dd5c76dd7139750ee4797",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VersionMaker.exe",
+    "machine": "0x8664",
+    "sha256": "3ba09fa72565ebc3ee10f1807f7b63b12e74f8c4ac719aa6a31909c71b9a3cb3",
+    "runtime_verified": false
+  },
+  {
+    "path": "D:\\srcgs\\SourceGS64bit\\Source\\_Bin\\x64\\Release\\VersionManager.exe",
+    "machine": "0x8664",
+    "sha256": "8661c632df4a59f42a4a0cf1f96344879d24ce1c897b7778293c77225057a423",
+    "runtime_verified": false
+  }
+]

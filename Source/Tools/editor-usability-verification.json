@@ -1,0 +1,169 @@
+{
+  "checked_at": "2026-10-05T00:57:28.965034",
+  "deployed_x86_tools": 11,
+  "dialog_fonts": [
+    {
+      "executable": "ItemEdit",
+      "dialogs_checked": 30,
+      "font": "Tahoma 8pt regular"
+    },
+    {
+      "executable": "SkillEdit",
+      "dialogs_checked": 19,
+      "font": "Tahoma 8pt regular"
+    },
+    {
+      "executable": "MobNpcEdit",
+      "dialogs_checked": 16,
+      "font": "Tahoma 8pt regular"
+    },
+    {
+      "executable": "GenItemTool",
+      "dialogs_checked": 14,
+      "font": "Tahoma 8pt regular"
+    },
+    {
+      "executable": "QuestEdit",
+      "dialogs_checked": 28,
+      "font": "Tahoma 8pt regular"
+    },
+    {
+      "executable": "NpcAction",
+      "dialogs_checked": 55,
+      "font": "Tahoma 8pt regular"
+    },
+    {
+      "executable": "CharEdit",
+      "dialogs_checked": 95,
+      "font": "Tahoma 8pt regular"
+    },
+    {
+      "executable": "WorldEdit",
+      "dialogs_checked": 80,
+      "font": "Tahoma 8pt regular"
+    },
+    {
+      "executable": "EffectTool",
+      "dialogs_checked": 35,
+      "font": "Tahoma 8pt regular"
+    },
+    {
+      "executable": "launcher",
+      "dialogs_checked": 22,
+      "font": "Tahoma 8pt regular"
+    },
+    {
+      "executable": "XmlConvert",
+      "dialogs_checked": 0,
+      "font": "Tahoma 8pt regular"
+    }
+  ],
+  "dll_checks": [
+    {
+      "dll": "bugtrap.dll",
+      "path": "D:\\srcgs\\Client EP9\\bugtrap.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "d3dx9_26.dll",
+      "path": "D:\\srcgs\\Client EP9\\d3dx9_26.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "d3dxof.dll",
+      "path": "D:\\srcgs\\Client EP9\\d3dxof.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "dbghelp.dll",
+      "path": "D:\\srcgs\\Client EP9\\dbghelp.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "gs_apex90.dll",
+      "path": "D:\\srcgs\\Client EP9\\gs_apex90.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "gs_vtc90.dll",
+      "path": "D:\\srcgs\\Client EP9\\gs_vtc90.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "libxl.dll",
+      "path": "D:\\srcgs\\Client EP9\\libxl.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "mfc140.dll",
+      "path": "D:\\srcgs\\Client EP9\\mfc140.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "msvcp140.dll",
+      "path": "D:\\srcgs\\Client EP9\\msvcp140.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "physx3_x86.dll",
+      "path": "D:\\srcgs\\Client EP9\\physx3_x86.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "physx3common_x86.dll",
+      "path": "D:\\srcgs\\Client EP9\\physx3common_x86.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "physx3cooking_x86.dll",
+      "path": "D:\\srcgs\\Client EP9\\physx3cooking_x86.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "tbb.dll",
+      "path": "D:\\srcgs\\Client EP9\\tbb.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "tbbmalloc_proxy.dll",
+      "path": "D:\\srcgs\\Client EP9\\tbbmalloc_proxy.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "vcomp140.dll",
+      "path": "D:\\srcgs\\Client EP9\\vcomp140.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    },
+    {
+      "dll": "vcruntime140.dll",
+      "path": "D:\\srcgs\\Client EP9\\vcruntime140.dll",
+      "exit_code": 0,
+      "result": "x86_dll_load=success error=0"
+    }
+  ],
+  "excel_c_api_roundtrip": {
+    "exit_code": 0,
+    "output": "LibXL C API x86 round trip: passed\n",
+    "diagnostic_file": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\LibXLCBridgeDiagnostic\\20261005-003859-roundtrip.xls"
+  },
+  "native_files_preserved": 50,
+  "failures": [],
+  "gui_verified": false,
+  "game_assets_changed": false,
+  "files_deleted": false
+}

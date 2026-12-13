@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-10-04T21:20:40.482353",
+  "native_zip_string_xml_pipeline_passed": true,
+  "output": [
+    "Native ZIP/XML diagnostic starting",
+    "Filter_Chat.xml: size=7127 allocated=7128 terminated=1 xml=1 utf8_pipeline=1 error= row=1 col=1",
+    "Filter_Name.xml: size=9286 allocated=9287 terminated=1 xml=1 utf8_pipeline=1 error= row=1 col=1"
+  ],
+  "files": [
+    {
+      "file": "Filter_Chat.xml",
+      "size": 7127,
+      "sha256": "c7b1bb1f9ca97e54ccefa71f5bccd72142d3384f2b5ac571933d40cec6b63ade",
+      "word_sections": [
+        "CHAR"
+      ],
+      "languages": [
+        "GS",
+        "cn",
+        "id",
+        "th",
+        "tw"
+      ]
+    },
+    {
+      "file": "Filter_Name.xml",
+      "size": 9286,
+      "sha256": "0d10584a66a7395a1ed3c2575abd502bccb6241161d4765d130d1c486525a376",
+      "word_sections": [
+        "CHAR",
+        "UNICODE"
+      ],
+      "languages": [
+        "GS",
+        "cn",
+        "id",
+        "th",
+        "tw"
+      ]
+    }
+  ],
+  "original_data_unchanged": true,
+  "game_or_server_executed": false,
+  "d3d_device_or_full_field_initialization_verified": false
+}

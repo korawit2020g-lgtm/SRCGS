@@ -1,0 +1,36 @@
+ชุดบิลด์เฉพาะส่วนที่พร้อม — Visual Studio 2026 Release | x64
+
+ผลบิลด์: ผ่าน; errors = 0
+บิลด์ 78 โปรเจกต์; เว้น 13 โปรเจกต์ชั่วคราว
+ตรวจ EXE/DLL/OCX ในโฟลเดอร์ Release: 49 ไฟล์ เป็น PE x64 (0x8664)
+
+เปิด Source\Smtm_2026_x64_Available.sln แล้วเลือก Release | x64 และ Build Solution
+หรือรัน Source\Build_Available_x64.cmd
+หรือ Source\Build_x64.cmd --available
+
+ไฟล์ผลลัพธ์: Source\_Bin\x64\Release
+ทุกโปรเจกต์ยังแสดงใน solution; โปรเจกต์ที่เว้นถูกปิดเฉพาะการ build อัตโนมัติ
+Source\Smtm_2026_x64.sln ชุดเต็มยังอยู่ และยังติด SDK x64 ตามรายงานเดิม
+รายการที่เว้นด้านล่างใช้กับโปรไฟล์ Available นี้เท่านั้น
+ไฟล์หลักทั้ง 6 รวม Game และ Emulator มีบิลด์ x64 แยกแล้ว ดู Source\Tools\core-x64-status.json
+เครื่องมือที่ต้องใช้ SDK x86 มีบิลด์แยก ดู Source\Tools\architecture-build-status.json
+ยังไม่ได้ทดสอบการรันจริง; ชุดนี้ยืนยันเฉพาะ Release | x64
+
+โปรเจกต์ที่เว้นชั่วคราวและ SDK ที่ต้องใช้:
+* EffectTool: Client protection SDK x64, LibXL 3.9.0 x64
+* WorldEdit: Client protection SDK x64, LibXL 3.9.0 x64
+* ItemEdit: LibXL 3.9.0 x64
+* MobNpcEdit: LibXL 3.9.0 x64
+* SkillEdit: LibXL 3.9.0 x64
+* NpcAction: LibXL 3.9.0 x64
+* QuestEdit: LibXL 3.9.0 x64
+* CharEdit: LibXL 3.9.0 x64
+* AutoPatchMan: VTC launcher matching x64 API
+* Basic: Client protection SDK x64, LibXL 3.9.0 x64
+* Emulator: Client protection SDK x64, LibXL 3.9.0 x64
+* GenItemTool: LibXL 3.9.0 x64
+* XmlConvert: LibXL 3.9.0 x64
+
+หลักฐาน build/hash: Source\Tools\available-x64-status.json
+Log: Source\Tools\build-available-Build-Release-x64.log
+ไฟล์โปรเจกต์ ซอร์ส และไลบรารีเดิมเก็บไว้ครบ

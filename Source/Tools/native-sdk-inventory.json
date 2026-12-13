@@ -1,0 +1,39 @@
+[
+  {
+    "name": "JSONcpp",
+    "project": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\NativeSDKs\\JSONcpp_2026_x64.vcxproj",
+    "guid": "{EF6730A6-B154-5B05-A8F1-81F1948C602D}",
+    "target": "Json",
+    "files": [
+      "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\src\\lib_json\\json_reader.cpp",
+      "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\src\\lib_json\\json_value.cpp",
+      "D:\\srcgs\\SourceGS64bit\\RanThirdParty\\NativeSources\\jsoncpp-0.5.0\\src\\lib_json\\json_writer.cpp"
+    ]
+  },
+  {
+    "name": "ToolkitControls",
+    "project": "D:\\srcgs\\SourceGS64bit\\Source\\Tools\\NativeSDKs\\ToolkitControls_2026_x64.vcxproj",
+    "guid": "{8CBA9FED-93BB-53B6-8630-9A5FD84474CA}",
+    "target": "ToolkitControls1502_native",
+    "files": [
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPColorManager.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPDrawHelpers.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPHookManager.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPImageManager.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPMarkupRender.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPNotifyConnection.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPPropExchange.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPResourceImage.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPResourceManager.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPRichRender.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPSystemHelpers.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPToolTipContext.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Common\\XTPWinThemeWrapper.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Controls\\ListBox\\XTPShortcutListBox.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Controls\\ListBox\\XTPShortcutListBoxTheme.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Controls\\Scroll\\XTPPageScroller.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\Controls\\Util\\XTPControlTheme.cpp",
+      "D:\\srcgs\\SourceGS64bit\\Source\\=XtremeToolkitInclude\\GraphicLibrary\\XTPGraphicBitmapPng.cpp"
+    ]
+  }
+]
