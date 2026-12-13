@@ -1,0 +1,72 @@
+param(
+    [string]$BinDir = (Join-Path $PSScriptRoot "_Bin\x64\Release"),
+    [string]$OutRoot = "D:\srcgs\Build-x64-Latest",
+    [switch]$UpdatePlayerClient
+)
+
+$ErrorActionPreference = "Stop"
+
+$serverDir = Join-Path $OutRoot "Server"
+$clientDir = Join-Path $OutRoot "Client"
+
+New-Item -ItemType Directory -Force -Path $serverDir | Out-Null
+New-Item -ItemType Directory -Force -Path $clientDir | Out-Null
+
+$serverFiles = @(
+    "AgentServer.exe",
+    "FieldServer.exe",
+    "LoginServer.exe",
+    "SessionServer.exe",
+    "CacheServer.exe",
+    "BugTrap-x64.dll",
+    "tbb.dll",
+    "tbbmalloc.dll",
+    "tbbmalloc_proxy.dll",
+    "VCRUNTIME140.dll"
+)
+
+$clientFiles = @(
+    "Game.exe",
+    "Emulator.exe",
+    "BugTrap-x64.dll",
+    "D3DCompiler_43.dll",
+    "D3DX9_43.dll",
+    "PhysX3_x64.dll",
+    "PhysX3Common_x64.dll",
+    "PhysX3Cooking_x64.dll",
+    "tbb.dll",
+    "tbbmalloc.dll",
+    "tbbmalloc_proxy.dll",
+    "VCRUNTIME140.dll"
+)
+
+Write-Host "Packaging Server binaries -> $serverDir"
+foreach ($f in $serverFiles) {
+    $src = Join-Path $BinDir $f
+    if (Test-Path $src) {
+        Copy-Item -Path $src -Destination (Join-Path $serverDir $f) -Force
+    } else {
+        Write-Warning "Missing server binary: $src"
+    }
+}
+
+Write-Host "Packaging Client binaries -> $clientDir"
+foreach ($f in $clientFiles) {
+    $src = Join-Path $BinDir $f
+    if (Test-Path $src) {
+        Copy-Item -Path $src -Destination (Join-Path $clientDir $f) -Force
+    } else {
+        Write-Warning "Missing client binary: $src"
+    }
+}
+
+if ($UpdatePlayerClient) {
+    $playerClientDir = "D:\srcgs\Client_Player_x64"
+    $gameExe = Join-Path $BinDir "Game.exe"
+    if ((Test-Path $playerClientDir) -and (Test-Path $gameExe)) {
+        Copy-Item -Path $gameExe -Destination (Join-Path $playerClientDir "Game.exe") -Force
+        Write-Host "Updated $playerClientDir\Game.exe"
+    }
+}
+
+Write-Host "Done packaging Server and Client into $OutRoot"
