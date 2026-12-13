@@ -74,6 +74,15 @@ foreach ($f in $clientFiles) {
     }
 }
 
+$launcherExe = Join-Path $PSScriptRoot "Tools\GSLauncher\bin\Launcher.exe"
+$launcherCfg = Join-Path $PSScriptRoot "Tools\GSLauncher\launcher.json"
+if (Test-Path $launcherExe) {
+    Copy-Item -Path $launcherExe -Destination (Join-Path $clientDir "Launcher.exe") -Force
+}
+if ((Test-Path $launcherCfg) -and -not (Test-Path (Join-Path $clientDir "launcher.json"))) {
+    Copy-Item -Path $launcherCfg -Destination (Join-Path $clientDir "launcher.json") -Force
+}
+
 if ($UpdatePlayerClient) {
     $playerClientDir = "D:\srcgs\Client_Player_x64"
     $gameExe = Join-Path $BinDir "Game.exe"

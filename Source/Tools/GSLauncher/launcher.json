@@ -1,0 +1,11 @@
+{
+  "serverName": "RAN REBIRTH x64",
+  "patchBaseUrl": "http://192.168.1.13:8080/",
+  "manifestUrl": "http://192.168.1.13:8080/manifest.json",
+  "gameExe": "Game.exe",
+  "gameArgs": "/app_run",
+  "loginHost": "192.168.1.13",
+  "loginPort": 5001,
+  "websiteUrl": "",
+  "discordUrl": ""
+}
