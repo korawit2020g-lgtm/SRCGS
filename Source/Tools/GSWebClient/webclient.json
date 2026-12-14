@@ -1,0 +1,14 @@
+{
+  "serverName": "RAN REBIRTH x64",
+  "httpPort": 8090,
+  "sqlServer": "192.168.1.13,7777",
+  "sqlUser": "sa",
+  "sqlPassword": "",
+  "userDb": "RanUser",
+  "gameDb": "RanGameS1",
+  "loginHost": "192.168.1.13",
+  "loginPort": 5001,
+  "agentPort": 7702,
+  "fieldPort": 7103,
+  "allowDemoMode": true
+}
