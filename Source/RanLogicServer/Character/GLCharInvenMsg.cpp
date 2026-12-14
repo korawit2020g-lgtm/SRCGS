@@ -5639,13 +5639,19 @@ HRESULT GLChar::MsgReqInvenDrug( WORD PosX, WORD PosY, bool bPetSkill )
     // other items keep the original native consumption path.
     const gsfarmgrant::Decision farmGrant=GsFarmPotionDecision(
         pInvenItem->sItemCustom,static_cast<long long>(std::time(NULL)));
-    if(farmGrant==gsfarmgrant::Denied ||
+    const bool permanentFarmPotion=IsGsPersistentFarm() &&
+        (pItem->BasicType()==ITEM_CURE || pItem->BasicType()==ITEM_EFFECT_RELEASE_CURE) &&
+        (pItem->sDrugOp.emDrug==ITEM_DRUG_HP || pItem->sDrugOp.emDrug==ITEM_DRUG_MP ||
+         pItem->sDrugOp.emDrug==ITEM_DRUG_SP || pItem->sDrugOp.emDrug==ITEM_DRUG_HP_MP ||
+         pItem->sDrugOp.emDrug==ITEM_DRUG_MP_SP || pItem->sDrugOp.emDrug==ITEM_DRUG_HP_MP_SP ||
+         pItem->sDrugOp.emDrug==ITEM_DRUG_HP_CURE || pItem->sDrugOp.emDrug==ITEM_DRUG_HP_MP_SP_CURE);
+    if(!permanentFarmPotion && (farmGrant==gsfarmgrant::Denied ||
        (farmGrant==gsfarmgrant::Unlimited &&
         (!gsfarmgrant::ExpectedCatalog(pItem->BasicType()==ITEM_CURE,
              pItem->sDrugOp.emDrug==ITEM_DRUG_HP_MP_SP, pItem->sDrugOp.bRatio!=FALSE,
              pItem->sDrugOp.dwCureVolume, pItem->sDrugOp.bInstance!=FALSE,
              pInvenItem->sItemCustom.IsTimeLimit(SITEMCUSTOM::CHECKFLAGOP_NORMAL) || (pInvenItem->sItemCustom.nidDISGUISE!=NATIVEID_NULL() && pInvenItem->sItemCustom.IsTimeLimit(SITEMCUSTOM::CHECKFLAGOP_COSTUME)),
-             pItem->sDrugOp.tTIME_LMT) || pInvenItem->sItemCustom.wTurnNum==0)))
+             pItem->sDrugOp.tTIME_LMT) || pInvenItem->sItemCustom.wTurnNum==0))))
         return E_FAIL;
 
 	// Note : 레벨 조건 확인
@@ -5911,7 +5917,7 @@ HRESULT GLChar::MsgReqInvenDrug( WORD PosX, WORD PosY, bool bPetSkill )
 
 	// 아이템 소모.
 	//
-    if(farmGrant==gsfarmgrant::Unlimited) {
+    if(permanentFarmPotion || farmGrant==gsfarmgrant::Unlimited) {
         // Same activity hooks and cooldown as ordinary potion use, but this
         // verified seven-day item is not decremented. No other consume path is changed.
         ActivityCheckItemUse(pInvenItem->sItemCustom.GetNativeID().dwID);

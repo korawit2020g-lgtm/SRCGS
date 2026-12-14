@@ -13,9 +13,9 @@ inline bool ValidWindow(long long issued,long long expires) {
 inline Decision Decide(bool persistentFarm,bool item111_12,bool metadataLoaded,
                        bool hasGrant,bool guidMatches,long long issued,long long expires,long long now) {
     if(!persistentFarm || !item111_12)return Ordinary;
-    if(!metadataLoaded)return Denied;
+    if(!metadataLoaded)return Ordinary;
     if(!hasGrant || !guidMatches)return Ordinary;
-    if(!ValidWindow(issued,expires) || now<issued || now>=expires)return Denied;
+    if(!ValidWindow(issued,expires) || now<issued || now>=expires)return Ordinary;
     return Unlimited;
 }
 }

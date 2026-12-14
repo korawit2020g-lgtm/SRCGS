@@ -218,6 +218,10 @@ class Manager {
         Actor actor;actor.id=id;actor.owner=owner->GetGaeaID();actor.ownerDb=owner->CharDbNum();actor.ownerSlot=owner->ClientSlot();
         actor.map=land->GetGaeaMapID();actor.home=fake->GetPosition();actor.profile=profile;
         actor.behavior=profile==FarmProfile?Farm:profile==PvpProfile?AttackEnemy:Combat;
+        if(profile==FarmProfile && fake->GsFakeCombatAllowed()) {
+            actor.state=Fighting;actor.resume=Fighting;actor.deathResume=Fighting;
+            fake->GsFakeSetRunning(true);
+        }
         if(loaded)actor.lease=loaded->lease;
         actor.think=0.015f*float(id%16);actor.ai.learned=learned;actor.ai.previous=fake->GetPosition();actor.ai.hpBefore=fake->m_sHP.nNow;
         m_actors.push_back(actor);Actor& stored=m_actors.back();
@@ -483,7 +487,8 @@ class Manager {
                 p->SetAlive(100.f);p->SetMoveDelay(0);p->SetPosition(actor.home);p->SendJumpMsg(actor.home,true,0);
                 GLMSG::SNET_ACTION_BRD msg;msg.emCrow=CROW_PC;msg.dwID=actor.id;msg.emAction=GLAT_IDLE;msg.dwFLAG=p->GetActState();
                 p->SendMsgViewAround(&msg);p->GsFakeSendVitals();
-                actor.wasAlive=true;actor.state=actor.deathResume;actor.target=0;
+                actor.wasAlive=true;actor.state=actor.deathResume;actor.target=0;actor.think=0;
+                if(actor.profile==FarmProfile && actor.state==Idle && p->GsFakeCombatAllowed())actor.state=Fighting;
                 const unsigned learned=actor.ai.learned;actor.ai=Brain();actor.ai.learned=learned;actor.saveAt=actor.ai.age+30.f;
                 actor.ai.previous=p->GetPosition();actor.ai.hpBefore=p->m_sHP.nNow;
                 p->GsFakeSetRunning(actor.state==Fighting || actor.state==Wandering);
@@ -507,6 +512,9 @@ class Manager {
             if(PairTarget(actor,p,FindActor(p->GsFakeLastAttacker()),attacker)) {
                 actor.state=Fighting;actor.target=attacker->GetGaeaID();actor.think=0;
                 p->GsFakeSetRunning(true);Trace(actor,p,"retaliate","own_fake_attacker",attacker);
+            } else if(actor.profile==FarmProfile) {
+                actor.state=Fighting;actor.target=0;actor.think=0;
+                p->GsFakeSetRunning(true);Trace(actor,p,"retaliate","farm_monster_attacker",NULL);
             }
         }
         // Potion checks must not wait for combat/target thinking. Continue to use

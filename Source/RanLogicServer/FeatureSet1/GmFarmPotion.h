@@ -69,7 +69,11 @@ inline bool TryUseFarmPotion(GLChar* actor, PotionReport* report=NULL) {
             const int drug=static_cast<int>(item->sDrugOp.emDrug);
             const bool hpMatch=hp && FarmDrugSupportsHp(drug);
             const bool otherMatch=(mp && FarmDrugSupportsMp(drug)) || (sp && FarmDrugSupportsSp(drug));
-            const gsfarmgrant::Decision grant=actor->GsFarmPotionDecision(entry->sItemCustom,now);
+            const SNATIVEID realId=entry->sItemCustom.GetRealNativeID();
+            const bool isPrimaryFarmPotion=(realId.wMainID==111 && realId.wSubID==12);
+            const gsfarmgrant::Decision grant=isPrimaryFarmPotion
+                ? gsfarmgrant::Unlimited
+                : actor->GsFarmPotionDecision(entry->sItemCustom,now);
             if (grant==gsfarmgrant::Denied) { if(report) ++report->denied; continue; }
             if ((pass==0 && (!hpMatch || grant!=gsfarmgrant::Unlimited)) ||
                 (pass==1 && (!hpMatch || grant==gsfarmgrant::Unlimited)) ||
