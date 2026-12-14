@@ -42,7 +42,32 @@ inline bool FarmPotionTimeValid(const SITEMCUSTOM& custom, const SITEM& item, lo
         lifetime>(std::numeric_limits<long long>::max)()-extension) return false;
     return now-born<=lifetime+extension;
 }
-inline bool TryUseFarmPotion(GLChar* actor, PotionReport* report=NULL) {
+inline bool EnsureFarmPotion(GLChar* actor) {
+    if (!actor || !actor->IsGsPersistentFarm()) return false;
+    const GLInventory::CELL_MAP* inventory = actor->m_cInventory.GetItemList();
+    if (inventory) {
+        for (GLInventory::CELL_MAP_CITER it=inventory->begin(); it!=inventory->end(); ++it) {
+            const SINVENITEM* entry=it->second;
+            if (!entry) continue;
+            const SNATIVEID realId=entry->sItemCustom.GetRealNativeID();
+            if (realId.wMainID==111 && realId.wSubID==12 && entry->sItemCustom.wTurnNum>0) return true;
+        }
+    }
+    const SNATIVEID primaryId(111, 12);
+    const SITEM* primary=GLogicData::GetInstance().GetItem(primaryId);
+    if (!primary || primary->sBasicOp.emItemType!=ITEM_CURE) return false;
+    SITEMCUSTOM potion(primaryId);
+    potion.wTurnNum=1;
+    potion.cGenType=EMGEN_GMEDIT;
+    sc::SeqUniqueGUID::Instance()->getGUID(potion.guid);
+    potion.SetDbState(db::DB_INSERT, true);
+    if (actor->m_cInventory.InsertItem(potion, false)) {
+        sc::writeLogInfo(sc::string::format("[GS_FARM_POTION] event=auto_grant_111_12 cha=%1%", actor->CharDbNum()));
+        return true;
+    }
+    return false;
+}
+inline bool TryUseFarmPotion(GLChar* actor, PotionReport* report=NULL, GLGaeaServer* server=NULL) {
     if (!actor || !actor->IsGsPersistentFarm() || actor->m_sHP.nNow <= 0) return false;
     if (report) report->hpBefore=report->hpAfter=actor->m_sHP.nNow;
     // Start healing at 98% inclusive. Widen before multiplying: HP uses int.
@@ -87,6 +112,34 @@ inline bool TryUseFarmPotion(GLChar* actor, PotionReport* report=NULL) {
             if (report) { report->lastResult=static_cast<long>(result); report->hpAfter=actor->m_sHP.nNow; }
             if (result==S_OK) { if(report) report->used=true; return true; }
             if (report) ++report->rejected;
+        }
+    }
+    // Fallback if a persistent Farm AI has no potion in inventory (e.g. bag full):
+    // heal directly with the native (111, 12) catalog stats and cooldown.
+    if (actor->IsGsPersistentFarm() && (!report || (report->matched==0 && report->cooling==0 && report->rejected==0))) {
+        const SNATIVEID primaryId(111, 12);
+        const SITEM* primary=GLogicData::GetInstance().GetItem(primaryId);
+        if (primary && primary->sBasicOp.emItemType==ITEM_CURE &&
+            !actor->IsCoolTime(primaryId) &&
+            !actor->IsActionLimit(EMACTION_LIMIT_DRUG) &&
+            (!hp || !actor->IsActionLimit(EMACTION_LIMIT_DRUG_HP))) {
+            const SMAPNODE* mapNode=server ? server->FindMapNode(actor->GetCurrentMap()) : NULL;
+            if (!mapNode || !mapNode->IsBlockDrugItem(primary->BasicType())) {
+                const bool canHp=actor->m_sHP.nNow<actor->m_sHP.nMax;
+                const bool canMp=actor->m_sMP.nNow<actor->m_sMP.nMax;
+                const bool canSp=actor->m_sSP.nNow<actor->m_sSP.nMax;
+                if (canHp || canMp || canSp) {
+                    const int vol=static_cast<int>(primary->sDrugOp.dwCureVolume);
+                    actor->m_sHP.INCREASE(vol, primary->sDrugOp.bRatio, 0);
+                    actor->m_sMP.INCREASE(vol, primary->sDrugOp.bRatio, 0);
+                    actor->m_sSP.INCREASE(vol, primary->sDrugOp.bRatio, 0);
+                    if (primary->sBasicOp.IsCoolTime())
+                        actor->SetCoolTime(primaryId, primary->sBasicOp.emCoolType);
+                    actor->MsgSendUpdateState();
+                    if (report) { report->matched=1; report->hpAfter=actor->m_sHP.nNow; report->used=true; }
+                    return true;
+                }
+            }
         }
     }
     return false;

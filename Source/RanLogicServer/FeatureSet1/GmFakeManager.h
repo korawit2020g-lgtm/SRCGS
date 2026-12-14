@@ -196,6 +196,7 @@ class Manager {
         if(profile==FarmProfile)fake->GsSetPersistentFarm(true);
         if(FAILED(fake->CreateChar(land,pos,&data,FALSE))){m_server->RELEASE_CHAR(fake);return false;}
         if(profile==FarmProfile && !gsaifarm::EnableFullFarmInventory(fake)){m_server->RELEASE_CHAR(fake);return false;}
+        if(profile==FarmProfile)gsaifarm::EnsureFarmPotion(fake);
         if(profile==FarmProfile && loaded && loaded->potionLoaded) {
             const gsaifarm::PotionGrant& grant=loaded->potion;
             sc::MGUID potionGuid;
@@ -523,7 +524,7 @@ class Manager {
             const unsigned long long now=GetTickCount64();
             if(gsaifarm::FarmPotionDue(now,actor.potionDue)) {
                 gsaifarm::PotionReport report;
-                gsaifarm::TryUseFarmPotion(p,&report);
+                gsaifarm::TryUseFarmPotion(p,&report,m_server);
                 if(report.needed && gsaifarm::FarmPotionShouldLog(now,actor.potionLogDue,m_potionLogDue)) {
                     const SNATIVEID base=p->GetCurrentMap().getBaseMapID();
                     sc::writeLogInfo(sc::string::format(
