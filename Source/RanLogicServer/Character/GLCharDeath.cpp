@@ -998,7 +998,7 @@ void GLChar::DeathPenaltyDefault()
     if ( bItemRebirth )
     {
 		// 家葛己 蓖去林捞搁 磊悼 蓖去林 荤侩;
-		SITEM* pITEM = (GLUseFeatures::GetInstance().IsUsingRenewInvenWindow()) ? GET_SLOT_ITEMDATA(SLOT_DECORATION) : GET_SLOT_ITEMDATA(SLOT_NECK);
+		SITEM* pITEM = FindRevive();
         if ( (pITEM != NULL) && !pITEM->ISINSTANCE() )
             SetDeathPenalty_Exp();
     }

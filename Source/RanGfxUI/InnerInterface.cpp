@@ -4343,7 +4343,7 @@ void CInnerInterface::UpdateStatus ()
                 //	귀혼주 쿨 타임 체크
                 if ( bItemRebirth ) 
 				{
-					SITEM* pITEM = (GLUseFeatures::GetInstance().IsUsingRenewInvenWindow()) ? pCharacter->GET_SLOT_ITEMDATA(SLOT_DECORATION) : pCharacter->GET_SLOT_ITEMDATA(SLOT_NECK);
+					SITEM* pITEM = pCharacter->FindRevive();
                     if ( pITEM && pCharacter->IsCoolTime( pITEM->sBasicOp.sNativeID ) )
                     {
                         bItemRebirth = FALSE;
@@ -4359,7 +4359,7 @@ void CInnerInterface::UpdateStatus ()
                 if ( bItemRebirth )
                 {
                     // 소모성 귀혼주이면 자동 귀혼주 사용
-					SITEM* pITEM = (GLUseFeatures::GetInstance().IsUsingRenewInvenWindow()) ? pCharacter->GET_SLOT_ITEMDATA(SLOT_DECORATION) : pCharacter->GET_SLOT_ITEMDATA(SLOT_NECK);
+					SITEM* pITEM = pCharacter->FindRevive();
                     if ( pITEM && !pITEM->ISINSTANCE() ) bAutoRebirth = true;
                 }
 

@@ -552,10 +552,10 @@ void GLGaeaServer::RELEASE_CROW(GLCrow* pCrow)
 
 SFIELDCROW* GLGaeaServer::NEW_FIELDCROW ()
 {
-	//EnterCriticalSection(&m_CS_FieldCrow);
+	EnterCriticalSection(&m_CS_FieldCrow);
 	//SFIELDCROW* returnCrow = m_poolFIELDCROW.getMem();
 	SFIELDCROW* returnCrow = m_poolFIELDCROW.construct();
-	//LeaveCriticalSection(&m_CS_FieldCrow);
+	LeaveCriticalSection(&m_CS_FieldCrow);
 
 	return returnCrow;
 }
@@ -566,20 +566,20 @@ void GLGaeaServer::RELEASE_FIELDCROW ( SFIELDCROW* pFIELDCROW )
 	if ( !pFIELDCROW )
 		return;
 
-	//EnterCriticalSection(&m_CS_FieldCrow);
+	EnterCriticalSection(&m_CS_FieldCrow);
 	pFIELDCROW->RESET();
 	//m_poolFIELDCROW.releaseMem( pFIELDCROW );
 	m_poolFIELDCROW.destroy( pFIELDCROW );
-	//LeaveCriticalSection(&m_CS_FieldCrow);
+	LeaveCriticalSection(&m_CS_FieldCrow);
 }
 
 
 SFIELDLANDEVENT* GLGaeaServer::NEW_FIELDLANDEVENT ()
 {
-	//EnterCriticalSection(&m_CS_LandEvent);
+	EnterCriticalSection(&m_CS_LandEvent);
 	//SFIELDLANDEVENT* returnLandEvent = m_poolFIELDLANDEVENT.getMem();
 	SFIELDLANDEVENT* returnLandEvent = m_poolFIELDLANDEVENT.construct();
-	//LeaveCriticalSection(&m_CS_LandEvent);
+	LeaveCriticalSection(&m_CS_LandEvent);
 
 	return returnLandEvent;
 }
@@ -590,11 +590,11 @@ void GLGaeaServer::RELEASE_FIELDLANDEVENT ( SFIELDLANDEVENT* pFIELDLANDEVENT )
 	if ( !pFIELDLANDEVENT )
 		return;
 
-	//EnterCriticalSection(&m_CS_LandEvent);
+	EnterCriticalSection(&m_CS_LandEvent);
 	pFIELDLANDEVENT->RESET();
 	//m_poolFIELDLANDEVENT.releaseMem( pFIELDLANDEVENT );
 	m_poolFIELDLANDEVENT.destroy( pFIELDLANDEVENT );
-	//LeaveCriticalSection(&m_CS_LandEvent);
+	LeaveCriticalSection(&m_CS_LandEvent);
 }
 
 GLPetField* GLGaeaServer::NEW_PET ()

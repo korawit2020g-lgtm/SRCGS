@@ -3,7 +3,10 @@
 #include "../../FeatureSet1/RebirthSaveGuard.h"
 #include "../../../SigmaCore/gassert.h"
 #include "../../../SigmaCore/Log/LogMan.h"
+#include <set>
 #include "../../../SigmaCore/String/StringFormat.h"
+#include "../../../SigmaCore/String/StringUtil.h"
+#include "../../../SigmaCore/Math/SeqUniqueGuid.h"
 #include "../../../RanLogic/Msg/GLContrlBaseMsg.h"
 #include "../../../RanLogic/Msg/GLContrlCharJoinMsg.h"
 #include "../../../RanLogic/Character/CharacterSlot/GLCharSlotMan.h"
@@ -623,6 +626,32 @@ int AdoManager::SaveCharacterPutOnItems(SCHARDATA2* pChar)
 	}
 }
 
+namespace
+{
+bool LoadExistingItemUuids(const std::string& connStr, DWORD ChaDbNum, int InvenType, std::set<std::string>& outUuids)
+{
+	outUuids.clear();
+	sc::db::AdoExt ado(connStr);
+	if (!APPEND_IPARAM_INT(ado, "@ChaNum", ChaDbNum) ||
+	    !APPEND_IPARAM_INT(ado, "@InvenType", InvenType))
+		return false;
+	if (!ado.Execute4Cmd("SELECT UPPER(CONVERT(varchar(36), ItemUUID)) AS UuidStr FROM dbo.Item WHERE ChaNum = ? AND InvenType = ?", adCmdText))
+		return false;
+	if (ado.GetEOF())
+		return true;
+	do
+	{
+		std::string u;
+		if (ado.GetCollect("UuidStr", u) && !u.empty())
+		{
+			sc::string::upperString(u);
+			outUuids.insert(u);
+		}
+	} while (ado.Next());
+	return true;
+}
+}
+
 int AdoManager::SaveCharacterPutOnItemsNew( SCHARDATA2* pChar )
 {
 	if ( !pChar )
@@ -633,6 +662,9 @@ int AdoManager::SaveCharacterPutOnItemsNew( SCHARDATA2* pChar )
 	std::vector< SINVENITEM_SAVE > vecItems;
 	pChar->GETPUTONITEMS_BYVECTOR( vecItems );
 
+	std::set<std::string> existingUuids;
+	const bool hasExistingSet = LoadExistingItemUuids(m_GameDBConnString, ChaDbNum, static_cast<int>(INVEN_PUTON), existingUuids);
+
 	int result = sc::db::DB_OK;
 	size_t ItemSize = vecItems.size();
 	for ( size_t loop = 0; loop < ItemSize; loop++ )
@@ -640,21 +672,29 @@ int AdoManager::SaveCharacterPutOnItemsNew( SCHARDATA2* pChar )
 		SINVENITEM_SAVE& sItem = vecItems[loop];
 		int DbState = sItem.sItemCustom.GetDbState();
 		int itemResult = sc::db::DB_OK;
-		if ( db::DB_INSERT == DbState )
-		{
-			itemResult = ItemInsert( ChaDbNum, INVEN_PUTON, &vecItems[loop], INSERT_PUTON_ITEM );
-		}
-		else if ( db::DB_UPDATE == DbState )
-		{
-			itemResult = ItemUpdate( ChaDbNum, INVEN_PUTON, &vecItems[loop], UPDATE_PUTON_ITEM );
-		}
-		else if ( db::DB_DELETE == DbState )
+		if ( db::DB_DELETE == DbState )
 		{
 			itemResult = ItemDelete( vecItems[loop].sItemCustom.GetGuid(), db::DB_DELETE, DELETE_PUTON_ITEM );
 		}
 		else
 		{
-			sc::writeLogError( sc::string::format( "AdoManager::SaveCharacterPutOnItemsNew unknown type %1%", DbState ) );
+			if ( sItem.sItemCustom.guid == GUID_NULL )
+				sc::SeqUniqueGUID::Instance()->getGUID( sItem.sItemCustom.guid );
+			std::string strGuid = sc::string::uuidToString( sItem.sItemCustom.guid );
+			sc::string::upperString( strGuid );
+			const bool needInsert = hasExistingSet
+				? (existingUuids.find(strGuid) == existingUuids.end())
+				: (db::DB_INSERT == DbState || db::DB_NONE == DbState);
+			if ( needInsert )
+			{
+				itemResult = ItemInsert( ChaDbNum, INVEN_PUTON, &vecItems[loop], INSERT_PUTON_ITEM );
+				if ( itemResult == sc::db::DB_OK && hasExistingSet )
+					existingUuids.insert(strGuid);
+			}
+			else
+			{
+				itemResult = ItemUpdate( ChaDbNum, INVEN_PUTON, &vecItems[loop], UPDATE_PUTON_ITEM );
+			}
 		}
 		if ( itemResult != sc::db::DB_OK )
 		{
@@ -675,6 +715,9 @@ int AdoManager::SaveCharacterInventoryNew( SCHARDATA2* pChar )
 	std::vector< SINVENITEM_SAVE > vecItems;
 	pChar->m_cInventory.GET_ITEM_BY_VECTOR( vecItems );
 
+	std::set<std::string> existingUuids;
+	const bool hasExistingSet = LoadExistingItemUuids(m_GameDBConnString, ChaDbNum, static_cast<int>(INVEN_INVEN), existingUuids);
+
 	int result = sc::db::DB_OK;
 	size_t ItemSize = vecItems.size();
 	for ( size_t loop = 0; loop < ItemSize; loop++ )
@@ -682,21 +725,29 @@ int AdoManager::SaveCharacterInventoryNew( SCHARDATA2* pChar )
 		SINVENITEM_SAVE& sItem = vecItems[loop];
 		int DbState = sItem.sItemCustom.GetDbState();
 		int itemResult = sc::db::DB_OK;
-		if ( db::DB_INSERT == DbState )
-		{
-			itemResult = ItemInsert( ChaDbNum, INVEN_INVEN, &vecItems[loop], INSERT_INVEN_ITEM );
-		}
-		else if ( db::DB_UPDATE == DbState )
-		{
-			itemResult = ItemUpdate( ChaDbNum, INVEN_INVEN, &vecItems[loop], UPDATE_INVEN_ITEM );
-		}
-		else if ( db::DB_DELETE == DbState )
+		if ( db::DB_DELETE == DbState )
 		{
 			itemResult = ItemDelete( vecItems[loop].sItemCustom.GetGuid(), db::DB_DELETE, DELETE_INVEN_ITEM );
 		}
 		else
 		{
-			sc::writeLogError( sc::string::format( "AdoManager::SaveCharacterInventoryNew unknown type %1%", DbState ) );
+			if ( sItem.sItemCustom.guid == GUID_NULL )
+				sc::SeqUniqueGUID::Instance()->getGUID( sItem.sItemCustom.guid );
+			std::string strGuid = sc::string::uuidToString( sItem.sItemCustom.guid );
+			sc::string::upperString( strGuid );
+			const bool needInsert = hasExistingSet
+				? (existingUuids.find(strGuid) == existingUuids.end())
+				: (db::DB_INSERT == DbState || db::DB_NONE == DbState);
+			if ( needInsert )
+			{
+				itemResult = ItemInsert( ChaDbNum, INVEN_INVEN, &vecItems[loop], INSERT_INVEN_ITEM );
+				if ( itemResult == sc::db::DB_OK && hasExistingSet )
+					existingUuids.insert(strGuid);
+			}
+			else
+			{
+				itemResult = ItemUpdate( ChaDbNum, INVEN_INVEN, &vecItems[loop], UPDATE_INVEN_ITEM );
+			}
 		}
 		if ( itemResult != sc::db::DB_OK )
 		{

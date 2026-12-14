@@ -28,9 +28,13 @@ int AdoManager::ItemInsert( DWORD ChaDbNum, INVEN_TYPE InvenType, SINVENITEM_SAV
 		return sc::db::DB_ERROR;
 
 
+	if ( pItem->sItemCustom.guid == GUID_NULL )
+	{
+		sc::SeqUniqueGUID::Instance()->getGUID( pItem->sItemCustom.guid );
+	}
 	std::string strGuid = sc::string::uuidToString( pItem->sItemCustom.guid );
 	sc::string::upperString( strGuid );
-	const bool isDropPickup = InvenType == INVEN_INVEN && CallType == INSERTTOINVEN_PDROPITEM_EX;
+	const bool isDropPickup = (InvenType == INVEN_INVEN || InvenType == INVEN_PUTON);
 	const auto createRow = [&]() -> int
 	{
 		sc::db::AdoExt Ado( m_GameDBConnString );
@@ -68,8 +72,8 @@ int AdoManager::ItemInsert( DWORD ChaDbNum, INVEN_TYPE InvenType, SINVENITEM_SAV
 		APPEND_IPARAM_INT( Ado, "@ItemRandomValue3", pItem->sItemCustom.randomOption.option[2].nOptValue );
 		APPEND_IPARAM_TINYINT( Ado, "@ItemRandomType4", pItem->sItemCustom.randomOption.option[3].cOptType );
 		APPEND_IPARAM_INT( Ado, "@ItemRandomValue4", pItem->sItemCustom.randomOption.option[3].nOptValue );
-		APPEND_IPARAM_TINYINT( Ado, "@ItemRandomType5", pItem->sItemCustom.randomOption.option[3].cOptType );
-		APPEND_IPARAM_INT( Ado, "@ItemRandomValue5", pItem->sItemCustom.randomOption.option[3].nOptValue );
+		APPEND_IPARAM_TINYINT( Ado, "@ItemRandomType5", pItem->sItemCustom.randomOption.option[4].cOptType );
+		APPEND_IPARAM_INT( Ado, "@ItemRandomValue5", pItem->sItemCustom.randomOption.option[4].nOptValue );
 
 		APPEND_IPARAM_TINYINT( Ado, "@ItemResistFire", pItem->sItemCustom.cRESIST_FIRE );
 		APPEND_IPARAM_TINYINT( Ado, "@ItemResistIce", pItem->sItemCustom.cRESIST_ICE );
@@ -154,7 +158,7 @@ int AdoManager::ItemInsert( DWORD ChaDbNum, INVEN_TYPE InvenType, SINVENITEM_SAV
 			sc::db::AdoExt check( m_GameDBConnString );
 			const SNATIVEID id = pItem->sItemCustom.GetRealNativeID();
 			if ( !APPEND_IPARAM_INT(check, "@Owner", ChaDbNum) ||
-				 !APPEND_IPARAM_INT(check, "@Type", INVEN_INVEN) ||
+				 !APPEND_IPARAM_INT(check, "@Type", static_cast<int>(InvenType)) ||
 				 !APPEND_IPARAM_INT(check, "@Mid", static_cast<int>(id.wMainID)) ||
 				 !APPEND_IPARAM_INT(check, "@Sid", static_cast<int>(id.wSubID)) ||
 				 !APPEND_IPARAM_INT(check, "@PosX", static_cast<int>(pItem->wPosX)) ||
@@ -253,8 +257,8 @@ int AdoManager::DeletedItemInsert( DWORD ChaDbNum, INVEN_TYPE InvenType, SINVENI
 	APPEND_IPARAM_INT( Ado, "@ItemRandomValue3", pItem->sItemCustom.randomOption.option[2].nOptValue );
 	APPEND_IPARAM_TINYINT( Ado, "@ItemRandomType4", pItem->sItemCustom.randomOption.option[3].cOptType );
 	APPEND_IPARAM_INT( Ado, "@ItemRandomValue4", pItem->sItemCustom.randomOption.option[3].nOptValue );
-	APPEND_IPARAM_TINYINT( Ado, "@ItemRandomType5", pItem->sItemCustom.randomOption.option[3].cOptType );
-	APPEND_IPARAM_INT( Ado, "@ItemRandomValue5", pItem->sItemCustom.randomOption.option[3].nOptValue );
+	APPEND_IPARAM_TINYINT( Ado, "@ItemRandomType5", pItem->sItemCustom.randomOption.option[4].cOptType );
+	APPEND_IPARAM_INT( Ado, "@ItemRandomValue5", pItem->sItemCustom.randomOption.option[4].nOptValue );
 
 	APPEND_IPARAM_TINYINT( Ado, "@ItemResistFire", pItem->sItemCustom.cRESIST_FIRE );
 	APPEND_IPARAM_TINYINT( Ado, "@ItemResistIce", pItem->sItemCustom.cRESIST_ICE );
@@ -884,8 +888,8 @@ int AdoManager::ItemSelect( DWORD ChaDbNum, INVEN_TYPE InvenType, std::multimap<
 		Ado.GetCollect( "ItemRandomValue3", sItem.sItemCustom.randomOption.option[2].nOptValue );
 		Ado.GetCollect( "ItemRandomType4", sItem.sItemCustom.randomOption.option[3].cOptType );
 		Ado.GetCollect( "ItemRandomValue4", sItem.sItemCustom.randomOption.option[3].nOptValue );
-		Ado.GetCollect( "ItemRandomType4", sItem.sItemCustom.randomOption.option[4].cOptType );
-		Ado.GetCollect( "ItemRandomValue4", sItem.sItemCustom.randomOption.option[4].nOptValue );
+		Ado.GetCollect( "ItemRandomType5", sItem.sItemCustom.randomOption.option[4].cOptType );
+		Ado.GetCollect( "ItemRandomValue5", sItem.sItemCustom.randomOption.option[4].nOptValue );
 		Ado.GetCollect( "ItemResistFire", sItem.sItemCustom.cRESIST_FIRE );
 		Ado.GetCollect( "ItemResistIce", sItem.sItemCustom.cRESIST_ICE );
 		Ado.GetCollect( "ItemResistElec", sItem.sItemCustom.cRESIST_ELEC );

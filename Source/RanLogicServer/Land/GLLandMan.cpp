@@ -4482,26 +4482,29 @@ void GLLandMan::DoSkillActExII( const SSKILLACTEX &sACTEX, const SSKILLACTEX &sC
 
 	BOOL bSkillHitEnd = TRUE;
 
-	switch( sACTEX.sID.emCrow )
+	if ( pACTOR )
 	{
-	case CROW_PC :
+		switch( sACTEX.sID.emCrow )
 		{
-			GLChar*	pChar = (GLChar*)pACTOR;
-			bSkillHitEnd = pChar->IsSkillEnd(sACTEX.idSKILL);
+		case CROW_PC :
+			{
+				GLChar*	pChar = (GLChar*)pACTOR;
+				bSkillHitEnd = pChar->IsSkillEnd(sACTEX.idSKILL);
+			}
+			break;
+		case CROW_MOB :
+			{
+				GLCrow*	pChar = (GLCrow*)pACTOR;
+				bSkillHitEnd = pChar->IsSkillEnd(sACTEX.idSKILL);
+			}
+			break;
+		case CROW_SUMMON :
+			{
+				GLCrow*	pChar = (GLCrow*)pACTOR;
+				bSkillHitEnd = pChar->IsSkillEnd(sACTEX.idSKILL);
+			}
+			break;
 		}
-		break;
-	case CROW_MOB :
-		{
-			GLCrow*	pChar = (GLCrow*)pACTOR;
-			bSkillHitEnd = pChar->IsSkillEnd(sACTEX.idSKILL);
-		}
-		break;
-	case CROW_SUMMON :
-		{
-			GLCrow*	pChar = (GLCrow*)pACTOR;
-			bSkillHitEnd = pChar->IsSkillEnd(sACTEX.idSKILL);
-		}
-		break;
 	}
 
 	if( pSkill != NULL )		// 상대방에게 지속형 스킬 이팩트를 삽입 시도. ( 스킬 설정에 따라 지속성 여부 다름. )

@@ -2162,7 +2162,10 @@ BOOL GLInventory::SET_ITEM_BY_VECTOR( const std::vector< SINVENITEM_SAVE >& vecI
 	for( size_t i = 0; i < nItemNum; ++i )
 	{
 		const SINVENITEM_SAVE& Item = vecItem[i];
-		InsertItem( Item.sItemCustom, Item.wPosX, Item.wPosY, true );
+		if ( !InsertItem( Item.sItemCustom, Item.wPosX, Item.wPosY, true ) )
+		{
+			InsertItem( Item.sItemCustom, true );
+		}
 	}
 
 	return TRUE;

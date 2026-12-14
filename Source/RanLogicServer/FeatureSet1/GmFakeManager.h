@@ -229,7 +229,7 @@ class Manager {
         if(!p || !actor.lease.Valid() || (actor.saving && !shutdown) || !FinitePosition(p->GetPosition()))return false;
         p->m_sStartMapID=p->GetCurrentMap().getBaseMapID();p->m_vStartPos=p->GetPosition();
         if(!gsaifarm::Save(*m_server,actor.lease,p->GetCharData2(),final,actor.id))return false;
-        actor.saving=true;actor.finalSaveQueued=final;actor.saveAt=actor.ai.age+10.f;
+        actor.saving=true;actor.finalSaveQueued=final;actor.saveAt=actor.ai.age+60.f+float(actor.id%15);
         for(int slot=0;slot<SLOT_TSIZE;++slot) {
             SITEMCUSTOM& item=p->m_PutOnItems[slot];
             if(item.GetNativeID()!=NATIVEID_NULL() && (item.GetDbState()==db::DB_INSERT || item.GetDbState()==db::DB_NONE))item.SetDbState(db::DB_UPDATE,true);
@@ -484,7 +484,7 @@ class Manager {
                 GLMSG::SNET_ACTION_BRD msg;msg.emCrow=CROW_PC;msg.dwID=actor.id;msg.emAction=GLAT_IDLE;msg.dwFLAG=p->GetActState();
                 p->SendMsgViewAround(&msg);p->GsFakeSendVitals();
                 actor.wasAlive=true;actor.state=actor.deathResume;actor.target=0;
-                const unsigned learned=actor.ai.learned;actor.ai=Brain();actor.ai.learned=learned;actor.saveAt=0;
+                const unsigned learned=actor.ai.learned;actor.ai=Brain();actor.ai.learned=learned;actor.saveAt=actor.ai.age+30.f;
                 actor.ai.previous=p->GetPosition();actor.ai.hpBefore=p->m_sHP.nNow;
                 p->GsFakeSetRunning(actor.state==Fighting || actor.state==Wandering);
             }
@@ -542,7 +542,7 @@ class Manager {
         }
         if(actor.profile==FarmProfile && !actor.saving) {
             D3DXVECTOR3 lootGoal;const auto loot=gsaifarm::StepLoot(*m_server,*p,lootGoal,&actor.home,520.f);
-            if(loot==gsaifarm::PickedLoot){QueueFarmSave(actor,p,false);Trace(actor,p,"loot","native_persistent_inventory",NULL);return;}
+            if(loot==gsaifarm::PickedLoot){if(actor.saveAt>actor.ai.age+15.f)actor.saveAt=actor.ai.age+15.f;Trace(actor,p,"loot","native_persistent_inventory",NULL);return;}
             if(loot==gsaifarm::MoveToLoot){MoveGoal(actor,p,lootGoal,"collect_real_drop");return;}
             if(loot==gsaifarm::InventoryFull){p->GsFakeStop();actor.resume=Fighting;actor.state=Paused;
                 GLChar* owner=m_server->GetChar(actor.owner);if(owner && Belongs(actor,owner))FarmStatus(FarmOwner(owner),Busy,"farm_inventory_full");

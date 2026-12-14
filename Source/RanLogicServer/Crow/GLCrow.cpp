@@ -2508,7 +2508,8 @@ const DWORD GLCrow::ReceiveDamage_Procedure_For_CTF( const EMCROW emACrow, const
     if ( emACrow == CROW_PC )
     {
         pChar     = m_pGaeaServer->GetChar ( dwAID );
-        sTargetID = STARGETID(pChar->GETCROW(), pChar->GetGaeaID(), pChar->GetPosition());
+        if ( pChar )
+            sTargetID = STARGETID(pChar->GETCROW(), pChar->GetGaeaID(), pChar->GetPosition());
     }			
     else if ( emACrow == CROW_SUMMON )
     {

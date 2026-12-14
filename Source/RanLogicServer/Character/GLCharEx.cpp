@@ -1880,16 +1880,19 @@ const DWORD GLChar::ReceiveDamage_Procedure( const EMCROW emACrow, const DWORD d
 		if ( emACrow == CROW_PC )
 		{
 			GLChar* pChar = GetChar(dwAID);
-			AddDamageLog ( m_cDamageLog, dwAID, pChar->m_dwUserID, wDxHP );
+			if ( pChar )
+			{
+				AddDamageLog ( m_cDamageLog, dwAID, pChar->m_dwUserID, wDxHP );
 
-            //
-            //mjeon.CaptureTheField
-            //
-            if ( dwDamageFlag != DAMAGE_TYPE_GATHER && pChar->IsCTFPlayer() )
-            {
-                pChar->CTFDamageTo(wDxHP);
-            }
-            pChar->ToAllDamage_PVE(wDxHP);
+				//
+				//mjeon.CaptureTheField
+				//
+				if ( dwDamageFlag != DAMAGE_TYPE_GATHER && pChar->IsCTFPlayer() )
+				{
+					pChar->CTFDamageTo(wDxHP);
+				}
+				pChar->ToAllDamage_PVE(wDxHP);
+			}
 		}
 		else if ( emACrow == CROW_SUMMON )
 		{
@@ -1990,14 +1993,17 @@ const DWORD GLChar::ReceiveHeal_Procedure(const EMCROW emACrow, const DWORD dwAI
     if ( emACrow == CROW_PC )
     {
         GLChar* pChar = GetChar(dwAID);
-        //
-        //mjeon.CaptureTheField
-        //
-        if ( dwHealFlag != HEAL_TYPE_GATHER && pChar->IsCTFPlayer() )
+        if ( pChar )
         {
-            pChar->CTFHealTo(wDxHP);
+            //
+            //mjeon.CaptureTheField
+            //
+            if ( dwHealFlag != HEAL_TYPE_GATHER && pChar->IsCTFPlayer() )
+            {
+                pChar->CTFHealTo(wDxHP);
+            }
+            pChar->ToAllHeal_PVE(wDxHP);
         }
-        pChar->ToAllHeal_PVE(wDxHP);
     }
     else if ( emACrow == CROW_SUMMON )
     {

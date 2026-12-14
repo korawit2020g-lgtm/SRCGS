@@ -84,9 +84,13 @@ namespace db
 		}
 
 		int nRetCode = m_pDbManager->ItemInsert( m_ChaDbNum, m_InvenType, &m_Item, m_CallType );
-		if ( sc::db::DB_ERROR == nRetCode )
+		if ( sc::db::DB_OK != nRetCode )
 		{
-			sc::writeLogError( sc::string::format( "DB:ItemInsert failed. %d CallType %d", m_ChaDbNum, m_CallType ) );
+			sc::writeLogError( sc::string::format( "DB:ItemInsert failed. cha=%1% inven=%2% mid=%3% sid=%4% call=%5% ret=%6%",
+				m_ChaDbNum, static_cast<int>(m_InvenType),
+				m_Item.sItemCustom.GetRealNativeID().wMainID, m_Item.sItemCustom.GetRealNativeID().wSubID,
+				m_CallType, nRetCode ) );
+			return sc::db::DB_ERROR;
 		}
 
 		return sc::db::DB_OK;

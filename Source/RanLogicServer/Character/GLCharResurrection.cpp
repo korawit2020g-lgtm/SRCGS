@@ -177,7 +177,8 @@ void GLChar::ResurrectProc(const EMRESURRECTION_TYPE _emResurrectionType)  // 실
 				return;
 
 	        // 아아템이 있는지?;
-			SITEM* pITEM = (GLUseFeatures::GetInstance().IsUsingRenewInvenWindow()) ? GET_SLOT_ITEMDATA(SLOT_DECORATION) : GET_SLOT_ITEMDATA(SLOT_NECK);
+			EMSLOT emReviveSlot = SLOT_TSIZE;
+			SITEM* pITEM = FindRevive(&emReviveSlot);
 	        if ( !pITEM )
 	        {
                 GLMSG::NET_CHAR_REQ_RESURRECT_FB MsgFB(_emResurrectionType, EMREQ_RESURRECT_SPECIAL_ITEM_FB_NOITEM);
@@ -212,7 +213,8 @@ void GLChar::ResurrectProc(const EMRESURRECTION_TYPE _emResurrectionType)  // 실
 	        
 	        // 소모된 귀혼주 처리.;
 			//ConsumeSlotItem(SLOT_DECORATION);
-			(GLUseFeatures::GetInstance().IsUsingRenewInvenWindow()) ? ConsumeSlotItem(SLOT_DECORATION) : ConsumeSlotItem(SLOT_NECK);
+			if ( emReviveSlot < SLOT_TSIZE )
+				ConsumeSlotItem(emReviveSlot);
 
 	        // 귀혼주 사용 부활 성공을 알림
             GLMSG::NET_CHAR_REQ_RESURRECT_FB MsgFB(_emResurrectionType, EMREQ_RESURRECT_SPECIAL_ITEM_FB_OK);
