@@ -1,0 +1,9 @@
+{
+  "title": "RAN REBIRTH x64 — Live Browser Stream",
+  "httpPort": 8095,
+  "gameExePath": "D:\\srcgs\\Client_Player_x64\\Game.exe",
+  "gameArgs": "/app_run",
+  "processName": "Game",
+  "defaultFps": 24,
+  "defaultQuality": 65
+}

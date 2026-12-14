@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RAN REBIRTH x64 — Live Browser Stream</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    html, body { width: 100%; height: 100%; background: #070b14; color: #e2e8f0; overflow: hidden; display: flex; flex-direction: column; }
+
+    .topbar {
+      height: 46px; background: #0f172a; border-bottom: 1px solid rgba(148,163,184,0.2);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px; gap: 10px; flex-shrink: 0;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .brand { font-weight: 800; font-size: 14px; color: #93c5fd; white-space: nowrap; }
+    .badge {
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(148,163,184,0.16); color: #cbd5e1; white-space: nowrap;
+    }
+    .badge.ok { background: rgba(34,197,94,0.2); color: #4ade80; }
+    .badge.off { background: rgba(239,68,68,0.2); color: #fca5a5; }
+
+    .btn {
+      border: none; border-radius: 6px; padding: 6px 11px; font-size: 12px; font-weight: 600;
+      cursor: pointer; background: #1e293b; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.25);
+    }
+    .btn:hover { background: #334155; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-active { background: #ea580c; border-color: #f97316; color: #fff; }
+
+    select {
+      background: #1e293b; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.25);
+      border-radius: 6px; padding: 5px 8px; font-size: 12px;
+    }
+
+    .stage {
+      flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+      background: #020617; overflow: hidden;
+    }
+    #stream-canvas {
+      max-width: 100%; max-height: 100%; object-fit: contain;
+      background: #000; box-shadow: 0 0 40px rgba(0,0,0,0.7); cursor: crosshair; touch-action: none;
+    }
+    .waiting-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; background: rgba(7, 11, 20, 0.88); text-align: center; padding: 20px;
+    }
+    .waiting-overlay.hidden { display: none; }
+    .waiting-overlay h2 { font-size: 20px; }
+    .waiting-overlay p { font-size: 13px; color: #94a3b8; max-width: 440px; line-height: 1.5; }
+
+    .quickbar {
+      height: 44px; background: #0f172a; border-top: 1px solid rgba(148,163,184,0.2);
+      display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; flex-shrink: 0; overflow-x: auto;
+    }
+    .qkey {
+      padding: 6px 11px; border-radius: 6px; background: #1e293b; color: #e2e8f0;
+      border: 1px solid rgba(148,163,184,0.25); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .qkey:active { background: #2563eb; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="brand">RAN REBIRTH x64 (Live Game.exe)</span>
+      <span id="status-badge" class="badge off">กำลังตรวจสอบ...</span>
+      <span id="fps-badge" class="badge">0 FPS</span>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-launch" class="btn btn-primary">เปิด Game.exe</button>
+      <button id="btn-focus" class="btn">ดึงหน้าต่างเกม</button>
+      <button id="btn-rclick" class="btn" title="สลับโหมดคลิกซ้าย/ขวาสำหรับมือถือ">โหมดคลิก: ซ้าย</button>
+      <select id="sel-quality" title="ความคมชัด">
+        <option value="45">เร็ว (45%)</option>
+        <option value="65" selected>สมดุล (65%)</option>
+        <option value="82">คมชัด (82%)</option>
+      </select>
+      <select id="sel-fps" title="เฟรมเรต">
+        <option value="15">15 FPS</option>
+        <option value="24" selected>24 FPS</option>
+        <option value="30">30 FPS</option>
+      </select>
+      <button id="btn-fs" class="btn">เต็มจอ</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="stream-canvas" width="1024" height="768" tabindex="0"></canvas>
+    <div id="waiting" class="waiting-overlay">
+      <h2>ยังไม่ได้เปิดหน้าต่าง Game.exe</h2>
+      <p>กดปุ่ม <b>"เปิด Game.exe"</b> ด้านบน (หรือเปิดเกมบนเครื่องแม่แบบ Window Mode) ภาพเกมตัวจริงจะสตรีมขึ้นมาบนบราวเซอร์นี้ทันที พร้อมควบคุมเมาส์และคีย์บอร์ดได้เต็มรูปแบบ</p>
+      <button id="btn-launch-big" class="btn btn-primary" style="padding:10px 22px;font-size:14px;">เปิด Game.exe ตอนนี้</button>
+    </div>
+  </div>
+
+  <div class="quickbar">
+    <button class="qkey" data-vk="49">1</button>
+    <button class="qkey" data-vk="50">2</button>
+    <button class="qkey" data-vk="51">3</button>
+    <button class="qkey" data-vk="52">4</button>
+    <button class="qkey" data-vk="53">5</button>
+    <button class="qkey" data-vk="81">Q</button>
+    <button class="qkey" data-vk="87">W</button>
+    <button class="qkey" data-vk="69">E</button>
+    <button class="qkey" data-vk="32">Space</button>
+    <button class="qkey" data-vk="73">I (กระเป๋า)</button>
+    <button class="qkey" data-vk="67">C (ตัวละคร)</button>
+    <button class="qkey" data-vk="75">K (สกิล)</button>
+    <button class="qkey" data-vk="77">M (แมพ)</button>
+    <button class="qkey" data-vk="13">Enter</button>
+    <button class="qkey" data-vk="27">Esc</button>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('stream-canvas');
+      const ctx = canvas.getContext('2d');
+      const waiting = document.getElementById('waiting');
+      const statusBadge = document.getElementById('status-badge');
+      const fpsBadge = document.getElementById('fps-badge');
+      let ws = null;
+      let frameCount = 0;
+      let rightClickMode = false;
+      let lastMoveSent = 0;
+
+      function send(obj) {
+        if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj));
+      }
+
+      function connectWs() {
+        const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        ws = new WebSocket(`${proto}//${location.host}/ws`);
+        ws.binaryType = 'blob';
+        ws.onopen = () => {
+          sendSettings();
+        };
+        ws.onmessage = async ev => {
+          if (!(ev.data instanceof Blob)) return;
+          try {
+            const bmp = await createImageBitmap(ev.data);
+            if (canvas.width !== bmp.width || canvas.height !== bmp.height) {
+              canvas.width = bmp.width;
+              canvas.height = bmp.height;
+            }
+            ctx.drawImage(bmp, 0, 0);
+            bmp.close();
+            frameCount++;
+            waiting.classList.add('hidden');
+          } catch {}
+        };
+        ws.onclose = () => { setTimeout(connectWs, 1500); };
+      }
+      connectWs();
+
+      setInterval(() => {
+        fpsBadge.textContent = frameCount + ' FPS';
+        frameCount = 0;
+      }, 1000);
+
+      async function pollStatus() {
+        try {
+          const r = await fetch('/api/status');
+          const d = await r.json();
+          if (d.gameRunning) {
+            statusBadge.textContent = `● Game.exe ออนไลน์ (${d.width}x${d.height})`;
+            statusBadge.className = 'badge ok';
+            waiting.classList.add('hidden');
+          } else {
+            statusBadge.textContent = '● ยังไม่พบ Game.exe';
+            statusBadge.className = 'badge off';
+            waiting.classList.remove('hidden');
+          }
+        } catch {
+          statusBadge.textContent = '● ขาดการเชื่อมต่อ';
+          statusBadge.className = 'badge off';
+        }
+      }
+      pollStatus();
+      setInterval(pollStatus, 2500);
+
+      function sendSettings() {
+        send({
+          type: 'settings',
+          quality: Number(document.getElementById('sel-quality').value),
+          fps: Number(document.getElementById('sel-fps').value)
+        });
+      }
+      document.getElementById('sel-quality').onchange = sendSettings;
+      document.getElementById('sel-fps').onchange = sendSettings;
+
+      async function launchGame() {
+        const r = await fetch('/api/launch', { method: 'POST' });
+        const d = await r.json();
+        if (!d.ok) alert(d.error || 'เปิดเกมไม่สำเร็จ');
+        setTimeout(pollStatus, 1500);
+      }
+      document.getElementById('btn-launch').onclick = launchGame;
+      document.getElementById('btn-launch-big').onclick = launchGame;
+      document.getElementById('btn-focus').onclick = () => fetch('/api/focus', { method: 'POST' });
+      document.getElementById('btn-fs').onclick = () => {
+        if (!document.fullscreenElement) document.getElementById('stage').requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      };
+      const btnRclick = document.getElementById('btn-rclick');
+      btnRclick.onclick = () => {
+        rightClickMode = !rightClickMode;
+        btnRclick.textContent = rightClickMode ? 'โหมดคลิก: ขวา' : 'โหมดคลิก: ซ้าย';
+        btnRclick.classList.toggle('btn-active', rightClickMode);
+      };
+
+      function getNormCoords(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)),
+          y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
+        };
+      }
+
+      canvas.addEventListener('contextmenu', e => e.preventDefault());
+      canvas.addEventListener('mousemove', e => {
+        const now = performance.now();
+        if (now - lastMoveSent < 25) return;
+        lastMoveSent = now;
+        const p = getNormCoords(e.clientX, e.clientY);
+        send({ type: 'mousemove', x: p.x, y: p.y });
+      });
+      canvas.addEventListener('mousedown', e => {
+        canvas.focus();
+        const p = getNormCoords(e.clientX, e.clientY);
+        const btn = (e.button === 0 && rightClickMode) ? 2 : e.button;
+        send({ type: 'mousedown', x: p.x, y: p.y, button: btn });
+      });
+      canvas.addEventListener('mouseup', e => {
+        const p = getNormCoords(e.clientX, e.clientY);
+        const btn = (e.button === 0 && rightClickMode) ? 2 : e.button;
+        send({ type: 'mouseup', x: p.x, y: p.y, button: btn });
+      });
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const p = getNormCoords(e.clientX, e.clientY);
+        send({ type: 'wheel', x: p.x, y: p.y, delta: e.deltaY });
+      }, { passive: false });
+
+      // Touch support for phones/tablets
+      canvas.addEventListener('touchstart', e => {
+        e.preventDefault();
+        const t = e.touches[0];
+        const p = getNormCoords(t.clientX, t.clientY);
+        send({ type: 'mousedown', x: p.x, y: p.y, button: rightClickMode ? 2 : 0 });
+      }, { passive: false });
+      canvas.addEventListener('touchmove', e => {
+        e.preventDefault();
+        const t = e.touches[0];
+        const p = getNormCoords(t.clientX, t.clientY);
+        send({ type: 'mousemove', x: p.x, y: p.y });
+      }, { passive: false });
+      canvas.addEventListener('touchend', e => {
+        e.preventDefault();
+        const t = e.changedTouches[0];
+        const p = getNormCoords(t.clientX, t.clientY);
+        send({ type: 'mouseup', x: p.x, y: p.y, button: rightClickMode ? 2 : 0 });
+      }, { passive: false });
+
+      // Keyboard forwarding
+      window.addEventListener('keydown', e => {
+        if (document.activeElement && document.activeElement.tagName === 'SELECT') return;
+        if (e.key === 'F5' || e.key === 'F12') return;
+        e.preventDefault();
+        send({ type: 'keydown', vk: e.keyCode });
+      });
+      window.addEventListener('keyup', e => {
+        if (document.activeElement && document.activeElement.tagName === 'SELECT') return;
+        e.preventDefault();
+        send({ type: 'keyup', vk: e.keyCode });
+      });
+
+      // Quick key buttons
+      document.querySelectorAll('.qkey').forEach(btn => {
+        const vk = Number(btn.dataset.vk);
+        btn.addEventListener('mousedown', () => send({ type: 'keydown', vk }));
+        btn.addEventListener('mouseup', () => send({ type: 'keyup', vk }));
+        btn.addEventListener('touchstart', e => { e.preventDefault(); send({ type: 'keydown', vk }); }, { passive: false });
+        btn.addEventListener('touchend', e => { e.preventDefault(); send({ type: 'keyup', vk }); }, { passive: false });
+      });
+    })();
+  </script>
+</body>
+</html>
