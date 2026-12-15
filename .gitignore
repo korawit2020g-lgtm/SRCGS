@@ -10,6 +10,7 @@ Source/_Lib/
 Source/_Obj/
 Source/_DBuildData/
 Source/_RBuildData/
+Source/*/ReleaseD/
 Source/Debug/
 
 # Visual Studio & C++ build/IDE artifacts
