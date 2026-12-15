@@ -83,12 +83,30 @@ if ((Test-Path $launcherCfg) -and -not (Test-Path (Join-Path $clientDir "launche
     Copy-Item -Path $launcherCfg -Destination (Join-Path $clientDir "launcher.json") -Force
 }
 
+$customEffectsSrc = Join-Path $PSScriptRoot "Tools\CustomEffects"
+if (Test-Path $customEffectsSrc) {
+    $clientEffectsDir = Join-Path $clientDir "Data\GUI\CustomEffects"
+    New-Item -ItemType Directory -Force -Path $clientEffectsDir | Out-Null
+    Copy-Item -Path (Join-Path $customEffectsSrc "*") -Destination $clientEffectsDir -Force
+    Write-Host "Packaged CustomEffects -> $clientEffectsDir"
+}
+
 if ($UpdatePlayerClient) {
     $playerClientDir = "D:\srcgs\Client_Player_x64"
     $gameExe = Join-Path $BinDir "Game.exe"
     if ((Test-Path $playerClientDir) -and (Test-Path $gameExe)) {
-        Copy-Item -Path $gameExe -Destination (Join-Path $playerClientDir "Game.exe") -Force
-        Write-Host "Updated $playerClientDir\Game.exe"
+        try {
+            Copy-Item -Path $gameExe -Destination (Join-Path $playerClientDir "Game.exe") -Force
+            Write-Host "Updated $playerClientDir\Game.exe"
+        } catch {
+            Write-Warning "Skipped updating $playerClientDir\Game.exe (currently running)"
+        }
+    }
+    if ((Test-Path $playerClientDir) -and (Test-Path $customEffectsSrc)) {
+        $playerEffectsDir = Join-Path $playerClientDir "Data\GUI\CustomEffects"
+        New-Item -ItemType Directory -Force -Path $playerEffectsDir | Out-Null
+        Copy-Item -Path (Join-Path $customEffectsSrc "*") -Destination $playerEffectsDir -Force
+        Write-Host "Updated $playerEffectsDir"
     }
 }
 

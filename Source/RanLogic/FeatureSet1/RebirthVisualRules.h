@@ -21,8 +21,8 @@ inline RebirthStyle GetRebirthStyle(unsigned round) {
     static const unsigned colors[11]={0,0xC5D2E0,0x91DCFF,0x54C9FF,0x39E7EE,
         0xAD8DFF,0xD69AFF,0xFFD367,0xFFE399,0xFF836D,0xFFF1BB};
     const unsigned r=RebirthRank(round);
-    RebirthStyle style={r,colors[r],r>=5?1u:0u,r>=3?(r>=7?4u:2u):0u,r==10};
-    if(r>=8)style.rings=2;
+    RebirthStyle style={r,colors[r],r>=1?1u:0u,r>=3?(r>=7?4u:2u):0u,r==10};
+    if(r>=6)style.rings=2;
     return style;
 }
 inline double RebirthPhase(std::uint64_t milliseconds) {
