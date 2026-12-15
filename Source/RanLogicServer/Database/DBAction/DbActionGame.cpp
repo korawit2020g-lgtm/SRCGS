@@ -7,6 +7,7 @@
 #include "../../Server/s_CFieldServer.h"
 #include "../../Server/CacheServer.h"
 #include "../../FieldServer/GLGaeaServer.h"
+#include "../../FeatureSet1/GsThaiAuditLog.h"
 
 #include "DbActionGame.h"
 
@@ -985,6 +986,15 @@ int CharacterSave::Execute( NetServer* pServer )
     }
 
 	int nDBRet = m_pDbManager->SaveCharacter( &m_sCHARDATA, m_bAutoSave );
+	if ( nDBRet == sc::db::DB_ERROR_OUTOFMEMORY || nDBRet == sc::db::DB_ERROR )
+	{
+		char detailBuf[192];
+		_snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s (code=%d, auto=%d)",
+			gsthaiaudit::txt::LBL_SAVE_FAIL(), nDBRet, m_bAutoSave ? 1 : 0);
+		gsthaiaudit::FileLogger::Get().Write(gsthaiaudit::txt::CAT_SAVE_ERR(), m_sCHARDATA.CharDbNum(),
+			gsthaiaudit::Cp874ToUtf8(m_sCHARDATA.m_szName),
+			gsthaiaudit::FormatMapId(m_sCHARDATA.m_sSaveMapID), detailBuf);
+	}
 
 	{
 		GLGaeaServer* pGaeaServer = pFieldServer->GetGLGaeaServer();

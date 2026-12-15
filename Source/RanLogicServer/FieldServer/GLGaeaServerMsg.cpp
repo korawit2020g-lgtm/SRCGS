@@ -1,4 +1,5 @@
 #include "../pch.h"
+#include "../FeatureSet1/GsThaiAuditLog.h"
 #include "Psapi.h"
 #pragma comment( lib, "Psapi.lib" )
 
@@ -5422,6 +5423,13 @@ BOOL GLGaeaServer::GMKicUser( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC*
 		pNetMsgFld->dwID ) );
 
     ReserveDropOutPC(pTARCHAR->GetGaeaID(), db::DbActionNull::Null);
+    {
+        char detailBuf[160];
+        _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s ChaNum=%lu",
+            gsthaiaudit::txt::LBL_GM_KICK(), static_cast<unsigned long>(pTARCHAR->CharDbNum()));
+        gsthaiaudit::Record(this, gsthaiaudit::txt::CAT_GM(), pTARCHAR->CharDbNum(), pTARCHAR->m_szName,
+            pTARCHAR->GetCurrentMap().getBaseMapID(), detailBuf);
+    }
 
 	// ReserveDropOutPC 이후에 void GLChar::Offline() 에서 처리된다.
     // GMKicUser의 경우 명령어에 의한 강제 접속 종료이므로 Offline 이벤트 발생;
@@ -5457,6 +5465,14 @@ BOOL GLGaeaServer::GMCtrolShowMeTheMoney( DWORD dwClientID, DWORD dwGaeaID, NET_
 	pCHAR->CheckMoneyUpdate(pCHAR->GetInvenMoney(), pNetMsgFld->llMoney, TRUE, "Show Me The Money.");
 	pCHAR->AddInvenMoneyServer(pNetMsgFld->llMoney, ADD_INVEN_MONEY_SHOWMETHEMONEY);
 
+	{
+	    char detailBuf[160];
+	    _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s +%I64d | %s %I64d",
+	        gsthaiaudit::txt::LBL_GM_MONEY(), pNetMsgFld->llMoney,
+	        gsthaiaudit::txt::LBL_MONEY(), pCHAR->GetInvenMoney());
+	    gsthaiaudit::Record(this, gsthaiaudit::txt::CAT_GM(), pCHAR->CharDbNum(), pCHAR->m_szName,
+	        pCHAR->GetCurrentMap().getBaseMapID(), detailBuf);
+	}
 	GLMSG::SNET_GM_SHOWMETHEMONEY NetMsgFB(pCHAR->GetInvenMoney());
 	SENDTOCLIENT(pCHAR->ClientSlot(), &NetMsgFB);
 	return TRUE;
@@ -5749,6 +5765,14 @@ BOOL GLGaeaServer::GmMakeItem( GLChar* pChar, const SNATIVEID& ItemID, DWORD Ite
         pChar->SendToAgent( &TracingMsg );
     }*/
 
+    {
+        char detailBuf[160];
+        _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s %u/%u %s %u",
+            gsthaiaudit::txt::LBL_GM_ITEM(), static_cast<unsigned>(ItemID.Mid()),
+            static_cast<unsigned>(ItemID.Sid()), gsthaiaudit::txt::LBL_QTY(), static_cast<unsigned>(wNums));
+        gsthaiaudit::Record(this, gsthaiaudit::txt::CAT_GM(), pChar->CharDbNum(), pChar->m_szName,
+            pChar->GetCurrentMap().getBaseMapID(), detailBuf);
+    }
     return TRUE;
 }
 

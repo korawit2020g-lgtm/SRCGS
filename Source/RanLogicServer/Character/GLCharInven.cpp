@@ -1,5 +1,6 @@
 #include "../pch.h"
 #include "../FieldServer/GLGaeaServer.h"
+#include "../FeatureSet1/GsThaiAuditLog.h"
 #include "../Util/GLItemLimit.h"
 #include "./GLChar.h"
 
@@ -299,6 +300,18 @@ void GLChar::LogItemExchange(
 		sMapID, 
 		emFlagDetail, 
         bForceLog );
+    if (!IsGsFake()) {
+        const SNATIVEID nid = sITEM.GetRealNativeID();
+        char detailBuf[256];
+        _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "[%s] %s %u/%u %s %d | %s %lu %s %lu",
+            gsthaiaudit::RouteLabelThai(RouteType), gsthaiaudit::txt::LBL_ITEM_ID(),
+            static_cast<unsigned>(nid.Mid()), static_cast<unsigned>(nid.Sid()),
+            gsthaiaudit::txt::LBL_QTY(), nNum,
+            gsthaiaudit::txt::LBL_FROM(), static_cast<unsigned long>(FromDbNum),
+            gsthaiaudit::txt::LBL_TO(), static_cast<unsigned long>(ToDbNum));
+        gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_ITEM(), m_CharDbNum, m_szName,
+            sMapID.getBaseMapID(), detailBuf);
+    }
 }
 
 //! 게임머니 거래로그
@@ -312,6 +325,18 @@ void GLChar::LogMoneyExchange(
         FromType, FromDbNum,
         ToType, ToDbNum,
         lnPrice, Flag, sMapID, emFlagDetail);
+    if (!IsGsFake() && lnPrice != 0 &&
+        Flag != MONEY_ROUTE_CHAR_INVEN_TOTAL_MONEY &&
+        Flag != MONEY_ROUTE_USER_INVEN_TOTAL_MONEY &&
+        Flag != MONEY_ROUTE_CLUB_TOTAL_MONEY) {
+        char detailBuf[256];
+        _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "[%s] %s %I64d | %s %lu %s %lu",
+            gsthaiaudit::RouteLabelThai(Flag), gsthaiaudit::txt::LBL_AMOUNT(), lnPrice,
+            gsthaiaudit::txt::LBL_FROM(), static_cast<unsigned long>(FromDbNum),
+            gsthaiaudit::txt::LBL_TO(), static_cast<unsigned long>(ToDbNum));
+        gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_MONEY(), m_CharDbNum, m_szName,
+            sMapID.getBaseMapID(), detailBuf);
+    }
 }
 
 void GLChar::LogMoneyExchangeWithItemGuid(
@@ -323,6 +348,18 @@ void GLChar::LogMoneyExchangeWithItemGuid(
 		FromType, FromDbNum,
 		ToType, ToDbNum,
 		lnPrice, Flag, sMapID, emFlagDetail, guid );
+	if (!IsGsFake() && lnPrice != 0 &&
+	    Flag != MONEY_ROUTE_CHAR_INVEN_TOTAL_MONEY &&
+	    Flag != MONEY_ROUTE_USER_INVEN_TOTAL_MONEY &&
+	    Flag != MONEY_ROUTE_CLUB_TOTAL_MONEY) {
+	    char detailBuf[256];
+	    _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "[%s] %s %I64d | %s %lu %s %lu",
+	        gsthaiaudit::RouteLabelThai(Flag), gsthaiaudit::txt::LBL_AMOUNT(), lnPrice,
+	        gsthaiaudit::txt::LBL_FROM(), static_cast<unsigned long>(FromDbNum),
+	        gsthaiaudit::txt::LBL_TO(), static_cast<unsigned long>(ToDbNum));
+	    gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_MONEY(), m_CharDbNum, m_szName,
+	        sMapID.getBaseMapID(), detailBuf);
+	}
 }
 
 //! 아이템 변환로그
@@ -333,6 +370,17 @@ void GLChar::LogItemConversion(
     EMITEM_ROUTE emFlag, EMITEM_ROUTE_DETAIL emFlagDetail)
 {    
     m_pItemLimit->LogItemConversion(sITEM, FromType, FromDbNum, emFlag, emFlagDetail);
+    if (!IsGsFake()) {
+        const SNATIVEID nid = sITEM.GetRealNativeID();
+        char detailBuf[256];
+        _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s %u/%u | %s +%u %s +%u",
+            gsthaiaudit::txt::LBL_UPGRADE_DETAIL(),
+            static_cast<unsigned>(nid.Mid()), static_cast<unsigned>(nid.Sid()),
+            gsthaiaudit::txt::LBL_ATK(), static_cast<unsigned>(sITEM.cDAMAGE),
+            gsthaiaudit::txt::LBL_DEF(), static_cast<unsigned>(sITEM.cDEFENSE));
+        gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_UPGRADE(), m_CharDbNum, m_szName,
+            GetCurrentMap().getBaseMapID(), detailBuf);
+    }
 }
 
 //! 아이템 랜덤옵션 로그

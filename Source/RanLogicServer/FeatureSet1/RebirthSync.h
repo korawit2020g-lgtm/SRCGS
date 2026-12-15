@@ -1,5 +1,6 @@
 #pragma once
 #include "../../RanLogic/FeatureSet1/RebirthProtocol.h"
+#include "GsThaiAuditLog.h"
 // Settings are read only by Server. Client hints are checked, never used as authority.
 HRESULT GLChar::MsgGSRebirth(NET_MSG_GENERIC* message) {
     using namespace gsfeature;
@@ -29,6 +30,14 @@ HRESULT GLChar::MsgGSRebirth(NET_MSG_GENERIC* message) {
         else if(FAILED(MsgReqRebirthCard(request.x,request.y))) reply.result=RebirthDatabaseError;
         // Return the committed revision, never the pre-commit quote.
         reply.round=m_wRebornNum;
+        if(reply.result==RebirthOK) {
+            char detailBuf[160];
+            _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s %u | %s %u",
+                gsthaiaudit::txt::LBL_REBIRTH_CARD(), static_cast<unsigned>(m_wRebornNum),
+                gsthaiaudit::txt::LBL_LEVEL(), static_cast<unsigned>(m_wLevel));
+            gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_REBIRTH(), m_CharDbNum, m_szName,
+                GetCurrentMap().getBaseMapID(), detailBuf);
+        }
     }
     SendToClient(&reply);
     return reply.result==RebirthOK?S_OK:E_FAIL;

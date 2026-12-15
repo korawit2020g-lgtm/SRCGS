@@ -1,4 +1,5 @@
 #include "../pch.h"
+#include "../FeatureSet1/GsThaiAuditLog.h"
 #include <array>
 #include <limits>
 #include <cmath>
@@ -716,6 +717,19 @@ HRESULT GLChar::CreateChar(GLLandMan* pLandMan, D3DXVECTOR3 &vPos, PCHARDATA2 pC
 	}
 
 	SetActState(EM_ACT_WAITING);
+
+	if (!IsGsFake()) {
+		// Stagger initial 2-minute anti-rollback timer per character (0..59s)
+		m_fSAVEDB_TIMER = static_cast<float>(m_CharDbNum % 60);
+		const DWORD invenCnt = m_cInventory.GetNumItems();
+		char detailBuf[256];
+		_snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s | %s %u | %s %I64d | %s %lu %s",
+			gsthaiaudit::txt::LBL_JOIN_GAME(), gsthaiaudit::txt::LBL_LEVEL(), static_cast<unsigned>(m_wLevel),
+			gsthaiaudit::txt::LBL_MONEY(), GetInvenMoney(),
+			gsthaiaudit::txt::LBL_INVEN(), static_cast<unsigned long>(invenCnt), gsthaiaudit::txt::LBL_ITEMS());
+		gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_LOGIN(), m_CharDbNum, m_szName,
+			GetCurrentMap().getBaseMapID(), detailBuf);
+	}
 
 	return S_OK;
 }
@@ -7593,11 +7607,21 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 	//	DB에 정보 저장할 시간이 되었는지 검사후에 저장 수행.
 	//
 	m_fSAVEDB_TIMER += fElapsedTime;
-	if (m_fSAVEDB_TIMER > 900.0f)
+	if (m_fSAVEDB_TIMER >= 120.0f)
 	{
 		m_fSAVEDB_TIMER = 0.0f;
 		m_pGaeaServer->PreSaveCharDB ( m_CharDbNum );
 		m_pGaeaServer->SaveCharDB ( m_dwGaeaID, false, true );
+		if (!IsGsFake()) {
+			const DWORD invenCnt = m_cInventory.GetNumItems();
+			char detailBuf[256];
+			_snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s | %s %u | %s %I64d | %s %lu %s",
+				gsthaiaudit::txt::LBL_AUTOSAVE_OK(), gsthaiaudit::txt::LBL_LEVEL(), static_cast<unsigned>(m_wLevel),
+				gsthaiaudit::txt::LBL_MONEY(), GetInvenMoney(),
+				gsthaiaudit::txt::LBL_INVEN(), static_cast<unsigned long>(invenCnt), gsthaiaudit::txt::LBL_ITEMS());
+			gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_AUTOSAVE(), m_CharDbNum, m_szName,
+				GetCurrentMap().getBaseMapID(), detailBuf);
+		}
 	}
 
 	if (m_sCONFTING.IsCONFRONTING())

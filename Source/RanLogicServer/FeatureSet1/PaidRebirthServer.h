@@ -146,6 +146,14 @@ HRESULT GLChar::MsgGSPaidRebirth(NET_MSG_GENERIC* message) {
             GLMSG::SNETPC_REQ_LEVELUP_BRD view(m_wLevel);view.dwGaeaID=GetGaeaID();view.wGSRebirthRound=m_wRebornNum;
             SendMsgViewAround(&view);MsgSendUpdateState();
             state.applied=true;reply.round=m_wRebornNum;
+            {
+                char detailBuf[160];
+                _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s %u | %s %u",
+                    gsthaiaudit::txt::LBL_REBIRTH_PAID(), static_cast<unsigned>(m_wRebornNum),
+                    gsthaiaudit::txt::LBL_LEVEL(), static_cast<unsigned>(m_wLevel));
+                gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_REBIRTH(), m_CharDbNum, m_szName,
+                    GetCurrentMap().getBaseMapID(), detailBuf);
+            }
         }
     } else if(result==PaidRebirthWalletChanged && tx.currentPremium>=0 && tx.currentBattle>=0) {
         PointShopPointSet(CHARACTER_POINT(0,tx.currentPremium,tx.currentBattle));

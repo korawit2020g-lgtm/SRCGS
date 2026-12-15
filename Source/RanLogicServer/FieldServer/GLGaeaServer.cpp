@@ -1,4 +1,5 @@
 #include "../pch.h"
+#include "../FeatureSet1/GsThaiAuditLog.h"
 #include "../FeatureSet1/GmFakeManager.h"
 #include <process.h>
 #include "Psapi.h"
@@ -3291,6 +3292,14 @@ BOOL GLGaeaServer::ReserveDropOutPC(DWORD dwGaeaId, db::DbActionPtr spDbActToAge
 		{
 			// 케릭터의 db 작업을 예약에 들어감.
 			m_reqDropOutChar.push_back( sDropOut );
+			if (!pChar->IsGsFake()) {
+				char detailBuf[256];
+				_snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s | %s %u | %s %I64d",
+					gsthaiaudit::txt::LBL_LEAVE_GAME(), gsthaiaudit::txt::LBL_LEVEL(), static_cast<unsigned>(pChar->m_wLevel),
+					gsthaiaudit::txt::LBL_MONEY(), pChar->GetInvenMoney());
+				gsthaiaudit::Record(this, gsthaiaudit::txt::CAT_LOGOUT(), pChar->CharDbNum(), pChar->m_szName,
+					pChar->GetCurrentMap().getBaseMapID(), detailBuf);
+			}
 		}
 	}
 	return TRUE;

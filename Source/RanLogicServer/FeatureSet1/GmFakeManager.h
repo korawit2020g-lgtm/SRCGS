@@ -228,6 +228,14 @@ class Manager {
         m_actors.push_back(actor);Actor& stored=m_actors.back();
         if(profile==FarmProfile && !QueueFarmSave(stored,fake,false)){stored.state=Paused;stored.finalizing=true;return true;}
         Trace(stored,fake,"spawn","native_mixed_class",NULL);
+        if(profile==FarmProfile) {
+            char detailBuf[160];
+            _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s ChaNum=%lu actor=%lu owner=%lu",
+                gsthaiaudit::txt::LBL_AI_SPAWN(), static_cast<unsigned long>(fake->CharDbNum()),
+                static_cast<unsigned long>(stored.id), static_cast<unsigned long>(stored.ownerDb));
+            gsthaiaudit::Record(m_server, gsthaiaudit::txt::CAT_AIFARM(), fake->CharDbNum(), fake->GetNickName(),
+                fake->GetCurrentMap().getBaseMapID(), detailBuf);
+        }
         fake->UpdateViewAround();return true;
     }
     bool QueueFarmSave(Actor& actor,GLChar* p,bool final,bool shutdown=false) {
@@ -306,7 +314,21 @@ class Manager {
                         actor.state=Paused;actor.finalizing=true;actor.recovering=false;GLChar* p=Resolve(actor);if(p)p->GsFakeStop();
                         GLChar* owner=m_server->GetChar(actor.owner);if(owner && Belongs(actor,owner))FarmStatus(FarmOwner(owner),Disabled,"farm_database_error");
                         if(done.data && m_failedFarmSaves.size()<FIELD_LIMIT)m_failedFarmSaves.push_back(done);
-                    } else if(done.final)Remove(i,true);
+                        {
+                            char detailBuf[160];
+                            _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s ChaNum=%lu result=%d",
+                                gsthaiaudit::txt::LBL_AI_SAVE_ERR(), static_cast<unsigned long>(done.lease.character), done.result);
+                            gsthaiaudit::Record(m_server, gsthaiaudit::txt::CAT_AIFARM(), done.lease.character, "",
+                                actor.map, detailBuf);
+                        }
+                    } else if(done.final) {
+                        char detailBuf[160];
+                        _snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "%s ChaNum=%lu",
+                            gsthaiaudit::txt::LBL_AI_DESPAWN(), static_cast<unsigned long>(done.lease.character));
+                        gsthaiaudit::Record(m_server, gsthaiaudit::txt::CAT_AIFARM(), done.lease.character, "",
+                            actor.map, detailBuf);
+                        Remove(i,true);
+                    }
                     else if(actor.removeRequested) {
                         actor.recovering=false;
                         if(!QueueRetiredFarmSave(actor))
