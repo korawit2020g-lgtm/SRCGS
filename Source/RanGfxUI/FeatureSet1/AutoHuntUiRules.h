@@ -61,8 +61,8 @@ struct UiSliderGesture {
     // unrelated broadcast release or a held button entering from elsewhere.
     bool Update(bool inside,bool down,bool held,bool released,bool visible,bool enabled){
         if(!visible||!enabled){dragging=false;return false;}
-        if(released){const bool apply=dragging;dragging=false;return apply;}
         if(down&&inside)dragging=true;
+        if(released){const bool apply=dragging;dragging=false;return apply;}
         if(dragging&&!down&&!held){dragging=false;return false;}
         return dragging;
     }

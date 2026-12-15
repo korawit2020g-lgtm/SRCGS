@@ -27,11 +27,12 @@ public:
     int Step(int hovered,DWORD buttons,bool first) {
         if(!first){Reset();return -1;}
         if(m_owner>=0 && hovered!=m_owner)Reset();
-        if(buttons&MOUSE_KEY_DOWN){m_owner=hovered;return -1;}
-        if(buttons&MOUSE_KEY_UP){
+        if(buttons&MOUSE_KEY_DOWN)m_owner=hovered;
+        if(buttons&(MOUSE_KEY_UP|MOUSE_KEY_DUP)){
             const int clicked=m_owner>=0 && hovered==m_owner?m_owner:-1;
             Reset();return clicked;
         }
+        if(buttons&MOUSE_KEY_DOWN)return -1;
         if(!(buttons&(MOUSE_KEY_PRESSED|MOUSE_KEY_DRAG)))Reset();
         return -1;
     }
