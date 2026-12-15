@@ -1,5 +1,6 @@
 	#include "../pch.h"
 #include "../FeatureSet1/Announcements.h"
+#include "../FeatureSet1/GsThaiAuditLog.h"
 #include <ctime>
 #include "../../SigmaCore/String/StringUtils.h"
 #include "../../SigmaCore/Math/Random.h"
@@ -5942,13 +5943,6 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 	GLMSG::SNETPC_REQ_INVEN_LUNCHBOX* pNetMsg = ( GLMSG::SNETPC_REQ_INVEN_LUNCHBOX* ) nmg;
 
 	GLLandMan* const pLand( GetLandMan() );
-	// Note : 도시락 사용 불가능 지역 확인
-	BOOL bLunchBoxForbid = pLand == NULL ? TRUE : pLand->IsLunchBoxForbid();
-	if ( bLunchBoxForbid )
-	{
-		return S_FALSE;
-	}
-
 	SINVENITEM* pInvenItem = m_cInventory.GetItem( pNetMsg->wPosX, pNetMsg->wPosY );
 	if ( !pInvenItem )
 		return E_FAIL;
@@ -5959,9 +5953,16 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 	}
 
 	const SITEM* pItem = GLogicData::GetInstance().GetItem( pInvenItem->sItemCustom.GetNativeID() );
-	if ( !pItem || pItem->sBasicOp.emItemType != ITEM_LUNCHBOX )
+	const bool bBuffCard = ( pItem && pItem->sBasicOp.emItemType == ITEM_BUFF_CARD );
+	if ( !pItem || ( pItem->sBasicOp.emItemType != ITEM_LUNCHBOX && !bBuffCard ) )
 	{
 		return E_FAIL;
+	}
+
+	BOOL bLunchBoxForbid = pLand == NULL ? TRUE : pLand->IsLunchBoxForbid();
+	if ( !bBuffCard && bLunchBoxForbid )
+	{
+		return S_FALSE;
 	}
 
 	// Note : 레벨 조건 확인
@@ -5998,7 +5999,7 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 	if ( GLUseFeatures::GetInstance().IsUsingExtensionLunchSlot() == true )
 		bExpLunch = pSkill->HaveSpec( EMSPECA_EXP_RATE ) || pSkill->HaveSpec( EMSPECA_RANDOM_EXP_RATE );
 
-	const EMSKILLFACT_TYPE emSkillFactType( bExpLunch == true ? EMSKILLFACT_TYPE_EXP_LUNCHBOX : EMSKILLFACT_TYPE_LUNCHBOX );
+	const EMSKILLFACT_TYPE emSkillFactType( bBuffCard ? EMSKILLFACT_TYPE_NORMAL : ( bExpLunch == true ? EMSKILLFACT_TYPE_EXP_LUNCHBOX : EMSKILLFACT_TYPE_LUNCHBOX ) );
 
 	WORD wOverwriteSlot = 0;
 	if ( IS_DUPLICATE_SKILLFACT( pSkill, emSkillFactType, wOverwriteSlot ) )
@@ -6066,6 +6067,15 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 
 	// 소모성 아이템 제거.
 	//
+	if ( bBuffCard && !IsGsFake() )
+	{
+		char detailBuf[192];
+		_snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "BuffCard item=%u/%u skill=%u/%u lv=%u",
+			static_cast<unsigned>(pItem->sBasicOp.sNativeID.Mid()), static_cast<unsigned>(pItem->sBasicOp.sNativeID.Sid()),
+			static_cast<unsigned>(sSKILL_ID.Mid()), static_cast<unsigned>(sSKILL_ID.Sid()), static_cast<unsigned>(wSKILL_LEVEL));
+		gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_ITEM(), m_CharDbNum, m_szName,
+			GetCurrentMap().getBaseMapID(), detailBuf);
+	}
 	ConsumeInvenItem( pNetMsg->wPosX, pNetMsg->wPosY, true );
 
 	// 도시락 사용 성공.
@@ -12248,8 +12258,6 @@ HRESULT GLChar::MsgReqInvenEnterNumCharge( NET_MSG_GENERIC* nmg )
 		return E_FAIL;
 	}
 
-	// Note : 레벨 조건 확인
-	//
 	if ( !SIMPLE_CHECK_ITEM( pInvenItem->sItemCustom ) )
 	{
 		return E_FAIL;

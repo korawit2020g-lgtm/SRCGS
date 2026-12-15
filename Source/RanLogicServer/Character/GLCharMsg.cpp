@@ -1548,25 +1548,46 @@ HRESULT GLChar::MsgReqJumpingLevelUpCA (NET_MSG_GENERIC* nmg)
         gsfeature::RebirthMessage(this,gsfeature::Thai(L"Please update Game.exe to use the Server rebirth settings."));
         return E_FAIL;
     }
-    if ( !pITEM || pITEM->sBasicOp.emItemType != ITEM_EXP_CARD )
+    const bool bJumpCard = ( pITEM && pITEM->sBasicOp.emItemType == ITEM_JUMP_LEVEL_CARD );
+    if ( !pITEM || ( pITEM->sBasicOp.emItemType != ITEM_EXP_CARD && !bJumpCard ) )
 	{
 		MsgFB.emFB = EMINVEN_EXP_FB_ITEMTYPE;
 		SendToClient( &MsgFB );
 		return E_FAIL;
 	}
 
-	// Note : 레벨 조건 확인
-	//
 	if ( !SIMPLE_CHECK_ITEM( pINVENITEM->sItemCustom ) )
 	{
 		return E_FAIL;
 	}
 
-	//	[자신에게] Inventory 아이템 소모시킴.
+	WORD wTargetLevel = 190;
+	if ( bJumpCard )
+	{
+		wTargetLevel = ( pITEM->sDrugOp.dwCureVolume > 0 ) ? static_cast<WORD>(pITEM->sDrugOp.dwCureVolume) : 190;
+		const WORD wMaxLv = GetMaxLevel();
+		if ( wTargetLevel > wMaxLv ) wTargetLevel = wMaxLv;
+		if ( m_wLevel >= wTargetLevel )
+		{
+			MsgFB.emFB = EMINVEN_EXP_FB_ITEMTYPE;
+			SendToClient( &MsgFB );
+			return E_FAIL;
+		}
+	}
+
+	const WORD wOldLevel = m_wLevel;
 	ConsumeInvenItem( pNetMsg->wPosX, pNetMsg->wPosY );
 
-	// 최초 작업이 대만용이므로 무조건 190랩으로 변경
-	LONGLONG nExp = GLOGICEX::GLNEEDACCUMULATEDEXP(m_wLevel, 190);
+	LONGLONG nExp = GLOGICEX::GLNEEDACCUMULATEDEXP(m_wLevel, wTargetLevel);
+	if ( bJumpCard && !IsGsFake() )
+	{
+		char detailBuf[192];
+		_snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "JumpLevelCard item=%u/%u Lv %u -> %u",
+			static_cast<unsigned>(pITEM->sBasicOp.sNativeID.Mid()), static_cast<unsigned>(pITEM->sBasicOp.sNativeID.Sid()),
+			static_cast<unsigned>(wOldLevel), static_cast<unsigned>(wTargetLevel));
+		gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_ITEM(), m_CharDbNum, m_szName,
+			GetCurrentMap().getBaseMapID(), detailBuf);
+	}
 	m_sExperience.lnNow = ( nExp == 0 ) ? m_sExperience.lnNow : nExp;
 
     // 랩업 수행. ( 로컬 메시지 발생. )

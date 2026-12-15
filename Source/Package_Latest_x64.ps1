@@ -110,4 +110,16 @@ if ($UpdatePlayerClient) {
     }
 }
 
+$itemEditExe = Join-Path $BinDir "ItemEdit.exe"
+if (Test-Path $itemEditExe) {
+    $toolsOut = Join-Path $OutRoot "Tools"
+    New-Item -ItemType Directory -Force -Path $toolsOut | Out-Null
+    Copy-Item -Path $itemEditExe -Destination (Join-Path $toolsOut "ItemEdit.exe") -Force
+    foreach ($dll in @("BugTrap-x64.dll","D3DCompiler_43.dll","D3DX9_43.dll","tbb.dll","tbbmalloc.dll","tbbmalloc_proxy.dll","VCRUNTIME140.dll")) {
+        $dsrc = Join-Path $BinDir $dll
+        if (Test-Path $dsrc) { Copy-Item -Path $dsrc -Destination (Join-Path $toolsOut $dll) -Force }
+    }
+    Write-Host "Packaged ItemEdit.exe -> $toolsOut"
+}
+
 Write-Host "Done packaging Server and Client into $OutRoot"

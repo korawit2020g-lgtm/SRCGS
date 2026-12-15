@@ -53,7 +53,14 @@ Excel::Excel()
 
 void Excel::CreateBook()
 {
+#ifdef _WIN64
+    typedef libxl::Book* (__cdecl* FnCreateBookA)();
+    static HMODULE hLibXl = LoadLibraryA("libxl.dll");
+    static FnCreateBookA fnCreate = hLibXl ? reinterpret_cast<FnCreateBookA>(GetProcAddress(hLibXl, "xlCreateBookA")) : NULL;
+    m_pXls = fnCreate ? fnCreate() : NULL;
+#else
     m_pXls = xlCreateBook();
+#endif
 
     if (m_pXls == 0)
     {

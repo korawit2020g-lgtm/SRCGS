@@ -322,7 +322,12 @@ void CItemParent::UpdateItems ()
 
 	//	아이템 종류.
 	if ( GLUseFeatures::GetInstance().IsUsingDataIntegrate() )
-		SetWin_Text(this, IDC_EDIT_ITEM_TYPE, CGameTextMan::GetInstance().GetCommentText("ITEMTYPE", m_pDummyItem->sBasicOp.emItemType));
+		{
+			CString strType = CGameTextMan::GetInstance().GetCommentText("ITEMTYPE", m_pDummyItem->sBasicOp.emItemType);
+			if ( strType.IsEmpty() || strType == _T("Skip") )
+				strType = COMMENT::ITEMTYPE[m_pDummyItem->sBasicOp.emItemType].c_str();
+			SetWin_Text(this, IDC_EDIT_ITEM_TYPE, strType);
+		}
 	else
 		SetWin_Text( this, IDC_EDIT_ITEM_TYPE, COMMENT::ITEMTYPE[m_pDummyItem->sBasicOp.emItemType].c_str() );	
 	
@@ -921,6 +926,11 @@ void CItemParent::OnBnClickedButtonItemType()
 	{
 		std::string strITEMTYPE[ITEM_NSIZE];	
 		CGameTextMan::GetInstance().LoadHelpCommentString("ITEMTYPE", strITEMTYPE, CGameTextMan::EM_COMMENT_TEXT, ITEM_NSIZE);
+		for ( int i = 0; i < ITEM_NSIZE; ++i )
+		{
+			if ( strITEMTYPE[i].empty() || strITEMTYPE[i] == "Skip" )
+				strITEMTYPE[i] = COMMENT::ITEMTYPE[i];
+		}
 		dlg.SetStringList( strITEMTYPE, ITEM_NSIZE );	
 	}
 	else

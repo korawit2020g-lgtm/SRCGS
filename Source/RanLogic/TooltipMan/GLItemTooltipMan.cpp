@@ -513,8 +513,14 @@ namespace Tooltip
 			{
 				if ( GLUseFeatures::GetInstance().IsUsingDataIntegrate() )
 				{
-					m_strItemDescriptionPiece += ( m_pItemData->BasicType() ) < ITEM_NSIZE ?
-						CGameTextMan::GetInstance().GetCommentText( "ITEMTYPE", m_pItemData->BasicType() ).GetString() : "";
+					if ( m_pItemData->BasicType() < ITEM_NSIZE )
+					{
+						const char* szTypeText = CGameTextMan::GetInstance().GetCommentText( "ITEMTYPE", m_pItemData->BasicType() ).GetString();
+						if ( szTypeText && szTypeText[0] != '\0' && strcmp( szTypeText, "Skip" ) != 0 )
+							m_strItemDescriptionPiece += szTypeText;
+						else
+							m_strItemDescriptionPiece += COMMENT::ItemTypeName( m_pItemData->BasicType() ).c_str();
+					}
 
 					bMaking = true;
 				}

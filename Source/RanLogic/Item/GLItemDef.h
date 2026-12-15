@@ -854,6 +854,8 @@ enum EMITEM_TYPE
 	ITEM_CHANGE_BASICSTATS_CARD = 101,		// 아이템 기본 능력치 변경 카드;
 	ITEM_CHANGE_ADDSTATS_CARD = 102,		// 아이템 가산 능력치 변경 카드;
 	ITEM_UNLOCK_CHARACTER_SLOT = 103,		// 캐릭터 슬롯 락 해제;
+	ITEM_BUFF_CARD = 104,					// Buff Card (sSkillBookOp)
+	ITEM_JUMP_LEVEL_CARD = 105,				// Jump Level Card (target level in sDrugOp.dwCureVolume)
 
 	ITEM_NSIZE,						//! 종류갯수.
 	

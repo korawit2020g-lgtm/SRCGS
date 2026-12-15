@@ -191,6 +191,17 @@ namespace COMMENT
 		"°æÇèÄ¡ Ä¸½¶",	// 93
 
 		"ÀÏ½Ã°­È­",
+		"Period Extension", // 95
+		"RanMobile Connection", // 96
+		"RanMobile Jewel", // 97
+		"Disguise Info Change", // 98
+		"Club Rename Card", // 99
+		"Change Item Skill Card", // 100
+		"Change Basic Stats Card", // 101
+		"Change Add Stats Card", // 102
+		"Unlock Character Slot", // 103
+		"Buff Card", // 104
+		"Jump Level Card", // 105
 
 	};
 

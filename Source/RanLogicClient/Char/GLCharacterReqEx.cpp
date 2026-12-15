@@ -296,6 +296,7 @@ void GLCharacter::ReqInvenDrugNotHoldItem( const SITEM* pItem, WORD wPosX, WORD 
         break;
 
     case ITEM_LUNCHBOX:
+    case ITEM_BUFF_CARD:
         ReqInvenDrugLunchBox(wPosX, wPosY);
         break;
     
@@ -359,6 +360,7 @@ void GLCharacter::ReqInvenDrugNotHoldItem( const SITEM* pItem, WORD wPosX, WORD 
 		ReqInvenSchoolChange(wPosX, wPosY);
 		break;
 	case ITEM_EXP_CARD:
+	case ITEM_JUMP_LEVEL_CARD:
 		ReqJumpingLevelUp(wPosX, wPosY);
 		break;
 	case ITEM_EXP_COMPERSSOR:
@@ -444,13 +446,14 @@ void GLCharacter::ReqInvenDrugLunchBox( WORD wPosX, WORD wPosY )
 	if ( pItem == 0 )
 		return; // 인벤에 존재 하는 아이템이 존재 하지 않는 아이템임;
 	
-	if ( pItem->BasicType() != ITEM_LUNCHBOX )
+	if ( pItem->BasicType() != ITEM_LUNCHBOX && pItem->BasicType() != ITEM_BUFF_CARD )
 		return; // 도시락이 아님;
 	
 
 	GLSKILL* pSkill = GLSkillMan::GetInstance().GetData( pItem->sSkillBookOp.sSkill_ID );			
 	if ( pSkill == NULL )
 		return; // 도시락에 연계된 효과(스킬)이 존재 하지 않음;
+	if ( pItem->BasicType() == ITEM_BUFF_CARD ) { ReqInvenLunchBox(wPosX, wPosY); return; }
 
 	DWORD typeExpLunch(-1);
 	if ( GLUseFeatures::GetInstance().IsUsingExtensionLunchSlot() == true )

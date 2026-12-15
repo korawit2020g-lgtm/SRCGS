@@ -4905,7 +4905,7 @@ HRESULT GLCharacter::ReqInvenLunchBox ( WORD wPosX, WORD wPosY )
 	wPosY = pInvenItem->wPosY;
 
 	SITEM* pItem = GLogicData::GetInstance().GetItem ( pInvenItem->sItemCustom.GetNativeID() );
-	if ( !pItem || pItem->sBasicOp.emItemType!=ITEM_LUNCHBOX )
+	if ( !pItem || (pItem->sBasicOp.emItemType!=ITEM_LUNCHBOX && pItem->sBasicOp.emItemType!=ITEM_BUFF_CARD) )
         return E_FAIL;
 
 	// 레벨 조건 확인
@@ -11463,7 +11463,7 @@ HRESULT GLCharacter::ReqJumpingLevelUp ( WORD wPosX, WORD wPosY, bool confirmed 
         pInvenItem->sItemCustom.GetNativeID().wSubID)) return E_FAIL;
     if(gsfeature::IsRebirthCard(pInvenItem->sItemCustom.GetNativeID().wMainID,
         pInvenItem->sItemCustom.GetNativeID().wSubID)) return RequestGSRebirth(wPosX,wPosY,confirmed);
-    if ( pItem->sBasicOp.emItemType == ITEM_EXP_CARD )
+    if ( pItem->sBasicOp.emItemType == ITEM_EXP_CARD || pItem->sBasicOp.emItemType == ITEM_JUMP_LEVEL_CARD )
 	{
 		GLMSG::SNETPC_REQ_JUMPINGLEVELUP_CA NetMsg;
 		NetMsg.wPosX = wPosX;
