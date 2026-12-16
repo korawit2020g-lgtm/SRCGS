@@ -63,11 +63,236 @@ BOOL CRanXMLParser::IsValidData( const TCHAR * szValue, const TCHAR * szMsg, int
 	return TRUE;
 }
 
+namespace GSXmlFastCache
+{
+	struct Header
+	{
+		DWORD dwMagic;      // 'CXSG' ("GSXC")
+		DWORD dwVersion;    // 1
+		DWORD dwSizeLow;
+		DWORD dwSizeHigh;
+		DWORD dwMtimeLow;
+		DWORD dwMtimeHigh;
+		DWORD dwLangFlag;
+		DWORD dwParseOP;
+		DWORD dwCodePage;
+		DWORD dwBucketCount;
+	};
+
+	static unsigned __int64 HashFnv1a64( const char* s )
+	{
+		unsigned __int64 h = 14695981039346656037ULL;
+		for ( ; s && *s; ++s )
+		{
+			unsigned char c = static_cast<unsigned char>(*s);
+			if ( c >= 'A' && c <= 'Z' ) c = static_cast<unsigned char>(c - 'A' + 'a');
+			h ^= c;
+			h *= 1099511628211ULL;
+		}
+		return h;
+	}
+
+	static bool BuildCachePath( const char* lpszFilename, DWORD dwLangFlag, DWORD dwParseOP, DWORD dwCodePage, std::string& outPath )
+	{
+		char szBase[MAX_PATH] = { 0 };
+		DWORD n = GetEnvironmentVariableA( "LOCALAPPDATA", szBase, MAX_PATH );
+		if ( n == 0 || n >= MAX_PATH - 48 )
+		{
+			n = GetTempPathA( MAX_PATH, szBase );
+			if ( n == 0 || n >= MAX_PATH - 48 ) return false;
+		}
+		std::string dir( szBase );
+		if ( !dir.empty() && dir[dir.size() - 1] != '\\' ) dir.push_back( '\\' );
+		dir += "RanRebirthXmlCache";
+		CreateDirectoryA( dir.c_str(), NULL );
+
+		char szFull[MAX_PATH] = { 0 };
+		if ( !GetFullPathNameA( lpszFilename, MAX_PATH, szFull, NULL ) )
+			StringCchCopyA( szFull, MAX_PATH, lpszFilename );
+
+		char szKey[MAX_PATH + 64] = { 0 };
+		_snprintf_s( szKey, sizeof(szKey), _TRUNCATE, "%s|%lu|%lu|%lu", szFull, dwLangFlag, dwParseOP, dwCodePage );
+		unsigned __int64 h = HashFnv1a64( szKey );
+
+		char szFile[64] = { 0 };
+		_snprintf_s( szFile, sizeof(szFile), _TRUNCATE, "\\%016I64x.gscache", h );
+		outPath = dir + szFile;
+		return true;
+	}
+
+	static bool TryLoad( STRFLAG* pData, const char* lpszFilename, DWORD dwParseOP )
+	{
+		WIN32_FILE_ATTRIBUTE_DATA fad;
+		if ( !GetFileAttributesExA( lpszFilename, GetFileExInfoStandard, &fad ) )
+			return false;
+		// Only cache non-trivial files (> 64 KB) to avoid overhead on tiny XMLs
+		if ( fad.nFileSizeHigh == 0 && fad.nFileSizeLow < 65536 )
+			return false;
+
+		const int iCodesetIdx = language::ProvidelangToLangflag( RANPARAM::emProvideLangFlag );
+		const DWORD dwCodePage = static_cast<DWORD>( CD3DFontPar::nCodePage[iCodesetIdx] );
+		std::string cachePath;
+		if ( !BuildCachePath( lpszFilename, static_cast<DWORD>(RANPARAM::emProvideLangFlag), dwParseOP, dwCodePage, cachePath ) )
+			return false;
+
+		FILE* fp = NULL;
+		if ( fopen_s( &fp, cachePath.c_str(), "rb" ) != 0 || !fp )
+			return false;
+
+		fseek( fp, 0, SEEK_END );
+		long fileLen = ftell( fp );
+		fseek( fp, 0, SEEK_SET );
+		if ( fileLen < static_cast<long>(sizeof(Header)) ) { fclose( fp ); return false; }
+
+		std::vector<char> buf( static_cast<size_t>(fileLen) );
+		if ( fread( &buf[0], 1, buf.size(), fp ) != buf.size() ) { fclose( fp ); return false; }
+		fclose( fp );
+
+		const char* ptr = &buf[0];
+		const char* end = ptr + buf.size();
+		Header hdr;
+		memcpy( &hdr, ptr, sizeof(Header) );
+		ptr += sizeof(Header);
+
+		if ( hdr.dwMagic != 0x43585347 || hdr.dwVersion != 1 ||
+			 hdr.dwSizeLow != fad.nFileSizeLow || hdr.dwSizeHigh != fad.nFileSizeHigh ||
+			 hdr.dwMtimeLow != fad.ftLastWriteTime.dwLowDateTime || hdr.dwMtimeHigh != fad.ftLastWriteTime.dwHighDateTime ||
+			 hdr.dwLangFlag != static_cast<DWORD>(RANPARAM::emProvideLangFlag) ||
+			 hdr.dwParseOP != dwParseOP || hdr.dwCodePage != dwCodePage ||
+			 hdr.dwBucketCount > static_cast<DWORD>(language::LANGFLAG_TOTAL_NUM) )
+		{
+			return false;
+		}
+
+		for ( DWORD b = 0; b < hdr.dwBucketCount; ++b )
+		{
+			if ( ptr + 8 > end ) return false;
+			DWORD langIdx = 0, entryCount = 0;
+			memcpy( &langIdx, ptr, 4 ); ptr += 4;
+			memcpy( &entryCount, ptr, 4 ); ptr += 4;
+			if ( langIdx >= static_cast<DWORD>(language::LANGFLAG_TOTAL_NUM) ) return false;
+
+			STRFLAG& mapOut = pData[langIdx];
+			if ( entryCount > 0 )
+				mapOut.rehash( static_cast<size_t>(entryCount) * 2 );
+
+			for ( DWORD e = 0; e < entryCount; ++e )
+			{
+				if ( ptr + 8 > end ) return false;
+				DWORD keyLen = 0, arrSize = 0;
+				memcpy( &keyLen, ptr, 4 ); ptr += 4;
+				if ( ptr + keyLen + 4 > end ) return false;
+				std::string key( ptr, keyLen ); ptr += keyLen;
+				memcpy( &arrSize, ptr, 4 ); ptr += 4;
+
+				CStringArray* pArr = new CStringArray();
+				pArr->SetSize( static_cast<INT_PTR>(arrSize) );
+				for ( DWORD a = 0; a < arrSize; ++a )
+				{
+					if ( ptr + 4 > end ) { delete pArr; return false; }
+					DWORD valLen = 0;
+					memcpy( &valLen, ptr, 4 ); ptr += 4;
+					if ( ptr + valLen > end ) { delete pArr; return false; }
+					pArr->SetAt( static_cast<INT_PTR>(a), CString( ptr, static_cast<int>(valLen) ) );
+					ptr += valLen;
+				}
+				mapOut[key] = pArr;
+			}
+		}
+		return ( ptr == end );
+	}
+
+	static void Save( STRFLAG* pData, const char* lpszFilename, DWORD dwParseOP )
+	{
+		WIN32_FILE_ATTRIBUTE_DATA fad;
+		if ( !GetFileAttributesExA( lpszFilename, GetFileExInfoStandard, &fad ) )
+			return;
+		if ( fad.nFileSizeHigh == 0 && fad.nFileSizeLow < 65536 )
+			return;
+
+		const int iCodesetIdx = language::ProvidelangToLangflag( RANPARAM::emProvideLangFlag );
+		const DWORD dwCodePage = static_cast<DWORD>( CD3DFontPar::nCodePage[iCodesetIdx] );
+		std::string cachePath;
+		if ( !BuildCachePath( lpszFilename, static_cast<DWORD>(RANPARAM::emProvideLangFlag), dwParseOP, dwCodePage, cachePath ) )
+			return;
+
+		std::string tmpPath = cachePath + ".tmp";
+		FILE* fp = NULL;
+		if ( fopen_s( &fp, tmpPath.c_str(), "wb" ) != 0 || !fp )
+			return;
+
+		DWORD bucketCount = 0;
+		for ( int i = 0; i < language::LANGFLAG_TOTAL_NUM; ++i )
+		{
+			if ( !pData[i].empty() ) ++bucketCount;
+		}
+
+		Header hdr;
+		hdr.dwMagic       = 0x43585347;
+		hdr.dwVersion     = 1;
+		hdr.dwSizeLow     = fad.nFileSizeLow;
+		hdr.dwSizeHigh    = fad.nFileSizeHigh;
+		hdr.dwMtimeLow    = fad.ftLastWriteTime.dwLowDateTime;
+		hdr.dwMtimeHigh   = fad.ftLastWriteTime.dwHighDateTime;
+		hdr.dwLangFlag    = static_cast<DWORD>(RANPARAM::emProvideLangFlag);
+		hdr.dwParseOP     = dwParseOP;
+		hdr.dwCodePage    = dwCodePage;
+		hdr.dwBucketCount = bucketCount;
+		fwrite( &hdr, sizeof(Header), 1, fp );
+
+		for ( int i = 0; i < language::LANGFLAG_TOTAL_NUM; ++i )
+		{
+			if ( pData[i].empty() ) continue;
+			DWORD langIdx = static_cast<DWORD>(i);
+			DWORD entryCount = static_cast<DWORD>(pData[i].size());
+			fwrite( &langIdx, 4, 1, fp );
+			fwrite( &entryCount, 4, 1, fp );
+
+			for ( STRFLAG_IT it = pData[i].begin(); it != pData[i].end(); ++it )
+			{
+				const std::string& key = it->first;
+				CStringArray* pArr = it->second;
+				DWORD keyLen = static_cast<DWORD>(key.size());
+				fwrite( &keyLen, 4, 1, fp );
+				if ( keyLen > 0 ) fwrite( key.data(), 1, keyLen, fp );
+
+				DWORD arrSize = pArr ? static_cast<DWORD>(pArr->GetSize()) : 0;
+				fwrite( &arrSize, 4, 1, fp );
+				for ( DWORD a = 0; a < arrSize; ++a )
+				{
+					const CString& s = pArr->GetAt( static_cast<INT_PTR>(a) );
+					DWORD valLen = static_cast<DWORD>(s.GetLength());
+					fwrite( &valLen, 4, 1, fp );
+					if ( valLen > 0 ) fwrite( s.GetString(), 1, valLen, fp );
+				}
+			}
+		}
+		fclose( fp );
+		MoveFileExA( tmpPath.c_str(), cachePath.c_str(), MOVEFILE_REPLACE_EXISTING );
+	}
+}
+
 BOOL CRanXMLParser::Parse_XML( void* pData, const char* lpszFilename, DWORD dwParseOP )
 {
 	GASSERT( lpszFilename );
 	if (!pData || !lpszFilename || RANPARAM::emProvideLangFlag < 0 ||
 		RANPARAM::emProvideLangFlag >= language::LANGFLAG_TOTAL_NUM) return FALSE;
+
+	STRFLAG* pFlags = static_cast<STRFLAG*>(pData);
+	bool bInitiallyEmpty = true;
+	for ( int i = 0; i < language::LANGFLAG_TOTAL_NUM; ++i )
+	{
+		if ( !pFlags[i].empty() ) { bInitiallyEmpty = false; break; }
+	}
+	if ( bInitiallyEmpty && GSXmlFastCache::TryLoad( pFlags, lpszFilename, dwParseOP ) )
+	{
+		return TRUE;
+	}
+	if ( bInitiallyEmpty )
+	{
+		// Clean up any partial load on cache mismatch/corruption before falling back to XML
+		NS_TEXT_LOADER::ClearText( pFlags );
+	}
 
 	if( !m_XmlDoc.LoadFile(lpszFilename) )
 	{
@@ -80,6 +305,11 @@ BOOL CRanXMLParser::Parse_XML( void* pData, const char* lpszFilename, DWORD dwPa
 		if ( !_ParseWORD( pData, dwParseOP ) ) return FALSE;
 		if ( !_ParseSENTENSE( pData, dwParseOP ) ) return FALSE;
 		if ( !_ParseNUMBER( pData, dwParseOP ) ) return FALSE;
+
+		if ( bInitiallyEmpty )
+		{
+			GSXmlFastCache::Save( pFlags, lpszFilename, dwParseOP );
+		}
 
 		return TRUE;
 	}

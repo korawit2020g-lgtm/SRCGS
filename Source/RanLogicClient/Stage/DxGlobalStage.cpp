@@ -587,8 +587,7 @@ HRESULT DxGlobalStage::OneTimeSceneInitNext(WORD wWidth, WORD wHeight, const cha
     //---------------------------------------------------//
 */
 
-	/*if ( false == LoadMapList() )
-		return E_FAIL;*/
+	if ( !m_bEmulate ) LoadMapList();
 
     //---------------------------------------------------//
     NSLoadingDirect::FrameMoveRender( FALSE );

@@ -98,7 +98,7 @@ HRESULT GLMapList::LoadMapList(BOOL bTool, LPF_SERVER_INFO pServerInfo, int nSer
 	}
 
     // Editors need the map list; minimap geometry is read only when requested.
-    if (GLogicData::GetInstance().IsEditorLoadActive()) return S_OK;
+    if (GLogicData::GetInstance().IsEditorLoadActive() || (!bTool && pServerInfo == NULL)) return S_OK;
 
     // Axis info load
     for (FIELDMAP_CITER iter=m_MapList.begin(); iter!=m_MapList.end(); ++iter)

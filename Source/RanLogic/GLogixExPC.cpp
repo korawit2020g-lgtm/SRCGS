@@ -31,6 +31,7 @@
 namespace {
 void ReportInvalidItemAddon(const SITEMCUSTOM& item, DWORD addon, DWORD type, const char* context)
 {
+    if (type == 0xFFFF) return;
     // Invalid persisted/default options must never become a table index.
     // Cap diagnostics so repeated stat refreshes cannot flood the Field log.
     static volatile LONG reported = 0;

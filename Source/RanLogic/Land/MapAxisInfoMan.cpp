@@ -52,7 +52,7 @@ std::tr1::shared_ptr<GLMapAxisInfo> MapAxisInfoMan::GetInfo(const std::string& F
     std::string LowFileName(FileName);
     sc::string::lowerString(LowFileName);
 
-    if (GLogicData::GetInstance().IsEditorLoadActive() && m_Data.find(LowFileName) == m_Data.end())
+    if (m_Data.find(LowFileName) == m_Data.end())
     {
         if (!Load(LowFileName))
             m_Data[LowFileName] = std::tr1::shared_ptr<GLMapAxisInfo>();
