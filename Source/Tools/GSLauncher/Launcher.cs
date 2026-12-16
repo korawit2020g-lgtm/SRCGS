@@ -577,7 +577,7 @@ namespace GSLauncher
     {
         public Image HeroImage;
         public string Title = "RAN REBIRTH";
-        public string Subtitle = "OFFICIAL 64-BIT · EP.10";
+        public string Subtitle = "OFFICIAL 64-BIT · GS";
         public string StatusBadge = "READY TO PLAY";
         public Color StatusBadgeColor = Color.FromArgb(68, 230, 138);
 
