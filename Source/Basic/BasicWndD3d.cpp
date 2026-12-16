@@ -440,9 +440,11 @@ HRESULT CBasicWnd::CreateObjects()
 
 	m_pGlobalStage->SetD3DApp(this);
 
+	const ULONGLONG tBoot0 = GetTickCount64();
 	HRESULT hr = m_pGlobalStage->OneTimeSceneInitPrev( pApp->m_szAppPath, m_hWndApp, FALSE, m_pd3dDevice );
     if( FAILED(hr) )
         return hr;
+	const ULONGLONG tBoot1 = GetTickCount64();
 
 	// 클라이언트에서만 읽으면 된다.
 	// 경로 문제로 인해 m_pGlobalStage->OneTimeSceneInitPrev 다음으로 해야 한다.
@@ -451,6 +453,8 @@ HRESULT CBasicWnd::CreateObjects()
     // 각종 장치들.
 	//
 	m_pEngineDevice->InitDeviceObjects(m_pd3dDevice, TRUE);
+	const ULONGLONG tBoot2 = GetTickCount64();
+	sc::writeLogInfo( sc::string::format( "[GS_BOOT] SceneInitPrev=%1%ms EngineInitDevice=%2%ms", (unsigned)(tBoot1 - tBoot0), (unsigned)(tBoot2 - tBoot1) ) );
 
 #ifdef LOADING_TIME_CHECK
     sc::writeLogInfo(sc::string::format("Loading CBasicWnd::InitDeviceObjects m_pEngineDevice->InitDeviceObjects %1% %2% sec", LoadingSectionTimer.elapsed(), LoadingTotalTimer.elapsed()));
@@ -615,9 +619,12 @@ HRESULT CBasicWnd::InitDeviceObjects()
 
 	// 게임 스테이지.
 	//
+	const ULONGLONG tNext0 = GetTickCount64();
 	HRESULT hr = m_pGlobalStage->OneTimeSceneInitNext(m_wndSizeX, m_wndSizeY, NULL, false);
 	if (FAILED(hr))
         return hr;
+	const ULONGLONG tNext1 = GetTickCount64();
+	sc::writeLogInfo( sc::string::format( "[GS_BOOT] SceneInitNext=%1%ms", (unsigned)(tNext1 - tNext0) ) );
 
     //---------------------------------------------------//
     NSLoadingDirect::FrameMoveRender( FALSE );

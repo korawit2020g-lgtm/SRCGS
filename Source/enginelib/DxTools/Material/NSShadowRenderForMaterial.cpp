@@ -353,7 +353,7 @@ namespace NSShadowRenderForMaterial
         "} \r\n";
 
         UINT dwBufferSize = static_cast<UINT>( strFX.size() ) + 1; 
-        D3DXCreateEffect( pd3dDevice, strFX.c_str(), dwBufferSize, NULL, NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &g_pFX_R32F, NULL );
+        GS_CreateEffectCached( pd3dDevice, strFX.c_str(), dwBufferSize, NULL, NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &g_pFX_R32F, NULL );
     }
 
 	void SetFX_G32R32F( LPDIRECT3DDEVICEQ pd3dDevice )
@@ -598,7 +598,7 @@ namespace NSShadowRenderForMaterial
 			"} \r\n";
 
 		UINT dwBufferSize = static_cast<UINT>( strFX.size() ) + 1; 
-		D3DXCreateEffect( pd3dDevice, strFX.c_str(), dwBufferSize, NULL, NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &g_pFX_G32R32F, NULL );
+		GS_CreateEffectCached( pd3dDevice, strFX.c_str(), dwBufferSize, NULL, NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &g_pFX_G32R32F, NULL );
 	}
 
 	HRESULT LoadFX( LPDIRECT3DDEVICEQ pd3dDevice )

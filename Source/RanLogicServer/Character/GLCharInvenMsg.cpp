@@ -6230,8 +6230,8 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 					NetMsgBRD.sID      = STARGETID( CROW_PC, m_dwGaeaID );
 					SendToClient( &NetMsgBRD );
 					SendMsgViewAround( ( NET_MSG_GENERIC* ) &NetMsgBRD );
+					dwLastSlot = dwCurSlot;
 				}
-				dwLastSlot = dwCurSlot;
 			}
 
 			if ( bCurApplied )
@@ -6241,6 +6241,12 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 				wLastLevel   = wCurLv;
 			}
 		}
+
+		sc::writeLogInfo( sc::string::format(
+			"[BuffCard] Used item=%1%/%2% char=%3% applied=%4%/%5% ini=%6%",
+			pItem->sBasicOp.sNativeID.Mid(), pItem->sBasicOp.sNativeID.Sid(),
+			m_szName, nAppliedCount, vecSkills.size(),
+			s_BuffCardIni.bLoaded ? s_BuffCardIni.strPath : std::string("builtin-fallback") ) );
 
 		if ( nAppliedCount == 0 )
 		{

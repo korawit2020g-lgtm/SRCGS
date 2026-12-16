@@ -1173,7 +1173,7 @@ void MaterialSkin::RefreshFX( LPDIRECT3DDEVICEQ pd3dDevice, DWORD dwVerSection )
 
 	// Note : Effect 파일을 읽어온다.
 	SAFE_RELEASE( m_pFX );
-	HRESULT hr = D3DXCreateEffectFromFile( pd3dDevice, strFullFX.c_str(), NULL, NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &m_pFX, NULL );
+	HRESULT hr = GS_CreateEffectFromFileCached( pd3dDevice, strFullFX.c_str(), NULL, NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &m_pFX, NULL );
 	if( FAILED( hr ) )
 	{
 		CDebugSet::ToLogFile( sc::string::format( "Error : %1%", strFullFX.c_str() ) );
@@ -1324,7 +1324,7 @@ void MaterialSkin::RefreshFX_Default( LPDIRECT3DDEVICEQ pd3dDevice, std::string&
 
 	SAFE_RELEASE( m_pFX );
 	UINT dwBufferSize = static_cast<UINT>( strFX.size() ) + 1; 
-	HRESULT hr = D3DXCreateEffect( pd3dDevice, strFX.c_str(), dwBufferSize, &sShaderMacros[0], NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &m_pFX, NULL );
+	HRESULT hr = GS_CreateEffectCached( pd3dDevice, strFX.c_str(), dwBufferSize, &sShaderMacros[0], NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &m_pFX, NULL );
 	if( FAILED( hr ) )
 	{
 		//writeLogError( string::format( "Error : %1%", strFullFX.c_str() ) );

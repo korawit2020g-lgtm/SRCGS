@@ -705,9 +705,14 @@ HRESULT DxResponseMan::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice, BOOL bC
 
 	DxEffCharOverlay::GetInstance().InitDeviceObjects( m_pd3dDevice );							// 오버레이 초기화.
 
+	const ULONGLONG tPhysX0 = GetTickCount64();
 	NSPhysX::InitNx_AvoidUnknownError( m_pd3dDevice, m_pPath->SaveRoot().c_str() );
+	const ULONGLONG tMat0 = GetTickCount64();
 	NSMaterialManager::Init( m_pd3dDevice );
+	const ULONGLONG tSkin0 = GetTickCount64();
 	NSMaterialSkinManager::Init( m_pd3dDevice );
+	const ULONGLONG tSkin1 = GetTickCount64();
+	sc::writeLogInfo( sc::string::format( "[GS_BOOT] PhysX=%1%ms Material=%2%ms MaterialSkin=%3%ms", (unsigned)(tMat0 - tPhysX0), (unsigned)(tSkin0 - tMat0), (unsigned)(tSkin1 - tSkin0) ) );
 
 	//---------------------------------------------------//
 	NSLoadingDirect::FrameMoveRender( FALSE );

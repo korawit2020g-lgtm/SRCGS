@@ -2772,7 +2772,7 @@ void Material::RefreshFX( LPDIRECT3DDEVICEQ pd3dDevice, DWORD dwVerSection )
 	{
 		// 새로운 것 만든다.
 		ID3DXEffect* pFX(NULL);
-		HRESULT hr = D3DXCreateEffectFromFile( pd3dDevice, strFullFX.c_str(), NULL, NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &pFX, NULL );
+		HRESULT hr = GS_CreateEffectFromFileCached( pd3dDevice, strFullFX.c_str(), NULL, NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &pFX, NULL );
 		if( FAILED( hr ) )
 		{
 			CDebugSet::ToLogFile( sc::string::format( "Error : %1%", strFullFX.c_str() ) );
@@ -2878,7 +2878,7 @@ void Material::RefreshFX_Default( LPDIRECT3DDEVICEQ pd3dDevice, std::string& str
 		// 새로운 것 만든다.
 		ID3DXEffect* pFX(NULL);
 		UINT dwBufferSize = static_cast<UINT>( strFX.size() ) + 1; 
-		HRESULT hr = D3DXCreateEffect( pd3dDevice, strFX.c_str(), dwBufferSize, &sShaderMacros[0], NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &pFX, NULL );
+		HRESULT hr = GS_CreateEffectCached( pd3dDevice, strFX.c_str(), dwBufferSize, &sShaderMacros[0], NULL, GS_D3DXEffectFlags(D3DXFX_NOT_CLONEABLE), NULL, &pFX, NULL );
 		if( FAILED( hr ) )
 		{
 			//writeLogError( string::format( "Error : %1%", strFullFX.c_str() ) );
