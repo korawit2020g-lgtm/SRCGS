@@ -21,7 +21,7 @@
  #include "../../EngineLib/GUInterface/GameTextLoader.h"
  #include "../../Enginelib/GUInterface/GameTextControl.h"
 
-#include "../../MobNpcEdit/SelectDialog.h"
+#include "../SelectDialog.h"
 
 #include "../../RanLogic/Activity/Activity.h"
 #include "../../RanLogic/GLUseFeatures.h"
