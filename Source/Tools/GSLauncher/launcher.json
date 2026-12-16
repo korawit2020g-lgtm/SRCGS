@@ -6,7 +6,7 @@
   "gameExe": "Game.exe",
   "gameArgs": "/app_run",
   "loginHost": "192.168.1.13",
-  "loginPort": 5001,
+  "loginPort": 5101,
   "websiteUrl": "http://localhost:8765/index.html",
   "guideUrl": "http://localhost:8765/guide.html",
   "topupUrl": "http://localhost:8765/topup.html",
