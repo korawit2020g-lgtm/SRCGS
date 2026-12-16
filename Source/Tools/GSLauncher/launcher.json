@@ -1,15 +1,15 @@
 {
   "serverName": "RAN REBIRTH",
-  "subtitle": "OFFICIAL 64-BIT · EP.10",
+  "subtitle": "OFFICIAL 64-BIT · GS",
   "patchBaseUrl": "http://192.168.1.13/patch/",
   "manifestUrl": "http://192.168.1.13/patch/manifest.json",
   "gameExe": "Game.exe",
   "gameArgs": "/app_run",
   "loginHost": "192.168.1.13",
   "loginPort": 5101,
-  "websiteUrl": "http://localhost:8765/index.html",
-  "guideUrl": "http://localhost:8765/guide.html",
-  "topupUrl": "http://localhost:8765/topup.html",
+  "websiteUrl": "",
+  "guideUrl": "",
+  "topupUrl": "",
   "discordUrl": "",
-  "tickerText": "▶ ยินดีต้อนรับสู่ RAN REBIRTH 64-BIT · ระบบ Auto-Patch ตรวจไฟล์ SHA-256 อัตโนมัติ · กันโรลแบ็คทุก 2 นาที · ระบบ AI ฟาร์มอัจฉริยะ · ขอให้สนุกกับการผจญภัย!"
+  "tickerText": "▶ ยินดีต้อนรับสู่ RAN REBIRTH GS · อัปเดตแพตช์อัตโนมัติ · เซิร์ฟเวอร์เสถียร 24 ชั่วโมง · ขอให้สนุกกับการผจญภัย!"
 }

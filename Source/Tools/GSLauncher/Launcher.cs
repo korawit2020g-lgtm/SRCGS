@@ -21,18 +21,18 @@ namespace GSLauncher
     public sealed class LauncherConfig
     {
         public string serverName = "RAN REBIRTH";
-        public string subtitle = "OFFICIAL 64-BIT · EP.10";
-        public string patchBaseUrl = "http://192.168.1.13:8080/";
-        public string manifestUrl = "http://192.168.1.13:8080/manifest.json";
+        public string subtitle = "OFFICIAL 64-BIT · GS";
+        public string patchBaseUrl = "http://192.168.1.13/patch/";
+        public string manifestUrl = "http://192.168.1.13/patch/manifest.json";
         public string gameExe = "Game.exe";
         public string gameArgs = "/app_run";
         public string loginHost = "192.168.1.13";
-        public int loginPort = 5001;
+        public int loginPort = 5101;
         public string websiteUrl = "";
         public string guideUrl = "";
         public string topupUrl = "";
         public string discordUrl = "";
-        public string tickerText = "▶ ยินดีต้อนรับสู่ RAN REBIRTH 64-BIT · ระบบ Auto-Patch ตรวจไฟล์ SHA-256 อัตโนมัติ · กันโรลแบ็คทุก 2 นาที · ขอให้สนุกกับการผจญภัย!";
+        public string tickerText = "▶ ยินดีต้อนรับสู่ RAN REBIRTH GS · อัปเดตแพตช์อัตโนมัติ · เซิร์ฟเวอร์เสถียร 24 ชั่วโมง · ขอให้สนุกกับการผจญภัย!";
     }
 
     public sealed class PatchFileEntry
@@ -636,7 +636,7 @@ namespace GSLauncher
 
             using (var fDesc = new Font("Tahoma", 8.5f, FontStyle.Regular))
             using (var bInk = new SolidBrush(Color.FromArgb(214, 220, 232)))
-                g.DrawString("Classic MMORPG Portal · 64-Bit Native Engine", fDesc, bInk, 18, 80);
+                g.DrawString("ตำนานศึก 3 สถาบัน · เซิร์ฟเวอร์เสถียร 64-Bit", fDesc, bInk, 18, 80);
 
             // Top-right 64-BIT badge + 5 Golden Stars
             var badgeR = new Rectangle(Width - 134, 14, 116, 22);
@@ -658,7 +658,7 @@ namespace GSLauncher
             // Bottom-left release strip
             using (var fRel = new Font("Consolas", 8f, FontStyle.Regular))
             using (var bRel = new SolidBrush(Color.FromArgb(180, 190, 210)))
-                g.DrawString("WINDOWS 10/11 64-BIT  ·  SHA-256 AUTO-PATCH  ·  ANTI-ROLLBACK", fRel, bRel, 18, Height - 24);
+                g.DrawString("GS EDITION  ·  FREE TO PLAY  ·  24/7 ONLINE", fRel, bRel, 18, Height - 24);
 
             // Bottom-right status chip
             var stR = new Rectangle(Width - 168, Height - 32, 150, 22);
@@ -668,155 +668,6 @@ namespace GSLauncher
             using (var fSt = new Font("Consolas", 8f, FontStyle.Bold))
             using (var bSt = new SolidBrush(Color.FromArgb(236, 234, 228)))
                 g.DrawString(StatusBadge, fSt, bSt, stR.X + 20, stR.Y + 4);
-        }
-    }
-
-    sealed class SettingsModal : Form
-    {
-        readonly TextBox _patchUrlBox = new TextBox();
-        readonly TextBox _manifestUrlBox = new TextBox();
-        readonly TextBox _hostBox = new TextBox();
-        readonly TextBox _portBox = new TextBox();
-        readonly TextBox _webBox = new TextBox();
-        readonly TextBox _topupBox = new TextBox();
-        readonly TextBox _discordBox = new TextBox();
-        readonly TextBox _argsBox = new TextBox();
-        readonly LauncherConfig _cfg;
-        readonly string _appDir;
-        readonly PortalTheme _theme;
-
-        public SettingsModal(string appDir, LauncherConfig cfg, PortalTheme theme)
-        {
-            _appDir = appDir;
-            _cfg = cfg;
-            _theme = theme;
-
-            Text = "ตั้งค่า RAN REBIRTH Launcher";
-            Size = new Size(520, 456);
-            StartPosition = FormStartPosition.CenterParent;
-            FormBorderStyle = FormBorderStyle.None;
-            BackColor = theme.BoxBg;
-            ForeColor = theme.Ink;
-            DoubleBuffered = true;
-
-            int y = 46;
-            AddField("Patch Base URL:", _patchUrlBox, cfg.patchBaseUrl, ref y);
-            AddField("Manifest JSON URL:", _manifestUrlBox, cfg.manifestUrl, ref y);
-            AddField("Login Server IP:", _hostBox, cfg.loginHost, ref y);
-            AddField("Login Server Port:", _portBox, cfg.loginPort.ToString(), ref y);
-            AddField("Game Launch Args:", _argsBox, cfg.gameArgs, ref y);
-            AddField("Website URL:", _webBox, cfg.websiteUrl, ref y);
-            AddField("Top-Up URL:", _topupBox, cfg.topupUrl, ref y);
-            AddField("Discord URL:", _discordBox, cfg.discordUrl, ref y);
-
-            var openDirBtn = new BevelButton
-            {
-                Text = "เปิดโฟลเดอร์เกม",
-                Style = BevelStyle.Steel,
-                Location = new Point(20, 404),
-                Size = new Size(138, 34)
-            };
-            openDirBtn.Click += delegate
-            {
-                try { Process.Start("explorer.exe", _appDir); } catch { }
-            };
-            Controls.Add(openDirBtn);
-
-            var saveBtn = new BevelButton
-            {
-                Text = "บันทึกการตั้งค่า",
-                Style = BevelStyle.Gold3D,
-                Location = new Point(260, 404),
-                Size = new Size(134, 34)
-            };
-            saveBtn.Click += delegate { SaveAndClose(); };
-            Controls.Add(saveBtn);
-
-            var cancelBtn = new BevelButton
-            {
-                Text = "ปิด",
-                Style = BevelStyle.Steel,
-                Location = new Point(404, 404),
-                Size = new Size(96, 34)
-            };
-            cancelBtn.Click += delegate { DialogResult = DialogResult.Cancel; Close(); };
-            Controls.Add(cancelBtn);
-
-            var closeTop = new BevelButton
-            {
-                Text = "×",
-                Style = BevelStyle.Utility,
-                Location = new Point(Width - 32, 6),
-                Size = new Size(24, 22)
-            };
-            closeTop.Click += delegate { DialogResult = DialogResult.Cancel; Close(); };
-            Controls.Add(closeTop);
-        }
-
-        void AddField(string label, TextBox box, string value, ref int y)
-        {
-            var lbl = new Label
-            {
-                Text = label,
-                ForeColor = _theme.Ink2,
-                BackColor = Color.Transparent,
-                Font = new Font("Tahoma", 8.5f, FontStyle.Bold),
-                Location = new Point(20, y + 4),
-                Size = new Size(135, 20)
-            };
-            box.Text = value ?? "";
-            box.BackColor = _theme.BoxInset;
-            box.ForeColor = _theme.Ink;
-            box.BorderStyle = BorderStyle.FixedSingle;
-            box.Font = new Font("Consolas", 9f);
-            box.Location = new Point(160, y);
-            box.Size = new Size(340, 24);
-            Controls.Add(lbl);
-            Controls.Add(box);
-            y += 42;
-        }
-
-        void SaveAndClose()
-        {
-            _cfg.patchBaseUrl = _patchUrlBox.Text.Trim();
-            _cfg.manifestUrl = _manifestUrlBox.Text.Trim();
-            _cfg.loginHost = _hostBox.Text.Trim();
-            int p;
-            if (int.TryParse(_portBox.Text.Trim(), out p) && p > 0 && p <= 65535) _cfg.loginPort = p;
-            _cfg.gameArgs = _argsBox.Text.Trim();
-            _cfg.websiteUrl = _webBox.Text.Trim();
-            _cfg.topupUrl = _topupBox.Text.Trim();
-            _cfg.discordUrl = _discordBox.Text.Trim();
-
-            try
-            {
-                var js = new JavaScriptSerializer();
-                string cfgPath = Path.Combine(_appDir, "launcher.json");
-                File.WriteAllText(cfgPath, js.Serialize(_cfg), new UTF8Encoding(false));
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(this, "บันทึก launcher.json ไม่สำเร็จ: " + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-            DialogResult = DialogResult.OK;
-            Close();
-        }
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            var g = e.Graphics;
-            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
-            var titleR = new Rectangle(0, 0, Width, 34);
-            GfxUtil.FillGlossy4(g, titleR, _theme.BarGrad[0], _theme.BarGrad[1], _theme.BarGrad[2], _theme.BarGrad[3]);
-            GfxUtil.DrawPipSquare(g, 12, 13, _theme.GoldHi, _theme.Gold);
-            using (var f = new Font("Tahoma", 9.5f, FontStyle.Bold))
-            using (var b = new SolidBrush(_theme.Ink))
-                g.DrawString("ตั้งค่า RAN REBIRTH LAUNCHER (launcher.json)", f, b, 28, 9);
-
-            using (var pGold = new Pen(_theme.BorderGold, 2))
-                g.DrawRectangle(pGold, 1, 1, Width - 2, Height - 2);
-            using (var pDiv = new Pen(_theme.BorderMain))
-                g.DrawLine(pDiv, 2, 34, Width - 3, 34);
         }
     }
 
@@ -842,8 +693,6 @@ namespace GSLauncher
         readonly RetroGaugeBar _totalBar = new RetroGaugeBar();
         readonly BevelButton _playBtn = new BevelButton();
         readonly BevelButton _repairBtn = new BevelButton();
-        readonly BevelButton _settingsBtn = new BevelButton();
-        readonly BevelButton _themeBtn = new BevelButton();
         readonly BevelButton _minBtn = new BevelButton();
         readonly BevelButton _closeBtn = new BevelButton();
         readonly List<NavTabButton> _navTabs = new List<NavTabButton>();
@@ -852,7 +701,7 @@ namespace GSLauncher
         string _patchVersionText = "CHECKING...";
         string _serverOnlineText = "กำลังเชื่อมต่อ...";
         bool? _serverOnline;
-        string _fileStatusText = "พร้อมตรวจสอบไฟล์เกม (SHA-256)";
+        string _fileStatusText = "พร้อมตรวจสอบความสมบูรณ์ของไฟล์เกม";
         string _totalStatusText = "ความคืบหน้ารวม: 0%";
         int _filePct;
         int _totalPct;
@@ -891,14 +740,6 @@ namespace GSLauncher
             Font = new Font("Tahoma", 9f);
 
             // Top utility strip buttons (right-aligned)
-            _themeBtn.Text = "DARK / SILVER";
-            _themeBtn.Style = BevelStyle.Utility;
-            _themeBtn.TitleFont = new Font("Consolas", 7.5f, FontStyle.Bold);
-            _themeBtn.Location = new Point(W - 156, 4);
-            _themeBtn.Size = new Size(92, 20);
-            _themeBtn.Click += delegate { ToggleTheme(); };
-            Controls.Add(_themeBtn);
-
             _minBtn.Text = "—";
             _minBtn.Style = BevelStyle.Utility;
             _minBtn.TitleFont = new Font("Tahoma", 8f, FontStyle.Bold);
@@ -915,19 +756,18 @@ namespace GSLauncher
             _closeBtn.Click += delegate { Close(); };
             Controls.Add(_closeBtn);
 
-            // Header Navigation Tabs (classic 2004 portal nav)
+            // Header Navigation Tabs (clean 5-tab player bar, no Settings/config exposure)
             int navX = 248;
-            AddNavTab("หน้าแรก", 98, true, ref navX, delegate { /* Active home view */ });
-            AddNavTab("คู่มือเกม", 98, false, ref navX, delegate { OpenUrlOrHint(string.IsNullOrWhiteSpace(_cfg.guideUrl) ? _cfg.websiteUrl : _cfg.guideUrl, "คู่มือเกม"); });
-            AddNavTab("เว็บไซต์", 96, false, ref navX, delegate { OpenUrlOrHint(_cfg.websiteUrl, "เว็บไซต์หลัก"); });
-            AddNavTab("เติมเงิน", 96, false, ref navX, delegate { OpenUrlOrHint(string.IsNullOrWhiteSpace(_cfg.topupUrl) ? _cfg.websiteUrl : _cfg.topupUrl, "หน้าเติมเงิน"); });
-            AddNavTab("Discord", 96, false, ref navX, delegate { OpenUrlOrHint(_cfg.discordUrl, "Discord"); });
-            AddNavTab("ตั้งค่า", 92, false, ref navX, delegate { OpenSettings(); });
+            AddNavTab("หน้าแรก", 134, true, ref navX, delegate { /* Active home view */ });
+            AddNavTab("คู่มือเกม", 134, false, ref navX, delegate { OpenUrlOrHint(string.IsNullOrWhiteSpace(_cfg.guideUrl) ? _cfg.websiteUrl : _cfg.guideUrl, "คู่มือเกม"); });
+            AddNavTab("เว็บไซต์", 134, false, ref navX, delegate { OpenUrlOrHint(_cfg.websiteUrl, "เว็บไซต์หลัก"); });
+            AddNavTab("เติมเงิน", 134, false, ref navX, delegate { OpenUrlOrHint(string.IsNullOrWhiteSpace(_cfg.topupUrl) ? _cfg.websiteUrl : _cfg.topupUrl, "หน้าเติมเงิน"); });
+            AddNavTab("Discord", 134, false, ref navX, delegate { OpenUrlOrHint(_cfg.discordUrl, "Discord"); });
 
             // Hero Key Visual Banner
             _heroPanel.HeroImage = _heroImg;
             _heroPanel.Title = string.IsNullOrWhiteSpace(_cfg.serverName) ? "RAN REBIRTH" : _cfg.serverName.ToUpperInvariant();
-            _heroPanel.Subtitle = string.IsNullOrWhiteSpace(_cfg.subtitle) ? "OFFICIAL 64-BIT · EP.10" : _cfg.subtitle;
+            _heroPanel.Subtitle = string.IsNullOrWhiteSpace(_cfg.subtitle) ? "OFFICIAL 64-BIT · GS" : _cfg.subtitle;
             _heroPanel.Location = new Point(1, HERO_Y);
             _heroPanel.Size = new Size(W - 2, HERO_H);
             _heroPanel.MouseDown += DragMouseDown;
@@ -940,22 +780,14 @@ namespace GSLauncher
             _tickerPanel.Size = new Size(W - 2, TICKER_H);
             Controls.Add(_tickerPanel);
 
-            // Left sidebar action buttons (under SERVER STATUS LCD box)
+            // Left sidebar action button (under SERVER STATUS LCD box, full box width)
             _repairBtn.Text = "ตรวจสอบ / ซ่อมไฟล์";
             _repairBtn.Style = BevelStyle.Blue3D;
-            _repairBtn.TitleFont = new Font("Tahoma", 8.5f, FontStyle.Bold);
+            _repairBtn.TitleFont = new Font("Tahoma", 9f, FontStyle.Bold);
             _repairBtn.Location = new Point(14, BODY_Y + 150);
-            _repairBtn.Size = new Size(150, 34);
+            _repairBtn.Size = new Size(268, 34);
             _repairBtn.Click += async delegate { await RunPatchAsync(true); };
             Controls.Add(_repairBtn);
-
-            _settingsBtn.Text = "ตั้งค่า / โฟลเดอร์";
-            _settingsBtn.Style = BevelStyle.Steel;
-            _settingsBtn.TitleFont = new Font("Tahoma", 8.5f, FontStyle.Bold);
-            _settingsBtn.Location = new Point(170, BODY_Y + 150);
-            _settingsBtn.Size = new Size(112, 34);
-            _settingsBtn.Click += delegate { OpenSettings(); };
-            Controls.Add(_settingsBtn);
 
             // Right news / patch log box inside the right win-box (x=294, y=BODY_Y+12, w=612, h=172)
             _newsBox.ReadOnly = true;
@@ -979,7 +811,7 @@ namespace GSLauncher
             Controls.Add(_totalBar);
 
             _playBtn.Text = "▶  GAME START";
-            _playBtn.Subtitle = "เข้าสู่เกม RAN REBIRTH 64-BIT";
+            _playBtn.Subtitle = "เข้าสู่เกม RAN REBIRTH GS";
             _playBtn.Style = BevelStyle.Gold3D;
             _playBtn.TitleFont = new Font("Georgia", 13.5f, FontStyle.Bold);
             _playBtn.SubFont = new Font("Tahoma", 8f, FontStyle.Bold);
@@ -1069,23 +901,11 @@ namespace GSLauncher
             Invalidate();
         }
 
-        void OpenSettings()
-        {
-            using (var dlg = new SettingsModal(_appDir, _cfg, _theme))
-            {
-                if (dlg.ShowDialog(this) == DialogResult.OK)
-                {
-                    Log("บันทึกการตั้งค่า launcher.json เรียบร้อย — กำลังตรวจสอบสถานะเซิร์ฟเวอร์ใหม่...");
-                    CheckServerAsync();
-                }
-            }
-        }
-
         void OpenUrlOrHint(string url, string label)
         {
             if (string.IsNullOrWhiteSpace(url))
             {
-                Log("ยังไม่ได้ตั้งค่าลิงก์ " + label + " — กด 'ตั้งค่า Launcher' เพื่อเพิ่ม URL ได้ทันที");
+                Log("ลิงก์ " + label + " ยังไม่เปิดให้บริการในขณะนี้");
                 return;
             }
             try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { }
@@ -1094,9 +914,9 @@ namespace GSLauncher
         void AppendWelcomeBanner()
         {
             AppendColored("» ", _theme.Gold);
-            AppendColored("ยินดีต้อนรับสู่ RAN REBIRTH OFFICIAL 64-BIT — ระบบอัปเดตอัตโนมัติ (SHA-256)" + Environment.NewLine, _theme.Ink);
+            AppendColored("ยินดีต้อนรับสู่ RAN REBIRTH OFFICIAL — GS 64-BIT" + Environment.NewLine, _theme.Ink);
             AppendColored("» ", _theme.Sapphire);
-            AppendColored("Anti-Rollback AutoSave ทุก 2 นาที · AI Farm System · 64-Bit Native Client" + Environment.NewLine, _theme.Ink2);
+            AppendColored("ระบบอัปเดตแพตช์อัตโนมัติ ขอให้สนุกกับการผจญภัย!" + Environment.NewLine, _theme.Ink2);
         }
 
         void AppendColored(string text, Color color)
@@ -1173,7 +993,7 @@ namespace GSLauncher
                 g.DrawString("· 64-BIT EDITION · " + topStatus, fUtil, bUtilFg, 26 + brandW + 4, 7);
 
                 var sfR = new StringFormat { Alignment = StringAlignment.Far };
-                g.DrawString("PATCH " + _patchVersionText, fUtil, bGoldU, new Rectangle(W - 350, 7, 184, 16), sfR);
+                g.DrawString("PATCH " + _patchVersionText, fUtil, bGoldU, new Rectangle(W - 260, 7, 192, 16), sfR);
             }
             using (var pDiv = new Pen(_theme.BorderMain)) g.DrawLine(pDiv, 1, UTIL_H - 1, W - 2, UTIL_H - 1);
 
@@ -1215,14 +1035,14 @@ namespace GSLauncher
             using (var bLcd = new SolidBrush(_theme.BoxInset)) g.FillRectangle(bLcd, lcdRect);
             using (var pLcd = new Pen(_theme.Divider)) g.DrawRectangle(pLcd, lcdRect);
 
-            DrawLcdRow(g, lcdRect, 0, "LOGIN SERVER", _serverOnlineText, ledCol);
-            DrawLcdRow(g, lcdRect, 1, "PATCH VERSION", _patchVersionText, _theme.Gold);
-            DrawLcdRow(g, lcdRect, 2, "ENGINE / ARCH", "64-BIT / DIRECTX", _theme.Ink);
-            DrawLcdRow(g, lcdRect, 3, "SECURITY", "SHA-256 VERIFY", _theme.LedGreen);
+            DrawLcdRow(g, lcdRect, 0, "STATUS", _serverOnlineText, ledCol);
+            DrawLcdRow(g, lcdRect, 1, "PATCH", _patchVersionText, _theme.Gold);
+            DrawLcdRow(g, lcdRect, 2, "SERVER", "GS 64-BIT", _theme.Ink);
+            DrawLcdRow(g, lcdRect, 3, "SECURITY", "ACTIVE", _theme.LedGreen);
 
             // 5. Body Right Win-Box: OFFICIAL NOTICE & PATCH LOG (x=294, y=BODY_Y+12, w=612, h=172)
             var newsWin = new Rectangle(294, BODY_Y + 12, 612, 172);
-            DrawWinBox(g, newsWin, "ประกาศข่าวสาร & สถานะการอัปเดต", true, "SHA-256",
+            DrawWinBox(g, newsWin, "ประกาศข่าวสาร & สถานะการอัปเดต", true, "UPDATE",
                 Color.FromArgb(14, 36, 71), Color.FromArgb(54, 136, 240), Color.FromArgb(153, 205, 255));
             // Inset border around TextBox
             var logFrame = new Rectangle(newsWin.X + 8, newsWin.Y + 32, newsWin.Width - 16, newsWin.Height - 39);
@@ -1369,11 +1189,11 @@ namespace GSLauncher
 
             try
             {
-                SetProgress(0, "กำลังเชื่อมต่อเซิร์ฟเวอร์แพตช์...", 0, "กำลังโหลด manifest.json...");
+                SetProgress(0, "กำลังเชื่อมต่อเซิร์ฟเวอร์อัปเดต...", 0, "กำลังตรวจสอบข้อมูลแพตช์...");
 
                 if (string.IsNullOrWhiteSpace(_cfg.manifestUrl))
                 {
-                    Log("ยังไม่ได้ตั้งค่า manifestUrl ใน launcher.json — ข้ามการอัปเดตอัตโนมัติ");
+                    Log("ไม่พบข้อมูลการเชื่อมต่อแพตช์ — ข้ามการอัปเดตอัตโนมัติ");
                     _patchVersionText = "OFFLINE";
                     SetProgress(100, "พร้อมเข้าเกม", 100, "พร้อมใช้งาน");
                     RefreshChrome();
@@ -1390,7 +1210,7 @@ namespace GSLauncher
                 var serializer = new JavaScriptSerializer { MaxJsonLength = 64 * 1024 * 1024 };
                 var manifest = serializer.Deserialize<PatchManifest>(json);
                 if (manifest == null || manifest.files == null)
-                    throw new InvalidDataException("manifest.json ไม่ถูกต้อง");
+                    throw new InvalidDataException("ข้อมูลแพตช์ไม่ถูกต้อง");
 
                 _patchVersionText = string.IsNullOrEmpty(manifest.version) ? "LATEST" : manifest.version;
                 RefreshChrome();
@@ -1408,7 +1228,7 @@ namespace GSLauncher
                     _tickerPanel.ResetScroll();
                 }
 
-                Log("ตรวจสอบไฟล์ทั้งหมด " + manifest.files.Length + " ไฟล์" + (forceHash ? " (ตรวจ SHA-256 เต็มรูปแบบ)" : "") + "...");
+                Log("กำลังตรวจสอบความสมบูรณ์ของไฟล์เกม...");
 
                 var toDownload = new List<PatchFileEntry>();
                 int checkedCount = 0;
@@ -1431,21 +1251,21 @@ namespace GSLauncher
                     }
                     if (need) toDownload.Add(entry);
                     int pct = (int)Math.Round(checkedCount * 100.0 / Math.Max(1, manifest.files.Length));
-                    SetProgress(pct, "กำลังตรวจสอบ: " + entry.path, pct,
-                        string.Format("ตรวจสอบไฟล์แล้ว {0}/{1} ไฟล์", checkedCount, manifest.files.Length));
+                    SetProgress(pct, "กำลังตรวจสอบความสมบูรณ์ของไฟล์เกม...", pct,
+                        string.Format("ความคืบหน้าการตรวจสอบ: {0}%", pct));
                 }
 
                 if (toDownload.Count == 0)
                 {
                     SetProgress(100, "ไฟล์เกมเป็นเวอร์ชันล่าสุดแล้ว", 100, "ตรวจสอบครบทุกไฟล์ — พร้อมเข้าเกม!");
-                    Log("ไฟล์ทั้งหมดตรงกับแพตช์ล่าสุดแล้ว กดปุ่ม GAME START ได้เลย!");
+                    Log("ไฟล์เกมเป็นเวอร์ชันล่าสุดแล้ว กดปุ่ม GAME START ได้เลย!");
                     return;
                 }
 
                 long totalBytes = 0;
                 foreach (var f in toDownload) totalBytes += Math.Max(1, f.size);
                 long downloadedBytes = 0;
-                Log("พบไฟล์ที่ต้องอัปเดต " + toDownload.Count + " ไฟล์ (" + FormatSize(totalBytes) + ")");
+                Log("พบข้อมูลแพตช์ใหม่ (" + FormatSize(totalBytes) + ") กำลังดาวน์โหลด...");
 
                 for (int i = 0; i < toDownload.Count; i++)
                 {
@@ -1459,7 +1279,7 @@ namespace GSLauncher
                     string tempPath = targetPath + ".patchtmp";
                     if (File.Exists(tempPath)) File.Delete(tempPath);
 
-                    SetProgress(0, string.Format("กำลังโหลด ({0}/{1}): {2}", i + 1, toDownload.Count, entry.path),
+                    SetProgress(0, string.Format("กำลังดาวน์โหลดแพตช์ ({0}/{1})...", i + 1, toDownload.Count),
                         _totalPct, _totalStatusText);
 
                     var sw = Stopwatch.StartNew();
@@ -1471,7 +1291,7 @@ namespace GSLauncher
                         int tpct = (int)Math.Min(100, Math.Round((downloadedBytes + done) * 100.0 / Math.Max(1, totalBytes)));
                         double speed = sw.Elapsed.TotalSeconds > 0.2 ? (done / 1048576.0) / sw.Elapsed.TotalSeconds : 0;
                         SetProgress(fpct,
-                            string.Format("กำลังโหลด ({0}/{1}): {2} — {3:F1} MB/s", i + 1, toDownload.Count, entry.path, speed),
+                            string.Format("กำลังดาวน์โหลดแพตช์ ({0}/{1}) — {2:F1} MB/s", i + 1, toDownload.Count, speed),
                             tpct,
                             string.Format("ความคืบหน้ารวม: {0} / {1}", FormatSize(downloadedBytes + done), FormatSize(totalBytes)));
                     }, ct);
@@ -1482,7 +1302,7 @@ namespace GSLauncher
                         if (!string.Equals(gotHash, entry.sha256, StringComparison.OrdinalIgnoreCase))
                         {
                             File.Delete(tempPath);
-                            throw new IOException("SHA-256 ไม่ตรงสำหรับไฟล์ " + entry.path);
+                            throw new IOException("ไฟล์อัปเดตไม่สมบูรณ์ กรุณาลองใหม่อีกครั้ง");
                         }
                     }
 
@@ -1490,22 +1310,21 @@ namespace GSLauncher
                     File.Move(tempPath, targetPath);
 
                     downloadedBytes += Math.Max(fileDone, entry.size);
-                    Log("อัปเดตสำเร็จ: " + entry.path);
                 }
 
-                SetProgress(100, "อัปเดตแพตช์เสร็จสมบูรณ์!", 100, "อัปเดตครบ " + toDownload.Count + " ไฟล์ — พร้อมเข้าเกม!");
+                SetProgress(100, "อัปเดตแพตช์เสร็จสมบูรณ์!", 100, "อัปเดตแพตช์ล่าสุดเรียบร้อย — พร้อมเข้าเกม!");
                 Log("อัปเดตแพตช์ครบทั้งหมดแล้ว กดปุ่ม GAME START ได้เลย!");
             }
             catch (OperationCanceledException)
             {
                 Log("ยกเลิกการอัปเดต");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                Log("เชื่อมต่อแพตช์เซิร์ฟเวอร์ไม่ได้: " + ex.Message);
+                Log("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์อัปเดตได้ในขณะนี้");
                 Log("หากไฟล์เกมพร้อมอยู่แล้ว สามารถกดปุ่ม GAME START ได้ทันที");
                 _patchVersionText = "LOCAL";
-                SetProgress(100, "โหมดออฟไลน์ — สามารถกดเข้าเกมได้ทันที", 100, "ตรวจสอบที่อยู่ patchBaseUrl ได้ที่ 'ตั้งค่า Launcher'");
+                SetProgress(100, "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์อัปเดตได้", 100, "สามารถกดปุ่ม GAME START เพื่อเข้าเกมได้ทันที");
                 RefreshChrome();
             }
             finally

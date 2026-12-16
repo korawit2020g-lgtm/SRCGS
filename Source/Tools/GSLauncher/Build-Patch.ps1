@@ -5,8 +5,8 @@
     [string]$Version         = (Get-Date -Format "yyyy.MM.dd.HHmm"),
     [switch]$Full,
     [string[]]$News          = @(
-        "ยินดีต้อนรับสู่ RAN REBIRTH x64",
-        "อัปเดตไฟล์ Client และ Data ล่าสุดให้ตรงกับ Server แล้ว",
+        "ยินดีต้อนรับสู่ RAN REBIRTH GS",
+        "อัปเดตแพตช์ล่าสุดเรียบร้อย พร้อมเข้าเล่นได้ทันที!",
         "หากพบปัญหาไฟล์เกม สามารถกดปุ่ม 'ตรวจสอบ / ซ่อมไฟล์' ได้ทันที"
     )
 )
