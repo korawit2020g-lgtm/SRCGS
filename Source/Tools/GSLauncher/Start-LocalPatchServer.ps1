@@ -1,5 +1,5 @@
 param(
-    [string]$PatchDir = "D:\srcgs\Build-x64-Latest\PatchServer",
+    [string]$PatchDir = "D:\srcgs\05. PatchServer_Upload",
     [int]$Port = 8080
 )
 

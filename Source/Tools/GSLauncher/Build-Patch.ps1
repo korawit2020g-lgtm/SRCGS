@@ -1,6 +1,6 @@
 ﻿param(
-    [string]$SourceClientDir = "D:\srcgs\Build-x64-Latest\Client",
-    [string]$OutputPatchDir  = "D:\srcgs\Build-x64-Latest\PatchServer",
+    [string]$SourceClientDir = "D:\srcgs\03. Client_Release_x64",
+    [string]$OutputPatchDir  = "D:\srcgs\05. PatchServer_Upload",
     [string]$Version         = (Get-Date -Format "yyyy.MM.dd.HHmm"),
     [string[]]$News          = @(
         "ยินดีต้อนรับสู่ RAN REBIRTH x64",

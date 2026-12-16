@@ -1,14 +1,16 @@
 param(
     [string]$BinDir = (Join-Path $PSScriptRoot "_Bin\x64\Release"),
-    [string]$OutRoot = "D:\srcgs\Build-x64-Latest",
+    [string]$OutRoot = "D:\srcgs",
     [switch]$UpdatePlayerClient
 )
 
 $ErrorActionPreference = "Stop"
 
-$serverDir = Join-Path $OutRoot "Server"
-$clientDir = Join-Path $OutRoot "Client"
+$editDir   = Join-Path $OutRoot "01. Client_Edit_x64"
+$serverDir = Join-Path $OutRoot "02. Server_Update_x64"
+$clientDir = Join-Path $OutRoot "03. Client_Release_x64"
 
+New-Item -ItemType Directory -Force -Path $editDir   | Out-Null
 New-Item -ItemType Directory -Force -Path $serverDir | Out-Null
 New-Item -ItemType Directory -Force -Path $clientDir | Out-Null
 
@@ -92,7 +94,7 @@ if (Test-Path $customEffectsSrc) {
 }
 
 if ($UpdatePlayerClient) {
-    $playerClientDir = "D:\srcgs\Client_Player_x64"
+    $playerClientDir = Join-Path $OutRoot "04. Client_Player_Test_x64"
     $gameExe = Join-Path $BinDir "Game.exe"
     if ((Test-Path $playerClientDir) -and (Test-Path $gameExe)) {
         try {
@@ -112,7 +114,7 @@ if ($UpdatePlayerClient) {
 
 $itemEditExe = Join-Path $BinDir "ItemEdit.exe"
 if (Test-Path $itemEditExe) {
-    $toolsOut = Join-Path $OutRoot "Tools"
+    $toolsOut = $editDir
     New-Item -ItemType Directory -Force -Path $toolsOut | Out-Null
     Copy-Item -Path $itemEditExe -Destination (Join-Path $toolsOut "ItemEdit.exe") -Force
     foreach ($dll in @("BugTrap-x64.dll","D3DCompiler_43.dll","D3DX9_43.dll","tbb.dll","tbbmalloc.dll","tbbmalloc_proxy.dll","VCRUNTIME140.dll")) {
@@ -122,4 +124,4 @@ if (Test-Path $itemEditExe) {
     Write-Host "Packaged ItemEdit.exe -> $toolsOut"
 }
 
-Write-Host "Done packaging Server and Client into $OutRoot"
+Write-Host "Done packaging into 01..04 under $OutRoot"
