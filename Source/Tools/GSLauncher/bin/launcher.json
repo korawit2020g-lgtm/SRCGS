@@ -1,1 +1,15 @@
-{"serverName":"RAN REBIRTH x64","patchBaseUrl":"http://192.168.1.13:8080/","manifestUrl":"http://192.168.1.13:8080/manifest.json","gameExe":"Game.exe","gameArgs":"/app_run","loginHost":"192.168.1.13","loginPort":5001,"websiteUrl":"","discordUrl":""}
+{
+  "serverName": "RAN REBIRTH",
+  "subtitle": "OFFICIAL 64-BIT · EP.10",
+  "patchBaseUrl": "http://192.168.1.13:8080/",
+  "manifestUrl": "http://192.168.1.13:8080/manifest.json",
+  "gameExe": "Game.exe",
+  "gameArgs": "/app_run",
+  "loginHost": "192.168.1.13",
+  "loginPort": 5001,
+  "websiteUrl": "http://localhost:8765/index.html",
+  "guideUrl": "http://localhost:8765/guide.html",
+  "topupUrl": "http://localhost:8765/topup.html",
+  "discordUrl": "",
+  "tickerText": "▶ ยินดีต้อนรับสู่ RAN REBIRTH 64-BIT · ระบบ Auto-Patch ตรวจไฟล์ SHA-256 อัตโนมัติ · กันโรลแบ็คทุก 2 นาที · ระบบ AI ฟาร์มอัจฉริยะ · ขอให้สนุกกับการผจญภัย!"
+}
