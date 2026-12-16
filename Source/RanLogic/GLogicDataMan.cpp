@@ -623,9 +623,13 @@ HRESULT GLogicData::LoadData(
 	NSLoadingDirect::FrameMoveRender( FALSE );
 	//---------------------------------------------------//
 
+    extern void GLItemMan_SetClientFastLoad(bool bEnable);
+    GLItemMan_SetClientFastLoad(bServer == FALSE && !bToolMode);
     if (PercentCallbackFunc)
         PercentCallbackFunc(m_pLogicFile->GetItemFileName());
-    if (GLItemMan::GetInstance().LoadFile(m_pLogicFile->GetItemFileName(), PercentCallbackFunc) == E_FAIL)
+    const HRESULT hrItemLoad = GLItemMan::GetInstance().LoadFile(m_pLogicFile->GetItemFileName(), PercentCallbackFunc);
+    GLItemMan_SetClientFastLoad(false);
+    if (hrItemLoad == E_FAIL)
     {
         std::string ErrMsg(sc::string::format("%1% load failed", m_pLogicFile->GetItemFileName()));
         sc::writeLogError(ErrMsg);

@@ -78,8 +78,12 @@ GLItemMan::~GLItemMan ()
 	m_vecSrcString.clear();
 }
 
+namespace { bool g_bItemClientFastLoad = false; }
+void GLItemMan_SetClientFastLoad(bool bEnable) { g_bItemClientFastLoad = bEnable; }
+
 HRESULT GLItemMan::LoadFile(const std::string& FileName, boost::function<void (std::string)> PercentCallbackFunc)
 {
+	const ULONGLONG tItemStart = GetTickCount64();
 	CleanUp();
 	OneTimeSceneInit();
 
@@ -140,9 +144,10 @@ HRESULT GLItemMan::LoadFile(const std::string& FileName, boost::function<void (s
 	{
 		CItemNode sItemNode;
 
-        //---------------------------------------------------//
-        NSLoadingDirect::FrameMoveRender( FALSE );
-        //---------------------------------------------------//
+        if ( !g_bItemClientFastLoad || (i & 255) == 0 )
+        {
+            NSLoadingDirect::FrameMoveRender( FALSE );
+        }
 
 		if ( !sItemNode.m_sItem.LoadFile(SFile) )
 			return E_FAIL;			
@@ -194,7 +199,8 @@ HRESULT GLItemMan::LoadFile(const std::string& FileName, boost::function<void (s
 				dwNum, FullPath, Item.sRandomOpt.szNAME));
 		}
 
-		// Split;
+		// Split (m_spDecomposeGenInfo is server-only: GLGaeaServerInven.cpp);
+		if ( !g_bItemClientFastLoad )
 		{
 			// *.genitem;
 			if ( strlen(sItemNode.m_sItem.sSplit.szName) > 7 )
@@ -212,6 +218,7 @@ HRESULT GLItemMan::LoadFile(const std::string& FileName, boost::function<void (s
 		if( Item.sBasicOp.bSearch )
 			m_vecSrcString.push_back( Item.GetName() ); 
 	}
+	sc::writeLogInfo(sc::string::format("[GS_BOOT] GLItemMan=%1%ms items=%2% fastClient=%3%", (unsigned)(GetTickCount64() - tItemStart), dwNum, g_bItemClientFastLoad ? 1 : 0));
 
 	// A decoded Ran Prototype catalog (manager 0x0400) is an import format,
 	// not the format shipped by this GS branch.  Convert the imported catalog

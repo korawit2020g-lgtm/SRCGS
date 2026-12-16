@@ -113,11 +113,43 @@ namespace NSMaterialSkinManager
 	std::tr1::shared_ptr<MaterialSkin>	g_spDefaultMaterial_Kajiya_Kay_Hair;		// ShaderModel_2_0 Kajiya-Kay Hair
 	std::tr1::shared_ptr<MaterialSkin>	g_spDefaultMaterial[FX_RENDER_TYPE_NUM];	// ShaderModel_2_0 
 	std::tr1::shared_ptr<MaterialSkin>	g_spDefaultMaterialNM[FX_RENDER_TYPE_NUM];	// NormalMap
+	LPDIRECT3DDEVICEQ				g_pd3dDeviceLazy = NULL;
+
+	MaterialSkin* EnsureDefaultMaterial( int nRenderMode )
+	{
+		if ( nRenderMode < 0 || nRenderMode >= FX_RENDER_TYPE_NUM )
+			return NULL;
+		if ( !g_spDefaultMaterial[nRenderMode] && g_pd3dDeviceLazy )
+		{
+			static std::string s_strDefaultFX;
+			if ( s_strDefaultFX.empty() )
+				SetDefaultFX( s_strDefaultFX );
+			g_spDefaultMaterial[nRenderMode] = std::tr1::shared_ptr<MaterialSkin>(new MaterialSkin);
+			g_spDefaultMaterial[nRenderMode]->RefreshFX_Default( g_pd3dDeviceLazy, s_strDefaultFX, nRenderMode, 0xf );
+		}
+		return g_spDefaultMaterial[nRenderMode].get();
+	}
+
+	MaterialSkin* EnsureDefaultMaterialNM( int nRenderMode )
+	{
+		if ( nRenderMode < 0 || nRenderMode >= FX_RENDER_TYPE_NUM )
+			return NULL;
+		if ( !g_spDefaultMaterialNM[nRenderMode] && g_pd3dDeviceLazy )
+		{
+			static std::string s_strDefaultFX_NM;
+			if ( s_strDefaultFX_NM.empty() )
+				SetDefaultFX_NM( s_strDefaultFX_NM );
+			g_spDefaultMaterialNM[nRenderMode] = std::tr1::shared_ptr<MaterialSkin>(new MaterialSkin);
+			g_spDefaultMaterialNM[nRenderMode]->RefreshFX_Default( g_pd3dDeviceLazy, s_strDefaultFX_NM, nRenderMode, 0xf0 );
+		}
+		return g_spDefaultMaterialNM[nRenderMode].get();
+	}
 
 	MAP_MATERIAL					g_mapMaterial;
 
 	void CreateMaterials( LPDIRECT3DDEVICEQ pd3dDevice )
 	{
+		g_pd3dDeviceLazy = pd3dDevice;
 		g_fileTree.CreateTree(g_strPath);
 
 		VEC_TSTRING vecListString;
@@ -161,18 +193,11 @@ namespace NSMaterialSkinManager
 		g_spDefaultMaterial_Kajiya_Kay_Hair = std::tr1::shared_ptr<MaterialSkin>(new MaterialSkin);
 		g_spDefaultMaterial_Kajiya_Kay_Hair->RefreshFX_Default( pd3dDevice, strFX, 0, 0xf00 );				
 
-		SetDefaultFX( strFX );
+		// Lazy-compiled on demand via EnsureDefaultMaterial / EnsureDefaultMaterialNM
 		for ( DWORD i=0; i<FX_RENDER_TYPE_NUM; ++i )
 		{
-			g_spDefaultMaterial[i] = std::tr1::shared_ptr<MaterialSkin>(new MaterialSkin);
-			g_spDefaultMaterial[i]->RefreshFX_Default( pd3dDevice, strFX, i, 0xf );
-		}
-
-		SetDefaultFX_NM( strFX );
-		for ( DWORD i=0; i<FX_RENDER_TYPE_NUM; ++i )
-		{
-			g_spDefaultMaterialNM[i] = std::tr1::shared_ptr<MaterialSkin>(new MaterialSkin);
-			g_spDefaultMaterialNM[i]->RefreshFX_Default( pd3dDevice, strFX, i, 0xf0 );
+			g_spDefaultMaterial[i].reset();
+			g_spDefaultMaterialNM[i].reset();
 		}
 
 		//-----------------------------------------------------------------------------------
@@ -303,8 +328,8 @@ namespace NSMaterialSkinManager
 		g_spDefaultMaterial_Kajiya_Kay_Hair->OnlyVersionUpForTool();
 		for ( DWORD i=0; i<FX_RENDER_TYPE_NUM; ++i )
 		{
-			g_spDefaultMaterial[i]->OnlyVersionUpForTool();
-			g_spDefaultMaterialNM[i]->OnlyVersionUpForTool();
+			if ( g_spDefaultMaterial[i] ) g_spDefaultMaterial[i]->OnlyVersionUpForTool();
+			if ( g_spDefaultMaterialNM[i] ) g_spDefaultMaterialNM[i]->OnlyVersionUpForTool();
 		}
 	}
 
@@ -330,6 +355,7 @@ namespace NSMaterialSkinManager
 
 	void OnResetDevice( LPDIRECT3DDEVICEQ pd3dDevice )
 	{
+		g_pd3dDeviceLazy = pd3dDevice;
 		HRESULT hr(S_OK);
 
 
@@ -342,8 +368,8 @@ namespace NSMaterialSkinManager
 		g_spDefaultMaterial_Kajiya_Kay_Hair->OnResetDevice();
 		for ( DWORD i=0; i<FX_RENDER_TYPE_NUM; ++i )
 		{
-			g_spDefaultMaterial[i]->OnResetDevice();
-			g_spDefaultMaterialNM[i]->OnResetDevice();
+			if ( g_spDefaultMaterial[i] ) g_spDefaultMaterial[i]->OnResetDevice();
+			if ( g_spDefaultMaterialNM[i] ) g_spDefaultMaterialNM[i]->OnResetDevice();
 		}
 
 		for ( MAP_MATERIAL_CITER citer=g_mapMaterial.begin(); citer!=g_mapMaterial.end(); ++citer )
@@ -363,8 +389,8 @@ namespace NSMaterialSkinManager
 		g_spDefaultMaterial_Kajiya_Kay_Hair->OnLostDevice();
 		for ( DWORD i=0; i<FX_RENDER_TYPE_NUM; ++i )
 		{
-			g_spDefaultMaterial[i]->OnLostDevice();
-			g_spDefaultMaterialNM[i]->OnLostDevice();
+			if ( g_spDefaultMaterial[i] ) g_spDefaultMaterial[i]->OnLostDevice();
+			if ( g_spDefaultMaterialNM[i] ) g_spDefaultMaterialNM[i]->OnLostDevice();
 		}
 
 		for ( MAP_MATERIAL_CITER citer=g_mapMaterial.begin(); citer!=g_mapMaterial.end(); ++citer )
@@ -615,11 +641,11 @@ namespace NSMaterialSkinManager
 					}
 					else if ( bNormalMap )
 					{
-						sMaterial_Data.m_rMaterial = g_spDefaultMaterialNM[nRenderMode].get();
+						sMaterial_Data.m_rMaterial = EnsureDefaultMaterialNM( nRenderMode );
 					}
 					else
 					{
-						sMaterial_Data.m_rMaterial = g_spDefaultMaterial[nRenderMode].get();
+						sMaterial_Data.m_rMaterial = EnsureDefaultMaterial( nRenderMode );
 					}
 				}
 			}
