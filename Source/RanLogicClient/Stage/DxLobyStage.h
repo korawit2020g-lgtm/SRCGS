@@ -139,6 +139,7 @@ protected:
 	//DxLandMan			m_LandCharSlt_s02;
 	//DxLandMan			m_LandCharSlt_s03;
 	boost::shared_ptr<DxLandMan>			m_spLandLogin;
+	bool					m_bCharSelectLoaded;
 
 	//	케릭터 선택 stage로 이동이 가능할려면 서버에 있는 모든 케릭터 정보를 수신해야한다.
 	int					m_nStartCharNum;			//	서버의 생성된 케릭 숫자.
@@ -218,6 +219,7 @@ protected:
 	void ShiftCharInfo();
 
 	void InitRenderSkip();
+	void EnsureCharSelectLoaded();
 
 public:	
 	//void ToCameraPos ( int n );

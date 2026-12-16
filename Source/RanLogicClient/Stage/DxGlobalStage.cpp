@@ -413,6 +413,11 @@ void DxGlobalStage::SetProgDetected ( DWORD dwID )
 
 bool DxGlobalStage::LoadMapList ()
 {
+	static int s_nLoadedMapListMode = -1;
+	const int nCurMode = GLUseFeatures::GetInstance().IsUsingWorldBattle() ? 1 : 0;
+	if ( s_nLoadedMapListMode == nCurMode )
+		return true;
+
 	char szFullPath[ MAX_PATH ] = { 0 };
 	StringCchCopy( szFullPath, MAX_PATH, m_szFullPath );
 	StringCchCat( szFullPath, MAX_PATH, m_pPath->MapFile().c_str() );
@@ -423,6 +428,7 @@ bool DxGlobalStage::LoadMapList ()
 		return false;
 	}
 
+	s_nLoadedMapListMode = nCurMode;
 	return true;
 }
 

@@ -96,7 +96,7 @@ HRESULT DxCharSham::SetCharInfo ( const SCHARINFO_LOBBY &CharInfo )
 
 	SAFE_DELETE(m_pSkinChar);
 	m_pSkinChar = new DxSkinChar;
-	m_pSkinChar->SetCharData ( pSkinChar, m_pd3dDevice, false, EMSCD_SET_BASE_CPS | EMSCD_JIGGLE_BONE );
+	m_pSkinChar->SetCharData ( pSkinChar, m_pd3dDevice, false, EMSCD_ALL_THREAD | EMSCD_SET_BASE_CPS | EMSCD_JIGGLE_BONE );
 	if ( m_pd3dDevice )
         UpdateSuit ();
 
@@ -119,6 +119,12 @@ HRESULT DxCharSham::Create(const D3DXVECTOR3* pvPos, LPDIRECT3DDEVICEQ pd3dDevic
 	m_nID = nID;
 	m_bNeedData = bNeedData;
 
+	if ( bNeedData )
+	{
+		if ( pvPos ) m_vPos = *pvPos;
+		return S_OK;
+	}
+
 	//	Note : 케릭터의 외형을 설정.
 	EMCHARINDEX emIndex = CharClassToIndex(static_cast<EMCHARCLASS> (m_CharInfo.m_emClass));
 	DxSkinCharData* pSkinChar = DxSkinCharDataContainer::GetInstance().LoadData( GLCONST_CHAR::szCharSkin[emIndex], pd3dDevice );
@@ -132,7 +138,7 @@ HRESULT DxCharSham::Create(const D3DXVECTOR3* pvPos, LPDIRECT3DDEVICEQ pd3dDevic
 	SAFE_DELETE(m_pSkinChar);
 	m_pSkinChar = new DxSkinChar;
 
-	m_pSkinChar->SetCharData( pSkinChar, pd3dDevice, FALSE, EMSCD_SET_BASE_CPS | EMSCD_JIGGLE_BONE );
+	m_pSkinChar->SetCharData( pSkinChar, pd3dDevice, FALSE, EMSCD_ALL_THREAD | EMSCD_SET_BASE_CPS | EMSCD_JIGGLE_BONE );
 	UpdateSuit ();
 
 	m_pSkinChar->SELECTANI ( AN_PLACID, AN_SUB_NONE );
@@ -177,7 +183,7 @@ BOOL DxCharSham::UpdateFaceHair()
 
 		if ( pCharPart && strcmp(strHEAD_CPS.c_str(),pCharPart->GetFileName()) )
 		{
-			m_pSkinChar->SetPiece( strHEAD_CPS.c_str(), m_pd3dDevice, 0, 0, EMSCD_ZERO );
+			m_pSkinChar->SetPiece( strHEAD_CPS.c_str(), m_pd3dDevice, 0, 0, EMSCD_ALL_THREAD );
 		}
 	}
 
@@ -190,7 +196,7 @@ BOOL DxCharSham::UpdateFaceHair()
 
 		if ( pCharPart && strcmp(strHAIR_CPS.c_str(),pCharPart->GetFileName()) )
 		{
-			m_pSkinChar->SetPiece( strHAIR_CPS.c_str(), m_pd3dDevice, 0, 0, EMSCD_ZERO );
+			m_pSkinChar->SetPiece( strHAIR_CPS.c_str(), m_pd3dDevice, 0, 0, EMSCD_ALL_THREAD );
 		}
 	}
 
@@ -232,14 +238,14 @@ HRESULT DxCharSham::UpdateSuit ()
 			EMPIECECHAR emPiece = SLOT_2_PIECE(EMSLOT(i));
 			if ( emPiece!=PIECE_NONE )
 			{
-				pSkinPieceBase = pSkinCharData->GetPiece( m_pd3dDevice, emPiece, EMSCD_ZERO );	//	기본 스킨.
+				pSkinPieceBase = pSkinCharData->GetPiece( m_pd3dDevice, emPiece, EMSCD_ALL_THREAD );	//	기본 스킨.
 				pCharPart = m_pSkinChar->GetPiece( emPiece );	//	현제 장착 스킨.
 			}
 
 			if ( pSkinPieceBase )
 			{
 				if ( pCharPart && strcmp(pSkinPieceBase->GetFileName(),pCharPart->GetFileName()) )
-					m_pSkinChar->SetPiece( pSkinPieceBase->GetFileName(), m_pd3dDevice, 0, 0, EMSCD_ZERO );
+					m_pSkinChar->SetPiece( pSkinPieceBase->GetFileName(), m_pd3dDevice, 0, 0, EMSCD_ALL_THREAD );
 			}
 			else
 			{
@@ -252,7 +258,7 @@ HRESULT DxCharSham::UpdateSuit ()
 			if ( pItem )
 			{
                 // 형상 셋팅.
-				m_pSkinChar->SetPiece( pItem->GetWearingFile(emIndex), m_pd3dDevice, NULL, ItemCustom.GETGRADE_EFFECT(), EMSCD_ZERO, FALSE, NULL, pItem->GetSelfBodyEffect() );
+				m_pSkinChar->SetPiece( pItem->GetWearingFile(emIndex), m_pd3dDevice, NULL, ItemCustom.GETGRADE_EFFECT(), EMSCD_ALL_THREAD, FALSE, NULL, pItem->GetSelfBodyEffect() );
 
                 // Note : 추가적 Grade 효과
                 EMSLOT emSlot = EMSLOT(i);
@@ -279,7 +285,7 @@ HRESULT DxCharSham::UpdateSuit ()
                     }
                     else
                     {
-                        m_pSkinChar->SetPiece( strGradeCps.c_str(), m_pd3dDevice, 0, 0, EMSCD_ZERO );
+                        m_pSkinChar->SetPiece( strGradeCps.c_str(), m_pd3dDevice, 0, 0, EMSCD_ALL_THREAD );
                     }
                 }
 
@@ -337,7 +343,7 @@ HRESULT DxCharSham::UpdateSuit ()
 			const SITEM* pItem = GLogicData::GetInstance().GetItem ( nidITEM );
 			if ( pItem ) 
 			{
-				m_pSkinChar->SetPiece( pItem->GetWearingFileEx(emIndex), m_pd3dDevice, NULL, ItemCustom.GETGRADE_EFFECT(), EMSCD_ZERO, FALSE, NULL, pItem->GetSelfBodyEffect() );
+				m_pSkinChar->SetPiece( pItem->GetWearingFileEx(emIndex), m_pd3dDevice, NULL, ItemCustom.GETGRADE_EFFECT(), EMSCD_ALL_THREAD, FALSE, NULL, pItem->GetSelfBodyEffect() );
 			}
 		}
 	}
