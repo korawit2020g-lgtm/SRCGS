@@ -117,7 +117,7 @@ if (Test-Path $itemEditExe) {
     $toolsOut = $editDir
     New-Item -ItemType Directory -Force -Path $toolsOut | Out-Null
     Copy-Item -Path $itemEditExe -Destination (Join-Path $toolsOut "ItemEdit.exe") -Force
-    foreach ($dll in @("BugTrap-x64.dll","D3DCompiler_43.dll","D3DX9_43.dll","tbb.dll","tbbmalloc.dll","tbbmalloc_proxy.dll","VCRUNTIME140.dll")) {
+    foreach ($dll in @("BugTrap-x64.dll","D3DCompiler_43.dll","D3DX9_43.dll","PhysX3_x64.dll","PhysX3Common_x64.dll","PhysX3Cooking_x64.dll","tbb.dll","tbbmalloc.dll","tbbmalloc_proxy.dll","VCRUNTIME140.dll")) {
         $dsrc = Join-Path $BinDir $dll
         if (Test-Path $dsrc) { Copy-Item -Path $dsrc -Destination (Join-Path $toolsOut $dll) -Force }
     }
