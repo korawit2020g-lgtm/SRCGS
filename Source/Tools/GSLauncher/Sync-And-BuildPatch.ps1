@@ -14,17 +14,19 @@ $stamp = Get-Date -Format "yyyyMMdd_HHmmss"
 $backupDir = Join-Path $EditDir "Backup_RCC"
 New-Item -ItemType Directory -Force -Path $backupDir | Out-Null
 
-$rawDir = Join-Path $EditDir "Raw_Unpacked"
-$srcRcc = Join-Path $EditDir "Data\Glogic\glogic.rcc"
+$rawDir = Join-Path $EditDir "Data\Glogic"
+$packedDir = Join-Path $EditDir "Packed_RCC"
+New-Item -ItemType Directory -Force -Path $packedDir | Out-Null
+$srcRcc = Join-Path $packedDir "glogic.rcc"
 $cryptExe = Join-Path $EditDir "CryptionRCC.exe"
 
-# 1. Auto-pack Raw_Unpacked -> Data\Glogic\glogic.rcc (using GS GSRCCGCM CryptionRCC.exe)
-if (-not $SkipPack -and (Test-Path -LiteralPath $rawDir) -and ((Get-ChildItem -LiteralPath $rawDir -Recurse -File | Select-Object -First 1) -ne $null)) {
+# 1. Auto-pack Data\Glogic -> Packed_RCC\glogic.rcc (using GS GSRCCGCM CryptionRCC.exe)
+if (-not $SkipPack -and (Test-Path -LiteralPath (Join-Path $rawDir "item.isf"))) {
     if (-not (Test-Path -LiteralPath $cryptExe)) {
         throw "ไม่พบ GS CryptionRCC.exe ที่: $cryptExe"
     }
-    Write-Host "[1/5] กำลังแพ็ค Raw_Unpacked -> glogic.rcc (GS GSRCCGCM + Verify)..." -ForegroundColor Cyan
-    $tmpRcc = Join-Path $EditDir "Data\Glogic\glogic_new_$stamp.rcc"
+    Write-Host "[1/5] กำลังแพ็ค Data\Glogic -> Packed_RCC\glogic.rcc (GS GSRCCGCM + Verify)..." -ForegroundColor Cyan
+    $tmpRcc = Join-Path $packedDir "glogic_new_$stamp.rcc"
     if (Test-Path -LiteralPath $tmpRcc) { Remove-Item -LiteralPath $tmpRcc -Force }
     $p = Start-Process -FilePath $cryptExe -ArgumentList '--pack', "`"$rawDir`"", "`"$tmpRcc`"" -Wait -PassThru
     if ($p.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $tmpRcc)) {
