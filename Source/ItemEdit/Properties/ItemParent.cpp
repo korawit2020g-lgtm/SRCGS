@@ -321,10 +321,10 @@ void CItemParent::UpdateItems ()
 	SetWin_Num_int ( this, IDC_EDIT_REQ_SA, m_pDummyItem->sBasicOp.wReqSA );
 
 	//	아이템 종류.
-	if ( GLUseFeatures::GetInstance().IsUsingDataIntegrate() )
+	if ( GLUseFeatures::GetInstance().IsUsingDataIntegrate() && m_pDummyItem->sBasicOp.emItemType < ITEM_BUFF_CARD )
 		{
 			CString strType = CGameTextMan::GetInstance().GetCommentText("ITEMTYPE", m_pDummyItem->sBasicOp.emItemType);
-			if ( strType.IsEmpty() || strType == _T("Skip") )
+			if ( strType.IsEmpty() || strType == _T("Skip") || strType == _T("skip-empty") )
 				strType = COMMENT::ITEMTYPE[m_pDummyItem->sBasicOp.emItemType].c_str();
 			SetWin_Text(this, IDC_EDIT_ITEM_TYPE, strType);
 		}
@@ -925,10 +925,11 @@ void CItemParent::OnBnClickedButtonItemType()
 	if ( GLUseFeatures::GetInstance().IsUsingDataIntegrate() )
 	{
 		std::string strITEMTYPE[ITEM_NSIZE];	
-		CGameTextMan::GetInstance().LoadHelpCommentString("ITEMTYPE", strITEMTYPE, CGameTextMan::EM_COMMENT_TEXT, ITEM_NSIZE);
+		const int nLegacyCount = (int)ITEM_BUFF_CARD;
+		CGameTextMan::GetInstance().LoadHelpCommentString("ITEMTYPE", strITEMTYPE, CGameTextMan::EM_COMMENT_TEXT, nLegacyCount);
 		for ( int i = 0; i < ITEM_NSIZE; ++i )
 		{
-			if ( strITEMTYPE[i].empty() || strITEMTYPE[i] == "Skip" )
+			if ( i >= nLegacyCount || strITEMTYPE[i].empty() || strITEMTYPE[i] == "Skip" || strITEMTYPE[i] == "skip-empty" )
 				strITEMTYPE[i] = COMMENT::ITEMTYPE[i];
 		}
 		dlg.SetStringList( strITEMTYPE, ITEM_NSIZE );	

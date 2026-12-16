@@ -31,6 +31,13 @@ void CSelectDialog::DoDataExchange(CDataExchange* pDX)
 BEGIN_MESSAGE_MAP(CSelectDialog, CDialog)
 END_MESSAGE_MAP()
 
+INT_PTR CSelectDialog::DoModal()
+{
+	// Avoid Win32 WS_EX_CONTROLPARENT focus-walk hang (KB149501) when modal dialog disables parent sheet
+	::SetFocus( NULL );
+	return CDialog::DoModal();
+}
+
 BOOL CSelectDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
@@ -49,7 +56,7 @@ BOOL CSelectDialog::OnInitDialog()
 		m_SelectList.SetItemData( nIndex, dwData );
 	}
 
-	if ( m_nSelect >= 0 || m_nSelect  < m_SelectList.GetCount() )
+	if ( m_nSelect >= 0 && m_nSelect < m_SelectList.GetCount() )
 		m_SelectList.SetCurSel( m_nSelect );
 	
 	return TRUE;  // return TRUE unless you set the focus to a control

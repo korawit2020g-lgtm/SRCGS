@@ -41,6 +41,7 @@ public:
 	void	DelStringList( int dwData );
 
 public:
+	virtual INT_PTR DoModal();
 	virtual BOOL OnInitDialog();
 	virtual void OnOK();
 };
