@@ -63,6 +63,7 @@ if (Test-Path -LiteralPath $prevReleaseRcc) {
 
 # 3. Sync glogic.rcc -> 02. Server_Update_x64, 03. Client_Release_x64, 04. Client_Player_Test_x64
 $targets = @(
+    @{ Name = "01. Client_Edit_x64";        Path = (Join-Path $EditDir "Data\Glogic\glogic.rcc") },
     @{ Name = "02. Server_Update_x64";      Path = (Join-Path $ServerDir "Data\Glogic\glogic.rcc") },
     @{ Name = "03. Client_Release_x64";     Path = (Join-Path $ReleaseDir "Data\Glogic\glogic.rcc") },
     @{ Name = "04. Client_Player_Test_x64"; Path = (Join-Path $PlayerTestDir "Data\Glogic\glogic.rcc") }
