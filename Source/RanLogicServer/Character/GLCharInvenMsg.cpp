@@ -5976,6 +5976,311 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 		return E_FAIL;
 	}
 
+	if ( bBuffCard )
+	{
+		struct SBuffCardEntry { SNATIVEID sID; WORD wLevel; };
+		static const int MAX_BUFFCARD_SKILLS = 16;
+
+		// Hot-reloading BuffCard.ini lookup: checks BuffCard.ini / cfg\BuffCard.ini / Data\GlogicServer\BuffCard.ini / Data\Glogic\BuffCard.ini
+		// Format per line:  ItemMID/ItemSID = SkillMID/SkillSID[:Lv], SkillMID/SkillSID[:Lv], ...
+		//                   default         = 14/3, 14/5, 14/8, 14/13
+		struct SBuffCardIniCache
+		{
+			FILETIME ftLastWrite;
+			std::string strPath;
+			std::map<DWORD, std::vector<SBuffCardEntry>> mapByItem;
+			std::vector<SBuffCardEntry> vecDefault;
+			bool bLoaded;
+
+			SBuffCardIniCache() : bLoaded(false)
+			{
+				ftLastWrite.dwLowDateTime = 0;
+				ftLastWrite.dwHighDateTime = 0;
+			}
+
+			static void ParseSkillList( const char* szVal, std::vector<SBuffCardEntry>& outList )
+			{
+				outList.clear();
+				if ( !szVal ) return;
+				const char* p = szVal;
+				while ( *p && static_cast<int>(outList.size()) < MAX_BUFFCARD_SKILLS )
+				{
+					while ( *p == ' ' || *p == '\t' || *p == ',' || *p == ';' ) ++p;
+					if ( !*p || *p == '#' || *p == '\r' || *p == '\n' ) break;
+					unsigned mid = 0, sid = 0, lv = 0;
+					int nRead = 0;
+					if ( sscanf_s( p, "%u/%u:%u%n", &mid, &sid, &lv, &nRead ) >= 3 && nRead > 0 )
+					{
+						SBuffCardEntry e;
+						e.sID = SNATIVEID( static_cast<WORD>(mid), static_cast<WORD>(sid) );
+						e.wLevel = ( lv > 0 ) ? static_cast<WORD>(lv - 1) : 0;
+						outList.push_back( e );
+						p += nRead;
+					}
+					else if ( sscanf_s( p, "%u/%u%n", &mid, &sid, &nRead ) >= 2 && nRead > 0 )
+					{
+						SBuffCardEntry e;
+						e.sID = SNATIVEID( static_cast<WORD>(mid), static_cast<WORD>(sid) );
+						e.wLevel = 0xFFFF;
+						outList.push_back( e );
+						p += nRead;
+					}
+					else
+					{
+						while ( *p && *p != ',' && *p != ' ' && *p != '\t' && *p != '\r' && *p != '\n' ) ++p;
+					}
+				}
+			}
+
+			void ReloadIfChanged()
+			{
+				char szExeDir[MAX_PATH] = { 0 };
+				GetModuleFileNameA( NULL, szExeDir, MAX_PATH );
+				char* pSlash = strrchr( szExeDir, '\\' );
+				if ( pSlash ) *(pSlash + 1) = '\0';
+
+				std::string candidates[4];
+				candidates[0] = std::string(szExeDir) + "cfg\\BuffCard.ini";
+				candidates[1] = std::string(szExeDir) + "BuffCard.ini";
+				candidates[2] = std::string(szExeDir) + "Data\\GlogicServer\\BuffCard.ini";
+				candidates[3] = std::string(szExeDir) + "Data\\Glogic\\BuffCard.ini";
+
+				std::string foundPath;
+				WIN32_FILE_ATTRIBUTE_DATA fad;
+				ZeroMemory( &fad, sizeof(fad) );
+				for ( int i = 0; i < 4; ++i )
+				{
+					if ( GetFileAttributesExA( candidates[i].c_str(), GetFileExInfoStandard, &fad ) &&
+						 !(fad.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) )
+					{
+						foundPath = candidates[i];
+						break;
+					}
+				}
+				if ( foundPath.empty() )
+				{
+					if ( bLoaded )
+					{
+						mapByItem.clear();
+						vecDefault.clear();
+						strPath.clear();
+						bLoaded = false;
+					}
+					return;
+				}
+				if ( bLoaded && strPath == foundPath &&
+					 fad.ftLastWriteTime.dwLowDateTime == ftLastWrite.dwLowDateTime &&
+					 fad.ftLastWriteTime.dwHighDateTime == ftLastWrite.dwHighDateTime )
+				{
+					return;
+				}
+
+				FILE* fp = NULL;
+				if ( fopen_s( &fp, foundPath.c_str(), "rb" ) != 0 || !fp )
+					return;
+
+				mapByItem.clear();
+				vecDefault.clear();
+				char line[1024];
+				bool bFirstLine = true;
+				while ( fgets( line, sizeof(line), fp ) )
+				{
+					char* p = line;
+					if ( bFirstLine )
+					{
+						bFirstLine = false;
+						if ( static_cast<unsigned char>(p[0]) == 0xEF &&
+							 static_cast<unsigned char>(p[1]) == 0xBB &&
+							 static_cast<unsigned char>(p[2]) == 0xBF )
+						{
+							p += 3;
+						}
+					}
+					while ( *p == ' ' || *p == '\t' ) ++p;
+					if ( !*p || *p == ';' || *p == '#' || *p == '[' || *p == '\r' || *p == '\n' )
+						continue;
+					char* eq = strchr( p, '=' );
+					if ( !eq ) continue;
+					*eq = '\0';
+					char* key = p;
+					char* val = eq + 1;
+					char* keyEnd = eq - 1;
+					while ( keyEnd >= key && (*keyEnd == ' ' || *keyEnd == '\t') ) *keyEnd-- = '\0';
+					if ( _stricmp( key, "default" ) == 0 )
+					{
+						ParseSkillList( val, vecDefault );
+					}
+					else
+					{
+						unsigned im = 0, is = 0;
+						if ( sscanf_s( key, "%u/%u", &im, &is ) == 2 )
+						{
+							std::vector<SBuffCardEntry> parsed;
+							ParseSkillList( val, parsed );
+							if ( !parsed.empty() )
+							{
+								const DWORD dwItemKey = SNATIVEID( static_cast<WORD>(im), static_cast<WORD>(is) ).dwID;
+								mapByItem[dwItemKey] = parsed;
+							}
+						}
+					}
+				}
+				fclose( fp );
+				strPath = foundPath;
+				ftLastWrite = fad.ftLastWriteTime;
+				bLoaded = true;
+				sc::writeLogInfo( sc::string::format(
+					"[BuffCard] Loaded %1% (items=%2%, defaultSkills=%3%)",
+					foundPath, mapByItem.size(), vecDefault.size() ) );
+			}
+		};
+
+		static SBuffCardIniCache s_BuffCardIni;
+		s_BuffCardIni.ReloadIfChanged();
+
+		std::vector<SBuffCardEntry> vecSkills;
+		const DWORD dwItemKey = pItem->sBasicOp.sNativeID.dwID;
+		std::map<DWORD, std::vector<SBuffCardEntry>>::const_iterator itCfg = s_BuffCardIni.mapByItem.find( dwItemKey );
+		if ( itCfg != s_BuffCardIni.mapByItem.end() && !itCfg->second.empty() )
+		{
+			vecSkills = itCfg->second;
+		}
+		else if ( pItem->sSkillBookOp.sSkill_ID != NATIVEID_NULL() )
+		{
+			SBuffCardEntry e;
+			e.sID    = pItem->sSkillBookOp.sSkill_ID;
+			e.wLevel = pItem->sSkillBookOp.wSkill_Level;
+			vecSkills.push_back( e );
+		}
+		else if ( !s_BuffCardIni.vecDefault.empty() )
+		{
+			vecSkills = s_BuffCardIni.vecDefault;
+		}
+		else
+		{
+			// Fallback 4-buff VIP pack: Fortify (14/3), Heaven's Treatment (14/5), Berserk Aura (14/8), Purify (14/13)
+			SBuffCardEntry e0 = { SNATIVEID(14, 3),  0xFFFF };
+			SBuffCardEntry e1 = { SNATIVEID(14, 5),  0xFFFF };
+			SBuffCardEntry e2 = { SNATIVEID(14, 8),  0xFFFF };
+			SBuffCardEntry e3 = { SNATIVEID(14, 13), 0xFFFF };
+			vecSkills.push_back( e0 );
+			vecSkills.push_back( e1 );
+			vecSkills.push_back( e2 );
+			vecSkills.push_back( e3 );
+		}
+
+		int       nAppliedCount = 0;
+		SNATIVEID sLastSkillID  = NATIVEID_NULL();
+		WORD      wLastLevel    = 0;
+		DWORD     dwLastSlot    = 0;
+
+		for ( size_t i = 0; i < vecSkills.size(); ++i )
+		{
+			const SNATIVEID sCurID = vecSkills[i].sID;
+			PGLSKILL pCurSkill = GLSkillMan::GetInstance().GetData( sCurID );
+			if ( !pCurSkill )
+				continue;
+
+			WORD wCurLv = vecSkills[i].wLevel;
+			const WORD wMaxIdx = ( pCurSkill->m_sBASIC.dwMAXLEVEL > 0 ) ? static_cast<WORD>( pCurSkill->m_sBASIC.dwMAXLEVEL - 1 ) : 0;
+			if ( wCurLv > wMaxIdx )
+				wCurLv = wMaxIdx;
+			if ( wCurLv >= SKILL::MAX_LEVEL )
+				wCurLv = SKILL::MAX_LEVEL - 1;
+
+			bool bCurApplied = false;
+			if ( pCurSkill->m_sAPPLY.emBASIC_TYPE == SKILL::EMFOR_CURE && pCurSkill->m_sAPPLY.dwCUREFLAG != 0 )
+			{
+				CURE_STATEBLOW( pCurSkill->m_sAPPLY.dwCUREFLAG );
+				bCurApplied = true;
+			}
+
+			WORD wOverwriteSlot = 0;
+			if ( IS_DUPLICATE_SKILLFACT( pCurSkill, EMSKILLFACT_TYPE_NORMAL, wOverwriteSlot ) )
+			{
+				UPDATE_DATA_END( wOverwriteSlot );
+
+				GLMSG::SNETPC_REQ_SKILLHOLD_RS_FB NetHoldResetFB;
+				NetHoldResetFB.emCrow     = CROW_PC;
+				NetHoldResetFB.dwID       = m_dwGaeaID;
+				NetHoldResetFB.sSKILLID   = sCurID;
+				NetHoldResetFB.wRESETSLOT = wOverwriteSlot;
+				SendToClient( &NetHoldResetFB );
+
+				GLMSG::SNETPC_SKILLHOLD_RS_BRD NetMsgBRD;
+				NetMsgBRD.emCrow                 = CROW_PC;
+				NetMsgBRD.dwID                   = m_dwGaeaID;
+				NetMsgBRD.emResetType            = EMSKILLHOLDRESET_REQ;
+				NetMsgBRD.bRESET[wOverwriteSlot] = true;
+				SendMsgViewAround( &NetMsgBRD );
+			}
+
+			DWORD dwCurSlot = 0;
+			if ( RECEIVE_SKILLFACT( sCurID, wCurLv, dwCurSlot, STARGETID( CROW_PC, m_dwGaeaID ), _SKILLFACT_DEFAULTTIME, _SKILLFACT_DEFAULTCUSTOMCOUNT, EMSKILLFACT_TYPE_NORMAL ) )
+			{
+				bCurApplied = true;
+				if ( dwCurSlot < SKILLFACT_SIZE )
+				{
+					GLMSG::SNETPC_SKILLHOLD_BRD NetMsgBRD;
+					NetMsgBRD.emCrow   = CROW_PC;
+					NetMsgBRD.dwID     = m_dwGaeaID;
+					NetMsgBRD.skill_id = sCurID;
+					NetMsgBRD.wLEVEL   = wCurLv;
+					NetMsgBRD.wSELSLOT = static_cast<WORD>( dwCurSlot );
+					NetMsgBRD.sID      = STARGETID( CROW_PC, m_dwGaeaID );
+					SendToClient( &NetMsgBRD );
+					SendMsgViewAround( ( NET_MSG_GENERIC* ) &NetMsgBRD );
+				}
+				dwLastSlot = dwCurSlot;
+			}
+
+			if ( bCurApplied )
+			{
+				++nAppliedCount;
+				sLastSkillID = sCurID;
+				wLastLevel   = wCurLv;
+			}
+		}
+
+		if ( nAppliedCount == 0 )
+		{
+			GLMSG::SNETPC_REQ_INVEN_LUNCHBOX_FB NetMsgFB;
+			NetMsgFB.emFB = EMLUNCHBOX_FB_FAILED;
+			SendToClient( &NetMsgFB );
+			return E_FAIL;
+		}
+
+		if ( !IsGsFake() )
+		{
+			char detailBuf[192];
+			_snprintf_s(detailBuf, sizeof(detailBuf), _TRUNCATE, "BuffCard item=%u/%u count=%d last=%u/%u lv=%u",
+				static_cast<unsigned>(pItem->sBasicOp.sNativeID.Mid()), static_cast<unsigned>(pItem->sBasicOp.sNativeID.Sid()),
+				nAppliedCount,
+				static_cast<unsigned>(sLastSkillID.Mid()), static_cast<unsigned>(sLastSkillID.Sid()), static_cast<unsigned>(wLastLevel));
+			gsthaiaudit::Record(m_pGaeaServer, gsthaiaudit::txt::CAT_ITEM(), m_CharDbNum, m_szName,
+				GetCurrentMap().getBaseMapID(), detailBuf);
+		}
+
+		// ConsumeInvenItem respects bInstance: consumes 1-use cards, preserves reusable timed cards and applies cooldown
+		ConsumeInvenItem( pNetMsg->wPosX, pNetMsg->wPosY, true );
+
+		GLMSG::SNETPC_REQ_INVEN_LUNCHBOX_FB NetMsgFB;
+		NetMsgFB.sSKILLID = sLastSkillID;
+		NetMsgFB.wLEVEL   = wLastLevel;
+		NetMsgFB.wSLOT    = static_cast<WORD>( dwLastSlot );
+		NetMsgFB.emFB     = EMLUNCHBOX_FB_OK;
+		SendToClient( &NetMsgFB );
+
+		if ( GLHIDESET::CheckHideSet( EMHIDE_USE_LUNCH ) )
+		{
+			RemoveSkillFactBySpecial( EMSPECA_INVISIBLE );
+			RestoreActStateByInvisible();
+		}
+
+		SaveSkillFact();
+		return S_OK;
+	}
+
 	SNATIVEID sSKILL_ID    = pItem->sSkillBookOp.sSkill_ID;
 	WORD      wSKILL_LEVEL = pItem->sSkillBookOp.wSkill_Level;
 	DWORD     dwSELSLOT( 0 );

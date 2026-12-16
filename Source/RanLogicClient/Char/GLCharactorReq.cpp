@@ -4888,15 +4888,6 @@ HRESULT GLCharacter::ReqInvenLunchBox ( WORD wPosX, WORD wPosY )
 		return E_FAIL;
 	}
 
-	// 도시락 사용 불가능 지역 확인
-	PLANDMANCLIENT pLand = m_pGaeaClient->GetActiveMap();
-	BOOL bLunchBoxForbid = pLand ? pLand->IsLunchBoxForbid() : TRUE;
-	if ( bLunchBoxForbid )
-	{
-		m_pGaeaClient->PrintMsgText ( NS_UITEXTCOLOR::RED, ID2GAMEINTEXT("LUNCHBOX_DONT_USE_AREA") );
-		return S_FALSE;
-	}
-
 	SINVENITEM* pInvenItem = m_cInventory.FindPosItem(wPosX, wPosY);
 	if ( !pInvenItem )
         return E_FAIL;
@@ -4907,6 +4898,15 @@ HRESULT GLCharacter::ReqInvenLunchBox ( WORD wPosX, WORD wPosY )
 	SITEM* pItem = GLogicData::GetInstance().GetItem ( pInvenItem->sItemCustom.GetNativeID() );
 	if ( !pItem || (pItem->sBasicOp.emItemType!=ITEM_LUNCHBOX && pItem->sBasicOp.emItemType!=ITEM_BUFF_CARD) )
         return E_FAIL;
+
+	// 도시락 사용 불가능 지역 확인
+	PLANDMANCLIENT pLand = m_pGaeaClient->GetActiveMap();
+	BOOL bLunchBoxForbid = pLand ? pLand->IsLunchBoxForbid() : TRUE;
+	if ( pItem->sBasicOp.emItemType != ITEM_BUFF_CARD && bLunchBoxForbid )
+	{
+		m_pGaeaClient->PrintMsgText ( NS_UITEXTCOLOR::RED, ID2GAMEINTEXT("LUNCHBOX_DONT_USE_AREA") );
+		return S_FALSE;
+	}
 
 	// 레벨 조건 확인
 	if ( !SIMPLE_CHECK_ITEM( pInvenItem->sItemCustom ) )

@@ -448,12 +448,13 @@ void GLCharacter::ReqInvenDrugLunchBox( WORD wPosX, WORD wPosY )
 	
 	if ( pItem->BasicType() != ITEM_LUNCHBOX && pItem->BasicType() != ITEM_BUFF_CARD )
 		return; // 도시락이 아님;
-	
+
+	if ( pItem->BasicType() == ITEM_BUFF_CARD ) { ReqInvenLunchBox(wPosX, wPosY); return; }
 
 	GLSKILL* pSkill = GLSkillMan::GetInstance().GetData( pItem->sSkillBookOp.sSkill_ID );			
 	if ( pSkill == NULL )
 		return; // 도시락에 연계된 효과(스킬)이 존재 하지 않음;
-	if ( pItem->BasicType() == ITEM_BUFF_CARD ) { ReqInvenLunchBox(wPosX, wPosY); return; }
+
 
 	DWORD typeExpLunch(-1);
 	if ( GLUseFeatures::GetInstance().IsUsingExtensionLunchSlot() == true )

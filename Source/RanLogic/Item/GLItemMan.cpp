@@ -239,7 +239,11 @@ HRESULT GLItemMan::LoadFile(const std::string& FileName, boost::function<void (s
         SITEM* existing=GetItem(id);
 		const bool isSavedRuntimeCard = existing &&
 			(existing->sBasicOp.strName == "GS_REBIRTH_CARD" ||
-			 existing->sBasicOp.strComment == "GS_REBIRTH_CARD_DESC");
+			 existing->sBasicOp.strComment == "GS_REBIRTH_CARD_DESC" ||
+			 (existing->sBasicOp.strName == "IN_4095_2047" && existing->sBasicOp.emItemType == ITEM_EXP_CARD));
+        if(existing && isSavedRuntimeCard) {
+            existing->SetRuntimeDisplayName(gsfeature::Thai(L"\u0e1a\u0e31\u0e15\u0e23\u0e08\u0e38\u0e15\u0e34"));
+        }
         if(existing && !isSavedRuntimeCard) {
             sc::writeLogError(sc::string::format(
 				"[GS_REBIRTH] reserved item ID 4095/2047 collision; load rejected name=%1% comment=%2% type=%3%",
@@ -310,6 +314,8 @@ HRESULT GLItemMan::SaveFile(const std::string& FileName)
     {
 	    for (int j=0; j<MAX_SID; ++j)
 	    {
+		    if (i == gsfeature::REBIRTH_CARD_MID && j == gsfeature::REBIRTH_CARD_SID)
+                continue;
 		    if (m_ppItem[i][j])
                 dwNum++;
         }
@@ -331,6 +337,8 @@ HRESULT GLItemMan::SaveFile(const std::string& FileName)
             {
                 for (int j=0; j<MAX_SID; ++j)
                 {
+                    if (i == gsfeature::REBIRTH_CARD_MID && j == gsfeature::REBIRTH_CARD_SID)
+                        continue;
                     if (m_ppItem[i][j] &&
                         !m_ppItem[i][j]->m_sItem.SaveFile(SFile))
                     {
