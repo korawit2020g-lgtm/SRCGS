@@ -36,7 +36,7 @@ if (-not $Full -and (Test-Path $BaselineFile)) {
 $isDelta = (-not $Full) -and ($prevHashes.Count -gt 0)
 
 $rootFull = (Resolve-Path $SourceClientDir).ProviderPath.TrimEnd('\') + '\'
-$excludeNames = @("Launcher.exe", "launcher.json", "option.ini", "Emulator.exe")
+$excludeNames = @("Launcher.exe", "launcher.json", "option.ini", "Emulator.exe", "Build-Patch-Now.cmd")
 
 $entries = New-Object System.Collections.ArrayList
 $changed = New-Object System.Collections.ArrayList
