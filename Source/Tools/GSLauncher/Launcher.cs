@@ -21,7 +21,7 @@ namespace GSLauncher
     public sealed class LauncherConfig
     {
         public string serverName = "RAN REBIRTH";
-        public string subtitle = "OFFICIAL 64-BIT · GS";
+        public string subtitle = "OFFICIAL · GS";
         public string patchBaseUrl = "http://192.168.1.13/patch/";
         public string manifestUrl = "http://192.168.1.13/patch/manifest.json";
         public string gameExe = "Game.exe";
@@ -577,7 +577,7 @@ namespace GSLauncher
     {
         public Image HeroImage;
         public string Title = "RAN REBIRTH";
-        public string Subtitle = "OFFICIAL 64-BIT · GS";
+        public string Subtitle = "OFFICIAL · GS";
         public string StatusBadge = "READY TO PLAY";
         public Color StatusBadgeColor = Color.FromArgb(68, 230, 138);
 
@@ -636,9 +636,9 @@ namespace GSLauncher
 
             using (var fDesc = new Font("Tahoma", 8.5f, FontStyle.Regular))
             using (var bInk = new SolidBrush(Color.FromArgb(214, 220, 232)))
-                g.DrawString("ตำนานศึก 3 สถาบัน · เซิร์ฟเวอร์เสถียร 64-Bit", fDesc, bInk, 18, 80);
+                g.DrawString("ตำนานศึก 3 สถาบัน · เซิร์ฟเวอร์เสถียร", fDesc, bInk, 18, 80);
 
-            // Top-right 64-BIT badge + 5 Golden Stars
+            // Top-right GS badge + 5 Golden Stars
             var badgeR = new Rectangle(Width - 134, 14, 116, 22);
             using (var bFill = new SolidBrush(Color.FromArgb(210, 14, 36, 71))) g.FillRectangle(bFill, badgeR);
             using (var pBd = new Pen(Color.FromArgb(54, 136, 240))) g.DrawRectangle(pBd, badgeR);
@@ -646,7 +646,7 @@ namespace GSLauncher
             using (var bTag = new SolidBrush(Color.FromArgb(153, 205, 255)))
             {
                 var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-                g.DrawString("64-BIT EDITION", fTag, bTag, badgeR, sf);
+                g.DrawString("GS EDITION", fTag, bTag, badgeR, sf);
             }
             using (var fStar = new Font("Segoe UI Symbol", 10f, FontStyle.Bold))
             using (var bStar = new SolidBrush(Color.FromArgb(248, 210, 110)))
@@ -767,7 +767,7 @@ namespace GSLauncher
             // Hero Key Visual Banner
             _heroPanel.HeroImage = _heroImg;
             _heroPanel.Title = string.IsNullOrWhiteSpace(_cfg.serverName) ? "RAN REBIRTH" : _cfg.serverName.ToUpperInvariant();
-            _heroPanel.Subtitle = string.IsNullOrWhiteSpace(_cfg.subtitle) ? "OFFICIAL 64-BIT · GS" : _cfg.subtitle;
+            _heroPanel.Subtitle = string.IsNullOrWhiteSpace(_cfg.subtitle) ? "OFFICIAL · GS" : _cfg.subtitle;
             _heroPanel.Location = new Point(1, HERO_Y);
             _heroPanel.Size = new Size(W - 2, HERO_H);
             _heroPanel.MouseDown += DragMouseDown;
@@ -914,7 +914,7 @@ namespace GSLauncher
         void AppendWelcomeBanner()
         {
             AppendColored("» ", _theme.Gold);
-            AppendColored("ยินดีต้อนรับสู่ RAN REBIRTH OFFICIAL — GS 64-BIT" + Environment.NewLine, _theme.Ink);
+            AppendColored("ยินดีต้อนรับสู่ RAN REBIRTH OFFICIAL — GS" + Environment.NewLine, _theme.Ink);
             AppendColored("» ", _theme.Sapphire);
             AppendColored("ระบบอัปเดตแพตช์อัตโนมัติ ขอให้สนุกกับการผจญภัย!" + Environment.NewLine, _theme.Ink2);
         }
@@ -990,7 +990,7 @@ namespace GSLauncher
                 string brandUtil = "RAN REBIRTH OFFICIAL";
                 g.DrawString(brandUtil, fUtilB, bWhite, 26, 7);
                 int brandW = TextRenderer.MeasureText(brandUtil, fUtilB).Width;
-                g.DrawString("· 64-BIT EDITION · " + topStatus, fUtil, bUtilFg, 26 + brandW + 4, 7);
+                g.DrawString("· GS EDITION · " + topStatus, fUtil, bUtilFg, 26 + brandW + 4, 7);
 
                 var sfR = new StringFormat { Alignment = StringAlignment.Far };
                 g.DrawString("PATCH " + _patchVersionText, fUtil, bGoldU, new Rectangle(W - 260, 7, 192, 16), sfR);
@@ -1037,7 +1037,7 @@ namespace GSLauncher
 
             DrawLcdRow(g, lcdRect, 0, "STATUS", _serverOnlineText, ledCol);
             DrawLcdRow(g, lcdRect, 1, "PATCH", _patchVersionText, _theme.Gold);
-            DrawLcdRow(g, lcdRect, 2, "SERVER", "GS 64-BIT", _theme.Ink);
+            DrawLcdRow(g, lcdRect, 2, "SERVER", "GS OFFICIAL", _theme.Ink);
             DrawLcdRow(g, lcdRect, 3, "SECURITY", "ACTIVE", _theme.LedGreen);
 
             // 5. Body Right Win-Box: OFFICIAL NOTICE & PATCH LOG (x=294, y=BODY_Y+12, w=612, h=172)
