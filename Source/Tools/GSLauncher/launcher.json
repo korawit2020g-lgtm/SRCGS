@@ -1,8 +1,8 @@
 {
   "serverName": "RAN REBIRTH",
   "subtitle": "OFFICIAL 64-BIT · EP.10",
-  "patchBaseUrl": "http://192.168.1.13:8080/",
-  "manifestUrl": "http://192.168.1.13:8080/manifest.json",
+  "patchBaseUrl": "http://192.168.1.13/patch/",
+  "manifestUrl": "http://192.168.1.13/patch/manifest.json",
   "gameExe": "Game.exe",
   "gameArgs": "/app_run",
   "loginHost": "192.168.1.13",
