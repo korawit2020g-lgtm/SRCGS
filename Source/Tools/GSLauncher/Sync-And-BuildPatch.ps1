@@ -4,42 +4,69 @@
     [string]$ReleaseDir    = "D:\srcgs\03. Client_Release_x64",
     [string]$PlayerTestDir = "D:\srcgs\04. Client_Player_Test_x64",
     [string]$PatchOutDir   = "D:\srcgs\05. PatchServer_Upload",
+    [switch]$SkipPack,
     [switch]$SkipPatchBuild
 )
 
 $ErrorActionPreference = "Stop"
 
-$srcRcc = Join-Path $EditDir "Data\Glogic\glogic.rcc"
-if (-not (Test-Path -LiteralPath $srcRcc)) {
-    throw "ไม่พบไฟล์ glogic.rcc ที่: $srcRcc`nกรุณาแพ็คไฟล์ด้วย CryptionRCC.exe แล้ววางไว้ที่ Data\Glogic\glogic.rcc ก่อนครับ"
-}
-
 $stamp = Get-Date -Format "yyyyMMdd_HHmmss"
 $backupDir = Join-Path $EditDir "Backup_RCC"
 New-Item -ItemType Directory -Force -Path $backupDir | Out-Null
 
-# 1. Backup existing release glogic.rcc before overwriting
+$rawDir = Join-Path $EditDir "Raw_Unpacked"
+$srcRcc = Join-Path $EditDir "Data\Glogic\glogic.rcc"
+$cryptExe = Join-Path $EditDir "CryptionRCC.exe"
+
+# 1. Auto-pack Raw_Unpacked -> Data\Glogic\glogic.rcc (using GS GSRCCGCM CryptionRCC.exe)
+if (-not $SkipPack -and (Test-Path -LiteralPath $rawDir) -and ((Get-ChildItem -LiteralPath $rawDir -Recurse -File | Select-Object -First 1) -ne $null)) {
+    if (-not (Test-Path -LiteralPath $cryptExe)) {
+        throw "ไม่พบ GS CryptionRCC.exe ที่: $cryptExe"
+    }
+    Write-Host "[1/5] กำลังแพ็ค Raw_Unpacked -> glogic.rcc (GS GSRCCGCM + Verify)..." -ForegroundColor Cyan
+    $tmpRcc = Join-Path $EditDir "Data\Glogic\glogic_new_$stamp.rcc"
+    if (Test-Path -LiteralPath $tmpRcc) { Remove-Item -LiteralPath $tmpRcc -Force }
+    $p = Start-Process -FilePath $cryptExe -ArgumentList '--pack', "`"$rawDir`"", "`"$tmpRcc`"" -Wait -PassThru
+    if ($p.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $tmpRcc)) {
+        throw "แพ็ค glogic.rcc ไม่สำเร็จ (CryptionRCC ExitCode=$($p.ExitCode))"
+    }
+    if (Test-Path -LiteralPath $srcRcc) {
+        $bakEdit = Join-Path $backupDir "glogic_prev_$stamp.rcc"
+        Copy-Item -LiteralPath $srcRcc -Destination $bakEdit -Force
+        Write-Host "  แบ็กอัปตัวเดิม -> $bakEdit" -ForegroundColor DarkGray
+    }
+    Move-Item -LiteralPath $tmpRcc -Destination $srcRcc -Force
+    Write-Host "  OK -> แพ็คและตรวจสอบ glogic.rcc สำเร็จ ($((Get-Item $srcRcc).Length) bytes)" -ForegroundColor Green
+} else {
+    Write-Host "[1/5] ข้ามการแพ็ค (ใช้ Data\Glogic\glogic.rcc ที่มีอยู่แล้ว)" -ForegroundColor Yellow
+}
+
+if (-not (Test-Path -LiteralPath $srcRcc)) {
+    throw "ไม่พบไฟล์ glogic.rcc ที่: $srcRcc"
+}
+
+# 2. Backup existing release glogic.rcc if different
 $prevReleaseRcc = Join-Path $ReleaseDir "Data\Glogic\glogic.rcc"
 if (Test-Path -LiteralPath $prevReleaseRcc) {
     $srcHash = (Get-FileHash -LiteralPath $srcRcc -Algorithm SHA256).Hash
     $prevHash = (Get-FileHash -LiteralPath $prevReleaseRcc -Algorithm SHA256).Hash
     if ($srcHash -ne $prevHash) {
-        $bakFile = Join-Path $backupDir "glogic_prev_$stamp.rcc"
+        $bakFile = Join-Path $backupDir "glogic_release_prev_$stamp.rcc"
         Copy-Item -LiteralPath $prevReleaseRcc -Destination $bakFile -Force
-        Write-Host "[1/4] แบ็กอัป glogic.rcc ตัวก่อนหน้า -> $bakFile" -ForegroundColor Cyan
+        Write-Host "[2/5] แบ็กอัป glogic.rcc ฝั่ง Release -> $bakFile" -ForegroundColor Cyan
     } else {
-        Write-Host "[1/4] glogic.rcc เหมือนตัวล่าสุดอยู่แล้ว (ข้ามการแบ็กอัปซ้ำ)" -ForegroundColor Yellow
+        Write-Host "[2/5] glogic.rcc ตรงกับฝั่ง Release แล้ว" -ForegroundColor Yellow
     }
 }
 
-# 2. Sync glogic.rcc -> 02. Server_Update_x64, 03. Client_Release_x64, 04. Client_Player_Test_x64
+# 3. Sync glogic.rcc -> 02. Server_Update_x64, 03. Client_Release_x64, 04. Client_Player_Test_x64
 $targets = @(
     @{ Name = "02. Server_Update_x64";      Path = (Join-Path $ServerDir "Data\Glogic\glogic.rcc") },
     @{ Name = "03. Client_Release_x64";     Path = (Join-Path $ReleaseDir "Data\Glogic\glogic.rcc") },
     @{ Name = "04. Client_Player_Test_x64"; Path = (Join-Path $PlayerTestDir "Data\Glogic\glogic.rcc") }
 )
 
-Write-Host "[2/4] กำลังซิงก์ glogic.rcc ไปทั้ง Server และ Client..." -ForegroundColor Cyan
+Write-Host "[3/5] กำลังซิงก์ glogic.rcc ไปทั้ง Server และ Client..." -ForegroundColor Cyan
 foreach ($t in $targets) {
     $parent = Split-Path -Parent $t.Path
     New-Item -ItemType Directory -Force -Path $parent | Out-Null
@@ -51,18 +78,18 @@ foreach ($t in $targets) {
     }
 }
 
-# 3. Ensure no loose item.isf accidentally sits in 03. Client_Release_x64
+# 4. Ensure no loose item.isf accidentally sits in 03. Client_Release_x64
 $looseReleaseIsf = Join-Path $ReleaseDir "Data\Glogic\item.isf"
 if (Test-Path -LiteralPath $looseReleaseIsf) {
     Remove-Item -LiteralPath $looseReleaseIsf -Force
-    Write-Host "[3/4] ลบไฟล์ดิบ item.isf ที่หลุดอยู่ใน 03. Client_Release_x64 ออกให้แล้ว" -ForegroundColor Yellow
+    Write-Host "[4/5] ลบไฟล์ดิบ item.isf ที่หลุดอยู่ใน 03. Client_Release_x64 ออกให้แล้ว" -ForegroundColor Yellow
 } else {
-    Write-Host "[3/4] ตรวจสอบ 03. Client_Release_x64 สะอาด ไม่มีไฟล์ดิบปะปน" -ForegroundColor Green
+    Write-Host "[4/5] ตรวจสอบ 03. Client_Release_x64 สะอาด ไม่มีไฟล์ดิบปะปน" -ForegroundColor Green
 }
 
-# 4. Build PatchServer manifest (SHA-256)
+# 5. Build PatchServer manifest (SHA-256)
 if (-not $SkipPatchBuild) {
-    Write-Host "[4/4] กำลังสร้างแพตช์ลง 05. PatchServer_Upload..." -ForegroundColor Cyan
+    Write-Host "[5/5] กำลังสร้างแพตช์ลง 05. PatchServer_Upload..." -ForegroundColor Cyan
     $buildPatchScript = Join-Path $PSScriptRoot "Build-Patch.ps1"
     & $buildPatchScript -SourceClientDir $ReleaseDir -OutputPatchDir $PatchOutDir
 }
