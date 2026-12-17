@@ -943,6 +943,8 @@ void CItemParent::OnBnClickedButtonItemType()
 	}
 	strITEMTYPE[ITEM_BUFF_CARD] = "Buff Card (104)";
 	strITEMTYPE[ITEM_JUMP_LEVEL_CARD] = "Jump Level Card (105)";
+	strITEMTYPE[ITEM_FISHING_ROD] = "Fishing Rod (106)";
+	strITEMTYPE[ITEM_FISHING_BAIT] = "Fishing Bait (107)";
 	dlg.SetStringList( strITEMTYPE, ITEM_NSIZE );
 	dlg.m_nSelect = m_pDummyItem->sBasicOp.emItemType;
 
