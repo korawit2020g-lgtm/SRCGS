@@ -124,7 +124,7 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 	if (nmg->Size() > NET_DATA_BUFSIZE)
 		return;
 
-	// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+	// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 	if( g_bProfileEx == true ) g_ExProfile.BeginNetworkProfile(nmg->nType);
 
 	DWORD dwClient = pMsg->dwClient;
@@ -134,14 +134,14 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 	if (dwClient >= (DWORD)m_pClientManager->GetMaxClient())
 	{
 		//GASSERT(0&&"m_nMaxClient43");
-		// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+		// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 		if( g_bProfileEx == true ) g_ExProfile.EndNetworkProfile(nmg->nType);
 		return;
 	}	
 
 	if (dwClient == m_SessionServerSlot)
     {
-		// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+		// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 		if( g_bProfileEx == true ) g_ExProfile.EndNetworkProfile(nmg->nType);
 
         SessionMsgProcess(pMsg);
@@ -149,7 +149,7 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
     }
     else if (dwClient == m_CacheServerSlot)
     {
-		// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+		// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 		if( g_bProfileEx == true ) g_ExProfile.EndNetworkProfile(nmg->nType);
 
         CacheMsgProcess(pMsg);
@@ -157,7 +157,7 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
     }
 	else if ( dwClient == m_IntegrationCacheServerSlot )
 	{
-		// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+		// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 		if ( g_bProfileEx == true )
 			g_ExProfile.EndNetworkProfile( nmg->nType );
 
@@ -172,16 +172,16 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 	{
 		if (m_pClientManager->IsClientSlot(dwClient))
 		{
-			//Å¬¶óÀÌ¾ğÆ®¿¡¼­ º¸³½ ¸Ş½ÃÁö¿¡ ´ëÇØ¼­¸¸ ClientManagerÀÇ GaeaID°¡ À¯È¿ÇÏ´Ù.
+			//í´ë¼ì´ì–¸íŠ¸ì—ì„œ ë³´ë‚¸ ë©”ì‹œì§€ì— ëŒ€í•´ì„œë§Œ ClientManagerì˜ GaeaIDê°€ ìœ íš¨í•˜ë‹¤.
 
 			dwGaeaID = m_pClientManager->GetGaeaID(dwClient);
 
 			//
-			//NET_MSG_JOIN_FIELD_IDENTITY ¸Ş½ÃÁö ÀÌÈÄ¿¡´Â ¹İµå½Ã GaeaID°¡ ¹ß±ŞµÈ´Ù.
-			//  È¤Àº nmg->Type() > NET_MSG_GCTRL ¿Í °°ÀÌ ºñ±³ÇØµµ ¹«³­ÇÏ´Ù.
+			//NET_MSG_JOIN_FIELD_IDENTITY ë©”ì‹œì§€ ì´í›„ì—ëŠ” ë°˜ë“œì‹œ GaeaIDê°€ ë°œê¸‰ëœë‹¤.
+			//  í˜¹ì€ nmg->Type() > NET_MSG_GCTRL ì™€ ê°™ì´ ë¹„êµí•´ë„ ë¬´ë‚œí•˜ë‹¤.
 			if (nmg->Type() != NET_MSG_JOIN_FIELD_IDENTITY && dwGaeaID == GAEAID_NULL)
 			{		
-				// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+				// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 				if( g_bProfileEx == true ) g_ExProfile.EndNetworkProfile(nmg->nType);
 				return;
 			}
@@ -190,11 +190,11 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 
 
 	//
-	// 2.¿©±âºÎÅÍ AgentServer³ª Client·ÎºÎÅÍ ¿Â ¸Ş½ÃÁöµéÀ» Ã³¸®ÇÑ´Ù.
+	// 2.ì—¬ê¸°ë¶€í„° AgentServerë‚˜ Clientë¡œë¶€í„° ì˜¨ ë©”ì‹œì§€ë“¤ì„ ì²˜ë¦¬í•œë‹¤.
 	//
 	if( dwClient >= (DWORD)m_nMaxClient ) 
 	{
-		// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+		// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 		if( g_bProfileEx == true ) g_ExProfile.EndNetworkProfile(nmg->nType);
 		return;
 	}
@@ -204,7 +204,7 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 	{
 		if( IsReserveCloseClient( dwClient ) )
 		{
-			// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+			// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 			if( g_bProfileEx == true ) g_ExProfile.EndNetworkProfile(nmg->nType);
 			return;
 		}
@@ -213,7 +213,7 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 		{
 			if( m_pClientManager->IncPacketCount( dwClient, emType ) )		
 			{
-				// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+				// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 				if( g_bProfileEx == true ) g_ExProfile.EndNetworkProfile(nmg->nType);
 
 				m_pClientManager->WritePacketLog( dwClient );
@@ -231,7 +231,7 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 	
 	if( emType < 0 || emType >= NET_MSG_GCTRL_MAX )
 	{
-		// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+		// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 		if( g_bProfileEx == true ) g_ExProfile.EndNetworkProfile(nmg->nType);
 
 		sc::writeLogError(
@@ -253,27 +253,27 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 		BOOL bReturnValue = m_pGaeaServer->MsgProcess( nmg, dwClient, dwGaeaID );
 		if ( FALSE == bReturnValue )
 		{
-			// GS 413¹ø NET_MSG_GCTRL_2_FRIEND_FB ÀÌ ¿¡ÀÌÀüÆ®¿¡¼­ ÇÊµå·Î ¿Ô´Âµ¥ ¿Ö ÀÎÁö´Â ¸ğ¸§
-			// ¸Ş½ÃÁö Ã³¸®¿¡ ½ÇÆĞÇÏ°í ÇÊµå°¡ ¿¡ÀÌÀüÆ® ½½·ÔÀ» Á×¿©¹ö¸°´Ù.
+			// GS 413ë²ˆ NET_MSG_GCTRL_2_FRIEND_FB ì´ ì—ì´ì „íŠ¸ì—ì„œ í•„ë“œë¡œ ì™”ëŠ”ë° ì™œ ì¸ì§€ëŠ” ëª¨ë¦„
+			// ë©”ì‹œì§€ ì²˜ë¦¬ì— ì‹¤íŒ¨í•˜ê³  í•„ë“œê°€ ì—ì´ì „íŠ¸ ìŠ¬ë¡¯ì„ ì£½ì—¬ë²„ë¦°ë‹¤.
 			if ( m_pClientManager->IsClientSlot( dwClient ) )
 			{
-				// ÅÂ±¹ ¹«ÀÛÀ§ ÆĞÅ¶À» °è¼Ó ³¯¸®´Â À¯Àú°¡ ÀÖ¾î¼­ Ãß°¡ÇÑ´Ù. ·Î±×¸¦ °è¼ÓÇØ¼­ Ãâ·ÂÇÏ´Ù°¡ ¹®Á¦°¡ »ı±ä °Í °°´Ù.
-				// ±×³É Á¾·á½ÃÄÑ¹ö¸°´Ù.
-				// ±×³É Á¾·á½ÃÄÑ¹ö¸°´Ù.
+				// íƒœêµ­ ë¬´ì‘ìœ„ íŒ¨í‚·ì„ ê³„ì† ë‚ ë¦¬ëŠ” ìœ ì €ê°€ ìˆì–´ì„œ ì¶”ê°€í•œë‹¤. ë¡œê·¸ë¥¼ ê³„ì†í•´ì„œ ì¶œë ¥í•˜ë‹¤ê°€ ë¬¸ì œê°€ ìƒê¸´ ê²ƒ ê°™ë‹¤.
+				// ê·¸ëƒ¥ ì¢…ë£Œì‹œì¼œë²„ë¦°ë‹¤.
+				// ê·¸ëƒ¥ ì¢…ë£Œì‹œì¼œë²„ë¦°ë‹¤.
 				LogFieldSecEvent( m_pClientManager, "UNHANDLED_CLIENT_MSG", dwClient, emType, nmg->Size(), "disconnect" );
 				CloseClient( dwClient, net::KICKOUT_ILLEGAL_MSG );
 			}
 		}
 	}
 
-	// ¼­¹ö Hang ¶§¹®¿¡ ÀÓ½Ã·Î ÇÁ·ÎÆÄÀÏ·¯¿¡ Ãß°¡ÇØ¼­ »ç¿ë
+	// ì„œë²„ Hang ë•Œë¬¸ì— ì„ì‹œë¡œ í”„ë¡œíŒŒì¼ëŸ¬ì— ì¶”ê°€í•´ì„œ ì‚¬ìš©
 	if( g_bProfileEx == true ) g_ExProfile.EndNetworkProfile(nmg->nType);
 }
 
 void CFieldServer::MsgJson(DWORD ClientSlot, NET_MSG_GENERIC* pMsg)
 {
     GAEAID GaeaId = GAEAID_NULL;
-    //Å¬¶óÀÌ¾ğÆ®¿¡¼­ º¸³½ ¸Ş½ÃÁö¿¡ ´ëÇØ¼­¸¸ ClientManagerÀÇ GaeaID°¡ À¯È¿ÇÏ´Ù.
+    //í´ë¼ì´ì–¸íŠ¸ì—ì„œ ë³´ë‚¸ ë©”ì‹œì§€ì— ëŒ€í•´ì„œë§Œ ClientManagerì˜ GaeaIDê°€ ìœ íš¨í•˜ë‹¤.
     if (m_pClientManager->IsClientSlot(ClientSlot))
         GaeaId = m_pClientManager->GetGaeaID(ClientSlot);
 
@@ -324,7 +324,7 @@ void CFieldServer::MsgIamAgent(DWORD dwClient, NET_MSG_GENERIC* nmg)
     if (!nmg || nmg->Size() != sizeof(NET_I_AM_AGENT) ||
         dwClient >= (DWORD)m_pClientManager->GetMaxClient() ||
         m_pClientManager->IsClientSlot(dwClient) ||
-        (m_dwAgentSlot != net::INVALID_SLOT && m_dwAgentSlot != dwClient))
+        m_pClientManager->GetSlotAgent() != dwClient)
     {
         LogFieldSecEvent(
             m_pClientManager,
@@ -370,7 +370,7 @@ void CFieldServer::MsgIamAgent(DWORD dwClient, NET_MSG_GENERIC* nmg)
 	m_pGaeaServer->SetAgentSlot(dwClient);
 
 	// TexasHoldem
-	// ÇÊµå¼­¹ö¿¡¼­ ¿¡ÀÌÀüÆ®¼­¹ö·Î È¯Àü ¸®½ºÆ® ¹Ş¾Æ¿Àµµ·Ï ³»ºÎ¸Ş½ÃÁö ¹ß»ı
+	// í•„ë“œì„œë²„ì—ì„œ ì—ì´ì „íŠ¸ì„œë²„ë¡œ í™˜ì „ ë¦¬ìŠ¤íŠ¸ ë°›ì•„ì˜¤ë„ë¡ ë‚´ë¶€ë©”ì‹œì§€ ë°œìƒ
 	GLMSG::NET_TEXAS_HOLD_EM_CHIP_MAP_REQUEST_INNER NetMsg;
 	InsertMsg( DBACTION_CLIENT_ID, &NetMsg );
 
@@ -408,8 +408,8 @@ void CFieldServer::MsgJoinInfoFromClient(DWORD dwClient, NET_MSG_GENERIC* nmg)
 {
 	/*
 		mjeon.AF
-		 Client°¡ ÇØ´ç Field·Î Á¢¼ÓÇÑ ÀÌÈÄ, ÃÖÃÊ·Î º¸³»´Â ÀÎÁõ ¸Ş½ÃÁöÀÌ´Ù.
-		 ±×·¯¹Ç·Î, ÀÌ °÷¿¡¼­ ClientID¿¡ ´ëÇØ GaeaID ¹× ChaNumÀÌ setup µÈ´Ù.
+		 Clientê°€ í•´ë‹¹ Fieldë¡œ ì ‘ì†í•œ ì´í›„, ìµœì´ˆë¡œ ë³´ë‚´ëŠ” ì¸ì¦ ë©”ì‹œì§€ì´ë‹¤.
+		 ê·¸ëŸ¬ë¯€ë¡œ, ì´ ê³³ì—ì„œ ClientIDì— ëŒ€í•´ GaeaID ë° ChaNumì´ setup ëœë‹¤.
 	*/
 	
 	NET_GAME_JOIN_FIELD_IDENTITY_CF* pMsg = (NET_GAME_JOIN_FIELD_IDENTITY_CF*)nmg;
@@ -449,10 +449,10 @@ void CFieldServer::MsgJoinInfoFromClient(DWORD dwClient, NET_MSG_GENERIC* nmg)
 	m_pClientManager->SetUserDbNum(dwClient, pChar->GetUserID());
 	m_pClientManager->SetChaNum(dwClient, pChar->CharDbNum());	//mjeon.AF
 
-	// ±¹°¡ Á¤º¸ ¼¼ÆÃ;
+	// êµ­ê°€ ì •ë³´ ì„¸íŒ…;
 	m_pClientManager->SetCountryInfo( dwClient, pChar->GetCountryInfo() );
 
-	// ÀÔÀå Ã³¸®;
+	// ì…ì¥ ì²˜ë¦¬;
 	MoveSystem::CMoveManagerField::Instance()->OnJoinClient(
 		pChar->CharDbNum(),
 		pMsg->previousMapID,
@@ -465,22 +465,22 @@ void CFieldServer::MsgJoinInfoFromClient(DWORD dwClient, NET_MSG_GENERIC* nmg)
 		GLMSG::NET_INSTANCE_MOVE_MAP _moveMapMessage(pChar->CharDbNum(), pMsg->previousMapID, D3DXVECTOR3(0.0f, 0.0f, 0.0f), -1, pLand->GetGaeaMapID());
 		SendMySelf(0, &_moveMapMessage);
 
-		// ÀÎ´øÀÔÀå ÀÌº¥Æ® ¹ß»ı;
-		// ¸¶Áö¸·À¸·Î ÀÌ°÷¿¡¼­ ÀÔÀå À§Ä¡¿¡ ´ëÇÏ¿© Á¶Á¤ÇÒ ¼ö ÀÖ´Â ±âÈ¸¸¦ Á¦°ø.;
+		// ì¸ë˜ì…ì¥ ì´ë²¤íŠ¸ ë°œìƒ;
+		// ë§ˆì§€ë§‰ìœ¼ë¡œ ì´ê³³ì—ì„œ ì…ì¥ ìœ„ì¹˜ì— ëŒ€í•˜ì—¬ ì¡°ì •í•  ìˆ˜ ìˆëŠ” ê¸°íšŒë¥¼ ì œê³µ.;
 		InstanceSystem::InstanceField* const _pInstance = pLand->GetScriptInstance();
 		if ( _pInstance )
 		{
 			D3DXVECTOR3 _vAdsjustPosition = pChar->GetPosition();
 			if ( _pInstance->EventJoin(pChar->CharDbNum(), pLand, _vAdsjustPosition) )
 			{
-				// ÀÔÀå½Ã À§Ä¡ Á¶Á¤ÀÌ ÀÖ´Ù¸é ÇØ´çÇÏ´Â À§Ä¡·Î ¹Ù²Û´Ù.;
+				// ì…ì¥ì‹œ ìœ„ì¹˜ ì¡°ì •ì´ ìˆë‹¤ë©´ í•´ë‹¹í•˜ëŠ” ìœ„ì¹˜ë¡œ ë°”ê¾¼ë‹¤.;
 				pChar->SetPosition(_vAdsjustPosition);
 			}
 		}
 	}	
 
-	/// ÇöÀç °üÀüÀÚÀÇ °³³äÀÌ Åä³Ê¸ÕÆ®¿¡ ÇÑÁ¤µÇ¾î ÀÖÀ¸¹Ç·Î;
-	/// Åä³Ê¸ÕÆ®°¡ ÄÑÁ® ÀÖÀ» °æ¿ì¿¡¸¸ µ¿ÀÛÇØ¾ß ÇÑ´Ù;
+	/// í˜„ì¬ ê´€ì „ìì˜ ê°œë…ì´ í† ë„ˆë¨¼íŠ¸ì— í•œì •ë˜ì–´ ìˆìœ¼ë¯€ë¡œ;
+	/// í† ë„ˆë¨¼íŠ¸ê°€ ì¼œì ¸ ìˆì„ ê²½ìš°ì—ë§Œ ë™ì‘í•´ì•¼ í•œë‹¤;
 	if ( GLUseFeatures::GetInstance().IsUsingTournament() )
 	{
 		if ( pMsg->typeAuthority == InstanceSystem::EMAUTHORITY_OBSERVER )
@@ -501,15 +501,15 @@ void CFieldServer::MsgJoinInfoFromClient(DWORD dwClient, NET_MSG_GENERIC* nmg)
 		}
 	}
 
-	//Å¬¶óÀÌ¾ğÆ®¿¡ Field ¼­¹ö¿ÍÀÇ Á¢¼Ó ÀÎ½ÄÈÄ Á¢¼Ó Á¾·ù¿¡ µû¸¥ ÀÀ´ä
+	//í´ë¼ì´ì–¸íŠ¸ì— Field ì„œë²„ì™€ì˜ ì ‘ì† ì¸ì‹í›„ ì ‘ì† ì¢…ë¥˜ì— ë”°ë¥¸ ì‘ë‹µ
 	switch ( pMsg->emType )
 	{
 	case EMJOINTYPE_FIRST:
 		{
-			//	Ä³¸¯ÅÍ »ı¼º Á¤º¸ Á¤º¸ Àü¼Û.
+			//	ìºë¦­í„° ìƒì„± ì •ë³´ ì •ë³´ ì „ì†¡.
 			pChar->MsgGameJoin();
 
-            // Ä³¸¯ÅÍ ÃÖÃÊÁ¢¼Ó Æ®¸®°Å
+            // ìºë¦­í„° ìµœì´ˆì ‘ì† íŠ¸ë¦¬ê±°
             triggermanager::GLTriggerManagerFD::GetInstance().Get_Trigger_Connect_To_Field().Do(pChar);
 		}
 		break;
@@ -519,7 +519,7 @@ void CFieldServer::MsgJoinInfoFromClient(DWORD dwClient, NET_MSG_GENERIC* nmg)
 		{			
 			if ( pLand )
 			{
-				//	°ÔÀÌÆ® ÀÌµ¿ È®ÀÎ ¸Ş½ÃÁö.
+				//	ê²Œì´íŠ¸ ì´ë™ í™•ì¸ ë©”ì‹œì§€.
 				GLMSG::SNETREQ_GATEOUT_FB NetMsgGateOutFB;
 				NetMsgGateOutFB.bCullByObjectMap = pLand->IsCullByObjectMap();
 				NetMsgGateOutFB.dwChaNum = pChar->CharDbNum();
@@ -536,7 +536,7 @@ void CFieldServer::MsgJoinInfoFromClient(DWORD dwClient, NET_MSG_GENERIC* nmg)
 	case EMJOINTYPE_REBIRTH:
 		{			
 			if (pLand)
-			{ //	ºÎÈ° È®ÀÎ ¸Ş½ÃÁö.
+			{ //	ë¶€í™œ í™•ì¸ ë©”ì‹œì§€.
 				GLMSG::NET_CHAR_RESURRECT_FAFC NetMsg(
 					pChar->GetCurrentMap(),
 					pChar->GetPosition(),
@@ -559,7 +559,7 @@ void CFieldServer::MsgJoinInfoFromClient(DWORD dwClient, NET_MSG_GENERIC* nmg)
 
             if (pLand)
             {
-                //	°³ÀÌÆ® ÀÌµ¿ È®ÀÎ ¸Ş½ÃÁö.
+                //	ê°œì´íŠ¸ ì´ë™ í™•ì¸ ë©”ì‹œì§€.
                 GLMSG::SNETREQ_GATEOUT_FB NetMsgGateOutFB;
 				NetMsgGateOutFB.bCullByObjectMap = pLand->IsCullByObjectMap();
                 NetMsgGateOutFB.dwChaNum = pChar->CharDbNum();
@@ -568,7 +568,7 @@ void CFieldServer::MsgJoinInfoFromClient(DWORD dwClient, NET_MSG_GENERIC* nmg)
                 NetMsgGateOutFB.vPos = pChar->GetPosition();
                 SendAgent(&NetMsgGateOutFB);
 
-                // ÀÎ´ø ÀÌµ¿ È®ÀÎ ¸Ş½ÃÁö
+                // ì¸ë˜ ì´ë™ í™•ì¸ ë©”ì‹œì§€
                 GLMSG::NET_PVE_ENTRANCE_INSTANT_MAP_ACK_FA NetMsg;
                 NetMsg.dwCharDbNum = pChar->CharDbNum();
                 NetMsg.sInDunID = pLand->GetPVEIndunID();
@@ -598,7 +598,7 @@ void CFieldServer::MsgSndCryptKey(DWORD dwClient)
 }
 
 // Filed->Client
-// ÀÏ¹İÀû Ã¤ÆÃ ¸Ş½ÃÁö Àü¼Û
+// ì¼ë°˜ì  ì±„íŒ… ë©”ì‹œì§€ ì „ì†¡
 void CFieldServer::MsgSndChatNormal(DWORD dwClient, const char* szName, const char* szMsg)
 {
     if (!szMsg)
@@ -615,7 +615,7 @@ void CFieldServer::MsgSndChatNormal(DWORD dwClient, const char* szName, const ch
 	SendClient(dwClient, &nc);
 }
 
-// Agent->Field : Ä³¸¯ÅÍ Á¢¼Ó.
+// Agent->Field : ìºë¦­í„° ì ‘ì†.
 void CFieldServer::MsgGameJoinChar(DWORD dwClient, NET_MSG_GENERIC* nmg)
 {
 	if ( !m_pClientManager->IsAgentSlot( dwClient ) )
@@ -629,7 +629,7 @@ void CFieldServer::MsgGameJoinChar(DWORD dwClient, NET_MSG_GENERIC* nmg)
 	int nRetCode = 0;
 	DWORD dwItemNum = 0;
 
-	//ÀÌ ½ÃÁ¡¿¡ Å¬¶óÀÌ¾ğÆ®¿Í ÇÊµå»çÀÌÀÇ ¼¼¼ÇÀº ¾ÆÁ÷ »ı¼ºµÇÁö ¾Ê¾Ò´Ù.
+	//ì´ ì‹œì ì— í´ë¼ì´ì–¸íŠ¸ì™€ í•„ë“œì‚¬ì´ì˜ ì„¸ì…˜ì€ ì•„ì§ ìƒì„±ë˜ì§€ ì•Šì•˜ë‹¤.
 
 	//AF
 	NET_GAME_JOIN_FIELDSVR* pMsg = (NET_GAME_JOIN_FIELDSVR*)nmg;
@@ -687,7 +687,7 @@ void CFieldServer::MsgFieldReqJoin(DWORD dwClient, NET_MSG_GENERIC* nmg)
 		return;
 	}
 
-	// ¾ÆÀÌÅÛ À¯È¿¼º °Ë»ç
+	// ì•„ì´í…œ ìœ íš¨ì„± ê²€ì‚¬
 	int ValidationResult = Item::GLItemValidation::Instance()->Do( GetServiceProvider(), pCharData );
 	switch ( ValidationResult )
 	{
@@ -715,10 +715,10 @@ void CFieldServer::MsgFieldReqJoin(DWORD dwClient, NET_MSG_GENERIC* nmg)
 		{
 			CTime crtTime	   = CTime::GetCurrentTime();
 			CTime lastOffTime  = sINFO.m_sVietnamSystem.lastOffLineTime;
-			// ¿ÀÇÁ¶óÀÎÇÑ ³¯Â¥°¡ ´Ù¸£¸é ÃÊ±âÈ­ ÇÑ´Ù.
-			bool bInitialize = FALSE; // Å×½ºÆ®·Î ¹«Á¶°Ç ÃÊ±âÈ­ ÇÑ´Ù.
+			// ì˜¤í”„ë¼ì¸í•œ ë‚ ì§œê°€ ë‹¤ë¥´ë©´ ì´ˆê¸°í™” í•œë‹¤.
+			bool bInitialize = FALSE; // í…ŒìŠ¤íŠ¸ë¡œ ë¬´ì¡°ê±´ ì´ˆê¸°í™” í•œë‹¤.
 
-			// ³âµµ, ´Ş, ³¯Â¥°¡ ´Ù¸£¸é ÃÊ±âÈ­ ÇÑ´Ù.
+			// ë…„ë„, ë‹¬, ë‚ ì§œê°€ ë‹¤ë¥´ë©´ ì´ˆê¸°í™” í•œë‹¤.
 			if( lastOffTime.GetYear() != crtTime.GetYear() ||
 				lastOffTime.GetMonth() != crtTime.GetMonth() ||
 				lastOffTime.GetDay() != crtTime.GetDay() )
@@ -737,7 +737,7 @@ void CFieldServer::MsgFieldReqJoin(DWORD dwClient, NET_MSG_GENERIC* nmg)
 	pCharData->m_sChinaTime	 = sINFO.m_sChinaTime;
 #endif
 
-	// ¸ğµç ±¹°¡¿¡¼­ Tracing ±â´ÉÀ» »ç¿ëÇÒ ¼ö ÀÖµµ·Ï º¯°æ
+	// ëª¨ë“  êµ­ê°€ì—ì„œ Tracing ê¸°ëŠ¥ì„ ì‚¬ìš©í•  ìˆ˜ ìˆë„ë¡ ë³€ê²½
 	//if (m_ServiceProvider == SP_OFFICE_TEST || m_ServiceProvider == SP_TAIWAN || m_ServiceProvider == SP_HONGKONG || m_ServiceProvider == SP_THAILAND)
 	//{
 		if( CheckTracingUser( pCharData->m_szUID, pCharData->GetUserID() ) != -1 )
@@ -752,14 +752,14 @@ void CFieldServer::MsgFieldReqJoin(DWORD dwClient, NET_MSG_GENERIC* nmg)
 
 	//
 	//mjeon.AF
-	//  AF/DF ¸Ş½ÃÁöÀÇ °æ¿ì¿¡´Â m_pClientManager·ÎºÎÅÍ À¯È¿ÇÑ Á¤º¸¸¦ È¹µæÇÒ ¼ö ¾ø´Ù.
-	//  ±×·¯¹Ç·Î ¸Ş½ÃÁö¸¦ ÅëÇØ °ü·Ã Á¤º¸µéÀ» Àü´ŞÇÑ´Ù.	
+	//  AF/DF ë©”ì‹œì§€ì˜ ê²½ìš°ì—ëŠ” m_pClientManagerë¡œë¶€í„° ìœ íš¨í•œ ì •ë³´ë¥¼ íšë“í•  ìˆ˜ ì—†ë‹¤.
+	//  ê·¸ëŸ¬ë¯€ë¡œ ë©”ì‹œì§€ë¥¼ í†µí•´ ê´€ë ¨ ì •ë³´ë“¤ì„ ì „ë‹¬í•œë‹¤.	
 	//	
 	DWORD dwGaeaID		= pMsg->m_dwGaeaID;
 	DWORD dwChaNum		= pCharData->m_CharDbNum;	
 
 	//
-	//ÀÌ ½ÃÁ¡¿¡´Â ¾ÆÁ÷ Client <-> FieldServer »çÀÌ¿¡ ¼¼¼ÇÀÌ ¸Î¾îÁöÁö ¾Ê¾Ò´Ù. ±×·¯¹Ç·Î À¯È¿ÇÑ ClientID°¡ Á¸ÀçÇÏÁö ¾Ê´Â´Ù.
+	//ì´ ì‹œì ì—ëŠ” ì•„ì§ Client <-> FieldServer ì‚¬ì´ì— ì„¸ì…˜ì´ ë§ºì–´ì§€ì§€ ì•Šì•˜ë‹¤. ê·¸ëŸ¬ë¯€ë¡œ ìœ íš¨í•œ ClientIDê°€ ì¡´ì¬í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	//
 	GLChar *pGLChar = m_pGaeaServer->CreateCharacter(
         pCharData,
@@ -799,10 +799,10 @@ void CFieldServer::MsgFieldReqJoin(DWORD dwClient, NET_MSG_GENERIC* nmg)
 	GLMSG::SNETPC_ACTSTATE NetMsgInner(sINFO.m_dwActState);
 	pGLChar->MsgActState(&NetMsgInner);
 
-	// ÁÖ/º¸Á¶ ¹«±â ¼³Á¤
+	// ì£¼/ë³´ì¡° ë¬´ê¸° ì„¤ì •
 	pGLChar->m_bUseArmSub = sINFO.m_bUseArmSub;
 
-    // Ãâ¼®ºÎ ÁØºñ ¿©ºÎ.
+    // ì¶œì„ë¶€ ì¤€ë¹„ ì—¬ë¶€.
     if ( pMsg->bChangeField )
     {
         pGLChar->LoadExtraInfo();
@@ -810,11 +810,11 @@ void CFieldServer::MsgFieldReqJoin(DWORD dwClient, NET_MSG_GENERIC* nmg)
         pGLChar->ActivityLoad();
     }
 
-	//½ÃÀÛ½Ã Äù½ºÆ® ½ÃÀÛ	 
+	//ì‹œì‘ì‹œ í€˜ìŠ¤íŠ¸ ì‹œì‘	 
 	pGLChar->QuestStartFromCharJOIN( EMQJ_JOIN );
 	pGLChar->QuestStartFromCharJOIN( EMQJ_ATTENDANCE );
 	
-	// Agent ¿¡ ÄÉ¸¯ÅÍÀÇ Á¢¼Ó ¼º°øÀ» ¾Ë¸².(Agent °¡ Client ¿¡°Ô »õ·Î¿î Field ¼­¹ö¿¡ Á¢¼ÓÇÏ°Ô ¿äÃ».)
+	// Agent ì— ì¼€ë¦­í„°ì˜ ì ‘ì† ì„±ê³µì„ ì•Œë¦¼.(Agent ê°€ Client ì—ê²Œ ìƒˆë¡œìš´ Field ì„œë²„ì— ì ‘ì†í•˜ê²Œ ìš”ì²­.)
 	GLLandMan* pLand(pGLChar->GetLandMan());
 	const MapID& newMapID(pLand == NULL ? sINFO.m_sStartMap : pLand->GetMapID());
 
@@ -832,7 +832,7 @@ void CFieldServer::MsgFieldReqJoin(DWORD dwClient, NET_MSG_GENERIC* nmg)
 		pGLChar->SetCryptKey( pMsg->cKey );
 	}
 
-    // Ä³¸¯ÅÍ ¸®¼ÂÀÌ ÁöÁ¤µÈ °æ¿ì Ä³¸¯ÅÍ ¸®¼Â( ¸Á°¢ È¿°ú )
+    // ìºë¦­í„° ë¦¬ì…‹ì´ ì§€ì •ëœ ê²½ìš° ìºë¦­í„° ë¦¬ì…‹( ë§ê° íš¨ê³¼ )
     if( pMsg->bResetCharacter )
 		m_pGaeaServer->ResetChaSkillNew( pGLChar );
 
@@ -849,18 +849,18 @@ void CFieldServer::MsgFieldReqJoin(DWORD dwClient, NET_MSG_GENERIC* nmg)
 	SendAgent(&MsgJoinFB);
 	m_pGaeaServer->ResetCreatingCharUserID(pCharData->GetUserID());
 
-	// FieldServer.xml ¿¡ FORCE_LOG_ITEM_RANDOM_OPTION Ç×¸ñÀÌ 1ÀÏ °æ¿ì¿¡¸¸ ³²±ä´Ù.
-	// Ä³¸¯ÅÍ¿É¼Ç °Ë»ç, ·£´ı¿É¼ÇÀÌ ³²°ÜÁöÁö ¾Ê¾Ò´Ù¸é ³²±â°í, ¿À¹ö½ºÅİ ¾ÆÀÌÅÛ °Ë»çÇÑ´Ù. <- ¿À¹ö ½ºÅİ °Ë»ç´Â ´Ù¸¥°÷¿¡¼­
-	// FieldServer.xml ¿¡ ·£´ı¿É¼Ç ·Î±× ¹× °Ë»ç ±â´É »ç¿ë¿¡ ´ëÇÑ ¼³Á¤°ªÀÌ Ãß°¡µÇ¾î¾ß ÇÏ°í
-	// GaeaServer »ı¼ºÇÒ ¶§ ÆÄ¶ó¹ÌÅÍ·Î ³Ñ°Ü¾ß ÇÑ´Ù.
-	// ÀÎº¥Åä¸®, ÀåÂøÃ¢, ·£´ı¿É¼Ç Å×ÀÌºí¿¡ °­Á¦·Î »ğÀÔµÈ °ªÀÌ¶ó°í ¼³Á¤ÇÏ´Â Ä®·³ Ãß°¡ - InsertOption
+	// FieldServer.xml ì— FORCE_LOG_ITEM_RANDOM_OPTION í•­ëª©ì´ 1ì¼ ê²½ìš°ì—ë§Œ ë‚¨ê¸´ë‹¤.
+	// ìºë¦­í„°ì˜µì…˜ ê²€ì‚¬, ëœë¤ì˜µì…˜ì´ ë‚¨ê²¨ì§€ì§€ ì•Šì•˜ë‹¤ë©´ ë‚¨ê¸°ê³ , ì˜¤ë²„ìŠ¤í…Ÿ ì•„ì´í…œ ê²€ì‚¬í•œë‹¤. <- ì˜¤ë²„ ìŠ¤í…Ÿ ê²€ì‚¬ëŠ” ë‹¤ë¥¸ê³³ì—ì„œ
+	// FieldServer.xml ì— ëœë¤ì˜µì…˜ ë¡œê·¸ ë° ê²€ì‚¬ ê¸°ëŠ¥ ì‚¬ìš©ì— ëŒ€í•œ ì„¤ì •ê°’ì´ ì¶”ê°€ë˜ì–´ì•¼ í•˜ê³ 
+	// GaeaServer ìƒì„±í•  ë•Œ íŒŒë¼ë¯¸í„°ë¡œ ë„˜ê²¨ì•¼ í•œë‹¤.
+	// ì¸ë²¤í† ë¦¬, ì¥ì°©ì°½, ëœë¤ì˜µì…˜ í…Œì´ë¸”ì— ê°•ì œë¡œ ì‚½ì…ëœ ê°’ì´ë¼ê³  ì„¤ì •í•˜ëŠ” ì¹¼ëŸ¼ ì¶”ê°€ - InsertOption
 	if ( m_pConfig && 1 == m_pConfig->GetForceLogItemRandomOption() )
 	{
 		if ( pMsg->CharacterOption & OPTION_ITEM_RANDOMOPTION_INSERT_DONE ? false : true )
 		{
 			pGLChar->LogRandomOptionAll();
 
-			// Ä³¸¯ÅÍ¿É¼Ç ¾÷µ¥ÀÌÆ®
+			// ìºë¦­í„°ì˜µì…˜ ì—…ë°ì´íŠ¸
 			int Option = pMsg->CharacterOption;
 			Option |= OPTION_ITEM_RANDOMOPTION_INSERT_DONE;
 			AddGameAdoJob( db::DbActionPtr( new db::SetCharacterOption( pGLChar->CharDbNum(), Option ) ) );
@@ -910,19 +910,19 @@ int CFieldServer::ExecuteCommand(char* strCmd)
 	}			
 	else if (SplitVec[0] == "chat")
 	{
-        // ¼­¹ö Ã¤ÆÃ ¸Ş½ÃÁö, global		
+        // ì„œë²„ ì±„íŒ… ë©”ì‹œì§€, global		
 		if (SplitVec.size() > 1)
 			MsgSndChatGlobal(SplitVec[1].c_str());
 	}
 	else if (SplitVec[0] == "profile_on")
 	{
-        // PROFILE »ç¿ë.
+        // PROFILE ì‚¬ìš©.
 		g_bProfile = TRUE;
 		sc::writeLogInfo(std::string("PROFILE ON"));
 	}	
 	else if (SplitVec[0] == "profile_off")
 	{
-        // PROFILE »ç¿ë¾ÈÇÔ.
+        // PROFILE ì‚¬ìš©ì•ˆí•¨.
 		g_bProfile = FALSE;
 		sc::writeLogInfo(std::string("PROFILE OFF"));
 	}
