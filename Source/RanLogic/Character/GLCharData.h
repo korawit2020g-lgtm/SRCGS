@@ -46,14 +46,14 @@ enum EMREACTION
 	REACT_SKILL,
 	REACT_GATHERING,
 
-	REACT_TOGGLE_VEHICLE, // Å»°Í È°¼º/ºñÈ°¼ºÈ­
-	REACT_SWAP_ARMS,	  // ¹«±â ½º¿Ò
+	REACT_TOGGLE_VEHICLE, // íƒˆê²ƒ í™œì„±/ë¹„í™œì„±í™”
+	REACT_SWAP_ARMS,	  // ë¬´ê¸° ìŠ¤ì™‘
 	REACT_SUMMON_NPC,
 
 	REACT_SIZE,
 };
 
-//! ¿¢¼Ç ÇàÀ§ Å¸°Ùµé..( ¿ì¼±¼øÀ§ ¼øÀ¸·Î Á¤·Ä. )
+//! ì—‘ì…˜ í–‰ìœ„ íƒ€ê²Ÿë“¤..( ìš°ì„ ìˆœìœ„ ìˆœìœ¼ë¡œ ì •ë ¬. )
 //
 enum EMACTIONTAR
 {
@@ -73,7 +73,7 @@ enum EMACTIONTAR
 	EMACTAR_SUMMON_ATTACK	= 8,
 	EMACTAR_MATERIAL	= 9, 
 
-	EMACTAR_SUMMON_NPC = 10, // ¼ÒÈ¯¼ö NPC ÀÏ¹Ý NPC¿Í °ÅÀÇ °°Àº ±â´É
+	EMACTAR_SUMMON_NPC = 10, // ì†Œí™˜ìˆ˜ NPC ì¼ë°˜ NPCì™€ ê±°ì˜ ê°™ì€ ê¸°ëŠ¥
 };
 
 namespace COMMENT
@@ -85,20 +85,20 @@ namespace COMMENT
 enum EMCHARDATA
 {
     EMSKILLQUICK_VERSION	= 0x0102,
-    EMSKILLQUICK_SIZE_OLD	= 30,	//	ÀÌÀü »çÀÌÁî
+    EMSKILLQUICK_SIZE_OLD	= 30,	//	ì´ì „ ì‚¬ì´ì¦ˆ
     EMSKILLQUICK_SIZE		= 40,	// EMSKILLQUICK_ROW * EMSKILLQUICK_COL
 	EMSKILLQUICK_ROW		= 4,
 	EMSKILLQUICK_COL		= 10,
     EMACTIONQUICK_SIZE		= 6,
-	EMSKILLQUICKTAB_SLOTSIZE = 10,	// ½ºÅ³ ÅÇÀÇ ½½·Ô °³¼ö;
+	EMSKILLQUICKTAB_SLOTSIZE = 10,	// ìŠ¤í‚¬ íƒ­ì˜ ìŠ¬ë¡¯ ê°œìˆ˜;
 
-    SKILLFACT_SIZE_NORMAL				= 14,
+    SKILLFACT_SIZE_NORMAL				= 40,
 	SKILLFACT_SIZE_ADDITIONAL			= 1,
     SKILLFACT_SIZE_LUNCHBOX		 		= 2, // 1,
 	SKILLFACT_SIZE_EXP_LUNCHBOX			= 1,
     SKILLFACT_SIZE_SYSTEM	 			= 5,
     SKILLFACT_SIZE			 			= SKILLFACT_SIZE_NORMAL + SKILLFACT_SIZE_LUNCHBOX + SKILLFACT_SIZE_EXP_LUNCHBOX + SKILLFACT_SIZE_SYSTEM + SKILLFACT_SIZE_ADDITIONAL,
-	SKILLFACT_SIZE_NORMAL_INC_ADDITIONAL= SKILLFACT_SIZE_NORMAL + SKILLFACT_SIZE_ADDITIONAL + 1,	// ÇÑÄ­ ¶ç¿ì±â¸¦ °¡´ÉÇÏ°Ô ÇÏ±â À§ÇØ 1À» ´õÇÑ´Ù;
+	SKILLFACT_SIZE_NORMAL_INC_ADDITIONAL= SKILLFACT_SIZE_NORMAL + SKILLFACT_SIZE_ADDITIONAL + 1,	// í•œì¹¸ ë„ìš°ê¸°ë¥¼ ê°€ëŠ¥í•˜ê²Œ í•˜ê¸° ìœ„í•´ 1ì„ ë”í•œë‹¤;
 
     SKILLFACT_INDEX_NORMAL_START				= 0,
     SKILLFACT_INDEX_NORMAL_END					= SKILLFACT_SIZE_NORMAL,
@@ -115,7 +115,7 @@ enum EMCHARDATA
     SKILLFACT_INDEX_CTF_NORMAL_REWARD1  = SKILLFACT_INDEX_SYSTEM_START + 1,
     SKILLFACT_INDEX_CTF_NORMAL_REWARD2  = SKILLFACT_INDEX_SYSTEM_START + 2,
 
-    CROW_SKILLFACT_SIZE            = SKILLFACT_SIZE_NORMAL,
+    CROW_SKILLFACT_SIZE            = 14,
     CROW_SKILLFACT_INDEX_START     = 0,
     CROW_SKILLFACT_INDEX_END       = CROW_SKILLFACT_SIZE,	
 
@@ -160,10 +160,10 @@ enum EMSKILLFACT_TYPE
 
 enum EMGM_EVENT_TYPE
 {
-    EMGM_EVENT_NONE		= 0x00,	//	¾øÀ½.
-    EMGM_EVENT_SPEED	= 0x01,	//	ÀÌµ¿¼Óµµ.
-    EMGM_EVENT_ASPEED	= 0x02,	//	°ø°Ý¼Óµµ.
-    EMGM_EVENT_ATTACK	= 0x04,	//	°ø°Ý·Â.
+    EMGM_EVENT_NONE		= 0x00,	//	ì—†ìŒ.
+    EMGM_EVENT_SPEED	= 0x01,	//	ì´ë™ì†ë„.
+    EMGM_EVENT_ASPEED	= 0x02,	//	ê³µê²©ì†ë„.
+    EMGM_EVENT_ATTACK	= 0x04,	//	ê³µê²©ë ¥.
 };
 
 enum EMVEHICLE_WHETHER
@@ -173,16 +173,16 @@ enum EMVEHICLE_WHETHER
     EMVEHICLE_PASSENGER			= 2,
 };
 
-// Çàµ¿ ¾×¼Ç Á¦¾à
+// í–‰ë™ ì•¡ì…˜ ì œì•½
 enum EMACTION_LIMIT
 {
     EMACTION_LIMIT_NONE	   = 0x0000,
-    EMACTION_LIMIT_ITEM	   = 0x0001,	//	¹°¾à, Ä«µå »ç¿ë±ÝÁö
-    EMACTION_LIMIT_DRUG	   = 0x0002,	//	¹°¾à »ç¿ë ±ÝÁö
-    EMACTION_LIMIT_SKILL   = 0x0004,	//	½ºÅ³ »ç¿ë ±ÝÁö
-    EMACTION_LIMIT_PET	   = 0x0008,	//	ÆêÄ«µå »ç¿ë ±ÝÁö
-    EMACTION_LIMIT_DRUG_HP = 0x0010,	//	Ã¼·Â È¸º¹¾à ±ÝÁö
-    EMACTION_LIMIT_CARD    = 0x0020,	//	Ä«µå »ç¿ë ±ÝÁö
+    EMACTION_LIMIT_ITEM	   = 0x0001,	//	ë¬¼ì•½, ì¹´ë“œ ì‚¬ìš©ê¸ˆì§€
+    EMACTION_LIMIT_DRUG	   = 0x0002,	//	ë¬¼ì•½ ì‚¬ìš© ê¸ˆì§€
+    EMACTION_LIMIT_SKILL   = 0x0004,	//	ìŠ¤í‚¬ ì‚¬ìš© ê¸ˆì§€
+    EMACTION_LIMIT_PET	   = 0x0008,	//	íŽ«ì¹´ë“œ ì‚¬ìš© ê¸ˆì§€
+    EMACTION_LIMIT_DRUG_HP = 0x0010,	//	ì²´ë ¥ íšŒë³µì•½ ê¸ˆì§€
+    EMACTION_LIMIT_CARD    = 0x0020,	//	ì¹´ë“œ ì‚¬ìš© ê¸ˆì§€
 };
 
 enum EMACTION_SLOT
@@ -218,7 +218,7 @@ struct SPKCOMBO_COUNT
 };
 
 //
-// PVPÄ«¿îÅÍ°ªÀÇ °¡Ä¡ ºñÀ² Ã¥Á¤ (°¢ 2°¡ÁöÀÇ °ªµéÀ» ºñ±³ÇÒ °æ¿ì¿¡ ÇÊ¿äÇÏ´Ù.)
+// PVPì¹´ìš´í„°ê°’ì˜ ê°€ì¹˜ ë¹„ìœ¨ ì±…ì • (ê° 2ê°€ì§€ì˜ ê°’ë“¤ì„ ë¹„êµí•  ê²½ìš°ì— í•„ìš”í•˜ë‹¤.)
 //
 #define PVP_POINT_RATIO_HEAL_DAMAGE		10		//1 Heal = 10 Damage
 #define PVP_POINT_RATIO_REBIRTH_KILL	2		//1 Rebirth = 2 Kill
@@ -226,7 +226,7 @@ struct SPKCOMBO_COUNT
 //
 //mjeon.CaptureTheField
 //
-//  CTF Áß¿¡ Kill & Death Ä«¿îÅÍ¸¦ °ü¸® -> ÀÌ ±¸Á¶Ã¼¸¦ ¸Þ½ÃÁö¿¡ ½Ç¾î¼­ Å¬¶óÀÌ¾ðÆ®¿¡°Ô CTF °á°ú¸¦ º¸¿©ÁØ´Ù.
+//  CTF ì¤‘ì— Kill & Death ì¹´ìš´í„°ë¥¼ ê´€ë¦¬ -> ì´ êµ¬ì¡°ì²´ë¥¼ ë©”ì‹œì§€ì— ì‹¤ì–´ì„œ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ CTF ê²°ê³¼ë¥¼ ë³´ì—¬ì¤€ë‹¤.
 //
 struct PVP_PERFORMANCE
 {
@@ -235,13 +235,13 @@ struct PVP_PERFORMANCE
 	UINT		nRebirthTo;		//(4 bytes)	
 	UINT		nDamageTo;		//(4 bytes)
 	UINT		nHealTo;		//(4 bytes)
-	UINT		nContributionPoint;	//(4 bytes)	//ÀÌ¹ø CTF¿¡¼­ ¸î Á¡ÀÇ ±â¿©µµ¸¦ È¹µæÇß´Â°¡?
+	UINT		nContributionPoint;	//(4 bytes)	//ì´ë²ˆ CTFì—ì„œ ëª‡ ì ì˜ ê¸°ì—¬ë„ë¥¼ íšë“í–ˆëŠ”ê°€?
 
 public:
 	//
-	// 8-bytes¸¦ »ç¿ëÇÒ °æ¿ì
+	// 8-bytesë¥¼ ì‚¬ìš©í•  ê²½ìš°
 	//
-	//UINT		nPadding;		//(4 bytes)		//nnDamageTo¿Í nnHealTo·ÎÀÇ access¸¦ ºü¸£°Ô ÇÏ±âÀ§ÇØ compiler¿¡ ÀÇÇØ 8-bytes Á¤·ÄÀÌ ÀÌ·ç¾îÁø´Ù.
+	//UINT		nPadding;		//(4 bytes)		//nnDamageToì™€ nnHealToë¡œì˜ accessë¥¼ ë¹ ë¥´ê²Œ í•˜ê¸°ìœ„í•´ compilerì— ì˜í•´ 8-bytes ì •ë ¬ì´ ì´ë£¨ì–´ì§„ë‹¤.
 	//UINT64	nnDamageTo;		//(8 bytes)
 	//UINT64	nnHealTo;		//(8 bytes)	
 	
@@ -350,27 +350,27 @@ public:
 
 
 		//
-		// 4.Èú·¯¿¡°Ô ¿ì¼±±ÇÀ» ÁÖÀÚ
+		// 4.ížëŸ¬ì—ê²Œ ìš°ì„ ê¶Œì„ ì£¼ìž
 		//
 		if (nHealTo != rhs.nHealTo)
 			return (nHealTo > rhs.nHealTo);
 
 
 		//
-		// 5.Èú·®¸¶Àú µ¿ÀÏÇÏ´Ù¸é, ºÎÈ° È½¼ö°¡ ¸¹Àº ÂÊ¿¡ ¿ì¼±±Ç
+		// 5.ížëŸ‰ë§ˆì € ë™ì¼í•˜ë‹¤ë©´, ë¶€í™œ íšŸìˆ˜ê°€ ë§Žì€ ìª½ì— ìš°ì„ ê¶Œ
 		//
 		if (nRebirthTo != rhs.nRebirthTo)
 			return (nRebirthTo > rhs.nRebirthTo);
 
 		//
-		// 6.Death°¡ ÀûÀºÂÊ¿¡ ¿ì¼±±Ç
+		// 6.Deathê°€ ì ì€ìª½ì— ìš°ì„ ê¶Œ
 		//
 		if (nDeath != rhs.nDeath)
-			return (nDeath < rhs.nDeath);	//Death´Â ÀûÀºÂÊÀÌ À¯¸®
+			return (nDeath < rhs.nDeath);	//DeathëŠ” ì ì€ìª½ì´ ìœ ë¦¬
 
 		
 		//
-		// 7.ÀÌÁ¦ ´õ ÀÌ»ó ºñ±³ÇÒ Ä«¿îÅÍµµ ¾ø´Ù. 
+		// 7.ì´ì œ ë” ì´ìƒ ë¹„êµí•  ì¹´ìš´í„°ë„ ì—†ë‹¤. 
 		//
 		//GASSERT(!"PVP_PERFORMANCE: (WARNING) There's no more counter to compare!!");
 		return false;
@@ -389,13 +389,13 @@ public:
 	}
 
 	/*
-	* 1È¸ ÃÖ´ë È¹µæ°¡´É ¼ö : 50
-	* ½Â¸®ÀÚ : +30
-	* ÆÐ¹èÀÚ : +10
-	* ÇÇÇØ·® 100,000 ´ç (±â¿©µµ+1)
-	* Ä¡À¯·® (±â¿¹ºÎ ½ºÅ³ Á¤ÀÇ ÈÄ)		-> ÀÏ´Ü 1000´ç 1Á¡À¸·Î
-	* »ç»ì ¼ö 2 ¸¶´Ù (±â¿©µµ+1)
-	* ºÎÈ° ¼º°ø ¼ö 1¸¶´Ù (±â¿©µµ+1)
+	* 1íšŒ ìµœëŒ€ íšë“ê°€ëŠ¥ ìˆ˜ : 50
+	* ìŠ¹ë¦¬ìž : +30
+	* íŒ¨ë°°ìž : +10
+	* í”¼í•´ëŸ‰ 100,000 ë‹¹ (ê¸°ì—¬ë„+1)
+	* ì¹˜ìœ ëŸ‰ (ê¸°ì˜ˆë¶€ ìŠ¤í‚¬ ì •ì˜ í›„)		-> ì¼ë‹¨ 1000ë‹¹ 1ì ìœ¼ë¡œ
+	* ì‚¬ì‚´ ìˆ˜ 2 ë§ˆë‹¤ (ê¸°ì—¬ë„+1)
+	* ë¶€í™œ ì„±ê³µ ìˆ˜ 1ë§ˆë‹¤ (ê¸°ì—¬ë„+1)
 	*/
 
 	/*
@@ -437,7 +437,7 @@ private:
 struct CTF_STATISTICS_4_ONEPLAYER
 {
 	//
-	//Note: PVP_PERFORMANCE³»¿¡¼­ __int64¸¦ »ç¿ëÇÒ °æ¿ì¿¡´Â, ÀÌ¿¡ ´ëÇÑ access¸¦ ºü¸£°Ô ÇÏ±âÀ§ÇØ compiler¿¡ ÀÇÇØ 8-bytes Á¤·ÄÀÌ ÀÌ·ç¾îÁø´Ù.
+	//Note: PVP_PERFORMANCEë‚´ì—ì„œ __int64ë¥¼ ì‚¬ìš©í•  ê²½ìš°ì—ëŠ”, ì´ì— ëŒ€í•œ accessë¥¼ ë¹ ë¥´ê²Œ í•˜ê¸°ìœ„í•´ compilerì— ì˜í•´ 8-bytes ì •ë ¬ì´ ì´ë£¨ì–´ì§„ë‹¤.
 	//
 
 	PVP_PERFORMANCE	pvpperf;				//(24 bytes)
@@ -447,12 +447,12 @@ struct CTF_STATISTICS_4_ONEPLAYER
 	WORD			wSchool;				//(2 bytes)
 	//UINT			nContributionPoint;		//(4 bytes)
 
-	char			szName[CHAR_SZNAME];	//(36 bytes)	3 bytes padding Æ÷ÇÔ
+	char			szName[CHAR_SZNAME];	//(36 bytes)	3 bytes padding í¬í•¨
 	char			szClubName[CHAR_SZNAME];
 	DWORD			m_dwMarkVER;
-											//Note: __int64°¡ »ç¿ëµÉ °æ¿ì¿¡´Â 7 bytes padding
+											//Note: __int64ê°€ ì‚¬ìš©ë  ê²½ìš°ì—ëŠ” 7 bytes padding
 
-											//Total: 64 bytes (__int64°¡ »ç¿ëµÉ °æ¿ì¿¡´Â 80 bytes)
+											//Total: 64 bytes (__int64ê°€ ì‚¬ìš©ë  ê²½ìš°ì—ëŠ” 80 bytes)
 
 	CTF_STATISTICS_4_ONEPLAYER()
 		:wClass(0)
@@ -482,12 +482,12 @@ const int MAX_CP = 8000;
 
 struct SDURATION_DAMAGE
 {
-    float m_fTickTime;	//	ÇÑÆ½½Ã°£
-    float m_fDamage;	//	µ¥¹ÌÁö
-    float m_fTime;		//	³²Àº ½Ã°£
+    float m_fTickTime;	//	í•œí‹±ì‹œê°„
+    float m_fDamage;	//	ë°ë¯¸ì§€
+    float m_fTime;		//	ë‚¨ì€ ì‹œê°„
 
-    STARGETID m_sID;	//	½ºÅ³ °É¾îÁØ »ç¶÷
-	SNATIVEID m_sSkillID;	// ½ºÅ³ ID
+    STARGETID m_sID;	//	ìŠ¤í‚¬ ê±¸ì–´ì¤€ ì‚¬ëžŒ
+	SNATIVEID m_sSkillID;	// ìŠ¤í‚¬ ID
 
     //MSGPACK_DEFINE(m_fTickTime, m_fDamage, m_fTime, m_sID);
 
@@ -521,7 +521,7 @@ struct SDURATION_DAMAGE
         m_fDamage = 0.0f;
         m_sID.RESET();
 		m_sSkillID.Reset();
-        //		m_fTime = 0.0f;	// ¾ê´Â Reset ¾ÈÇÔ
+        //		m_fTime = 0.0f;	// ì–˜ëŠ” Reset ì•ˆí•¨
     }
 };
 
@@ -596,28 +596,28 @@ struct DAMAGE_SPEC
 		FLAG_ILLUSION					= 0X00000002,
 	}; //enum
 
-    float		m_fPsyDamageReduce;						// ¹°¸® µ¥¹ÌÁö Èí¼öÀ²
-    float		m_fPsyDamageReduceEFFRate;			// ¹°¸® µ¥¹ÌÁö Èí¼öÀ² ºñÀ². by luxes.
-	float		m_fPsyDamageReflection;					// ¹°¸® µ¥¹ÌÁö ¹Ý»çÀ²
-	float		m_fPsyDamageReflectionEffRate;			// ¹°¸® µ¥¹ÌÁö ¹Ý»çÀ² ºñÀ². by luxes.
-	float		m_fPsyDamageReflectionRate;			// ¹°¸® µ¥¹ÌÁö ¹Ý»çÈ®·ü
-	float		m_fPsyDamageReflectionRateEffRate;	// ¹°¸® µ¥¹ÌÁö ¹Ý»çÈ®·ü ºñÀ². by luxes.
+    float		m_fPsyDamageReduce;						// ë¬¼ë¦¬ ë°ë¯¸ì§€ í¡ìˆ˜ìœ¨
+    float		m_fPsyDamageReduceEFFRate;			// ë¬¼ë¦¬ ë°ë¯¸ì§€ í¡ìˆ˜ìœ¨ ë¹„ìœ¨. by luxes.
+	float		m_fPsyDamageReflection;					// ë¬¼ë¦¬ ë°ë¯¸ì§€ ë°˜ì‚¬ìœ¨
+	float		m_fPsyDamageReflectionEffRate;			// ë¬¼ë¦¬ ë°ë¯¸ì§€ ë°˜ì‚¬ìœ¨ ë¹„ìœ¨. by luxes.
+	float		m_fPsyDamageReflectionRate;			// ë¬¼ë¦¬ ë°ë¯¸ì§€ ë°˜ì‚¬í™•ë¥ 
+	float		m_fPsyDamageReflectionRateEffRate;	// ë¬¼ë¦¬ ë°ë¯¸ì§€ ë°˜ì‚¬í™•ë¥  ë¹„ìœ¨. by luxes.
 
-    float		m_fMagicDamageReduce;						// ¸¶¹ý µ¥¹ÌÁö Èí¼öÀ²
-    float		m_fMagicDamageReduceEffRate;				// ¸¶¹ý µ¥¹ÌÁö Èí¼öÀ² ºñÀ². by luxes.    
-    float		m_fMagicDamageReflection;					// ¸¶¹ý µ¥¹ÌÁö ¹Ý»çÀ²
-    float		m_fMagicDamageReflectionEffRate;			// ¸¶¹ý µ¥¹ÌÁö ¹Ý»çÀ² ºñÀ². by luxes.
-    float		m_fMagicDamageReflectionRate;				// ¸¶¹ý µ¥¹ÌÁö ¹Ý»çÈ®·ü
-    float		m_fMagicDamageReflectionRateEffRate;	// ¸¶¹ý µ¥¹ÌÁö ¹Ý»çÈ®·ü ºñÀ². by luxes.
-    float		m_fDamageCurse;				// ÀúÁÖ µ¥¹ÌÁö ¹Ý»çÀ²
-    float		m_fDamageCurseEffRate;	// ÀúÁÖ µ¥¹ÌÁö ¹Ý»çÀ² ºñÀ². by luxes.
+    float		m_fMagicDamageReduce;						// ë§ˆë²• ë°ë¯¸ì§€ í¡ìˆ˜ìœ¨
+    float		m_fMagicDamageReduceEffRate;				// ë§ˆë²• ë°ë¯¸ì§€ í¡ìˆ˜ìœ¨ ë¹„ìœ¨. by luxes.    
+    float		m_fMagicDamageReflection;					// ë§ˆë²• ë°ë¯¸ì§€ ë°˜ì‚¬ìœ¨
+    float		m_fMagicDamageReflectionEffRate;			// ë§ˆë²• ë°ë¯¸ì§€ ë°˜ì‚¬ìœ¨ ë¹„ìœ¨. by luxes.
+    float		m_fMagicDamageReflectionRate;				// ë§ˆë²• ë°ë¯¸ì§€ ë°˜ì‚¬í™•ë¥ 
+    float		m_fMagicDamageReflectionRateEffRate;	// ë§ˆë²• ë°ë¯¸ì§€ ë°˜ì‚¬í™•ë¥  ë¹„ìœ¨. by luxes.
+    float		m_fDamageCurse;				// ì €ì£¼ ë°ë¯¸ì§€ ë°˜ì‚¬ìœ¨
+    float		m_fDamageCurseEffRate;	// ì €ì£¼ ë°ë¯¸ì§€ ë°˜ì‚¬ìœ¨ ë¹„ìœ¨. by luxes.
 	float		m_fIllusionJumpBound;
 	float		m_fIllusionLastTime;
 	WORD		m_wIllusionRemain;
-	STARGETID	m_sCurseTargetID;		// ÀúÁÖ¸¦ °Ç Å¸ÄÏ ( ½ºÅ³ »ç¿ëÀÚ ) 
-    DWORD		m_dwFlags;					// µ¥¹ÌÁö ¹«½Ã È°¼ºÈ­ ¿©ºÎ
-	DWORD		m_emImmuneApplyType;	// ¸é¿ª Àû¿ë Å¸ÀÔ;
-	DWORD		m_emImmuneActionType;	// ¸é¿ª Çàµ¿ Å¸ÀÔ;	
+	STARGETID	m_sCurseTargetID;		// ì €ì£¼ë¥¼ ê±´ íƒ€ì¼“ ( ìŠ¤í‚¬ ì‚¬ìš©ìž ) 
+    DWORD		m_dwFlags;					// ë°ë¯¸ì§€ ë¬´ì‹œ í™œì„±í™” ì—¬ë¶€
+	DWORD		m_emImmuneApplyType;	// ë©´ì—­ ì ìš© íƒ€ìž…;
+	DWORD		m_emImmuneActionType;	// ë©´ì—­ í–‰ë™ íƒ€ìž…;	
 
     DAMAGE_SPEC()				 { AllReset(); }	
 
@@ -719,8 +719,8 @@ struct SIGNORED_DAMAGE
 		return (this->nIgnoreCount > 0) || (this->nIgnoreDamage > 0);
 	}
 
-	int nIgnoreCount; // Èí¼ö È½¼ö; // ÁöÁ¤µÈ È½¼ö ¸¸Å­ µ¥¹ÌÁö ¹«½Ã;
-	int nIgnoreDamage; // Èí¼ö·®; // ÁöÁ¤µÈ ¾ç¸¸Å­ µ¥¹ÌÁö ¹«½Ã;
+	int nIgnoreCount; // í¡ìˆ˜ íšŸìˆ˜; // ì§€ì •ëœ íšŸìˆ˜ ë§Œí¼ ë°ë¯¸ì§€ ë¬´ì‹œ;
+	int nIgnoreDamage; // í¡ìˆ˜ëŸ‰; // ì§€ì •ëœ ì–‘ë§Œí¼ ë°ë¯¸ì§€ ë¬´ì‹œ;
 
 	SIGNORED_DAMAGE(void)
 		: nIgnoreCount(0)
@@ -770,7 +770,7 @@ struct SINVISIBLE
 	SINVISIBLE(void)
 	{
 	}
-	const bool SET(const SKILL::SSPEC& sSPEC) // Àº½Å;
+	const bool SET(const SKILL::SSPEC& sSPEC) // ì€ì‹ ;
 	{
 		const DWORD dwLevel = DWORD(sSPEC.fVAR1);
 		this->dwLevelINVISIBLE = dwLevel;
@@ -787,14 +787,14 @@ struct SRECVISIBLE
 	DWORD dwLevelRECVISIBLE;
 	float fRadiusRECVISIBLE;
 
-	BOOL bFLAG; // ÀÚµ¿ Àº½Å °¨Áö¿¡¼­ »ç¿ë;
-	float fLatestCheckTime; // ÀÚµ¿ Àº½Å °¨Áö¿¡¼­ »ç¿ë;
+	BOOL bFLAG; // ìžë™ ì€ì‹  ê°ì§€ì—ì„œ ì‚¬ìš©;
+	float fLatestCheckTime; // ìžë™ ì€ì‹  ê°ì§€ì—ì„œ ì‚¬ìš©;
 
 	SRECVISIBLE(void) : 	
 	bFLAG(FALSE), fLatestCheckTime(0.0f), dwLevelRECVISIBLE(0), fRadiusRECVISIBLE(0.0f)
 	{
 	}	
-	void SET(const SKILL::SSPEC& sSPEC) // Àº½Å °¨Áö;
+	void SET(const SKILL::SSPEC& sSPEC) // ì€ì‹  ê°ì§€;
 	{
 		dwLevelRECVISIBLE = DWORD(sSPEC.fVAR1);
 		fRadiusRECVISIBLE= sSPEC.fVAR2;
@@ -810,8 +810,8 @@ struct SSTIGMA
 {	
 	struct SSTIGMA_PACK
 	{		
-		STARGETID sUserID;		// ³«ÀÎ È¿°ú »ç¿ëÀÚ ID
-		STARGETID sTakerID;	// ³«ÀÎ È¿°ú ÇÇ°ÝÀÚ ID
+		STARGETID sUserID;		// ë‚™ì¸ íš¨ê³¼ ì‚¬ìš©ìž ID
+		STARGETID sTakerID;	// ë‚™ì¸ íš¨ê³¼ í”¼ê²©ìž ID
 		SNATIVEID sSkillID;		
 		DWORD dwFLAG;
 		float fRate;
@@ -864,14 +864,14 @@ struct SRELEASE_ENDURE
 	}
 };
 
-struct SDOMINATE	// Áö¹è È¿°ú;
+struct SDOMINATE	// ì§€ë°° íš¨ê³¼;
 {	
-	STARGETID sControlTargetID;	 // Áö¹è ´ë»ó ID;
-	EMSPEC_DOMINATE_TYPE	emController;		// Á¦¾î±Ç º¸À¯ÀÚ;
-	BOOL		bDominate;		// Áö¹è ¿©ºÎ ÇÃ·¡±×; // ½ÃÀüÀÚ ÇÃ·¡±×;
+	STARGETID sControlTargetID;	 // ì§€ë°° ëŒ€ìƒ ID;
+	EMSPEC_DOMINATE_TYPE	emController;		// ì œì–´ê¶Œ ë³´ìœ ìž;
+	BOOL		bDominate;		// ì§€ë°° ì—¬ë¶€ í”Œëž˜ê·¸; // ì‹œì „ìž í”Œëž˜ê·¸;
 	DWORD	dwTimer;
 
-	float	fRadiusMoveable;		// ·£´ý ÀÌµ¿ / È¿°ú ÇØÁ¦ ¹üÀ§;	 VAR2
+	float	fRadiusMoveable;		// ëžœë¤ ì´ë™ / íš¨ê³¼ í•´ì œ ë²”ìœ„;	 VAR2
 	bool	bDomination;
 
 	SDOMINATE(void) :
@@ -896,9 +896,9 @@ struct SDOMINATE	// Áö¹è È¿°ú;
 
 struct SDOMINATOR
 {
-	STARGETID sControlTargetID;	 // Áö¹èÇÏ´Â ´ë»óÀÇ ID;
-	BOOL bDominate;		// Áö¹è ¿©ºÎ ÇÃ·¡±×; // ½ÃÀüÀÚ ÇÃ·¡±×;
-	DWORD dwTimer;		// ·£´ý ÀÌµ¿ Å¸ÀÌ¸Ó;
+	STARGETID sControlTargetID;	 // ì§€ë°°í•˜ëŠ” ëŒ€ìƒì˜ ID;
+	BOOL bDominate;		// ì§€ë°° ì—¬ë¶€ í”Œëž˜ê·¸; // ì‹œì „ìž í”Œëž˜ê·¸;
+	DWORD dwTimer;		// ëžœë¤ ì´ë™ íƒ€ì´ë¨¸;
 
 	SDOMINATOR(void) :	
 	bDominate(false),
@@ -911,10 +911,10 @@ struct SDOMINATOR
 	}
 };
 
-struct STAUNT  //µµ¹ß È¿°ú
+struct STAUNT  //ë„ë°œ íš¨ê³¼
 {
-    STARGETID sTauntTargetID;  //°­Á¦°ø°ÝÇØ¾ßÇÏ´Â Å¸°ÙÀÇ ID (µµ¹ß´ë»ó);
-    float fTauntDistance;  //µµ¹ßÀÌ ÇØÁ¦ °Å¸® (ÀÏÁ¤°Å¸®¸¦ ¹þ¾î³ª¸é µµ¹ß ÇØÁ¦)
+    STARGETID sTauntTargetID;  //ê°•ì œê³µê²©í•´ì•¼í•˜ëŠ” íƒ€ê²Ÿì˜ ID (ë„ë°œëŒ€ìƒ);
+    float fTauntDistance;  //ë„ë°œì´ í•´ì œ ê±°ë¦¬ (ì¼ì •ê±°ë¦¬ë¥¼ ë²—ì–´ë‚˜ë©´ ë„ë°œ í•´ì œ)
     
     STAUNT() :
         fTauntDistance(0)
@@ -928,14 +928,14 @@ struct STAUNT  //µµ¹ß È¿°ú
     }
 };
 
-struct SHALLUCINATE	// È¯µ¶ È¿°ú;
+struct SHALLUCINATE	// í™˜ë… íš¨ê³¼;
 {	
-	EMANI_SUBTYPE	emAni_SubType;	// °­Á¦ ÀÌ¸ðÆ¼ÄÜ ¼­ºê Å¸ÀÔ; VAR2
-	DWORD dwTransformID; // º¯½Å ID; VAR1	
+	EMANI_SUBTYPE	emAni_SubType;	// ê°•ì œ ì´ëª¨í‹°ì½˜ ì„œë¸Œ íƒ€ìž…; VAR2
+	DWORD dwTransformID; // ë³€ì‹  ID; VAR1	
 	
-	bool bTransform; // º¯½Å;
-	bool bEmoticon; // °­Á¦ ÀÌ¸ðÆ¼ÄÜ;
-	bool bNonTargetable; // Å¸°ÙÆÃ ºÒ°¡;	
+	bool bTransform; // ë³€ì‹ ;
+	bool bEmoticon; // ê°•ì œ ì´ëª¨í‹°ì½˜;
+	bool bNonTargetable; // íƒ€ê²ŸíŒ… ë¶ˆê°€;	
 
 	SHALLUCINATE(void) :
 	bTransform(false),
@@ -958,7 +958,7 @@ struct SHALLUCINATE	// È¯µ¶ È¿°ú;
 	}
 };
 
-struct SINCREASEEFF // °­È­ È¿°ú;
+struct SINCREASEEFF // ê°•í™” íš¨ê³¼;
 {
 	DWORD dwApplyFlag; // dwFLAG;
 	int nIncreaseCrushingBlowRate[SKILL::EMAPPLY_NSIZE]; // VAR1;
@@ -1141,18 +1141,18 @@ public:
 	
 private:
 	struct Element
-	{ // (ºÎ¾ç½Ã°£x2 <= ÃÑ½Ã°£);
+	{ // (ë¶€ì–‘ì‹œê°„x2 <= ì´ì‹œê°„);
 		const float update(const float _fTimeElapsed);
 		Element(const float _fTimeLife, const float _fTimeLevitate, const float _fHeightMax);
 		Element(const Element& _rhs);
 
 		float fTimeElapsed;
-		const float fUTimeLife;			// ÃÑ ½Ã°£ ¿ª¼ö;
-		const float fLevitateT;			// ºÎ¾ç ½Ã°£ t;
-		const float fSlopeRiseFall;		// ¶°¿À¸£´Â/³»·Á¾É´Â ½Ã°£;
-		const float fSlopeLevitate;		// ºÎ¾ç ½Ã°£;
-		const float fInterceptY;			// ºÎ¾ç ½Ã°£ °ø½Ä¿¡¼­ »ç¿ëÇÒ y-ÀýÆí °ª;
-		const float fHeightMax;			// °øÁß ºÎ¾ç ³ôÀÌ ÃÖ´ëÄ¡;
+		const float fUTimeLife;			// ì´ ì‹œê°„ ì—­ìˆ˜;
+		const float fLevitateT;			// ë¶€ì–‘ ì‹œê°„ t;
+		const float fSlopeRiseFall;		// ë– ì˜¤ë¥´ëŠ”/ë‚´ë ¤ì•‰ëŠ” ì‹œê°„;
+		const float fSlopeLevitate;		// ë¶€ì–‘ ì‹œê°„;
+		const float fInterceptY;			// ë¶€ì–‘ ì‹œê°„ ê³µì‹ì—ì„œ ì‚¬ìš©í•  y-ì ˆíŽ¸ ê°’;
+		const float fHeightMax;			// ê³µì¤‘ ë¶€ì–‘ ë†’ì´ ìµœëŒ€ì¹˜;
 	};
 
 	typedef std::list<Element> ElementList;
@@ -1192,7 +1192,7 @@ public:
 
 struct SVEHICLE
 {
-	EMVEHICLE_WHETHER	emVehicle;		//! Å»°Í È°¼ºÈ­ ¿©ºÎ
+	EMVEHICLE_WHETHER	emVehicle;		//! íƒˆê²ƒ í™œì„±í™” ì—¬ë¶€
 	float	fVehicleSpeedRate;
 	float	fVehicleSpeedVol;
 
@@ -1207,32 +1207,32 @@ struct SVEHICLE
 };
 
 enum EMACTION_RATE{
-	EMACTION_RATE_HP_RECOVER,	//	HP È¸º¹À².
-	EMACTION_RATE_MP_RECOVER,	// MP È¸º¹À².
-	EMACTION_RATE_SP_RECOVER,	// SP È¸º¹À².
+	EMACTION_RATE_HP_RECOVER,	//	HP íšŒë³µìœ¨.
+	EMACTION_RATE_MP_RECOVER,	// MP íšŒë³µìœ¨.
+	EMACTION_RATE_SP_RECOVER,	// SP íšŒë³µìœ¨.
 
-	EMACTION_RATE_HP_INCREASE, // HP Áõ°¡À²; // m_fIncHP
-	EMACTION_RATE_MP_INCREASE, // MP Áõ°¡À²; // m_fIncMP
-	EMACTION_RATE_SP_INCREASE, // SP Áõ°¡À²; // m_fIncSP
-	EMACTION_RATE_CP_INCREASE, // CP Áõ°¡À²; // m_fIncHP
+	EMACTION_RATE_HP_INCREASE, // HP ì¦ê°€ìœ¨; // m_fIncHP
+	EMACTION_RATE_MP_INCREASE, // MP ì¦ê°€ìœ¨; // m_fIncMP
+	EMACTION_RATE_SP_INCREASE, // SP ì¦ê°€ìœ¨; // m_fIncSP
+	EMACTION_RATE_CP_INCREASE, // CP ì¦ê°€ìœ¨; // m_fIncHP
 
-	EMACTION_RATE_DAMAGE,		// ÇÇÇØ º¯È­À²;
-	EMACTION_RATE_DEFENSE,		// ¹ßµ¿ È¿°ú º¯È­À²;
+	EMACTION_RATE_DAMAGE,		// í”¼í•´ ë³€í™”ìœ¨;
+	EMACTION_RATE_DEFENSE,		// ë°œë™ íš¨ê³¼ ë³€í™”ìœ¨;
 
-	EMACTION_RATE_SKILL_COOLDOWN,	// ½ºÅ³ µô·¹ÀÌ º¯È­À²; // m_fSTATE_DELAY
+	EMACTION_RATE_SKILL_COOLDOWN,	// ìŠ¤í‚¬ ë”œë ˆì´ ë³€í™”ìœ¨; // m_fSTATE_DELAY
 
-	EMACTION_RATE_MOVE_STATE,			// ÀÌµ¿ ¼Óµµ ºñÀ²; 1.0f = 100% // m_fSTATE_MOVE_RATE
-	EMACTION_RATE_MOVE_VELOCITY,		// ÀÌµ¿ ¼Óµµ º¯È­À²; // m_fSKILL_MOVE
+	EMACTION_RATE_MOVE_STATE,			// ì´ë™ ì†ë„ ë¹„ìœ¨; 1.0f = 100% // m_fSTATE_MOVE_RATE
+	EMACTION_RATE_MOVE_VELOCITY,		// ì´ë™ ì†ë„ ë³€í™”ìœ¨; // m_fSKILL_MOVE
 
-	EMACTION_RATE_ATTACK_VELOCITY,	// °ø°Ý¼Óµµ º¯È­À²;
-	EMACTION_RATE_ATTACK_RANGE,		// »çÁ¤°Å¸® º¯È­À²;
-	EMACTION_RATE_APPLY_RANGE,			// Àû¿ë¹üÀ§ º¯È­À²;
+	EMACTION_RATE_ATTACK_VELOCITY,	// ê³µê²©ì†ë„ ë³€í™”ìœ¨;
+	EMACTION_RATE_ATTACK_RANGE,		// ì‚¬ì •ê±°ë¦¬ ë³€í™”ìœ¨;
+	EMACTION_RATE_APPLY_RANGE,			// ì ìš©ë²”ìœ„ ë³€í™”ìœ¨;
 
-	EMACTION_RATE_EXP_GAIN,		//	°æÇèÄ¡ ¼ö½ÅÀ².
-	EMACTION_RATE_ITEM_DROP,	//	¾ÆÀÌÅÛ ¹ß»ýÀ².
-	EMACTION_RATE_MONEY_DROP,	//	±Ý¾× ¹ß»ýÀ².
+	EMACTION_RATE_EXP_GAIN,		//	ê²½í—˜ì¹˜ ìˆ˜ì‹ ìœ¨.
+	EMACTION_RATE_ITEM_DROP,	//	ì•„ì´í…œ ë°œìƒìœ¨.
+	EMACTION_RATE_MONEY_DROP,	//	ê¸ˆì•¡ ë°œìƒìœ¨.
 
-	EMACTION_RATE_SUMMON_TIME,	// ¼ÒÈ¯ ½Ã°£ Áõ°¡À²;
+	EMACTION_RATE_SUMMON_TIME,	// ì†Œí™˜ ì‹œê°„ ì¦ê°€ìœ¨;
 	EMACTION_RATE_NSIZE,
 };
 struct SACTIONRATE
@@ -1288,28 +1288,28 @@ struct SACTIONRATE
 }
 */
 enum EMACTION_VARIATION{
-	EMACTION_VARIATION_POWER,			//	Èû Áõ°¨; // m_sSUMSTATS_SKILL
-	EMACTION_VARIATION_STRENGTH,		//	Ã¼·Â Áõ°¨;
-	EMACTION_VARIATION_SPIRIT,			//	Á¤½Å·Â Áõ°¨;
-	EMACTION_VARIATION_DEXTERITY,		//	¹ÎÃ¸¼º Áõ°¨;
-	EMACTION_VARIATION_INTELLIGENCE,	//	Áö´É Áõ°¨;
-	EMACTION_VARIATION_STAMINA,		//	±Ù·Â Áõ°¨;
+	EMACTION_VARIATION_POWER,			//	íž˜ ì¦ê°; // m_sSUMSTATS_SKILL
+	EMACTION_VARIATION_STRENGTH,		//	ì²´ë ¥ ì¦ê°;
+	EMACTION_VARIATION_SPIRIT,			//	ì •ì‹ ë ¥ ì¦ê°;
+	EMACTION_VARIATION_DEXTERITY,		//	ë¯¼ì²©ì„± ì¦ê°;
+	EMACTION_VARIATION_INTELLIGENCE,	//	ì§€ëŠ¥ ì¦ê°;
+	EMACTION_VARIATION_STAMINA,		//	ê·¼ë ¥ ì¦ê°;
 
-	// ÀúÇ× Ãß°¡ ½Ã ""SPIRIT ´ÙÀ½/FIRE ÀÌÀü""ÀÌ ¾Æ´Ñ ""FIRE¿Í SPIRIT »çÀÌ""¿¡ ³ÖÀ» °Í;
-	EMACTION_VARIATION_FIRE_RESIST,			// È­¿° ÀúÇ×;
-	EMACTION_VARIATION_ICE_RESIST,			// ³Ã±â ÀúÇ×;
-	EMACTION_VARIATION_ELECTRIC_RESIST,	// Àü±â ÀúÇ×;
-	EMACTION_VARIATION_POISON_RESIST,		// µ¶ ÀúÇ×;
-	EMACTION_VARIATION_SPIRIT_RESIST,		// Á¤½Å ÀúÇ×;
+	// ì €í•­ ì¶”ê°€ ì‹œ ""SPIRIT ë‹¤ìŒ/FIRE ì´ì „""ì´ ì•„ë‹Œ ""FIREì™€ SPIRIT ì‚¬ì´""ì— ë„£ì„ ê²ƒ;
+	EMACTION_VARIATION_FIRE_RESIST,			// í™”ì—¼ ì €í•­;
+	EMACTION_VARIATION_ICE_RESIST,			// ëƒ‰ê¸° ì €í•­;
+	EMACTION_VARIATION_ELECTRIC_RESIST,	// ì „ê¸° ì €í•­;
+	EMACTION_VARIATION_POISON_RESIST,		// ë… ì €í•­;
+	EMACTION_VARIATION_SPIRIT_RESIST,		// ì •ì‹  ì €í•­;
 
-	EMACTION_VARIATION_HP_ADD,		// HP È¸º¹·Â Áõ°¨; // m_nHP_ADD
-	EMACTION_VARIATION_MP_ADD,		// MP È¸º¹·Â Áõ°¨; // m_nMP_ADD
-	EMACTION_VARIATION_SP_ADD,		// SP È¸º¹·Â Áõ°¨; // m_nSP_ADD
-	EMACTION_VARIATION_CP_ADD,		// CP È¸º¹·Â Áõ°¨; // m_nCP_ADD
+	EMACTION_VARIATION_HP_ADD,		// HP íšŒë³µë ¥ ì¦ê°; // m_nHP_ADD
+	EMACTION_VARIATION_MP_ADD,		// MP íšŒë³µë ¥ ì¦ê°; // m_nMP_ADD
+	EMACTION_VARIATION_SP_ADD,		// SP íšŒë³µë ¥ ì¦ê°; // m_nSP_ADD
+	EMACTION_VARIATION_CP_ADD,		// CP íšŒë³µë ¥ ì¦ê°; // m_nCP_ADD
 
-	EMACTION_VARIATION_SUM_HIT,			// ¸íÁß·ü + ½ºÅ³ È¿°ú; // m_nSUM_HIT
-	EMACTION_VARIATION_SUM_AVOID,		// È¸ÇÇÀ² + ½ºÅ³È¿°ú; // m_sSUM_AVOID
-	EMACTION_VARIATION_DEFENSE_SKILL,	// ¹æ¾î·Â ( DP + DEX*°è¼ö + ITEM_DEF ) * °ø°£ÀûÀÀ º¸Á¤ + ½ºÅ³; // m_nDEFENSE_SKILL
+	EMACTION_VARIATION_SUM_HIT,			// ëª…ì¤‘ë¥  + ìŠ¤í‚¬ íš¨ê³¼; // m_nSUM_HIT
+	EMACTION_VARIATION_SUM_AVOID,		// íšŒí”¼ìœ¨ + ìŠ¤í‚¬íš¨ê³¼; // m_sSUM_AVOID
+	EMACTION_VARIATION_DEFENSE_SKILL,	// ë°©ì–´ë ¥ ( DP + DEX*ê³„ìˆ˜ + ITEM_DEF ) * ê³µê°„ì ì‘ ë³´ì • + ìŠ¤í‚¬; // m_nDEFENSE_SKILL
 
 	EMACTION_VARIATION_NSIZE,
 };
@@ -1372,11 +1372,11 @@ struct SACTIONVARIATION{
 
 struct SSTATEBLOW
 {
-    EMSTATE_BLOW	emBLOW;			//	»óÅÂ ÀÌ»ó Á¾·ù.
-    float			fAGE;			//	Àû¿ë ½Ã°£.
-    float			fSTATE_VAR1;	//	Àû¿ë °ª 1.
-    float			fSTATE_VAR2;	//	Àû¿ë °ª 2.
-    WORD            wSchool;        //  ÇÐ¿ø °ª
+    EMSTATE_BLOW	emBLOW;			//	ìƒíƒœ ì´ìƒ ì¢…ë¥˜.
+    float			fAGE;			//	ì ìš© ì‹œê°„.
+    float			fSTATE_VAR1;	//	ì ìš© ê°’ 1.
+    float			fSTATE_VAR2;	//	ì ìš© ê°’ 2.
+    WORD            wSchool;        //  í•™ì› ê°’
 
     //MSGPACK_DEFINE(emBLOW, fAGE, fSTATE_VAR1, fSTATE_VAR2, wSchool);
 
@@ -1434,35 +1434,35 @@ struct SSKILLFACT
         FLAG_SKILLFACT_ALREADY_APPLY_INCREASE_TIME   =           0x00000001
     };
 
-    SNATIVEID		sNATIVEID;		//	½ºÅ³ ID.
-    WORD			wLEVEL;			//	½ºÅ³ ·¹º§.
-    float			fAGE;			//	»ý¼ºÈÄ ³²Àº ½Ã°£.
-    float           fLIFE;          //  Áö¼Ó½Ã°£.  ºÀÁÖ
+    SNATIVEID		sNATIVEID;		//	ìŠ¤í‚¬ ID.
+    WORD			wLEVEL;			//	ìŠ¤í‚¬ ë ˆë²¨.
+    float			fAGE;			//	ìƒì„±í›„ ë‚¨ì€ ì‹œê°„.
+    float           fLIFE;          //  ì§€ì†ì‹œê°„.  ë´‰ì£¼
 	bool			bIsExpiredTime;
-    UINT            nEXPIREDTIME;   //  ¸¸·á½Ã°£.
-    DWORD           dwFLAG;         //  ºÀÁÖ                //< enum ENSKILLFACT
+    UINT            nEXPIREDTIME;   //  ë§Œë£Œì‹œê°„.
+    DWORD           dwFLAG;         //  ë´‰ì£¼                //< enum ENSKILLFACT
 
-    SKILL::EMTYPES	emTYPE;			//	±âº» Á¾·ù.
-    float			fMVAR;			//	±âº» ¼öÄ¡.
+    SKILL::EMTYPES	emTYPE;			//	ê¸°ë³¸ ì¢…ë¥˜.
+    float			fMVAR;			//	ê¸°ë³¸ ìˆ˜ì¹˜.
 
-    STARGETID		sID;			//	½ºÅ³ °É¾îÁØ »ç¶÷
+    STARGETID		sID;			//	ìŠ¤í‚¬ ê±¸ì–´ì¤€ ì‚¬ëžŒ
 
     std::vector<SKILL::SIMPACT_ADDON_LEVEL>		vecADDON;
     std::vector<SKILL::SSPEC_ADDON_LEVEL>		vecSPEC;
 
 	SKILL::SSPEC_CA		pcCAData;
 
-    DWORD			dwSpecialSkill;		  // Æ¯¼ö½ºÅ³
-    bool			bRanderSpecialEffect; // Æ¯¼ö ½ºÅ³ »ç¿ë½Ã ÀÌÆåÆ®°¡ ¹ßµ¿µÇ¾ú´ÂÁö ¿©ºÎ    
+    DWORD			dwSpecialSkill;		  // íŠ¹ìˆ˜ìŠ¤í‚¬
+    bool			bRanderSpecialEffect; // íŠ¹ìˆ˜ ìŠ¤í‚¬ ì‚¬ìš©ì‹œ ì´íŽ™íŠ¸ê°€ ë°œë™ë˜ì—ˆëŠ”ì§€ ì—¬ë¶€    
 
-    BOOL            bEnable;			  // È°¼ºÈ­ »óÅÂ ¿©ºÎ	
+    BOOL            bEnable;			  // í™œì„±í™” ìƒíƒœ ì—¬ë¶€	
 	BOOL			bSkillUserEnermy;
 		
     SSKILLFACT () :
     sNATIVEID(NATIVEID_NULL()),
         wLEVEL(0),
         fAGE(0),
-        fLIFE(0), // ºÀÁÖ
+        fLIFE(0), // ë´‰ì£¼
 		bIsExpiredTime( false ),
         nEXPIREDTIME(0),
         dwFLAG(0),
@@ -1488,7 +1488,7 @@ struct SSKILLFACT
 
     void RESET ();
 
-    //! ½Ã°£ °è»ê¿ë ±¸Á¶Ã¼
+    //! ì‹œê°„ ê³„ì‚°ìš© êµ¬ì¡°ì²´
     struct STIME
     {
         bool IsEXPIREDTIME;
@@ -1522,7 +1522,7 @@ struct SSKILLFACT
         BOOL IsAgeInfinite()		const { return (fAGE == FLT_MAX); }
     };
 
-    //! ½Ã°£À» ÁöÁ¤µÈ StringFormatÀ¸·Î º¯È¯ÇÏ´Â ÇÔ¼öÀÔ´Ï´Ù.
+    //! ì‹œê°„ì„ ì§€ì •ëœ StringFormatìœ¼ë¡œ ë³€í™˜í•˜ëŠ” í•¨ìˆ˜ìž…ë‹ˆë‹¤.
     enum EMTIMESTRINGFORMAT
     {
         EMTIMESTRINGFORMAT_DETAIL = 0,
@@ -1673,10 +1673,10 @@ struct SPASSIVE_SKILL_DATA
     int		m_nAVOID;
 
     short	m_nPIERCE;
-    float	m_fRANGE_PSY_LONG;	//	¹°¸® »ç°ÝÇü ( »çÁ¤°Å¸®, Àû¿ë¿µ¿ª ¿µÇâ )
+    float	m_fRANGE_PSY_LONG;	//	ë¬¼ë¦¬ ì‚¬ê²©í˜• ( ì‚¬ì •ê±°ë¦¬, ì ìš©ì˜ì—­ ì˜í–¥ )
 
-    float	m_fTARRANGE_ALL;	//	½ºÅ³ »çÁ¤°Å¸® ¿µÇâ
-    float	m_fAPPLYRANGE_ALL;	//	½ºÅ³ Àû¿ë¿µ¿ª ¿µÇâ
+    float	m_fTARRANGE_ALL;	//	ìŠ¤í‚¬ ì‚¬ì •ê±°ë¦¬ ì˜í–¥
+    float	m_fAPPLYRANGE_ALL;	//	ìŠ¤í‚¬ ì ìš©ì˜ì—­ ì˜í–¥
 
     float	m_fMOVEVELO;
     float	m_fATTVELO;
@@ -1699,9 +1699,9 @@ struct SPASSIVE_SKILL_DATA
     float	m_fMP_RATE;
     float	m_fSP_RATE;
 
-    SRESIST	m_sSUMRESIST;					//	ÀúÇ×°ª.
+    SRESIST	m_sSUMRESIST;					//	ì €í•­ê°’.
 
-    float   m_fSUMMONACTIVETIME;            //  ¼ÒÈ¯¼ö ¼ÒÈ¯½Ã°£ Áõ°¡.
+    float   m_fSUMMONACTIVETIME;            //  ì†Œí™˜ìˆ˜ ì†Œí™˜ì‹œê°„ ì¦ê°€.
 
 	int		m_nCP_ADD;
 	float	m_fDurationCPAdd;
@@ -1749,7 +1749,7 @@ struct SPASSIVE_SKILL_DATA
     }
 };
 
-//	CharClient¿¡ ÇÊ¿äÇÑ Á¤º¸µé
+//	CharClientì— í•„ìš”í•œ ì •ë³´ë“¤
 struct SPASSIVE_SKILL_DATA_CLIENT
 {
     float	m_fMOVEVELO;
@@ -1801,15 +1801,15 @@ struct SQITEM_FACT
 
 struct SEventState
 {
-    float				fItemGainRate;		// ÀÌº¥Æ® ½Ã ¾ò°ÔµÇ´Â ¾ÆÀÌÅÛ µå¶øÀ²
-    float				fExpGainRate;		// ÀÌº¥Æ® ½Ã ¾ò°ÔµÇ´Â °æÇéÄ¡ ¹èÀ²
-    int					MinEventLevel;		// ÀÌº¥Æ® ÃÖ¼Ò ·¹º§
-    int					MaxEventLevel;		// ÀÌº¥Æ® ÃÖ´ë ·¹º§
-    bool				bEventStart;		// ÀÌº¥Æ®°¡ ½ÃÀÛµÆ´ÂÁö ¾Æ´ÑÁö
-    int					EventPlayTime;		// ÀÌº¥Æ®°¡ Àû¿ë µÇ´Â ÇÃ·¹ÀÌ ½Ã°£
-    int					EventBusterTime;	// ÀÌº¥Æ®°¡ Áö¼ÓµÇ´Â ½Ã°£
-    CTime				EventStartTime;		// ÀÌº¥Æ®°¡ ÃÖÃÊ ½ÃÀÛÇÑ ½Ã°£
-    DWORD				dwEventEndMinute;	// ÀÌº¥Æ® Àû¿ë ½Ã°£
+    float				fItemGainRate;		// ì´ë²¤íŠ¸ ì‹œ ì–»ê²Œë˜ëŠ” ì•„ì´í…œ ë“œëžìœ¨
+    float				fExpGainRate;		// ì´ë²¤íŠ¸ ì‹œ ì–»ê²Œë˜ëŠ” ê²½í—™ì¹˜ ë°°ìœ¨
+    int					MinEventLevel;		// ì´ë²¤íŠ¸ ìµœì†Œ ë ˆë²¨
+    int					MaxEventLevel;		// ì´ë²¤íŠ¸ ìµœëŒ€ ë ˆë²¨
+    bool				bEventStart;		// ì´ë²¤íŠ¸ê°€ ì‹œìž‘ëëŠ”ì§€ ì•„ë‹Œì§€
+    int					EventPlayTime;		// ì´ë²¤íŠ¸ê°€ ì ìš© ë˜ëŠ” í”Œë ˆì´ ì‹œê°„
+    int					EventBusterTime;	// ì´ë²¤íŠ¸ê°€ ì§€ì†ë˜ëŠ” ì‹œê°„
+    CTime				EventStartTime;		// ì´ë²¤íŠ¸ê°€ ìµœì´ˆ ì‹œìž‘í•œ ì‹œê°„
+    DWORD				dwEventEndMinute;	// ì´ë²¤íŠ¸ ì ìš© ì‹œê°„
 
 
     SEventState()
@@ -1820,11 +1820,11 @@ struct SEventState
     {
         fItemGainRate    = 1.0f;
         fExpGainRate     = 1.0f;
-        MinEventLevel    = 0;		// ÀÌº¥Æ® ÃÖ¼Ò ·¹º§
-        MaxEventLevel    = 0;		// ÀÌº¥Æ® ÃÖ´ë ·¹º§
-        bEventStart      = FALSE;			// ÀÌº¥Æ®°¡ ½ÃÀÛµÆ´ÂÁö ¾Æ´ÑÁö
-        EventPlayTime    = 0;		// ÀÌº¥Æ®°¡ ½ÃÀÛ ½Ã°£
-        EventBusterTime  = 0;		// ÀÌº¥Æ®°¡ Áö¼ÓµÇ´Â ½Ã°£
+        MinEventLevel    = 0;		// ì´ë²¤íŠ¸ ìµœì†Œ ë ˆë²¨
+        MaxEventLevel    = 0;		// ì´ë²¤íŠ¸ ìµœëŒ€ ë ˆë²¨
+        bEventStart      = FALSE;			// ì´ë²¤íŠ¸ê°€ ì‹œìž‘ëëŠ”ì§€ ì•„ë‹Œì§€
+        EventPlayTime    = 0;		// ì´ë²¤íŠ¸ê°€ ì‹œìž‘ ì‹œê°„
+        EventBusterTime  = 0;		// ì´ë²¤íŠ¸ê°€ ì§€ì†ë˜ëŠ” ì‹œê°„
         EventStartTime   = 0;
         dwEventEndMinute = 0;
 
@@ -1888,15 +1888,15 @@ struct SEVENT_FACT
 
 struct SDROP_SKILLFACT
 {
-    SNATIVEID		sNATIVEID;		//	½ºÅ³ ID.
-    WORD			wSLOT;			//	½½·Ô À§Ä¡.
-    BYTE			cLEVEL;			//	½ºÅ³ LEVEL.
-    bool		    IsEXPIREDTIME;  //	½Ã°£À» ¸¸·á ½Ã°£À¸·Î »ç¿ëÇÒ °ÍÀÎ°¡.
-    STARGETID       sTargetID;      //  ½ºÅ³ °É¾îÁØ »ç¶÷ ID
+    SNATIVEID		sNATIVEID;		//	ìŠ¤í‚¬ ID.
+    WORD			wSLOT;			//	ìŠ¬ë¡¯ ìœ„ì¹˜.
+    BYTE			cLEVEL;			//	ìŠ¤í‚¬ LEVEL.
+    bool		    IsEXPIREDTIME;  //	ì‹œê°„ì„ ë§Œë£Œ ì‹œê°„ìœ¼ë¡œ ì‚¬ìš©í•  ê²ƒì¸ê°€.
+    STARGETID       sTargetID;      //  ìŠ¤í‚¬ ê±¸ì–´ì¤€ ì‚¬ëžŒ ID
     union
     {
-        float fAGE;			// »ý¼ºÈÄ ³²Àº ½Ã°£.
-        UINT  nEXPIREDTIME; // ¸¸·á ½Ã°£.
+        float fAGE;			// ìƒì„±í›„ ë‚¨ì€ ì‹œê°„.
+        UINT  nEXPIREDTIME; // ë§Œë£Œ ì‹œê°„.
    
     };
 
@@ -1937,55 +1937,55 @@ struct SDROP_CHAR_BASE
     };
 
     // 36
-    char			szName[CHAR_SZNAME];		//	ÀÌ¸§			//(33 bytes)
+    char			szName[CHAR_SZNAME];		//	ì´ë¦„			//(33 bytes)
     BYTE			m_bItemShopOpen;			// ItemShopOpen		//(Padding)
-    WORD			wSchool;					//	ÇÐ¿ø			//(Padding)	
+    WORD			wSchool;					//	í•™ì›			//(Padding)	
 
 
     // 36
-    char			szNick[CHAR_SZNAME];		//	º°¸í			//(33 bytes)
-    BYTE			m_bUseArmSub;				// ±Ø°­ºÎ¸¦ À§ÇÑ º¸Á¶ ¹«±â »ç¿ë¿©ºÎ	//(Padding)
-    WORD			wHair;						//	¸Ó¸®Ä«¶ô		//(Padding)
+    char			szNick[CHAR_SZNAME];		//	ë³„ëª…			//(33 bytes)
+    BYTE			m_bUseArmSub;				// ê·¹ê°•ë¶€ë¥¼ ìœ„í•œ ë³´ì¡° ë¬´ê¸° ì‚¬ìš©ì—¬ë¶€	//(Padding)
+    WORD			wHair;						//	ë¨¸ë¦¬ì¹´ë½		//(Padding)
 
 	// 36
-    //char			szClubName[CHAR_SZNAME];	//	Å¬·´ ÀÌ¸§		//(33 bytes)	
+    //char			szClubName[CHAR_SZNAME];	//	í´ëŸ½ ì´ë¦„		//(33 bytes)	
     //
     //mjeon.activity.title
     //
     BYTE			byActivityClass;			//						(Padding)
-    WORD			wHairColor;					//  ¸Ó¸®Ä«¶ô ÄÃ·¯		(Padding)
+    WORD			wHairColor;					//  ë¨¸ë¦¬ì¹´ë½ ì»¬ëŸ¬		(Padding)
 
 	// 36
     char			szTitle[EM_TITLEID_MAXLENGTH];//XML-ID of the Activity title
 
 	// 32
-    int				nBright;					//	¼Ó¼º
-    DWORD			dwCharID;					//	ÄÉ¸¯ÅÍID, DB¹øÈ£
-    DWORD			dwGuild;					//	±æµå ¹øÈ£
-    DWORD			dwAlliance;					//	µ¿¸Í ¹øÈ£
-    DWORD			dwGuildMarkVer;				//	±æµå ¸¶Å© ¹øÈ£
-    DWORD			dwGuildMaster;				//	±æµå ¸¶½ºÅÍ
-    DWORD			dwPMasterID;				//	ÆÄÆ¼ ¸¶½ºÅÍ ID	
-    DWORD			dwGaeaID;					//	»ý¼º ¸Þ¸ð¸® ÀÎµ¦½º¿ë	
+    int				nBright;					//	ì†ì„±
+    DWORD			dwCharID;					//	ì¼€ë¦­í„°ID, DBë²ˆí˜¸
+    DWORD			dwGuild;					//	ê¸¸ë“œ ë²ˆí˜¸
+    DWORD			dwAlliance;					//	ë™ë§¹ ë²ˆí˜¸
+    DWORD			dwGuildMarkVer;				//	ê¸¸ë“œ ë§ˆí¬ ë²ˆí˜¸
+    DWORD			dwGuildMaster;				//	ê¸¸ë“œ ë§ˆìŠ¤í„°
+    DWORD			dwPMasterID;				//	íŒŒí‹° ë§ˆìŠ¤í„° ID	
+    DWORD			dwGaeaID;					//	ìƒì„± ë©”ëª¨ë¦¬ ì¸ë±ìŠ¤ìš©	
 
     // 32
-    DWORD			dwCeID;						//	¼¿ ID	
-    DWORD			dwActState;					//	ÇöÀç ¾×¼Ç ÇÃ·¡±×
-    DWORD			dwFLAGS;					//	±âÅ¸ ¼Ó¼º
-    float			m_fCDMSafeTime;             //  ±¸¹öÀü CDM ¹«Àû ½Ã°£;
-    SNATIVEID		sMapID;						//	»ý¼º ¸Ê ID  (size: 4)
-    GLPartyID		PartyID;					//	ÆÄÆ¼ ¹øÈ£   (size: 4)
-    GLDWDATA		sHP;						//	»ý¸í·® (ÇöÀç/ÃÖ´ë·®)	(size: 8)
+    DWORD			dwCeID;						//	ì…€ ID	
+    DWORD			dwActState;					//	í˜„ìž¬ ì•¡ì…˜ í”Œëž˜ê·¸
+    DWORD			dwFLAGS;					//	ê¸°íƒ€ ì†ì„±
+    float			m_fCDMSafeTime;             //  êµ¬ë²„ì „ CDM ë¬´ì  ì‹œê°„;
+    SNATIVEID		sMapID;						//	ìƒì„± ë§µ ID  (size: 4)
+    GLPartyID		PartyID;					//	íŒŒí‹° ë²ˆí˜¸   (size: 4)
+    GLDWDATA		sHP;						//	ìƒëª…ëŸ‰ (í˜„ìž¬/ìµœëŒ€ëŸ‰)	(size: 8)
 
     // 12
-    DWORD           m_dwANIMAINTYPE;            //  ¾Ö´Ï¸ÞÀÌ¼Ç ¸ÞÀÎÅ¸ÀÔ ( ÇöÀç ¸ð¼Ç»óÅÂÀÏ¶§¸¸ »ç¿ë Áß )
-    DWORD			m_dwANISUBTYPE;				//	¾Ö´Ï¸ÞÀÌ¼Ç ¼­ºêÅ¸ÀÔ
-    float           m_fAniRemainTime;           //  ¾Ö´Ï¸ÞÀÌ¼Ç Áö¼Ó ½Ã°£ ( ÇöÀç ¸ð¼Ç»óÅÂÀÏ¶§¸¸ »ç¿ë Áß )
+    DWORD           m_dwANIMAINTYPE;            //  ì• ë‹ˆë©”ì´ì…˜ ë©”ì¸íƒ€ìž… ( í˜„ìž¬ ëª¨ì…˜ìƒíƒœì¼ë•Œë§Œ ì‚¬ìš© ì¤‘ )
+    DWORD			m_dwANISUBTYPE;				//	ì• ë‹ˆë©”ì´ì…˜ ì„œë¸Œíƒ€ìž…
+    float           m_fAniRemainTime;           //  ì• ë‹ˆë©”ì´ì…˜ ì§€ì† ì‹œê°„ ( í˜„ìž¬ ëª¨ì…˜ìƒíƒœì¼ë•Œë§Œ ì‚¬ìš© ì¤‘ )
 
 	// 36
-    D3DXVECTOR3		vPos;						//	À§Ä¡
-    D3DXVECTOR3		vDir;						//	À§Ä¡
-    D3DXVECTOR3		vTarPos;					//	ÇöÀç ¸ñÇ¥ À§Ä¡
+    D3DXVECTOR3		vPos;						//	ìœ„ì¹˜
+    D3DXVECTOR3		vDir;						//	ìœ„ì¹˜
+    D3DXVECTOR3		vTarPos;					//	í˜„ìž¬ ëª©í‘œ ìœ„ì¹˜
 
     // 12
     SQITEM_FACT		sQITEMFACT;
@@ -2000,12 +2000,12 @@ struct SDROP_CHAR_BASE
     SPASSIVE_SKILL_DATA_CLIENT	sPASSIVE_SKILL;			//	passive skill data.    
 
 	// 14
-    WORD			Action;						//	ÇöÀç ¾×¼Ç
-    WORD			emTribe;					//	Á¾Á·
-    DWORD			emClass;					//	Á÷¾÷	
-    WORD			wFace;						//	¾ó±¼¸ð¾ç
-    WORD			wSex;						//  ¼ºº°
-    WORD			wLevel;						//	·¹º§
+    WORD			Action;						//	í˜„ìž¬ ì•¡ì…˜
+    WORD			emTribe;					//	ì¢…ì¡±
+    DWORD			emClass;					//	ì§ì—…	
+    WORD			wFace;						//	ì–¼êµ´ëª¨ì–‘
+    WORD			wSex;						//  ì„±ë³„
+    WORD			wLevel;						//	ë ˆë²¨
 
 	// 12
     SEVENT_FACT		sEVENTFACT;
@@ -2193,13 +2193,13 @@ struct SDROP_CHAR
 
 struct SCHARSAVESKILLFACT_100
 {
-    WORD        wSLOT;              //  ½½·Ô
+    WORD        wSLOT;              //  ìŠ¬ë¡¯
 
-    SNATIVEID	sNATIVEID;			//	½ºÅ³ ID.
-    WORD		wLEVEL;				//	½ºÅ³ ·¹º§
-    float		fAGE;				//	»ý¼ºÈÄ ³²Àº ½Ã°£.
-    STARGETID   sID;				//	½ºÅ³ °É¾îÁØ »ç¶÷
-    DWORD       dwCount;			//  ½ºÅ³ Ä¿½ºÅÒ Ä«¿îÆ®
+    SNATIVEID	sNATIVEID;			//	ìŠ¤í‚¬ ID.
+    WORD		wLEVEL;				//	ìŠ¤í‚¬ ë ˆë²¨
+    float		fAGE;				//	ìƒì„±í›„ ë‚¨ì€ ì‹œê°„.
+    STARGETID   sID;				//	ìŠ¤í‚¬ ê±¸ì–´ì¤€ ì‚¬ëžŒ
+    DWORD       dwCount;			//  ìŠ¤í‚¬ ì»¤ìŠ¤í…€ ì¹´ìš´íŠ¸
 
     SCHARSAVESKILLFACT_100(void)
 		: wSLOT(0)
@@ -2214,20 +2214,20 @@ struct SCHARSAVESKILLFACT_100
 
 struct SCHARSAVESKILLFACT_101
 {
-	WORD        wSLOT;              //  ½½·Ô
+	WORD        wSLOT;              //  ìŠ¬ë¡¯
 
-	SNATIVEID	sNATIVEID;			//	½ºÅ³ ID.
-	WORD		wLEVEL;				//	½ºÅ³ ·¹º§
-	bool		IsEXPIREDTIME;  //	½Ã°£À» ¸¸·á ½Ã°£À¸·Î »ç¿ëÇÒ °ÍÀÎ°¡.
+	SNATIVEID	sNATIVEID;			//	ìŠ¤í‚¬ ID.
+	WORD		wLEVEL;				//	ìŠ¤í‚¬ ë ˆë²¨
+	bool		IsEXPIREDTIME;  //	ì‹œê°„ì„ ë§Œë£Œ ì‹œê°„ìœ¼ë¡œ ì‚¬ìš©í•  ê²ƒì¸ê°€.
 
 	union
 	{
-		float fAGE;			// »ý¼ºÈÄ ³²Àº ½Ã°£.
-		UINT  nEXPIREDTIME; // ¸¸·á ½Ã°£.
+		float fAGE;			// ìƒì„±í›„ ë‚¨ì€ ì‹œê°„.
+		UINT  nEXPIREDTIME; // ë§Œë£Œ ì‹œê°„.
 	};
 	
-	STARGETID   sID;				//	½ºÅ³ °É¾îÁØ »ç¶÷
-	DWORD       dwCount;			//  ½ºÅ³ Ä¿½ºÅÒ Ä«¿îÆ®
+	STARGETID   sID;				//	ìŠ¤í‚¬ ê±¸ì–´ì¤€ ì‚¬ëžŒ
+	DWORD       dwCount;			//  ìŠ¤í‚¬ ì»¤ìŠ¤í…€ ì¹´ìš´íŠ¸
 
 	SCHARSAVESKILLFACT_101(void)
 		: wSLOT(0)
@@ -2243,20 +2243,20 @@ struct SCHARSAVESKILLFACT_101
 
 struct SCHARSAVESKILLFACT_102
 {
-	WORD        wSLOT;          //  ½½·Ô
+	WORD        wSLOT;          //  ìŠ¬ë¡¯
 
-	SNATIVEID	sNATIVEID;		//	½ºÅ³ ID.
-	BYTE		cLEVEL;			//	½ºÅ³ ·¹º§
-	bool		IsEXPIREDTIME;  //	½Ã°£À» ¸¸·á ½Ã°£À¸·Î »ç¿ëÇÒ °ÍÀÎ°¡.
+	SNATIVEID	sNATIVEID;		//	ìŠ¤í‚¬ ID.
+	BYTE		cLEVEL;			//	ìŠ¤í‚¬ ë ˆë²¨
+	bool		IsEXPIREDTIME;  //	ì‹œê°„ì„ ë§Œë£Œ ì‹œê°„ìœ¼ë¡œ ì‚¬ìš©í•  ê²ƒì¸ê°€.
 
 	union
 	{
-		float fAGE;			// »ý¼ºÈÄ ³²Àº ½Ã°£.
-		UINT  nEXPIREDTIME; // ¸¸·á ½Ã°£.
+		float fAGE;			// ìƒì„±í›„ ë‚¨ì€ ì‹œê°„.
+		UINT  nEXPIREDTIME; // ë§Œë£Œ ì‹œê°„.
 	};
 
-	STARGETID   sID;				//	½ºÅ³ °É¾îÁØ »ç¶÷
-	DWORD       dwCount;			//  ½ºÅ³ Ä¿½ºÅÒ Ä«¿îÆ®
+	STARGETID   sID;				//	ìŠ¤í‚¬ ê±¸ì–´ì¤€ ì‚¬ëžŒ
+	DWORD       dwCount;			//  ìŠ¤í‚¬ ì»¤ìŠ¤í…€ ì¹´ìš´íŠ¸
 	float fVAR1;
 	float fVAR2;
 
@@ -2281,20 +2281,20 @@ struct SCHARSAVESKILLFACT_103
 	static const DWORD VERSION;
 	static const DWORD SIZE;
 
-	WORD        wSLOT;          //  ½½·Ô
+	WORD        wSLOT;          //  ìŠ¬ë¡¯
 
-	SNATIVEID	sNATIVEID;		//	½ºÅ³ ID.
-	BYTE		cLEVEL;			//	½ºÅ³ ·¹º§
-	bool		IsEXPIREDTIME;  //	½Ã°£À» ¸¸·á ½Ã°£À¸·Î »ç¿ëÇÒ °ÍÀÎ°¡.
+	SNATIVEID	sNATIVEID;		//	ìŠ¤í‚¬ ID.
+	BYTE		cLEVEL;			//	ìŠ¤í‚¬ ë ˆë²¨
+	bool		IsEXPIREDTIME;  //	ì‹œê°„ì„ ë§Œë£Œ ì‹œê°„ìœ¼ë¡œ ì‚¬ìš©í•  ê²ƒì¸ê°€.
 
 	union
 	{
-		float fAGE;			// »ý¼ºÈÄ ³²Àº ½Ã°£.
-		UINT  nEXPIREDTIME; // ¸¸·á ½Ã°£.
+		float fAGE;			// ìƒì„±í›„ ë‚¨ì€ ì‹œê°„.
+		UINT  nEXPIREDTIME; // ë§Œë£Œ ì‹œê°„.
 	};
 
-	STARGETID   sID;				//	½ºÅ³ °É¾îÁØ »ç¶÷
-	DWORD       dwCount;			//  ½ºÅ³ Ä¿½ºÅÒ Ä«¿îÆ®
+	STARGETID   sID;				//	ìŠ¤í‚¬ ê±¸ì–´ì¤€ ì‚¬ëžŒ
+	DWORD       dwCount;			//  ìŠ¤í‚¬ ì»¤ìŠ¤í…€ ì¹´ìš´íŠ¸
 
 	float fLaunchTime[MAX_103_SIZE];
 	float fLaunchValue[MAX_103_SIZE];
@@ -2323,20 +2323,20 @@ struct SCHARSAVESKILLFACT
     static const DWORD VERSION;
     static const DWORD SIZE;
 
-    WORD        wSLOT;          //  ½½·Ô
+    WORD        wSLOT;          //  ìŠ¬ë¡¯
 
-    SNATIVEID	sNATIVEID;		//	½ºÅ³ ID.
-    BYTE		cLEVEL;			//	½ºÅ³ ·¹º§
-    bool		IsEXPIREDTIME;  //	½Ã°£À» ¸¸·á ½Ã°£À¸·Î »ç¿ëÇÒ °ÍÀÎ°¡.
+    SNATIVEID	sNATIVEID;		//	ìŠ¤í‚¬ ID.
+    BYTE		cLEVEL;			//	ìŠ¤í‚¬ ë ˆë²¨
+    bool		IsEXPIREDTIME;  //	ì‹œê°„ì„ ë§Œë£Œ ì‹œê°„ìœ¼ë¡œ ì‚¬ìš©í•  ê²ƒì¸ê°€.
 
     union
     {
-        float fAGE;			// »ý¼ºÈÄ ³²Àº ½Ã°£.
-        UINT  nEXPIREDTIME; // ¸¸·á ½Ã°£.
+        float fAGE;			// ìƒì„±í›„ ë‚¨ì€ ì‹œê°„.
+        UINT  nEXPIREDTIME; // ë§Œë£Œ ì‹œê°„.
     };
 
-    STARGETID   sID;				//	½ºÅ³ °É¾îÁØ »ç¶÷
-    DWORD       dwCount;			//  ½ºÅ³ Ä¿½ºÅÒ Ä«¿îÆ®
+    STARGETID   sID;				//	ìŠ¤í‚¬ ê±¸ì–´ì¤€ ì‚¬ëžŒ
+    DWORD       dwCount;			//  ìŠ¤í‚¬ ì»¤ìŠ¤í…€ ì¹´ìš´íŠ¸
 
 	float fLaunchTime[MAX_SIZE];
 	float fLaunchValue[MAX_SIZE];
@@ -2524,11 +2524,11 @@ struct SCHARSAVESKILLFACT
 struct DEFENSE_SKILL
 {
 
-    SNATIVEID	m_dwSkillID;					//	¹ßµ¿Çü ½ºÅ³ MID/SID
-    WORD		m_wLevel;						//	¹ßµ¿Çü ½ºÅ³ ·¹º§
-    float		m_fRate;						//	¹ßµ¿Çü ½ºÅ³ MID/SID È®·ü
-    float		m_fRateEffRate;					//	¹ßµ¿Çü ½ºÅ³ MID/SID È®·ü ºñÀ² Àû¿ë. by luxes.
-    bool		m_bActive;						//	¹ßµ¿Çü ½ºÅ³ ±¸µ¿»óÅÂ
+    SNATIVEID	m_dwSkillID;					//	ë°œë™í˜• ìŠ¤í‚¬ MID/SID
+    WORD		m_wLevel;						//	ë°œë™í˜• ìŠ¤í‚¬ ë ˆë²¨
+    float		m_fRate;						//	ë°œë™í˜• ìŠ¤í‚¬ MID/SID í™•ë¥ 
+    float		m_fRateEffRate;					//	ë°œë™í˜• ìŠ¤í‚¬ MID/SID í™•ë¥  ë¹„ìœ¨ ì ìš©. by luxes.
+    bool		m_bActive;						//	ë°œë™í˜• ìŠ¤í‚¬ êµ¬ë™ìƒíƒœ
 
     DEFENSE_SKILL() 
         : m_dwSkillID ( NATIVEID_NULL() )
@@ -2555,98 +2555,98 @@ protected:
     DWORD				m_dwUserID; //! User Db Num
 
 public:
-    DWORD				m_dwUserLvl;				//	»ç¿ëÀÚ ±ÇÇÑ Level. EMUSERTYPE
-    __time64_t			m_tPREMIUM;					//	ÇÁ¸®¹Ì¾ö ±âÇÑ.
-    bool				m_bPREMIUM;					//	ÇöÀç ÇÁ¸®¹Ì¾ö »óÅÂ.
-    __time64_t			m_tCHATBLOCK;				//	±Ó¸» Â÷´Ü.
+    DWORD				m_dwUserLvl;				//	ì‚¬ìš©ìž ê¶Œí•œ Level. EMUSERTYPE
+    __time64_t			m_tPREMIUM;					//	í”„ë¦¬ë¯¸ì—„ ê¸°í•œ.
+    bool				m_bPREMIUM;					//	í˜„ìž¬ í”„ë¦¬ë¯¸ì—„ ìƒíƒœ.
+    __time64_t			m_tCHATBLOCK;				//	ê·“ë§ ì°¨ë‹¨.
 
-    __time64_t			m_tSTORAGE[EMSTORAGE_CHANNEL_SPAN_SIZE];	//	Ã¢°í ±âÇÑ.
-    bool				m_bSTORAGE[EMSTORAGE_CHANNEL_SPAN_SIZE];	//	Ã¢°í 2 »ç¿ë.
+    __time64_t			m_tSTORAGE[EMSTORAGE_CHANNEL_SPAN_SIZE];	//	ì°½ê³  ê¸°í•œ.
+    bool				m_bSTORAGE[EMSTORAGE_CHANNEL_SPAN_SIZE];	//	ì°½ê³  2 ì‚¬ìš©.
 
-    WORD				m_wINVENLINE;				//	Ãß°¡µÈ ÀÎº¥Åä¸® ÁÙ¼ö.
+    WORD				m_wINVENLINE;				//	ì¶”ê°€ëœ ì¸ë²¤í† ë¦¬ ì¤„ìˆ˜.
 
     DWORD				m_dwServerID;				//ServerGroupNum
-    DWORD				m_CharDbNum;				//! Ä³¸¯ÅÍ DB ¹øÈ£
+    DWORD				m_CharDbNum;				//! ìºë¦­í„° DB ë²ˆí˜¸
 
-    char				m_szName[CHAR_SZNAME];		//	ÀÌ¸§. (°íÁ¤)
+    char				m_szName[CHAR_SZNAME];		//	ì´ë¦„. (ê³ ì •)
 
-    EMTRIBE				m_emTribe;					//	Á¾Á·. (°íÁ¤)
-    EMCHARCLASS			m_emClass;					//	Á÷¾÷. (°íÁ¤)
-    WORD				m_wSchool;					//	ÇÐ¿ø.
+    EMTRIBE				m_emTribe;					//	ì¢…ì¡±. (ê³ ì •)
+    EMCHARCLASS			m_emClass;					//	ì§ì—…. (ê³ ì •)
+    WORD				m_wSchool;					//	í•™ì›.
 	DWORD m_dwRebirthExtraStats; // Persisted earned stat allowance; never recomputed from future settings.
-	WORD				m_wRebornNum;					//	ÇÐ¿ø.
-    WORD				m_wSex;						//	¼ºº°.
-    WORD				m_wHair;					//	¸Ó¸®½ºÅ¸ÀÏ.
-    WORD				m_wHairColor;				//	¸Ó¸®»ö»ó
-    WORD				m_wFace;					//	¾ó±¼¸ð¾ç.
+	WORD				m_wRebornNum;					//	í•™ì›.
+    WORD				m_wSex;						//	ì„±ë³„.
+    WORD				m_wHair;					//	ë¨¸ë¦¬ìŠ¤íƒ€ì¼.
+    WORD				m_wHairColor;				//	ë¨¸ë¦¬ìƒ‰ìƒ
+    WORD				m_wFace;					//	ì–¼êµ´ëª¨ì–‘.
 
-    int					m_nBright;					//	¼Ó¼º.
-    int					m_nLiving;					//	»ýÈ°.
+    int					m_nBright;					//	ì†ì„±.
+    int					m_nLiving;					//	ìƒí™œ.
 
-    WORD				m_wLevel;					//	·¹º§.
-    LONGLONG			m_lnMoney;					//! ÀÎº¥Åä¸® ¼ÒÁö ±Ý¾×
+    WORD				m_wLevel;					//	ë ˆë²¨.
+    LONGLONG			m_lnMoney;					//! ì¸ë²¤í† ë¦¬ ì†Œì§€ ê¸ˆì•¡
 
-    bool				m_bMoneyUpdate;				// µ·ÀÌ ¾÷µ¥ÀÌÆ® µÇ¾ú´ÂÁö ¾Æ´ÑÁö
-    bool				m_bStorageMoneyUpdate;		// Ã¢°í µ·ÀÌ ¾÷µ¥ÀÌÆ® µÇ¾ú´ÂÁö ¾Æ´ÑÁö
-    WORD				m_wTempLevel;				// ºñ±³¿ë ·¹º§ ÀÓ½Ã º¯¼ö
-    LONGLONG			m_lnTempMoney;				// ºñ±³¿ë ¼ÒÁö ±Ý¾× ÀÓ½Ã º¯¼ö
-    LONGLONG			m_lnTempStorageMoney;		// ºñ±³¿ë Ã¢°í  ±Ý¾× ÀÓ½Ã º¯¼ö
+    bool				m_bMoneyUpdate;				// ëˆì´ ì—…ë°ì´íŠ¸ ë˜ì—ˆëŠ”ì§€ ì•„ë‹Œì§€
+    bool				m_bStorageMoneyUpdate;		// ì°½ê³  ëˆì´ ì—…ë°ì´íŠ¸ ë˜ì—ˆëŠ”ì§€ ì•„ë‹Œì§€
+    WORD				m_wTempLevel;				// ë¹„êµìš© ë ˆë²¨ ìž„ì‹œ ë³€ìˆ˜
+    LONGLONG			m_lnTempMoney;				// ë¹„êµìš© ì†Œì§€ ê¸ˆì•¡ ìž„ì‹œ ë³€ìˆ˜
+    LONGLONG			m_lnTempStorageMoney;		// ë¹„êµìš© ì°½ê³   ê¸ˆì•¡ ìž„ì‹œ ë³€ìˆ˜
 
-    LONGLONG			m_lVNGainSysMoney;			//  º£Æ®³² Å½´Ð ¹æÁö ÀúÀå ±Ý¾×
+    LONGLONG			m_lVNGainSysMoney;			//  ë² íŠ¸ë‚¨ íƒë‹‰ ë°©ì§€ ì €ìž¥ ê¸ˆì•¡
 
-    DWORD				m_ClubDbNum;				//	Å¬·´ ¹øÈ£
-    char				m_szNick[CHAR_SZNAME];		//	Å¬·´ º°¸í
-    __time64_t			m_tSECEDE;					//	Å»Åð½Ã°£.
+    DWORD				m_ClubDbNum;				//	í´ëŸ½ ë²ˆí˜¸
+    char				m_szNick[CHAR_SZNAME];		//	í´ëŸ½ ë³„ëª…
+    __time64_t			m_tSECEDE;					//	íƒˆí‡´ì‹œê°„.
 
     SCHARSTATS			m_sStats;					//	Stats.
-    WORD				m_wStatsPoint;				//	°¡¿ë stats Æ÷ÀÎÆ®.
+    WORD				m_wStatsPoint;				//	ê°€ìš© stats í¬ì¸íŠ¸.
 	
-    int						m_powerAttack;				//	±âº» °ø°Ý·Â.
-    int						m_powerDefence;				//	±âº» ¹æ¾î·Â.
+    int						m_powerAttack;				//	ê¸°ë³¸ ê³µê²©ë ¥.
+    int						m_powerDefence;				//	ê¸°ë³¸ ë°©ì–´ë ¥.
 
-	int						m_powerAttribute[SKILL::EMAPPLY_NSIZE]; // °ÝÅõ/»ç°Ý/¸¶·Â;
+	int						m_powerAttribute[SKILL::EMAPPLY_NSIZE]; // ê²©íˆ¬/ì‚¬ê²©/ë§ˆë ¥;
 
-    GLLLDATA			m_sExperience;				//	°æÇèÄ¡. ( ÇöÀç/´ÙÀ½·¹¹ëµµ´Þ°ª )
-    LONGLONG			m_lnRestorableExp;					//  È¸º¹ÇÒ¼ö ÀÖ´Â °æÇèÄ¡
+    GLLLDATA			m_sExperience;				//	ê²½í—˜ì¹˜. ( í˜„ìž¬/ë‹¤ìŒë ˆë°¸ë„ë‹¬ê°’ )
+    LONGLONG			m_lnRestorableExp;					//  íšŒë³µí• ìˆ˜ ìžˆëŠ” ê²½í—˜ì¹˜
 
     DWORD				m_dwSkillPoint;				//	Skill Point.
 
-    LONGLONG			m_lVNGainSysExp;			// º£Æ®³² Å½´Ð ¹æÁö ÀúÀå °æÇèÄ¡
+    LONGLONG			m_lVNGainSysExp;			// ë² íŠ¸ë‚¨ íƒë‹‰ ë°©ì§€ ì €ìž¥ ê²½í—˜ì¹˜
 
-    GLDWDATA			m_sHP;						//	»ý¸í·®. ( ÇöÀç/ÃÖ´ë·® )
-    GLDWDATA			m_sMP;						//	Á¤½Å·®. ( ÇöÀç/ÃÖ´ë·® )
-    GLDWDATA			m_sSP;						//	±Ù·Â·®.	( ÇöÀç/ÃÖ´ë·® )
-    GLPADATA			m_sCP;						//  Combat Point. (ÇöÀç/ÃÖ´ë·® )
+    GLDWDATA			m_sHP;						//	ìƒëª…ëŸ‰. ( í˜„ìž¬/ìµœëŒ€ëŸ‰ )
+    GLDWDATA			m_sMP;						//	ì •ì‹ ëŸ‰. ( í˜„ìž¬/ìµœëŒ€ëŸ‰ )
+    GLDWDATA			m_sSP;						//	ê·¼ë ¥ëŸ‰.	( í˜„ìž¬/ìµœëŒ€ëŸ‰ )
+    GLPADATA			m_sCP;						//  Combat Point. (í˜„ìž¬/ìµœëŒ€ëŸ‰ )
 
-    WORD				m_wPK;						//	ÃÑ PK È½¼ö.
+    WORD				m_wPK;						//	ì´ PK íšŸìˆ˜.
 
-    bool				m_bEventBuster;				//	ÀÌº¥Æ® ÁßÀÎÁö ¾Æ´ÑÁö
+    bool				m_bEventBuster;				//	ì´ë²¤íŠ¸ ì¤‘ì¸ì§€ ì•„ë‹Œì§€
 
-    __time64_t			m_tLoginTime;				//  ·Î±ä ½Ã°£ÀÌ³ª ÀÌº¥Æ® ½ÃÀÛ½Ã°£
+    __time64_t			m_tLoginTime;				//  ë¡œê¸´ ì‹œê°„ì´ë‚˜ ì´ë²¤íŠ¸ ì‹œìž‘ì‹œê°„
 
-    int					m_EventStartLv;				//  ÀÌº¥Æ® ÃÖ¼Ò ·¹º§
-    int					m_EventEndLv;				//  ÀÌº¥Æ® ÃÖ´ë ·¹º§
+    int					m_EventStartLv;				//  ì´ë²¤íŠ¸ ìµœì†Œ ë ˆë²¨
+    int					m_EventEndLv;				//  ì´ë²¤íŠ¸ ìµœëŒ€ ë ˆë²¨
 
-    int					m_RemainEventTime;			//  ÀÌº¥Æ® Àû¿ë±îÁö ³²Àº ½Ã°£
-    int					m_RemainBusterTime;			//  ºÎ½ºÅÍ ³²Àº½Ã°£
+    int					m_RemainEventTime;			//  ì´ë²¤íŠ¸ ì ìš©ê¹Œì§€ ë‚¨ì€ ì‹œê°„
+    int					m_RemainBusterTime;			//  ë¶€ìŠ¤í„° ë‚¨ì€ì‹œê°„
 
-    bool				m_bEventApply;				//  ÀÌº¥Æ® Àû¿ë´ë»ç ¿©ºÎ
-    bool				m_bEventStart;				//  ÀÌº¥Æ® ½ÃÀÛÇß´ÂÁö ¾Æ´ÑÁö, ÀÌº¥Æ® ´ë»óÀÎÁö
+    bool				m_bEventApply;				//  ì´ë²¤íŠ¸ ì ìš©ëŒ€ì‚¬ ì—¬ë¶€
+    bool				m_bEventStart;				//  ì´ë²¤íŠ¸ ì‹œìž‘í–ˆëŠ”ì§€ ì•„ë‹Œì§€, ì´ë²¤íŠ¸ ëŒ€ìƒì¸ì§€
 
-    int					m_EventStartTime;			//  ÀÌº¥Æ® Àû¿ë ½ÃÀÛ ½Ã°£
-    int					m_EventBusterTime;			//  ÀÌº¥Æ® ºÎ½ºÅÍ Å¸ÀÓ
-	float				m_EventBusterExpGain;		//	ÀÌº¥Æ® ºÎ½ºÅÍ - °æÇèÄ¡ È¹µæ ¹èÀ²
-	float				m_EventBusterItemGain;		//	ÀÌº¥Æ® ºÎ½ºÅÍ - ¾ÆÀÌÅÛ µå¶ø ¹èÀ²
+    int					m_EventStartTime;			//  ì´ë²¤íŠ¸ ì ìš© ì‹œìž‘ ì‹œê°„
+    int					m_EventBusterTime;			//  ì´ë²¤íŠ¸ ë¶€ìŠ¤í„° íƒ€ìž„
+	float				m_EventBusterExpGain;		//	ì´ë²¤íŠ¸ ë¶€ìŠ¤í„° - ê²½í—˜ì¹˜ íšë“ ë°°ìœ¨
+	float				m_EventBusterItemGain;		//	ì´ë²¤íŠ¸ ë¶€ìŠ¤í„° - ì•„ì´í…œ ë“œëž ë°°ìœ¨
 
-    /// º£Æ®³² Å½´Ð ¹æÁö ½Ã½ºÅÛ º¯¼ö
-    LONGLONG			m_VietnamGameTime;			//	ÀúÀåµÈ ´©Àû ½Ã°£
-    BYTE				m_dwVietnamGainType;		//  º£Æ®³² Å½´Ð ¹æÁö ½Ã½ºÅÛ 
-    DWORD				m_dwVietnamInvenCount;		// ¿Å±æ¼ö ÀÖ´Â ¾ÆÀÌÅÛÀÇ °¹¼ö
+    /// ë² íŠ¸ë‚¨ íƒë‹‰ ë°©ì§€ ì‹œìŠ¤í…œ ë³€ìˆ˜
+    LONGLONG			m_VietnamGameTime;			//	ì €ìž¥ëœ ëˆ„ì  ì‹œê°„
+    BYTE				m_dwVietnamGainType;		//  ë² íŠ¸ë‚¨ íƒë‹‰ ë°©ì§€ ì‹œìŠ¤í…œ 
+    DWORD				m_dwVietnamInvenCount;		// ì˜®ê¸¸ìˆ˜ ìžˆëŠ” ì•„ì´í…œì˜ ê°¯ìˆ˜
 
-    TCHAR				m_szPhoneNumber[SMS_RECEIVER]; // Ä³¸¯ÅÍ Æù ¹øÈ£
+    TCHAR				m_szPhoneNumber[SMS_RECEIVER]; // ìºë¦­í„° í° ë²ˆí˜¸
 
-    float				m_fCDMSafeTime;				// CDM ºÎÈ°¾ÈÀü ½Ã°£
-	float				m_fRemainMacroTime;			// ¸ÅÅ©·Î ³²Àº ½Ã°£;
+    float				m_fCDMSafeTime;				// CDM ë¶€í™œì•ˆì „ ì‹œê°„
+	float				m_fRemainMacroTime;			// ë§¤í¬ë¡œ ë‚¨ì€ ì‹œê°„;
 
 	DWORD				m_dwPKScore;
 	DWORD				m_dwPKDeath;
@@ -2662,7 +2662,7 @@ public:
     void SetUserID( DWORD dwUserID) { m_dwUserID = dwUserID; }
     DWORD GetUserID() { return m_dwUserID; }
 
-    //! Å¬·´ ¹øÈ£
+    //! í´ëŸ½ ë²ˆí˜¸
     DWORD GetClubDbNum() const { return m_ClubDbNum; }
 
     VOID RegistProperty();
@@ -2670,23 +2670,23 @@ public:
     SCHARDATA &GETCHARDATA ()			{ return *this; }
     EMCHARINDEX GETCHARINDEX () const	{ return CharClassToIndex ( m_emClass ); }
 
-    bool IsKEEP_STORAGE ( DWORD dwCHANNEL );	//	ÇØ´ç ¹øÈ£ÀÇ ¶ôÄ¿¿¡ ¹°°ÇÀ» ¸Ã±æ¼ö ÀÖ´ÂÁö °Ë»ç.
+    bool IsKEEP_STORAGE ( DWORD dwCHANNEL );	//	í•´ë‹¹ ë²ˆí˜¸ì˜ ë½ì»¤ì— ë¬¼ê±´ì„ ë§¡ê¸¸ìˆ˜ ìžˆëŠ”ì§€ ê²€ì‚¬.
     CTime GetStorageTime (  DWORD dwCHANNEL );
     WORD GetOnINVENLINE ();
     void CalcPREMIUM ();
 
-	// Ä³¸¯ÅÍÀÇ ÀüÃ¼ ½ºÅÈÆ÷ÀÎÆ®¸¦ ±¸ÇÑ´Ù;
+	// ìºë¦­í„°ì˜ ì „ì²´ ìŠ¤íƒ¯í¬ì¸íŠ¸ë¥¼ êµ¬í•œë‹¤;
 	inline const DWORD GetSumStats () { return m_sStats.GetSumStats() + m_wStatsPoint; }
 
-    //! »ç¿ëÀÚ ±ÇÇÑ Level
+    //! ì‚¬ìš©ìž ê¶Œí•œ Level
     inline void SetUserLevel(DWORD UserLevel) { m_dwUserLvl=UserLevel; }
     inline DWORD UserLevel() const { return m_dwUserLvl; }
-    //! Ä³¸¯ÅÍ DB ¹øÈ£
+    //! ìºë¦­í„° DB ë²ˆí˜¸
     inline DWORD CharDbNum() const { return m_CharDbNum; }
 
 	inline DWORD SvrGroupNum() const { return m_dwServerID; }	//ServerGroupNum
 
-    //! ÀÎº¥Åä¸® ¼ÒÁö ±Ý¾×
+    //! ì¸ë²¤í† ë¦¬ ì†Œì§€ ê¸ˆì•¡
     inline LONGLONG GetInvenMoney() const { return m_lnMoney; }
     void SetInvenMoney( LONGLONG llMoney );
 	/*inline void InvenMoneySubtract(LONGLONG SubtractMoney)
@@ -2709,7 +2709,7 @@ public:
 	inline LONGLONG GetTempInvenMoney() const { return m_lnTempMoney; }
 	void SetTempInvenMoney( LONGLONG llMoney );
 
-    //! ÀÌ¸§
+    //! ì´ë¦„
     const char* GetName() const { return m_szName; }
 
     void SetName(const char* szName)
@@ -2723,7 +2723,7 @@ public:
         StringCchCopy(m_szName, CHAR_SZNAME, Name.c_str());
     }
 
-    //! º°¸í
+    //! ë³„ëª…
     void SetNickName(const char* szName)
     {
         if (szName)
@@ -2737,12 +2737,12 @@ public:
 
     const char* GetNickName() const { return m_szNick; }
 
-    //! Å¬·´ Å»Åð½Ã°£
+    //! í´ëŸ½ íƒˆí‡´ì‹œê°„
     void SetClubSecedeTime(const __time64_t& sTime) { m_tSECEDE = sTime; }
     __time64_t GetClubSecedeTime() const { return m_tSECEDE; }
 
 
-	// Ä³¸¯ÅÍ Validation ¿¡¼­ Àß¸øµÈ µ¥ÀÌÅÍ¸¦ ¹Ù·Î Àâ±â À§ÇØ¼­ »ç¿ë
+	// ìºë¦­í„° Validation ì—ì„œ ìž˜ëª»ëœ ë°ì´í„°ë¥¼ ë°”ë¡œ ìž¡ê¸° ìœ„í•´ì„œ ì‚¬ìš©
 	void SetChaStats( SCHARSTATS &sStats ) { m_sStats = sStats; }
 	void SetChaAttack( int nAttack ) { m_powerAttack = nAttack; }
 	void SetChaDefence( int nDefence ) { m_powerDefence = nDefence; }	
@@ -2890,7 +2890,7 @@ enum EMSHOP
     PURKEY_LENGTH = 30,
 };
 
-//! Shop ¿¡¼­ ±¸¸ÅÇÑ ¾ÆÀÌÅÛ¸®½ºÆ®¸¦ °¡Á®¿À±â À§ÇÑ ±¸Á¶Ã¼
+//! Shop ì—ì„œ êµ¬ë§¤í•œ ì•„ì´í…œë¦¬ìŠ¤íŠ¸ë¥¼ ê°€ì ¸ì˜¤ê¸° ìœ„í•œ êµ¬ì¡°ì²´
 struct SHOPPURCHASE
 {    
     WORD wItemMain;
@@ -2958,7 +2958,7 @@ typedef MAPSHOP::value_type                 MAPSHOP_VALUE;
 typedef std::map<DWORD,std::string>			MAPSHOP_KEY;
 typedef MAPSHOP_KEY::iterator				MAPSHOP_KEY_ITER;
 
-//Serialization - ÀÏ´Ü ´Ù ³ÖÀÚ
+//Serialization - ì¼ë‹¨ ë‹¤ ë„£ìž
 
 typedef std::map<DWORD,SCHARSKILL>			SKILL_MAP;
 typedef SKILL_MAP::iterator					SKILL_MAP_ITER;
@@ -2968,110 +2968,110 @@ struct SCHARDATA2 : public SCHARDATA
 {
     char					m_szUID[USR_ID_LENGTH+1];
 
-	SKILL_MAP				m_ExpChangeSkills;					//  º¯ÀåÈÄ ½ºÅ³¸®½ºÆ®
-	SKILL_MAP				m_ExpSkills;						//	¼ö·Ã ½ºÅ³ ¼Ó¼º.
-    SITEMCUSTOM				m_PutOnItems[SLOT_TSIZE];			//	Âø¿ë Item.
+	SKILL_MAP				m_ExpChangeSkills;					//  ë³€ìž¥í›„ ìŠ¤í‚¬ë¦¬ìŠ¤íŠ¸
+	SKILL_MAP				m_ExpSkills;						//	ìˆ˜ë ¨ ìŠ¤í‚¬ ì†ì„±.
+    SITEMCUSTOM				m_PutOnItems[SLOT_TSIZE];			//	ì°©ìš© Item.
 
-    WORD					m_wSKILLQUICK_ACT;					//	½ºÅ³ Äü½½·ÔÁß ¾×Æ¼ºêµÈ ½ºÅ³.
-    SNATIVEID				m_sSKILLQUICK[EMSKILLQUICK_SIZE];	//	½ºÅ³ Äü½½·Ô.
-    SACTION_SLOT			m_sACTIONQUICK[EMACTIONQUICK_SIZE];	//	¾×¼Ç Äü½½·Ô.
+    WORD					m_wSKILLQUICK_ACT;					//	ìŠ¤í‚¬ í€µìŠ¬ë¡¯ì¤‘ ì•¡í‹°ë¸Œëœ ìŠ¤í‚¬.
+    SNATIVEID				m_sSKILLQUICK[EMSKILLQUICK_SIZE];	//	ìŠ¤í‚¬ í€µìŠ¬ë¡¯.
+    SACTION_SLOT			m_sACTIONQUICK[EMACTIONQUICK_SIZE];	//	ì•¡ì…˜ í€µìŠ¬ë¡¯.
 
 	SPLAYER_STREAK			m_PKStreakData;
 
-    GLInventory				m_cInventory;						//	ÀÎº¥Åä¸®.
-	SINVEN_MOVE_ITEM_SORT	m_sSwapInventory[ EInvenTotalSlot ]; // ÀÎº¥Åä¸® Á¤¸®¸¦ À§ÇØ¼­ »ç¿ëµÇ´Â ÀÓ½Ã ÀúÀå°ø°£
+    GLInventory				m_cInventory;						//	ì¸ë²¤í† ë¦¬.
+	SINVEN_MOVE_ITEM_SORT	m_sSwapInventory[ EInvenTotalSlot ]; // ì¸ë²¤í† ë¦¬ ì •ë¦¬ë¥¼ ìœ„í•´ì„œ ì‚¬ìš©ë˜ëŠ” ìž„ì‹œ ì €ìž¥ê³µê°„
 
-    BOOL					m_bServerStorage;					//	Ã¢°í À¯È¿ÇÔ. ( ¼­¹öÃø. ) ( »õ·Î »ý¼ºµÇ´Â Ä³¸¯ÅÍ´Â ¹«Á¶°Ç À¯È¿ÇÏ°Ô »ý¼º½Ã Ã¼Å©ÇÔ. - GLCHARLOGIC::INIT_DATA() )
-    LONGLONG				m_lnStorageMoney;					//	Ã¢°í ¼ÒÁö ±Ý¾×.
-    BOOL					m_bStorage[EMSTORAGE_CHANNEL];		//	Ã¢°í À¯È¿ÇÔ. ( Å¬¶óÀÌ¾ðÆ®Ãø. )
-    GLInventoryStorage		m_cStorage[EMSTORAGE_CHANNEL];		//	Ã¢°í.
+    BOOL					m_bServerStorage;					//	ì°½ê³  ìœ íš¨í•¨. ( ì„œë²„ì¸¡. ) ( ìƒˆë¡œ ìƒì„±ë˜ëŠ” ìºë¦­í„°ëŠ” ë¬´ì¡°ê±´ ìœ íš¨í•˜ê²Œ ìƒì„±ì‹œ ì²´í¬í•¨. - GLCHARLOGIC::INIT_DATA() )
+    LONGLONG				m_lnStorageMoney;					//	ì°½ê³  ì†Œì§€ ê¸ˆì•¡.
+    BOOL					m_bStorage[EMSTORAGE_CHANNEL];		//	ì°½ê³  ìœ íš¨í•¨. ( í´ë¼ì´ì–¸íŠ¸ì¸¡. )
+    GLInventoryStorage		m_cStorage[EMSTORAGE_CHANNEL];		//	ì°½ê³ .
 
-    GLQuestPlay				m_cQuestPlay;						//	Äù½ºÆ®.
+    GLQuestPlay				m_cQuestPlay;						//	í€˜ìŠ¤íŠ¸.
 	
-	//¼ÂÆ® ¾ÆÀÌÅÛ °Ë»ö Á¤º¸
-	VSSETITEMINFO			m_vInfoPutOnSetItem;				// ÀåÂøµÈ ¼ÂÆ®¾ÆÀÌÅÛ °Ë»ö Á¤º¸
+	//ì…‹íŠ¸ ì•„ì´í…œ ê²€ìƒ‰ ì •ë³´
+	VSSETITEMINFO			m_vInfoPutOnSetItem;				// ìž¥ì°©ëœ ì…‹íŠ¸ì•„ì´í…œ ê²€ìƒ‰ ì •ë³´
 
-    //	¼­¹ö Àü¿ë.
-    MAPSHOP					m_mapCharged;						//	±¸ÀÔÇÑ ¾ÆÀÌÅÛ ¸ñ·Ï.
+    //	ì„œë²„ ì „ìš©.
+    MAPSHOP					m_mapCharged;						//	êµ¬ìž…í•œ ì•„ì´í…œ ëª©ë¡.
 
-    //	Å¬¶óÀÌ¾ðÆ® Àü¿ë.
-    GLInventoryBank			m_cInvenCharged;					//	±¸ÀÔÇÑ ¾ÆÀÌÅÛ ÀÎº¥.
-    MAPSHOP_KEY				m_mapChargedKey;					//	±¸ÀÔÇÑ ¾ÆÀÌÅÛ ÀÎº¥ÀÇ ÇØ´ç À§Ä¡ purkey Ã£±â.
+    //	í´ë¼ì´ì–¸íŠ¸ ì „ìš©.
+    GLInventoryBank			m_cInvenCharged;					//	êµ¬ìž…í•œ ì•„ì´í…œ ì¸ë²¤.
+    MAPSHOP_KEY				m_mapChargedKey;					//	êµ¬ìž…í•œ ì•„ì´í…œ ì¸ë²¤ì˜ í•´ë‹¹ ìœ„ì¹˜ purkey ì°¾ê¸°.
 
-    //	Note : ÃÊ±â ½ÃÀÛµÉ ¸Ê, ¸Ê À§Ä¡°ª.
+    //	Note : ì´ˆê¸° ì‹œìž‘ë  ë§µ, ë§µ ìœ„ì¹˜ê°’.
     //
-    SNATIVEID			m_sStartMapID;				//	ÃÊ±â ½ÃÀÛ ¸Ê.
-    DWORD				m_dwStartGate;				//	ÃÊ±â ½ÃÀÛ °³ÀÌÆ®.
-    D3DXVECTOR3			m_vStartPos;				//	ÃÊ±â ½ÃÀÛ À§Ä¡.
+    SNATIVEID			m_sStartMapID;				//	ì´ˆê¸° ì‹œìž‘ ë§µ.
+    DWORD				m_dwStartGate;				//	ì´ˆê¸° ì‹œìž‘ ê°œì´íŠ¸.
+    D3DXVECTOR3			m_vStartPos;				//	ì´ˆê¸° ì‹œìž‘ ìœ„ì¹˜.
 
-    SNATIVEID			m_sSaveMapID;				//	Á¾·á ¸Ê.
-    D3DXVECTOR3			m_vSavePos;					//	Á¾·á À§Ä¡.
+    SNATIVEID			m_sSaveMapID;				//	ì¢…ë£Œ ë§µ.
+    D3DXVECTOR3			m_vSavePos;					//	ì¢…ë£Œ ìœ„ì¹˜.
 
-    SNATIVEID			m_sLastCallMapID;			//	Á÷Àü±ÍÈ¯ ¸Ê.
-    D3DXVECTOR3			m_vLastCallPos;				//	Á÷Àü±ÍÈ¯ À§Ä¡.
+    SNATIVEID			m_sLastCallMapID;			//	ì§ì „ê·€í™˜ ë§µ.
+    D3DXVECTOR3			m_vLastCallPos;				//	ì§ì „ê·€í™˜ ìœ„ì¹˜.
 
-    EMIP_BONUS_CLASS	m_emIPBonus;				// IPº¸³Ê½º
-    SChinaTime			m_sChinaTime;				// Áß±¹ ½Ã°£º° ¼öÀÍ
-    SEventTime			m_sEventTime;				// ÀÌº¥Æ® ½Ã°£
+    EMIP_BONUS_CLASS	m_emIPBonus;				// IPë³´ë„ˆìŠ¤
+    SChinaTime			m_sChinaTime;				// ì¤‘êµ­ ì‹œê°„ë³„ ìˆ˜ìµ
+    SEventTime			m_sEventTime;				// ì´ë²¤íŠ¸ ì‹œê°„
 
-    SVietnamGainSystem  m_sVietnamSystem;			// º£Æ®³² Å½´Ð¹æÁö ½Ã½ºÅÛ
-    GLInventory			m_cVietnamInventory;		// º£Æ®³² ÀúÀåÇÑ Å½´Ð ÀÎº¥Åä¸®
-    bool				m_bVietnamLevelUp;			// º£Æ®³² °æÇèÄ¡ È¹µæ ¾ÆÀÌÅÛ »ç¿ë½Ã ¿©·¯´Ü°èÀÇ ·¹º§À» Áõ°¡½ÃÅ³ ¼ö ÀÖ´Ù.
+    SVietnamGainSystem  m_sVietnamSystem;			// ë² íŠ¸ë‚¨ íƒë‹‰ë°©ì§€ ì‹œìŠ¤í…œ
+    GLInventory			m_cVietnamInventory;		// ë² íŠ¸ë‚¨ ì €ìž¥í•œ íƒë‹‰ ì¸ë²¤í† ë¦¬
+    bool				m_bVietnamLevelUp;			// ë² íŠ¸ë‚¨ ê²½í—˜ì¹˜ íšë“ ì•„ì´í…œ ì‚¬ìš©ì‹œ ì—¬ëŸ¬ë‹¨ê³„ì˜ ë ˆë²¨ì„ ì¦ê°€ì‹œí‚¬ ìˆ˜ ìžˆë‹¤.
 
-    // ¾ÆÀÌÅÛ °³Á¶ Á¤º¸	// ITEMREBUILD_MARK
-    BOOL			m_bRebuildOpen;					// °³Á¶Ã¢ ¿ÀÇÂ À¯¹«
+    // ì•„ì´í…œ ê°œì¡° ì •ë³´	// ITEMREBUILD_MARK
+    BOOL			m_bRebuildOpen;					// ê°œì¡°ì°½ ì˜¤í”ˆ ìœ ë¬´
 	WORD			m_wRebuildType;
-    SINVEN_POS		m_sRebuildItem;				// °³Á¶Ã¢ µî·ÏµÈ ÀÎº¥Åä¸® ¾ÆÀÌÅÛ
-	SINVEN_POS		m_sStampItem;				// °³Á¶Ã¢ µî·ÏµÈ ÀÎÀå Ä«µå;
-	SINVEN_POS		m_sPreInventoryItem;		// °³Á¶¿ë ÀÎº¥Åä¸®¿¡¼­ µé¾î¿Ã¸° ÀÓ½Ã ¾ÆÀÌÅÛ	
-	ITEM_RANDOMOP_UTILL::FixOption	m_fixOption;			// ÀÎÀå Ä«µå·Î °íÁ¤ ½ÃÅ² ¾ÆÀÌÅÛ ¿É¼Ç;
-    LONGLONG						m_i64RebuildCost;			// °³Á¶½Ã ÇÊ¿äÇÑ ±Ý¾×
-    LONGLONG						m_i64RebuildInput;			// °³Á¶Ã¢ µî·ÏÇÑ ±Ý¾×
+    SINVEN_POS		m_sRebuildItem;				// ê°œì¡°ì°½ ë“±ë¡ëœ ì¸ë²¤í† ë¦¬ ì•„ì´í…œ
+	SINVEN_POS		m_sStampItem;				// ê°œì¡°ì°½ ë“±ë¡ëœ ì¸ìž¥ ì¹´ë“œ;
+	SINVEN_POS		m_sPreInventoryItem;		// ê°œì¡°ìš© ì¸ë²¤í† ë¦¬ì—ì„œ ë“¤ì–´ì˜¬ë¦° ìž„ì‹œ ì•„ì´í…œ	
+	ITEM_RANDOMOP_UTILL::FixOption	m_fixOption;			// ì¸ìž¥ ì¹´ë“œë¡œ ê³ ì • ì‹œí‚¨ ì•„ì´í…œ ì˜µì…˜;
+    LONGLONG						m_i64RebuildCost;			// ê°œì¡°ì‹œ í•„ìš”í•œ ê¸ˆì•¡
+    LONGLONG						m_i64RebuildInput;			// ê°œì¡°ì°½ ë“±ë¡í•œ ê¸ˆì•¡
 
-    bool				m_bTracingUser;			// ÇöÀç ÃßÀûÁßÀÎ À¯ÀúÀÎÁö ¾Æ´ÑÁö
+    bool				m_bTracingUser;			// í˜„ìž¬ ì¶”ì ì¤‘ì¸ ìœ ì €ì¸ì§€ ì•„ë‹Œì§€
 
-	// ¿ìÆí
+	// ìš°íŽ¸
 	SINVEN_POS			m_sPostItemPos;
 	SITEMCUSTOM			m_sPostItem;
 
-    // Note : ¼­¹öÀü¿ë ÀúÀå,·Îµå Áö¼Ó SKILLFACT
-    SCHARSAVESKILLFACT m_sSAVESKILLFACT[SKILLFACT_SIZE]; // ÀúÀå¿ë ½ºÅ³ Á¤º¸ ¹è¿­
+    // Note : ì„œë²„ì „ìš© ì €ìž¥,ë¡œë“œ ì§€ì† SKILLFACT
+    SCHARSAVESKILLFACT m_sSAVESKILLFACT[SKILLFACT_SIZE]; // ì €ìž¥ìš© ìŠ¤í‚¬ ì •ë³´ ë°°ì—´
 
     typedef std::map<DWORD, ITEM_COOLTIME>	COOLTIME_MAP;
     typedef COOLTIME_MAP::iterator			COOLTIME_MAP_ITER;
     typedef COOLTIME_MAP::const_iterator	COOLTIME_MAP_CITER;
     typedef COOLTIME_MAP::value_type        COOLTIME_MAP_VALUE;
 
-    COOLTIME_MAP m_mapCoolTimeType; //! ¾ÆÀÌÅÛ Å¸ÀÔº° ÄðÅ¸ÀÓ
-    COOLTIME_MAP m_mapCoolTimeID;   //! ¾ÆÀÌÅÛ MID/SIDº° ÄðÅ¸ÀÓ
+    COOLTIME_MAP m_mapCoolTimeType; //! ì•„ì´í…œ íƒ€ìž…ë³„ ì¿¨íƒ€ìž„
+    COOLTIME_MAP m_mapCoolTimeID;   //! ì•„ì´í…œ MID/SIDë³„ ì¿¨íƒ€ìž„
 
 	//
 	//mjeon.CaptureTheField
 	//
-	int					m_nContributionPoint;		//´©Àû ±â¿©µµ ( = RewardContributionÀÇ ´©Àû°ª)
-	int					m_nRewardContribution;		//Á÷Àü CTF¿¡¼­ º¸»ó¹ÞÀº ±â¿©µµ (DB ÀúÀå ÈÄ¿¡´Â ¹Ýµå½Ã 0À¸·Î ¸®¼ÂÇÏÀÚ)
+	int					m_nContributionPoint;		//ëˆ„ì  ê¸°ì—¬ë„ ( = RewardContributionì˜ ëˆ„ì ê°’)
+	int					m_nRewardContribution;		//ì§ì „ CTFì—ì„œ ë³´ìƒë°›ì€ ê¸°ì—¬ë„ (DB ì €ìž¥ í›„ì—ëŠ” ë°˜ë“œì‹œ 0ìœ¼ë¡œ ë¦¬ì…‹í•˜ìž)
 
 	PVP_PERFORMANCE		m_PvPPerformance;
 
 	LONGLONG m_TexasHoldemChip;
     __time64_t m_ConfignmentSaleSlotExpansionDate;
 
-	// Hire Summon °ü·Ã;
-	// Field <-> Field °£ÀÇ ÀÌµ¿¿¡µµ ¹ÝÀÀÇØ¾ßÇÏ±â ¶§¹®¿¡ »ó´ÜÀ¸·Î ¿Ã·È´Ù;
-	SNATIVEID m_sBasicSummonID;		// °í¿ë ¼ÒÈ¯¼ö ID;
-	SSUMMONABLE	m_sSummonable;		// °í¿ë ¼ÒÈ¯¼ö ¼ÒÈ¯°¡´É È¿°ú;
+	// Hire Summon ê´€ë ¨;
+	// Field <-> Field ê°„ì˜ ì´ë™ì—ë„ ë°˜ì‘í•´ì•¼í•˜ê¸° ë•Œë¬¸ì— ìƒë‹¨ìœ¼ë¡œ ì˜¬ë ¸ë‹¤;
+	SNATIVEID m_sBasicSummonID;		// ê³ ìš© ì†Œí™˜ìˆ˜ ID;
+	SSUMMONABLE	m_sSummonable;		// ê³ ìš© ì†Œí™˜ìˆ˜ ì†Œí™˜ê°€ëŠ¥ íš¨ê³¼;
 
-	// Ä³¸¯ÅÍ ½½·Ô µ¥ÀÌÅÍ;
+	// ìºë¦­í„° ìŠ¬ë¡¯ ë°ì´í„°;
 	WORD m_wSlotIndex;
 	bool m_arrLockSlotState[ EMCHAR_SLOT_DATA_SIZE ];
 
-	//	°³Á¶ ÈÄ È®Á¤ Áþ±â ÀüÀÇ ¹é¾÷ ÀÎº¥Åä¸® ¾ÆÀÌÅÛ Á¤º¸;
+	//	ê°œì¡° í›„ í™•ì • ì§“ê¸° ì „ì˜ ë°±ì—… ì¸ë²¤í† ë¦¬ ì•„ì´í…œ ì •ë³´;
 	SINVENITEM m_sBackUpRebuildInvenItem;
 
 	//ADDED BY EJSAYAAA RANKINGS
-	RANKINGMAP				m_mapRankings;						//	±¸ÀÔÇÑ ¾ÆÀÌÅÛ ¸ñ·Ï.
-	RANKINGMAP				m_mapRankingsPK;						//	±¸ÀÔÇÑ ¾ÆÀÌÅÛ ¸ñ·Ï.
-	RANKINGMAP				m_mapRankingsRich;						//	±¸ÀÔÇÑ ¾ÆÀÌÅÛ ¸ñ·Ï.
+	RANKINGMAP				m_mapRankings;						//	êµ¬ìž…í•œ ì•„ì´í…œ ëª©ë¡.
+	RANKINGMAP				m_mapRankingsPK;						//	êµ¬ìž…í•œ ì•„ì´í…œ ëª©ë¡.
+	RANKINGMAP				m_mapRankingsRich;						//	êµ¬ìž…í•œ ì•„ì´í…œ ëª©ë¡.
 
     SCHARDATA2();
 	virtual ~SCHARDATA2() {}
@@ -3079,7 +3079,7 @@ struct SCHARDATA2 : public SCHARDATA
 
     EMCHARINDEX GETCHARINDEX () const { return CharClassToIndex ( m_emClass ); }
 
-	// Ä³¸¯ÅÍ µ¥ÀÌÅÍÁß ÀÏºÎ°¡ ÇØÅ· ¶Ç´Â ¹ö±×µîÀÇ ¿øÀÎÀ¸·Î Àß¸øµÈ °ªÀÌ µé¾î°¡´Â °æ¿ì°¡ ÀÖ¾î¼­ ÀÏÁ¤ ¹üÀ§¸¦ ¹þ¾î³ª¸é 0À¸·Î ¼ÂÆÃ
+	// ìºë¦­í„° ë°ì´í„°ì¤‘ ì¼ë¶€ê°€ í•´í‚¹ ë˜ëŠ” ë²„ê·¸ë“±ì˜ ì›ì¸ìœ¼ë¡œ ìž˜ëª»ëœ ê°’ì´ ë“¤ì–´ê°€ëŠ” ê²½ìš°ê°€ ìžˆì–´ì„œ ì¼ì • ë²”ìœ„ë¥¼ ë²—ì–´ë‚˜ë©´ 0ìœ¼ë¡œ ì…‹íŒ…
 	BOOL ValidationCharData();
 	BOOL ValidationCharStateMin(WORD *value);
 	BOOL ValidationCharValueMin(int *value);
@@ -3129,7 +3129,7 @@ struct SCHARDATA2 : public SCHARDATA
     BOOL SETSTORAGE_BYBUF ( se::ByteStream &ByteStream );
     BOOL GETSTORAGE_BYBUF ( se::ByteStream &ByteStream ) const;
 
-    //! Quest ¼¼ÆÃ, bCheck °¡ true ÀÌ¸é data ¿¡ ¾ø´Â Äù½ºÆ®´Â »èÁ¦µÈ´Ù.
+    //! Quest ì„¸íŒ…, bCheck ê°€ true ì´ë©´ data ì— ì—†ëŠ” í€˜ìŠ¤íŠ¸ëŠ” ì‚­ì œëœë‹¤.
 	DWORD		GetQuestPlayDataSize();
 	BOOL		GetQuestPlayData( BYTE* pDest, const DWORD dwDestSize );
     BOOL		SETQUESTPLAY(se::ByteStream& ByteStream, bool bCheck);
@@ -3147,7 +3147,7 @@ struct SCHARDATA2 : public SCHARDATA
 	BOOL SETSHOPPURCHASE ( VECSHOP &vecSHOP );
 	BOOL SETRANKINGS ( VECRANKING &vecRANK , bool bPk = false , bool bLevel = false , bool bRich = false );
 
-    // º£Æ®³² Å½´Ð¹æÁö ½Ã½ºÅÛ Ãß°¡¿¡ µû¸¥ Ä³¸¯ÅÍ Ãß°¡ ÀÎº¥Åä¸® È®Àå
+    // ë² íŠ¸ë‚¨ íƒë‹‰ë°©ì§€ ì‹œìŠ¤í…œ ì¶”ê°€ì— ë”°ë¥¸ ìºë¦­í„° ì¶”ê°€ ì¸ë²¤í† ë¦¬ í™•ìž¥
     DWORD		GetVTAddInventoryDataSize();
 	BOOL		GetVTAddInventoryData( BYTE* pDest, const DWORD dwDestSize );
 	BOOL SETVTADDINVENTORY_BYBUF ( se::ByteStream &ByteStream );
@@ -3164,7 +3164,7 @@ struct SCHARDATA2 : public SCHARDATA
     BOOL SETSKILLFACT_BYBUF( se::ByteStream &ByteStream ); 
     BOOL GETSKILLFACT_BYBUF( se::ByteStream &ByteStream ) const; 
 
-	//! °³ÀÎ¶ôÄ¿ ¼ÒÁö ±Ý¾×
+	//! ê°œì¸ë½ì»¤ ì†Œì§€ ê¸ˆì•¡
 	inline LONGLONG GetStorageMoney() const { return m_lnStorageMoney; }
 	void SetStorageMoney( LONGLONG llMoney );
 	void AddStorageMoney( LONGLONG llMoney );
@@ -3184,7 +3184,7 @@ public:
     BOOL LOADFILE(const std::string& FileName);
 
 public:
-    //	Å¬¶óÀÌ¾ðÆ® Àü¿ë.
+    //	í´ë¼ì´ì–¸íŠ¸ ì „ìš©.
     BOOL ADDSHOPPURCHASE ( const char* szPurKey, SNATIVEID nidITEM );
     BOOL DELSHOPPURCHASE ( const DWORD dwID );
 
@@ -3192,7 +3192,7 @@ public:	// ITEMREBUILD_MARK
     SITEMCUSTOM GET_REBUILD_ITEM() const;
 	SITEMCUSTOM GET_REBUILD_ITEM_BACKUP() const;
 	SITEMCUSTOM GET_STAMP_ITEM() const;
-    SITEMCUSTOM GET_PREHOLD_ITEM() const;	// ÀÓ½Ã·Î µé¾î¿Ã¸° ¾ÆÀÌÅÛ;
+    SITEMCUSTOM GET_PREHOLD_ITEM() const;	// ìž„ì‹œë¡œ ë“¤ì–´ì˜¬ë¦° ì•„ì´í…œ;
 	void RESET_FIX_OPTION();
 	void PUSH_FIX_OPTION(const BYTE cOptType, const DWORD nFixMaximum);
 	const BYTE GET_FIX_OPTION_TYPE ( const UINT _nIndex ) const;
@@ -3236,8 +3236,8 @@ public:
 	const SITEMCUSTOM& GetPostItem() { return m_sPostItem; }
 
 public:
-	SCHARDATA2( SCHARDATA2& data )		{ Assign(data); }//GASSERT(0&&"¹¬½ÃÀû º¹»ç ºÒÇã!"); }
-	SCHARDATA2& operator= ( SCHARDATA2& data )	{ Assign(data); return *this; }//GASSERT(0&&"¹¬½ÃÀû º¹»ç ºÒÇã!"); return *this; }
+	SCHARDATA2( SCHARDATA2& data )		{ Assign(data); }//GASSERT(0&&"ë¬µì‹œì  ë³µì‚¬ ë¶ˆí—ˆ!"); }
+	SCHARDATA2& operator= ( SCHARDATA2& data )	{ Assign(data); return *this; }//GASSERT(0&&"ë¬µì‹œì  ë³µì‚¬ ë¶ˆí—ˆ!"); return *this; }
 
 private:
 	friend class boost::serialization::access;

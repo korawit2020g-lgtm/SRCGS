@@ -198,12 +198,12 @@ const bool SEXPERIENCERATE::push_back(const SNATIVEID& _skillID, const DWORD _si
 {
 	if ( _sizeMax > 10 )
 		return false;
-	// ½ºÅ³ ¸®´º¾ó Àü±îÁö´Â °íÁ¤ °ª(4)·Î ¹öÆ¾´Ù;
-	// ±âÈ¹ÆÀ°ú ÇùÀÇ µÈ »çÇ×;
+	// ìŠ¤í‚¬ ë¦¬ë‰´ì–¼ ì „ê¹Œì§€ëŠ” ê³ ì • ê°’(4)ë¡œ ë²„í‹´ë‹¤;
+	// ê¸°íšíŒ€ê³¼ í˜‘ì˜ ëœ ì‚¬í•­;
 	//  [2/23/2015 gbgim];
-	// ´ç½Ã ½ºÅ³ ¸®´º¾ó °èÈ¹ÀÌ ÀÖ¾ú±â ¶§¹®¿¡ ÀÌÀü ÀÛ¾÷ÀÚ°¡ À§¿Í °°ÀÌ Àû¿ëÀÌ µÇ¾îÀÖ¾úÀ½;
-	// ±×·±µ¥ ½ºÅ³ ¸®´º¾ó °èÈ¹ÀÌ ¾ø¾îÁö°í ÁßÃ¸ È½¼ö¸¦ ´Ã·Á´Þ¶ó´Â ¿äÃ»ÀÌ¿Í¼­ ´Ü¼ø »çÀÌÁî¸¸ ´Ã¸²;
-	// ½ºÅ³ ¸®´º¾ó ½Ã ÀÌ ±â´ÉÀº special, side effect·Î °ü¸®°¡ µÇ¾î¾ß ¸ðµç Áö¼ÓÇü ½ºÅ³µî ¹ü¿ë¼ºÀÖ°Ô »ç¿ëÀÌ °¡´ÉÇØÁü;
+	// ë‹¹ì‹œ ìŠ¤í‚¬ ë¦¬ë‰´ì–¼ ê³„íšì´ ìžˆì—ˆê¸° ë•Œë¬¸ì— ì´ì „ ìž‘ì—…ìžê°€ ìœ„ì™€ ê°™ì´ ì ìš©ì´ ë˜ì–´ìžˆì—ˆìŒ;
+	// ê·¸ëŸ°ë° ìŠ¤í‚¬ ë¦¬ë‰´ì–¼ ê³„íšì´ ì—†ì–´ì§€ê³  ì¤‘ì²© íšŸìˆ˜ë¥¼ ëŠ˜ë ¤ë‹¬ë¼ëŠ” ìš”ì²­ì´ì™€ì„œ ë‹¨ìˆœ ì‚¬ì´ì¦ˆë§Œ ëŠ˜ë¦¼;
+	// ìŠ¤í‚¬ ë¦¬ë‰´ì–¼ ì‹œ ì´ ê¸°ëŠ¥ì€ special, side effectë¡œ ê´€ë¦¬ê°€ ë˜ì–´ì•¼ ëª¨ë“  ì§€ì†í˜• ìŠ¤í‚¬ë“± ë²”ìš©ì„±ìžˆê²Œ ì‚¬ìš©ì´ ê°€ëŠ¥í•´ì§;
 
 	if ( _fLifeTime == 0.0f || _fIncreaseRate == 0.0f )
 		return false;
@@ -390,17 +390,17 @@ VOID SCHARDATA::RegistProperty()
 
 bool SCHARDATA::IsKEEP_STORAGE ( DWORD dwCHANNEL )
 {
-	//	±âº» Ã¢°íÀÏ °æ¿ì Âü.
+	//	ê¸°ë³¸ ì°½ê³ ì¼ ê²½ìš° ì°¸.
 	if ( EMSTORAGE_CHANNEL_DEF <= dwCHANNEL && dwCHANNEL < EMSTORAGE_CHANNEL_DEF+EMSTORAGE_CHANNEL_DEF_SIZE )
         return true;
 
-	//	Ãß°¡ Ã¢°íÀÏ °æ¿ì.
+	//	ì¶”ê°€ ì°½ê³ ì¼ ê²½ìš°.
 	if ( EMSTORAGE_CHANNEL_SPAN <= dwCHANNEL && dwCHANNEL < EMSTORAGE_CHANNEL_SPAN+EMSTORAGE_CHANNEL_SPAN_SIZE )
 	{
 		return m_bSTORAGE[dwCHANNEL-EMSTORAGE_CHANNEL_SPAN];
 	}
 
-	//	Ãß°¡ Ã¢°íÀÏ °æ¿ì.
+	//	ì¶”ê°€ ì°½ê³ ì¼ ê²½ìš°.
 	if ( EMSTORAGE_CHANNEL_PREMIUM <= dwCHANNEL && dwCHANNEL < EMSTORAGE_CHANNEL_PREMIUM+EMSTORAGE_CHANNEL_PREMIUM_SIZE )
 	{
 		return m_bPREMIUM;
@@ -411,17 +411,17 @@ bool SCHARDATA::IsKEEP_STORAGE ( DWORD dwCHANNEL )
 
 CTime SCHARDATA::GetStorageTime (  DWORD dwCHANNEL )
 {
-	//	±âº» Ã¢°íÀÏ °æ¿ì Âü.
+	//	ê¸°ë³¸ ì°½ê³ ì¼ ê²½ìš° ì°¸.
 	if ( EMSTORAGE_CHANNEL_DEF <= dwCHANNEL && dwCHANNEL < EMSTORAGE_CHANNEL_DEF+EMSTORAGE_CHANNEL_DEF_SIZE )
         return CTime(0);
 
-	//	Ãß°¡ Ã¢°íÀÏ °æ¿ì.
+	//	ì¶”ê°€ ì°½ê³ ì¼ ê²½ìš°.
 	if ( EMSTORAGE_CHANNEL_SPAN <= dwCHANNEL && dwCHANNEL < EMSTORAGE_CHANNEL_SPAN+EMSTORAGE_CHANNEL_SPAN_SIZE )
 	{
 		return CTime(m_tSTORAGE[dwCHANNEL-EMSTORAGE_CHANNEL_SPAN]);
 	}
 
-	//	Ãß°¡ Ã¢°íÀÏ °æ¿ì.
+	//	ì¶”ê°€ ì°½ê³ ì¼ ê²½ìš°.
 	if ( EMSTORAGE_CHANNEL_PREMIUM <= dwCHANNEL && dwCHANNEL < EMSTORAGE_CHANNEL_PREMIUM+EMSTORAGE_CHANNEL_PREMIUM_SIZE )
 	{
 		return CTime(0);
@@ -432,7 +432,7 @@ CTime SCHARDATA::GetStorageTime (  DWORD dwCHANNEL )
 
 WORD SCHARDATA::GetOnINVENLINE ()
 {
-	// EInvenPremiumLineÀ» 0À¸·Î ¼³Á¤ÇÔÀ¸·Î½á ÀÎº¥ È®ÀåÇÏ¸é¼­ ÀÎº¥ ¸¶Áö¸· ¶óÀÎÀÌ ÇÁ¸®¹Ì¾öÀ¸·Î ¿­¸®´ø°ÍÀ» Á¦°Å
+	// EInvenPremiumLineì„ 0ìœ¼ë¡œ ì„¤ì •í•¨ìœ¼ë¡œì¨ ì¸ë²¤ í™•ìž¥í•˜ë©´ì„œ ì¸ë²¤ ë§ˆì§€ë§‰ ë¼ì¸ì´ í”„ë¦¬ë¯¸ì—„ìœ¼ë¡œ ì—´ë¦¬ë˜ê²ƒì„ ì œê±°
 	if( m_bPREMIUM )
 		return min( m_wINVENLINE + EInvenPremiumLine, EInvenTotalLine - GLCONST_CHAR::wInvenDefaultLine );
 	
@@ -618,7 +618,7 @@ void SCHARDATA2::Assign ( SCHARDATA2 &sDATA )
 	m_nContributionPoint = sDATA.m_nContributionPoint;
 
 //#if defined(_RELEASED) || defined(TW_PARAM) || defined(TH_PARAM) || defined(HK_PARAM) // ***Tracing Log print	
-	// ¸ðµç ±¹°¡¿¡¼­ Tracing ±â´ÉÀ» »ç¿ëÇÒ ¼ö ÀÖµµ·Ï º¯°æ
+	// ëª¨ë“  êµ­ê°€ì—ì„œ Tracing ê¸°ëŠ¥ì„ ì‚¬ìš©í•  ìˆ˜ ìžˆë„ë¡ ë³€ê²½
 	//if (sp == SP_OFFICE_TEST || sp == SP_TAIWAN || sp == SP_HONGKONG || sp == SP_THAILAND)
 	//{
 		//m_bTracingUser = sDATA.m_bTracingUser;
@@ -637,7 +637,7 @@ void SCHARDATA2::Assign ( SCHARDATA2 &sDATA )
 	m_wSlotIndex = sDATA.m_wSlotIndex;
 	memcpy( m_arrLockSlotState, sDATA.m_arrLockSlotState, sizeof(bool)*EMCHAR_SLOT_DATA_SIZE );
 
-	// Note : À½½Ä¹öÇÁ(µµ½Ã¶ô) ¹è¿­
+	// Note : ìŒì‹ë²„í”„(ë„ì‹œë½) ë°°ì—´
 	memcpy(m_sSAVESKILLFACT, sDATA.m_sSAVESKILLFACT, sizeof(SCHARSAVESKILLFACT)*SKILLFACT_SIZE);
 
 	m_sBackUpRebuildInvenItem = sDATA.m_sBackUpRebuildInvenItem;
@@ -813,7 +813,7 @@ BOOL SCHARDATA2::ValidatePutOnTurnNum()
 		case ITEM_LOCK_BOX:
 		case ITEM_SELECTIVEFORM_BOX:
 			{
-				// ÃÖ´ë °ãÄ§ °¡´É °³¼ö°¡ 1ÀÎµ¥, ½ÇÁ¦ °¡Áö°í ÀÖ´Â ¾ÆÀÌÅÛÀÇ °ãÄ§ °³¼ö°¡ 2ÀÌ»óÀÌ¶ó¸é 1°³·Î ¸¸µé°í ·Î±× ³²±ä´Ù.
+				// ìµœëŒ€ ê²¹ì¹¨ ê°€ëŠ¥ ê°œìˆ˜ê°€ 1ì¸ë°, ì‹¤ì œ ê°€ì§€ê³  ìžˆëŠ” ì•„ì´í…œì˜ ê²¹ì¹¨ ê°œìˆ˜ê°€ 2ì´ìƒì´ë¼ë©´ 1ê°œë¡œ ë§Œë“¤ê³  ë¡œê·¸ ë‚¨ê¸´ë‹¤.
 				if ( 1 == pItem->sDrugOp.wPileNum && m_PutOnItems[loop].wTurnNum > 1 )
 				{
 					sc::writeLogError( sc::string::format( 
@@ -826,7 +826,7 @@ BOOL SCHARDATA2::ValidatePutOnTurnNum()
 				}
 
 				/*
-				// ÃÖ´ë°ãÄ§°³¼öº¸´Ù ´õ¸¹ÀÌ °ãÃÄÁ® ÀÖ´Â ¾ÆÀÌÅÛ ÃÖ´ë°ãÄ§°³¼ö·Î º¯°æ
+				// ìµœëŒ€ê²¹ì¹¨ê°œìˆ˜ë³´ë‹¤ ë”ë§Žì´ ê²¹ì³ì ¸ ìžˆëŠ” ì•„ì´í…œ ìµœëŒ€ê²¹ì¹¨ê°œìˆ˜ë¡œ ë³€ê²½
 				if ( m_PutOnItems[loop].wTurnNum > pItem->sDrugOp.wPileNum )
 				{
 					sc::writeLogError( sc::string::format( 
@@ -866,7 +866,7 @@ BOOL SCHARDATA2::ValidateVehicleRandomOption()
 			continue;
 		}
 
-		// ÀÎÃ¾Æ® ÃÊ±âÈ­
+		// ì¸ì²¸íŠ¸ ì´ˆê¸°í™”
 		m_PutOnItems[loop].cDAMAGE = 0;
 		m_PutOnItems[loop].cDEFENSE = 0;
 
@@ -1284,7 +1284,7 @@ BOOL SCHARDATA2::SETINVENTORY_BYBUF ( se::ByteStream &ByteStream )
 	if ( !bOk )
 		return TRUE;
 
-	// ÇÁ¸®¹Ì¾ö °è»ê.
+	// í”„ë¦¬ë¯¸ì—„ ê³„ì‚°.
 	CalcPREMIUM();
 	m_cInventory.SetAddLine( GetOnINVENLINE(), true );
 
@@ -1320,7 +1320,7 @@ BOOL SCHARDATA2::SETINVENTORY_BYBUF_FOR_MIGRATION( se::ByteStream &ByteStream )
 	if ( !bOk )
 		return TRUE;
 
-	// ÇÁ¸®¹Ì¾ö °è»ê.
+	// í”„ë¦¬ë¯¸ì—„ ê³„ì‚°.
 	CalcPREMIUM();
 	m_cInventory.SetAddLine( GetOnINVENLINE(), true );
 
@@ -1415,7 +1415,7 @@ BOOL SCHARDATA2::GETSTORAGE_BYBUF(se::ByteStream& ByteStream) const
 	return TRUE;
 }
 
-// º£Æ®³² Å½´Ð¹æÁö Ãß°¡¿¡ µû¸¥ Ãß°¡ ÀÎº¥Åä¸® ¼ÂÆÃ
+// ë² íŠ¸ë‚¨ íƒë‹‰ë°©ì§€ ì¶”ê°€ì— ë”°ë¥¸ ì¶”ê°€ ì¸ë²¤í† ë¦¬ ì…‹íŒ…
 BOOL SCHARDATA2::SETVTADDINVENTORY_BYBUF ( se::ByteStream &ByteStream )
 {
 	if ( ByteStream.IsEmpty() )
@@ -1428,13 +1428,13 @@ BOOL SCHARDATA2::SETVTADDINVENTORY_BYBUF ( se::ByteStream &ByteStream )
 
 	m_cVietnamInventory.SetAddLine ( 6, true );
 
-	// º£Æ®³² Å½´Ð ¹æÁö ¾ÆÀÌÅÛ Ç¥½Ã ÇÑ´Ù.
+	// ë² íŠ¸ë‚¨ íƒë‹‰ ë°©ì§€ ì•„ì´í…œ í‘œì‹œ í•œë‹¤.
 	const GLInventory::CELL_MAP* pmapITEM = cInven.GetItemList();
 	GLInventory::CELL_MAP_CITER pos = pmapITEM->begin();
 	GLInventory::CELL_MAP_CITER end = pmapITEM->end();
 	for ( ; pos!=end; ++pos )
 	{
-		// º£Æ®³² Å½´Ð ¾ÆÀÌÅÛ Ç¥½Ã
+		// ë² íŠ¸ë‚¨ íƒë‹‰ ì•„ì´í…œ í‘œì‹œ
 		(*pos).second->sItemCustom.bVietnamGainItem = true;		
 	}
 
@@ -1577,7 +1577,7 @@ BOOL SCHARDATA2::GetVTAddInventoryData( BYTE* pDest, const DWORD dwDestSize )
 	return m_cVietnamInventory.GetItemData( data );
 }
 
-// º£Æ®³² Å½Á÷ ¹æÁö Ãß°¡¿¡ µû¸¥ Ãß°¡ ÀÎº¥Åä¸® Á¤º¸ °¡Á®¿À±â
+// ë² íŠ¸ë‚¨ íƒì§ ë°©ì§€ ì¶”ê°€ì— ë”°ë¥¸ ì¶”ê°€ ì¸ë²¤í† ë¦¬ ì •ë³´ ê°€ì ¸ì˜¤ê¸°
 BOOL SCHARDATA2::GETVTADDINVENTORYE_BYBUF ( se::ByteStream &ByteStream ) const
 {
 	ByteStream.ClearBuffer ();
@@ -1715,7 +1715,16 @@ BOOL SCHARDATA2::SETSKILLFACT_BYBUF( se::ByteStream &ByteStream )
 
 			GASSERT ( dwSize==sizeof(SCHARSAVESKILLFACT) );
 
-			ByteStream.ReadBuffer ( (LPBYTE)m_sSAVESKILLFACT, (DWORD)sizeof(SCHARSAVESKILLFACT)*dwNum );	
+			const DWORD dwReadNum = ( dwNum > SKILLFACT_SIZE ) ? SKILLFACT_SIZE : dwNum;
+			if ( dwReadNum > 0 )
+			{
+				ByteStream.ReadBuffer ( (LPBYTE)m_sSAVESKILLFACT, (DWORD)sizeof(SCHARSAVESKILLFACT)*dwReadNum );
+			}
+			for ( DWORD i = dwReadNum; i < dwNum; ++i )
+			{
+				SCHARSAVESKILLFACT sDiscard;
+				ByteStream.ReadBuffer ( (LPBYTE)&sDiscard, (DWORD)sizeof(SCHARSAVESKILLFACT) );
+			}
 		}
 		break;
 	};
@@ -1898,7 +1907,7 @@ BOOL SCHARDATA2::ADDSHOPPURCHASE ( const char* szPurKey, SNATIVEID nidITEM )
 
 	sCUSTOM.wTurnNum = pITEM_DATA->GETAPPLYNUM();
 
-	// ¾ÆÀÌÅÛ ¿¡µðÆ®¿¡¼­ ÀÔ·ÂÇÑ °³Á¶ µî±Þ Àû¿ë
+	// ì•„ì´í…œ ì—ë””íŠ¸ì—ì„œ ìž…ë ¥í•œ ê°œì¡° ë“±ê¸‰ ì ìš©
 	sCUSTOM.cDAMAGE = (BYTE)pITEM_DATA->sBasicOp.wGradeAttack;
 	sCUSTOM.cDEFENSE = (BYTE)pITEM_DATA->sBasicOp.wGradeDefense;
 
@@ -2076,7 +2085,7 @@ BOOL SCHARDATA2::SETINVENTORY_BYVECTOR( std::vector< SINVENITEM_SAVE >& vecItems
 	if ( !bOk )
 		return TRUE;
 
-	// ÇÁ¸®¹Ì¾ö °è»ê.
+	// í”„ë¦¬ë¯¸ì—„ ê³„ì‚°.
 	CalcPREMIUM();
 	m_cInventory.SetAddLine( GetOnINVENLINE(), true );
 
@@ -2111,11 +2120,11 @@ BOOL SCHARDATA2::SETSTORAGE_BYVECTOR( std::vector< SINVENITEM_SAVE >& vecItems )
 		m_cStorage[loop].DeleteItemAll();
 	}
 
-	// Ä³¸¯ÅÍ ÀÎº¥Åä¸®¸¦ Á¦¿ÜÇÑ °³ÀÎ¶ôÄ¿, Å¬·´¶ôÄ¿´Â ÀÎº¥Åä¸®ÀÇ ¹è¿­ ±¸Á¶·Î µÇ¾îÀÖ´Ù.
-	// °¢ ÀÎº¥Åä¸®ÀÇ ÀÎµ¦½º¸¦ µðºñ¿¡ ÀúÀåÇÏ±â º¸´Ù´Â x ÁÂÇ¥¸¦ ÀÌ·¸°Ô °è»êÇØ¼­ ÇÏ´Â ¹æ½ÄÀ¸·Î ±¸ÇöÇÏ¿´´Ù.
-	// 0¹ø ÀÎº¥Åä¸® Á¦¿Ü, 1~n ±îÁöÀÇ ÀÎº¥Åä¸®ÀÇ ¾ÆÀÌÅÛÀÇ x ÁÂÇ¥¸¦ ¼öÁ¤ÇØ¼­ db ¿¡ ÀúÀåÇÑ´Ù.
-	// Áö±Ý Ä³¸¯ÅÍ ÀÎº¥Åä¸®Ã³·³ ±¸Á¶¸¦ º¯°æÇÏ´Â°Ô ÁÁÀ» °Í °°Áö¸¸, °¢ ¶ôÄ¿ÀÇ °æ¿ì ±â°£Á¦·Î ÀÎº¥Åä¸®¸¦ ÆÇ¸ÅÇÏ±â ¶§¹®¿¡ ¾î·Á¿òÀÌ ÀÖ´Ù.
-	// ¶ôÄ¿ ÀÎµ¦½º ÇÏµåÄÚµùÀÌ¹Ç·Î ÀÎº¥Åä¸® °³¼ö º¯°æÀÌ ÀÖ´Ù¸é ÁÖÀÇÇÑ´Ù.
+	// ìºë¦­í„° ì¸ë²¤í† ë¦¬ë¥¼ ì œì™¸í•œ ê°œì¸ë½ì»¤, í´ëŸ½ë½ì»¤ëŠ” ì¸ë²¤í† ë¦¬ì˜ ë°°ì—´ êµ¬ì¡°ë¡œ ë˜ì–´ìžˆë‹¤.
+	// ê° ì¸ë²¤í† ë¦¬ì˜ ì¸ë±ìŠ¤ë¥¼ ë””ë¹„ì— ì €ìž¥í•˜ê¸° ë³´ë‹¤ëŠ” x ì¢Œí‘œë¥¼ ì´ë ‡ê²Œ ê³„ì‚°í•´ì„œ í•˜ëŠ” ë°©ì‹ìœ¼ë¡œ êµ¬í˜„í•˜ì˜€ë‹¤.
+	// 0ë²ˆ ì¸ë²¤í† ë¦¬ ì œì™¸, 1~n ê¹Œì§€ì˜ ì¸ë²¤í† ë¦¬ì˜ ì•„ì´í…œì˜ x ì¢Œí‘œë¥¼ ìˆ˜ì •í•´ì„œ db ì— ì €ìž¥í•œë‹¤.
+	// ì§€ê¸ˆ ìºë¦­í„° ì¸ë²¤í† ë¦¬ì²˜ëŸ¼ êµ¬ì¡°ë¥¼ ë³€ê²½í•˜ëŠ”ê²Œ ì¢‹ì„ ê²ƒ ê°™ì§€ë§Œ, ê° ë½ì»¤ì˜ ê²½ìš° ê¸°ê°„ì œë¡œ ì¸ë²¤í† ë¦¬ë¥¼ íŒë§¤í•˜ê¸° ë•Œë¬¸ì— ì–´ë ¤ì›€ì´ ìžˆë‹¤.
+	// ë½ì»¤ ì¸ë±ìŠ¤ í•˜ë“œì½”ë”©ì´ë¯€ë¡œ ì¸ë²¤í† ë¦¬ ê°œìˆ˜ ë³€ê²½ì´ ìžˆë‹¤ë©´ ì£¼ì˜í•œë‹¤.
 	GASSERT( EMSTORAGE_CHANNEL == 5 );
 
 	size_t ItemSize = vecItems.size();
@@ -2153,11 +2162,11 @@ BOOL SCHARDATA2::SETSTORAGE_BYVECTOR( std::vector< SINVENITEM_SAVE >& vecItems )
 
 BOOL SCHARDATA2::GETSTORAGE_BYVECTOR( std::vector< SINVENITEM_SAVE >& vecItems )
 {
-	// Ä³¸¯ÅÍ ÀÎº¥Åä¸®¸¦ Á¦¿ÜÇÑ °³ÀÎ¶ôÄ¿, Å¬·´¶ôÄ¿´Â ÀÎº¥Åä¸®ÀÇ ¹è¿­ ±¸Á¶·Î µÇ¾îÀÖ´Ù.
-	// °¢ ÀÎº¥Åä¸®ÀÇ ÀÎµ¦½º¸¦ µðºñ¿¡ ÀúÀåÇÏ±â º¸´Ù´Â x ÁÂÇ¥¸¦ ÀÌ·¸°Ô °è»êÇØ¼­ ÇÏ´Â ¹æ½ÄÀ¸·Î ±¸ÇöÇÏ¿´´Ù.
-	// 0¹ø ÀÎº¥Åä¸® Á¦¿Ü, 1~n ±îÁöÀÇ ÀÎº¥Åä¸®ÀÇ ¾ÆÀÌÅÛÀÇ x ÁÂÇ¥¸¦ ¼öÁ¤ÇØ¼­ db ¿¡ ÀúÀåÇÑ´Ù.
-	// Áö±Ý Ä³¸¯ÅÍ ÀÎº¥Åä¸®Ã³·³ ±¸Á¶¸¦ º¯°æÇÏ´Â°Ô ÁÁÀ» °Í °°Áö¸¸, °¢ ¶ôÄ¿ÀÇ °æ¿ì ±â°£Á¦·Î ÀÎº¥Åä¸®¸¦ ÆÇ¸ÅÇÏ±â ¶§¹®¿¡ ¾î·Á¿òÀÌ ÀÖ´Ù.
-	// ¶ôÄ¿ ÀÎµ¦½º ÇÏµåÄÚµùÀÌ¹Ç·Î ÀÎº¥Åä¸® °³¼ö º¯°æÀÌ ÀÖ´Ù¸é ÁÖÀÇÇÑ´Ù.
+	// ìºë¦­í„° ì¸ë²¤í† ë¦¬ë¥¼ ì œì™¸í•œ ê°œì¸ë½ì»¤, í´ëŸ½ë½ì»¤ëŠ” ì¸ë²¤í† ë¦¬ì˜ ë°°ì—´ êµ¬ì¡°ë¡œ ë˜ì–´ìžˆë‹¤.
+	// ê° ì¸ë²¤í† ë¦¬ì˜ ì¸ë±ìŠ¤ë¥¼ ë””ë¹„ì— ì €ìž¥í•˜ê¸° ë³´ë‹¤ëŠ” x ì¢Œí‘œë¥¼ ì´ë ‡ê²Œ ê³„ì‚°í•´ì„œ í•˜ëŠ” ë°©ì‹ìœ¼ë¡œ êµ¬í˜„í•˜ì˜€ë‹¤.
+	// 0ë²ˆ ì¸ë²¤í† ë¦¬ ì œì™¸, 1~n ê¹Œì§€ì˜ ì¸ë²¤í† ë¦¬ì˜ ì•„ì´í…œì˜ x ì¢Œí‘œë¥¼ ìˆ˜ì •í•´ì„œ db ì— ì €ìž¥í•œë‹¤.
+	// ì§€ê¸ˆ ìºë¦­í„° ì¸ë²¤í† ë¦¬ì²˜ëŸ¼ êµ¬ì¡°ë¥¼ ë³€ê²½í•˜ëŠ”ê²Œ ì¢‹ì„ ê²ƒ ê°™ì§€ë§Œ, ê° ë½ì»¤ì˜ ê²½ìš° ê¸°ê°„ì œë¡œ ì¸ë²¤í† ë¦¬ë¥¼ íŒë§¤í•˜ê¸° ë•Œë¬¸ì— ì–´ë ¤ì›€ì´ ìžˆë‹¤.
+	// ë½ì»¤ ì¸ë±ìŠ¤ í•˜ë“œì½”ë”©ì´ë¯€ë¡œ ì¸ë²¤í† ë¦¬ ê°œìˆ˜ ë³€ê²½ì´ ìžˆë‹¤ë©´ ì£¼ì˜í•œë‹¤.
 	GASSERT( EMSTORAGE_CHANNEL == 5 );
 
 	for ( size_t x = 0; x < EMSTORAGE_CHANNEL; x++ )
@@ -2310,10 +2319,10 @@ BOOL SSKILLFACT::IsAlive()
 
 void SSKILLFACT::GetTimeByStringFormat(CString& strDest, __time64_t tCurrentTime, const SSKILLFACT::STIME sTime, const EMTIMESTRINGFORMAT emTimeType)
 {
-    //! ¸¸·á³¯ÀÌ ¾ø°í ¹«ÇÑ½Ã°£ÀÌ¶ó¸é
+    //! ë§Œë£Œë‚ ì´ ì—†ê³  ë¬´í•œì‹œê°„ì´ë¼ë©´
     if ( !sTime.IsHaveExpiredTime() && sTime.IsAgeInfinite() )
     {
-        //! ¹«Á¦ÇÑ
+        //! ë¬´ì œí•œ
         strDest = ID2GAMEINTEXT("SKILLFACT_LIFETIME_DISPLAY", 3);
         return;
     }
@@ -2325,14 +2334,14 @@ void SSKILLFACT::GetTimeByStringFormat(CString& strDest, __time64_t tCurrentTime
     BOOL bNegative = FALSE;
     BOOL bExpired  = FALSE;
 
-    //! ¸¸·á³¯ÀÌ Á¸ÀçÇÑ´Ù¸é
+    //! ë§Œë£Œë‚ ì´ ì¡´ìž¬í•œë‹¤ë©´
     if ( sTime.IsHaveExpiredTime() )
     {
         __time64_t tExpiredTime = static_cast<__time64_t>(sTime.nEXPIREDTIME);
         
         if ( tExpiredTime < tCurrentTime )
         {
-            //! ¸¸·á
+            //! ë§Œë£Œ
             strDest = ID2GAMEINTEXT("SKILLFACT_LIFETIME_DISPLAY", 5);
             return;
         }
@@ -2382,7 +2391,7 @@ void SSKILLFACT::GetTimeByStringFormat(CString& strDest, __time64_t tCurrentTime
 	switch ( emTimeType )
 	{
 	case EMTIMESTRINGFORMAT_DETAIL:
-        // Note : XÀÏX½ÃXºÐXÃÊ, X½ÃXÃÊ, XºÐXÃÊ, X½Ã, XºÐ, XÃÊ, 0ÃÊ ....
+        // Note : Xì¼Xì‹œXë¶„Xì´ˆ, Xì‹œXì´ˆ, Xë¶„Xì´ˆ, Xì‹œ, Xë¶„, Xì´ˆ, 0ì´ˆ ....
         if (nDay)
             strDest.Append(sc::string::format(ID2GAMEINTEXT("SKILLFACT_LIFETIME_DISPLAY", 4), nDay).c_str());
         if (nHour)
@@ -2393,7 +2402,7 @@ void SSKILLFACT::GetTimeByStringFormat(CString& strDest, __time64_t tCurrentTime
             strDest.Append(sc::string::format(ID2GAMEINTEXT("SKILLFACT_LIFETIME_DISPLAY", 2), nSec).c_str());
 		break;
 
-		// Note : XÀÏ, X½Ã ,XºÐ, XÃÊ, 0ÃÊ ...
+		// Note : Xì¼, Xì‹œ ,Xë¶„, Xì´ˆ, 0ì´ˆ ...
     case EMTIMESTRINGFORMAT_SIMPLE:
         if (nDay)
             strDest.Append(sc::string::format(ID2GAMEINTEXT("SKILLFACT_LIFETIME_DISPLAY", 4), nDay).c_str());
@@ -2406,7 +2415,7 @@ void SSKILLFACT::GetTimeByStringFormat(CString& strDest, __time64_t tCurrentTime
 		break;
 
 	case EMTIMESTRINGFORMAT_SMART:
-        // Note : XÀÏ, X½ÃXºÐ, XºÐX½Ã, X½Ã, XºÐ, XÃÊ, 0ÃÊ
+        // Note : Xì¼, Xì‹œXë¶„, Xë¶„Xì‹œ, Xì‹œ, Xë¶„, Xì´ˆ, 0ì´ˆ
         if (nDay)
             strDest.Append(sc::string::format( ID2GAMEINTEXT("SKILLFACT_LIFETIME_DISPLAY", 4), nDay).c_str());
 		if (nHour)
@@ -2425,7 +2434,7 @@ void SSKILLFACT::GetTimeByStringFormat(CString& strDest, __time64_t tCurrentTime
 
     if ( bExpired )
     {
-        //! µÚ¿¡ ¸¸·áµÊ
+        //! ë’¤ì— ë§Œë£Œë¨
         strDest.Append( ID2GAMEINTEXT("SKILLFACT_LIFETIME_DISPLAY", 6) );
     }
 }
@@ -2433,16 +2442,16 @@ void SSKILLFACT::GetTimeByStringFormat(CString& strDest, __time64_t tCurrentTime
 bool SSKILLFACT::GetTime( int& nDay, int& nHour, int& nMin, int& nSec, __time64_t tCurrentTime, 
 						  const SSKILLFACT::STIME sTime, const EMTIMESTRINGFORMAT emTimeType )
 {
-	//! ¸¸·á³¯ÀÌ ¾ø°í ¹«ÇÑ½Ã°£ÀÌ¶ó¸é
+	//! ë§Œë£Œë‚ ì´ ì—†ê³  ë¬´í•œì‹œê°„ì´ë¼ë©´
 	if( FALSE == sTime.IsHaveExpiredTime() && TRUE == sTime.IsAgeInfinite() )
 		return false;
 
-	//! ¸¸·á³¯ÀÌ Á¸ÀçÇÑ´Ù¸é
+	//! ë§Œë£Œë‚ ì´ ì¡´ìž¬í•œë‹¤ë©´
 	if( TRUE == sTime.IsHaveExpiredTime() )
 	{
 		__time64_t tExpiredTime = static_cast< __time64_t >( sTime.nEXPIREDTIME );
 
-		//! ¸¸·á
+		//! ë§Œë£Œ
 		if( tExpiredTime < tCurrentTime )
 			return false;
 

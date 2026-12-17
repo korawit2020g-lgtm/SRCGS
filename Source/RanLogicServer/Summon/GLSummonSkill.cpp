@@ -15,14 +15,14 @@ BOOL GLSummonField::SkillProcess ( float fElapsedTime )
 	if ( pLand == NULL )
 		return E_FAIL;
 
-	//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( m_idACTIVESKILL );
 	if ( pSkill == NULL )
 		return FALSE;
 
 	float fSkillRange = (float) ( GETBODYRADIUS() + GETSKILLRANGE_APPLY(*pSkill,m_wACTIVESKILL_LVL) + 2 );
 
-	//	Note : ½ºÅ³ÀÌ Àû¿ëµÇ´Â Å¸°Ù °Ë»ç.
+	//	Note : ìŠ¤í‚¬ì´ ì ìš©ë˜ëŠ” íƒ€ê²Ÿ ê²€ì‚¬.
 	//
 	DWORD dwVALIDNUM(0);
 	STARGETID sTARID;
@@ -105,13 +105,13 @@ BOOL GLSummonField::SkillProcess ( float fElapsedTime )
 			else
 				AvoidProc(m_idACTIVESKILL, m_wACTIVESKILL_LVL);
 
-			//	Å¥ µ¥ÀÌÅ¸°¡ Ã³¸®µÈ °æ¿ì »èÁ¦ÇÑ´Ù.
+			//	í ë°ì´íƒ€ê°€ ì²˜ë¦¬ëœ ê²½ìš° ì‚­ì œí•œë‹¤.
 			m_sHITARRAY.pop_front ();
 		}	
 	}
 
-	//	ÀÌ»óÁõ»ó¿¡ ÀÇÇØ µ¥ÀÌÅ¸°¡ ÀüÇô Ã³¸®µÇÁö ¾ÊÀº°æ¿ì,
-	//	¸¶Áö¸·¿¡ ÇÑ²¨¹ø¿¡ Ã³¸®ÇÏ°í, FALSE¸¦ ¸®ÅÏÇÑ´Ù.
+	//	ì´ìƒì¦ìƒì— ì˜í•´ ë°ì´íƒ€ê°€ ì „í˜€ ì²˜ë¦¬ë˜ì§€ ì•Šì€ê²½ìš°,
+	//	ë§ˆì§€ë§‰ì— í•œêº¼ë²ˆì— ì²˜ë¦¬í•˜ê³ , FALSEë¥¼ ë¦¬í„´í•œë‹¤.
 	//
 	if ( nThisKey >= int(sAniAttack.m_dwETime) )
 	{
@@ -126,7 +126,7 @@ BOOL GLSummonField::SkillProcess ( float fElapsedTime )
 				else
 					AvoidProc(m_idACTIVESKILL, m_wACTIVESKILL_LVL);
 
-				//	Å¥ µ¥ÀÌÅ¸°¡ Ã³¸®µÈ °æ¿ì »èÁ¦ÇÑ´Ù.
+				//	í ë°ì´íƒ€ê°€ ì²˜ë¦¬ëœ ê²½ìš° ì‚­ì œí•œë‹¤.
 				m_sHITARRAY.pop_front ();
 			}
 		}
@@ -153,7 +153,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 
 	SANIATTACK &sAniAttack = m_sAttackProp.sAniAttack;
 
-	//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	SNATIVEID SkillID  = m_idACTIVESKILL;
 	WORD     wSkillLevel = m_wACTIVESKILL_LVL;
 
@@ -163,7 +163,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 
 	SKILL::CDATA_LVL &sSKILL_DATA = pSkill->m_sAPPLY.sDATA_LVL[wSkillLevel];
 
-	// Note : ³¯¾¾ Á¤º¸ °¡Á®¿È
+	// Note : ë‚ ì”¨ ì •ë³´ ê°€ì ¸ì˜´
 	DWORD dwWeather = GLPeriod::GetInstance().GetMapWeather( pLand->GetBaseMapID().wMainID, pLand->GetBaseMapID().wSubID );
 
 
@@ -184,7 +184,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 	if ( m_wTARNUM > wMAX_TAR )
 		m_wTARNUM = wMAX_TAR;
 
-	//	Note : ½ºÅ³ÀÌ Àû¿ëµÇ´Â Å¸°Ù °Ë»ç.
+	//	Note : ìŠ¤í‚¬ì´ ì ìš©ë˜ëŠ” íƒ€ê²Ÿ ê²€ì‚¬.
 	//
 	STARGETID sTARID;
 	for ( WORD i=0; i<m_wTARNUM; ++i )
@@ -197,7 +197,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 		if ( pTargetActor == NULL )
 			continue;
 
-		/*======== ¹Ý°Ý Àû¿ë È¿°ú °á°ú »Ì¾Æ³¿ =========================================================================================*/
+		/*======== ë°˜ê²© ì ìš© íš¨ê³¼ ê²°ê³¼ ë½‘ì•„ëƒ„ =========================================================================================*/
 
 		CSkillCAInterface cSkillCA;
 
@@ -245,59 +245,59 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 
 		if ( pTargetActor->GetNowHP() != 0 )
 		{
-			//	Note : ¹°¸® µ¥¹ÌÁö ¹ß»ý.
+			//	Note : ë¬¼ë¦¬ ë°ë¯¸ì§€ ë°œìƒ.
 			//
 			DWORD dwDamageFlag = DAMAGE_TYPE_NONE;
 			int nVAR_HP(0), nVAR_MP(0), nVAR_SP(0);
 
-			//	Note : ÀúÇ×Ä¡. (ÁÖÀÎÀÇ ¼Ó¼ºÀ» °¡Á®¿Â´Ù)
+			//	Note : ì €í•­ì¹˜. (ì£¼ì¸ì˜ ì†ì„±ì„ ê°€ì ¸ì˜¨ë‹¤)
 			short nRESIST = pTargetActor->GETRESIST().GetElement( STATE_TO_ELEMENT(m_sOwnerBlow.emTYPE) );
 			if ( nRESIST > 99 )
 				nRESIST = 99;
 
-			//	SKILL ±âº» Àû¿ë.
+			//	SKILL ê¸°ë³¸ ì ìš©.
 			//
 			switch ( pSkill->m_sAPPLY.emBASIC_TYPE )
 			{
 			case SKILL::EMFOR_HP:
-				if ( sSKILL_DATA.fBASIC_VAR < 0.0f )		//	´ë»ó¿¡°Ô ÇÇÇØ¸¦ ÁÖ´Â ½ºÅ³.
+				if ( sSKILL_DATA.fBASIC_VAR < 0.0f )		//	ëŒ€ìƒì—ê²Œ í”¼í•´ë¥¼ ì£¼ëŠ” ìŠ¤í‚¬.
 				{
 					//					bCRITICAL = CALCDAMAGE ( nVAR_HP, bShock, sTARID, m_pLandMan, pSkill, wSKILL_LVL, GLPeriod::GetInstance().GetWeather(), sAniAttack.m_wDivCount );
 					dwDamageFlag = CALCDAMAGE ( nVAR_HP, m_dwGaeaID, sTARID, pLand, pSkill, wSkillLevel, dwWeather, sAniAttack.m_wDivCount );
 					nVAR_HP = - nVAR_HP;
 				}
-				else										//	´ë»óÀ» È¸º¹½ÃÄÑ ÁÖ´Â ½ºÅ³.
+				else										//	ëŒ€ìƒì„ íšŒë³µì‹œì¼œ ì£¼ëŠ” ìŠ¤í‚¬.
 				{
 					nVAR_HP += (int) ( sSKILL_DATA.fBASIC_VAR );
 				}
 				break;
 
 			case SKILL::EMFOR_MP:
-				if ( sSKILL_DATA.fBASIC_VAR < 0.0f )		//	´ë»ó¿¡°Ô ÇÇÇØ¸¦ ÁÖ´Â ½ºÅ³.
+				if ( sSKILL_DATA.fBASIC_VAR < 0.0f )		//	ëŒ€ìƒì—ê²Œ í”¼í•´ë¥¼ ì£¼ëŠ” ìŠ¤í‚¬.
 				{
 					int nVAR = int(-sSKILL_DATA.fBASIC_VAR);
 					nVAR_MP -= (int) ( nVAR - (nVAR*nRESIST*0.01f*GLCONST_CHAR::fRESIST_G ) );
 				}
-				else										//	´ë»óÀ» È¸º¹½ÃÄÑ ÁÖ´Â ½ºÅ³.
+				else										//	ëŒ€ìƒì„ íšŒë³µì‹œì¼œ ì£¼ëŠ” ìŠ¤í‚¬.
 				{
 					nVAR_MP += (int) ( sSKILL_DATA.fBASIC_VAR );
 				}
 				break;
 
 			case SKILL::EMFOR_SP:
-				if ( sSKILL_DATA.fBASIC_VAR < 0.0f )		//	´ë»ó¿¡°Ô ÇÇÇØ¸¦ ÁÖ´Â ½ºÅ³.
+				if ( sSKILL_DATA.fBASIC_VAR < 0.0f )		//	ëŒ€ìƒì—ê²Œ í”¼í•´ë¥¼ ì£¼ëŠ” ìŠ¤í‚¬.
 				{
 					int nVAR = int(-sSKILL_DATA.fBASIC_VAR);
 					nVAR_SP -= (int) ( nVAR - (nVAR*nRESIST*0.01f*GLCONST_CHAR::fRESIST_G ) );
 				}
-				else										//	´ë»óÀ» È¸º¹½ÃÄÑ ÁÖ´Â ½ºÅ³.
+				else										//	ëŒ€ìƒì„ íšŒë³µì‹œì¼œ ì£¼ëŠ” ìŠ¤í‚¬.
 				{
 					nVAR_SP += (int) ( sSKILL_DATA.fBASIC_VAR );
 				}
 				break;
 			};
 
-			//	Note : SP ºÎÁ·½Ã¿¡´Â º¯È­ °ªÀ» ¹ÝÀ¸·Î Á¶Á¤.
+			//	Note : SP ë¶€ì¡±ì‹œì—ëŠ” ë³€í™” ê°’ì„ ë°˜ìœ¼ë¡œ ì¡°ì •.
 			//
 			if ( bLowSP )
 			{
@@ -306,7 +306,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 				nVAR_SP /= 2;
 			}
 
-			// Note : ºí·ÎÅ· °Ë»ç
+			// Note : ë¸”ë¡œí‚¹ ê²€ì‚¬
 			//			
 			if ( CalcBlocking(pTargetActor, nVAR_HP, pSkill, wSkillLevel) == true )
 			{
@@ -315,7 +315,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 			}
 			else
 			{
-				//	Note : ½ºÅ³ Æ¯¼ö ±â´É.
+				//	Note : ìŠ¤í‚¬ íŠ¹ìˆ˜ ê¸°ëŠ¥.
 				//
 				int nGATHER_HP(0), nGATHER_MP(0), nGATHER_SP(0);
 
@@ -329,7 +329,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 						if (!pTargetActor->IsValidBody())
 							break;
 						if (sc::Random::RANDOM_POS() > sSKILL_SPEC.fVAR2)
-							break;	//	Note : ¹ß»ýÈ®À² Àû¿ë.
+							break;	//	Note : ë°œìƒí™•ìœ¨ ì ìš©.
 						dwDamageFlag |= DAMAGE_TYPE_SHOCK;
 						break;
 					case EMSPECA_HP_GATHER:
@@ -346,7 +346,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 					};
 				}
 
-				//	Note : ½ºÅ³ ±âº» ¿µÇâ.
+				//	Note : ìŠ¤í‚¬ ê¸°ë³¸ ì˜í–¥.
 				//
 				SSKILLACT sSKILLACT;
 				sSKILLACT.sID      = STARGETID(CROW_SUMMON,GetGaeaID());
@@ -355,13 +355,13 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 				sSKILLACT.emAPPLY  = pSkill->m_sBASIC.emAPPLY;
 				sSKILLACT.dwDamageFlag = dwDamageFlag;
 
-				//	Note : Ã¼·Â º¯È­ ÀúÀå.
+				//	Note : ì²´ë ¥ ë³€í™” ì €ìž¥.
 				//
 				sSKILLACT.nVAR_HP = nVAR_HP;
 				sSKILLACT.nVAR_MP = nVAR_MP;
 				sSKILLACT.nVAR_SP = nVAR_SP;
 
-				//	Note : Ã¼·Â Èí¼ö ÀúÀå.
+				//	Note : ì²´ë ¥ í¡ìˆ˜ ì €ìž¥.
 				//
 				sSKILLACT.nGATHER_HP = nGATHER_HP;
 				sSKILLACT.nGATHER_MP = nGATHER_MP;
@@ -374,7 +374,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 			}
 		}
 
-		//	Note : ½ºÅ³ º¸Á¶ ¿µÇâ.
+		//	Note : ìŠ¤í‚¬ ë³´ì¡° ì˜í–¥.
 		//
 		SSKILLACTEX sSKILLACTEX;
 		SSKILLACTEX sCASKILLACTEX;
@@ -387,8 +387,8 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 
 		sCASKILLACTEX = sSKILLACTEX;
 
-		//	Note : »óÅÂ ÀÌ»ó À¯¹ß.
-		//         ¹«±âÀÇ Á¾¼ÓµÇ´Â ½ºÅ³ÀÌ¶ó¸é ÁÖÀÎÀÇ ¹«±â ¼Ó¼ºÀ» °¡Á®¿Â´Ù. 
+		//	Note : ìƒíƒœ ì´ìƒ ìœ ë°œ.
+		//         ë¬´ê¸°ì˜ ì¢…ì†ë˜ëŠ” ìŠ¤í‚¬ì´ë¼ë©´ ì£¼ì¸ì˜ ë¬´ê¸° ì†ì„±ì„ ê°€ì ¸ì˜¨ë‹¤. 
 
 		ITEM::SSATE_BLOW sBLOW;
 		sBLOW.emTYPE = EMBLOW_NONE;
@@ -410,7 +410,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 
 		if ( sBLOW.emTYPE!=EMBLOW_NONE )
 		{
-			//	Note : ¹ß»ý È®À² °è»ê.
+			//	Note : ë°œìƒ í™•ìœ¨ ê³„ì‚°.
 			//
 			short nBLOWRESIST = pTargetActor->GETRESIST().GetElement ( STATE_TO_ELEMENT(sBLOW.emTYPE) );
 			if ( nBLOWRESIST>99 )	nBLOWRESIST = 99;
@@ -427,7 +427,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 
 			if ( bBLOW )
 			{
-				//	Note : »óÅÂÀÌ»ó ¹ß»ý.
+				//	Note : ìƒíƒœì´ìƒ ë°œìƒ.
 				//	
 				SSTATEBLOW sSTATEBLOW;
 				float fLIFE = sBLOW.fLIFE * fPOWER;
@@ -438,7 +438,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 				sSTATEBLOW.fSTATE_VAR2 = sBLOW.fVAR2;
 				if ( pTargetActor->STATEBLOW( sSTATEBLOW ) )
 				{
-					//	Note : »óÅÂ ÀÌ»ó ¹ß»ý ÀúÀå.
+					//	Note : ìƒíƒœ ì´ìƒ ë°œìƒ ì €ìž¥.
 					//
 					sSKILLACTEX.sSTATEBLOW = sSTATEBLOW;
 				}
@@ -453,7 +453,7 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 		switch (pSkill->m_sAPPLY.emBASIC_TYPE)
 		{
 		case SKILL::EMFOR_CURE:
-			//	Note : »óÅÂ ÀÌ»ó Ä¡·á.
+			//	Note : ìƒíƒœ ì´ìƒ ì¹˜ë£Œ.
 			//
 			sSKILLACTEX.dwCUREFLAG |= pSkill->m_sAPPLY.dwCUREFLAG;
 			break;
@@ -465,12 +465,12 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 		}
 	}
 
-	//	Note : °æÇèÄ¡ È¹µæ »êÃâ.
+	//	Note : ê²½í—˜ì¹˜ íšë“ ì‚°ì¶œ.
 	//
 	int nSUM_EXP = 0;
 	if ( nEXP_NUM!=0 )
 	{
-		//	Note : È¸º¹¿¡ ±â¿©ÇßÀ» ¶§¸¸ °æÇèÄ¡ ¹ß»ý.	( °ø°Ý½Ã´Â Á¦¿Ü )
+		//	Note : íšŒë³µì— ê¸°ì—¬í–ˆì„ ë•Œë§Œ ê²½í—˜ì¹˜ ë°œìƒ.	( ê³µê²©ì‹œëŠ” ì œì™¸ )
 		//
 		if ( nALL_VARHP>0 && nALL_VARMP>0 && nALL_VARSP>0 ) // V560 A part of conditional expression is always false: nALL_VARHP > 0.
 		{
@@ -484,12 +484,12 @@ void GLSummonField::SkillProc ( BOOL bLowSP )
 			nALL_FULLMP /= nEXP_NUM;
 			nALL_FULLSP /= nEXP_NUM;
 
-			//	½ÇÁ¦ º¯È­·®ÀÌ ÀÖÀ» ¶§¸¸ °æÇèÄ¡¸¦ »êÃâ.
+			//	ì‹¤ì œ ë³€í™”ëŸ‰ì´ ìžˆì„ ë•Œë§Œ ê²½í—˜ì¹˜ë¥¼ ì‚°ì¶œ.
 			if ( nALL_VARHP!=0 )	nSUM_EXP += GLOGICEX::GLATTACKEXP(GETLEVEL(),nALL_LVL,nALL_VARHP,nALL_FULLHP);
 			if ( nALL_VARMP!=0 )	nSUM_EXP += GLOGICEX::GLATTACKEXP(GETLEVEL(),nALL_LVL,nALL_VARMP,nALL_FULLMP);
 			if ( nALL_VARSP!=0 )	nSUM_EXP += GLOGICEX::GLATTACKEXP(GETLEVEL(),nALL_LVL,nALL_VARSP,nALL_FULLSP);
 		}
-		//	Note : º¸Á¶ ½ºÅ³ »ç¿ë½Ã °æÇèÄ¡.
+		//	Note : ë³´ì¡° ìŠ¤í‚¬ ì‚¬ìš©ì‹œ ê²½í—˜ì¹˜.
 		//
 		else
 		{
@@ -716,11 +716,11 @@ DWORD GLSummonField::SELECT_SKILLSLOT ( SNATIVEID skill_id, EMSKILLFACT_TYPE emS
 {
 	DWORD dwSELECT = UINT_MAX;
 
-	//	Note : Å¸ÀÔ¿¡ µû¶ó ½ºÅ³ÀÌ µé¾î°¥ ½½·Ô ¼±ÅÃ.
+	//	Note : íƒ€ìž…ì— ë”°ë¼ ìŠ¤í‚¬ì´ ë“¤ì–´ê°ˆ ìŠ¬ë¡¯ ì„ íƒ.
 	//
 	switch ( emSkillFactType )
 	{
-		// Note : ÀÏ¹Ý ½ºÅ³
+		// Note : ì¼ë°˜ ìŠ¤í‚¬
 	case EMSKILLFACT_TYPE_NORMAL:
 		{
 			for ( DWORD i=SKILLFACT_INDEX_NORMAL_START; i<SKILLFACT_INDEX_NORMAL_END; ++i )
@@ -762,8 +762,8 @@ static void AddSkillFact_SpecialAddon_Rate_Crow( const EMSPEC_ADDON& emAddon, co
 	sAddon.emSPEC			= emAddon;	
 	sAddon.sSPEC.fVAR1		= sSPEC.fVAR1 * sSPEC.fRate;
 	sAddon.sSPEC.fVAR2		= sSPEC.fVAR2 * sSPEC.fRate2;
-	sAddon.sSPEC.fRate		= sSPEC.fRate;	// È¿°ú ºñÀ² Àû¿ë. by luxes.
-	sAddon.sSPEC.fRate2 	= sSPEC.fRate2;	// È¿°ú ºñÀ² Àû¿ë. by luxes.
+	sAddon.sSPEC.fRate		= sSPEC.fRate;	// íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
+	sAddon.sSPEC.fRate2 	= sSPEC.fRate2;	// íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	sAddon.sSPEC.dwFLAG 	= sSPEC.dwFLAG | dwAdditionFlag;
 	sAddon.sSPEC.dwNativeID = sSPEC.dwNativeID;
 
@@ -777,8 +777,8 @@ static void AddSkillFact_SpecialAddon_Crow( const EMSPEC_ADDON& emAddon, const S
 	sAddon.emSPEC			= emAddon;
 	sAddon.sSPEC.fVAR1		= sSPEC.fVAR1;
 	sAddon.sSPEC.fVAR2		= sSPEC.fVAR2;
-	sAddon.sSPEC.fRate		= sSPEC.fRate;	// È¿°ú ºñÀ² Àû¿ë. by luxes.
-	sAddon.sSPEC.fRate2 	= sSPEC.fRate2;	// È¿°ú ºñÀ² Àû¿ë. by luxes.
+	sAddon.sSPEC.fRate		= sSPEC.fRate;	// íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
+	sAddon.sSPEC.fRate2 	= sSPEC.fRate2;	// íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	sAddon.sSPEC.dwFLAG 	= sSPEC.dwFLAG | dwAdditionFlag;
 	sAddon.sSPEC.dwNativeID = sSPEC.dwNativeID;
 
@@ -853,10 +853,10 @@ const BOOL GLSummonField::RECEIVE_SKILLFACT(
     EMSKILLFACT_TYPE emSkillFactType,
 	const float* const pLaunchTime, const float* const pLaunchValue)
 {
-	// Note : ½½·Ô ÃÖ´ë »çÀÌÁî·Î ÃÊ±âÈ­ÇÑ´Ù.
+	// Note : ìŠ¬ë¡¯ ìµœëŒ€ ì‚¬ì´ì¦ˆë¡œ ì´ˆê¸°í™”í•œë‹¤.
 	dwSELECT = UINT_MAX;
 
-	//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( !pSkill )				return FALSE;
 	SKILL::CDATA_LVL &sSKILL_DATA = pSkill->m_sAPPLY.sDATA_LVL[wlevel];
@@ -890,7 +890,7 @@ const BOOL GLSummonField::RECEIVE_SKILLFACT(
 		
 		sAddon.emADDON = pSkill->m_sAPPLY.vecADDON[i].emADDON;
 		sAddon.fADDON_VAR = pSkill->m_sAPPLY.vecADDON[i].fADDON_VAR[wlevel];
-		sAddon.fRate = pSkill->m_sAPPLY.vecADDON[i].fRate[wlevel]; // È¿°ú ºñÀ² Àû¿ë. by luxes.
+		sAddon.fRate = pSkill->m_sAPPLY.vecADDON[i].fRate[wlevel]; // íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 		sSKILLEF.vecADDON.push_back( sAddon );
 	}
 
@@ -1007,8 +1007,8 @@ const BOOL GLSummonField::RECEIVE_SKILLFACT(
 			sAddon.emSPEC = emAddon;
 			sAddon.sSPEC.fVAR1 = sSPEC.fVAR1;
 			sAddon.sSPEC.fVAR2 = sSPEC.fVAR2;
-			sAddon.sSPEC.fRate = sSPEC.fRate; // È¿°ú ºñÀ² Àû¿ë. by luxes.
-			sAddon.sSPEC.fRate2 = sSPEC.fRate2; // È¿°ú ºñÀ² Àû¿ë. by luxes.
+			sAddon.sSPEC.fRate = sSPEC.fRate; // íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
+			sAddon.sSPEC.fRate2 = sSPEC.fRate2; // íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 			sAddon.sSPEC.dwFLAG = sSPEC.dwFLAG;
 			sAddon.sSPEC.dwNativeID = sSPEC.dwNativeID;
 
@@ -1018,7 +1018,7 @@ const BOOL GLSummonField::RECEIVE_SKILLFACT(
 		};
 	}
 
-	//	Note : Áö¼ÓÇü ½ºÅ³ÀÏ °æ¿ì ÃÖÀû ½½·ÔÀ» Ã£¾Æ¼­ ½ºÅ³ È¿°ú¸¦ ³Ö¾îÁÜ.
+	//	Note : ì§€ì†í˜• ìŠ¤í‚¬ì¼ ê²½ìš° ìµœì  ìŠ¬ë¡¯ì„ ì°¾ì•„ì„œ ìŠ¤í‚¬ íš¨ê³¼ë¥¼ ë„£ì–´ì¤Œ.
 	//
 
 	if ( bHOLD )
@@ -1077,7 +1077,7 @@ const BOOL GLSummonField::RECEIVE_SKILLCA( const SSKILLACTEX &sACTEX )
 
 	if( (sTar != sACTEX.sID) || (sACTEX.sID == sACTEX.sID_TAR) ) return FALSE;
 
-	//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( sACTEX.idSKILL.wMainID, sACTEX.idSKILL.wSubID );
 	if ( !pSkill )
 		return FALSE;
@@ -1130,7 +1130,7 @@ const BOOL GLSummonField::RECEIVE_SKILLCA( const SSKILLACTEX &sACTEX )
 
 		sAddon.emADDON = tempSkill.m_sAPPLY.vecADDON[i].emADDON;
 		sAddon.fADDON_VAR = tempSkill.m_sAPPLY.vecADDON[i].fADDON_VAR[sACTEX.wSKILL_LVL];
-		sAddon.fRate = tempSkill.m_sAPPLY.vecADDON[i].fRate[sACTEX.wSKILL_LVL]; // È¿°ú ºñÀ² Àû¿ë. by luxes.
+		sAddon.fRate = tempSkill.m_sAPPLY.vecADDON[i].fRate[sACTEX.wSKILL_LVL]; // íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 		sSKILLEF.vecADDON.push_back( sAddon );
 	}
 
@@ -1216,8 +1216,8 @@ const BOOL GLSummonField::RECEIVE_SKILLCA( const SSKILLACTEX &sACTEX )
 			sAddon.emSPEC = emAddon;
 			sAddon.sSPEC.fVAR1 = sSPEC.fVAR1;
 			sAddon.sSPEC.fVAR2 = sSPEC.fVAR2;
-			sAddon.sSPEC.fRate = sSPEC.fRate; // È¿°ú ºñÀ² Àû¿ë. by luxes.
-			sAddon.sSPEC.fRate2 = sSPEC.fRate2; // È¿°ú ºñÀ² Àû¿ë. by luxes.
+			sAddon.sSPEC.fRate = sSPEC.fRate; // íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
+			sAddon.sSPEC.fRate2 = sSPEC.fRate2; // íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 			sAddon.sSPEC.dwFLAG = sSPEC.dwFLAG;
 			sAddon.sSPEC.dwNativeID = sSPEC.dwNativeID;
 
@@ -1253,7 +1253,7 @@ const BOOL GLSummonField::RECEIVE_SKILLCA( const SSKILLACTEX &sACTEX )
 		}
 	}
 
-	if( bHOLD && !m_pSummonCrowData->m_bNoAllPenalty )		// Áö¼ÓÇü ½ºÅ³ÀÏ °æ¿ì ÃÖÀû ½½·ÔÀ» Ã£¾Æ¼­ ½ºÅ³ È¿°ú¸¦ ³Ö¾îÁÜ.
+	if( bHOLD && !m_pSummonCrowData->m_bNoAllPenalty )		// ì§€ì†í˜• ìŠ¤í‚¬ì¼ ê²½ìš° ìµœì  ìŠ¬ë¡¯ì„ ì°¾ì•„ì„œ ìŠ¤í‚¬ íš¨ê³¼ë¥¼ ë„£ì–´ì¤Œ.
 	{
 		const SSKILLFACT::STIME	sTime = SSKILLFACT::STIME(_SKILLFACT_DEFAULTTIME);
 
@@ -1307,7 +1307,7 @@ const BOOL GLSummonField::RECEIVE_SKILLCA( const SSKILLACTEX &sACTEX )
 		if( sACTEX.sSTATEBLOW.emBLOW!=EMBLOW_NONE && STATEBLOW ( sACTEX.sSTATEBLOW ))
 		{
 			ServerActor* pACTOR = GetTarget ( sACTEX.sID_TAR );
-			// »óÅÂÀÌ»ó ¹ß»ý Msg.
+			// ìƒíƒœì´ìƒ ë°œìƒ Msg.
 			GLMSG::SNETPC_STATEBLOW_BRD		NetMsgState;
 			NetMsgState.emCrow		= sACTEX.sID.emCrow;
 			NetMsgState.dwID		= sACTEX.sID.GaeaId;
@@ -1319,11 +1319,11 @@ const BOOL GLSummonField::RECEIVE_SKILLCA( const SSKILLACTEX &sACTEX )
 			if( pACTOR )
 				NetMsgState.wSchool = pACTOR->GetSchool();
 
-			// '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ðÆ®µé¿¡°Ô ¸Þ¼¼Áö Àü¼Û.
+			// 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 			//
 			SendMsgViewAround(&NetMsgState);
 
-			// ½ºÅ³ ´ë»ó¿¡°Ô ¸Þ¼¼Áö Àü¼Û.
+			// ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 			if ( sACTEX.sID_TAR.emCrow == CROW_PC )
 				m_pGaeaServer->SENDTOCLIENT( GETCLIENTID (), &NetMsgState );
 
@@ -1363,10 +1363,10 @@ const BOOL GLSummonField::RECEIVE_SKILLFACTII(
 	EMSKILLFACT_TYPE emSkillFactType,
 	const float* const pLaunchTime, const float* const pLaunchValue)
 {
-	// Note : ½½·Ô ÃÖ´ë »çÀÌÁî·Î ÃÊ±âÈ­ÇÑ´Ù.
+	// Note : ìŠ¬ë¡¯ ìµœëŒ€ ì‚¬ì´ì¦ˆë¡œ ì´ˆê¸°í™”í•œë‹¤.
 	dwSELECT = UINT_MAX;
 
-	//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( !pSkill )				return FALSE;
 	SKILL::CDATA_LVL &sSKILL_DATA = pSkill->m_sAPPLY.sDATA_LVL[wlevel];
@@ -1427,7 +1427,7 @@ const BOOL GLSummonField::RECEIVE_SKILLFACTII(
 
 		sAddon.emADDON = tempSkill.m_sAPPLY.vecADDON[i].emADDON;
 		sAddon.fADDON_VAR = tempSkill.m_sAPPLY.vecADDON[i].fADDON_VAR[wlevel];
-		sAddon.fRate = tempSkill.m_sAPPLY.vecADDON[i].fRate[wlevel]; // È¿°ú ºñÀ² Àû¿ë. by luxes.
+		sAddon.fRate = tempSkill.m_sAPPLY.vecADDON[i].fRate[wlevel]; // íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 		sSKILLEF.vecADDON.push_back( sAddon );
 	}
 
@@ -1513,8 +1513,8 @@ const BOOL GLSummonField::RECEIVE_SKILLFACTII(
 			sAddon.emSPEC = emAddon;
 			sAddon.sSPEC.fVAR1 = sSPEC.fVAR1;
 			sAddon.sSPEC.fVAR2 = sSPEC.fVAR2;
-			sAddon.sSPEC.fRate = sSPEC.fRate; // È¿°ú ºñÀ² Àû¿ë. by luxes.
-			sAddon.sSPEC.fRate2 = sSPEC.fRate2; // È¿°ú ºñÀ² Àû¿ë. by luxes.
+			sAddon.sSPEC.fRate = sSPEC.fRate; // íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
+			sAddon.sSPEC.fRate2 = sSPEC.fRate2; // íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 			sAddon.sSPEC.dwFLAG = sSPEC.dwFLAG;
 			sAddon.sSPEC.dwNativeID = sSPEC.dwNativeID;
 
@@ -1524,7 +1524,7 @@ const BOOL GLSummonField::RECEIVE_SKILLFACTII(
 		};
 	}
 
-	//	Note : Áö¼ÓÇü ½ºÅ³ÀÏ °æ¿ì ÃÖÀû ½½·ÔÀ» Ã£¾Æ¼­ ½ºÅ³ È¿°ú¸¦ ³Ö¾îÁÜ.
+	//	Note : ì§€ì†í˜• ìŠ¤í‚¬ì¼ ê²½ìš° ìµœì  ìŠ¬ë¡¯ì„ ì°¾ì•„ì„œ ìŠ¤í‚¬ íš¨ê³¼ë¥¼ ë„£ì–´ì¤Œ.
 	//
 
 	if ( bHOLD && !m_pSummonCrowData->m_bNoAllPenalty )
@@ -1573,9 +1573,9 @@ const BOOL GLSummonField::RECEIVE_SKILLFACTII(
 
 const BOOL GLSummonField::REMOVE_SKILLFACT(const SNATIVEID& skill_id)
 {
-    for ( DWORD _i = SKILLFACT_SIZE; _i; --_i)
+    for ( DWORD _i = CROW_SKILLFACT_SIZE; _i; --_i)
     {
-        SSKILLFACT& sSKEFF = m_sSKILLFACT[SKILLFACT_SIZE - _i];
+        SSKILLFACT& sSKEFF = m_sSKILLFACT[CROW_SKILLFACT_SIZE - _i];
         if (sSKEFF.sNATIVEID == NATIVEID_NULL())
             continue;
 
@@ -1585,16 +1585,16 @@ const BOOL GLSummonField::REMOVE_SKILLFACT(const SNATIVEID& skill_id)
         if ( sSKEFF.sNATIVEID != skill_id )
             continue;
 
-        UPDATE_DATA_END(SKILLFACT_SIZE - _i);
+        UPDATE_DATA_END(CROW_SKILLFACT_SIZE - _i);
     }
     return true;
 }
 
 const BOOL GLSummonField::REMOVE_SKILLFACT(const EMSPEC_ADDON emSPEC_ADDON)
 {
-    for ( DWORD _i = SKILLFACT_SIZE; _i; --_i)
+    for ( DWORD _i = CROW_SKILLFACT_SIZE; _i; --_i)
     {
-        SSKILLFACT& sSKEFF = m_sSKILLFACT[SKILLFACT_SIZE - _i];
+        SSKILLFACT& sSKEFF = m_sSKILLFACT[CROW_SKILLFACT_SIZE - _i];
         if (sSKEFF.sNATIVEID == NATIVEID_NULL())
             continue;
 
@@ -1606,7 +1606,7 @@ const BOOL GLSummonField::REMOVE_SKILLFACT(const EMSPEC_ADDON emSPEC_ADDON)
         {
             if (sSKEFF.vecSPEC[nSpecSize - _j].emSPEC == emSPEC_ADDON)
             {
-                UPDATE_DATA_END(SKILLFACT_SIZE - _i);
+                UPDATE_DATA_END(CROW_SKILLFACT_SIZE - _i);
                 break;
             }
         }
@@ -1620,7 +1620,7 @@ void GLSummonField::VAR_BODY_POINT( const EMCROW emActorCrow, const DWORD dwActo
         return;
 
     if ( nVar_HP < 0 )
-        nVar_HP = -(int)ReceiveDamage(emActorCrow, dwActorID, abs(nVar_HP), dwVarTypeFlag);  // ÁÖÀÇ: -ºÎÈ£¿¡ ÁÖÀÇÇØ¾ßÇÔ;
+        nVar_HP = -(int)ReceiveDamage(emActorCrow, dwActorID, abs(nVar_HP), dwVarTypeFlag);  // ì£¼ì˜: -ë¶€í˜¸ì— ì£¼ì˜í•´ì•¼í•¨;
     else if ( nVar_HP > 0 )
         nVar_HP = ReceiveHeal(emActorCrow, dwActorID, nVar_HP, dwVarTypeFlag);
 
@@ -1640,7 +1640,7 @@ void GLSummonField::UPDATE_DATA_END ( const DWORD dwSkillfactIndex, BOOL bTimeDe
 
 	GLMSG::SNET_SUMMON_END_SKILL NetMsgBrd( m_dwGaeaID, dwSkillfactIndex );
 	for ( unsigned int _i = 0; _i < nSize; ++_i )
-	{ // Æ¯º°È÷ ÇÊ¿äÇÑ ÀÛ¾÷ÀÌ ÀÖ´Ù¸é ÁÖ¼® ÇØÁ¦ ÈÄ, ÀÌ°÷¿¡ ÇÑ´Ù;
+	{ // íŠ¹ë³„ížˆ í•„ìš”í•œ ìž‘ì—…ì´ ìžˆë‹¤ë©´ ì£¼ì„ í•´ì œ í›„, ì´ê³³ì— í•œë‹¤;
 		const SKILL::SSPEC_ADDON_LEVEL& spec = sSKILLFACT.vecSPEC[_i];
 		switch ( spec.emSPEC )
 		{
@@ -1680,7 +1680,7 @@ void GLSummonField::UPDATE_DATA_END ( const DWORD dwSkillfactIndex, BOOL bTimeDe
 
 void GLSummonField::UPDATE_DATA_Additional ( const float fElapsedTime )
 {
-	// ÀÏ´Ü ¿©±â¼­..
+	// ì¼ë‹¨ ì—¬ê¸°ì„œ..
 	if( !RF_PROVOKE( m_EffSkillVarSet ).IsOn() )
 	{
 		const STARGETID& sID = RF_PROVOKE( m_EffSkillVarSet ).GetPreTargetID();
@@ -1735,7 +1735,7 @@ void GLSummonField::UPDATE_DATA_Additional_Provoke(SKILL::SSPEC& sSPEC, SSKILLFA
 	}
 
 	SCONFTING* pConfting = pACTOR->GETCONFTING();
-	if ( ( pACTOR->IsValidBody() == FALSE ) || ( pConfting && pConfting->IsPOWERFULTIME() ) )   //ÇÃ·¹ÀÌ¾î »ç¸Á,´ë·ÃÁ¾·á, ¸ÊÀÌµ¿ µî »óÈ²¿¡¼­ µµ¹ß ÇØÁ¦;
+	if ( ( pACTOR->IsValidBody() == FALSE ) || ( pConfting && pConfting->IsPOWERFULTIME() ) )   //í”Œë ˆì´ì–´ ì‚¬ë§,ëŒ€ë ¨ì¢…ë£Œ, ë§µì´ë™ ë“± ìƒí™©ì—ì„œ ë„ë°œ í•´ì œ;
 	{
 		UPDATE_DATA_END( dwSkillfactIndex );
 		return;
@@ -1832,12 +1832,12 @@ void GLSummonField::CURE_STATEBLOW ( DWORD dwCUREFLAG )
 
 	if ( !bChanged )	return;
 
-	//	Note : »óÅÂ ÀÌ»ó º¯È­ MsgFB.
+	//	Note : ìƒíƒœ ì´ìƒ ë³€í™” MsgFB.
 	//
 	GLMSG::SNETPC_CURESTATEBLOW_BRD NetMsgBRD;
 	NetMsgBRD.dwCUREFLAG = dwCUREFLAG;
 
-	//	Note : ÁÖº¯ Å¬¶óÀÌ¾ðÆ®µé¿¡°Ô ¸Þ¼¼Áö Àü¼Û.
+	//	Note : ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 	//
 	SendMsgViewAround(&NetMsgBRD);
 }
@@ -1861,7 +1861,7 @@ bool GLSummonField::STATEBLOW ( const SSTATEBLOW &sStateBlow )
 
 	m_sSTATEBLOWS[nIndex] = sStateBlow;
 
-	//	»óÅÂÀÌ»ó ( ±âÀý ) À» ¹ÞÀ»¶§ ÇöÁ¦ ÇàÀ§ Áß´Ü.
+	//	ìƒíƒœì´ìƒ ( ê¸°ì ˆ ) ì„ ë°›ì„ë•Œ í˜„ì œ í–‰ìœ„ ì¤‘ë‹¨.
 	if ( sStateBlow.emBLOW == EMBLOW_STUN )
 	{
 		TurnAction ( GLAT_IDLE );
@@ -1871,7 +1871,7 @@ bool GLSummonField::STATEBLOW ( const SSTATEBLOW &sStateBlow )
 	return true;
 }
 
-//	²ø¾î¿À±â, ¹Ð¾î³»±â È®·ü °è»ê ¹× °Å¸® È®ÀÎ
+//	ëŒì–´ì˜¤ê¸°, ë°€ì–´ë‚´ê¸° í™•ë¥  ê³„ì‚° ë° ê±°ë¦¬ í™•ì¸
 BOOL GLSummonField::CHECKPULLIN(const STARGETID &cTargetID, const GLLandMan* pLandMan, const D3DXVECTOR3& vPos, float fRate, float& fDist)
 {
     ServerActor *pActor = m_pGaeaServer->GetTarget(pLandMan, cTargetID);
@@ -1909,7 +1909,7 @@ BOOL GLSummonField::CHECKPULLIN(const STARGETID &cTargetID, const GLLandMan* pLa
 
 }
 
-// ²ø¾î¿À±â, ¹Ð¾î³»±â È®·ü °è»ê ¹× °Å¸® È®ÀÎ
+// ëŒì–´ì˜¤ê¸°, ë°€ì–´ë‚´ê¸° í™•ë¥  ê³„ì‚° ë° ê±°ë¦¬ í™•ì¸
 BOOL GLSummonField::CHECKKNOCKBACK(const STARGETID &cTargetID, const GLLandMan* pLandMan, const float fRate)
 {
     ServerActor* pActor = m_pGaeaServer->GetTarget(pLandMan, cTargetID);
@@ -2011,12 +2011,12 @@ DWORD GLSummonField::CALCDAMAGE(
         float fRESIST_G = 0;
         switch ( pSkill->m_sBASIC.emAPPLY )
         {
-            //	±ÙÁ¢ °ø°Ý.
+            //	ê·¼ì ‘ ê³µê²©.
         case SKILL::EMAPPLY_MELEE:
             fRESIST_G = GLCONST_CHAR::fRESIST_PHYSIC_G;
             break;
 
-            //	Àå°Å¸® °ø°Ý.
+            //	ìž¥ê±°ë¦¬ ê³µê²©.
         case SKILL::EMAPPLY_RANGE:
             fRESIST_G = GLCONST_CHAR::fRESIST_PHYSIC_G;
 
@@ -2024,11 +2024,11 @@ DWORD GLSummonField::CALCDAMAGE(
             fDamageReflectionRate = 0.0f;
             break;
 
-            //	¸¶¹ý °ø°Ý.
+            //	ë§ˆë²• ê³µê²©.
         case SKILL::EMAPPLY_MAGIC:
-            nDEFENSE = 0;						//	¸¶¹ý °ø°ÝÀÏ¶§´Â ÀÏ¹Ý ¹æ¾î·Â ¹«½ÃµÊ.
-            nDEFAULT_DEFENSE = 0;				//	¸¶¹ý °ø°ÝÀÏ¶§´Â ÀÏ¹Ý ¹æ¾î·Â ¹«½ÃµÊ.
-            nITEM_DEFENSE = 0;					//	¸¶¹ý °ø°ÝÀÏ¶§´Â ÀÏ¹Ý ¹æ¾î·Â ¹«½ÃµÊ.
+            nDEFENSE = 0;						//	ë§ˆë²• ê³µê²©ì¼ë•ŒëŠ” ì¼ë°˜ ë°©ì–´ë ¥ ë¬´ì‹œë¨.
+            nDEFAULT_DEFENSE = 0;				//	ë§ˆë²• ê³µê²©ì¼ë•ŒëŠ” ì¼ë°˜ ë°©ì–´ë ¥ ë¬´ì‹œë¨.
+            nITEM_DEFENSE = 0;					//	ë§ˆë²• ê³µê²©ì¼ë•ŒëŠ” ì¼ë°˜ ë°©ì–´ë ¥ ë¬´ì‹œë¨.
             fRESIST_G = GLCONST_CHAR::fRESIST_G;
 
             fDamageReduce = sDamageSpec.m_fMagicDamageReduce;
@@ -2038,7 +2038,7 @@ DWORD GLSummonField::CALCDAMAGE(
             break;
         };
 
-        // Note : ÁÖÀÎÀÇ ¹«±â¼Ó¼ºÀ» °¡Á®¿Â´Ù.
+        // Note : ì£¼ì¸ì˜ ë¬´ê¸°ì†ì„±ì„ ê°€ì ¸ì˜¨ë‹¤.
         short nRESIST = sRESIST.GetElement ( STATE_TO_ELEMENT(m_sOwnerBlow.emTYPE) );
 
 		int nVAR(::abs(int(sSKILL_DATA.fBASIC_VAR)));
@@ -2054,11 +2054,11 @@ DWORD GLSummonField::CALCDAMAGE(
         if ( nVAR<0 )
 			nVAR = 0;
 
-        // ¹Ý¿µÀ²
+        // ë°˜ì˜ìœ¨
         WORD  wGRADE = (WORD)m_cOwnerWeaponsGrade;
         float fGrade = (float)wGRADE / GLCONST_CHAR::fDAMAGE_GRADE_K;
 
-        // ÃÖ¼Ò/ÃÖ´ë µ¥¹ÌÁö =  ½ºÅ³µ¥¹ÌÁö + (ÃÖ¼Ò/ÃÖ´ë µ¥¹ÌÁö) * ¹Ý¿µÀ²
+        // ìµœì†Œ/ìµœëŒ€ ë°ë¯¸ì§€ =  ìŠ¤í‚¬ë°ë¯¸ì§€ + (ìµœì†Œ/ìµœëŒ€ ë°ë¯¸ì§€) * ë°˜ì˜ìœ¨
         nDamageLow  += int(nVAR + ((float) nDamageLow  * fGrade));
         nDamageHigh += int(nVAR + ((float) nDamageHigh * fGrade));
 
@@ -2104,29 +2104,29 @@ DWORD GLSummonField::CALCDAMAGE(
     SINCREASEEFF* const pIncreaseEff = pActor->GetIncreaseEff();
     if ( pIncreaseEff )
     {
-        if ( pIncreaseEff->dwApplyFlag & dwApplyFlag ) // °­È­ È¿°ú
+        if ( pIncreaseEff->dwApplyFlag & dwApplyFlag ) // ê°•í™” íš¨ê³¼
         {
-            // const int nIncreaseCrushingBlow = pIncreaseEff->GetIncreaseCrushingBlowRate(dwApplyFlag); // ¼ÒÈ¯¼ö´Â °­Å¸°¡ ¾ø´Âµí;
+            // const int nIncreaseCrushingBlow = pIncreaseEff->GetIncreaseCrushingBlowRate(dwApplyFlag); // ì†Œí™˜ìˆ˜ëŠ” ê°•íƒ€ê°€ ì—†ëŠ”ë“¯;
             const float fIncreaseRate = float(pIncreaseEff->GetIncreaseDamageRate(dwApplyFlag)) * 0.01f;
             fDamageRate += fIncreaseRate;
         }
     }
 
-    // °ø°Ý·Â º¯È­À² ¹Ý¿µ
+    // ê³µê²©ë ¥ ë³€í™”ìœ¨ ë°˜ì˜
     m_pGaeaServer->AdjuctDamage(CROW_SUMMON, nDamageLow, nDamageHigh, fDamageRate, m_fOwnerDamagePer);
 
-    // Ãß°¡ º¸Á¤Ä¡ »êÃâ
+    // ì¶”ê°€ ë³´ì •ì¹˜ ì‚°ì¶œ
     int nExtFORCE = 0;
     int ndxLvl = 0;
     m_pGaeaServer->AdjustLevel(ndxLvl, nExtFORCE, nLEVEL, GETLEVEL());
 
-    // Critical ¹ß»ý È®À²
+    // Critical ë°œìƒ í™•ìœ¨
     bCritical = m_pGaeaServer->CalcCritical(CROW_SUMMON, GETHP(), GETMAXHP(), ndxLvl);
 
-    // Damage ÃÖ´ë ÃÖ¼Ò°ª »çÀÌÀÇ ·£´ý Damage °áÁ¤    
+    // Damage ìµœëŒ€ ìµœì†Œê°’ ì‚¬ì´ì˜ ëžœë¤ Damage ê²°ì •    
     int nDAMAGE_OLD = m_pGaeaServer->CalcRandomDamage(nDamageLow, nDamageHigh, nExtFORCE);
 
-    // ÃÖÀú ¼ö¿ë Damage »êÃâ
+    // ìµœì € ìˆ˜ìš© Damage ì‚°ì¶œ
     rResultDAMAGE = m_pGaeaServer->CalcLowDamage(CROW_SUMMON, nDAMAGE_OLD, nDEFENSE, fSTATE_DAMAGE);
 
 	SIGNORED_DAMAGE* const pIgnoredDamage = pActor->GetIgnoredDamage();
@@ -2139,7 +2139,7 @@ DWORD GLSummonField::CALCDAMAGE(
 			return DAMAGE_TYPE_NONE;
 	}
 
-    // ¹æ¾î±¸ Damage Èí¼öÀ² ¹Ý¿µ
+    // ë°©ì–´êµ¬ Damage í¡ìˆ˜ìœ¨ ë°˜ì˜
     rResultDAMAGE = m_pGaeaServer->CalcDefenseRate(CROW_SUMMON, nDEFAULT_DEFENSE, nITEM_DEFENSE, rResultDAMAGE, GETLEVEL());
 
     rResultDAMAGE = m_pGaeaServer->CalcCriticalDamage(bCritical, false, rResultDAMAGE);
@@ -2153,7 +2153,7 @@ DWORD GLSummonField::CALCDAMAGE(
     if (dwDivCount > 1)
         rResultDAMAGE /= dwDivCount;
 
-    //	¹ßµ¿ ½ºÅ³
+    //	ë°œë™ ìŠ¤í‚¬
     if (sDefenseSkill.m_dwSkillID != NATIVEID_NULL())
     {
         if (sDefenseSkill.m_fRate > (sc::Random::RANDOM_POS()*1))
@@ -2163,7 +2163,7 @@ DWORD GLSummonField::CALCDAMAGE(
         }
     }
 
-    //	µ¥¹ÌÁö Èí¼ö
+    //	ë°ë¯¸ì§€ í¡ìˆ˜
     if (fDamageReduce > 0.0f) 
     {
         int nDamageReduce = (int) (((rResultDAMAGE * fDamageReduce) * nLEVEL) / GLCONST_CHAR::wMAX_LEVEL);
@@ -2175,7 +2175,7 @@ DWORD GLSummonField::CALCDAMAGE(
             dwDamageFlag += DAMAGE_TYPE_MAGIC_REDUCE;
     }
 
-    //	µ¥¹ÌÁö ¹Ý»ç °è»ê
+    //	ë°ë¯¸ì§€ ë°˜ì‚¬ ê³„ì‚°
     if (fDamageReflectionRate > 0.0f)
     {
         if (fDamageReflectionRate > (sc::Random::RANDOM_POS()*1))
@@ -2189,14 +2189,14 @@ DWORD GLSummonField::CALCDAMAGE(
                     dwDamageFlag += DAMAGE_TYPE_MAGIC_REFLECTION;
 
 
-                // ÇÇ°ÝÀÚ ÀÔÀå¿¡¼­ µ¥¹ÌÁö¸¦ ´Ù½Ã º¸³½´Ù.
+                // í”¼ê²©ìž ìž…ìž¥ì—ì„œ ë°ë¯¸ì§€ë¥¼ ë‹¤ì‹œ ë³´ë‚¸ë‹¤.
                 STARGETID sActor(GETCROW(),dwGaeaID);
                 pActor->DamageReflectionProc(nDamageReflection, sActor);
             }
         }
     }
 
-    //	ÀúÁÖ °è»ê
+    //	ì €ì£¼ ê³„ì‚°
     if (fDamageCurse > 0.0f) 
     {
         int nDamageCurse = (int)(rResultDAMAGE * fDamageCurse);
@@ -2228,7 +2228,7 @@ void GLSummonField::ApplySkillSpecial( PGLSKILL pSkill, SSKILLACTEX& sSKILLACTEX
 	if ( pLand == NULL )
 		return;
 
-	//	Note : ½ºÅ³ Æ¯¼ö ±â´É.
+	//	Note : ìŠ¤í‚¬ íŠ¹ìˆ˜ ê¸°ëŠ¥.
 	//
 	for ( DWORD k = 0; k < pSkill->m_sAPPLY.vecSPEC.size(); ++k )
 	{
@@ -2245,7 +2245,7 @@ void GLSummonField::ApplySkillSpecial( PGLSKILL pSkill, SSKILLACTEX& sSKILLACTEX
 			break;
 
 		case EMSPECA_RECBLOW:
-			//	Note : »óÅÂ ÀÌ»ó Ä¡·á.
+			//	Note : ìƒíƒœ ì´ìƒ ì¹˜ë£Œ.
 			//
 			sSKILLACTEX.dwCUREFLAG |= sSKILL_SPEC.dwFLAG;
 			break;
@@ -2303,7 +2303,7 @@ void GLSummonField::ApplySkillSpecial( PGLSKILL pSkill, SSKILLACTEX& sSKILLACTEX
 		case EMSPECA_SUMMON_EVENT_SKILL:
 		case EMSPECA_SUMMON_TARGETING:
 		case EMSPECA_SUMMON_RUNAWAY:
-			// ÇöÀç ¼ÒÈ¯¼öµµ ¼ÒÈ¯ °¡´ÉÇÏµµ·Ï µÇ¾îÀÖÁö ¾Ê´Ù;
+			// í˜„ìž¬ ì†Œí™˜ìˆ˜ë„ ì†Œí™˜ ê°€ëŠ¥í•˜ë„ë¡ ë˜ì–´ìžˆì§€ ì•Šë‹¤;
 			break;
 
 		case EMSPECA_REMOVE_SKILL_EFFECT:

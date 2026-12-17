@@ -48,12 +48,54 @@ void CPartyBuffInfo::CreateSubControl ()
 	const CString strKeyword = "PARTYBUFF_UNIT";
 	CString strCombine;
 
+	static const int kPartyBuffCols = 14;
+	UIRECT rcBaseLocal( 0.0f, 0.0f, 16.0f, 16.0f );
+	UIRECT rcBaseGlobal( 0.0f, 0.0f, 16.0f, 16.0f );
+	float fStepX = 17.0f;
+	float fStepY = 18.0f;
+
 	for ( int i = SKILLFACT_INDEX_NORMAL_START; i < SKILLFACT_INDEX_NORMAL_END; i++ )
 	{
 		const int nIndex = i - SKILLFACT_INDEX_NORMAL_START;
-		strCombine.Format ( "%s%d", strKeyword, nIndex );
 		CUIControl* pDummyControl = new CUIControl(m_pEngineDevice);
-		pDummyControl->CreateSub ( this, strCombine.GetString() );
+		if ( nIndex < kPartyBuffCols )
+		{
+			strCombine.Format ( "%s%d", strKeyword, nIndex );
+			pDummyControl->CreateSub ( this, strCombine.GetString() );
+			if ( nIndex == 0 )
+			{
+				rcBaseLocal  = pDummyControl->GetLocalPos();
+				rcBaseGlobal = pDummyControl->GetGlobalPos();
+				if ( rcBaseLocal.sizeY > 1.0f )
+					fStepY = rcBaseLocal.sizeY + 2.0f;
+			}
+			else if ( nIndex == 1 )
+			{
+				const float dx = pDummyControl->GetLocalPos().left - rcBaseLocal.left;
+				if ( dx > 1.0f )
+					fStepX = dx;
+			}
+		}
+		else
+		{
+			pDummyControl->CreateSub ( this, "PARTYBUFF_UNIT0" );
+			const int nCol = nIndex % kPartyBuffCols;
+			const int nRow = nIndex / kPartyBuffCols;
+			UIRECT rcLocal = rcBaseLocal;
+			rcLocal.left  += nCol * fStepX;
+			rcLocal.right  = rcLocal.left + rcBaseLocal.sizeX;
+			rcLocal.top   += nRow * fStepY;
+			rcLocal.bottom = rcLocal.top + rcBaseLocal.sizeY;
+
+			UIRECT rcGlobal = rcBaseGlobal;
+			rcGlobal.left  += nCol * fStepX;
+			rcGlobal.right  = rcGlobal.left + rcBaseGlobal.sizeX;
+			rcGlobal.top   += nRow * fStepY;
+			rcGlobal.bottom = rcGlobal.top + rcBaseGlobal.sizeY;
+
+			pDummyControl->SetLocalPos ( rcLocal );
+			pDummyControl->SetGlobalPos ( rcGlobal );
+		}
 		RegisterControl ( pDummyControl );
 
 		m_pSkillUnitDummy[nIndex] = pDummyControl;
@@ -80,7 +122,7 @@ void CPartyBuffInfo::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nScro
 {
 	if ( !IsVisible () ) return ;
 
-	//	»èÁ¦
+	//	ì‚­ì œ
 	if ( !m_SkillPlayList.empty () )
 	{
 		SKILLTIME_DISPLAY_LIST_ITER iter = m_SkillPlayList.begin ();
@@ -92,7 +134,7 @@ void CPartyBuffInfo::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nScro
 			const DWORD& dwID = skill_pair.first;
 			const UIGUID& cID = skill_pair.second;
 
-			//	Ã£±â			
+			//	ì°¾ê¸°			
 			SSKILLFACT sSKILLFACT;
 			if ( !GET_PLAY_SKILLFACT ( dwID, sSKILLFACT ) )
 			{				
@@ -103,10 +145,10 @@ void CPartyBuffInfo::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nScro
 		}
 	}
 
-	//	µî·Ï
+	//	ë“±ë¡
 	{
 		//	NOTE
-		//		PARTY SLOT¿¡ µû¶ó SKILLFACT¸¦ µé°í ¿Â´Ù.		
+		//		PARTY SLOTì— ë”°ë¼ SKILLFACTë¥¼ ë“¤ê³  ì˜¨ë‹¤.		
 		GLPartyClient* const pParty = m_pGaeaClient->GetPartyManager()->GetParty(m_nPartyIndex);
 		if ( pParty != NULL )			
 		{
@@ -125,7 +167,7 @@ void CPartyBuffInfo::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nScro
 						for ( int i = SKILLFACT_INDEX_NORMAL_START; i < SKILLFACT_INDEX_NORMAL_END; i++ )
 						{
 							//	NOTE
-							//		PARTY SLOT¿¡ µû¶ó SKILLFACT¸¦ µé°í ¿Â´Ù.
+							//		PARTY SLOTì— ë”°ë¼ SKILLFACTë¥¼ ë“¤ê³  ì˜¨ë‹¤.
 							const SSKILLFACT* pSKILLFACT = pCHAR->GET_SKILLFACT ( i );
 							if ( !pSKILLFACT ) continue;
 							const DWORD& dwID = pSKILLFACT->sNATIVEID.dwID;		
@@ -142,7 +184,7 @@ void CPartyBuffInfo::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nScro
 					for (size_t i=SKILLFACT_INDEX_NORMAL_START; i<SKILLFACT_INDEX_NORMAL_END; ++i)
 					{
 						//	NOTE
-						//		PARTY SLOT¿¡ µû¶ó SKILLFACT¸¦ µé°í ¿Â´Ù.
+						//		PARTY SLOTì— ë”°ë¼ SKILLFACTë¥¼ ë“¤ê³  ì˜¨ë‹¤.
 						if (i >= SKILLFACT_SIZE)
 							continue;
 
@@ -166,7 +208,7 @@ void CPartyBuffInfo::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nScro
 		return ;
 	}
 
-	//	¾÷µ¥ÀÌÆ®
+	//	ì—…ë°ì´íŠ¸
 	int nPLAY_SKILL = 0;
 	if ( !m_SkillPlayList.empty () )
 	{		
@@ -182,19 +224,22 @@ void CPartyBuffInfo::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nScro
 			CPartyBuffInfoUnit* pControl = (CPartyBuffInfoUnit*) FindControl ( cID );
 			if ( !pControl )
 			{
-				GASSERT ( 0 && "ÄÁÆ®·Ñ Ã£±â ½ÇÆÐ" );
+				GASSERT ( 0 && "ì»¨íŠ¸ë¡¤ ì°¾ê¸° ì‹¤íŒ¨" );
 				continue;
 			}
 
-			//	Ã£±â			
+			//	ì°¾ê¸°			
 			SSKILLFACT sSKILLFACT;
 			if ( !GET_PLAY_SKILLFACT ( dwID, sSKILLFACT ) )
 			{
-				GASSERT ( 0 && "½ºÅ³ µ¥ÀÌÅ¸ Ã£±â ½ÇÆÐ" );
+				GASSERT ( 0 && "ìŠ¤í‚¬ ë°ì´íƒ€ ì°¾ê¸° ì‹¤íŒ¨" );
 				continue;
 			}
 
 			const float& fAGE = sSKILLFACT.fAGE;
+
+			if ( nPLAY_SKILL >= SKILLFACT_SIZE_NORMAL )
+				break;
 
 			pControl->SetGlobalPos ( m_pSkillUnitDummy[nPLAY_SKILL]->GetGlobalPos () );
 			pControl->SetLocalPos ( m_pSkillUnitDummy[nPLAY_SKILL]->GetLocalPos () );
@@ -208,9 +253,10 @@ void CPartyBuffInfo::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nScro
 
 	{
 		float fGAP = m_fBUFF_BACK_SIZE_X - m_fBUFF_SIZE_X;
+		const int nDisplayCols = ( nPLAY_SKILL > 14 ) ? 14 : nPLAY_SKILL;
 
 		const UIRECT& rcGlboalPosOld = GetLocalPos ();
-		UIRECT rcGlobalPosNew ( 0.0f, 0.0f, (m_fBUFF_SIZE_X+1.0f) * nPLAY_SKILL + fGAP, rcGlboalPosOld.sizeY );
+		UIRECT rcGlobalPosNew ( 0.0f, 0.0f, (m_fBUFF_SIZE_X+1.0f) * nDisplayCols + fGAP, rcGlboalPosOld.sizeY );
 
 		SetAlignFlag ( UI_FLAG_XSIZE );
 		m_pLineBox->SetAlignFlag ( UI_FLAG_XSIZE );
@@ -229,7 +275,7 @@ void CPartyBuffInfo::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nScro
 bool CPartyBuffInfo::GET_PLAY_SKILLFACT ( const DWORD& dwSkillID, SSKILLFACT& sSKILLFACT )
 {
 	//	NOTE
-	//		PARTY SLOT¿¡ µû¶ó SKILLFACT¸¦ µé°í ¿Â´Ù.
+	//		PARTY SLOTì— ë”°ë¼ SKILLFACTë¥¼ ë“¤ê³  ì˜¨ë‹¤.
 	GLPartyClient* const pParty = m_pGaeaClient->GetPartyManager()->GetParty(m_nPartyIndex);
 	if ( pParty == NULL )
 		return false;
@@ -316,7 +362,7 @@ bool CPartyBuffInfo::GET_SKILL_LIFE_TIME ( const DWORD& dwSkillID, const WORD wL
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( sNativeID );
 	if ( !pSkill ) return false;
 
-	//	ÃÖ´ë Áö¿¬½Ã°£
+	//	ìµœëŒ€ ì§€ì—°ì‹œê°„
 	fLifeTime = pSkill->m_sAPPLY.sDATA_LVL[wLEVEL].fLIFE;
 	fLifeTime = (fLifeTime)?fLifeTime:1.0f;
 

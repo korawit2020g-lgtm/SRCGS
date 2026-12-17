@@ -7,7 +7,7 @@
 
 #include "../../InnerInterface.h"
 
-//#include "../../RanLogic/Character/GLCharData.h" //ºÀÁÖ
+//#include "../../RanLogic/Character/GLCharData.h" //ë´‰ì£¼
 
 // ----------------------------------------------------------------------------
 #include "../../../SigmaCore/DebugInclude.h"
@@ -30,11 +30,53 @@ void CSkillTimeDisplay::CreateSubControl ()
 	const CString strKeyword = "SKILL_TIME_UNIT";
 	CString strCombine;
 
+	static const int kIconsPerRow = 12;
+	UIRECT rcBaseLocal( 0.0f, 0.0f, 41.0f, 35.0f );
+	UIRECT rcBaseGlobal( 0.0f, 0.0f, 41.0f, 35.0f );
+	float fStepX = 42.0f;
+	float fStepY = 38.0f;
+
 	for ( int i=0; i<SKILLFACT_SIZE_NORMAL_INC_ADDITIONAL; i++ )
 	{
-		strCombine.Format ( "%s%d", strKeyword, i );
 		CUIControl* pDummyControl = new CUIControl(m_pEngineDevice);
-		pDummyControl->CreateSub ( this, strCombine.GetString(), UI_FLAG_DEFAULT, SKILLTIME_DUMMY_BASE + i );
+		if ( i < kIconsPerRow )
+		{
+			strCombine.Format ( "%s%d", strKeyword, i );
+			pDummyControl->CreateSub ( this, strCombine.GetString(), UI_FLAG_DEFAULT, SKILLTIME_DUMMY_BASE + i );
+			if ( i == 0 )
+			{
+				rcBaseLocal  = pDummyControl->GetLocalPos();
+				rcBaseGlobal = pDummyControl->GetGlobalPos();
+				if ( rcBaseLocal.sizeY > 1.0f )
+					fStepY = rcBaseLocal.sizeY + 3.0f;
+			}
+			else if ( i == 1 )
+			{
+				const float dx = pDummyControl->GetLocalPos().left - rcBaseLocal.left;
+				if ( dx > 1.0f )
+					fStepX = dx;
+			}
+		}
+		else
+		{
+			pDummyControl->CreateSub ( this, "SKILL_TIME_UNIT0", UI_FLAG_DEFAULT, SKILLTIME_DUMMY_BASE + i );
+			const int nCol = i % kIconsPerRow;
+			const int nRow = i / kIconsPerRow;
+			UIRECT rcLocal = rcBaseLocal;
+			rcLocal.left  += nCol * fStepX;
+			rcLocal.right  = rcLocal.left + rcBaseLocal.sizeX;
+			rcLocal.top   += nRow * fStepY;
+			rcLocal.bottom = rcLocal.top + rcBaseLocal.sizeY;
+
+			UIRECT rcGlobal = rcBaseGlobal;
+			rcGlobal.left  += nCol * fStepX;
+			rcGlobal.right  = rcGlobal.left + rcBaseGlobal.sizeX;
+			rcGlobal.top   += nRow * fStepY;
+			rcGlobal.bottom = rcGlobal.top + rcBaseGlobal.sizeY;
+
+			pDummyControl->SetLocalPos ( rcLocal );
+			pDummyControl->SetGlobalPos ( rcGlobal );
+		}
 		RegisterControl ( pDummyControl );
 
 		m_pSkillUnitDummy[i] = pDummyControl;
@@ -119,7 +161,7 @@ void CSkillTimeDisplay::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nS
 	if( !m_pGaeaClient->GetCharacter() )
 		return;
 
-	//	»èÁ¦
+	//	ì‚­ì œ
 	if( !m_SkillPlayList.empty () )
 	{
 		SKILLTIME_DISPLAY_LIST_ITER iter = m_SkillPlayList.begin ();
@@ -130,7 +172,7 @@ void CSkillTimeDisplay::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nS
 			const DWORD&			dwID		= skill_pair.first;
 			const UIGUID&			cID			= skill_pair.second;
 
-			//	Ã£±â			
+			//	ì°¾ê¸°			
 			SSKILLFACT sSKILLFACT;
 			if( !GET_PLAY_SKILLFACT( dwID, sSKILLFACT ) )
 			{	
@@ -143,19 +185,19 @@ void CSkillTimeDisplay::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nS
 		} //while
 	} //if
 
-	//	µî·Ï
+	//	ë“±ë¡
 	RegisterPlaySkill( EMSKILLFACT_TYPE_NORMAL );
 	RegisterPlaySkill( EMSKILLFACT_TYPE_ADDITIONAL );
 
 	if( m_SkillPlayList.empty () )
 		return ;
 
-	//	¾÷µ¥ÀÌÆ®
+	//	ì—…ë°ì´íŠ¸
 	int nPLAY_SKILL = 0;
 	SKILLTIME_DISPLAY_LIST_ITER iter		= m_SkillPlayList.begin();
 	SKILLTIME_DISPLAY_LIST_ITER iter_end	= m_SkillPlayList.end();
 
-	// ¼ÒÈ¯°¡´É ÆÐ½Ãºê°¡ ÀÖÀ» °æ¿ì;
+	// ì†Œí™˜ê°€ëŠ¥ íŒ¨ì‹œë¸Œê°€ ìžˆì„ ê²½ìš°;
 	GLCharacter* pCharacter = m_pGaeaClient->GetCharacter();
 	if( !pCharacter )
 		return;
@@ -173,21 +215,24 @@ void CSkillTimeDisplay::Update ( int x, int y, BYTE LB, BYTE MB, BYTE RB, int nS
 		CSkillTimeUnit*			pControl	= (CSkillTimeUnit*) FindControl ( cID );
 		if( !pControl )
 		{
-			GASSERT ( 0 && "ÄÁÆ®·Ñ Ã£±â ½ÇÆÐ" );
+			GASSERT ( 0 && "ì»¨íŠ¸ë¡¤ ì°¾ê¸° ì‹¤íŒ¨" );
 			continue;
 		}
 
-		//	Ã£±â			
+		//	ì°¾ê¸°			
 		SSKILLFACT sSKILLFACT;
 		if( !GET_PLAY_SKILLFACT ( dwID, sSKILLFACT ) )
 		{
-			GASSERT ( 0 && "½ºÅ³ µ¥ÀÌÅ¸ Ã£±â ½ÇÆÐ" );
+			GASSERT ( 0 && "ìŠ¤í‚¬ ë°ì´íƒ€ ì°¾ê¸° ì‹¤íŒ¨" );
 			continue;
 		} //if
 
 		const float& fAGE    = sSKILLFACT.fAGE;
         const float& fLIFE   = sSKILLFACT.fLIFE;
 		const BOOL&  bEnable = sSKILLFACT.bEnable;
+
+		if ( nPLAY_SKILL >= SKILLFACT_SIZE_NORMAL_INC_ADDITIONAL )
+			break;
 
 		pControl->SetGlobalPos     ( m_pSkillUnitDummy[nPLAY_SKILL]->GetGlobalPos () );
 		pControl->SetLeftTime      ( fAGE );
@@ -305,18 +350,18 @@ bool CSkillTimeDisplay::GET_SKILL_LIFE_TIME ( const DWORD& dwSkillID, const WORD
 	if ( !pSkill )
 		return false;
 
-    GLCharacter* const pCharacter = m_pGaeaClient->GetCharacter(); //ºÀÁÖ
+    GLCharacter* const pCharacter = m_pGaeaClient->GetCharacter(); //ë´‰ì£¼
     if ( !pCharacter )
 		return false;
 
-    for( int i = 0; i < SKILLFACT_SIZE; ++i) //ºÀÁÖ
+    for( int i = 0; i < SKILLFACT_SIZE; ++i) //ë´‰ì£¼
     {
         const SSKILLFACT& sSKILLEF = pCharacter->GetSkillFact(i);
         if ( sNativeID == sSKILLEF.sNATIVEID )
             fLifeTime = sSKILLEF.fLIFE;         
     }
 
-	//	ÃÖ´ë Áö¿¬½Ã°£
+	//	ìµœëŒ€ ì§€ì—°ì‹œê°„
 	//fLifeTime = pSkill->m_sAPPLY.sDATA_LVL[wLEVEL].fLIFE;
 
 	fLifeTime = (fLifeTime)?fLifeTime:1.0f;

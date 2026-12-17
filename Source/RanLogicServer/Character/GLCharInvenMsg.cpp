@@ -5979,28 +5979,39 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 	if ( bBuffCard )
 	{
 		struct SBuffCardEntry { SNATIVEID sID; WORD wLevel; };
-		static const int MAX_BUFFCARD_SKILLS = 16;
+		static const int MAX_BUFFCARD_SKILLS = 40;
 
-		// Hot-reloading BuffCard.ini lookup: checks BuffCard.ini / cfg\BuffCard.ini / Data\GlogicServer\BuffCard.ini / Data\Glogic\BuffCard.ini
-		// Format per line:  ItemMID/ItemSID = SkillMID/SkillSID[:Lv], SkillMID/SkillSID[:Lv], ...
-		//                   default         = 14/3, 14/5, 14/8, 14/13
+		// Hot-reloading BuffCard.ini lookup: checks cfg\BuffCard.ini / BuffCard.ini / Data\GlogicServer\BuffCard.ini / Data\Glogic\BuffCard.ini
+		// Format per line:
+		//   ItemMID/ItemSID = SkillMID/SkillSID[:Lv], ...   (or += to append more lines)
+		//   ItemMID/ItemSID.party = 1                       (1 = also buff party members on same map within party_radius)
+		//   default = 14/3, 14/5, ...                       (or default += ...)
+		//   default.party = 0
+		//   party_radius = 180
 		struct SBuffCardIniCache
 		{
 			FILETIME ftLastWrite;
 			std::string strPath;
 			std::map<DWORD, std::vector<SBuffCardEntry>> mapByItem;
+			std::map<DWORD, bool> mapPartyByItem;
 			std::vector<SBuffCardEntry> vecDefault;
+			bool bDefaultParty;
+			float fPartyRadius;
 			bool bLoaded;
 
-			SBuffCardIniCache() : bLoaded(false)
+			SBuffCardIniCache()
+				: bDefaultParty(false)
+				, fPartyRadius(180.0f)
+				, bLoaded(false)
 			{
 				ftLastWrite.dwLowDateTime = 0;
 				ftLastWrite.dwHighDateTime = 0;
 			}
 
-			static void ParseSkillList( const char* szVal, std::vector<SBuffCardEntry>& outList )
+			static void ParseSkillList( const char* szVal, std::vector<SBuffCardEntry>& outList, bool bAppend )
 			{
-				outList.clear();
+				if ( !bAppend )
+					outList.clear();
 				if ( !szVal ) return;
 				const char* p = szVal;
 				while ( *p && static_cast<int>(outList.size()) < MAX_BUFFCARD_SKILLS )
@@ -6030,6 +6041,13 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 						while ( *p && *p != ',' && *p != ' ' && *p != '\t' && *p != '\r' && *p != '\n' ) ++p;
 					}
 				}
+			}
+
+			static bool ParseBoolVal( const char* szVal )
+			{
+				if ( !szVal ) return false;
+				while ( *szVal == ' ' || *szVal == '\t' ) ++szVal;
+				return ( *szVal == '1' || *szVal == 't' || *szVal == 'T' || *szVal == 'y' || *szVal == 'Y' );
 			}
 
 			void ReloadIfChanged()
@@ -6062,7 +6080,10 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 					if ( bLoaded )
 					{
 						mapByItem.clear();
+						mapPartyByItem.clear();
 						vecDefault.clear();
+						bDefaultParty = false;
+						fPartyRadius = 180.0f;
 						strPath.clear();
 						bLoaded = false;
 					}
@@ -6080,8 +6101,11 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 					return;
 
 				mapByItem.clear();
+				mapPartyByItem.clear();
 				vecDefault.clear();
-				char line[1024];
+				bDefaultParty = false;
+				fPartyRadius = 180.0f;
+				char line[4096];
 				bool bFirstLine = true;
 				while ( fgets( line, sizeof(line), fp ) )
 				{
@@ -6101,27 +6125,48 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 						continue;
 					char* eq = strchr( p, '=' );
 					if ( !eq ) continue;
+					bool bAppend = false;
+					char* keyEnd = eq - 1;
+					if ( keyEnd >= p && *keyEnd == '+' )
+					{
+						bAppend = true;
+						*keyEnd-- = '\0';
+					}
 					*eq = '\0';
 					char* key = p;
 					char* val = eq + 1;
-					char* keyEnd = eq - 1;
 					while ( keyEnd >= key && (*keyEnd == ' ' || *keyEnd == '\t') ) *keyEnd-- = '\0';
 					if ( _stricmp( key, "default" ) == 0 )
 					{
-						ParseSkillList( val, vecDefault );
+						ParseSkillList( val, vecDefault, bAppend );
+					}
+					else if ( _stricmp( key, "default.party" ) == 0 || _stricmp( key, "party" ) == 0 )
+					{
+						bDefaultParty = ParseBoolVal( val );
+					}
+					else if ( _stricmp( key, "party_radius" ) == 0 )
+					{
+						float r = 0.0f;
+						if ( sscanf_s( val, "%f", &r ) == 1 && r >= 0.0f )
+							fPartyRadius = r;
 					}
 					else
 					{
 						unsigned im = 0, is = 0;
-						if ( sscanf_s( key, "%u/%u", &im, &is ) == 2 )
+						char szSuffix[32] = { 0 };
+						if ( sscanf_s( key, "%u/%u.%31s", &im, &is, szSuffix, (unsigned)sizeof(szSuffix) ) == 3 &&
+							 _stricmp( szSuffix, "party" ) == 0 )
 						{
-							std::vector<SBuffCardEntry> parsed;
-							ParseSkillList( val, parsed );
-							if ( !parsed.empty() )
-							{
-								const DWORD dwItemKey = SNATIVEID( static_cast<WORD>(im), static_cast<WORD>(is) ).dwID;
-								mapByItem[dwItemKey] = parsed;
-							}
+							const DWORD dwItemKey = SNATIVEID( static_cast<WORD>(im), static_cast<WORD>(is) ).dwID;
+							mapPartyByItem[dwItemKey] = ParseBoolVal( val );
+						}
+						else if ( sscanf_s( key, "%u/%u", &im, &is ) == 2 )
+						{
+							const DWORD dwItemKey = SNATIVEID( static_cast<WORD>(im), static_cast<WORD>(is) ).dwID;
+							std::vector<SBuffCardEntry>& dst = mapByItem[dwItemKey];
+							ParseSkillList( val, dst, bAppend );
+							if ( dst.empty() )
+								mapByItem.erase( dwItemKey );
 						}
 					}
 				}
@@ -6130,8 +6175,8 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 				ftLastWrite = fad.ftLastWriteTime;
 				bLoaded = true;
 				sc::writeLogInfo( sc::string::format(
-					"[BuffCard] Loaded %1% (items=%2%, defaultSkills=%3%)",
-					foundPath, mapByItem.size(), vecDefault.size() ) );
+					"[BuffCard] Loaded %1% (items=%2%, defaultSkills=%3%, defaultParty=%4%, radius=%5%)",
+					foundPath, mapByItem.size(), vecDefault.size(), bDefaultParty ? 1 : 0, fPartyRadius ) );
 			}
 		};
 
@@ -6169,83 +6214,128 @@ HRESULT GLChar::MsgReqInvenLunchBox( NET_MSG_GENERIC* nmg )
 			vecSkills.push_back( e3 );
 		}
 
+		bool bApplyToParty = s_BuffCardIni.bDefaultParty;
+		std::map<DWORD, bool>::const_iterator itParty = s_BuffCardIni.mapPartyByItem.find( dwItemKey );
+		if ( itParty != s_BuffCardIni.mapPartyByItem.end() )
+			bApplyToParty = itParty->second;
+
+		std::vector<GLChar*> vecTargets;
+		vecTargets.push_back( this );
+		if ( bApplyToParty && GetPartyID().isValidParty() && pLand != NULL )
+		{
+			GLPartyField* const pParty = GetParty( GetPartyID() );
+			if ( pParty != NULL )
+			{
+				PartyMemberGaeaIDs memberIDs;
+				const DWORD dwNumMembers = pParty->GetPartyMemberGaeaIDs( memberIDs );
+				const D3DXVECTOR3 vMyPos = GetPosition();
+				const float fRadiusSq = s_BuffCardIni.fPartyRadius * s_BuffCardIni.fPartyRadius;
+				for ( DWORD m = 0; m < dwNumMembers && m < MAXPARTY; ++m )
+				{
+					GLChar* pMember = m_pGaeaServer->GetChar( memberIDs[m] );
+					if ( !pMember || pMember == this || !pMember->IsValidBody() || pMember->IsDie() )
+						continue;
+					if ( pMember->GetLandMan() != pLand )
+						continue;
+					if ( s_BuffCardIni.fPartyRadius > 0.0f )
+					{
+						D3DXVECTOR3 vDiff = pMember->GetPosition() - vMyPos;
+						if ( D3DXVec3LengthSq( &vDiff ) > fRadiusSq )
+							continue;
+					}
+					vecTargets.push_back( pMember );
+				}
+			}
+		}
+
+		// Use NPC/System caster ID so cross-class self-buffs are NOT cleared by DisableSkillFact() on weapon swap
+		const STARGETID sBuffCasterID( CROW_NPC, GAEAID_NULL );
+
 		int       nAppliedCount = 0;
 		SNATIVEID sLastSkillID  = NATIVEID_NULL();
 		WORD      wLastLevel    = 0;
 		DWORD     dwLastSlot    = 0;
 
-		for ( size_t i = 0; i < vecSkills.size(); ++i )
+		for ( size_t t = 0; t < vecTargets.size(); ++t )
 		{
-			const SNATIVEID sCurID = vecSkills[i].sID;
-			PGLSKILL pCurSkill = GLSkillMan::GetInstance().GetData( sCurID );
-			if ( !pCurSkill )
+			GLChar* pTarget = vecTargets[t];
+			if ( !pTarget )
 				continue;
 
-			WORD wCurLv = vecSkills[i].wLevel;
-			const WORD wMaxIdx = ( pCurSkill->m_sBASIC.dwMAXLEVEL > 0 ) ? static_cast<WORD>( pCurSkill->m_sBASIC.dwMAXLEVEL - 1 ) : 0;
-			if ( wCurLv > wMaxIdx )
-				wCurLv = wMaxIdx;
-			if ( wCurLv >= SKILL::MAX_LEVEL )
-				wCurLv = SKILL::MAX_LEVEL - 1;
-
-			bool bCurApplied = false;
-			if ( pCurSkill->m_sAPPLY.emBASIC_TYPE == SKILL::EMFOR_CURE && pCurSkill->m_sAPPLY.dwCUREFLAG != 0 )
+			for ( size_t i = 0; i < vecSkills.size(); ++i )
 			{
-				CURE_STATEBLOW( pCurSkill->m_sAPPLY.dwCUREFLAG );
-				bCurApplied = true;
-			}
+				const SNATIVEID sCurID = vecSkills[i].sID;
+				PGLSKILL pCurSkill = GLSkillMan::GetInstance().GetData( sCurID );
+				if ( !pCurSkill )
+					continue;
 
-			WORD wOverwriteSlot = 0;
-			if ( IS_DUPLICATE_SKILLFACT( pCurSkill, EMSKILLFACT_TYPE_NORMAL, wOverwriteSlot ) )
-			{
-				UPDATE_DATA_END( wOverwriteSlot );
+				WORD wCurLv = vecSkills[i].wLevel;
+				const WORD wMaxIdx = ( pCurSkill->m_sBASIC.dwMAXLEVEL > 0 ) ? static_cast<WORD>( pCurSkill->m_sBASIC.dwMAXLEVEL - 1 ) : 0;
+				if ( wCurLv > wMaxIdx )
+					wCurLv = wMaxIdx;
+				if ( wCurLv >= SKILL::MAX_LEVEL )
+					wCurLv = SKILL::MAX_LEVEL - 1;
 
-				GLMSG::SNETPC_REQ_SKILLHOLD_RS_FB NetHoldResetFB;
-				NetHoldResetFB.emCrow     = CROW_PC;
-				NetHoldResetFB.dwID       = m_dwGaeaID;
-				NetHoldResetFB.sSKILLID   = sCurID;
-				NetHoldResetFB.wRESETSLOT = wOverwriteSlot;
-				SendToClient( &NetHoldResetFB );
-
-				GLMSG::SNETPC_SKILLHOLD_RS_BRD NetMsgBRD;
-				NetMsgBRD.emCrow                 = CROW_PC;
-				NetMsgBRD.dwID                   = m_dwGaeaID;
-				NetMsgBRD.emResetType            = EMSKILLHOLDRESET_REQ;
-				NetMsgBRD.bRESET[wOverwriteSlot] = true;
-				SendMsgViewAround( &NetMsgBRD );
-			}
-
-			DWORD dwCurSlot = 0;
-			if ( RECEIVE_SKILLFACT( sCurID, wCurLv, dwCurSlot, STARGETID( CROW_PC, m_dwGaeaID ), _SKILLFACT_DEFAULTTIME, _SKILLFACT_DEFAULTCUSTOMCOUNT, EMSKILLFACT_TYPE_NORMAL ) )
-			{
-				bCurApplied = true;
-				if ( dwCurSlot < SKILLFACT_SIZE )
+				bool bCurApplied = false;
+				if ( pCurSkill->m_sAPPLY.emBASIC_TYPE == SKILL::EMFOR_CURE && pCurSkill->m_sAPPLY.dwCUREFLAG != 0 )
 				{
-					GLMSG::SNETPC_SKILLHOLD_BRD NetMsgBRD;
-					NetMsgBRD.emCrow   = CROW_PC;
-					NetMsgBRD.dwID     = m_dwGaeaID;
-					NetMsgBRD.skill_id = sCurID;
-					NetMsgBRD.wLEVEL   = wCurLv;
-					NetMsgBRD.wSELSLOT = static_cast<WORD>( dwCurSlot );
-					NetMsgBRD.sID      = STARGETID( CROW_PC, m_dwGaeaID );
-					SendToClient( &NetMsgBRD );
-					SendMsgViewAround( ( NET_MSG_GENERIC* ) &NetMsgBRD );
-					dwLastSlot = dwCurSlot;
+					pTarget->CURE_STATEBLOW( pCurSkill->m_sAPPLY.dwCUREFLAG );
+					bCurApplied = true;
 				}
-			}
 
-			if ( bCurApplied )
-			{
-				++nAppliedCount;
-				sLastSkillID = sCurID;
-				wLastLevel   = wCurLv;
+				WORD wOverwriteSlot = 0;
+				if ( pTarget->IS_DUPLICATE_SKILLFACT( pCurSkill, EMSKILLFACT_TYPE_NORMAL, wOverwriteSlot ) )
+				{
+					pTarget->UPDATE_DATA_END( wOverwriteSlot );
+
+					GLMSG::SNETPC_REQ_SKILLHOLD_RS_FB NetHoldResetFB;
+					NetHoldResetFB.emCrow     = CROW_PC;
+					NetHoldResetFB.dwID       = pTarget->GetGaeaID();
+					NetHoldResetFB.sSKILLID   = sCurID;
+					NetHoldResetFB.wRESETSLOT = wOverwriteSlot;
+					pTarget->SendToClient( &NetHoldResetFB );
+
+					GLMSG::SNETPC_SKILLHOLD_RS_BRD NetMsgBRD;
+					NetMsgBRD.emCrow                 = CROW_PC;
+					NetMsgBRD.dwID                   = pTarget->GetGaeaID();
+					NetMsgBRD.emResetType            = EMSKILLHOLDRESET_REQ;
+					NetMsgBRD.bRESET[wOverwriteSlot] = true;
+					pTarget->SendMsgViewAround( &NetMsgBRD );
+				}
+
+				DWORD dwCurSlot = 0;
+				if ( pTarget->RECEIVE_SKILLFACT( sCurID, wCurLv, dwCurSlot, sBuffCasterID, _SKILLFACT_DEFAULTTIME, _SKILLFACT_DEFAULTCUSTOMCOUNT, EMSKILLFACT_TYPE_NORMAL ) )
+				{
+					bCurApplied = true;
+					if ( dwCurSlot < SKILLFACT_SIZE )
+					{
+						GLMSG::SNETPC_SKILLHOLD_BRD NetMsgBRD;
+						NetMsgBRD.emCrow   = CROW_PC;
+						NetMsgBRD.dwID     = pTarget->GetGaeaID();
+						NetMsgBRD.skill_id = sCurID;
+						NetMsgBRD.wLEVEL   = wCurLv;
+						NetMsgBRD.wSELSLOT = static_cast<WORD>( dwCurSlot );
+						NetMsgBRD.sID      = sBuffCasterID;
+						pTarget->SendToClient( &NetMsgBRD );
+						pTarget->SendMsgViewAround( ( NET_MSG_GENERIC* ) &NetMsgBRD );
+						if ( pTarget == this )
+							dwLastSlot = dwCurSlot;
+					}
+				}
+
+				if ( bCurApplied && pTarget == this )
+				{
+					++nAppliedCount;
+					sLastSkillID = sCurID;
+					wLastLevel   = wCurLv;
+				}
 			}
 		}
 
 		sc::writeLogInfo( sc::string::format(
-			"[BuffCard] Used item=%1%/%2% char=%3% applied=%4%/%5% ini=%6%",
+			"[BuffCard] Used item=%1%/%2% char=%3% applied=%4%/%5% targets=%6% ini=%7%",
 			pItem->sBasicOp.sNativeID.Mid(), pItem->sBasicOp.sNativeID.Sid(),
-			m_szName, nAppliedCount, vecSkills.size(),
+			m_szName, nAppliedCount, vecSkills.size(), vecTargets.size(),
 			s_BuffCardIni.bLoaded ? s_BuffCardIni.strPath : std::string("builtin-fallback") ) );
 
 		if ( nAppliedCount == 0 )
