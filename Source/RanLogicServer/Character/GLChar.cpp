@@ -1,5 +1,6 @@
 #include "../pch.h"
 #include "../FeatureSet1/GsThaiAuditLog.h"
+#include "../FeatureSet1/FishingServer.h"
 #include <array>
 #include <limits>
 #include <cmath>
@@ -2657,6 +2658,10 @@ const bool GLChar::ConfirmItemValidation ()
 
 void GLChar::TurnAction(const EMACTIONTYPE toAction, const bool bMsg)
 {
+	if ( m_sFishing.bActive && toAction != GLAT_IDLE )
+	{
+		StopFishing( true );
+	}
 	const EMACTIONTYPE& emAction = GetAction();
 	// 이전 액션 취소.
 	switch ( emAction )
@@ -7783,6 +7788,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 //#if defined(TW_PARAM) || defined(HK_PARAM) //|| defined(_RELEASED)
 	FrameMoveTAIWAN_HONGKONG();
 //#endif
+	FrameMoveFishing( fElapsedTime );
 
 	// 공격 목표의 유효성 검사.
 	//		(주의) 타갯정보 사용전 반드시 호출하여 유효성 검사 필요.
@@ -13806,4 +13812,25 @@ void GLChar::GsFakeFrameCombat(float elapsed)
     GLOGICEX::UPDATE_POINT(m_sHP,m_fTempVarHP,tick*(std::max)(0.f,GLCONST_CHAR::fHP_INC),1);
     GLOGICEX::UPDATE_POINT(m_sMP,m_fTempVarMP,tick*(std::max)(0.f,GLCONST_CHAR::fMP_INC),0);
     GLOGICEX::UPDATE_POINT(m_sSP,m_fTempVarSP,tick*(std::max)(0.f,GLCONST_CHAR::fSP_INC),0);
+}
+
+void GLChar::StopFishing( bool bNotifyClient )
+{
+	gsfeature::FishingServerOps::Stop( this, bNotifyClient );
+}
+
+void GLChar::FrameMoveFishing( float fElapsedTime )
+{
+	gsfeature::FishingServerOps::FrameMove( this, m_pGaeaServer, fElapsedTime );
+}
+
+HRESULT GLChar::MsgGsFishingReq( NET_MSG_GENERIC* nmg )
+{
+	if ( !nmg || nmg->Size() != sizeof(gsfeature::NET_GS_FISHING_REQ_CF) )
+		return E_FAIL;
+	gsfeature::FishingServerOps::HandleRequest(
+		this,
+		m_pGaeaServer,
+		static_cast<const gsfeature::NET_GS_FISHING_REQ_CF*>(nmg) );
+	return S_OK;
 }

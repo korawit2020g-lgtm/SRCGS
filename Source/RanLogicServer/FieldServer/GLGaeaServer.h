@@ -1905,6 +1905,7 @@ public:
 	BOOL MsgReqFireCracker(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);			
 	BOOL MsgReqInvenDrug(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);			
     BOOL MsgReqAutoPotion(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
+    BOOL MsgGsFishingReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 	BOOL MsgReqInvenLunchBox(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);		
 	BOOL MsgReqInvenBoxOpen(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);		
 	BOOL MsgReqInvenBoxInfo(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);		

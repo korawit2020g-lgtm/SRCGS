@@ -509,6 +509,7 @@ void GLGaeaServer::initPacketFunc()
     m_MsgFunc[NET_MSG_GS_BOSS_CF].Msgfunc = &GLGaeaServer::MsgGsBossRequest;
     m_MsgFunc[NET_MSG_GS_BOSS_DROP_CF].Msgfunc = &GLGaeaServer::MsgGsBossDrops;
     m_MsgFunc[NET_MSG_GS_FAKE_CONSOLE_CF].Msgfunc = &GLGaeaServer::MsgGsFakeConsole;
+    m_MsgFunc[NET_MSG_GS_FISHING_REQ_CF].Msgfunc  = &GLGaeaServer::MsgGsFishingReq;
     m_MsgFunc[NET_MSG_PS_POINT_CARD_CF].Msgfunc     = &GLGaeaServer::MsgPointShopPointCardCF;
 
     // 재매입

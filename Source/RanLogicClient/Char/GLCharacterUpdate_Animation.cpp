@@ -65,7 +65,7 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 			}
 			else
 			{
-				BOOL bPANT(FALSE); // Çæ¶±°Å¸².
+				BOOL bPANT(FALSE); // í—ë–¡ê±°ë¦¼.
 
 				if ( pRenderChar->GETANI ( AN_GUARD_L, m_emANISUBTYPE ) )
 				{
@@ -151,7 +151,7 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 					break;
 				}
 				emSType = (m_emVehicle == EMVEHICLE_DRIVER) ? AN_SUB_DRIVER_STOP : AN_SUB_PASSENGER_STOP;
-				// idleÀÏ¶§ ºÎ½ºÅÍ ½áÁ®ÀÖ´Â ÀÌÀ¯°¡ ÀÖ´Ù, ºÎ½ºÅÍ »ç¿ëÈÄ ¹Ù·Î ¸ØÃçµµ ºÎ½ºÆ® ¾Ö´Ï¸ŞÀÌ¼ÇÀº º¸¿©Áà¾ßÇÑ´Ù;
+				// idleì¼ë•Œ ë¶€ìŠ¤í„° ì¨ì ¸ìˆëŠ” ì´ìœ ê°€ ìˆë‹¤, ë¶€ìŠ¤í„° ì‚¬ìš©í›„ ë°”ë¡œ ë©ˆì¶°ë„ ë¶€ìŠ¤íŠ¸ ì• ë‹ˆë©”ì´ì…˜ì€ ë³´ì—¬ì¤˜ì•¼í•œë‹¤;
 				if( bUseBoost )
 				{
 					if( m_emVehicle == EMVEHICLE_DRIVER )
@@ -165,6 +165,32 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 					{
 						emSType = AN_SUB_PASSENGER_WALK;
 					}
+				}
+			}
+
+			if ( m_sFishing.bActive )
+			{
+				// Standing pole-holding fishing stance (works across all classes with safe fallback)
+				if ( m_sFishing.byPhase == gsfeature::FISHING_PHASE_CASTING &&
+					 pRenderChar->GETANI( AN_ATTACK, AN_SUB_SPEAR ) )
+				{
+					emMType = AN_ATTACK;
+					emSType = AN_SUB_SPEAR;
+				}
+				else if ( pRenderChar->GETANI( AN_GUARD_N, AN_SUB_SPEAR ) )
+				{
+					emMType = AN_GUARD_N;
+					emSType = AN_SUB_SPEAR;
+				}
+				else if ( pRenderChar->GETANI( AN_GUARD_N, AN_SUB_STICK ) )
+				{
+					emMType = AN_GUARD_N;
+					emSType = AN_SUB_STICK;
+				}
+				else if ( pRenderChar->GETANI( AN_PLACID, AN_SUB_NONE ) )
+				{
+					emMType = AN_PLACID;
+					emSType = AN_SUB_NONE;
 				}
 			}
 
@@ -350,7 +376,7 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 			if( m_sVehicle.m_pSkinChar )			
 				m_sVehicle.m_pSkinChar->SELECTANI( GLCHARLOGIC::m_emANIVehicleSKILL );	
 
-			// ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ ·Îµå µÇ¾î¼­ ÀÛµ¿ÀÌ µÈ´Ù.
+			// ì• ë‹ˆë©”ì´ì…˜ì´ ë¡œë“œ ë˜ì–´ì„œ ì‘ë™ì´ ëœë‹¤.
 			if ( pRenderChar->GETCURMTYPE() == GLCHARLOGIC::m_emANIMAINSKILL && pRenderChar->GETCURSTYPE() == GLCHARLOGIC::m_emANISUBSKILL )
 			{
 				TurnAction ( GLAT_SKILL );
@@ -564,23 +590,23 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 		break;
 	};
 
-	//	Note : ½ºÅ² ¾÷µ¥ÀÌÆ®.
+	//	Note : ìŠ¤í‚¨ ì—…ë°ì´íŠ¸.
 	//
 	SetPositionSkin ( pRenderChar, GetPosition() + D3DXVECTOR3(0.0f, m_sAirborne.getHeight(), 0.0f) );
 	//SetPosition ( GetPosition() + D3DXVECTOR3(0.0f, m_sAirborne.getHeight(), 0.0f) );
 
 	BOOL bContinue = isAction(GLAT_ATTACK, GLAT_SKILL);
 
-	//	Note : »óÅÂ ÀÌ»ó¿¡ µû¶ó ¸ğ¼Ç ¼Óµµ¸¦ Á¶Á¤ÇÑ´Ù.
+	//	Note : ìƒíƒœ ì´ìƒì— ë”°ë¼ ëª¨ì…˜ ì†ë„ë¥¼ ì¡°ì •í•œë‹¤.
 	//
 	float fSkinAniElap = fElapsedTime;
 	switch ( Action )
 	{
 	case GLAT_MOVE:
 		//  [6/5/2014 gbgim]
-		// - ¿ø·¡ Å» °ÍÀ» Å» °æ¿ì, ÀÌµ¿¼Óµµ¿¡ µû¶ó Å»°ÍÀÇ ¾Ö´Ï¸ŞÀÌ¼Ç ¼Óµµµµ °°ÀÌ Áõ°¡ÇßÀ¸³ª;
-		//   µ¥½º¹ÙÀÌÅ©°¡ Ãß°¡µÇ¸é¼­ ºÎ½ºÆ® ÀÌÆåÆ®°¡ ÀÌµ¿¼Óµµ¿¡ µû¶ó ´Ù¸£°Ô ³ª¿Â´Ù¸ç ±âÈ¹ÆÀ¿¡¼­;
-		//   ÀÌµ¿¼Óµµ¿Í »ó°ü¾øÀÌ ¾Ö´Ï¸ŞÀÌ¼ÇÀº µ¿ÀÏÇÏ°Ô ³ª¿Í¾ßÇÑ´Ù°í °áÁ¤ÇÔ CRM#2365;
+		// - ì›ë˜ íƒˆ ê²ƒì„ íƒˆ ê²½ìš°, ì´ë™ì†ë„ì— ë”°ë¼ íƒˆê²ƒì˜ ì• ë‹ˆë©”ì´ì…˜ ì†ë„ë„ ê°™ì´ ì¦ê°€í–ˆìœ¼ë‚˜;
+		//   ë°ìŠ¤ë°”ì´í¬ê°€ ì¶”ê°€ë˜ë©´ì„œ ë¶€ìŠ¤íŠ¸ ì´í™íŠ¸ê°€ ì´ë™ì†ë„ì— ë”°ë¼ ë‹¤ë¥´ê²Œ ë‚˜ì˜¨ë‹¤ë©° ê¸°íšíŒ€ì—ì„œ;
+		//   ì´ë™ì†ë„ì™€ ìƒê´€ì—†ì´ ì• ë‹ˆë©”ì´ì…˜ì€ ë™ì¼í•˜ê²Œ ë‚˜ì™€ì•¼í•œë‹¤ê³  ê²°ì •í•¨ CRM#2365;
 		if ( VehicleState() == EMVEHICLE_OFF )
 		{
 			fSkinAniElap *= GLCHARLOGIC::GETMOVE_TOTAL();
@@ -590,7 +616,7 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 	case GLAT_ATTACK:
 	case GLAT_SKILL:
 		fSkinAniElap *= (GLCHARLOGIC::GETATTVELO() + GLCHARLOGIC::GETATT_ITEM());
-		// fSkinAniElap += GLCHARLOGIC::GETATT_ITEM(); // Àı´ëÄ¡
+		// fSkinAniElap += GLCHARLOGIC::GETATT_ITEM(); // ì ˆëŒ€ì¹˜
 		break;
 	};
 
@@ -598,13 +624,13 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 	CalculateMatrix( GetPositionActor() + D3DXVECTOR3(0.0f, m_sAirborne.getHeight(), 0.0f) );
 
 
-	// CalculateMatrix ¿¡¼­ Matrix °ªÀº ´Ù ¾ò¾ú´Ù.
-	// ¿©±â´Â ±× °è»êµÈ Matrix °ªÀ» ³Ö´Â Àå¼Ò
+	// CalculateMatrix ì—ì„œ Matrix ê°’ì€ ë‹¤ ì–»ì—ˆë‹¤.
+	// ì—¬ê¸°ëŠ” ê·¸ ê³„ì‚°ëœ Matrix ê°’ì„ ë„£ëŠ” ì¥ì†Œ
 	if ( !IsActState(EM_REQ_VISIBLENONE) )
 	{
-		// ¹ÙÀÌÅ© Å¸¸é ¾ğÁ¦°¡ µÇ¾úµç °è»êÀº µÇ¾ß ÇÑ´Ù.
-		// µå¶óÀÌ¹ö¸é ³ª¿Í ³»°¡ ÅÂ¿î Ä³¸¯ÅÍÀÇ FrameMove ¸¦ ÇØ¾ß ÇÑ´Ù.
-		// VehicleÀ» ÅÀÁö¸¸ µå¶óÀÌ¹ö°¡ ¾Æ´Ò°æ¿ì´Â °è»êÇÏÁö ¾Ê´Â´Ù. ´Ù¸¥°÷¿¡¼­ ÇÏ±â ¶§¹®.
+		// ë°”ì´í¬ íƒ€ë©´ ì–¸ì œê°€ ë˜ì—ˆë“  ê³„ì‚°ì€ ë˜ì•¼ í•œë‹¤.
+		// ë“œë¼ì´ë²„ë©´ ë‚˜ì™€ ë‚´ê°€ íƒœìš´ ìºë¦­í„°ì˜ FrameMove ë¥¼ í•´ì•¼ í•œë‹¤.
+		// Vehicleì„ íƒ”ì§€ë§Œ ë“œë¼ì´ë²„ê°€ ì•„ë‹ê²½ìš°ëŠ” ê³„ì‚°í•˜ì§€ ì•ŠëŠ”ë‹¤. ë‹¤ë¥¸ê³³ì—ì„œ í•˜ê¸° ë•Œë¬¸.
 		if ( m_emVehicle == EMVEHICLE_DRIVER )
 		{
 			DxVehicle* pVehicle = m_sVehicle.m_pSkinChar;
@@ -613,10 +639,10 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 				// Vehicle FrameMove
 				pVehicle->FrameMove ( fTime, fSkinAniElap, TRUE, m_matBikeTrans, bContinue, bFreeze );
 
-				// ¿ÀÅä¹ÙÀÌ¿¡ Åº ³» ÀÚ½Å FrameMove
+				// ì˜¤í† ë°”ì´ì— íƒ„ ë‚´ ìì‹  FrameMove
 				pRenderChar->FrameMoveCharOnVehicle ( fTime, fSkinAniElap, bContinue, bFreeze, !bPeaceZone, pVehicle, 0, TRUE );
 
-				// Vehicle ¿¡ Åº Char FrameMove
+				// Vehicle ì— íƒ„ Char FrameMove
 				for( WORD i = 1; i < MAX_PASSENGER_COUNT; i++ )
 				{
 					std::tr1::shared_ptr<GLCharClient> pCharClient = m_pGaeaClient->GetChar( m_sVehicle.PassengerId(i) );
@@ -628,18 +654,18 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 			}
 			else
 			{
-				// pVehicle°¡ NULL ÀÌ¶ó¸é, º¸µå¸¦ Å¸°í ÀÖÀ» °æ¿ìÀÓ.
+				// pVehicleê°€ NULL ì´ë¼ë©´, ë³´ë“œë¥¼ íƒ€ê³  ìˆì„ ê²½ìš°ì„.
 				pRenderChar->FrameMove ( fTime, fSkinAniElap, TRUE, GetTransMatrix(), bContinue, bFreeze, !bPeaceZone );
 			}
 		}
-		else if ( m_emVehicle == EMVEHICLE_PASSENGER )	// Å¾½ÂÀÚÀÏ °æ¿ì GLCharClient ¿¡¼­ FrameMove ¸¦ ÇØÁØ´Ù.
+		else if ( m_emVehicle == EMVEHICLE_PASSENGER )	// íƒ‘ìŠ¹ìì¼ ê²½ìš° GLCharClient ì—ì„œ FrameMove ë¥¼ í•´ì¤€ë‹¤.
 		{
-			// ¾Æ¹«ÀÛ¾÷µµ ¾ÈÇÔ.
+			// ì•„ë¬´ì‘ì—…ë„ ì•ˆí•¨.
 		}
 		else
 		{
 
-			// ¾Æ¹«°Íµµ Å¾½ÂÇÏÁö ¾Ê´Â »óÅÂÀÓ.
+			// ì•„ë¬´ê²ƒë„ íƒ‘ìŠ¹í•˜ì§€ ì•ŠëŠ” ìƒíƒœì„.
 			FrameMoveSkin ( pRenderChar, fTime, fSkinAniElap, TRUE, GetTransMatrix(), bContinue, bFreeze, !bPeaceZone );
 		}
 	}
@@ -649,11 +675,11 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 
 	//if ( !IsActState(EM_REQ_VISIBLENONE) )
 	//{
-	//	// ¹ÙÀÌÅ© Å¸¸é ¾ğÁ¦°¡ µÇ¾úµç °è»êÀº µÇ¾ß ÇÑ´Ù.
+	//	// ë°”ì´í¬ íƒ€ë©´ ì–¸ì œê°€ ë˜ì—ˆë“  ê³„ì‚°ì€ ë˜ì•¼ í•œë‹¤.
 	//	if( m_emVehicle )
 	//	{
-	//		// µå¶óÀÌ¹ö¸é ³ª¿Í ³»°¡ ÅÂ¿î Ä³¸¯ÅÍÀÇ FrameMove ¸¦ ÇØ¾ß ÇÑ´Ù.
-	//		// ÅÀÁö¸¸ µå¶óÀÌ¹ö°¡ ¾Æ´Ò°æ¿ì´Â °è»êÇÏÁö ¾Ê´Â´Ù. ´Ù¸¥°÷¿¡¼­ ÇÏ±â ¶§¹®.
+	//		// ë“œë¼ì´ë²„ë©´ ë‚˜ì™€ ë‚´ê°€ íƒœìš´ ìºë¦­í„°ì˜ FrameMove ë¥¼ í•´ì•¼ í•œë‹¤.
+	//		// íƒ”ì§€ë§Œ ë“œë¼ì´ë²„ê°€ ì•„ë‹ê²½ìš°ëŠ” ê³„ì‚°í•˜ì§€ ì•ŠëŠ”ë‹¤. ë‹¤ë¥¸ê³³ì—ì„œ í•˜ê¸° ë•Œë¬¸.
 	//		if( m_emVehicle == EMVEHICLE_DRIVER )
 	//		{
 	//			if ( m_sVehicle.m_pSkinChar )
@@ -670,7 +696,7 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 	//	}
 	//}
 
-	//	Note : ºñ ÀüÅõ Áö¿ªÀÏ¶§ Ç¥½Ã ¾ÈµÇ¾ß ÇÏ´Â ¾ÆÀÌÅÛ(´Ü°Ë,ÅõÃ´) ÀÎÁö °Ë»çÈÄ ·£´õ ²ô±â.
+	//	Note : ë¹„ ì „íˆ¬ ì§€ì—­ì¼ë•Œ í‘œì‹œ ì•ˆë˜ì•¼ í•˜ëŠ” ì•„ì´í…œ(ë‹¨ê²€,íˆ¬ì²™) ì¸ì§€ ê²€ì‚¬í›„ ëœë” ë„ê¸°.
 	//
 	if ( bPeaceZone )
 	{

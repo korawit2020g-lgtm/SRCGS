@@ -5,6 +5,7 @@
 
 #include "../../RanLogic/Item/GLItemMan.h"
 #include "../../RanLogic/GLogicDataMan.h"
+#include "../../RanLogic/FeatureSet1/ThaiText.h"
 
 #include "../Summon/GLSummonClient.h"
 #include "../Pet/GLPetClient.h"
@@ -24,11 +25,11 @@ bool GLCharacter::ReqInvenDrugDrug( EMITEM_DRUG DrugType )
     {
     case ITEM_DRUG_HP:
         {
-            // ÁÖÀÎÀÇ ÇÇ°¡ ÃÖ´ëÄ¡°¡ ¾Æ´Ï¸é »ç¿ë °¡´É
+            // ì£¼ì¸ì˜ í”¼ê°€ ìµœëŒ€ì¹˜ê°€ ì•„ë‹ˆë©´ ì‚¬ìš© ê°€ëŠ¥
             if (m_sHP.nMax != m_sHP.nNow)
                 return false;
 
-            // ¼ÒÈ¯¼öÀÇ ÇÇ°¡ ÃÖ´ëÄ¡°¡ ¾Æ´Ï¸é »ç¿ë °¡´É.
+            // ì†Œí™˜ìˆ˜ì˜ í”¼ê°€ ìµœëŒ€ì¹˜ê°€ ì•„ë‹ˆë©´ ì‚¬ìš© ê°€ëŠ¥.
             //
             if ( !m_dwSummonGUIDList.empty() )
             {                
@@ -180,7 +181,7 @@ void GLCharacter::ReqInvenDrugNotHoldItem( const SITEM* pItem, WORD wPosX, WORD 
         break;
 
     case ITEM_STORAGE_CARD:
-        //! ÀÎÅÍÆäÀÌ½º¿¡ ÃæÀüÇÒ Ã¢°í ¼±ÅÃÇÏ°Ô.
+        //! ì¸í„°í˜ì´ìŠ¤ì— ì¶©ì „í•  ì°½ê³  ì„ íƒí•˜ê²Œ.
 // 		GLWidgetScript::GetInstance().LuaCallFunc< void >(
 // 			NSWIDGET_SCRIPT::g_strFunc_LockerExpand_Open,
 // 			"-n, -n", wPosX, wPosY );
@@ -299,6 +300,16 @@ void GLCharacter::ReqInvenDrugNotHoldItem( const SITEM* pItem, WORD wPosX, WORD 
     case ITEM_BUFF_CARD:
         ReqInvenDrugLunchBox(wPosX, wPosY);
         break;
+
+    case ITEM_FISHING_ROD:
+        ReqUseFishingRod(wPosX, wPosY);
+        break;
+
+    case ITEM_FISHING_BAIT:
+        m_pGaeaClient->PrintMsgText(
+            NS_UITEXTCOLOR::LIGHTSKYBLUE,
+            gsfeature::Thai(L"\u0e1e\u0e01\u0e40\u0e2b\u0e22\u0e37\u0e48\u0e2d\u0e15\u0e01\u0e1b\u0e25\u0e32\u0e44\u0e27\u0e49\u0e43\u0e19\u0e01\u0e23\u0e30\u0e40\u0e1b\u0e4b\u0e32\u0e44\u0e14\u0e49\u0e40\u0e25\u0e22 \u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e30\u0e43\u0e0a\u0e49\u0e43\u0e2b\u0e49\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e04\u0e25\u0e34\u0e01\u0e02\u0e27\u0e32\u0e04\u0e31\u0e19\u0e40\u0e1a\u0e47\u0e14!").c_str());
+        break;
     
     case ITEM_PET_DUALSKILL:
         m_pGaeaClient->GetPetClient()->ReqLearnDualSkill(wPosX, wPosY);
@@ -391,7 +402,7 @@ void GLCharacter::ReqInvenDrugNotHoldItem( const SITEM* pItem, WORD wPosX, WORD 
 
 void GLCharacter::ReqInvenDrugPrivateMarket( WORD wPosX, WORD wPosY )
 {
-    // ¸ØÃçÀÖÁö ¾ÊÀ¸¸é »óÁ¡ °³¼³ ºÒ°¡
+    // ë©ˆì¶°ìˆì§€ ì•Šìœ¼ë©´ ìƒì  ê°œì„¤ ë¶ˆê°€
     if ( !isAction ( GLAT_IDLE ) || !m_ReservationAction.IsEmpty() || m_emVehicle )
     {
         m_pGaeaClient->PrintMsgTextDlg ( 
@@ -402,7 +413,7 @@ void GLCharacter::ReqInvenDrugPrivateMarket( WORD wPosX, WORD wPosY )
         m_wPMPosX = (wPosX);
         m_wPMPosY = (wPosY);
 
-		//! ÀÎÅÍÆäÀÌ½º¿¡ °³ÀÎ »óÁ¡ ½ÃÀÛ.
+		//! ì¸í„°í˜ì´ìŠ¤ì— ê°œì¸ ìƒì  ì‹œì‘.
 // 		GLWidgetScript::GetInstance().LuaCallFunc< void >(
 // 			NSWIDGET_SCRIPT::g_strFunc_PrivateMarket_TitleMsgBox_Open );
 
@@ -412,7 +423,7 @@ void GLCharacter::ReqInvenDrugPrivateMarket( WORD wPosX, WORD wPosY )
 
 void GLCharacter::ReqInvenDrugPetCard( const SINVENITEM* pInvenItem, WORD wPosX, WORD wPosY )
 {
-    // ÆÖÀÌ ¼ÒÈ¯µÇ¾î ÀÖÀ¸¸é
+    // íŒ»ì´ ì†Œí™˜ë˜ì–´ ìˆìœ¼ë©´
     if (m_pGaeaClient->GetPetClient()->IsVALID())
     {
         GLMSG::SNETPET_REQ_UNUSEPETCARD NetMsg(
@@ -440,20 +451,20 @@ void GLCharacter::ReqInvenDrugLunchBox( WORD wPosX, WORD wPosY )
 
     const SINVENITEM* pInvenItem = m_cInventory.FindPosItem(wPosX, wPosY);
     if ( pInvenItem == 0 )
-		return; // ÀÎº¥ÀÇ ÇØ´ç À§Ä¡¿¡ ¾ÆÀÌÅÛÀÌ Á¸Àç ÇÏÁö ¾ÊÀ½;
+		return; // ì¸ë²¤ì˜ í•´ë‹¹ ìœ„ì¹˜ì— ì•„ì´í…œì´ ì¡´ì¬ í•˜ì§€ ì•ŠìŒ;
     
 	const SITEM* pItem = GLogicData::GetInstance().GetItem ( pInvenItem->sItemCustom.GetNativeID() );
 	if ( pItem == 0 )
-		return; // ÀÎº¥¿¡ Á¸Àç ÇÏ´Â ¾ÆÀÌÅÛÀÌ Á¸Àç ÇÏÁö ¾Ê´Â ¾ÆÀÌÅÛÀÓ;
+		return; // ì¸ë²¤ì— ì¡´ì¬ í•˜ëŠ” ì•„ì´í…œì´ ì¡´ì¬ í•˜ì§€ ì•ŠëŠ” ì•„ì´í…œì„;
 	
 	if ( pItem->BasicType() != ITEM_LUNCHBOX && pItem->BasicType() != ITEM_BUFF_CARD )
-		return; // µµ½Ã¶ôÀÌ ¾Æ´Ô;
+		return; // ë„ì‹œë½ì´ ì•„ë‹˜;
 
 	if ( pItem->BasicType() == ITEM_BUFF_CARD ) { ReqInvenLunchBox(wPosX, wPosY); return; }
 
 	GLSKILL* pSkill = GLSkillMan::GetInstance().GetData( pItem->sSkillBookOp.sSkill_ID );			
 	if ( pSkill == NULL )
-		return; // µµ½Ã¶ô¿¡ ¿¬°èµÈ È¿°ú(½ºÅ³)ÀÌ Á¸Àç ÇÏÁö ¾ÊÀ½;
+		return; // ë„ì‹œë½ì— ì—°ê³„ëœ íš¨ê³¼(ìŠ¤í‚¬)ì´ ì¡´ì¬ í•˜ì§€ ì•ŠìŒ;
 
 
 	DWORD typeExpLunch(-1);
@@ -472,29 +483,29 @@ void GLCharacter::ReqInvenDrugLunchBox( WORD wPosX, WORD wPosY )
 
 	const EMSKILLFACT_TYPE emType(typeExpLunch == -1 ? EMSKILLFACT_TYPE_LUNCHBOX : EMSKILLFACT_TYPE_EXP_LUNCHBOX);
 	if ( IS_REMAIND_SKILLFACTARRAY(emType) == true )
-	{ // ¾Æ¹°·± È¿°ú¿¡ °É·Á ÀÖÁö ¾Ê´Ù¸é Áï½Ã Àû¿ë ¿äÃ»;
+	{ // ì•„ë¬¼ëŸ° íš¨ê³¼ì— ê±¸ë ¤ ìˆì§€ ì•Šë‹¤ë©´ ì¦‰ì‹œ ì ìš© ìš”ì²­;
 		ReqInvenLunchBox(wPosX, wPosY);
 	}
 	else
-	{ // ±×·¸Áö ¾Ê´Ù¸é È®ÀÎ UI¸¦ ¶ç¿ò;
+	{ // ê·¸ë ‡ì§€ ì•Šë‹¤ë©´ í™•ì¸ UIë¥¼ ë„ì›€;
 		switch ( emType )
 		{
 		case EMSKILLFACT_TYPE_EXP_LUNCHBOX:
 			{				
 				const SNATIVEID& previousSkillID = GetSkillFactId(SKILLFACT_INDEX_EXP_LUNCHBOX_START);
 				GLSKILL* pPreviousSkill = GLSkillMan::GetInstance().GetData(previousSkillID);
-				// ±âÁ¸¿¡ °É·Á ÀÖ´Â È¿°ú°¡ À¯È¿ÇÏÁö ¾Ê´Ù¸é Àû¿ë ¿äÃ»;
+				// ê¸°ì¡´ì— ê±¸ë ¤ ìˆëŠ” íš¨ê³¼ê°€ ìœ íš¨í•˜ì§€ ì•Šë‹¤ë©´ ì ìš© ìš”ì²­;
 				if ( pPreviousSkill == NULL )
 				{
 					ReqInvenLunchBox(wPosX, wPosY);
 				}
-				// ±âÁ¸¿¡ °É·ÁÀÖ´Â È¿°ú¿Í µ¿ÀÏÇÏ´Ù¸é ÁßÃ¸ È®ÀÎ UI¸¦ ¶ç¿ò;
+				// ê¸°ì¡´ì— ê±¸ë ¤ìˆëŠ” íš¨ê³¼ì™€ ë™ì¼í•˜ë‹¤ë©´ ì¤‘ì²© í™•ì¸ UIë¥¼ ë„ì›€;
 				else if ( (previousSkillID == pItem->sSkillBookOp.sSkill_ID) && (typeExpLunch == EMSPECA_RANDOM_EXP_RATE) )
 				{
 					m_pGaeaClient->GetInterface()->GetModalWindow()->SetModalData( wPosX, wPosY );
 					m_pGaeaClient->GetInterface()->DoModal( sc::string::format( ID2GAMEINTEXT("SKILLFACT_ASK_OVERWRITE_1"),pPreviousSkill->GetName()), UI::MODAL_QUESTION, UI::OKCANCEL, UI::MODAL_SKILLFACT_LUNCHBOX_OVERWRITE );
 				}
-				// À§ µÎ Á¶°Ç ¾îµğ¿¡µµ ¸¸Á·ÇÏÁö ¾Ê´Â´Ù¸é ¾Æ·¡ ±³Ã¼ È®ÀÎ UI¸¦ ¶ç¿ò;
+				// ìœ„ ë‘ ì¡°ê±´ ì–´ë””ì—ë„ ë§Œì¡±í•˜ì§€ ì•ŠëŠ”ë‹¤ë©´ ì•„ë˜ êµì²´ í™•ì¸ UIë¥¼ ë„ì›€;
 				else
 				{
 					m_pGaeaClient->GetInterface()->GetModalWindow()->SetModalData( wPosX, wPosY );
@@ -507,7 +518,7 @@ void GLCharacter::ReqInvenDrugLunchBox( WORD wPosX, WORD wPosY )
 				bool bCHECKLB[SKILLFACT_SIZE_LUNCHBOX] = { false, false };
 				const SNATIVEID& previousSkillID = GetSkillFactId(SKILLFACT_INDEX_LUNCHBOX_START);
 				GLSKILL* pPreviousSkill = GLSkillMan::GetInstance().GetData(previousSkillID);
-				// ±âÁ¸¿¡ °É·Á ÀÖ´Â È¿°ú°¡ À¯È¿ÇÏÁö ¾Ê´Ù¸é Àû¿ë ¿äÃ»;
+				// ê¸°ì¡´ì— ê±¸ë ¤ ìˆëŠ” íš¨ê³¼ê°€ ìœ íš¨í•˜ì§€ ì•Šë‹¤ë©´ ì ìš© ìš”ì²­;
 				if ( pPreviousSkill == NULL )
 				{
 					bCHECKLB[0] = true;
@@ -515,12 +526,12 @@ void GLCharacter::ReqInvenDrugLunchBox( WORD wPosX, WORD wPosY )
 
 				const SNATIVEID& previousSkillID_2nd = GetSkillFactId(SKILLFACT_INDEX_LUNCHBOX_START + 1);
 				GLSKILL* pPreviousSkill_2nd = GLSkillMan::GetInstance().GetData(previousSkillID_2nd);
-				// ±âÁ¸¿¡ °É·Á ÀÖ´Â È¿°ú°¡ À¯È¿ÇÏÁö ¾Ê´Ù¸é Àû¿ë ¿äÃ»;
+				// ê¸°ì¡´ì— ê±¸ë ¤ ìˆëŠ” íš¨ê³¼ê°€ ìœ íš¨í•˜ì§€ ì•Šë‹¤ë©´ ì ìš© ìš”ì²­;
 				if ( pPreviousSkill_2nd == NULL )
 				{
 					bCHECKLB[1] = true;
 				}
-				// À§ µÎ Á¶°Ç ¾îµğ¿¡µµ ¸¸Á·ÇÏÁö ¾Ê´Â´Ù¸é ¾Æ·¡ ±³Ã¼ È®ÀÎ UI¸¦ ¶ç¿ò;
+				// ìœ„ ë‘ ì¡°ê±´ ì–´ë””ì—ë„ ë§Œì¡±í•˜ì§€ ì•ŠëŠ”ë‹¤ë©´ ì•„ë˜ êµì²´ í™•ì¸ UIë¥¼ ë„ì›€;
 				if ( bCHECKLB[0] || bCHECKLB[1] )
 				{
 					ReqInvenLunchBox(wPosX, wPosY);
@@ -541,18 +552,18 @@ HRESULT GLCharacter::ReqInvenChangeCountry ( WORD wPosX, WORD wPosY )
 	if ( NULL == m_pGaeaClient )
 		return E_FAIL;
 
-	// ÀÎº¥¿¡ ¾ÆÀÌÅÛÀÌ ÀÖ´ÂÁö Ã¼Å©;
+	// ì¸ë²¤ì— ì•„ì´í…œì´ ìˆëŠ”ì§€ ì²´í¬;
 	SINVENITEM* pInvenItem = m_cInventory.FindPosItem( wPosX, wPosY );
 	if ( NULL == pInvenItem )
 		return E_FAIL;
 
-	// ¾ÆÀÌÅÛ Á¸Àç ¿©ºÎ Ã¼Å©;
+	// ì•„ì´í…œ ì¡´ì¬ ì—¬ë¶€ ì²´í¬;
 	SITEM* pItem = GLogicData::GetInstance().GetItem(
 		pInvenItem->sItemCustom.GetNativeID() );
 	if ( NULL == pItem )
 		return E_FAIL;
 
-	// ¾ÆÀÌÅÛÀÌ ±¹°¡ ÃÊ±âÈ­ ¾ÆÀÌÅÛÀÎÁö Ã¼Å©;
+	// ì•„ì´í…œì´ êµ­ê°€ ì´ˆê¸°í™” ì•„ì´í…œì¸ì§€ ì²´í¬;
 	if ( pItem->BasicType() != ITEM_INITIALIZE_COUNTRY )
 		return E_FAIL;
 
@@ -580,7 +591,7 @@ ESlotHold GLCharacter::ReqInvenDrugHoldItem( const SITEM* pHold, const SITEM* pI
 	case ITEM_TEMP_ENCHANT :
 		ReqTLGrinding(wPosX,wPosY);
 		break;
-    case ITEM_PET_REVIVE: // ÆÖºÎÈ°Ä«µå¸¦ ¹Ù¸¦°æ¿ì    
+    case ITEM_PET_REVIVE: // íŒ»ë¶€í™œì¹´ë“œë¥¼ ë°”ë¥¼ê²½ìš°    
         ReqInvenDrugHoldPetRevive(pItem, wPosX, wPosY);
         break;
 
@@ -665,21 +676,21 @@ void GLCharacter::ReqInvenDrugHoldPetRevive( const SITEM* pItem, WORD wPosX, WOR
 //	sOption.bBOUND = _lua_table.get<bool>(1); 
 //	sOption.wRECOVER = GLCONST_CHAR::wCONFT_RC_TYPE[_lua_table.get<int>(2)]; 
 //	sOption.fHP_RATE = GLCONST_CHAR::fCONFT_STATE_TYPE[_lua_table.get<int>(3)]; 
-//	sOption.fTAR_HP_RATE = GLCONST_CHAR::fCONFT_STATE_TYPE[_lua_table.get<int>(4)]; // ÀÌº¥Æ®µé°ú ¿¬µ¿ÇØ¼­ °ªµéÀ» ¼¼ÆÃ
-//	m_pGaeaClient->GetCharacter()->ReqConflict ( m_PtoPTargetID, sOption ); // À§¿¡¼­ ¾òÀº Å¬¶ó¸¦ ÅëÇØ ¸®Äù½ºÆ® ¿äÃ»
+//	sOption.fTAR_HP_RATE = GLCONST_CHAR::fCONFT_STATE_TYPE[_lua_table.get<int>(4)]; // ì´ë²¤íŠ¸ë“¤ê³¼ ì—°ë™í•´ì„œ ê°’ë“¤ì„ ì„¸íŒ…
+//	m_pGaeaClient->GetCharacter()->ReqConflict ( m_PtoPTargetID, sOption ); // ìœ„ì—ì„œ ì–»ì€ í´ë¼ë¥¼ í†µí•´ ë¦¬í€˜ìŠ¤íŠ¸ ìš”ì²­
 //}
 
 void	GLCharacter::AnswerConflict(bool _Ans)
 {
 	if (_Ans)
 	{
-		//	Note : ´ë·Ã ¼ö¶ô½Ã¿¡ ¸Ş½ÃÁö Àü¼Û.
+		//	Note : ëŒ€ë ¨ ìˆ˜ë½ì‹œì— ë©”ì‹œì§€ ì „ì†¡.
 		GLMSG::SNETPC_REQ_CONFRONT_ANS NetMsgAns(m_emConflictReqType, m_ConflictReqID, EMCONFRONT_AGREE, m_sReqConflictOption);
 		m_pGaeaClient->NETSENDTOAGENT(&NetMsgAns);
 	}
 	else
 	{
-		//	Note : ´ë·Ã °ÅÀı½Ã¿¡ ¸Ş½ÃÁö Àü¼Û.
+		//	Note : ëŒ€ë ¨ ê±°ì ˆì‹œì— ë©”ì‹œì§€ ì „ì†¡.
 		GLMSG::SNETPC_REQ_CONFRONT_ANS NetMsgAns(m_emConflictReqType, m_ConflictReqID, EMCONFRONT_REFUSE, m_sReqConflictOption);
 		m_pGaeaClient->NETSENDTOAGENT(&NetMsgAns);
 	}

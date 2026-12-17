@@ -773,6 +773,8 @@ void GLGaeaClient::initPacketFunc()
     m_GaeaClientMsgFunc[NET_MSG_GS_BOSS_ROW_FC].Msgfunc = CLASS_MEMBER_FUNCTION(&GLGaeaClient::MsgGsFeatureReply, this);
     m_GaeaClientMsgFunc[NET_MSG_GS_BOSS_END_FC].Msgfunc = CLASS_MEMBER_FUNCTION(&GLGaeaClient::MsgGsFeatureReply, this);
     m_GaeaClientMsgFunc[NET_MSG_GS_BOSS_DROP_FC].Msgfunc = CLASS_MEMBER_FUNCTION(&GLGaeaClient::MsgGsFeatureReply, this);
+    m_GaeaClientMsgFunc[NET_MSG_GS_FISHING_FB_FC].Msgfunc = CLASS_MEMBER_FUNCTION(&GLGaeaClient::MyCharMsgProcess, this);
+    m_GaeaClientMsgFunc[NET_MSG_GS_FISHING_STATE_BRD].Msgfunc = CLASS_MEMBER_FUNCTION(&GLGaeaClient::MsgGsFishingStateBrd, this);
 
     m_GaeaClientMsgFunc[NET_MSG_CHAR_POINT_ADD_FC].Msgfunc = CLASS_MEMBER_FUNCTION(&GLGaeaClient::MsgPointShopAddPointFC, this);
 
@@ -2565,4 +2567,18 @@ void GLGaeaClient::MsgResponseChangeCharSlotFC ( NET_MSG_GENERIC* _pNetMsg )
 	// Update UI;
 // 	GLWidgetScript::GetInstance().LuaCallFunc< void >( NSWIDGET_SCRIPT::g_strFunc_CharInfo_Update );
 // 	GLWidgetScript::GetInstance().LuaCallFunc< void >( NSWIDGET_SCRIPT::g_strFunc_SQS_UpdateSlot );
+}
+
+void GLGaeaClient::MsgGsFishingStateBrd(NET_MSG_GENERIC* pMsg)
+{
+	if (!pMsg || pMsg->Size() != sizeof(gsfeature::NET_GS_FISHING_STATE_BRD))
+		return;
+	if (!m_pLandMClient)
+		return;
+	const gsfeature::NET_GS_FISHING_STATE_BRD* pBrd = static_cast<const gsfeature::NET_GS_FISHING_STATE_BRD*>(pMsg);
+	if (m_pCharacter && pBrd->dwGaeaID == m_pCharacter->GetGaeaID())
+		return; // Local character already synced via NET_GS_FISHING_FB_FC
+	std::tr1::shared_ptr<GLCharClient> pChar = m_pLandMClient->GetChar(pBrd->dwGaeaID);
+	if (pChar)
+		pChar->OnFishingStateBrd(pBrd);
 }

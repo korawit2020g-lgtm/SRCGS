@@ -163,7 +163,8 @@ HRESULT GLItemMan::LoadFile(const std::string& FileName, boost::function<void (s
 
         if (Item.GETAPPLYNUM() == 0 && 
 			( Item.BasicType() != ITEM_STAGE_PASS && Item.BasicType() != ITEM_ENTER_NUM_CHARGE &&
-			  Item.BasicType() != ITEM_BUFF_CARD && Item.BasicType() != ITEM_JUMP_LEVEL_CARD ) )
+			  Item.BasicType() != ITEM_BUFF_CARD && Item.BasicType() != ITEM_JUMP_LEVEL_CARD &&
+			  Item.BasicType() != ITEM_FISHING_ROD && Item.BasicType() != ITEM_FISHING_BAIT ) )
 		{
             sc::writeLogError(
                 sc::string::format(

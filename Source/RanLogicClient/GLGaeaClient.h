@@ -708,6 +708,7 @@ public:
     //! Point Shop
     void PointShopGmReload();
     void MsgGsFeatureReply(NET_MSG_GENERIC* packet);
+    void MsgGsFishingStateBrd(NET_MSG_GENERIC* pMsg);
     void PointShopGmView();
     void SendPointShopUpdateDate();
     //! 게임이 시작될때 호출됨

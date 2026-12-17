@@ -856,6 +856,8 @@ enum EMITEM_TYPE
 	ITEM_UNLOCK_CHARACTER_SLOT = 103,		// 캐릭터 슬롯 락 해제;
 	ITEM_BUFF_CARD = 104,					// Buff Card (sSkillBookOp)
 	ITEM_JUMP_LEVEL_CARD = 105,				// Jump Level Card (target level in sDrugOp.dwCureVolume)
+	ITEM_FISHING_ROD = 106,					// Fishing Rod (right-click to fish; config in cfg\Fishing.ini)
+	ITEM_FISHING_BAIT = 107,				// Fishing Bait (optional/required bait for fishing)
 
 	ITEM_NSIZE,						//! 종류갯수.
 	

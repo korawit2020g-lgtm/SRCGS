@@ -6,6 +6,7 @@
 #include "../../SigmaCore/String/MinGuid.h"
 #include "../../RanLogic/FeatureSet1/RebirthProtocol.h"
 #include "../../RanLogic/FeatureSet1/PaidRebirthProtocol.h"
+#include "../../RanLogic/FeatureSet1/FishingProtocol.h"
 #include "./ItemBankRefresh.h"
 
 #include "../../EngineLib/NaviMesh/Actor.h"
@@ -54,7 +55,7 @@ enum EMFIND_OPTION
 	EMFIND_OPTION_P2PMENU	= 0x0002,
 };
 
-// È®ÀÎ ÈÄ »èÁ¦ ÇØµµ µÇ´Â Data
+// í™•ì¸ í›„ ì‚­ì œ í•´ë„ ë˜ëŠ” Data
 enum DoActWait_TYPE
 {
 	DoActWait_Zero,
@@ -67,7 +68,7 @@ enum DoActWait_TYPE
 	DoActWait_TeleportFB,
 };
 
-// ¾ÆÀÌÅÛ »ç¿ë ÈÄ È¦µå À¯Áö »óÅÂ
+// ì•„ì´í…œ ì‚¬ìš© í›„ í™€ë“œ ìœ ì§€ ìƒíƒœ
 enum ESlotHold
 {
 	Release = 0,
@@ -155,8 +156,8 @@ protected:
 	LPDIRECT3DDEVICEQ	m_pd3dDevice;
 	DxSkinChar*	m_pSkinChar;
 	SkinCharMulti* m_pSkinCharMulti;
-	GLTransformSet*	m_pTransformSet; // È¯µ¶µî ½ºÅ³·Î ÀÎÇÑ º¯½Å;
-	GLWorkingSkill* m_pWorkingSkill; //  ÇöÀçÁøÇà ÁßÀÎ ½ºÅ³
+	GLTransformSet*	m_pTransformSet; // í™˜ë…ë“± ìŠ¤í‚¬ë¡œ ì¸í•œ ë³€ì‹ ;
+	GLWorkingSkill* m_pWorkingSkill; //  í˜„ì¬ì§„í–‰ ì¤‘ì¸ ìŠ¤í‚¬
 
 	CSkillSThrow	m_SkillSTrow;
 	CSkillCameraHit m_SkillCHit;
@@ -168,12 +169,12 @@ protected:
     EMSERVICE_PROVIDER m_ServiceProvider;
 
 public:
-	SUMMONIDLIST            m_dwSummonGUIDList; // ¼ÒÈ¯¼ö GUID ¸®½ºÆ®
+	SUMMONIDLIST            m_dwSummonGUIDList; // ì†Œí™˜ìˆ˜ GUID ë¦¬ìŠ¤íŠ¸
 
-	//! Çàµ¿.
+	//! í–‰ë™.
 	//
 protected:
-	EMACTIONTYPE		m_Action;				//	ÇöÁ¦ ¾×¼Ç.
+	EMACTIONTYPE		m_Action;				//	í˜„ì œ ì•¡ì…˜.
 	
 	STARGETID			m_sActionID;
 	STARGETID			m_sSelectID;
@@ -181,20 +182,20 @@ protected:
 	
 	SKILLTARGETDATA		m_sSkillTargetData;
 
-	TARIDRC_SET			m_setTAR_SELECTED;			// Å¸°Ù ¼¿·ºÆ®¿ë ÂüÁ¶ Ä«¿îÅÍ
+	TARIDRC_SET			m_setTAR_SELECTED;			// íƒ€ê²Ÿ ì…€ë ‰íŠ¸ìš© ì°¸ì¡° ì¹´ìš´í„°
 
-	SNATIVEID			m_sRunSkill;				// ¼±ÅÃÇÑ ½ºÅ³
-	SNATIVEID			m_sActiveSkill;				// ¹ßµ¿ÁßÀÎ ½ºÅ³
-	SKILLID				m_sScopeSkill;				// ¹üÀ§ ÁöÁ¤ ½ºÅ³
+	SNATIVEID			m_sRunSkill;				// ì„ íƒí•œ ìŠ¤í‚¬
+	SNATIVEID			m_sActiveSkill;				// ë°œë™ì¤‘ì¸ ìŠ¤í‚¬
+	SKILLID				m_sScopeSkill;				// ë²”ìœ„ ì§€ì • ìŠ¤í‚¬
 
 	DWORD				m_dwANISUBCOUNT;
 	DWORD				m_dwANISUBSELECT;
 
 	DWORD				m_dwANISUBGESTURE;
 
-	EMITEM_QUESTION		m_emOldQuestionType;	//	È¿°ú »ı¼º/Á¾·á¿ëÀ¸·Î Á÷ÀüÀÇ Å¸ÀÔÀ» ÀúÀåÇÏ°í ÀÖÀ½.
+	EMITEM_QUESTION		m_emOldQuestionType;	//	íš¨ê³¼ ìƒì„±/ì¢…ë£Œìš©ìœ¼ë¡œ ì§ì „ì˜ íƒ€ì…ì„ ì €ì¥í•˜ê³  ìˆìŒ.
 
-	float				m_fQUEST_TIMER;				//	Äù½ºÆ® Á¤º¸ °»½Å.
+	float				m_fQUEST_TIMER;				//	í€˜ìŠ¤íŠ¸ ì •ë³´ ê°±ì‹ .
 
 protected:
 	float				m_fLastMsgMoveSend;
@@ -203,7 +204,7 @@ protected:
 
 	GLReservationAction	m_ReservationAction;
 
-	bool				m_bMiniMapMove;			// ¹Ì´Ï¸ÊÀ» ÅëÇØ¼­ ÀÌµ¿ ÁßÀÌ´Ù
+	bool				m_bMiniMapMove;			// ë¯¸ë‹ˆë§µì„ í†µí•´ì„œ ì´ë™ ì¤‘ì´ë‹¤
 	float				m_fMiniMapMoveTime;
 
 protected:
@@ -214,25 +215,25 @@ protected:
 	DWORD				m_dwWAIT;
 
 protected:
-	DWORD				m_dwNumStorageItem[EMSTORAGE_CHANNEL];	//	Ã¢°í¿¡ µé¾îÀÖ´Â ¾ÆÀÌÅÛ °¹¼ö.
-	SCONFTING_CLT		m_sCONFTING;							//	ÁøÇà ´ë·Ã Á¤º¸.
+	DWORD				m_dwNumStorageItem[EMSTORAGE_CHANNEL];	//	ì°½ê³ ì— ë“¤ì–´ìˆëŠ” ì•„ì´í…œ ê°¯ìˆ˜.
+	SCONFTING_CLT		m_sCONFTING;							//	ì§„í–‰ ëŒ€ë ¨ ì •ë³´.
 
-	// Ã¢°í¿¡ ÀÖ´Â  Æ¯Á¤ ¾ÆÀÌÅÛ¸¦ ¹Ş¾Æ Ä³½¬ÇØµÎ´Â°Í
+	// ì°½ê³ ì— ìˆëŠ”  íŠ¹ì • ì•„ì´í…œë¥¼ ë°›ì•„ ìºì‰¬í•´ë‘ëŠ”ê²ƒ
 	DWORD				m_StorageSpecificItemCacheCount;
 	std::vector<DWORD>  m_StorageSpecificItemCacheVec;
 public:
-	WORD				m_wPMPosX;								//	°³ÀÎ»óÁ¡ °³¼³ Çã°¡±Ç.
+	WORD				m_wPMPosX;								//	ê°œì¸ìƒì  ê°œì„¤ í—ˆê°€ê¶Œ.
 	WORD				m_wPMPosY;
-	GLPrivateMarket		m_sPMarket;								//	°³ÀÎ »óÁ¡.
+	GLPrivateMarket		m_sPMarket;								//	ê°œì¸ ìƒì .
 
-	MAPMARKETCLICK		m_mapMarketClick;						//	Å¬¸¯ÇÑ °³ÀÎ»óÁ¡ ¸®½ºÆ®
+	MAPMARKETCLICK		m_mapMarketClick;						//	í´ë¦­í•œ ê°œì¸ìƒì  ë¦¬ìŠ¤íŠ¸
 
-	BOOL				m_bCLUB_CERTIFY;						//	¼±µµ Å¬·´ °áÁ¤Àü ÀÎÁõ À¯¹«.
-	float				m_fCLUB_CERTIFY_TIMER;					//	¼±µµ Å¬·´ °áÁ¤Àü ÀÎÁõ ½Ã°£.
-    bool				m_bForcedPKMode;						//  °­Á¦ PK¸ğµå
+	BOOL				m_bCLUB_CERTIFY;						//	ì„ ë„ í´ëŸ½ ê²°ì •ì „ ì¸ì¦ ìœ ë¬´.
+	float				m_fCLUB_CERTIFY_TIMER;					//	ì„ ë„ í´ëŸ½ ê²°ì •ì „ ì¸ì¦ ì‹œê°„.
+    bool				m_bForcedPKMode;						//  ê°•ì œ PKëª¨ë“œ
 
 protected:
-	GLClubClient*		m_pMyClub;								//! ³ªÀÇ Å¬·´ Á¤º¸.
+	GLClubClient*		m_pMyClub;								//! ë‚˜ì˜ í´ëŸ½ ì •ë³´.
 
 public:
 	sc::MGUID m_gsRebirthConfirmGuid;
@@ -253,7 +254,7 @@ public:
 	WORD				m_wInvenPosX2;				// Temp
 	WORD				m_wInvenPosY2;
 
-	// ÀÓ½Ã °ªÀ» ¿ø·¡´Â ´Ù °¡Áö°í ÀÖ¾î¾ß ÇÏ´Âµ¥ Áö±İÀº 3°³¸¸ °¡Áö°í ÀÖµµ·Ï ÇÑ´Ù.
+	// ì„ì‹œ ê°’ì„ ì›ë˜ëŠ” ë‹¤ ê°€ì§€ê³  ìˆì–´ì•¼ í•˜ëŠ”ë° ì§€ê¸ˆì€ 3ê°œë§Œ ê°€ì§€ê³  ìˆë„ë¡ í•œë‹¤.
 	WORDWORD			m_wwInvenPos_FaceStyle;		// Temp
 	WORDWORD			m_wwInvenPos_HairStyle;		// Temp
 	WORDWORD			m_wwInvenPos_HairColor;		// Temp
@@ -265,7 +266,7 @@ public:
 
 	MAPENTRYINFO		m_mapEntryLimitInfo;
 
-	// Note : Çì¾î˜Ş¿¡¼­ ¸Ó¸®¸¦ ¹Ù²Ü °æ¿ì ÀÓ½Ã·Î µ¥ÀÌÅÍ¸¦ °¡Áö°í ÀÖÀ½.
+	// Note : í—¤ì–´ìƒ¾ì—ì„œ ë¨¸ë¦¬ë¥¼ ë°”ê¿€ ê²½ìš° ì„ì‹œë¡œ ë°ì´í„°ë¥¼ ê°€ì§€ê³  ìˆìŒ.
 private:
 	//BOOL			m_bEnableHairSytle;
 	//BOOL			m_bEnableHairColor;
@@ -274,15 +275,15 @@ private:
 	//WORD			m_wHairStyleTEMP;
 	//WORD			m_wFaceStyleTEMP;
 
-	BOOL			m_bAttackable;							// °ø°İ°¡´ÉÀ¯¹«
+	BOOL			m_bAttackable;							// ê³µê²©ê°€ëŠ¥ìœ ë¬´
 	BOOL			m_bMiniGameOpen;
 
 	float			m_fPartyRecruitTime;
 
-    float           m_fCheckActivityItem;       //  Æ¯º°È°µ¿ °ü·Ã ¾ÆÀÌÅÛ °¹¼ö ¾÷µ¥ÀÌÆ®
+    float           m_fCheckActivityItem;       //  íŠ¹ë³„í™œë™ ê´€ë ¨ ì•„ì´í…œ ê°¯ìˆ˜ ì—…ë°ì´íŠ¸
 
 private:
-	EMSLOT			m_emCostumSelectSlot;		// Note : ÄÚ½ºÆ¬ ¿°»öÀ» ÇÒ °æ¿ì ¿°»öÇÒ ½½·Ô.
+	EMSLOT			m_emCostumSelectSlot;		// Note : ì½”ìŠ¤íŠ¬ ì—¼ìƒ‰ì„ í•  ê²½ìš° ì—¼ìƒ‰í•  ìŠ¬ë¡¯.
 
     float           m_fLimitTimeItemSort;
     float           m_fItemSortMsgDelayTime;
@@ -292,18 +293,18 @@ private:
 
     RebuyItem::REBUY_VEC m_vecRebuy;
 
-	EMANI_MAINTYPE		m_eMotionMID;			//! ¸ğ¼Ç MID
-	EMANI_SUBTYPE		m_eMotionSID;			//! ¸ğ¼Ç SID
-	FLOAT				m_fMotionSec;			//! ¸ğ¼Ç ÇÃ·¹ÀÌ ½Ã°£ (ÃÊ)
+	EMANI_MAINTYPE		m_eMotionMID;			//! ëª¨ì…˜ MID
+	EMANI_SUBTYPE		m_eMotionSID;			//! ëª¨ì…˜ SID
+	FLOAT				m_fMotionSec;			//! ëª¨ì…˜ í”Œë ˆì´ ì‹œê°„ (ì´ˆ)
 
     CharState           m_bMovement;
 	SNATIVEID			m_sGeneralEffItemID;
 
-	// ÇöÀç Ä³¸¯ÅÍ°¡ °¡Áö´Â Ä³¸¯ÅÍ ½½·Ô °³¼ö ( Lock, Unlock ½½·Ô ¸ğµÎ Æ÷ÇÔ );
+	// í˜„ì¬ ìºë¦­í„°ê°€ ê°€ì§€ëŠ” ìºë¦­í„° ìŠ¬ë¡¯ ê°œìˆ˜ ( Lock, Unlock ìŠ¬ë¡¯ ëª¨ë‘ í¬í•¨ );
 	int					m_nOpenCharSlot;
 
 public:
-    unsignedState       m_sResurrectAbleState;      // ºÎÈ° °¡´É »óÅÂÁ¤º¸;
+    unsignedState       m_sResurrectAbleState;      // ë¶€í™œ ê°€ëŠ¥ ìƒíƒœì •ë³´;
 
 public:
     TitleManager    m_TitleManager;
@@ -321,7 +322,7 @@ public:
 private:
 	std::tr1::shared_ptr<ActorWorldLight>		m_spWorldLight;
 
-	// RequestLandIn Call this function after receive view around message already. ¹ö±× Ã£±â À§ÇÑ Data
+	// RequestLandIn Call this function after receive view around message already. ë²„ê·¸ ì°¾ê¸° ìœ„í•œ Data
 	DoActWait_TYPE								m_emDoActWaitTypePrev;
 	DoActWait_TYPE								m_emDoActWaitType;
 
@@ -347,7 +348,7 @@ public:
 	inline __int64 PointShopPoint() const { return m_PointShopPoint.Total(); }
 	inline __int64 PointShopBattlePoint() const { return m_PointShopPoint.BattlePoint(); }
 
-    //! Àç¸ÅÀÔ
+    //! ì¬ë§¤ì…
     const RebuyItem::REBUY_VEC& RebuyList() const;
 
     unsigned int GetCountItemInInven( EMITEM_TYPE emType );
@@ -409,38 +410,38 @@ protected:
 	bool  m_bAwayGesture;
 
 public:
-	DWORD m_NpcLastClick; //! °¡Àå ¸¶Áö¸·¿¡ Å¬¸¯ÇÑ NPC ID
+	DWORD m_NpcLastClick; //! ê°€ì¥ ë§ˆì§€ë§‰ì— í´ë¦­í•œ NPC ID
 	float m_fKeyDownCheckTime;
 	DWORD m_nAwayGestureLevel;
 
 public:
 	// PET
-	//LONGLONG  m_llPetCardGenNum;	//! È°¼ºÈ­µÈ ÆÖÄ«µåÀÇ GenNum
+	//LONGLONG  m_llPetCardGenNum;	//! í™œì„±í™”ëœ íŒ»ì¹´ë“œì˜ GenNum
 	sc::MGUID m_llPetCardGenNum;
-	SNATIVEID m_sPetCardNativeID;   //! È°¼ºÈ­µÈ ÆÖÄ«µåÀÇ Nativeid
-	BYTE      m_cPetCardGenType;	//! È°¼ºÈ­µÈ ÆÖÄ«µåÀÇ GenType
+	SNATIVEID m_sPetCardNativeID;   //! í™œì„±í™”ëœ íŒ»ì¹´ë“œì˜ Nativeid
+	BYTE      m_cPetCardGenType;	//! í™œì„±í™”ëœ íŒ»ì¹´ë“œì˜ GenType
 
-	PETCARDINFO_MAP   m_mapPETCardInfo;     //! ÆÖÄ«µå Á¤º¸(ÆÖÀÇ »óÅÂ°¡ º¯°æµÉ¶§¸¶´Ù °°ÀÌ º¯°æÇØÁà¾ßÇÔ)
-	PETCARDINFO_MAP   m_mapPETCardInfoTemp; //! ÆÖÄ«µå Á¤º¸(°Å·¡½Ã »ç¿ë)
-	PETREVIVEINFO_MAP m_mapPETReviveInfo;   //! ºÎÈ°½ÃÅ°±â À§ÇÑ ÆÖÀÇ Á¤º¸
+	PETCARDINFO_MAP   m_mapPETCardInfo;     //! íŒ»ì¹´ë“œ ì •ë³´(íŒ»ì˜ ìƒíƒœê°€ ë³€ê²½ë ë•Œë§ˆë‹¤ ê°™ì´ ë³€ê²½í•´ì¤˜ì•¼í•¨)
+	PETCARDINFO_MAP   m_mapPETCardInfoTemp; //! íŒ»ì¹´ë“œ ì •ë³´(ê±°ë˜ì‹œ ì‚¬ìš©)
+	PETREVIVEINFO_MAP m_mapPETReviveInfo;   //! ë¶€í™œì‹œí‚¤ê¸° ìœ„í•œ íŒ»ì˜ ì •ë³´
 
-	BOOL m_bReceivedPetCardInfo; // ÆÖÄ«µå Á¤º¸ ¼ö½Å¿©ºÎ
-	BOOL m_bIsPetActive;		 // ¸ÊÀ» ÀÌµ¿ÇÒ¶§ ÆÖÀÌ È°µ¿ÁßÀÌ¾ú´ÂÁö ¿©ºÎ
+	BOOL m_bReceivedPetCardInfo; // íŒ»ì¹´ë“œ ì •ë³´ ìˆ˜ì‹ ì—¬ë¶€
+	BOOL m_bIsPetActive;		 // ë§µì„ ì´ë™í• ë•Œ íŒ»ì´ í™œë™ì¤‘ì´ì—ˆëŠ”ì§€ ì—¬ë¶€
 
 public:
-	VEHICLEITEMINFO_MAP			m_mapVEHICLEItemInfo;					// Å»°Í ¾ÆÀÌÅÛÀÇ Á¤º¸( Å»°Í »óÅÂ º¯°æ )
-	VEHICLEITEMINFO_MAP			m_mapVEHICLEItemInfoTemp;				// Å»°Í ¾ÆÀÌÅÛÀÇ Á¤º¸( °Å·¡½Ã »ç¿ë )
+	VEHICLEITEMINFO_MAP			m_mapVEHICLEItemInfo;					// íƒˆê²ƒ ì•„ì´í…œì˜ ì •ë³´( íƒˆê²ƒ ìƒíƒœ ë³€ê²½ )
+	VEHICLEITEMINFO_MAP			m_mapVEHICLEItemInfoTemp;				// íƒˆê²ƒ ì•„ì´í…œì˜ ì •ë³´( ê±°ë˜ì‹œ ì‚¬ìš© )
 
 protected:
-	GLVEHICLE		m_sVehicle;				//! Å»°Í ±¸Á¶Ã¼
-	DWORD			m_dwVehiclePassengerID;	// Vehicle ³»°¡ ¾î´ÀÀ§Ä¡¿¡ ¾É¾Æ ÀÖ´Â°¡~?
-											// ³­ ´Ù¸¥ Vehicle ¿¡ Å» ¼öµµ ÀÖÀ¸¹Ç·Î GLVEHICLE ¾È¿¡ µé¾î°¡¸é ¾ÈµÈ´Ù.
+	GLVEHICLE		m_sVehicle;				//! íƒˆê²ƒ êµ¬ì¡°ì²´
+	DWORD			m_dwVehiclePassengerID;	// Vehicle ë‚´ê°€ ì–´ëŠìœ„ì¹˜ì— ì•‰ì•„ ìˆëŠ”ê°€~?
+											// ë‚œ ë‹¤ë¥¸ Vehicle ì— íƒˆ ìˆ˜ë„ ìˆìœ¼ë¯€ë¡œ GLVEHICLE ì•ˆì— ë“¤ì–´ê°€ë©´ ì•ˆëœë‹¤.
 
 public:
-	BOOL			m_bReqSwapArms;			// ±Ø°­ºÎ ¹«±â ±³Ã¼ ÁßÀÌ¶ó¸é
+	BOOL			m_bReqSwapArms;			// ê·¹ê°•ë¶€ ë¬´ê¸° êµì²´ ì¤‘ì´ë¼ë©´
 
-	BOOL			m_bIsVehicleActive;		// ¸Ê ÀÌµ¿Áß Å»°Í Å¸°í ÀÖ¾ú´Ù¸é...
-	BOOL			m_bRecivedVehicleItemInfo;  // Å»°Í Á¤º¸ ¼ö½Å ¿©ºÎ
+	BOOL			m_bIsVehicleActive;		// ë§µ ì´ë™ì¤‘ íƒˆê²ƒ íƒ€ê³  ìˆì—ˆë‹¤ë©´...
+	BOOL			m_bRecivedVehicleItemInfo;  // íƒˆê²ƒ ì •ë³´ ìˆ˜ì‹  ì—¬ë¶€
 
 	bool			m_bOldVisibleTracingUI[8];
 	bool			m_bNewVisibleTracingUI[8];
@@ -448,15 +449,15 @@ public:
 	float			m_fPrintProcessInfoMsgGap;
 
 	bool			m_bGarbageOpen;
-	SINVEN_POS		m_sGarbageItem;			// ÈŞÁöÅë¿¡ µî·ÏµÈ ¾ÆÀÌÅÛ
+	SINVEN_POS		m_sGarbageItem;			// íœ´ì§€í†µì— ë“±ë¡ëœ ì•„ì´í…œ
 
 	bool			m_bItemShopOpen;		// ItemShopOpen( Japan ) 
 	
-	bool			m_bReqAttendList;		// Ãâ¼® ¸®½ºÆ®
-	VECATTEND		m_vecAttend;			// Ãâ¼® ¸®½ºÆ®
-	DWORD			m_dwComboAttend;		// ¿¬¼Ó Ãâ¼® ÀÏ¼ö
-	__time64_t		m_tAttendLogin;			// ·Î±×ÀÎ½Ã°£( Ãâ¼®ºÎ¿¡¸¸ »ç¿ë ) 
-	DWORD			m_dwAttendTime;			// Ãâ¼® °¡´ÉÇÑ °ÔÀÓ Á¢¼Ó ½Ã°£
+	bool			m_bReqAttendList;		// ì¶œì„ ë¦¬ìŠ¤íŠ¸
+	VECATTEND		m_vecAttend;			// ì¶œì„ ë¦¬ìŠ¤íŠ¸
+	DWORD			m_dwComboAttend;		// ì—°ì† ì¶œì„ ì¼ìˆ˜
+	__time64_t		m_tAttendLogin;			// ë¡œê·¸ì¸ì‹œê°„( ì¶œì„ë¶€ì—ë§Œ ì‚¬ìš© ) 
+	DWORD			m_dwAttendTime;			// ì¶œì„ ê°€ëŠ¥í•œ ê²Œì„ ì ‘ì† ì‹œê°„
 
 	CString			m_strRecordChat;
     bool			m_bRecordChat;
@@ -471,9 +472,9 @@ public:
 private:
 	EMTYPE_ITEM_REMODEL	m_emTypeItemRemodelState;
 
-	float			m_fMacro_RecordUINotifyTime;// UI¿¡ ¾Ë¸°½Ã°£ ±â·Ï, ºĞ¸¶´Ù °»½ÅÇÑ´Ù;
+	float			m_fMacro_RecordUINotifyTime;// UIì— ì•Œë¦°ì‹œê°„ ê¸°ë¡, ë¶„ë§ˆë‹¤ ê°±ì‹ í•œë‹¤;
 
-// ´ë·Ã ½ÅÃ»¿¡ ¾²ÀÌ´Â º¯¼öµé
+// ëŒ€ë ¨ ì‹ ì²­ì— ì“°ì´ëŠ” ë³€ìˆ˜ë“¤
 private:
 	DWORD			m_PtoPTargetID;
 	DWORD			m_ConflictReqID; // = pNetMsg->dwID;
@@ -482,15 +483,15 @@ private:
 
 public:
     //! -----------------------------------------------------------------------
-    //! Å»°Í
+    //! íƒˆê²ƒ
 
-	// Vehicle. ³»°¡ ¾î´À À§Ä¡¿¡ ¾É¾Æ ÀÖ´Â°¡~?
+	// Vehicle. ë‚´ê°€ ì–´ëŠ ìœ„ì¹˜ì— ì•‰ì•„ ìˆëŠ”ê°€~?
 	void SetVehiclePassengerID( DWORD dwID );
 	DWORD GetVehiclePassengerID() const;
 
     VEHICLE_TYPE VehicleType() const { return m_sVehicle.Type(); }
 
-    //! ¼ÒÈ¯À» ¿äÃ»ÇÑ Å»°Í ¾ÆÀÌÅÛÀÇ Mid/Sid
+    //! ì†Œí™˜ì„ ìš”ì²­í•œ íƒˆê²ƒ ì•„ì´í…œì˜ Mid/Sid
     SNATIVEID VehicleId() const { return m_sVehicle.Id(); }
 
     void VehicleActiveValueSet(bool bSet) { m_sVehicle.SetActiveValue(bSet); }
@@ -577,7 +578,7 @@ public:
 
 	BOOL			SelectForcedTarget();
 
-/**********************´ë·Ã½ÅÃ» UI¿ë ÇÔ¼ö********************/
+/**********************ëŒ€ë ¨ì‹ ì²­ UIìš© í•¨ìˆ˜********************/
 public:
 	void				SetAnsData(GLMSG::SNETPC_REQ_CONFRONT_TAR *_pNetMsg)
 	{
@@ -604,7 +605,7 @@ public:
 	//LuaTable	GetHPRevoverNum();
 	//LuaTable	GetHPRate_Mine();
 	//LuaTable	GetHPRate_Target();	
-//	void				RequestConflict(LuaTable _lua_table); //»ó´ë¹æÀÇ °¡ÀÌ¾ÆID¸¦ ÀÔ·Â
+//	void				RequestConflict(LuaTable _lua_table); //ìƒëŒ€ë°©ì˜ ê°€ì´ì•„IDë¥¼ ì…ë ¥
 	void				AnswerConflict(bool _Ans);
 
 	bool				HaveClubJoinAutority();
@@ -646,7 +647,7 @@ public:
 	float	GetDecR_SkillDelayT(WORD wGrade)	{ return GLCHARLOGIC::GetDecR_SkillDelayT(wGrade); }
 	float	GetIncR_CriticalDamage() { return GLCHARLOGIC::GetIncR_CriticalDamage(); }
 
-	// Ä³¸¯ÅÍ Á¤º¸ µğÅ×ÀÏ °¡»ê ¿É¼Ç Á¤º¸¸¦ ¹­¾îÁÜ;
+	// ìºë¦­í„° ì •ë³´ ë””í…Œì¼ ê°€ì‚° ì˜µì…˜ ì •ë³´ë¥¼ ë¬¶ì–´ì¤Œ;
 	//LuaTable GetCharInfoDetailAddonInfo();
 	//LuaTable GetCharInfoDetailAddonLimitInfo();
 	//LuaTable GetCharTempPuonInfoDetailAddonInfo(WORD wPosX, WORD wPosY, WORD wVirtualPow, WORD wVirtualDex,
@@ -656,7 +657,7 @@ public:
 	bool 			IsReqSwapArms() 			{ return m_bReqSwapArms ? true : false; }
 	bool 			IsMoveAble();
 	
-    // EMIMPACT_SIDE¿¡ µû¸¥ Çàµ¿À» ÇÒ¼ö ÀÖ´ÂÁö °Ë»ç;
+    // EMIMPACT_SIDEì— ë”°ë¥¸ í–‰ë™ì„ í• ìˆ˜ ìˆëŠ”ì§€ ê²€ì‚¬;
     const BOOL      IsReActionable( const STARGETID& _sTargetID, const EMIMPACT_SIDE emTargetSide);
     const BOOL      IsReActionable( const STARGETID& _sTargetID, const EMIMPACT_SIDE emTargetSide, const bool _bForceAction );
 	const BOOL		IsReActionableOver( const STARGETID& _sTargetID, const EMIMPACT_SIDE emTargetSide, const bool _bForceAction );
@@ -681,12 +682,12 @@ public:
 	const bool IsIdleCharacter();
 
     /**
-        ¿òÁ÷ÀÓ(½ºÅ³Æ÷ÇÔ) °¡´É À¯¹«¸¦ ¼³Á¤ ÇÑ´Ù.        
+        ì›€ì§ì„(ìŠ¤í‚¬í¬í•¨) ê°€ëŠ¥ ìœ ë¬´ë¥¼ ì„¤ì • í•œë‹¤.        
 
-        ÀÌ°ÍÀº ¼­¹ö±â¹İÀ¸·Î ÀÛµ¿ µÇ¹Ç·Î Å¬¶ó¿¡¼­´Â °ªÀ» Á¶ÀÛÇÒ ¼ö ¾øµµ·Ï °í¾ÈµÇ¾ú´Ù.
-        ¸¸¾à ¿òÁ÷ÀÓÀ» ¸·°í ½Í´Ù¸é ¼­¹ö¿¡ ¿òÁ÷ÀÓÀ» ¸·µµ·Ï ¿äÃ»ÇÏ¿© ¼­¹ö¿¡ ÀÇÇØ Ã³¸® µÇ¾î¾ß ÇÑ´Ù.
-        Å¬¶ó ÀÚÃ¼ÀûÀ¸·Î ¸·°í ½Í´Ù¸é(µÉ ¼ö ÀÖÀ¸¸é ÇÏÁö ¾Ê¾Æ¾ß ÇÑ´Ù ¼­¹ö¿Í µ¿±âÈ­°¡ ¾È ¸ÂÀ¸¹Ç·Î)
-        SetLockMovement ¸¦ »ç¿ë ÇÏµµ·Ï ÇÑ´Ù.
+        ì´ê²ƒì€ ì„œë²„ê¸°ë°˜ìœ¼ë¡œ ì‘ë™ ë˜ë¯€ë¡œ í´ë¼ì—ì„œëŠ” ê°’ì„ ì¡°ì‘í•  ìˆ˜ ì—†ë„ë¡ ê³ ì•ˆë˜ì—ˆë‹¤.
+        ë§Œì•½ ì›€ì§ì„ì„ ë§‰ê³  ì‹¶ë‹¤ë©´ ì„œë²„ì— ì›€ì§ì„ì„ ë§‰ë„ë¡ ìš”ì²­í•˜ì—¬ ì„œë²„ì— ì˜í•´ ì²˜ë¦¬ ë˜ì–´ì•¼ í•œë‹¤.
+        í´ë¼ ìì²´ì ìœ¼ë¡œ ë§‰ê³  ì‹¶ë‹¤ë©´(ë  ìˆ˜ ìˆìœ¼ë©´ í•˜ì§€ ì•Šì•„ì•¼ í•œë‹¤ ì„œë²„ì™€ ë™ê¸°í™”ê°€ ì•ˆ ë§ìœ¼ë¯€ë¡œ)
+        SetLockMovement ë¥¼ ì‚¬ìš© í•˜ë„ë¡ í•œë‹¤.
 
      */
     void SetMovement(const CharState state);
@@ -749,7 +750,7 @@ public:
 	void SetScopeSkillRun( const SKILLID& sSkillID ) { m_sScopeSkill = sSkillID; }
 	const SKILLID& GetScopeSkillRun()				 { return m_sScopeSkill; }
 	
-    //! ´ë·Ã
+    //! ëŒ€ë ¨
     void EndConfting();
     bool IsConfting() const { return m_sCONFTING.IsCONFRONTING(); }
     EMCONFT_TYPE GetConftingType() const { return m_sCONFTING.emTYPE; }
@@ -772,7 +773,7 @@ public:
 public:
 	BOOL IsPostBoxWindowOpen();
     
-    //! °³ÀÎ»óÁ¡°Ë»ö À©µµ¿ì°¡ ¿­·ÁÀÖ´Â°¡?
+    //! ê°œì¸ìƒì ê²€ìƒ‰ ìœˆë„ìš°ê°€ ì—´ë ¤ìˆëŠ”ê°€?
     BOOL IsPrivateMarketSerchWindowOpen();
 
 	BOOL IsPrivateMarketWindowOpen();
@@ -819,7 +820,7 @@ public:
 	void SetHairColor( WORD wColor );
 	BOOL PutPassiveEffect ( DxSkinChar *pSkinChar, const char* szEffFile, const D3DXVECTOR3 *pDir, float fTarDir=0.0f );
 	void OutEffect ( DxSkinChar *pSkinChar, std::string strEffFile );
-	//void CalculateAmbientColor( LPDIRECT3DDEVICEQ pd3dDevice, DxLandMan* pLandMan, const D3DXVECTOR3& vPos );	// Ambient Color¸¦ °è»êÇÑ´Ù.
+	//void CalculateAmbientColor( LPDIRECT3DDEVICEQ pd3dDevice, DxLandMan* pLandMan, const D3DXVECTOR3& vPos );	// Ambient Colorë¥¼ ê³„ì‚°í•œë‹¤.
 	void SELECTSKILLANI (  DxSkinChar *pSkinChar, EMANI_MAINTYPE MType, EMANI_SUBTYPE SType=AN_SUB_NONE );
 	// None const
 	BOOL IsANI_SELECTANI ( DxSkinChar *pSkinChar, const TCHAR* szAnim, DWORD dwFlags=NULL );
@@ -885,12 +886,12 @@ public:
 
 	virtual const BOOL IsNonTargetable(void) const override;// { return m_sHALLUCINATE.bNonTargetable; }
 
-	void RestoreActStateByInvisible(); // »óÅÂ ÀüÈ¯ ¹× ½ºÅ³ °ü·Ã Á¤¸®¿Í ÇÔ²² Á¤¸® ÇØ¾ß ÇÔ;
+	void RestoreActStateByInvisible(); // ìƒíƒœ ì „í™˜ ë° ìŠ¤í‚¬ ê´€ë ¨ ì •ë¦¬ì™€ í•¨ê»˜ ì •ë¦¬ í•´ì•¼ í•¨;
 
     /**
-        ¸Ê ÀÔÀå ÈÄ Ã³¸®¸¦ ¼öÇà ÇÑ´Ù.
-        ÀÔÀå ÈÄ ¼­¹ö¿¡ Á¤º¸¸¦ ¿äÃ» ÇÒ ÇÊ¿ä°¡ ÀÖÀ» ¶§ »ç¿ëÇÒ ¼ö ÀÖ´Ù.
-        ¿¹¸¦µé¾î ¸Ê ÀÌµ¿ ÈÄ 1¹ø PVE ÀÎ´ø Á¤º¸¸¦ ¿äÃ»ÇÏ°í ¹Ş¾Æ Á¤º¸¸¦ °»½ÅÇÏ°í ÀÖ´Ù.
+        ë§µ ì…ì¥ í›„ ì²˜ë¦¬ë¥¼ ìˆ˜í–‰ í•œë‹¤.
+        ì…ì¥ í›„ ì„œë²„ì— ì •ë³´ë¥¼ ìš”ì²­ í•  í•„ìš”ê°€ ìˆì„ ë•Œ ì‚¬ìš©í•  ìˆ˜ ìˆë‹¤.
+        ì˜ˆë¥¼ë“¤ì–´ ë§µ ì´ë™ í›„ 1ë²ˆ PVE ì¸ë˜ ì •ë³´ë¥¼ ìš”ì²­í•˜ê³  ë°›ì•„ ì •ë³´ë¥¼ ê°±ì‹ í•˜ê³  ìˆë‹¤.
 
      */
      void PostEnterMap();
@@ -940,7 +941,7 @@ protected:
 public:	
     bool IsInsertToInven(std::tr1::shared_ptr<CItemClientDrop> spItemDrop);
 	bool IsInsertToInven(const SITEM* pItem);
-    //! ÀÎº¥Åä¸® ³²Àº°ø°£
+    //! ì¸ë²¤í† ë¦¬ ë‚¨ì€ê³µê°„
     DWORD InvenAmountEmpty(bool bAllLine);
 	DWORD GetAmountActionQ(WORD wSLOT);
 
@@ -949,7 +950,7 @@ public:
 	bool IsInvenDecomposeItem( WORD wPosX, WORD wPosY );
 	bool IsStorageSplitItem( DWORD dwChannel, WORD wPosX, WORD wPosY );
 	bool IsNpcPileItem( SNATIVEID sNID_NPC, DWORD dwChannel, WORD wPosX, WORD wPosY );
-	bool IsRestartPossible(); // ÀÌ ¸Ê¿¡¼­ Àç½ÃÀÛÀÌ µÇ´ÂÁö
+	bool IsRestartPossible(); // ì´ ë§µì—ì„œ ì¬ì‹œì‘ì´ ë˜ëŠ”ì§€
 	BOOL IsVaildTradeInvenSpace();
 
 public:
@@ -1004,125 +1005,125 @@ public:
 	virtual BOOL CHECK_ACTIVITY_POINT( const SITEM& sItem );
 	virtual BOOL CHECK_CONTRIBUTION_POINT( const SITEM& sItem );
 	
-    // ÀÎ½ºÅÏ½º ´øÀü ½ºÅ©¸³¿ë NPC Å¬¸¯ ÀÌº¥Æ®½Ã ¸Ş½ÃÁö Àü¼Û;
+    // ì¸ìŠ¤í„´ìŠ¤ ë˜ì „ ìŠ¤í¬ë¦½ìš© NPC í´ë¦­ ì´ë²¤íŠ¸ì‹œ ë©”ì‹œì§€ ì „ì†¡;
     HRESULT ReqClickTrigger( const STARGETID& _target );
 
 public:
-	//! Ã¤ÆÃ³»¿ë Àü¼Û
+	//! ì±„íŒ…ë‚´ìš© ì „ì†¡
 	HRESULT ReqSendChatMsg( DWORD dwChatType, const char* szName, const char* szMsg, const VEC_LINK_DATA_BASIC& vecLinkDataBasic );	
 
-	//! ÆÄÆ¼¸ğÁı ¸µÅ© °¡ÀÔ Áö¿ø
+	//! íŒŒí‹°ëª¨ì§‘ ë§í¬ ê°€ì… ì§€ì›
 	HRESULT ReqPartyLinkJoin( DWORD dwMasterID, int nLinkIndex = -1);
 
-	//! ÆÄÆ¼¸ğÁı ¸µÅ© ¼ö¶ô ¹× °ÅÀı
+	//! íŒŒí‹°ëª¨ì§‘ ë§í¬ ìˆ˜ë½ ë° ê±°ì ˆ
 	HRESULT ReqPartyLinkLure( bool bLure, const DWORD dwHashKey, const DWORD dwTimeKey, const DWORD dwGaeaID );
 
-    //! ÀÎº¥ ¾ÆÀÌÅÛ Âø¿ë ¿äÃ»
+    //! ì¸ë²¤ ì•„ì´í…œ ì°©ìš© ìš”ì²­
     HRESULT ReqInvenToSlot(WORD wPosX, WORD wPosY);
 
-    //! ÀÎº¥ ¾ÆÀÌÅÛ ÁöÁ¤ ½½·ÔÀ¸·Î Âø¿ë ¿äÃ»
+    //! ì¸ë²¤ ì•„ì´í…œ ì§€ì • ìŠ¬ë¡¯ìœ¼ë¡œ ì°©ìš© ìš”ì²­
     HRESULT ReqInvenToSpecificSlot( EMSLOT emSlot, WORD wPosX, WORD wPosY );
 
-    //! ¹°¾à »ç¿ë ¿äÃ».( ÀÎº¥ ¾ÆÀÌÅÛÀ¸·Î. );
+    //! ë¬¼ì•½ ì‚¬ìš© ìš”ì²­.( ì¸ë²¤ ì•„ì´í…œìœ¼ë¡œ. );
     HRESULT ReqInvenCure(WORD wPosX, WORD wPosY, DWORD autoPotionSerial=0);
 
-	//! ½ºÅ³ ¹è¿ì±â ¿äÃ».( ÀÎº¥ ¾ÆÀÌÅÛÀ¸·Î. )
+	//! ìŠ¤í‚¬ ë°°ìš°ê¸° ìš”ì²­.( ì¸ë²¤ ì•„ì´í…œìœ¼ë¡œ. )
 	HRESULT ReqInvenSkill(WORD wPosX, WORD wPosY);
 
-	//! ºĞÇØ ¿äÃ»;
+	//! ë¶„í•´ ìš”ì²­;
 	HRESULT ReqInvenItemDecompose(WORD wPosX, WORD wPosY);
 
-	//! ½ºÅ³ ¹è¿ì±â ¿äÃ».( Ã¢°í ¾ÆÀÌÅÛÀ¸·Î. )
+	//! ìŠ¤í‚¬ ë°°ìš°ê¸° ìš”ì²­.( ì°½ê³  ì•„ì´í…œìœ¼ë¡œ. )
 	HRESULT ReqStorageSkill( SNATIVEID sNPCID, DWORD dwNPCGlobalID, DWORD dwChannel, WORD wPosX, WORD wPosY );
 
-	//! ±ÍÈ¯ ¿äÃ».
+	//! ê·€í™˜ ìš”ì²­.
 	HRESULT ReqReCall(WORD wPosX, WORD wPosY);
 
-	//! ¼ÒÈ¯¼­ »ç¿ë ¿äÃ».
+	//! ì†Œí™˜ì„œ ì‚¬ìš© ìš”ì²­.
 	HRESULT ReqTeleport(WORD wPosX, WORD wPosY);
 
-	//! ¼±¹°»óÀÚ ¿­±â.
+	//! ì„ ë¬¼ìƒì ì—´ê¸°.
 	HRESULT ReqBoxOpen(WORD wPosX, WORD wPosY);
 
-	//! ·£´ı¾ÆÀÌÅÆ ¹Ú½º ¿­±â.
+	//! ëœë¤ì•„ì´íƒ¬ ë°•ìŠ¤ ì—´ê¸°.
 	HRESULT ReqRandumBoxOpen(WORD wPosX, WORD wPosY);
 
-	//! ·£´ı¾ÆÀÌÅÆ ¹Ú½º ¿­±â.
+	//! ëœë¤ì•„ì´íƒ¬ ë°•ìŠ¤ ì—´ê¸°.
 	HRESULT ReqDisJunction(WORD wPosX, WORD wPosY);
 
-	//! Æê ·£´ı ½ºÅ² ¾ÆÀÌÅÛ ¿­±â.
+	//! í« ëœë¤ ìŠ¤í‚¨ ì•„ì´í…œ ì—´ê¸°.
 	HRESULT ReqPetSkinPackOpen(WORD wPosX, WORD wPosY);
 
-	//! ±â°£ ¿¬ÀåÇÏ±â;
+	//! ê¸°ê°„ ì—°ì¥í•˜ê¸°;
 	HRESULT ReqPeriodExtend(WORD wPosX, WORD wPosY);
 
-	//! ¿¬¸¶ÇÏ±â.
+	//! ì—°ë§ˆí•˜ê¸°.
 	HRESULT ReqGrinding(WORD wPosX, WORD wPosY);
 
-	//! ÀÏ½Ã°­È­
+	//! ì¼ì‹œê°•í™”
 	HRESULT ReqTLGrinding(WORD wPosX, WORD wPosY);
 	void    ReqTLGrinding();
 
-	//! ÄÚ½ºÅù º¹Àå°ú ÀÏ¹İ º¹Àå°ú °áÇÕ.
+	//! ì½”ìŠ¤íˆ¼ ë³µì¥ê³¼ ì¼ë°˜ ë³µì¥ê³¼ ê²°í•©.
 	HRESULT ReqDisguise(WORD wPosX, WORD wPosY);
 
-	//! ÄÚ½ºÅù º¹Àå°ú ÀÏ¹İ º¹Àå°ú ºĞ¸®.
+	//! ì½”ìŠ¤íˆ¼ ë³µì¥ê³¼ ì¼ë°˜ ë³µì¥ê³¼ ë¶„ë¦¬.
 	HRESULT ReqCleanser(WORD wPosX, WORD wPosY);
 
-    //! ¾ÆÀÌÅÛÀ» ¹Ú½ºÆ÷ÀåÁö·Î ¾º¿ò.
+    //! ì•„ì´í…œì„ ë°•ìŠ¤í¬ì¥ì§€ë¡œ ì”Œì›€.
     HRESULT ReqBoxWrapping(WORD wPosX, WORD wPosY);
 
-    //! Æ÷ÀåµÈ ¹Ú½º¸¦ Ç¯;
+    //! í¬ì¥ëœ ë°•ìŠ¤ë¥¼ í’‚;
     HRESULT ReqBoxUnwrapping(WORD wPosX, WORD wPosY);
 
-	//! ÄÉ¸¯ÅÍ Ä«µå »ç¿ë.
+	//! ì¼€ë¦­í„° ì¹´ë“œ ì‚¬ìš©.
 	HRESULT ReqCharCard(WORD wPosX, WORD wPosY);
 
-	//! Ã¢°í Ä«µå »ç¿ë.
+	//! ì°½ê³  ì¹´ë“œ ì‚¬ìš©.
 	HRESULT ReqStorageCard( WORD wPosX, WORD wPosY, WORD wSTORAGE );
 
-	//! Ã¢°í Ä«µå »ç¿ë.
+	//! ì°½ê³  ì¹´ë“œ ì‚¬ìš©.
 	HRESULT ReqInvenLineCard(WORD wPosX, WORD wPosY);
 
-	//! Ã¢°í ¿¬°á Ä«µå »ç¿ë ¿äÃ»
+	//! ì°½ê³  ì—°ê²° ì¹´ë“œ ì‚¬ìš© ìš”ì²­
 	HRESULT ReqStorageOpenCard(WORD wPosX, WORD wPosY);
 
-	//! ÀÎº¥Åä¸®¿¡¼­ Ã¢°í ¿ÀÇÂ ¿äÃ»
+	//! ì¸ë²¤í† ë¦¬ì—ì„œ ì°½ê³  ì˜¤í”ˆ ìš”ì²­
 	bool ReqStorageOpenFromInven();
 
-	//! Àá±İ »óÀÚ ¿ÀÇÂ ¿äÃ»;
+	//! ì ê¸ˆ ìƒì ì˜¤í”ˆ ìš”ì²­;
 	HRESULT ReqLockBoxUnlock(WORD wPosX, WORD wPosY);
-	//! ·£´ı¾ÆÀÌÅÆ ¹Ú½º ¿­±â;
+	//! ëœë¤ì•„ì´íƒ¬ ë°•ìŠ¤ ì—´ê¸°;
 	HRESULT ReqLockBoxOpen(WORD wPosX, WORD wPosY);
 
-	//! Ã¢°í ¿¬°á Ä«µå »ç¿ë ¿Ï·á
+	//! ì°½ê³  ì—°ê²° ì¹´ë“œ ì‚¬ìš© ì™„ë£Œ
 	HRESULT ReqStorageCloseCard();
 
     HRESULT ReqPMarketSearchOpen(WORD wPosX, WORD wPosY);
     HRESULT ReqPMarketSearchClose();
 
-	//! ÇÁ¸®¹Ì¾ö¼Â »ç¿ë.
+	//! í”„ë¦¬ë¯¸ì—„ì…‹ ì‚¬ìš©.
 	HRESULT ReqPremiumSet(WORD wPosX, WORD wPosY);
 	
-	//! ½ºÅ³¹× ½ºÅİ ¸®¼Â.
+	//! ìŠ¤í‚¬ë° ìŠ¤í…Ÿ ë¦¬ì…‹.
 	HRESULT ResetSkillStats(WORD wPosX, WORD wPosY);
 	HRESULT ReqResetSkillStats( WORD* pStats, const WORD wMaxAmount, const EMITEM_TYPE emItemType );	
 	//HRESULT RequestResetSkillStats( LuaTable tbStats, const WORD wMaxAmount, const EMITEM_TYPE emItemType );
 	HRESULT RequestOpenResetSkillStats( const WORD wPosX, const WORD wPosY );
 	HRESULT RequestResetSkillStatsBySkillUI();
 
-	//! NPC ´ëÈ­Ã¢ ¿­±â;
+	//! NPC ëŒ€í™”ì°½ ì—´ê¸°;
 	HRESULT ReqDialogueWindowOpen(const SNATIVEID& sNPCID, const DWORD dwGaeaID, const EMCROW emCrow = CROW_NPC );
 
-	// Note : ¿ìÆíÇÔ ¿¬°á Ä«µå ¹× ¿ìÃ¼Åë ¿¬°á
+	// Note : ìš°í¸í•¨ ì—°ê²° ì¹´ë“œ ë° ìš°ì²´í†µ ì—°ê²°
 	HRESULT ReqPostBoxOpenCard(WORD wPosX, WORD wPosY);
 	HRESULT ReqPostBoxOpen	  ( const SNATIVEID& sTargetID );
 	HRESULT	ReqPostBoxClose	  ();
 
-	// ¿ìÆíÇÔ º¸³»±â¿ìÆí ¾ÆÀÌÅÛ;
+	// ìš°í¸í•¨ ë³´ë‚´ê¸°ìš°í¸ ì•„ì´í…œ;
 	HRESULT	ReqPostBoxSendPageAttachItem();
 
-	//! Çì¾î½ºÅ¸ÀÏ º¯°æ.
+	//! í—¤ì–´ìŠ¤íƒ€ì¼ ë³€ê²½.
 	HRESULT ReqInvenHairChange(WORD wPosX, WORD wPosY);
 
 	HRESULT ReqInvenHairStyleChange( WORD wHairStyle );
@@ -1131,155 +1132,155 @@ public:
 	HRESULT ReqInvenHairColorChange( WORD wHairColor );
 	HRESULT InvenHairColorChange(WORD wPosX, WORD wPosY);
 
-	//! ÄÚ½ºÆ¬ »ö±ò º¯°æ. by luxes.
+	//! ì½”ìŠ¤íŠ¬ ìƒ‰ê¹” ë³€ê²½. by luxes.
 	HRESULT ReqInvenCostumColorChange( DWORD dwMainColor, DWORD dwSubColor );
-	HRESULT InvenCostumColorChange( EMSLOT emSlot, bool bRestrict = true ); // bRestrict ±â´É Á¦ÇÑ ¿©ºÎ. default´Â Á¦ÇÑµÊ.
+	HRESULT InvenCostumColorChange( EMSLOT emSlot, bool bRestrict = true ); // bRestrict ê¸°ëŠ¥ ì œí•œ ì—¬ë¶€. defaultëŠ” ì œí•œë¨.
 
-	//Å»°Í »ö»ó º¯°æ
+	//íƒˆê²ƒ ìƒ‰ìƒ ë³€ê²½
 	HRESULT ReqInvenVehicleColorChange( DWORD dwMainColor[], DWORD dwSubColor[] );
 	HRESULT InvenVehicleColorChange(WORD wPosX, WORD wPosY);
 
-	//¹ÙÀÌÅ© ºÎ½ºÅÍ Ãß°¡
+	//ë°”ì´í¬ ë¶€ìŠ¤í„° ì¶”ê°€
 	HRESULT ReqInvenBikeBoost(WORD wPosX, WORD wPosY);	
 
-	//! ¾ó±¼½ºÅ¸ÀÏ º¯°æ.
+	//! ì–¼êµ´ìŠ¤íƒ€ì¼ ë³€ê²½.
 	HRESULT ReqInvenFaceChange(WORD wPosX, WORD wPosY);
 
 	HRESULT ReqInvenFaceStyleChange( WORD wHairStyle );
 	HRESULT InvenFaceStyleChange(WORD wPosX, WORD wPosY);
 
-	//! ÅÃ½ÃÄ«µå »ç¿ë
+	//! íƒì‹œì¹´ë“œ ì‚¬ìš©
 	HRESULT InvenUseTaxiCard(WORD wPosX, WORD wPosY);
 
-	//! NPC ¼ÒÈ¯
+	//! NPC ì†Œí™˜
 	HRESULT InvenUseNpcRecall(WORD wPosX, WORD wPosY);
 
-	// Note : ¼ºº° º¯°æ
+	// Note : ì„±ë³„ ë³€ê²½
 	HRESULT InvenGenderChange(WORD wPosX, WORD wPosY);
 	HRESULT	ReqInvenGenderChange( WORD wFace, WORD wHair );
 
 	HRESULT	ReqInvenSchoolChange( WORD wPosX, WORD wPosY );
 	HRESULT	ReqInvenSchoolChange( WORD wSchool );
 
-	// Note : ÀÌ¸§ º¯°æ.
+	// Note : ì´ë¦„ ë³€ê²½.
 	HRESULT ReqInvenRename( const char* szCharName );
 
 	HRESULT InvenRename(WORD wPosX, WORD wPosY);
 
-	//	Memo : °³Á¶ ±â´É
+	//	Memo : ê°œì¡° ê¸°ëŠ¥
 	HRESULT ReqRemodelOpenCard(WORD wPosX, WORD wPosY);
 
-	//	Memo : ÈŞÁöÅë ±â´É
+	//	Memo : íœ´ì§€í†µ ê¸°ëŠ¥
 	HRESULT ReqGabargeOpenCard(WORD wPosX, WORD wPosY);
 
-	//! º£Æ®³² ¾ÆÀÌÅÛ, °æÇèÄ¡ È¹µæ Ä«µå »ç¿ë
+	//! ë² íŠ¸ë‚¨ ì•„ì´í…œ, ê²½í—˜ì¹˜ íšë“ ì¹´ë“œ ì‚¬ìš©
 	HRESULT ReqInvenVietnamGet( WORD wPosX, WORD wPosY, bool bGetExp );
 
-	// Note : µµ½Ã¶ô(À½½Ä¹öÇÁ) »ç¿ë
+	// Note : ë„ì‹œë½(ìŒì‹ë²„í”„) ì‚¬ìš©
 	HRESULT ReqInvenLunchBox(WORD wPosX, WORD wPosY);
 
-	// Note : ÁÖ»çÀ§ °áÁ¤ ¹øÈ£ ¿äÃ»;
+	// Note : ì£¼ì‚¬ìœ„ ê²°ì • ë²ˆí˜¸ ìš”ì²­;
 	HRESULT ReqDiceNumber(const DWORD _nDice);
 
-	//! ½ºÅ×ÀÌÁö ÆĞ½º±Ç
+	//! ìŠ¤í…Œì´ì§€ íŒ¨ìŠ¤ê¶Œ
 	HRESULT ReqStagePass(WORD wPosX, WORD wPosY);
 
-	//! ÀÎ´ø ÀÔÀåÈ½¼ö ÃæÀü±Ç
+	//! ì¸ë˜ ì…ì¥íšŸìˆ˜ ì¶©ì „ê¶Œ
 	HRESULT ReqEnterNumCharge(WORD wPosX, WORD wPosY);
 
-    //! ÆÇ¸Å µî·Ï È®Àå Ä«µå
+    //! íŒë§¤ ë“±ë¡ í™•ì¥ ì¹´ë“œ
     HRESULT ReqConsignmentSlotExpiration(WORD wPosX, WORD wPosY);
 
-	//! ±¹°¡ º¯°æ ¾ÆÀÌÅÛ »ç¿ë;
+	//! êµ­ê°€ ë³€ê²½ ì•„ì´í…œ ì‚¬ìš©;
 	HRESULT ReqInvenChangeCountry ( WORD wPosX, WORD wPosY );
 
 	HRESULT	ReqJumpingLevelUp( int nExp );
 	HRESULT	ReqJumpingLevelUp( WORD wPosX, WORD wPosY, bool confirmed = false );
 
-	// °æÇèÄ¡ ¾ĞÃà / Ä¸½¶
+	// ê²½í—˜ì¹˜ ì••ì¶• / ìº¡ìŠ
 	HRESULT	ReqInvenExpCompressor( WORD wPosX, WORD wPosY );
 	HRESULT	ReqInvenExpCapsule( WORD wPosX, WORD wPosY );
 
-	// ¾ÆÀÌÅÛ ½ºÅ³ º¯°æ
+	// ì•„ì´í…œ ìŠ¤í‚¬ ë³€ê²½
 	HRESULT ReqInvenChangeItemSkill ( WORD _wPosX, WORD _wPosY );
 
-	// ¾ÆÀÌÅÛ ±âº» ´É·ÂÄ¡ º¯°æ;
+	// ì•„ì´í…œ ê¸°ë³¸ ëŠ¥ë ¥ì¹˜ ë³€ê²½;
 	HRESULT ReqInvenChangeBasicStats ( WORD _wPosX, WORD _wPosY );
 
-	// ¾ÆÀÌÅÛ °¡»ê ´É·ÂÄ¡ º¯°æ;
+	// ì•„ì´í…œ ê°€ì‚° ëŠ¥ë ¥ì¹˜ ë³€ê²½;
 	HRESULT ReqInvenChangeAddStats ( WORD _wPosX, WORD _wPosY );
 
-	// Ä³¸¯ÅÍ ½½·Ô ¶ô ÇØÁ¦;
+	// ìºë¦­í„° ìŠ¬ë¡¯ ë½ í•´ì œ;
 	HRESULT ReqInvenUnlockCharacterSlot ( WORD _wPosX, WORD _wPosY );
 
 	// Custom Message ( Instance System );
 	void SendCustomMessage ( const DWORD _dwDestType, const DWORD _dwInstanceDungeonID, const DWORD _dwParam1, const DWORD _dwParam2, const DWORD _dwParam3, const DWORD _dwParam4 );
 
 public:
-	//! °Å·¡ÇÒ ±İ¾× ³Ö±â.
+	//! ê±°ë˜í•  ê¸ˆì•¡ ë„£ê¸°.
 	//HRESULT ReqTradeMoney( LONGLONG lnMoney );
 
-	//! °Å·¡ÇÒ ¾ÆÀÌÅÛ ³Ö±â/Á¦°Å/±³È¯.
+	//! ê±°ë˜í•  ì•„ì´í…œ ë„£ê¸°/ì œê±°/êµí™˜.
 	HRESULT ReqTradeBoxTo(WORD wPosX, WORD wPosY);
 
-	// Note : °Å·¡ Àá±İ.
+	// Note : ê±°ë˜ ì ê¸ˆ.
 	HRESULT ReqTradeLock(); // by luxes.
 
-	//! °Å·¡ ¼ö¶ô.
+	//! ê±°ë˜ ìˆ˜ë½.
 	HRESULT ReqTradeAgree();
 
-	//! °Å·¡ Ãë¼Ò.
+	//! ê±°ë˜ ì·¨ì†Œ.
 	HRESULT ReqTradeCancel();
 
-	//! ´ë·Ã ¿äÃ».
+	//! ëŒ€ë ¨ ìš”ì²­.
 	HRESULT ReqConflict( DWORD dwID, const SCONFT_OPTION &sOption );
 
 public:
-	//! Ã¢°í Á¤º¸¸¦ ¼­¹ö¿¡ ¿äÃ».
+	//! ì°½ê³  ì •ë³´ë¥¼ ì„œë²„ì— ìš”ì²­.
 	HRESULT ReqGetStorage( DWORD dwChannel, DWORD dwNpcGlobID );
 	bool ReqGetStorageForWidget( DWORD dwChannel );
 
-	//! Æ¯Á¤ Ã¢°í ¾ÆÀÌÅÛ Á¤º¸¸¦ ¼­¹ö¿¡ ¿äÃ».
+	//! íŠ¹ì • ì°½ê³  ì•„ì´í…œ ì •ë³´ë¥¼ ì„œë²„ì— ìš”ì²­.
 	HRESULT ReqGetStorageSpecificItem(DWORD itemType);
 	
-	//! Ã¢°í ¾ÆÀÌÅÛ µé¶§, ³õÀ»¶§, ±³È¯ÇÒ¶§, ÇÕÄ¥¶§.
+	//! ì°½ê³  ì•„ì´í…œ ë“¤ë•Œ, ë†“ì„ë•Œ, êµí™˜í• ë•Œ, í•©ì¹ ë•Œ.
 	HRESULT ReqStorageTo( SNATIVEID sNPCID, DWORD dwNPCGlobalID, DWORD dwChannel, WORD wPosX, WORD wPosY );
 
-	//! ÀÎº¥Åä¸® °ãÄ§ ¾ÆÀÌÅÛ ºĞ¸®.
+	//! ì¸ë²¤í† ë¦¬ ê²¹ì¹¨ ì•„ì´í…œ ë¶„ë¦¬.
 	HRESULT ReqStorageSplit( SNATIVEID sNPCID, DWORD dwNPCGlobalID, DWORD dwChannel, WORD wPosX, WORD wPosY, WORD wSplitNum );
 
-	//! Ã¢°í ¾ÆÀÌÅÛ »ç¿ëÇÒ¶§( ¸¶½Ã±â, ½ºÅ³¹è¿ì±â µî ).
+	//! ì°½ê³  ì•„ì´í…œ ì‚¬ìš©í• ë•Œ( ë§ˆì‹œê¸°, ìŠ¤í‚¬ë°°ìš°ê¸° ë“± ).
 	HRESULT ReqStorageDrug( SNATIVEID sNPCID, DWORD dwNPCGlobalID, DWORD dwChannel, WORD wPosX, WORD wPosY );
 
-	//! Ã¢°í µ· ³Ö±â.
+	//! ì°½ê³  ëˆ ë„£ê¸°.
 	HRESULT ReqStorageSaveMoney( SNATIVEID sNPCID, DWORD dwNPCGlobalID, LONGLONG lnMoney );
 	void ReqStorageSaveMoneyForWidget( LONGLONG lnMoney );
 
-	//! Ã¢°í µ· »©³»±â.
+	//! ì°½ê³  ëˆ ë¹¼ë‚´ê¸°.
 	HRESULT ReqStorageDrawMoney( SNATIVEID sNPCID, DWORD dwNPCGlobalID, LONGLONG lnMoney );
 	void ReqStorageDrawMoneyForWidget( LONGLONG lnMoney );
 
-	//! »óÀÎ Npc¿¡¼­ ¹°Ç°À» ±¸ÀÔÇÏ°Å³ª ÆÇ¸Å½Ã.
+	//! ìƒì¸ Npcì—ì„œ ë¬¼í’ˆì„ êµ¬ì…í•˜ê±°ë‚˜ íŒë§¤ì‹œ.
 	HRESULT ReqNpcTo( SNATIVEID sNPCID, DWORD dwNPCGlobalID, DWORD dwChannel, WORD wPosX, WORD wPosY, WORD wBuyNum=1, EMCROW emCrow = CROW_NPC );
 
-    //! »óÀÎ Npc¿¡¼­ ¹°Ç°À» ÆÇ¸Å½Ã.
+    //! ìƒì¸ Npcì—ì„œ ë¬¼í’ˆì„ íŒë§¤ì‹œ.
     HRESULT ReqNpcSaleTo( SNATIVEID sNPCID, DWORD dwNPCGlobalID, WORD wPosX, WORD wPosY, EMCROW emCrow = CROW_NPC );
 
-    //! »óÀÎ Npc¿¡¼­ ¹°Ç°À» ¿ìÅ¬¸¯À¸·Î ¹Ù·Î ÆÇ¸Å½Ã.
+    //! ìƒì¸ Npcì—ì„œ ë¬¼í’ˆì„ ìš°í´ë¦­ìœ¼ë¡œ ë°”ë¡œ íŒë§¤ì‹œ.
     HRESULT ReqNpcDirectSaleTo( SNATIVEID sNPCID, DWORD dwNPCGlobalID, WORD wPosX, WORD wPosY, EMCROW emCrow = CROW_NPC );
 
-	//! ±¸ÀÔÇÑ ¹°Ç° ²¨³»¿À±â.
+	//! êµ¬ì…í•œ ë¬¼í’ˆ êº¼ë‚´ì˜¤ê¸°.
 	HRESULT ReqChargedItemTo(WORD wPosX, WORD wPosY);
 
-	//! ±¸ÀÔÇÑ ÀÌÀÌÅÛ Á¤º¸ °¡Á®¿À±â
+	//! êµ¬ì…í•œ ì´ì´í…œ ì •ë³´ ê°€ì ¸ì˜¤ê¸°
 	HRESULT ReqItemBankInfo(bool bFirstJoin, bool bForceRefresh=false);
 
 	HRESULT ReqRankingsInfo ();
 
-    //! NPC Àç¸ÅÀÔ ui¿¡¼­ ¼Ò¸ğÇ° ¾ÆÀÌÅÛ Ã¼Å©.
+    //! NPC ì¬ë§¤ì… uiì—ì„œ ì†Œëª¨í’ˆ ì•„ì´í…œ ì²´í¬.
     HRESULT ReqCheckRebuySupplies( bool bCheck );
 
-	//! »óÀÎ Npc¿¡¼­ ±³È¯ ¹°°Ç ±¸¸Å
+	//! ìƒì¸ Npcì—ì„œ êµí™˜ ë¬¼ê±´ êµ¬ë§¤
 	HRESULT ReqExChangeNpcTo( const GLMSG::SNETPC_REQ_EXCHANGE_BUY_FROM_NPC* pData );
 
 public: 
@@ -1297,25 +1298,25 @@ public:
 
 
 
-	//! ÇÊµå ¾ÆÀÌÅÛ(µ·) ÁÖÀ»¶§.
+	//! í•„ë“œ ì•„ì´í…œ(ëˆ) ì£¼ì„ë•Œ.
 	HRESULT ReqFieldTo( const STARGETID &sTargetID, bool bPet = false );
 
-	//! ÀÎº¥Åä¸® ¾ÆÀÌÅÛ µé¶§, ³õÀ»¶§, ±³È¯ÇÒ¶§, ÇÕÄ¥¶§.
+	//! ì¸ë²¤í† ë¦¬ ì•„ì´í…œ ë“¤ë•Œ, ë†“ì„ë•Œ, êµí™˜í• ë•Œ, í•©ì¹ ë•Œ.
 	HRESULT ReqInvenTo(WORD wPosX, WORD wPosY);
-	//! º£Æ®³² ÀÎº¥Åä¸® ¾ÆÀÌÅÛ µé¶§, ³õÀ»¶§, ±³È¯ÇÒ¶§, ÇÕÄ¥¶§.
+	//! ë² íŠ¸ë‚¨ ì¸ë²¤í† ë¦¬ ì•„ì´í…œ ë“¤ë•Œ, ë†“ì„ë•Œ, êµí™˜í• ë•Œ, í•©ì¹ ë•Œ.
 	HRESULT ReqVNInvenTo(WORD wPosX, WORD wPosY);
-	//! º£Æ®³² ÀÎº¥Åä¸®ÀÇ ¾ÆÀÌÅÛ ÀüÃ¼ »èÁ¦
+	//! ë² íŠ¸ë‚¨ ì¸ë²¤í† ë¦¬ì˜ ì•„ì´í…œ ì „ì²´ ì‚­ì œ
 	HRESULT ReqVNInveReset();
-	//! º£Æ®³² ÀÎº¥Åä¸®¿¡¼­ ¿À¸¥ÂÊ ¹öÆ°À¸·Î ¾ÆÀÌÅÛÀ» ¿Å±æ °æ¿ì
+	//! ë² íŠ¸ë‚¨ ì¸ë²¤í† ë¦¬ì—ì„œ ì˜¤ë¥¸ìª½ ë²„íŠ¼ìœ¼ë¡œ ì•„ì´í…œì„ ì˜®ê¸¸ ê²½ìš°
 	HRESULT ReqVietemInvenTo(WORD wPosX, WORD wPosY);
 
-	//! ÀÎº¥Åä¸® °ãÄ§ ¾ÆÀÌÅÛ ºĞ¸®.
+	//! ì¸ë²¤í† ë¦¬ ê²¹ì¹¨ ì•„ì´í…œ ë¶„ë¦¬.
 	HRESULT ReqInvenSplit( WORD wPosX, WORD wPosY, WORD wSplitNum );
 
-	//! ÀÎº¥Åä¸® ¾ÆÀÌÅÛ »ç¿ëÇÒ¶§( ¸¶½Ã±â, ½ºÅ³¹è¿ì±â µî ).
+	//! ì¸ë²¤í† ë¦¬ ì•„ì´í…œ ì‚¬ìš©í• ë•Œ( ë§ˆì‹œê¸°, ìŠ¤í‚¬ë°°ìš°ê¸° ë“± ).
 	ESlotHold ReqInvenDrug(WORD wPosX, WORD wPosY);
 
-    //! ÀÎº¥Åä¸® ¾ÆÀÌÅÛ Á¾·ù È®ÀÎ
+    //! ì¸ë²¤í† ë¦¬ ì•„ì´í…œ ì¢…ë¥˜ í™•ì¸
     EMITEM_TYPE GetInvenItemType( WORD wPosX, WORD wPosY );
 
     bool ReqInvenDrugDrug( EMITEM_DRUG DrugType );
@@ -1323,96 +1324,101 @@ public:
     void ReqInvenDrugPrivateMarket( WORD wPosX, WORD wPosY );
     void ReqInvenDrugPetCard( const SINVENITEM* pInvenItem, WORD wPosX, WORD wPosY );
     void ReqInvenDrugLunchBox( WORD wPosX, WORD wPosY );
+    void ReqUseFishingRod( WORD wPosX, WORD wPosY );
+    void ReqFishingStop();
+    void ReqFishingReel();
+    void FrameMoveFishing( float fElapsedTime );
+    gsfeature::SFishingVisualState m_sFishing;
     ESlotHold ReqInvenDrugHoldItem( const SITEM* pHold, const SITEM* pItem, WORD wPosX, WORD wPosY );
     void ReqInvenDrugHoldPetRevive( const SITEM* pItem, WORD wPosX, WORD wPosY );
-    //! ÀÎº¥Åä¸® ¾ÆÀÌÅÛ Á¤·Ä.
+    //! ì¸ë²¤í† ë¦¬ ì•„ì´í…œ ì •ë ¬.
     HRESULT ReqInvenItemSort();
     HRESULT MsgReqInvenItemSort(NET_MSG_GENERIC* nmg);
 	HRESULT MsgReqInvenItemSortStart(NET_MSG_GENERIC* nmg);
 	HRESULT MsgReqInvenItemSortData(NET_MSG_GENERIC* nmg);
 	HRESULT MsgReqInvenItemSortEnd(NET_MSG_GENERIC* nmg);
 
-	// ¾ÆÀÌÅÛ ³»±¸µµ/ºÎ½ºÆ® , ¼ö¸®;
+	// ì•„ì´í…œ ë‚´êµ¬ë„/ë¶€ìŠ¤íŠ¸ , ìˆ˜ë¦¬;
 	virtual void DurabilityDropHit( unsigned int nDamage, BOOL bPvp/* = FALSE  */);
 	virtual void DurabilityDropUseSkill();
 	virtual void DurabilityDropDeath( BOOL bPvp = FALSE );
 	virtual void ItemRepairing( EMSLOT _slot );
 	virtual void Durabilitiy_INIT_DATA( EMSLOT slot ); 
 	
-	// UI Àç·Îµå½Ã Á¦´ë·Î º¸ÀÌ°ÔÇÏ±âÀ§ÇÔ;
+	// UI ì¬ë¡œë“œì‹œ ì œëŒ€ë¡œ ë³´ì´ê²Œí•˜ê¸°ìœ„í•¨;
 	//LuaTable GetWeaponBoostInitData(void);
 	void SfSetWeaponBoostInfo(void);
 private:
 	bool GetWeaponDurabilityValue(float& fDurability, float& fMaxDurability);
 
 public:
-	//! ¿¢¼Ç Äü½½·Ô¿¡ ÀÖ´Â °ÍÀ» ¾²±â.( ¾àÇ°ÀÏ °æ¿ì ¸¶½Ã±â ).
+	//! ì—‘ì…˜ í€µìŠ¬ë¡¯ì— ìˆëŠ” ê²ƒì„ ì“°ê¸°.( ì•½í’ˆì¼ ê²½ìš° ë§ˆì‹œê¸° ).
 	void ReqActionQ(WORD wSLOT);
 
     void ReqActionQ_SlotDrug( SNATIVEID NativeId );
-	//! ½ºÅ³ ·¾¾÷ ¿äÃ».
+	//! ìŠ¤í‚¬ ë ™ì—… ìš”ì²­.
 	HRESULT ReqSkillUp(const SNATIVEID& skill_id);
     HRESULT ReqRnSkillUp( std::vector<SNATIVEID>& vecSkillID );
 
-	//! »ç¿ëÇÒ ½ºÅ³ ¼³Á¤.
+	//! ì‚¬ìš©í•  ìŠ¤í‚¬ ì„¤ì •.
 	HRESULT ReqSkillRunSet( const WORD wSLOT );
 	HRESULT ReqSkillRunReSet();
 
-	//! ¾ÆÀÌÅÛ ½½·Ô¿¡ µî·Ï/Á¦°Å.
+	//! ì•„ì´í…œ ìŠ¬ë¡¯ì— ë“±ë¡/ì œê±°.
 	HRESULT ReqItemQuickSet( const WORD wSLOT );
 	HRESULT ReqItemQuickReSet( const WORD wSLOT );
 
-	//! ½ºÅ³ ½½·Ô¿¡ µî·Ï/Á¦°Å.
+	//! ìŠ¤í‚¬ ìŠ¬ë¡¯ì— ë“±ë¡/ì œê±°.
 	HRESULT ReqSkillQuickSet( const SNATIVEID& skill_id, const WORD wSLOT );
 	HRESULT ReqSkillQuickReSet( const WORD wSLOT );
 
-	//! Âø¿ë ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛ »ç¿ëÇÒ¶§. by luxes.
+	//! ì°©ìš© ì¸ë²¤í† ë¦¬ì— ì•„ì´í…œ ì‚¬ìš©í• ë•Œ. by luxes.
 	HRESULT ReqSlotConsume( EMSLOT emSlot );
 
-	//! ¾ÆÀÌÅÛÀ» Âø¿ëÇÏ°Å³ª µé¾î¿Ã¸².
+	//! ì•„ì´í…œì„ ì°©ìš©í•˜ê±°ë‚˜ ë“¤ì–´ì˜¬ë¦¼.
 	HRESULT ReqSlotTo( EMSLOT emSlot );
 
-	//! ±Ø°­ºÎ ¹«±â¸¦ ¸ŞÀÎ°ú ¼­ºê ±³Ã¼.
+	//! ê·¹ê°•ë¶€ ë¬´ê¸°ë¥¼ ë©”ì¸ê³¼ ì„œë¸Œ êµì²´.
 	HRESULT ReqSlotChange();
 
-	//! ¾ÆÀÌÅÛÀ» ±¸ÀÔÇÏ°Å³ª/ÆÈ¾Æ¹ö¸².
-	//! ¾ÆÀÌÅÛ ¹Ù´Ú¿¡ ¹ö¸².
+	//! ì•„ì´í…œì„ êµ¬ì…í•˜ê±°ë‚˜/íŒ”ì•„ë²„ë¦¼.
+	//! ì•„ì´í…œ ë°”ë‹¥ì— ë²„ë¦¼.
 	HRESULT ReqHoldToField( const D3DXVECTOR3 &vPos );
 	void ReqHoldToFieldForWidget( const char* szSlotID, int nHoldItemPlace, 
 		WORD wSlotPosX, WORD wSlotPosY, float fPosX, float fPosY, float fPosZ );
 
-	//! ¾ÆÀÌÅÛ ¹Ù´Ú¿¡ ¹ö¸± ¼ö ÀÖ´ÂÁö Ã¼Å©. by luxes.
+	//! ì•„ì´í…œ ë°”ë‹¥ì— ë²„ë¦´ ìˆ˜ ìˆëŠ”ì§€ ì²´í¬. by luxes.
 	HRESULT CheckHoldToField( const D3DXVECTOR3 &vPos );
 
-	//! ÆøÁ×À» ¹Ù´Ú¿¡ »ç¿ë.
+	//! í­ì£½ì„ ë°”ë‹¥ì— ì‚¬ìš©.
 	HRESULT ReqHoldToFieldFireCracker( const D3DXVECTOR3 &vPos );
 
-	//! µ· ¹Ù´Ú¿¡ ¹ö¸².
+	//! ëˆ ë°”ë‹¥ì— ë²„ë¦¼.
 	HRESULT ReqMoneyToField( LONGLONG lnMoney );
 
-	//! ºÎÈ° À§Ä¡ ÁöÁ¤ ¿äÃ».
+	//! ë¶€í™œ ìœ„ì¹˜ ì§€ì • ìš”ì²­.
 	HRESULT ReqReGenGate( DWORD dwNpcGlobID );
 
-	//! ¼­¹ö¿¡ °æÇèÄ¡ º¹±¸¸¦ ¿äÃ»ÇÑ´Ù.(NPC)
+	//! ì„œë²„ì— ê²½í—˜ì¹˜ ë³µêµ¬ë¥¼ ìš”ì²­í•œë‹¤.(NPC)
 	HRESULT ReqRecoveryExpNpc( DWORD dwNpcGlobID );
 	
-	//! º¹±¸ÇÒ °æÇèÄ¡¸¦ ¹¯´Â´Ù.
+	//! ë³µêµ¬í•  ê²½í—˜ì¹˜ë¥¼ ë¬»ëŠ”ë‹¤.
 	HRESULT ReqGetReExpNpc( DWORD dwNpcGlobID );	
 
-	//! Ä¡·á ¿äÃ».
+	//! ì¹˜ë£Œ ìš”ì²­.
 	HRESULT ReqCure( DWORD dwNpcGlobID, DWORD dwTalkID );
 	HRESULT MsgCureFB(NET_MSG_GENERIC* nmg);
 
-	//! ÄÉ¸¯ÅÍ Á¤º¸ ¸®¼Â.( stats, skill )
+	//! ì¼€ë¦­í„° ì •ë³´ ë¦¬ì…‹.( stats, skill )
 	HRESULT ReqCharReset( DWORD dwNpcGlobID );
 
-	//! NPC¿Í itemÀ» ±³È¯ A:npc¿¡°Ô ÁÖ´Â°Í, b:npc¿¡°Ô¼­ ¹Ş´Â°Í.
+	//! NPCì™€ itemì„ êµí™˜ A:npcì—ê²Œ ì£¼ëŠ”ê²ƒ, b:npcì—ê²Œì„œ ë°›ëŠ”ê²ƒ.
 	HRESULT ReqItemTrade(DWORD dwNpcGlobID, DWORD dwTalkID, std::tr1::shared_ptr<SNpcTalk> spNpcTalk);
 
-	//! ¼ÒÈ¯¼ö °í¿ë ¿äÃ»;
+	//! ì†Œí™˜ìˆ˜ ê³ ìš© ìš”ì²­;
 	HRESULT ReqHireSummon ( DWORD dwNpcGlobID, DWORD dwTalkID, std::tr1::shared_ptr<SNpcTalk> spNpcTalk );
 
-	//! Ä£±¸¿¡°Ô °¡±â.
+	//! ì¹œêµ¬ì—ê²Œ ê°€ê¸°.
 	HRESULT	Req2Friend( const char *szNAME );
 
 	HRESULT ReqNpcTalkBasic( DWORD dwNpcGlobID, DWORD nAction, DWORD dwTalkID );
@@ -1420,66 +1426,66 @@ public:
 
 public:
 
-	//! »õ·Î¿î Äù½ºÆ® ½ÃÀÛ.
+	//! ìƒˆë¡œìš´ í€˜ìŠ¤íŠ¸ ì‹œì‘.
 	HRESULT ReqQuestStart( DWORD dwNpcGlobID, DWORD dwTalkID, DWORD dwQUESTID );
 
-	//! Äù½ºÆ® ÁøÇà.( npc¿Í ´ëÈ­ )
+	//! í€˜ìŠ¤íŠ¸ ì§„í–‰.( npcì™€ ëŒ€í™” )
 	HRESULT ReqQuestStepNpcTalk( DWORD dwNpcGlobID, DWORD dwTalkID, DWORD dwQUESTID, DWORD dwQUESTSTEP );
 
-	//! Äù½ºÆ® Æ÷±â.
+	//! í€˜ìŠ¤íŠ¸ í¬ê¸°.
 	HRESULT ReqQuestGiveUp( DWORD dwQUESTID );
 
-	//! Äù½ºÆ® ÀĞ¾îº¸±â ¿äÃ»( ÀĞ¾úÀ½À» ÀÀ´ä. )
+	//! í€˜ìŠ¤íŠ¸ ì½ì–´ë³´ê¸° ìš”ì²­( ì½ì—ˆìŒì„ ì‘ë‹µ. )
 	HRESULT ReqQuestREADINGReset( DWORD dwQUESTID );
 
-	//! Äù½ºÆ® ¿Ï·á¿äÃ».
+	//! í€˜ìŠ¤íŠ¸ ì™„ë£Œìš”ì²­.
 	HRESULT ReqQuestComplete( DWORD dwQUESTID );
 
-	//! ¹ö½º ½ÂÂ÷ ¿äÃ».
+	//! ë²„ìŠ¤ ìŠ¹ì°¨ ìš”ì²­.
 	HRESULT ReqBusStation( DWORD dwNpcGlobID, DWORD dwSTATION, EMCROW eCrow = CROW_NPC );
 
-	//! ÅÃ½Ã ½ÂÂ÷ ¿äÃ».
+	//! íƒì‹œ ìŠ¹ì°¨ ìš”ì²­.
 	HRESULT ReqTaxiStation( WORD wPosX, WORD wPosY, int nSelectMap, int nSelectStop );
 	
-	//! È®¼º±â »ç¿ë ¿äÃ».
+	//! í™•ì„±ê¸° ì‚¬ìš© ìš”ì²­.
 	HRESULT ReqLoudSpeaker( const char* szChat, const VEC_LINK_DATA_BASIC& vecLinkDataBasic );
 
 public:
-	//! °³ÀÎ»óÁ¡ÀÇ Å¸ÀÌÆ² ¼³Á¤.
+	//! ê°œì¸ìƒì ì˜ íƒ€ì´í‹€ ì„¤ì •.
 	HRESULT ReqPMarketTitle( const char* szTitle );
 
-	//! °³ÀÎ»óÁ¡¿¡ ¾ÆÀÌÅÛÀ» µî·Ï.
+	//! ê°œì¸ìƒì ì— ì•„ì´í…œì„ ë“±ë¡.
 	HRESULT ReqPMarketRegItem( WORD wPosX, WORD wPosY, LONGLONG llMoney, DWORD dwNum );
 
-	//! °³ÀÎ»óÁ¡¿¡ µî·ÏµÈ ¾ÆÀÌÅÛÀ» Á¦°Å.
+	//! ê°œì¸ìƒì ì— ë“±ë¡ëœ ì•„ì´í…œì„ ì œê±°.
 	HRESULT ReqPMarketDisItem(WORD wPosX, WORD wPosY);
 
-	//! °³ÀÎ»óÁ¡ ¿­±â.
+	//! ê°œì¸ìƒì  ì—´ê¸°.
 	HRESULT ReqPMarketOpen( BOOL bOnlyUI );
 
-	//! °³ÀÎ»óÁ¡ ´İ±â.
+	//! ê°œì¸ìƒì  ë‹«ê¸°.
 	HRESULT ReqPMarketClose();
 
-	//! ´Ù¸¥ »ç¶÷ÀÇ °³ÀÎ»óÁ¡ÀÇ Á¤º¸ ¼ö½Å.
+	//! ë‹¤ë¥¸ ì‚¬ëŒì˜ ê°œì¸ìƒì ì˜ ì •ë³´ ìˆ˜ì‹ .
 	HRESULT ReqPMarketInfo( DWORD dwGaeaID );
 	HRESULT ReqPMarketInfoRelease( DWORD dwGaeaID );
 
-	//! ´Ù¸¥ »ç¶÷ÀÇ °³ÀÎ »óÁ¡¿¡¼­ ¹°Ç°À» ±¸ÀÔ.
+	//! ë‹¤ë¥¸ ì‚¬ëŒì˜ ê°œì¸ ìƒì ì—ì„œ ë¬¼í’ˆì„ êµ¬ì….
 	HRESULT ReqPMarketBuy( DWORD dwGaeaID, WORD wPosX, WORD wPosY, DWORD dwNum );
 
 public:    
-	//! Å¬·´ »ı¼º.
+	//! í´ëŸ½ ìƒì„±.
 	HRESULT ReqClubNew( DWORD dwNpcGlobID, const char* szClubName );
 	void ReqClubNewForWidget( const char* szClubName );
 	
-	//! ¼±µµÁö¿ª ¼ö¼ö·á ¼³Á¤.
+	//! ì„ ë„ì§€ì—­ ìˆ˜ìˆ˜ë£Œ ì„¤ì •.
 	HRESULT ReqGuidCommission( DWORD dwNpcGlobID, float fRATE );
 	void ReqGuidCommissionForWidgt( float fRate );
 
-	//! Ãâ¼® ¸®½ºÆ® ¿äÃ»
+	//! ì¶œì„ ë¦¬ìŠ¤íŠ¸ ìš”ì²­
 	HRESULT	ReqAttendList( bool bDay = false );
 
-	//! Ãâ¼® ¿äÃ»
+	//! ì¶œì„ ìš”ì²­
 	HRESULT	ReqAttendance();
 
 	HRESULT ReqGathering( const STARGETID& sTargetID );
@@ -1488,27 +1494,27 @@ public:
 	HRESULT ReqCharacterLock ( EMCHARLOCK emReq, const TCHAR * szPassword, const TCHAR * szPIN );
 
 public:
-	//! Ä³¸¯ÅÍÀÇ ÀüÈ­¹øÈ£ ÀúÀå / ¾÷µ¥ÀÌÆ®
+	//! ìºë¦­í„°ì˜ ì „í™”ë²ˆí˜¸ ì €ì¥ / ì—…ë°ì´íŠ¸
 	HRESULT ReqSetPhoneNumber( const TCHAR * szPhoneNumber );
 	HRESULT ReqSendSMS( int nCharID, const TCHAR * szPhoneNumber, const TCHAR * szSmsMsg );
 
 public:
-	//! ÆÄÆ¼¿ø¿¡°Ô Qbox ¿É¼Ç »óÅÂ¸¦ º¸³½´Ù.
+	//! íŒŒí‹°ì›ì—ê²Œ Qbox ì˜µì…˜ ìƒíƒœë¥¼ ë³´ë‚¸ë‹¤.
 	bool    ReqQBoxEnableState( bool bQboxEnable );
 
 public :
-	//! ÄÚ½ºÆ¬ ´É·ÂÄ¡ ºÎ¿© °ü·Ã ÆĞÅ¶ 
+	//! ì½”ìŠ¤íŠ¬ ëŠ¥ë ¥ì¹˜ ë¶€ì—¬ ê´€ë ¨ íŒ¨í‚· 
 	void	ReqCostumeStatCToS();
 	void    ReqCostumeStat( WORD wPosX, WORD wPosY );
 	void    ReqCostumeStatRelease( WORD wPosX, WORD wPosY );
 	void	ReqCostumeStatReleaseOK( WORD wPosX, WORD wPosY, WORD wHoldPosX, WORD wHoldPosY );
 
-	// Å¬·´ ÀÌ¸§ º¯°æ
+	// í´ëŸ½ ì´ë¦„ ë³€ê²½
 	HRESULT InvenClubRename( WORD wPosX, WORD wPosY );
 	HRESULT ReqInvenClubRename( const char* szClubName );
 
 public:
-	// Ä³¸¯ÅÍ ½½·Ô °ü·Ã;
+	// ìºë¦­í„° ìŠ¬ë¡¯ ê´€ë ¨;
 	void	ReqLockCharSlot ( const WORD _wCharSlotNum );
 	void	ReqUnlockCharSlot ( const WORD _wCharSlotNum );
 	void	ReqChangeCharSlot ( const WORD _wCharSlotNum );
@@ -1517,211 +1523,211 @@ public:
 	// add stats cmd
 	void ReqStatsUpCmd( EMSTATS emStats, DWORD value );
 private :
-	int m_nTitleSelectIndex;					// ¼±ÅÃÇÑ Å¸ÀÌÆ² ÀÎµ¦½º
+	int m_nTitleSelectIndex;					// ì„ íƒí•œ íƒ€ì´í‹€ ì¸ë±ìŠ¤
 
 	enum { SKILL_TAB_COUNT = 4 };
-	VEC_GLSKILL m_vecSkill[ SKILL_TAB_COUNT ];	// ½ºÅ³ ¸®½ºÆ®
+	VEC_GLSKILL m_vecSkill[ SKILL_TAB_COUNT ];	// ìŠ¤í‚¬ ë¦¬ìŠ¤íŠ¸
 
 public :
-	// ½ºÅ³ ¸®½ºÆ® »ı¼º
+	// ìŠ¤í‚¬ ë¦¬ìŠ¤íŠ¸ ìƒì„±
 	void GenerateSkillList();
 
 public :
-	// Å¸ÀÌÆ² Á¤º¸
+	// íƒ€ì´í‹€ ì •ë³´
 	//LuaTable GetTitle();
-	// ¼±ÅÃÇÑ Å¸ÀÌÆ² ÀÎµ¦½º
+	// ì„ íƒí•œ íƒ€ì´í‹€ ì¸ë±ìŠ¤
 	int GetTitleSelectIndex() { return m_nTitleSelectIndex; }
-	// ¹°¸® °¡»êÄ¡
+	// ë¬¼ë¦¬ ê°€ì‚°ì¹˜
 	int GetSumPowerAttribute( int nType );
-	// ÀúÇ×·Â
+	// ì €í•­ë ¥
 	short GetResistFire() { return m_sSUMRESIST_SKILL.nFire; }
 	short GetResistIce() { return m_sSUMRESIST_SKILL.nIce; }
 	short GetResistElectric() { return m_sSUMRESIST_SKILL.nElectric; }
 	short GetResistPoison() { return m_sSUMRESIST_SKILL.nPoison; }
 	short GetResistSpirit() { return m_sSUMRESIST_SKILL.nSpirit; }
-	// ´É·ÂÄ¡ »ó½Â °ª
+	// ëŠ¥ë ¥ì¹˜ ìƒìŠ¹ ê°’
 	//LuaTable GetChangeUpAbillity( WORD wPow, WORD wDex, WORD wSpi, WORD wStr, WORD wSta );
-	// ½ºÅÈ Æ÷ÀÎÆ® »ç¿ë
+	// ìŠ¤íƒ¯ í¬ì¸íŠ¸ ì‚¬ìš©
 	void ApplyStatPoint( WORD wPow, WORD wDex, WORD wSpi, WORD wStr, WORD wSta );
-	// Âø¿ëÁßÀÎ ¾ÆÀÌÅÛ
+	// ì°©ìš©ì¤‘ì¸ ì•„ì´í…œ
 	//LuaTable GetPutOnItem( EMSLOT emSlot );
 	//LuaTable GetPutOnItems();
-	// Âø¿ëÁßÀÎ ¾ÆÀÌÅÛ °³¼ö
+	// ì°©ìš©ì¤‘ì¸ ì•„ì´í…œ ê°œìˆ˜
 	WORD GetPutOnItemCount( EMSLOT emSlot );
 
 	//const SITEMCUSTOM* GetPutOnItemCustom( SNATIVEID nativId );
-	// Âø¿ëÁßÀÎ ¾ÆÀÌÅÛ Å¸ÀÔ
+	// ì°©ìš©ì¤‘ì¸ ì•„ì´í…œ íƒ€ì…
 	int GetPutOnItemType( EMSLOT emSlot );
-	// Âø¿ëÁßÀÎ ¹«±â ¼Ó¼º;
+	// ì°©ìš©ì¤‘ì¸ ë¬´ê¸° ì†ì„±;
 	int GetWeaponType(void);
 
-	// »èÁ¦ °¡´ÉÇÑ ¾ÆÀÌÅÛÀÎÁö Ã¼Å©
+	// ì‚­ì œ ê°€ëŠ¥í•œ ì•„ì´í…œì¸ì§€ ì²´í¬
 	int CheckTrashItem();
-	// ÀÎº¥Åä¸® ¾ÆÀÌÅÛ »ç¿ë
+	// ì¸ë²¤í† ë¦¬ ì•„ì´í…œ ì‚¬ìš©
 	ESlotHold UseInvenItem( WORD wPosX, WORD wPosY );
-	// ÀºÇà ¾ÆÀÌÅÛ Á¤º¸ ¿äÃ» ½Ãµµ
+	// ì€í–‰ ì•„ì´í…œ ì •ë³´ ìš”ì²­ ì‹œë„
 	bool TryRequestBankItemInfo();
-	// ÃÖ±Ù »ç¿ë ½ºÅ³ ID
+	// ìµœê·¼ ì‚¬ìš© ìŠ¤í‚¬ ID
 	DWORD GetSkillRunSlotID() { return m_sRunSkill.dwID; }
-	// Äü½½·Ô µî·ÏµÈ ½ºÅ³
+	// í€µìŠ¬ë¡¯ ë“±ë¡ëœ ìŠ¤í‚¬
 	DWORD GetSkillQuick( WORD wIndex );
-	// Äü½½·Ô µî·ÏµÈ ¾ÆÀÌÅÛ
+	// í€µìŠ¬ë¡¯ ë“±ë¡ëœ ì•„ì´í…œ
 	DWORD GetItemQuick( WORD wIndex );
 
-	// Ã¤ÆÃ ¸Ş½ÃÁö
+	// ì±„íŒ… ë©”ì‹œì§€
 	//void SendChatMsg( DWORD dwType, const char* szName, const char* szMsg, LuaTable tbLinkData );
 
-	// ½ºÅ³ ÀÎµ¦½º ¹üÀ§
+	// ìŠ¤í‚¬ ì¸ë±ìŠ¤ ë²”ìœ„
 	void GetSkillIndexRange( int& nBegin, int& nEnd );
-	// ½ºÅ³ ¸®½ºÆ®
+	// ìŠ¤í‚¬ ë¦¬ìŠ¤íŠ¸
 	//LuaTable GetSkillList( int nPage );
-	// ¼Ò¸ğÇÑ ½ºÅ³ Æ÷ÀÎÆ®
+	// ì†Œëª¨í•œ ìŠ¤í‚¬ í¬ì¸íŠ¸
 	//DWORD GetUsingSkillPoint( LuaTable tbSkillList );
-	// ½ºÅ³ ÅõÀÚ
+	// ìŠ¤í‚¬ íˆ¬ì
 	//LuaTable GetSkillInvest( DWORD dwID, WORD wLevel );
-	//  ¹è¿ï ¼ö ÀÖ´Â ÃÖ´ë ½ºÅ³ ·¹º§
+	//  ë°°ìš¸ ìˆ˜ ìˆëŠ” ìµœëŒ€ ìŠ¤í‚¬ ë ˆë²¨
 	//LuaTable GetLearnSkillMaxLevel(DWORD dwID, DWORD dwLevel);
 
 	//LuaTable GetLearnSkillMinLevel(DWORD dwID, DWORD dwLevel);
 
-	// ÇÊ¿ä ½ºÅ³ Æ÷ÀÎÆ®
+	// í•„ìš” ìŠ¤í‚¬ í¬ì¸íŠ¸
 	DWORD GetNeedSkillPoint( DWORD dwID, WORD wLevel );
-	// ½ºÅ³ ·¹º§ ¿Ã¸®±â
+	// ìŠ¤í‚¬ ë ˆë²¨ ì˜¬ë¦¬ê¸°
 	//void SkillLevelUp( LuaTable tbSkillUpData );
-	// ½ºÅ³ ¹è¿ò ¹İÈ¯ ±İ¾×
+	// ìŠ¤í‚¬ ë°°ì›€ ë°˜í™˜ ê¸ˆì•¡
 	std::string GetLearnedSkillCost();
-	// ºó ½ºÅ³ Äü½½·Ô ÀÎµ¦½º °Ë»ö
+	// ë¹ˆ ìŠ¤í‚¬ í€µìŠ¬ë¡¯ ì¸ë±ìŠ¤ ê²€ìƒ‰
 	WORD GetEmptySkillQuick();
-	// º¸À¯ÁßÀÎ Å»°Í ID µé
+	// ë³´ìœ ì¤‘ì¸ íƒˆê²ƒ ID ë“¤
 	//LuaTable GetHaveVehicleAll();
-	// ¸Ê ID
+	// ë§µ ID
 	DWORD GetCurrentMapID();
-	// Ä³¸¯ÅÍ À§Ä¡
+	// ìºë¦­í„° ìœ„ì¹˜
 	//LuaTable GetPositionForLua();
-	// Ä³¸¯ÅÍ ¸Ê À§Ä¡
+	// ìºë¦­í„° ë§µ ìœ„ì¹˜
 //	LuaTable GetMapPosition();
-	// ¹Ì´Ï¸Ê À§Ä¡ ¿ÀÇÁ¼Â
+	// ë¯¸ë‹ˆë§µ ìœ„ì¹˜ ì˜¤í”„ì…‹
 	//LuaTable GetMapPositionOffset();
-	// ÇØ´ç ¹Ì´Ï¸Ê À§Ä¡·Î ÀÌµ¿
+	// í•´ë‹¹ ë¯¸ë‹ˆë§µ ìœ„ì¹˜ë¡œ ì´ë™
 	bool MoveToMap( DWORD dwMapID, int nPosX, int nPosY, bool bVehicle, bool bGMMove );
 
 	void ReqBikePutOnWith();
-	// Å»°Í ÄÃ·¯ ¼³Á¤
+	// íƒˆê²ƒ ì»¬ëŸ¬ ì„¤ì •
 //	void SetVehicleColor( LuaTable tbColorList );
-	// Å»°Í ÄÃ·¯
+	// íƒˆê²ƒ ì»¬ëŸ¬
 //	LuaTable GetVehicleColor();
-	// Å»°Í ÄÃ·¯ ¼³Á¤ È®ÀÎ
+	// íƒˆê²ƒ ì»¬ëŸ¬ ì„¤ì • í™•ì¸
 //	void CommitVehicleColor( LuaTable tbColorList );
 
-	// ÄÚ½ºÆ¬ ÄÃ·¯ ¼³Á¤
+	// ì½”ìŠ¤íŠ¬ ì»¬ëŸ¬ ì„¤ì •
 //	void SetCostumeColor( LuaTable tbColor );
-	// ÄÚ½ºÆ¬ ÄÃ·¯
+	// ì½”ìŠ¤íŠ¬ ì»¬ëŸ¬
 	//LuaTable GetCostumeColor();
-	// ÄÚ½ºÆ¬ ÄÃ·¯ ¼³Á¤ È®ÀÎ
+	// ì½”ìŠ¤íŠ¬ ì»¬ëŸ¬ ì„¤ì • í™•ì¸
 //	void CommitCostumeColor( LuaTable tbColor );
 
-	// Ä³¸¯ÅÍ ½ÃÀÛ À§Ä¡ ¸ÊID
+	// ìºë¦­í„° ì‹œì‘ ìœ„ì¹˜ ë§µID
 	DWORD GetStartMapID();
-	// ºÎÈ° Å¸ÀÔ °áÁ¤À» À§ÇØ Á¶°Ç È®ÀÎ
+	// ë¶€í™œ íƒ€ì… ê²°ì •ì„ ìœ„í•´ ì¡°ê±´ í™•ì¸
 //	LuaTable GetResurrectionCondition();
-	// °æÇèÄ¡ È¸º¹ ºÎÈ°½Ã ¼Ò¸ğµÇ´Â °æÇèÄ¡, µ·
+	// ê²½í—˜ì¹˜ íšŒë³µ ë¶€í™œì‹œ ì†Œëª¨ë˜ëŠ” ê²½í—˜ì¹˜, ëˆ
 //	LuaTable GetRsurrectionExpRecovery();
-	// Ã¼Å© Æ÷ÀÎÆ® ºÎÈ° ¿äÃ»
+	// ì²´í¬ í¬ì¸íŠ¸ ë¶€í™œ ìš”ì²­
 	void ResurrectCheckPoint();
-	// °æÇèÄ¡ È¸º¹ ºÎÈ° ¿äÃ»
+	// ê²½í—˜ì¹˜ íšŒë³µ ë¶€í™œ ìš”ì²­
 	void ResurrectExp();
-	// ±ÍÈ¥ÁÖ ºÎÈ° ¿äÃ»
+	// ê·€í˜¼ì£¼ ë¶€í™œ ìš”ì²­
 	void ResurrectCurPos();
-	// ½ºÅ³ ºÎÈ° ¿äÃ»
+	// ìŠ¤í‚¬ ë¶€í™œ ìš”ì²­
 	void ResurrectSkill();
-//Äù½ºÆ® Å×ÀÌºí °ªÀ» ¹İÈ¯ÇÒ ÇÔ¼ö ±¸Á¶¿¡ ÇÊ¿äÇÑ °ÍµéÀÌ »óÀ§´Ü´Â ¸ğµÎ ¾ø¾î¼­ ¿©±â¿¡ À§Ä¡ÇØµÒ(»ó¼ÓÀÌ³ª Äù½ºÆ® º¯°æ½Ã º¯°æÇÊ¿ä, Quest)
-//	LuaTable GetQuestListProc(); //¿µ¿ª ¹× ¿µ¿ª¾ÈÀÇ Äù½ºÆ® Á¦¸ñ Å×ÀÌºí ¹İÈ¯(ÁøÇàÁß)
-//	LuaTable GetQuestDetailListProc(std::string _AreaName); // ÀÎÀÚ·Î ¹ŞÀ½ ÀÌ¸§¿¡ ÇØ´çÇÏ´Â ¿µ¿ª¾ÈÀÇ Á¦¸ñµé ¹İÈ¯(ÁøÇàÁß)
-//	LuaTable GetQuestListEnd(); //¿µ¿ª ¹× ¿µ¿ª¾ÈÀÇ Äù½ºÆ® Á¦¸ñ Å×ÀÌºí ¹İÈ¯(¿Ï·áÇÑ)
-//	LuaTable GetQuestDetailListEnd(std::string _AreaName); // ÀÎÀÚ·Î ¹ŞÀ½ ÀÌ¸§¿¡ ÇØ´çÇÏ´Â ¿µ¿ª¾ÈÀÇ Á¦¸ñµé ¹İÈ¯(¿Ï·áÇÑ)
-//	LuaTable GettbQuestProc( DWORD dwQuestID); // Äù½ºÆ® ³»¿ë¿¡ ÇØ´çÇÏ´Â µ¥ÀÌÅÍµéÀ» ¹İÈ¯(ÁøÇàÁß)
-//	LuaTable GettbQuestEnd( DWORD dwQuestID);	// Äù½ºÆ® ³»¿ë¿¡ ÇØ´çÇÏ´Â µ¥ÀÌÅÍµéÀ» ¹İÈ¯(¿Ï·áÇÑ)
-//	LuaTable GettbQuestProcInfo( DWORD dwQuestID);	// Äù½ºÆ® ÁøÇà»çÇ×¿¡ ÇØ´çÇÏ´Â µ¥ÀÌÅÍµéÀ» ¹İÈ¯(ÁøÇàÁß)
+//í€˜ìŠ¤íŠ¸ í…Œì´ë¸” ê°’ì„ ë°˜í™˜í•  í•¨ìˆ˜ êµ¬ì¡°ì— í•„ìš”í•œ ê²ƒë“¤ì´ ìƒìœ„ë‹¨ëŠ” ëª¨ë‘ ì—†ì–´ì„œ ì—¬ê¸°ì— ìœ„ì¹˜í•´ë‘ (ìƒì†ì´ë‚˜ í€˜ìŠ¤íŠ¸ ë³€ê²½ì‹œ ë³€ê²½í•„ìš”, Quest)
+//	LuaTable GetQuestListProc(); //ì˜ì—­ ë° ì˜ì—­ì•ˆì˜ í€˜ìŠ¤íŠ¸ ì œëª© í…Œì´ë¸” ë°˜í™˜(ì§„í–‰ì¤‘)
+//	LuaTable GetQuestDetailListProc(std::string _AreaName); // ì¸ìë¡œ ë°›ìŒ ì´ë¦„ì— í•´ë‹¹í•˜ëŠ” ì˜ì—­ì•ˆì˜ ì œëª©ë“¤ ë°˜í™˜(ì§„í–‰ì¤‘)
+//	LuaTable GetQuestListEnd(); //ì˜ì—­ ë° ì˜ì—­ì•ˆì˜ í€˜ìŠ¤íŠ¸ ì œëª© í…Œì´ë¸” ë°˜í™˜(ì™„ë£Œí•œ)
+//	LuaTable GetQuestDetailListEnd(std::string _AreaName); // ì¸ìë¡œ ë°›ìŒ ì´ë¦„ì— í•´ë‹¹í•˜ëŠ” ì˜ì—­ì•ˆì˜ ì œëª©ë“¤ ë°˜í™˜(ì™„ë£Œí•œ)
+//	LuaTable GettbQuestProc( DWORD dwQuestID); // í€˜ìŠ¤íŠ¸ ë‚´ìš©ì— í•´ë‹¹í•˜ëŠ” ë°ì´í„°ë“¤ì„ ë°˜í™˜(ì§„í–‰ì¤‘)
+//	LuaTable GettbQuestEnd( DWORD dwQuestID);	// í€˜ìŠ¤íŠ¸ ë‚´ìš©ì— í•´ë‹¹í•˜ëŠ” ë°ì´í„°ë“¤ì„ ë°˜í™˜(ì™„ë£Œí•œ)
+//	LuaTable GettbQuestProcInfo( DWORD dwQuestID);	// í€˜ìŠ¤íŠ¸ ì§„í–‰ì‚¬í•­ì— í•´ë‹¹í•˜ëŠ” ë°ì´í„°ë“¤ì„ ë°˜í™˜(ì§„í–‰ì¤‘)
 
-	bool GetQuestComplete(DWORD _dwID, bool ProcOrEnd); //Äù½ºÆ® ¿Ï·á ¿©ºÎ ¹İÈ¯
-	DWORD GetQuestStep(DWORD _dwID); //ÁøÇà ´Ü°è ¹İÈ¯
-	bool GetQuestCompleteCheck(DWORD _dwID); // ÀÎº¥Åä¸®°¡ ²ËÂù°æ¿ì ¿Ï·á¹öÆ°À¸·Î È¹µæÇÏ´Âµ¥ ±×¶§ ¿Ï·áÇŞ³ª ¾ÈÇŞ³ª ¿©ºÎ
-	bool GetQuestGiveUp(DWORD _dwID); //Äù½ºÆ® Æ÷±â°¡´É ¿©ºÎ
+	bool GetQuestComplete(DWORD _dwID, bool ProcOrEnd); //í€˜ìŠ¤íŠ¸ ì™„ë£Œ ì—¬ë¶€ ë°˜í™˜
+	DWORD GetQuestStep(DWORD _dwID); //ì§„í–‰ ë‹¨ê³„ ë°˜í™˜
+	bool GetQuestCompleteCheck(DWORD _dwID); // ì¸ë²¤í† ë¦¬ê°€ ê½‰ì°¬ê²½ìš° ì™„ë£Œë²„íŠ¼ìœ¼ë¡œ íšë“í•˜ëŠ”ë° ê·¸ë•Œ ì™„ë£Œí–‡ë‚˜ ì•ˆí–‡ë‚˜ ì—¬ë¶€
+	bool GetQuestGiveUp(DWORD _dwID); //í€˜ìŠ¤íŠ¸ í¬ê¸°ê°€ëŠ¥ ì—¬ë¶€
 	void SetQuestHelpCheck(DWORD _dwID, bool _bCheck);
 
-	// ¶ôÄ¿ ³²Àº ½Ã°£
+	// ë½ì»¤ ë‚¨ì€ ì‹œê°„
 //	LuaTable GetStorageTimeForWidget( DWORD dwChannel );
-	// ÇÁ¸®¹Ì¾ö ³²Àº ½Ã°£
+	// í”„ë¦¬ë¯¸ì—„ ë‚¨ì€ ì‹œê°„
 //	LuaTable GetPremium();
 
-	// ÀÎº¥Åä¸® ¾ÆÀÌÅÛ ÀÓ½Ã Âø¿ë ´É·ÂÄ¡
+	// ì¸ë²¤í† ë¦¬ ì•„ì´í…œ ì„ì‹œ ì°©ìš© ëŠ¥ë ¥ì¹˜
 //	LuaTable TempPutOnStatInvenItem( WORD wPosX, WORD wPosY, WORD wVirtualPow, WORD wVirtualDex, 
 //		WORD wVirtualSpi, WORD wVirtualStr, WORD wVirtualSta );
 
-	// ±¹°¡ ¼±ÅÃ ÃÊ±âÈ­ ¿äÃ»
+	// êµ­ê°€ ì„ íƒ ì´ˆê¸°í™” ìš”ì²­
 	void ReqResetCountry( WORD wPosX, WORD wPosY );
 
-	// °æÇèÄ¡ Ä¸½¶ »ç¿ë ¿äÃ»;
+	// ê²½í—˜ì¹˜ ìº¡ìŠ ì‚¬ìš© ìš”ì²­;
 	void ReqUseExpCapsuleItem ( WORD wInvenPositionX, WORD wInvenPositionY );
 
-	// °æÇèÄ¡ ¾ĞÃà »ç¿ë ¿äÃ»;
+	// ê²½í—˜ì¹˜ ì••ì¶• ì‚¬ìš© ìš”ì²­;
 	void ReqUseExpCompressorItem ( WORD wInvenPositionX, WORD wInvenPositionY );
 
-	// Ä³¸¯ÅÍ ½½·Ô È®Àå ¾ÆÀÌÅÛ »ç¿ë ¿äÃ»;
+	// ìºë¦­í„° ìŠ¬ë¡¯ í™•ì¥ ì•„ì´í…œ ì‚¬ìš© ìš”ì²­;
 	void ReqUseUnlockCharacterSlotItem ( WORD wInvenPositionX, WORD wInvenPositionY );
 
-	// ÀÎº¥Åä¸® ¾ÆÀÌÅÛ ºĞÇØ °¡´ÉÇÑÁö È®ÀÎ
+	// ì¸ë²¤í† ë¦¬ ì•„ì´í…œ ë¶„í•´ ê°€ëŠ¥í•œì§€ í™•ì¸
 	bool CheckInvenItemDecompose( WORD wPosX, WORD wPosY );
 
-	// ÀåÂøÁßÀÎ ¼Ò¸ğÇ°
+	// ì¥ì°©ì¤‘ì¸ ì†Œëª¨í’ˆ
 //	LuaTable GetEquipConsume();
 
-	// ¼ö¸® °¡´ÉÇÑ ¾ÆÀÌÅÛ
+	// ìˆ˜ë¦¬ ê°€ëŠ¥í•œ ì•„ì´í…œ
 //	LuaTable GetRepairableItem();
-	// ¾ÆÀÌÅÛ ¼ö¸® ¿äÃ»
+	// ì•„ì´í…œ ìˆ˜ë¦¬ ìš”ì²­
 //	void ReqItemRepair( LuaTable tbSlot );
-	// ¾ÆÀÌÅÛ ¼ö¸® ¿¬°áÄ«µå »ç¿ë
+	// ì•„ì´í…œ ìˆ˜ë¦¬ ì—°ê²°ì¹´ë“œ ì‚¬ìš©
 	void ReqItemRepairCardUse( WORD wPosX, WORD wPosY );
 
-	// ÀÎº¥ ¾ÆÀÌÅÛ °³¼ö
+	// ì¸ë²¤ ì•„ì´í…œ ê°œìˆ˜
 	DWORD GetInvenItemCount( WORD wMID, WORD wSID );
-	// ÀÎº¥ ¾ÆÀÌÅÛ Âø¿ë Å¸ÀÔ
+	// ì¸ë²¤ ì•„ì´í…œ ì°©ìš© íƒ€ì…
 	WORD GetInvenItemSuitType( WORD wPosX, WORD wPosY );
-	// Âø¿ë °¡´É Ã¼Å©;
+	// ì°©ìš© ê°€ëŠ¥ ì²´í¬;
 	bool WearableCheck( WORD wPosX, WORD wPosY );
 
-	// ÀÎº¥ ¾ÆÀÌÅÛ TurnNum (¼ö·®.. ?) À» °¡Á®¿À±â
+	// ì¸ë²¤ ì•„ì´í…œ TurnNum (ìˆ˜ëŸ‰.. ?) ì„ ê°€ì ¸ì˜¤ê¸°
 	DWORD GetSlotTurnNumCountItem(WORD wMID, WORD wSID);
 
-	// µµ½Ã¶ô ¹öÇÁ °¡´ÉÇÑ ¸ÊÀÎ°¡?
+	// ë„ì‹œë½ ë²„í”„ ê°€ëŠ¥í•œ ë§µì¸ê°€?
 	bool IsEnableLunchBox();
 
-	// ÄÚ½ºÆ¬ ¾ÆÀÌÅÛ »ç¿ë
+	// ì½”ìŠ¤íŠ¬ ì•„ì´í…œ ì‚¬ìš©
 	void UseDisguiseInvenItem( WORD wPosX, WORD wPosY, WORD wHoldPosX, WORD wHoldPosY );
 	bool IsDisguiseInvenItem( WORD wPosX, WORD wPosY );
 
-	// °³Á¶°¡ °¡´ÉÇÑÁö È®ÀÎÇÑ´Ù;
+	// ê°œì¡°ê°€ ê°€ëŠ¥í•œì§€ í™•ì¸í•œë‹¤;
 	const bool IsRebuildItem ( const DWORD _dwNPCGlobalID = MAXDWORD ) const;
 
 public:
-	HRESULT 				ReqRebuildOpen( SNATIVEID sNPCID, DWORD dwNPCGlobalID ); // °³Á¶Ã¢ ¿­±â	// ITEMREBUILD_MARK
-	HRESULT 				ReqRebuildMoveItem(const bool bMsg = true);	// °³Á¶Ã¢°ú ¼Õ »çÀÌÀÇ °³Á¶ ´ë»ó ¾ÆÀÌÅÛ ÀÌµ¿ ¿äÃ»;
-	HRESULT 				ReqRebuildMoveStamp(void);			// ÀÎÀåÃ¢°ú ¼Õ »çÀÌÀÇ ÀÎÀå ¾ÆÀÌÅÛ ÀÌµ¿ ¿äÃ»;
-	HRESULT 				ReqRebuildInputMoney( LONGLONG i64InputMoney );	// °³Á¶Ã¢¿¡ ÀÔ·ÂÇÑ ±İ¾× ¼­¹ö¿¡ Àü¼Û
+	HRESULT 				ReqRebuildOpen( SNATIVEID sNPCID, DWORD dwNPCGlobalID ); // ê°œì¡°ì°½ ì—´ê¸°	// ITEMREBUILD_MARK
+	HRESULT 				ReqRebuildMoveItem(const bool bMsg = true);	// ê°œì¡°ì°½ê³¼ ì† ì‚¬ì´ì˜ ê°œì¡° ëŒ€ìƒ ì•„ì´í…œ ì´ë™ ìš”ì²­;
+	HRESULT 				ReqRebuildMoveStamp(void);			// ì¸ì¥ì°½ê³¼ ì† ì‚¬ì´ì˜ ì¸ì¥ ì•„ì´í…œ ì´ë™ ìš”ì²­;
+	HRESULT 				ReqRebuildInputMoney( LONGLONG i64InputMoney );	// ê°œì¡°ì°½ì— ì…ë ¥í•œ ê¸ˆì•¡ ì„œë²„ì— ì „ì†¡
 
 	HRESULT					ReqRebuild_SelectCache(void);
 	HRESULT 				ReqChangeRebuildType( DWORD dwNPCGlobalID, bool bKeepOrigin );
-	HRESULT					ReqRebuildTry( SNATIVEID sNPCID, DWORD dwNPCGlobalID );				// °³Á¶ ½Ãµµ;
-	HRESULT 				ReqRebuildResult( SNATIVEID sNPCID, DWORD dwNPCGlobalID );			// °³Á¶ ¿äÃ»;
-	HRESULT 				ReqRebuildCancel( SNATIVEID sNPCID, DWORD dwNPCGlobalID );			// °³Á¶ Ãë¼Ò;
-	HRESULT					ReqRebuildDirectResult( SNATIVEID sNPCID, DWORD dwNPCGlobalID );	// °³Á¶ ¹Ù·Î ¿äÃ»;
-	HRESULT 				ReqRebuildClose();								// °³Á¶Ã¢ ´İ±â
+	HRESULT					ReqRebuildTry( SNATIVEID sNPCID, DWORD dwNPCGlobalID );				// ê°œì¡° ì‹œë„;
+	HRESULT 				ReqRebuildResult( SNATIVEID sNPCID, DWORD dwNPCGlobalID );			// ê°œì¡° ìš”ì²­;
+	HRESULT 				ReqRebuildCancel( SNATIVEID sNPCID, DWORD dwNPCGlobalID );			// ê°œì¡° ì·¨ì†Œ;
+	HRESULT					ReqRebuildDirectResult( SNATIVEID sNPCID, DWORD dwNPCGlobalID );	// ê°œì¡° ë°”ë¡œ ìš”ì²­;
+	HRESULT 				ReqRebuildClose();								// ê°œì¡°ì°½ ë‹«ê¸°
 
 public:
-	HRESULT 				ReqGarbageOpen();								// ÈŞÁöÅë ¿­±â
-	HRESULT 				ReqGarbageMoveItem();							// ÈŞÁöÅë¿¡ ¾ÆÀÌÅÛ ÀÌµ¿ ¿äÃ»
-	HRESULT 				ReqGarbageResult();								// ¾ÆÀÌÅÛ ÆÄ¼â ¿äÃ»
-	HRESULT 				ReqGarbageClose();								// ÈŞÁöÅë ´İ±â
+	HRESULT 				ReqGarbageOpen();								// íœ´ì§€í†µ ì—´ê¸°
+	HRESULT 				ReqGarbageMoveItem();							// íœ´ì§€í†µì— ì•„ì´í…œ ì´ë™ ìš”ì²­
+	HRESULT 				ReqGarbageResult();								// ì•„ì´í…œ íŒŒì‡„ ìš”ì²­
+	HRESULT 				ReqGarbageClose();								// íœ´ì§€í†µ ë‹«ê¸°
 
     HRESULT 				ReqChangeTitle( DWORD dwIndex, bool bSync = false );
 
@@ -1755,37 +1761,37 @@ public:
 	HRESULT 				ReqPetRevive( DWORD dwPetID );
 
 public:
-    HRESULT                 ReqResurrect(const EMRESURRECTION_TYPE _resurrectType);  // ºÎÈ° ¿äÃ»;
-	void 					ReqReBirth();						//! ºÎÈ° ¿äÃ».
-	void 					ReqLevelUp();						//! ·¾¾÷ ¿äÃ».
-	void 					ReqStatsUp( EMSTATS emStats );	//! ½ºÅİ ºĞ¹è ¿äÃ».
+    HRESULT                 ReqResurrect(const EMRESURRECTION_TYPE _resurrectType);  // ë¶€í™œ ìš”ì²­;
+	void 					ReqReBirth();						//! ë¶€í™œ ìš”ì²­.
+	void 					ReqLevelUp();						//! ë ™ì—… ìš”ì²­.
+	void 					ReqStatsUp( EMSTATS emStats );	//! ìŠ¤í…Ÿ ë¶„ë°° ìš”ì²­.
 	void					ReqStatsUp(WORD* emStatsArray); 
 public:
 	HRESULT 				SetVehicle( bool bActive );
-	HRESULT 				ReqSetVehicle( bool bActive );	// Å»°Í È°¼ºÈ­/ºñÈ°¼ºÈ­
-	HRESULT 				ReqVehicleUpdate(); // Å»°Í ÀåÂø½Ã Á¤º¸ ¿äÃ»
-	void					ReqVehicleChangeAccessory( EMSUIT emSUIT ); // Å»°Í ÀåÂø ¾ÆÀÌÅÛ ±³Ã¼
-	void					ReqVehicleRemoveSlotItem( EMSUIT emSUIT );	 // Å»°Í ÀåÂø ¾ÆÀÌÅÛ ÇØÁ¦
-	void					ReqVehicleGiveBattery(WORD wPosX, WORD wPosY);	// Å»°Í ¿¬·á Ã¤¿ì±â
-	void					ReqVehicleInvenUpdate();	// Å»°Í Á¤º¸ ¿äÃ»
+	HRESULT 				ReqSetVehicle( bool bActive );	// íƒˆê²ƒ í™œì„±í™”/ë¹„í™œì„±í™”
+	HRESULT 				ReqVehicleUpdate(); // íƒˆê²ƒ ì¥ì°©ì‹œ ì •ë³´ ìš”ì²­
+	void					ReqVehicleChangeAccessory( EMSUIT emSUIT ); // íƒˆê²ƒ ì¥ì°© ì•„ì´í…œ êµì²´
+	void					ReqVehicleRemoveSlotItem( EMSUIT emSUIT );	 // íƒˆê²ƒ ì¥ì°© ì•„ì´í…œ í•´ì œ
+	void					ReqVehicleGiveBattery(WORD wPosX, WORD wPosY);	// íƒˆê²ƒ ì—°ë£Œ ì±„ìš°ê¸°
+	void					ReqVehicleInvenUpdate();	// íƒˆê²ƒ ì •ë³´ ìš”ì²­
 
 	void					UseBikeBoost();
 
 public:
-	void					ReqItemShopOpen( bool bOpen );		// ItemShop Open/Close Åëº¸
+	void					ReqItemShopOpen( bool bOpen );		// ItemShop Open/Close í†µë³´
 
 public:
-	HRESULT 				ReqSkillHoldReset( SNATIVEID& sSkillID, WORD wSlot ); // ¹öÇÁ/µµ½Ã¶ô Á¦°Å ¿äÃ»
+	HRESULT 				ReqSkillHoldReset( SNATIVEID& sSkillID, WORD wSlot ); // ë²„í”„/ë„ì‹œë½ ì œê±° ìš”ì²­
 	void					ReqSkillHoldResetForWidget( DWORD dwID, WORD wSlot );
 
-	// ¼±ÅÃ»óÀÚ °ü·Ã ;
+	// ì„ íƒìƒì ê´€ë ¨ ;
 private:
 	INT		m_nSelFormBoxPosX;
 	INT		m_nSelFormBoxPosY;
 public:
-	//! ¼±ÅÃ»óÀÚ ¿­±â;
+	//! ì„ íƒìƒì ì—´ê¸°;
 	HRESULT SelectiveformBoxOpen(WORD wPosX, WORD wPosY);
-	//! ¼±ÅÃ»óÀÚ ¾ÆÀÌÅÛ ¼±ÅÃ;
+	//! ì„ íƒìƒì ì•„ì´í…œ ì„ íƒ;
 	HRESULT ReqSelformBoxSelect(WORD wSelItemPos);
 	void	MsgSelformBoxSelectOpenFb(NET_MSG_GENERIC* pMsg);
 
@@ -1859,9 +1865,9 @@ protected:
 	BOOL					IsExceedSkillHitFrameOfLast();
 	BOOL					SkillProc( float fElapsedTime );
 
-	// ½ºÅ³ ½ÃÀü ½Ã ½ºÅ³¿¡ ¼û°ÜÁø ¹«±â°¡ ÀÖÀ» °æ¿ì ¹«±â¸¦ ¼¼ÆÃÇÏ°í;
-	// ½ºÅ³ ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ ³¡³­ ÈÄ Áö¿î´Ù;
-	// ±Ø°­ºÎ¿ëÀ¸·Î ¾²ÀÓ;
+	// ìŠ¤í‚¬ ì‹œì „ ì‹œ ìŠ¤í‚¬ì— ìˆ¨ê²¨ì§„ ë¬´ê¸°ê°€ ìˆì„ ê²½ìš° ë¬´ê¸°ë¥¼ ì„¸íŒ…í•˜ê³ ;
+	// ìŠ¤í‚¬ ì• ë‹ˆë©”ì´ì…˜ì´ ëë‚œ í›„ ì§€ìš´ë‹¤;
+	// ê·¹ê°•ë¶€ìš©ìœ¼ë¡œ ì“°ì„;
 	void					SetHiddenWeaponPiece();
 	void					ResetHiddenWeaponPiece();
 
@@ -1878,7 +1884,7 @@ private:
 	virtual void			SetAction(const EMACTIONTYPE emAction);
 
 protected:
-	//! ¹üÀ§ ½ºÅ³°ü·Ã Á¤º¸
+	//! ë²”ìœ„ ìŠ¤í‚¬ê´€ë ¨ ì •ë³´
 	const bool SkillActivationInfoFanwise( IN const SKILLID& sSkillID, 
 		IN const D3DXVECTOR3& vFromPt,
 		IN const D3DXVECTOR3& vTargetPt,
@@ -1909,9 +1915,9 @@ public:
 	void ReservedActionUpdate( float fTime );
 	void DoReaction( float fTime, IN OUT GLREACTION& sReaction );
 	void PreservedReaction( IN const GLREACTION& InReaction );
-	GLREACTION_ITER BeginReservedSkillReaction(); // ¿¹¾à½ºÅ³ÀÇ Ã¹ ¹İº¹ÀÚ
-	GLREACTION_ITER NextReservedSkillReaction( GLREACTION_ITER iterWhere ); // ´ÙÀ½ ¿¹¾à½ºÅ³ÀÇ ¹İº¹ÀÚ
-	GLREACTION_ITER EndReactionIter(); // ¸®¾×¼ÇÀÇ end
+	GLREACTION_ITER BeginReservedSkillReaction(); // ì˜ˆì•½ìŠ¤í‚¬ì˜ ì²« ë°˜ë³µì
+	GLREACTION_ITER NextReservedSkillReaction( GLREACTION_ITER iterWhere ); // ë‹¤ìŒ ì˜ˆì•½ìŠ¤í‚¬ì˜ ë°˜ë³µì
+	GLREACTION_ITER EndReactionIter(); // ë¦¬ì•¡ì…˜ì˜ end
 
 public:
 	void ReqPickupNearItem();
@@ -1948,7 +1954,7 @@ public:
 	void AutoArmSwap();
 
 public:
-	// °Ë»çÇÒ ¼¼Æ® ¾ÆÀÌµğ, ¼¼Æ® È¿°ú¸¦ ¹Ş±âÀ§ÇÑ ÃÖ¼Ò °³¼ö, ÇØ´ç ¾ÆÀÌÅÛ ÀåÂø °³¼ö;
+	// ê²€ì‚¬í•  ì„¸íŠ¸ ì•„ì´ë””, ì„¸íŠ¸ íš¨ê³¼ë¥¼ ë°›ê¸°ìœ„í•œ ìµœì†Œ ê°œìˆ˜, í•´ë‹¹ ì•„ì´í…œ ì¥ì°© ê°œìˆ˜;
 	BOOL GetSetitemEquipInfo(const DWORD dwSetID, OUT DWORD& dwEffectMinTermCount, OUT DWORD& dwEquipCount);
 
 public:
@@ -1957,7 +1963,7 @@ public:
 	HRESULT SkinLoadForTool( LPDIRECT3DDEVICEQ pd3dDevice, const char* szFile );
 	void	DeleteSkin();
 
-	// ¸ÊÀ» ÀÌµ¿ÇÏ´Â °ÍÀÌ´Ï ¸Ê ÂüÁ¶°ªÀ» ÁÙÀÌ´Â ¹æÇâÀ¸·Î °£´Ù.
+	// ë§µì„ ì´ë™í•˜ëŠ” ê²ƒì´ë‹ˆ ë§µ ì°¸ì¡°ê°’ì„ ì¤„ì´ëŠ” ë°©í–¥ìœ¼ë¡œ ê°„ë‹¤.
 	void LandShredPtrRefSub();
 
 public:
@@ -1975,9 +1981,9 @@ public:
 	void	EventCalculate();
 	void	VietnamCalculate();
 
-	// Å¬¶óÀÌ¾ğÆ®¿¡¼­ ÀÚÃ¼ÀûÀ¸·Î »èÁ¦ÇÒ ÀÏÀº ¾ø´Ù;
+	// í´ë¼ì´ì–¸íŠ¸ì—ì„œ ìì²´ì ìœ¼ë¡œ ì‚­ì œí•  ì¼ì€ ì—†ë‹¤;
     //void	DisableDebuffSkillFact();
-	// ÁöÇü È¿°ú ¾÷µ¥ÀÌÆ®
+	// ì§€í˜• íš¨ê³¼ ì—…ë°ì´íŠ¸
 	void	UpdateLandEffect();
 	void	UpdateMapEffect();
 
@@ -1989,8 +1995,8 @@ public:
 	void UpdateGeneralEffect();
 
 public:
-	// ¼¼¼ÇÀÌ À¯È¿ÇÏÁö ¾ÊÀº °æ¿ì ¿©±â¼­ Ã³¸®ÇØ ÁØ´Ù;
-	// °èÁ¤ µ¿½Ã Á¢¼ÓÇÏ¿© ¼­¹ö¿Í ¿¬°á ²÷À» °æ¿ì;
+	// ì„¸ì…˜ì´ ìœ íš¨í•˜ì§€ ì•Šì€ ê²½ìš° ì—¬ê¸°ì„œ ì²˜ë¦¬í•´ ì¤€ë‹¤;
+	// ê³„ì • ë™ì‹œ ì ‘ì†í•˜ì—¬ ì„œë²„ì™€ ì—°ê²° ëŠì„ ê²½ìš°;
 	void OffLine();
 
 public:
@@ -2024,13 +2030,13 @@ public:
     void CallbackVehicleColorUpdate  ( const UI::SPANNELGROUPINFOARRAY&           InPannelGroupInfoArray  );
     void CallbackVehicleColorCommit  ( const UI::SPANNELGROUPINFOARRAY&           InPannelGroupInfoArray  );
 
-	// »ö»óº¯°æ Ä«µå »ç¿ë½Ã Å¸ÀÔ¿¡ µû¶ó ÅØ½ºÆ® º¯°æ;
+	// ìƒ‰ìƒë³€ê²½ ì¹´ë“œ ì‚¬ìš©ì‹œ íƒ€ì…ì— ë”°ë¼ í…ìŠ¤íŠ¸ ë³€ê²½;
 	bool VehicleColorChangeTextInit( std::vector<UI::SCOLORPANNELGROUP_INFO>& OutPannelGroupInfoArray );
 
 protected:
-	// ±âÁ¸ ¼ÒÈ¯¼ö ½½·Ô °»½Å½Ã ¸Å¹ø ¾÷µ¥ÀÌÆ®¿¡¼­ Ã¼Å©ÇÑ´Ù;
-	// ¾÷µ¥ÀÌÆ®¿¡¼­ Ã¼Å©ÇÏÁö¾Ê°í ½½·Ô º¯È­->ÆĞ½ÃºêÃ¼Å© ÈÄ;
-	// ½½·ÔÀÌ °»½ÅµÇµµ·ÏÇÏ±âÀ§ÇÔ;
+	// ê¸°ì¡´ ì†Œí™˜ìˆ˜ ìŠ¬ë¡¯ ê°±ì‹ ì‹œ ë§¤ë²ˆ ì—…ë°ì´íŠ¸ì—ì„œ ì²´í¬í•œë‹¤;
+	// ì—…ë°ì´íŠ¸ì—ì„œ ì²´í¬í•˜ì§€ì•Šê³  ìŠ¬ë¡¯ ë³€í™”->íŒ¨ì‹œë¸Œì²´í¬ í›„;
+	// ìŠ¬ë¡¯ì´ ê°±ì‹ ë˜ë„ë¡í•˜ê¸°ìœ„í•¨;
 	void SummonStateVisibleUpdate(void) override;
 
 public:
@@ -2218,6 +2224,7 @@ public:
     void MsgSkillConsumeFb(NET_MSG_GENERIC* pMsg);
     void MsgUpdateSkillRevive(NET_MSG_GENERIC* pMsg);
     void MsgReqInvenLunchBoxFb(NET_MSG_GENERIC* pMsg);
+    void MsgGsFishingFb(NET_MSG_GENERIC* pMsg);
     void MsgReqSkillHoldRsFb(NET_MSG_GENERIC* pMsg);
     void MsgReqSkillFb(NET_MSG_GENERIC* pMsg);
 	void MsgSkillDealyAction(NET_MSG_GENERIC* pMsg);
@@ -2283,24 +2290,24 @@ public:
     void MsgPMarketDisItemFb(NET_MSG_GENERIC* pMsg);
     void MsgRecoveryNpcFb(NET_MSG_GENERIC* pMsg);
 
-	// ¹«ÇÑÀÇ Àç´Ü ºô¸µ ¾ÆÀÌÅÛ
+	// ë¬´í•œì˜ ì¬ë‹¨ ë¹Œë§ ì•„ì´í…œ
 	void MsgReqEnterNumChargeFb(NET_MSG_GENERIC* pMsg);
 
-    // Àç¸ÅÀÔ
+    // ì¬ë§¤ì…
     void MsgAddRebuyItem(NET_MSG_GENERIC* pMsg);
     void MsgBuyRebuyItem(NET_MSG_GENERIC* pMsg);
     void MsgCheckRebuySupplies(NET_MSG_GENERIC* pMsg);
 	
-	//°³ÀÎ»óÁ¡°Ë»ö
+	//ê°œì¸ìƒì ê²€ìƒ‰
 	void MsgPrivateMarketSearch(NET_MSG_GENERIC* pMsg);
 
-	//Rnattendance RnÃâ¼®ºÎ
+	//Rnattendance Rnì¶œì„ë¶€
 	void MsgProcessRnattendance(NET_MSG_GENERIC* nmg);
 	
-	//! Ãâ¼®ºÎ Äù½ºÆ® ½ÃÀÛ.
+	//! ì¶œì„ë¶€ í€˜ìŠ¤íŠ¸ ì‹œì‘.
 	HRESULT ReqAttendanceQuestStart( DWORD dwQUESTID );
 
-	//!  ½ºÅ³ ÄğÅ¸ÀÓ ( µ¿±âÈ­ )
+	//!  ìŠ¤í‚¬ ì¿¨íƒ€ì„ ( ë™ê¸°í™” )
 	void MsgSkillDelay(NET_MSG_GENERIC* pMsg);
 	void MsgExchangeItemNpc(NET_MSG_GENERIC* pMsg);
 
@@ -2311,19 +2318,19 @@ public:
 
 	void MsgJumpingLevelUpFb(NET_MSG_GENERIC* pMsg);
 
-	// °æÇèÄ¡ ¾ĞÃà / Ä¸½¶
+	// ê²½í—˜ì¹˜ ì••ì¶• / ìº¡ìŠ
 	void MsgExpCompressorAns(NET_MSG_GENERIC* pMsg);
 	void MsgExpCapsuleAns(NET_MSG_GENERIC* pMsg);
 
 	void MsgForceresetSkillStatFC ( NET_MSG_GENERIC* pMsg );
 
-	// ¾ÆÀÌÅÛ ½ºÅ³ º¯°æ;
+	// ì•„ì´í…œ ìŠ¤í‚¬ ë³€ê²½;
 	void MsgInvenChangeItemSkillFB ( NET_MSG_GENERIC* _pNetMsg );
 
-	// ¾ÆÀÌÅÛ ±âº»´É·ÂÄ¡ º¯°æ;
+	// ì•„ì´í…œ ê¸°ë³¸ëŠ¥ë ¥ì¹˜ ë³€ê²½;
 	void MsgInvenChangeBasicStatsFB ( NET_MSG_GENERIC* _pNetMsg );
 
-	// ¾ÆÀÌÅÛ °¡»ê´É·ÂÄ¡ º¯°æ;
+	// ì•„ì´í…œ ê°€ì‚°ëŠ¥ë ¥ì¹˜ ë³€ê²½;
 	void MsgInvenChangeAddStatsFB ( NET_MSG_GENERIC* _pNetMsg );
 	void MsgTutorialAck ( NET_MSG_GENERIC* _pNetMsg );
 	void MsgCharLockFB ( NET_MSG_GENERIC* _pNetMsg );

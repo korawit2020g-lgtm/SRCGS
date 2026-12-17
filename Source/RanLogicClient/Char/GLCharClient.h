@@ -8,6 +8,7 @@
 #include "../../EngineLib/NaviMesh/Actor.h"
 
 #include "../../RanLogic/Character/GLCharData.h"
+#include "../../RanLogic/FeatureSet1/FishingProtocol.h"
 #include "../../RanLogic/GLogicData.h"
 #include "../../RanLogic/GLogicEx.h"
 #include "../../RanLogic/Market/GLPrivateMarket.h"
@@ -38,19 +39,19 @@ protected:
 	DxSkinChar*		m_pSkinChar;
 	SkinCharMulti* m_pSkinCharMulti;
 	GLTransformSet*	m_pTransformSet;
-	BOOL m_bVisible; // Àº½ÅµîÀ¸·Î ÀÎÇØ ÇÃ·¹ÀÌ¾î(³ª)¿¡°Ô º¸¿©Áö´ÂÁö¿¡ ´ëÇÑ ÇÃ·¡±×, falseÀÏ °æ¿ì ·»´õ¸µ/Å¸°ÙÆÃ µÇÁö ¾ÊÀ½;
+	BOOL m_bVisible; // ì€ì‹ ë“±ìœ¼ë¡œ ì¸í•´ í”Œë ˆì´ì–´(ë‚˜)ì—ê²Œ ë³´ì—¬ì§€ëŠ”ì§€ì— ëŒ€í•œ í”Œë˜ê·¸, falseì¼ ê²½ìš° ë Œë”ë§/íƒ€ê²ŸíŒ… ë˜ì§€ ì•ŠìŒ;
 	
 	D3DXMATRIX			m_matBikeTrans;
 
-	//	Note : ÇöÀç »óÅÂ.
+	//	Note : í˜„ì¬ ìƒíƒœ.
 	//
 	float				m_fAge;		
 	D3DXVECTOR3			m_vTarPos;
 
 	float				m_fIdleTime;
-	STARGETID			m_sTargetID;			//	¸ñÇ¥ À¯´Ö.
+	STARGETID			m_sTargetID;			//	ëª©í‘œ ìœ ë‹›.
 
-	float				m_fMoveDelay;			//	ÀÌµ¿ µô·¡ÀÌ.
+	float				m_fMoveDelay;			//	ì´ë™ ë”œë˜ì´.
 
 	DWORD				m_dwANISUBSELECT;
 	DWORD				m_dwANISUBGESTURE;
@@ -65,20 +66,20 @@ public:
 	D3DXVECTOR3			m_vMin;
 	float				m_fHeight;
 
-	//	Note : Á¦¾î ÄÚµå.
+	//	Note : ì œì–´ ì½”ë“œ.
 	//
 public:
 	std::string			m_strName;	
-	DWORD				m_dwCeID;				//	¼¿ ID.
+	DWORD				m_dwCeID;				//	ì…€ ID.
 
-	GLLandManClient*		m_pLandManClient;	//	¸Ê ÀÎ½ºÅÏ½º Æ÷ÀÎÅÍ.
-	//sc::SGLNODE<GLCharClient*>*	m_pGlobNode;		//	¸Ê ¸®½ºÆ® ³ëµå.
-	//CLIENTQUADNODE*			m_pQuadNode;		//	Äõµå Æ®¸® ³ëµå.
-	//sc::SGLNODE<GLCharClient*>*	m_pCellNode;		//	¼¿ ¸®½ºÆ® ³ëµå.
+	GLLandManClient*		m_pLandManClient;	//	ë§µ ì¸ìŠ¤í„´ìŠ¤ í¬ì¸í„°.
+	//sc::SGLNODE<GLCharClient*>*	m_pGlobNode;		//	ë§µ ë¦¬ìŠ¤íŠ¸ ë…¸ë“œ.
+	//CLIENTQUADNODE*			m_pQuadNode;		//	ì¿¼ë“œ íŠ¸ë¦¬ ë…¸ë“œ.
+	//sc::SGLNODE<GLCharClient*>*	m_pCellNode;		//	ì…€ ë¦¬ìŠ¤íŠ¸ ë…¸ë“œ.
 
-	SUMMONIDLIST            m_dwSummonGUIDList; // ¼ÒÈ¯¼ö GUID ¸®½ºÆ®
+	SUMMONIDLIST            m_dwSummonGUIDList; // ì†Œí™˜ìˆ˜ GUID ë¦¬ìŠ¤íŠ¸
 
-	//	Note : ±âÃÊ ´ëÀÌÅÍ.
+	//	Note : ê¸°ì´ˆ ëŒ€ì´í„°.
 	//
 protected:
 	EMANI_MAINTYPE		m_emANIMAINSKILL;
@@ -89,13 +90,13 @@ protected:
 	DWORD				m_dwRevData;
 	SDROP_CHAR			m_CharData;
 
-	VEC_LANDEFF_VALUE	m_vecLandEffect;				//  ÁöÇü È¿°úµé
-	VEC_MAP_EFFECT		m_vecMapEffect;					//	¸Ê¿¡ Àû¿ëµÇ´Â È¿°úµé
+	VEC_LANDEFF_VALUE	m_vecLandEffect;				//  ì§€í˜• íš¨ê³¼ë“¤
+	VEC_MAP_EFFECT		m_vecMapEffect;					//	ë§µì— ì ìš©ë˜ëŠ” íš¨ê³¼ë“¤
 
-	float				m_fITEM_MOVE_R;					//  ¾ÆÀÌÅÛ ÀÌµ¿ ¼Óµµ ºñÀ²	
-	float				m_fITEMATTVELO_R;				//  ¾ÆÀÌÅÛ °ø°İ¼Óµµ ºñÀ²
-	float				m_fITEM_MOVE;					//  ¾ÆÀÌÅÛ ÀÌµ¿ ¼Óµµ Àı´ëÄ¡	
-	float				m_fITEMATTVELO;				//  ¾ÆÀÌÅÛ °ø°İ¼Óµµ Àı´ëÄ¡
+	float				m_fITEM_MOVE_R;					//  ì•„ì´í…œ ì´ë™ ì†ë„ ë¹„ìœ¨	
+	float				m_fITEMATTVELO_R;				//  ì•„ì´í…œ ê³µê²©ì†ë„ ë¹„ìœ¨
+	float				m_fITEM_MOVE;					//  ì•„ì´í…œ ì´ë™ ì†ë„ ì ˆëŒ€ì¹˜	
+	float				m_fITEMATTVELO;				//  ì•„ì´í…œ ê³µê²©ì†ë„ ì ˆëŒ€ì¹˜
 
 	WORD				m_wTARNUM;
 	D3DXVECTOR3			m_vTARPOS;
@@ -105,19 +106,19 @@ protected:
 	WORD				m_wACTIVESKILL_LEVEL;
 	SNATIVEID			m_idACTIVESKILL;
 
-    char m_ClubName[CHAR_SZNAME]; //! Å¬·´ÀÌ¸§
+    char m_ClubName[CHAR_SZNAME]; //! í´ëŸ½ì´ë¦„
 
 protected:
 	float				m_fattTIMER;
 	int					m_nattSTEP;
 
 public:
-	GLPrivateMarket		m_sPMarket;						// °³ÀÎ »óÁ¡.
+	GLPrivateMarket		m_sPMarket;						// ê°œì¸ ìƒì .
 
 protected:
 	GLVEHICLE			m_sVehicle;
-	DWORD				m_dwVehiclePassengerID;	// Vehicle ³»°¡ ¾î´ÀÀ§Ä¡¿¡ ¾É¾Æ ÀÖ´Â°¡~?
-												// ³­ ´Ù¸¥ Vehicle ¿¡ Å» ¼öµµ ÀÖÀ¸¹Ç·Î GLVEHICLE ¾È¿¡ µé¾î°¡¸é ¾ÈµÈ´Ù.
+	DWORD				m_dwVehiclePassengerID;	// Vehicle ë‚´ê°€ ì–´ëŠìœ„ì¹˜ì— ì•‰ì•„ ìˆëŠ”ê°€~?
+												// ë‚œ ë‹¤ë¥¸ Vehicle ì— íƒˆ ìˆ˜ë„ ìˆìœ¼ë¯€ë¡œ GLVEHICLE ì•ˆì— ë“¤ì–´ê°€ë©´ ì•ˆëœë‹¤.
 
 public:
 	bool				m_bItemShopOpen;
@@ -127,9 +128,9 @@ public:
     BYTE				m_byTW;					// Authed for Twitter ?
 
 private:
-	EMANI_MAINTYPE		m_eMotionMID;			//! ¸ğ¼Ç MID
-	EMANI_SUBTYPE		m_eMotionSID;			//! ¸ğ¼Ç SID
-	FLOAT				m_fMotionSec;			//! ¸ğ¼Ç ÇÃ·¹ÀÌ ½Ã°£ (ÃÊ)
+	EMANI_MAINTYPE		m_eMotionMID;			//! ëª¨ì…˜ MID
+	EMANI_SUBTYPE		m_eMotionSID;			//! ëª¨ì…˜ SID
+	FLOAT				m_fMotionSec;			//! ëª¨ì…˜ í”Œë ˆì´ ì‹œê°„ (ì´ˆ)
 
 	SNATIVEID			m_sGeneralEffItemID;
 
@@ -152,7 +153,7 @@ public:
 public:
 	virtual WORD GetBodyRadius();
 
-	// Vehicle. ³»°¡ ¾î´À À§Ä¡¿¡ ¾É¾Æ ÀÖ´Â°¡~?
+	// Vehicle. ë‚´ê°€ ì–´ëŠ ìœ„ì¹˜ì— ì•‰ì•„ ìˆëŠ”ê°€~?
 	void SetVehiclePassengerID( DWORD dwID );
 	DWORD GetVehiclePassengerID() const;
 
@@ -213,7 +214,7 @@ public:
     inline BOOL* VehicleOnceBoostRef() { return m_sVehicle.OnceBoostRef(); }
     inline void VehicleOnceBoostSet(BOOL bSet) { m_sVehicle.OnceBoostSet(bSet); }
 
-    //! ¿ÀÅä¹ÙÀÌ ½ºÅ²
+    //! ì˜¤í† ë°”ì´ ìŠ¤í‚¨
     DxVehicle* VehicleSkinChar() { return m_sVehicle.SkinChar(); }
 
     DWORD VehiclePassengerId(size_t Index) const { return m_sVehicle.PassengerId(Index); }
@@ -294,7 +295,7 @@ public:
 	void ADDMAPEFF( SMAP_EFFECT& mapEffect );
 	void DELMAPEFF( SMAP_EFFECT& mapEffect );
 
-	// ÁöÇü È¿°ú ¾÷µ¥ÀÌÆ®
+	// ì§€í˜• íš¨ê³¼ ì—…ë°ì´íŠ¸
 	void UpdateLandEffect();
 	void UpdateMapEffect();
 
@@ -362,7 +363,7 @@ public:
 		BOOL const bFreeze=FALSE, 
 		const BOOL bAttackMode=TRUE, 
 		const BOOL bBoardRender = FALSE );
-	void ClearReserveActionForSkinChar( DxSkinChar *pSkinChar );	// Ä³¸¯ÅÍ¸¦ ¾Èº¸ÀÌ°Ô ÇÏ°Å³ª º¸µå·Î º¸ÀÌ°Ô ÇÒ°æ¿ì È£ÃâÀÌ ÇÊ¿äÇÏ´Ù.
+	void ClearReserveActionForSkinChar( DxSkinChar *pSkinChar );	// ìºë¦­í„°ë¥¼ ì•ˆë³´ì´ê²Œ í•˜ê±°ë‚˜ ë³´ë“œë¡œ ë³´ì´ê²Œ í• ê²½ìš° í˜¸ì¶œì´ í•„ìš”í•˜ë‹¤.
 
 protected:
 	void SummonStateVisibleUpdate(void) override {}
@@ -377,7 +378,7 @@ private:
 public:
 	const BOOL IsNonTargetable(void) const override;// { return (m_sHALLUCINATE.bNonTargetable == true) || (m_bVisible == FALSE); }
 
-	void RestoreActStateByInvisible(); // »óÅÂ ÀüÈ¯ ¹× ½ºÅ³ °ü·Ã Á¤¸®¿Í ÇÔ²² Á¤¸® ÇØ¾ß ÇÔ;
+	void RestoreActStateByInvisible(); // ìƒíƒœ ì „í™˜ ë° ìŠ¤í‚¬ ê´€ë ¨ ì •ë¦¬ì™€ í•¨ê»˜ ì •ë¦¬ í•´ì•¼ í•¨;
 
 	void AddSkillFact_SpecialAddon_Client(const EMSPEC_ADDON& emAddon, const SKILL::SSPEC& sSPEC, SSKILLFACT& sSKILLEF);
 
@@ -401,7 +402,7 @@ public:
 	const BOOL RECEIVE_SKILLCA(
 		const GLMSG::SNETPC_SKILLHOLD_BRD* pMsg );
 
-	// MsgTateBlowBrd; ÀÌ´ë·Î »ç¿ëÇÏ±â¿¡´Â ¹®Á¦°¡ÀÖ´Ù;
+	// MsgTateBlowBrd; ì´ëŒ€ë¡œ ì‚¬ìš©í•˜ê¸°ì—ëŠ” ë¬¸ì œê°€ìˆë‹¤;
 	void NewBlowEffect(SSTATEBLOW* const pStateBlows);
 
 protected:
@@ -418,9 +419,9 @@ protected:
 	void StartSkillProc();
 	BOOL SkillProc( float fElapsedTime );
 
-	// ½ºÅ³ ½ÃÀü ½Ã ½ºÅ³¿¡ ¼û°ÜÁø ¹«±â°¡ ÀÖÀ» °æ¿ì ¹«±â¸¦ ¼¼ÆÃÇÏ°í;
-	// ½ºÅ³ ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ ³¡³­ ÈÄ Áö¿î´Ù;
-	// ±Ø°­ºÎ¿ëÀ¸·Î ¾²ÀÓ;
+	// ìŠ¤í‚¬ ì‹œì „ ì‹œ ìŠ¤í‚¬ì— ìˆ¨ê²¨ì§„ ë¬´ê¸°ê°€ ìˆì„ ê²½ìš° ë¬´ê¸°ë¥¼ ì„¸íŒ…í•˜ê³ ;
+	// ìŠ¤í‚¬ ì• ë‹ˆë©”ì´ì…˜ì´ ëë‚œ í›„ ì§€ìš´ë‹¤;
+	// ê·¹ê°•ë¶€ìš©ìœ¼ë¡œ ì“°ì„;
 	void SetHiddenWeaponPiece();
 	void ResetHiddenWeaponPiece();
 
@@ -481,6 +482,8 @@ public:
 
 public:
 	virtual void MsgProcess(NET_MSG_GENERIC* pMsg);
+	gsfeature::SFishingVisualState m_sFishing;
+	void OnFishingStateBrd( const gsfeature::NET_GS_FISHING_STATE_BRD* pBrd );
 
     void MsgUpdateFlags(NET_MSG_GENERIC* pMsg);
     void MsgPartyBrd(NET_MSG_GENERIC* pMsg);
@@ -555,10 +558,10 @@ public:
 
 	void MsgClubRenameBrd( NET_MSG_GENERIC* pMsg );
 
-	//°³ÀÎ »óÁ¡ °Ë»ö
+	//ê°œì¸ ìƒì  ê²€ìƒ‰
 	void MsgPrivateMarketSearch(NET_MSG_GENERIC* pMsg);
 
-	// ½ºÅ³ È¿°ú Àû¿ë;
+	// ìŠ¤í‚¬ íš¨ê³¼ ì ìš©;
 	void MsgApplySkillEffect ( NET_MSG_GENERIC* pMsg );
 };
 

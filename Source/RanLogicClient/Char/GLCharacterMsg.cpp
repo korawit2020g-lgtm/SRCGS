@@ -63,6 +63,7 @@ void GLCharacter::InitPacketFunc()
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_REQ_SKILL_DEALY_ACTION].Msgfunc = &GLCharacter::MsgSkillDealyAction;
     m_GLCharacterMsgFunc[NET_MSG_GCTRL_REQ_SKILLHOLD_RS_FB].Msgfunc = &GLCharacter::MsgReqSkillHoldRsFb;
     m_GLCharacterMsgFunc[NET_MSG_GCTRL_REQ_INVEN_LUNCHBOX_FB].Msgfunc = &GLCharacter::MsgReqInvenLunchBoxFb;
+    m_GLCharacterMsgFunc[NET_MSG_GS_FISHING_FB_FC].Msgfunc = &GLCharacter::MsgGsFishingFb;
     
     m_GLCharacterMsgFunc[NET_MSG_GCTRL_SELECT_TARGET].Msgfunc = &GLCharacter::MsgSelectTarget;
     m_GLCharacterMsgFunc[NET_MSG_GCTRL_SKILLCONSUME_FB].Msgfunc = &GLCharacter::MsgSkillConsumeFb;
@@ -128,7 +129,7 @@ void GLCharacter::InitPacketFunc()
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_DOMINATE_MOVETO_FC].Msgfunc = &GLCharacter::MsgDominateMoveToFc;
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_GOTO].Msgfunc = &GLCharacter::MsgGoto;
 
-        // ¶ôÄ¿ °ü¸®ÀÎ°úÀÇ ´ëÈ­¸¦ Á¦¿ÜÇÑ ±×¹ÛÀÇ ¹æ¹ıÀ¸·Î Ã¢°í ¿­¶÷ ( ±ä±Ş Ã¢°í ¿¬°á Ä«µå... etc );
+        // ë½ì»¤ ê´€ë¦¬ì¸ê³¼ì˜ ëŒ€í™”ë¥¼ ì œì™¸í•œ ê·¸ë°–ì˜ ë°©ë²•ìœ¼ë¡œ ì°½ê³  ì—´ëŒ ( ê¸´ê¸‰ ì°½ê³  ì—°ê²° ì¹´ë“œ... etc );
     m_GLCharacterMsgFunc[NET_MSG_GCTRL_INVEN_STORAGEOPEN_FB].Msgfunc = &GLCharacter::MsgInvenStorageOpenFb;
     m_GLCharacterMsgFunc[NET_MSG_GCTRL_INVEN_PREMIUMSET_FB].Msgfunc = &GLCharacter::MsgInvenPremiumSetFb;
     m_GLCharacterMsgFunc[NET_MSG_CHAT_LOUDSPEAKER_FB].Msgfunc = &GLCharacter::MsgChatLoudSpeakerFb;
@@ -368,10 +369,10 @@ void GLCharacter::InitPacketFunc()
 	
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_PMARKET_SEARCH_RESULT_HAC].Msgfunc = &GLCharacter::MsgPrivateMarketSearch;
 
-    // °³ÀÎ»óÁ¡ °Ë»öÄ«µå
+    // ê°œì¸ìƒì  ê²€ìƒ‰ì¹´ë“œ
     m_GLCharacterMsgFunc[NET_MSG_GCTRL_PMARKET_SEARCH_OPEN_FB].Msgfunc = &GLCharacter::MsgInvenPMarketSearchOpenFb;
 
-	//Rnattendance rnÃâ¼®ºÎ
+	//Rnattendance rnì¶œì„ë¶€
 	m_GLCharacterMsgFunc[NET_MSG_RNATTENDANCE_QUEST_LIST_FC].Msgfunc = &GLCharacter::MsgProcessRnattendance;
 
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_SKILLDELAY].Msgfunc = &GLCharacter::MsgSkillDelay;
@@ -386,7 +387,7 @@ void GLCharacter::InitPacketFunc()
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_REQ_JUMPINGLEVELUP_FB].Msgfunc = &GLCharacter::MsgJumpingLevelUpFb;
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_INVEN_SELFORMBOX_SELECTOPEN_FB].Msgfunc = &GLCharacter::MsgSelformBoxSelectOpenFb;
 
-	// °æÇèÄ¡ ¾ĞÃà / Ä¸½¶
+	// ê²½í—˜ì¹˜ ì••ì¶• / ìº¡ìŠ
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_EXP_COMPRESSOR_ANS].Msgfunc = &GLCharacter::MsgExpCompressorAns;
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_EXP_CAPSULE_ANS].Msgfunc = &GLCharacter::MsgExpCapsuleAns;
 
@@ -394,13 +395,13 @@ void GLCharacter::InitPacketFunc()
 
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_FORCERESET_SKILL_STAT_FC].Msgfunc = &GLCharacter::MsgForceresetSkillStatFC;
 
-	// ¾ÆÀÌÅÛ ½ºÅ³ º¯°æ;
+	// ì•„ì´í…œ ìŠ¤í‚¬ ë³€ê²½;
 	m_GLCharacterMsgFunc[NET_MSG_INVEN_CHANGE_ITEMSKILL_UIOPEN_FB].Msgfunc = &GLCharacter::MsgInvenChangeItemSkillFB;
 
-	// ¾ÆÀÌÅÛ ±âº»´É·ÂÄ¡ º¯°æ;
+	// ì•„ì´í…œ ê¸°ë³¸ëŠ¥ë ¥ì¹˜ ë³€ê²½;
 	m_GLCharacterMsgFunc[NET_MSG_INVEN_CHANGE_BASICSTATS_UIOPEN_FB].Msgfunc = &GLCharacter::MsgInvenChangeBasicStatsFB;
 
-	// ¾ÆÀÌÅÛ °¡»ê´É·ÂÄ¡ º¯°æ;
+	// ì•„ì´í…œ ê°€ì‚°ëŠ¥ë ¥ì¹˜ ë³€ê²½;
 	m_GLCharacterMsgFunc[NET_MSG_INVEN_CHANGE_ADDSTATS_UIOPEN_FB].Msgfunc = &GLCharacter::MsgInvenChangeAddStatsFB;
 
 	m_GLCharacterMsgFunc[NET_MSG_GCTRL_PKCOMBO_BRD].Msgfunc = &GLCharacter::MsgPKComboBrd;

@@ -42,6 +42,7 @@
 #include "./GLLandMan.h"
 #include "../FeatureSet1/BossLand.inc"
 #include "../FeatureSet1/Announcements.h"
+#include "../FeatureSet1/FishingConfig.h"
 
 static void GsRecordClubWarEntrant(GLGuidance* event,GLChar* player)
 {
@@ -59,7 +60,7 @@ static void GsRecordClubWarEntrant(GLGuidance* event,GLChar* player)
 
 GLLandMan::GLLandMan (GLGaeaServer* pServer, GLLandManager* pLandManager, const SNATIVEID& baseMapID)
     : m_bInit(NULL)
-	, m_bCopied(FALSE)	//mjeon.InstantMapÀÇ °æ¿ì SrcLandManÀ¸·ÎºÎÅÍ º¹»ç°¡ Á¤»óÀûÀ¸·Î µÇ¾ú´Â°¡?
+	, m_bCopied(FALSE)	//mjeon.InstantMapì˜ ê²½ìš° SrcLandManìœ¼ë¡œë¶€í„° ë³µì‚¬ê°€ ì •ìƒì ìœ¼ë¡œ ë˜ì—ˆëŠ”ê°€?
 
 	, m_vMax(0,0,0)
 	, m_vMin(0,0,0)
@@ -123,7 +124,7 @@ GLLandMan::GLLandMan (GLGaeaServer* pServer, GLLandManager* pLandManager, const 
 
 GLLandMan::~GLLandMan()
 {
-    //CleanUp();//´Ü¼øÈ÷ ÇÏ´Â ÀÏÀº ResetMap()À» È£ÃâÇÏ´Â °Í »ÓÀÌ¹Ç·Î, ResetMap() ±× ÀÚÃ¼·Î ´ëÃ¼°¡ µÈ´Ù.
+    //CleanUp();//ë‹¨ìˆœíˆ í•˜ëŠ” ì¼ì€ ResetMap()ì„ í˜¸ì¶œí•˜ëŠ” ê²ƒ ë¿ì´ë¯€ë¡œ, ResetMap() ê·¸ ìì²´ë¡œ ëŒ€ì²´ê°€ ëœë‹¤.
 
     ReSetMap();	
 
@@ -137,7 +138,7 @@ GLLandMan::~GLLandMan()
 
 GLLandMan::GLLandMan(const GLLandMan& _rhs, GLLandManager* pLandManager)
 	: m_bInit(NULL)
-	, m_bCopied(FALSE)	//mjeon.InstantMapÀÇ °æ¿ì SrcLandManÀ¸·ÎºÎÅÍ º¹»ç°¡ Á¤»óÀûÀ¸·Î µÇ¾ú´Â°¡?
+	, m_bCopied(FALSE)	//mjeon.InstantMapì˜ ê²½ìš° SrcLandManìœ¼ë¡œë¶€í„° ë³µì‚¬ê°€ ì •ìƒì ìœ¼ë¡œ ë˜ì—ˆëŠ”ê°€?
 
 	, m_vMax(0,0,0)
 	, m_vMin(0,0,0)
@@ -192,7 +193,7 @@ GLLandMan::GLLandMan(const GLLandMan& _rhs, GLLandManager* pLandManager)
 	m_pLandEvent = new GLLandEventServer(m_pGLGaeaServer, &m_pLandManager->freeEventID, m_LandTree);	    
 	m_pCountRecorder = new GLCountRecorder(this);
 
-	//CopyLevelData( rhsSrc, this );	//mjeon.¾Æ·¡ÀÇ operator=·Î ´ëÃ¼
+	//CopyLevelData( rhsSrc, this );	//mjeon.ì•„ë˜ì˜ operator=ë¡œ ëŒ€ì²´
 	GLLevelFileServer::operator=(_rhs);
 
 
@@ -205,7 +206,7 @@ GLLandMan::GLLandMan(const GLLandMan& _rhs, GLLandManager* pLandManager)
 	m_spNaviMeshInWld = _rhs.m_spNaviMeshInWld;
 	m_spNaviMeshBypass = _rhs.m_spNaviMeshBypass;
 
-    //mjeon.tbb.ÀÎ´ø º´·ÄÈ­ ½Ã¿¡ NavigationMesh::m_NavHeap¿¡¼­ µ¿½ÃÁ¢±Ù¿¡ ÀÇÇÑ ÃÑµ¹ÀÌ ¹ß»ıÇÏ¹Ç·Î DeepCopyÇÏµµ·Ï ÇÑ´Ù.
+    //mjeon.tbb.ì¸ë˜ ë³‘ë ¬í™” ì‹œì— NavigationMesh::m_NavHeapì—ì„œ ë™ì‹œì ‘ê·¼ì— ì˜í•œ ì´ëŒì´ ë°œìƒí•˜ë¯€ë¡œ DeepCopyí•˜ë„ë¡ í•œë‹¤.
     if ( _rhs.m_spNaviMeshInWld.get() == NULL )
     {
         sc::writeLogError(std::string("GLLandMan::NavigationMesh is NULL!!"));
@@ -213,7 +214,7 @@ GLLandMan::GLLandMan(const GLLandMan& _rhs, GLLandManager* pLandManager)
     }
     else
     {
-		// º¯°æµÈ NavigationÀÌ ÀÖ´Ù¸é ±×°ÍÀ» »ç¿ëÇÏµµ·Ï ÇÑ´Ù.
+		// ë³€ê²½ëœ Navigationì´ ìˆë‹¤ë©´ ê·¸ê²ƒì„ ì‚¬ìš©í•˜ë„ë¡ í•œë‹¤.
 		if ( _rhs.m_spNaviMeshBypass.get() )
 		{
 			m_spNaviMesh = boost::shared_ptr<NavigationMesh>( new NavigationMesh(*_rhs.m_spNaviMeshBypass.get()) );
@@ -224,10 +225,10 @@ GLLandMan::GLLandMan(const GLLandMan& _rhs, GLLandManager* pLandManager)
 		}
     }
 
-    //³¯¾¾ ¼³Á¤ º¹»ç
+    //ë‚ ì”¨ ì„¤ì • ë³µì‚¬
     m_sWeatherProp = _rhs.m_sWeatherProp;
 
-    //	Note : Map µ¥ÀÌÅÍ ÃÊ±âÈ­.
+    //	Note : Map ë°ì´í„° ì´ˆê¸°í™”.
     HRESULT	hr = SetMap();
     if (FAILED(hr))
     {
@@ -339,7 +340,7 @@ GLLandMan::GLLandMan(const GLLandMan& _rhs, GLLandManager* pLandManager)
 //	m_vDetectCROW.reserve(160);
 //	m_bEmulator = false;
 //
-//	// LevelFile ºÎºĞ ÃÊ±âÈ­
+//	// LevelFile ë¶€ë¶„ ì´ˆê¸°í™”
 //	GLLevelFileServer::DeleteDeviceObjects();
 //	GLLevelFileServer::ResetData();
 //
@@ -363,8 +364,8 @@ HRESULT GLLandMan::ReSetMap()
 
 	ClearDropObj();
 
-	// [shhan][2016.04.20] boost::shared_ptr ·Î µÇ¸é¼­, ÀÚµ¿ »èÁ¦ µÊ.
-	//mjeon.ÀÌÁ¦ ¸ğµç ÀÎ´ø LandManµéÀº °¢°¢ÀÇ NavigationMesh deepº¹»çº»À» °¡Áö¹Ç·Î ¸ğµÎ »èÁ¦ÇØ¾ß ÇÑ´Ù.	
+	// [shhan][2016.04.20] boost::shared_ptr ë¡œ ë˜ë©´ì„œ, ìë™ ì‚­ì œ ë¨.
+	//mjeon.ì´ì œ ëª¨ë“  ì¸ë˜ LandManë“¤ì€ ê°ê°ì˜ NavigationMesh deepë³µì‚¬ë³¸ì„ ê°€ì§€ë¯€ë¡œ ëª¨ë‘ ì‚­ì œí•´ì•¼ í•œë‹¤.	
     //SAFE_DELETE(m_spNaviMesh);
 
     m_LandTree.DeleteQuadTree();
@@ -446,7 +447,7 @@ GLCrow* GLLandMan::GetCrowByID(const SNATIVEID& sID) const
     return NULL;
 }
 
-//	Æ¯Á¤ ÁÂÇ¥ÀÇ Crow¸¦ Ã£´Â´Ù.
+//	íŠ¹ì • ì¢Œí‘œì˜ Crowë¥¼ ì°¾ëŠ”ë‹¤.
 GLCrow* GLLandMan::GetCrowByID(const SNATIVEID& sID, WORD wPosX, WORD wPosY) const
 {
     if (sID == NATIVEID_NULL())
@@ -686,7 +687,7 @@ HRESULT GLLandMan::SetMap( BOOL bLevelEdit )
 	if (FAILED(hr))
 		return hr;
 
-	// ¸÷ ½ºÄÉÁìÀ» ÇÑ¹ø °øÈ¸Àü ½ÃÄÑÁÜ. ( ¸÷ GEN )
+	// ëª¹ ìŠ¤ì¼€ì¥´ì„ í•œë²ˆ ê³µíšŒì „ ì‹œì¼œì¤Œ. ( ëª¹ GEN )
 	if(bLevelEdit)
 	{
 		//m_MobSchMan->InitMobScheduleState();
@@ -735,19 +736,19 @@ BOOL GLLandMan::RequestGenItemFieldFB ( GLMSG::SNET_REQ_GENITEM_FLD_FB * pNetMsg
 	if (!pITEM)
         return FALSE;
 
-	//	¾ÆÀÌÅÛ ¹ß»ı.
+	//	ì•„ì´í…œ ë°œìƒ.
 	SITEMCUSTOM sITEM_NEW( sNID );
 	CTime cTIME = CTime::GetCurrentTime();
 	sITEM_NEW.tBORNTIME = cTIME.GetTime();
 
-	//	¾ÆÀÌÅÛÀÇ »ç¿ë È½¼ö Ç¥½Ã. ( ¼Ò¸ğÇ°ÀÏ °æ¿ì x °ª, ÀÏ¹İ ¹°Ç° 1 )
+	//	ì•„ì´í…œì˜ ì‚¬ìš© íšŸìˆ˜ í‘œì‹œ. ( ì†Œëª¨í’ˆì¼ ê²½ìš° x ê°’, ì¼ë°˜ ë¬¼í’ˆ 1 )
 	sITEM_NEW.wTurnNum = pITEM->GETAPPLYNUM();
 
-	//	¹ß»ıµÈ Á¤º¸ µî·Ï.
+	//	ë°œìƒëœ ì •ë³´ ë“±ë¡.
 	sITEM_NEW.cGenType = pNetMsg->emGENTYPE;
 	sITEM_NEW.guid = pNetMsg->guid;
 
-	// ¾ÆÀÌÅÛ ¿¡µğÆ®¿¡¼­ ÀÔ·ÂÇÑ °³Á¶ µî±Ş Àû¿ë ( RequestGenItem, ¾ÆÁ÷Àº ¶§°¡ ¾Æ´Ñµí )
+	// ì•„ì´í…œ ì—ë””íŠ¸ì—ì„œ ì…ë ¥í•œ ê°œì¡° ë“±ê¸‰ ì ìš© ( RequestGenItem, ì•„ì§ì€ ë•Œê°€ ì•„ë‹Œë“¯ )
 	//sITEM_NEW.cDAMAGE = (BYTE)pITEM->sBasicOp.wGradeAttack;
 	//sITEM_NEW.cDEFENSE = (BYTE)pITEM->sBasicOp.wGradeDefense;
 
@@ -759,7 +760,7 @@ BOOL GLLandMan::RequestGenItemFieldFB ( GLMSG::SNET_REQ_GENITEM_FLD_FB * pNetMsg
 	m_pGLGaeaServer->GetItemLimit()->LogItemLinkSkillOption( sITEM_NEW );
 	m_pGLGaeaServer->GetItemLimit()->LogItemAddonOption( sITEM_NEW );
 
-	//	·£´ı ¿É¼Ç »ı¼º.
+	//	ëœë¤ ì˜µì…˜ ìƒì„±.
 	if( sITEM_NEW.GENERATE_RANDOM_OPT() )
 	{
         GLItemLimit* pItemLimit = m_pGLGaeaServer->GetItemLimit();
@@ -795,7 +796,7 @@ void GLLandMan::ADD_GROUPMEMBER ( const std::string &strGroupName, const DWORD d
 	//setGroupMem.insert( dwGlobID );
 	//m_mapMobGroup[strGroupName] = setGroupMem;
 
-	// [shhan][2015.09.22] ¸¸¾à ÀÌ°÷¿¡¼­ ¶Ç hang ¹®Á¦°¡ ¹ß»ıÇÏ¸é, ¼Óµµ´Â ´À¸®´õ¶óµµ set À» vector ·Î º¯°æ½ÃÄÑ¾ß°Ú´Ù.
+	// [shhan][2015.09.22] ë§Œì•½ ì´ê³³ì—ì„œ ë˜ hang ë¬¸ì œê°€ ë°œìƒí•˜ë©´, ì†ë„ëŠ” ëŠë¦¬ë”ë¼ë„ set ì„ vector ë¡œ ë³€ê²½ì‹œì¼œì•¼ê² ë‹¤.
 	//
 	m_mapMobGroup[strGroupName].insert( dwGlobID );
 }
@@ -903,32 +904,32 @@ void GLLandMan::ReserveDropCrow(
 									  GLMobSchedule* pMobSchedule, const SNATIVEID sMobLinkID, 
 									  const float fPositionX, const float fPositionZ, const float fMobLinkScale, const float fMobLinkDelay)
 {
-	// DropCrow()´Â È£Ãâ Áï½Ã ÇØ´ç À§Ä¡¿¡ ¸÷À» »ı¼º;
-	// ReserveDropCrow()´Â È£Ãâ ÈÄ ¼³Á¤ ½Ã°£ÀÌ Áö³­ ÈÄ¿¡ ¸÷À» »ı¼º;
+	// DropCrow()ëŠ” í˜¸ì¶œ ì¦‰ì‹œ í•´ë‹¹ ìœ„ì¹˜ì— ëª¹ì„ ìƒì„±;
+	// ReserveDropCrow()ëŠ” í˜¸ì¶œ í›„ ì„¤ì • ì‹œê°„ì´ ì§€ë‚œ í›„ì— ëª¹ì„ ìƒì„±;
 	//
-	// º¯°æ Àü;
-	// GLCrow::FrameMove() { case GLAT_FALLING: } ¿¡¼­ ¼³Á¤ ½Ã°£ ¸¸Å­ ´ë±âÈÄ DropCrow()¸¦ È£Ãâ;
-	// ¹®Á¦Á¡ : 
-	// GLAT_FALLING »óÅÂ¿¡¼­ 4ÃÊ ´ë±â ÈÄ(Á×´Â ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ 4ÃÊ) GLAT_DIE·Î »óÅÂ¸¦ ¹Ù²ã
-	// ¸ó½ºÅÍ ¸®½ºÆ®¿¡¼­ »èÁ¦¸¦ ÇØ¾ß ÇÏ´Âµ¥ ¼³Á¤ ½Ã°£ÀÌ ±æ °æ¿ì »èÁ¦°¡ µÇÁö ¸øÇØ Á×´Â ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ ¹İº¹ µÆ¾úÀ½;
+	// ë³€ê²½ ì „;
+	// GLCrow::FrameMove() { case GLAT_FALLING: } ì—ì„œ ì„¤ì • ì‹œê°„ ë§Œí¼ ëŒ€ê¸°í›„ DropCrow()ë¥¼ í˜¸ì¶œ;
+	// ë¬¸ì œì  : 
+	// GLAT_FALLING ìƒíƒœì—ì„œ 4ì´ˆ ëŒ€ê¸° í›„(ì£½ëŠ” ì• ë‹ˆë©”ì´ì…˜ì´ 4ì´ˆ) GLAT_DIEë¡œ ìƒíƒœë¥¼ ë°”ê¿”
+	// ëª¬ìŠ¤í„° ë¦¬ìŠ¤íŠ¸ì—ì„œ ì‚­ì œë¥¼ í•´ì•¼ í•˜ëŠ”ë° ì„¤ì • ì‹œê°„ì´ ê¸¸ ê²½ìš° ì‚­ì œê°€ ë˜ì§€ ëª»í•´ ì£½ëŠ” ì• ë‹ˆë©”ì´ì…˜ì´ ë°˜ë³µ ëì—ˆìŒ;
 	//
-	// º¯°æ ÈÄ;
-	// GLAT_FALLING »óÅÂ¿¡¼­ ÃÖ´ë ´ë±â ½Ã°£Àº 4ÃÊ¸¦ ³Ñ±âÁö ¸øÇÔ;
-	// GLAT_FALLING -> GLAT_DIE·Î ³Ñ¾î°¡±â Á÷Àü ¿¹¾à ¸ó½ºÅÍ°¡ ÀÖ´Ù¸é GLLandMan::ReserveDropCrow() ÇÔ¼ö¸¦ ÅëÇØ
-	// ¿¹¾à ÈÄ GLAT_DIE·Î »óÅÂ°¡ ¹Ù²ñ;
+	// ë³€ê²½ í›„;
+	// GLAT_FALLING ìƒíƒœì—ì„œ ìµœëŒ€ ëŒ€ê¸° ì‹œê°„ì€ 4ì´ˆë¥¼ ë„˜ê¸°ì§€ ëª»í•¨;
+	// GLAT_FALLING -> GLAT_DIEë¡œ ë„˜ì–´ê°€ê¸° ì§ì „ ì˜ˆì•½ ëª¬ìŠ¤í„°ê°€ ìˆë‹¤ë©´ GLLandMan::ReserveDropCrow() í•¨ìˆ˜ë¥¼ í†µí•´
+	// ì˜ˆì•½ í›„ GLAT_DIEë¡œ ìƒíƒœê°€ ë°”ë€œ;
 
-	// ¹®Á¦Á¡;
-	// ºñ´Ü ÀÌ È¿°ú»Ó¸¸ÀÌ ¾Æ´Ñ ´Ù¸¥ ¸¹Àº ±â´ÉµéÀÌ ¾×¼Ç(½ºÅ³) È¿°ú·Î ÅëÀÏ ÇØ ÀÏ°ıÀûÀ¸·Î °ü¸® ÇØ¾ß ÇÒµí;
-	// ÀÌ È¿°ú´Â ÆĞ½Ãºê ½ºÅ³ ÇüÅÂ·Î Á×À¸¸é ¹ßµ¿ µÇ´Â ¹æ½ÄÀ¸·Î ¸¸µé¸é ÁÁÀ» µí;
+	// ë¬¸ì œì ;
+	// ë¹„ë‹¨ ì´ íš¨ê³¼ë¿ë§Œì´ ì•„ë‹Œ ë‹¤ë¥¸ ë§ì€ ê¸°ëŠ¥ë“¤ì´ ì•¡ì…˜(ìŠ¤í‚¬) íš¨ê³¼ë¡œ í†µì¼ í•´ ì¼ê´„ì ìœ¼ë¡œ ê´€ë¦¬ í•´ì•¼ í• ë“¯;
+	// ì´ íš¨ê³¼ëŠ” íŒ¨ì‹œë¸Œ ìŠ¤í‚¬ í˜•íƒœë¡œ ì£½ìœ¼ë©´ ë°œë™ ë˜ëŠ” ë°©ì‹ìœ¼ë¡œ ë§Œë“¤ë©´ ì¢‹ì„ ë“¯;
 	SDropCrow sDropCrow(pMobSchedule, sMobLinkID, fPositionX, fPositionZ, fMobLinkScale, fMobLinkDelay);
 	this->m_DropCrowList.push_back(sDropCrow);
 }
 
 CItemDrop* GLLandMan::DropGenItem ( D3DXVECTOR3 &vPos, const SNATIVEID &sNID, EMITEMGEN emGENTYPE, EMGROUP emGroup, DWORD dwHoldGID )
 {
-	// ÀÌº¥Æ® ¾ÆÀÌÅÛÀÏ °æ¿ì ¿¡ÀÌÁ¯Æ®¸¦ °ÅÃÄ¼­ »ı¼º.
-	// ½ÇÁ¦ ÄÚµå È®ÀÎÇØº¸¸é ¿¡ÀÌÀüÆ®¼­¹ö¿¡¼­ ¼ö·® Á¦ÇÑ È®ÀÎÇÏ´Â ºÎºĞÀÌ ÀÖ¾î¾ß ÇÏ´Âµ¥ Áö±İÀº ¾ø´Â »óÅÂÀÌ´Ù.
-	// ¿¡ÀÌÀüÆ®±îÁö ´Ù³à¿Ã ÀÌÀ¯°¡ ÇöÀç´Â ¾ø´Â »óÅÂ
+	// ì´ë²¤íŠ¸ ì•„ì´í…œì¼ ê²½ìš° ì—ì´ì ¼íŠ¸ë¥¼ ê±°ì³ì„œ ìƒì„±.
+	// ì‹¤ì œ ì½”ë“œ í™•ì¸í•´ë³´ë©´ ì—ì´ì „íŠ¸ì„œë²„ì—ì„œ ìˆ˜ëŸ‰ ì œí•œ í™•ì¸í•˜ëŠ” ë¶€ë¶„ì´ ìˆì–´ì•¼ í•˜ëŠ”ë° ì§€ê¸ˆì€ ì—†ëŠ” ìƒíƒœì´ë‹¤.
+	// ì—ì´ì „íŠ¸ê¹Œì§€ ë‹¤ë…€ì˜¬ ì´ìœ ê°€ í˜„ì¬ëŠ” ì—†ëŠ” ìƒíƒœ
 	SITEMCUSTOM sItemCustom( sNID );
 	if ( sItemCustom.IsEvent() != NULL )
 	{
@@ -945,7 +946,7 @@ CItemDrop* GLLandMan::DropGenItem ( D3DXVECTOR3 &vPos, const SNATIVEID &sNID, EM
 		return NULL;
 	}   
     
-    // ¾ÆÀÌÅÛ ¹ß»ı
+    // ì•„ì´í…œ ë°œìƒ
 	SITEMCUSTOM sITEM_NEW;
     if ( false == m_pGLGaeaServer->NewItemMake( sITEM_NEW, sNID, emGENTYPE ) )
     {
@@ -960,10 +961,10 @@ CItemDrop* GLLandMan::DropGenItem ( D3DXVECTOR3 &vPos, const SNATIVEID &sNID, EM
 	m_pGLGaeaServer->GetItemLimit()->LogItemLinkSkillOption( sITEM_NEW );
 	m_pGLGaeaServer->GetItemLimit()->LogItemAddonOption( sITEM_NEW );
 
-    // ¾ÆÀÌÅÛ ¿¡µğÆ®¿¡¼­ ÀÔ·ÂÇÑ °³Á¶ µî±Ş Àû¿ë ( DropGetItem, ¾ÆÁ÷Àº ¶§°¡ ¾Æ´Ñµí )
+    // ì•„ì´í…œ ì—ë””íŠ¸ì—ì„œ ì…ë ¥í•œ ê°œì¡° ë“±ê¸‰ ì ìš© ( DropGetItem, ì•„ì§ì€ ë•Œê°€ ì•„ë‹Œë“¯ )
 	//sITEM_NEW.cDAMAGE = (BYTE)pITEM->sBasicOp.wGradeAttack;
 	//sITEM_NEW.cDEFENSE = (BYTE)pITEM->sBasicOp.wGradeDefense;
-	//	·£´ı ¿É¼Ç »ı¼º.
+	//	ëœë¤ ì˜µì…˜ ìƒì„±.
 	if ( sITEM_NEW.GENERATE_RANDOM_OPT() )
     {
         GLItemLimit* pItemLimit = m_pGLGaeaServer->GetItemLimit();
@@ -979,7 +980,7 @@ CItemDrop* GLLandMan::DropItem(
     EMGROUP emGroup,
     DWORD dwHoldGID)
 {
-	// ¶³¾îÁú À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù.
+	// ë–¨ì–´ì§ˆ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤.
 	//
 	LANDQUADNODE* pLandNode = m_LandTree.FindNode ( (int)vPos.x, (int)vPos.z );
 	if (!pLandNode)
@@ -989,7 +990,7 @@ CItemDrop* GLLandMan::DropItem(
 	if ( !pItem )
 		return NULL;
 
-	// Global ID¸¦ ÇÒ´çÇÑ´Ù.
+	// Global IDë¥¼ í• ë‹¹í•œë‹¤.
 	if ( m_pLandManager->freeItemID.empty() == true )
         return NULL;
 
@@ -998,7 +999,7 @@ CItemDrop* GLLandMan::DropItem(
 	//CItemDrop *pNewItem = m_pLandManager->itemMemoryPool.getMem();
 	CItemDrop *pNewItem = m_pLandManager->itemMemoryPool.construct();
 
-	// ¾ÆÀÌÅÛ Á¤º¸ ( Á¾·ù, À§Ä¡ ).
+	// ì•„ì´í…œ ì •ë³´ ( ì¢…ë¥˜, ìœ„ì¹˜ ).
 	//
 	pNewItem->sItemCustom = *pItemCustom;
 	pNewItem->vPos = vPos;
@@ -1008,7 +1009,7 @@ CItemDrop* GLLandMan::DropItem(
 	pNewItem->dwHoldGID = dwHoldGID;
 	pNewItem->bLock = false;
 
-	// °ü¸® ID ºÎ¿©.
+	// ê´€ë¦¬ ID ë¶€ì—¬.
 	//
 	pNewItem->sMapID = GetGaeaMapID();
 	pNewItem->dwGlobID = dwGlobalID;
@@ -1017,14 +1018,14 @@ CItemDrop* GLLandMan::DropItem(
 	//////////////////////////////////////////////////////////////////////////
 	
 
-	// ÀÌÂÊÀÇ ¾ÆÀÌÅÛ Á¤º¸¸¦ Å¬¶óÀÌ¾ğÆ®¿¡ ¼Û½Å;
-	// °ü¸® ³ëµå Æ÷ÀÎÅÍ.
+	// ì´ìª½ì˜ ì•„ì´í…œ ì •ë³´ë¥¼ í´ë¼ì´ì–¸íŠ¸ì— ì†¡ì‹ ;
+	// ê´€ë¦¬ ë…¸ë“œ í¬ì¸í„°.
 	//
-	SetDropItem(dwGlobalID, pNewItem);                                                // - Àü¿ª
+	SetDropItem(dwGlobalID, pNewItem);                                                // - ì „ì—­
 	AddDropItemCount(pItemCustom->GetNativeID());
 
-	pNewItem->pQuadNode = pLandNode;												// - Æ®¸® ³ëµå.
-	pNewItem->pCellList = pLandNode->pData->m_ItemList.ADDHEAD ( pNewItem );		// - Æ®¸® ³ëµå.
+	pNewItem->pQuadNode = pLandNode;												// - íŠ¸ë¦¬ ë…¸ë“œ.
+	pNewItem->pCellList = pLandNode->pData->m_ItemList.ADDHEAD ( pNewItem );		// - íŠ¸ë¦¬ ë…¸ë“œ.
 
     m_pLandManager->freeItemID.pop_front();
 
@@ -1034,26 +1035,26 @@ CItemDrop* GLLandMan::DropItem(
 BOOL GLLandMan::DropMoney(D3DXVECTOR3 &vPos, LONGLONG lnAmount, bool bDropMonster /* = FALSE */, 
 						  EMGROUP emGroup/* =EMGROUP_ONE */, DWORD dwHoldGID/* =GAEAID_NULL  */)
 {
-	// ¶³¾îÁú À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù.
+	// ë–¨ì–´ì§ˆ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤.
 	//
 	LANDQUADNODE* pLandNode = m_LandTree.FindNode ( (int)vPos.x, (int)vPos.z );
 	if ( !pLandNode )
         return	FALSE;
 
-	// Global ID¸¦ ÇÒ´çÇÑ´Ù
+	// Global IDë¥¼ í• ë‹¹í•œë‹¤
 	if ( m_pLandManager->freeMoneyID.empty() == true )
         return FALSE;
 
     const DWORD dwGlobalID(m_pLandManager->freeMoneyID.front());
 
-	// ¸Ş¸ğ¸®¸¦ ÇÒ´ç.
+	// ë©”ëª¨ë¦¬ë¥¼ í• ë‹¹.
 	//
 	//CMoneyDrop *pNewMoney(m_pLandManager->moneyMemoryPool.getMem());
 	CMoneyDrop *pNewMoney(m_pLandManager->moneyMemoryPool.construct());
 
 	
 
-	// Money Á¤º¸ ( ¼ö·®, À§Ä¡ ).
+	// Money ì •ë³´ ( ìˆ˜ëŸ‰, ìœ„ì¹˜ ).
 	//
 	pNewMoney->fAge = 0.0f;
 	pNewMoney->vPos = vPos;
@@ -1061,7 +1062,7 @@ BOOL GLLandMan::DropMoney(D3DXVECTOR3 &vPos, LONGLONG lnAmount, bool bDropMonste
 	pNewMoney->emGroup = emGroup;
 	pNewMoney->dwHoldGID = dwHoldGID;
 
-	// °ü¸® ID ºÎ¿©.
+	// ê´€ë¦¬ ID ë¶€ì—¬.
 	//
 	pNewMoney->sMapID = GetBaseMapID();
 	pNewMoney->dwGlobID = dwGlobalID;
@@ -1070,12 +1071,12 @@ BOOL GLLandMan::DropMoney(D3DXVECTOR3 &vPos, LONGLONG lnAmount, bool bDropMonste
 	pNewMoney->bDropMonster = bDropMonster;
 	AddDropMoneyCount(lnAmount);
 
-	// °ü¸® ³ëµå Æ÷ÀÎÅÍ.
+	// ê´€ë¦¬ ë…¸ë“œ í¬ì¸í„°.
 	//
 	SetDropMoney(dwGlobalID, pNewMoney);
 
-	pNewMoney->pQuadNode = pLandNode;											// - Æ®¸® ³ëµå.
-	pNewMoney->pCellList = pLandNode->pData->m_MoneyList.ADDHEAD ( pNewMoney );	// - Æ®¸® ³ëµå.
+	pNewMoney->pQuadNode = pLandNode;											// - íŠ¸ë¦¬ ë…¸ë“œ.
+	pNewMoney->pCellList = pLandNode->pData->m_MoneyList.ADDHEAD ( pNewMoney );	// - íŠ¸ë¦¬ ë…¸ë“œ.
 
     m_pLandManager->freeMoneyID.pop_front();
 
@@ -1091,7 +1092,7 @@ DWORD GLLandMan::DropCrow( GLMobSchedule *pMobSch, bool bFirstCreateForInstMap )
 	{
 		PGLCROW pGLLeader = GET_GROUPLEADER( pMobSch->m_strGroupName );
 
-		// ¿¬»êÀÚ shortcutÀ¸·Î, pGLLeader °¡ NULL ÀÌ¸é, µÚÀÇ Á¶°ÇÀº °Ë»çÇÏÁö ¾Ê´Â´Ù //
+		// ì—°ì‚°ì shortcutìœ¼ë¡œ, pGLLeader ê°€ NULL ì´ë©´, ë’¤ì˜ ì¡°ê±´ì€ ê²€ì‚¬í•˜ì§€ ì•ŠëŠ”ë‹¤ //
 		if (pGLLeader != NULL && !pGLLeader->GetMobSchedule()->m_bEachregen)
 		{
 			STARGETID sTarget = GET_GROUPTARGET(pMobSch->m_strGroupName);
@@ -1147,19 +1148,27 @@ DWORD GLLandMan::DropCrow( GLMobSchedule *pMobSch, bool bFirstCreateForInstMap )
 
 	SNATIVEID sNativeID = pMobSch->m_CrowID;
 
+	// Suppress hostile monsters on configured Fishing Event maps (keeps NPCs intact).
+	if ( gsfeature::FishingConfig::Instance().ShouldSuppressMob( GetBaseMapID() ) )
+	{
+		const SCROWDATA* pFishCheckCrow = GLCrowDataMan::GetInstance().GetCrowData( sNativeID );
+		if ( pFishCheckCrow && pFishCheckCrow->m_emCrow == CROW_MOB )
+			return UINT_MAX;
+	}
+
 	
-	// ¶³¾îÁú À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù.
+	// ë–¨ì–´ì§ˆ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤.
 	//
 	LANDQUADNODE* pLandNode = m_LandTree.FindNode ( (int)vPos.x, (int)vPos.z );
 	if ( !pLandNode )	return	UINT_MAX;
 
-	// Global ID¸¦ ÇÒ´çÇÑ´Ù
+	// Global IDë¥¼ í• ë‹¹í•œë‹¤
     if ( m_pLandManager->freeCrowID.empty() == true )
         return UINT_MAX;
     
     const DWORD dwGlobalID(m_pLandManager->freeCrowID.front());    
 
-	// ¸Ş¸ğ¸®¸¦ ÇÒ´ç
+	// ë©”ëª¨ë¦¬ë¥¼ í• ë‹¹
 	GLCrow* pNewCrow = m_pGLGaeaServer->NEW_CROW();
 
     if ( pNewCrow ==NULL )
@@ -1179,19 +1188,19 @@ DWORD GLLandMan::DropCrow( GLMobSchedule *pMobSch, bool bFirstCreateForInstMap )
 	}
 
 
-	// °ü¸® ID ºÎ¿©.
+	// ê´€ë¦¬ ID ë¶€ì—¬.
 	//
 	pNewCrow->SetCurrentMap(m_mapID);
 	pNewCrow->m_dwCeID = pLandNode->dwCID;
 
-	// °ü¸® ³ëµå Æ÷ÀÎÅÍ.
+	// ê´€ë¦¬ ë…¸ë“œ í¬ì¸í„°.
 	//
-	SetCrow(dwGlobalID, pNewCrow);											// - Àü¿ª.
+	SetCrow(dwGlobalID, pNewCrow);											// - ì „ì—­.
 
-	pNewCrow->m_pQuadNode = pLandNode;											// - Æ®¸® ³ëµå.
-	pNewCrow->m_pCellNode = pLandNode->pData->m_CROWList.ADDHEAD ( pNewCrow );	// - Æ®¸® ³ëµå.
+	pNewCrow->m_pQuadNode = pLandNode;											// - íŠ¸ë¦¬ ë…¸ë“œ.
+	pNewCrow->m_pCellNode = pLandNode->pData->m_CROWList.ADDHEAD ( pNewCrow );	// - íŠ¸ë¦¬ ë…¸ë“œ.
 
-	// ¾Ë¸² ¸Ş½ÃÁö ÇÊ¿äÇÑÁö °Ë»çÈÄ ¸Ş½ÃÁö ¹ß»ı.
+	// ì•Œë¦¼ ë©”ì‹œì§€ í•„ìš”í•œì§€ ê²€ì‚¬í›„ ë©”ì‹œì§€ ë°œìƒ.
 	//
     if (pNewCrow->m_pCrowData->IsBoss())
     {
@@ -1220,7 +1229,7 @@ DWORD GLLandMan::DropCrow( GLMobSchedule *pMobSch, bool bFirstCreateForInstMap )
         }
 	}
 
-	// ±×·ì ¸÷ÀÌ¸é ±×·ì ¸÷¸®½ºÆ®¿¡ ³Ö´Â´Ù.
+	// ê·¸ë£¹ ëª¹ì´ë©´ ê·¸ë£¹ ëª¹ë¦¬ìŠ¤íŠ¸ì— ë„£ëŠ”ë‹¤.
 	if ( pNewCrow->IsGroupMember() )
 	{
 		ADD_GROUPMEMBER( pNewCrow->GetGroupName(), dwGlobalID );
@@ -1262,7 +1271,7 @@ DWORD GLLandMan::DropCrow ( GLMobSchedule *pMobSch, SNATIVEID sNID, FLOAT fPosX,
 	vPos.x = fPosX;
 	vPos.z = fPosY;
 
-	// ¶³¾îÁú À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù
+	// ë–¨ì–´ì§ˆ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤
 	LANDQUADNODE* pLandNode = m_LandTree.FindNode ( (int)vPos.x, (int)vPos.z );
 	if ( !pLandNode )
 		return	UINT_MAX;
@@ -1272,7 +1281,7 @@ DWORD GLLandMan::DropCrow ( GLMobSchedule *pMobSch, SNATIVEID sNID, FLOAT fPosX,
 
     const DWORD dwGlobalID(m_pLandManager->freeCrowID.front());
 
-	// ¸Ş¸ğ¸®¸¦ ÇÒ´ç
+	// ë©”ëª¨ë¦¬ë¥¼ í• ë‹¹
 	PGLCROW pNewCrow = m_pGLGaeaServer->NEW_CROW();
 	if ( NULL == pNewCrow )
 	{
@@ -1285,11 +1294,11 @@ DWORD GLLandMan::DropCrow ( GLMobSchedule *pMobSch, SNATIVEID sNID, FLOAT fPosX,
     DropCrowPreCreate(pNewCrow);
 
     /**
-        ¼­¹ö¿¡ Crow ¸¦ »ı¼º ÇÒ¶§ ¿ø·¡ ½ºÄÉÀÏÀ» ±âº» 0 À¸·Î Áá´Âµ¥
-        MobNpcEdit ¿Í LevelEdit ¿¡¼­ ½ºÄÉÀÏ ¼³Á¤ ±â´ÉÀÌ Ãß°¡µÊÀ¸·Î ÇØ¼­
-        ±âº» ½ºÄÉÀÏÀ» 1.0f ±â¹İÀ¸·Î º¯°æÇßÀ¸³ª ÀÌ ºÎºĞÀº
-        SCROWACTION ±¸Á¶Ã¼¿Í ¹­¿©ÀÖ°í ÀÌ ±¸Á¶Ã¼·Î ÀúÀåµÈ µ¥ÀÌÅÍµéÀÌ ÀÌ¹Ì Á¸ÀçÇÏ°í
-        ±âº»°ªÀ» 0 À¸·Î ÇØ³ö¼­ ÀÌ·¸°Ô º¯È¯À» ÇØ ÁÜ¿¡ ÁÖÀÇ ÇÑ´Ù.
+        ì„œë²„ì— Crow ë¥¼ ìƒì„± í• ë•Œ ì›ë˜ ìŠ¤ì¼€ì¼ì„ ê¸°ë³¸ 0 ìœ¼ë¡œ ì¤¬ëŠ”ë°
+        MobNpcEdit ì™€ LevelEdit ì—ì„œ ìŠ¤ì¼€ì¼ ì„¤ì • ê¸°ëŠ¥ì´ ì¶”ê°€ë¨ìœ¼ë¡œ í•´ì„œ
+        ê¸°ë³¸ ìŠ¤ì¼€ì¼ì„ 1.0f ê¸°ë°˜ìœ¼ë¡œ ë³€ê²½í–ˆìœ¼ë‚˜ ì´ ë¶€ë¶„ì€
+        SCROWACTION êµ¬ì¡°ì²´ì™€ ë¬¶ì—¬ìˆê³  ì´ êµ¬ì¡°ì²´ë¡œ ì €ì¥ëœ ë°ì´í„°ë“¤ì´ ì´ë¯¸ ì¡´ì¬í•˜ê³ 
+        ê¸°ë³¸ê°’ì„ 0 ìœ¼ë¡œ í•´ë†”ì„œ ì´ë ‡ê²Œ ë³€í™˜ì„ í•´ ì¤Œì— ì£¼ì˜ í•œë‹¤.
 
      */
     fScale = (fScale == 0.f ? 1.f : fScale);
@@ -1302,18 +1311,18 @@ DWORD GLLandMan::DropCrow ( GLMobSchedule *pMobSch, SNATIVEID sNID, FLOAT fPosX,
 		return UINT_MAX;
 	}
 
-	// °ü¸® ID ºÎ¿©
+	// ê´€ë¦¬ ID ë¶€ì—¬
 	pNewCrow->SetCurrentMap(m_mapID);	
 	pNewCrow->m_dwCeID = pLandNode->dwCID;
 	pNewCrow->SetGaeaID(dwGlobalID);
 
-	// °ü¸® ³ëµå Æ÷ÀÎÅÍ
-	SetCrow(dwGlobalID, pNewCrow);											// - Àü¿ª
+	// ê´€ë¦¬ ë…¸ë“œ í¬ì¸í„°
+	SetCrow(dwGlobalID, pNewCrow);											// - ì „ì—­
 
-	pNewCrow->m_pQuadNode = pLandNode;											// - Æ®¸® ³ëµå.
-	pNewCrow->m_pCellNode = pLandNode->pData->m_CROWList.ADDHEAD ( pNewCrow );	// - Æ®¸® ³ëµå.
+	pNewCrow->m_pQuadNode = pLandNode;											// - íŠ¸ë¦¬ ë…¸ë“œ.
+	pNewCrow->m_pCellNode = pLandNode->pData->m_CROWList.ADDHEAD ( pNewCrow );	// - íŠ¸ë¦¬ ë…¸ë“œ.
 
-	// ¾Ë¸² ¸Ş½ÃÁö ÇÊ¿äÇÑÁö °Ë»çÈÄ ¸Ş½ÃÁö ¹ß»ı.
+	// ì•Œë¦¼ ë©”ì‹œì§€ í•„ìš”í•œì§€ ê²€ì‚¬í›„ ë©”ì‹œì§€ ë°œìƒ.
 	//
     if (pNewCrow->m_pCrowData->IsBoss())
     {
@@ -1344,7 +1353,7 @@ DWORD GLLandMan::DropCrow ( GLMobSchedule *pMobSch, SNATIVEID sNID, FLOAT fPosX,
 
 	m_listDelGlobID.push_back( dwGlobalID );
 
-	// ±×·ì ¸÷ÀÌ¸é ±×·ì ¸÷¸®½ºÆ®¿¡ ³Ö´Â´Ù.
+	// ê·¸ë£¹ ëª¹ì´ë©´ ê·¸ë£¹ ëª¹ë¦¬ìŠ¤íŠ¸ì— ë„£ëŠ”ë‹¤.
 	if ( pNewCrow->IsGroupMember() )
 	{
 		ADD_GROUPMEMBER( pNewCrow->GetGroupName(), dwGlobalID );		
@@ -1369,12 +1378,12 @@ DWORD GLLandMan::DropCrow ( SNATIVEID sNID, float fPosX, float fPosY, float fRot
 	if ( NULL == m_pGLGaeaServer )
 		return UINT_MAX;
 
-	/// ½ºÄÉÁì·¯¿¡ µî·Ï;
+	/// ìŠ¤ì¼€ì¥´ëŸ¬ì— ë“±ë¡;
 	GLMobSchedule* pMobSchedule = new GLMobSchedule();
-	// m_pGLGaeaServer->NEW_MOBSCHEDULE(); ½ºÄÉÁì·¯¿¡¼­ °ü¸®ÇÏ°í ÀÖ¾î¼­ »ç¿ëÇÒ ¼ö ¾ø´Ù;
+	// m_pGLGaeaServer->NEW_MOBSCHEDULE(); ìŠ¤ì¼€ì¥´ëŸ¬ì—ì„œ ê´€ë¦¬í•˜ê³  ìˆì–´ì„œ ì‚¬ìš©í•  ìˆ˜ ì—†ë‹¤;
 	if ( pMobSchedule )
 	{
-		// Regen ¼³Á¤;
+		// Regen ì„¤ì •;
 		pMobSchedule->SetRegenTimer( 0.f, 0.f );
 
 		// Crow ID;
@@ -1389,11 +1398,11 @@ DWORD GLLandMan::DropCrow ( SNATIVEID sNID, float fPosX, float fPosY, float fRot
 		// Ex Mode;
 		//pMobSchedule->SetExMode();
 
-		// Once Layer ¿¡ ½ºÄÉÁì·¯ µî·Ï;
+		// Once Layer ì— ìŠ¤ì¼€ì¥´ëŸ¬ ë“±ë¡;
 		if ( FALSE == AddMobSchManLayer( dwLayerIndex, true ) )
 		{
-			// MobSchMan ÀÇ »ı¼º¿¡ ½ÇÆĞÇß´Ù¸é ½ºÄÉÁì·¯¸¦ µî·ÏÇÒ ¼ö ¾ø´Ù;
-			// ½ºÄÉÁì·¯¸¦ Á¦°ÅÇÏÀÚ;
+			// MobSchMan ì˜ ìƒì„±ì— ì‹¤íŒ¨í–ˆë‹¤ë©´ ìŠ¤ì¼€ì¥´ëŸ¬ë¥¼ ë“±ë¡í•  ìˆ˜ ì—†ë‹¤;
+			// ìŠ¤ì¼€ì¥´ëŸ¬ë¥¼ ì œê±°í•˜ì;
 			SAFE_DELETE( pMobSchedule );
 
 			return UINT_MAX;
@@ -1417,12 +1426,12 @@ DWORD GLLandMan::DropCrow ( SNATIVEID sNID, float fPosX, float fPosY, float fRot
 			}
 		}
 
-		// µî·Ï¿¡ ½ÇÆĞÇÒ °æ¿ì;
-		// ·ÎÁ÷»ó ÀÌ°÷¿¡´Â µé¾î¿Ã ¼ö ¾ø´Ù, µé¾î¿À¸é ¾ÈµÈ´Ù;
+		// ë“±ë¡ì— ì‹¤íŒ¨í•  ê²½ìš°;
+		// ë¡œì§ìƒ ì´ê³³ì—ëŠ” ë“¤ì–´ì˜¬ ìˆ˜ ì—†ë‹¤, ë“¤ì–´ì˜¤ë©´ ì•ˆëœë‹¤;
 		//
-		// [shhan][2016.08.02] ÁÖ¼®¿¡ µé¾î ¿Ã¼ö ¾ø´Ù¶ó°í µÇ¾î ÀÖ´Âµ¥ µé¾î¿À´Â »óÈ²ÀÌ »ı°Ü¼­, Server crash ¹ß»ıÇÔ.
-		//						spMobSch->AddMobSch( pMobSchedule ); ÀÌÀü¿¡´Â ½ÇÆĞ½Ã¿¡µµ ¼ÂÆÃÀÌ µÇ¾úÁö¸¸, ¼º°øÇÒ °æ¿ì ¼ÂÆÃÇÏµµ·Ï º¯°æÇÔ.
-		//						ÇöÀç´Â ÀÌÂÊÀ¸·Î µé¾î¿Ã ¼ö ÀÖ´Ù. ÇÏÁö¸¸ crash ¸¦ ¹ß»ı½ÃÅ°Áö ¾Êµµ·Ï ÇÑ´Ù.
+		// [shhan][2016.08.02] ì£¼ì„ì— ë“¤ì–´ ì˜¬ìˆ˜ ì—†ë‹¤ë¼ê³  ë˜ì–´ ìˆëŠ”ë° ë“¤ì–´ì˜¤ëŠ” ìƒí™©ì´ ìƒê²¨ì„œ, Server crash ë°œìƒí•¨.
+		//						spMobSch->AddMobSch( pMobSchedule ); ì´ì „ì—ëŠ” ì‹¤íŒ¨ì‹œì—ë„ ì…‹íŒ…ì´ ë˜ì—ˆì§€ë§Œ, ì„±ê³µí•  ê²½ìš° ì…‹íŒ…í•˜ë„ë¡ ë³€ê²½í•¨.
+		//						í˜„ì¬ëŠ” ì´ìª½ìœ¼ë¡œ ë“¤ì–´ì˜¬ ìˆ˜ ìˆë‹¤. í•˜ì§€ë§Œ crash ë¥¼ ë°œìƒì‹œí‚¤ì§€ ì•Šë„ë¡ í•œë‹¤.
 		sc::writeLogError( "Error!! Failed Drop Crow!!" );
 
 		m_pGLGaeaServer->RELEASE_MOBSCHEDULE( pMobSchedule );
@@ -1464,18 +1473,26 @@ DWORD GLLandMan::DropMaterial( GLMobSchedule *pMobSch, bool bFirstCreateForInstM
 
 	SNATIVEID sNativeID = pMobSch->m_CrowID;
 
-	// ¶³¾îÁú À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù.
+	// Suppress hostile monsters on configured Fishing Event maps (keeps NPCs intact).
+	if ( gsfeature::FishingConfig::Instance().ShouldSuppressMob( GetBaseMapID() ) )
+	{
+		const SCROWDATA* pFishCheckCrow = GLCrowDataMan::GetInstance().GetCrowData( sNativeID );
+		if ( pFishCheckCrow && pFishCheckCrow->m_emCrow == CROW_MOB )
+			return UINT_MAX;
+	}
+
+	// ë–¨ì–´ì§ˆ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤.
 	//
 	LANDQUADNODE* pLandNode = m_LandTree.FindNode ( (int)vPos.x, (int)vPos.z );
 	if ( !pLandNode )	return	UINT_MAX;
 
-	// Global ID¸¦ ÇÒ´çÇÑ´Ù
+	// Global IDë¥¼ í• ë‹¹í•œë‹¤
     if ( m_pLandManager->freeMaterialID.empty() == true )
         return UINT_MAX;
 
     const DWORD dwGlobalID(m_pLandManager->freeMaterialID.front());
 
-	// ¸Ş¸ğ¸®¸¦ ÇÒ´ç.
+	// ë©”ëª¨ë¦¬ë¥¼ í• ë‹¹.
 	//
 	PGLMATERIAL pNewMaterial = m_pGLGaeaServer->NEW_MATERIAL();
 	if ( NULL == pNewMaterial )
@@ -1492,16 +1509,16 @@ DWORD GLLandMan::DropMaterial( GLMobSchedule *pMobSch, bool bFirstCreateForInstM
 		return UINT_MAX;
 	}
 
-	// °ü¸® ID ºÎ¿©
+	// ê´€ë¦¬ ID ë¶€ì—¬
 	pNewMaterial->SetCurrentMap(m_mapID);
 	pNewMaterial->SetGaeaID(dwGlobalID);
 	pNewMaterial->m_dwCeID = pLandNode->dwCID;	
 
-	// °ü¸® ³ëµå Æ÷ÀÎÅÍ
-	SetMaterial(dwGlobalID, pNewMaterial);	// - Àü¿ª
+	// ê´€ë¦¬ ë…¸ë“œ í¬ì¸í„°
+	SetMaterial(dwGlobalID, pNewMaterial);	// - ì „ì—­
 
-	pNewMaterial->m_pQuadNode = pLandNode;											// - Æ®¸® ³ëµå.
-	pNewMaterial->m_pCellNode = pLandNode->pData->m_MaterialList.ADDHEAD ( pNewMaterial );	// - Æ®¸® ³ëµå.
+	pNewMaterial->m_pQuadNode = pLandNode;											// - íŠ¸ë¦¬ ë…¸ë“œ.
+	pNewMaterial->m_pCellNode = pLandNode->pData->m_MaterialList.ADDHEAD ( pNewMaterial );	// - íŠ¸ë¦¬ ë…¸ë“œ.
 
     m_pLandManager->freeMaterialID.pop_front();
 
@@ -1522,23 +1539,23 @@ DWORD GLLandMan::DropMaterial ( SNATIVEID sNID, float fPosX, float fPosY )
 	DWORD dwCoID;
 	BOOL bCol;
 
-	// ¼Ò¼öÁ¡ Á¤¹Ğµµ °ü·Ã ¹®Á¦ È®ÀÎ IsCollision
+	// ì†Œìˆ˜ì  ì •ë°€ë„ ê´€ë ¨ ë¬¸ì œ í™•ì¸ IsCollision
 	spNavi->IsCollision ( vPos+D3DXVECTOR3(0.0f, 600.0f,0.0f), vPos+D3DXVECTOR3(0.0f, -500.0f,0.0f), vCollision, dwCoID, bCol );
 	if ( !bCol )
 		return UINT_MAX;
 
-	// ¶³¾îÁú À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù.
+	// ë–¨ì–´ì§ˆ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤.
 	//
 	LANDQUADNODE* pLandNode = m_LandTree.FindNode ( (int)fPosX, (int)fPosY );
 	if ( !pLandNode )	return	UINT_MAX;
 
-	// Global ID¸¦ ÇÒ´çÇÑ´Ù
+	// Global IDë¥¼ í• ë‹¹í•œë‹¤
     if ( m_pLandManager->freeMaterialID.empty() == true )
         return UINT_MAX;
 
     const DWORD dwGlobalID(m_pLandManager->freeMaterialID.front());
 
-	// ¸Ş¸ğ¸®¸¦ ÇÒ´ç.
+	// ë©”ëª¨ë¦¬ë¥¼ í• ë‹¹.
 	//
 	PGLMATERIAL pNewMaterial = m_pGLGaeaServer->NEW_MATERIAL();
 	if ( NULL == pNewMaterial )
@@ -1554,16 +1571,16 @@ DWORD GLLandMan::DropMaterial ( SNATIVEID sNID, float fPosX, float fPosY )
 		return UINT_MAX;
 	}
 
-	// °ü¸® ID ºÎ¿©
+	// ê´€ë¦¬ ID ë¶€ì—¬
 	pNewMaterial->SetCurrentMap(m_mapID);
 	pNewMaterial->SetGaeaID(dwGlobalID);
 	pNewMaterial->m_dwCeID = pLandNode->dwCID;
 
-	// °ü¸® ³ëµå Æ÷ÀÎÅÍ
-	SetMaterial(dwGlobalID, pNewMaterial); // - Àü¿ª.
+	// ê´€ë¦¬ ë…¸ë“œ í¬ì¸í„°
+	SetMaterial(dwGlobalID, pNewMaterial); // - ì „ì—­.
 
-	pNewMaterial->m_pQuadNode = pLandNode;											        // - Æ®¸® ³ëµå.
-	pNewMaterial->m_pCellNode = pLandNode->pData->m_MaterialList.ADDHEAD ( pNewMaterial );	// - Æ®¸® ³ëµå.
+	pNewMaterial->m_pQuadNode = pLandNode;											        // - íŠ¸ë¦¬ ë…¸ë“œ.
+	pNewMaterial->m_pCellNode = pLandNode->pData->m_MaterialList.ADDHEAD ( pNewMaterial );	// - íŠ¸ë¦¬ ë…¸ë“œ.
 
 	m_listDelGlobIDMat.push_back( dwGlobalID );
 
@@ -1585,14 +1602,14 @@ DWORD GLLandMan::DropSummon ( PGLSUMMON pInSummonInfo, const D3DXVECTOR3 &vPos, 
 	if ( !pInSummonInfo )
 		return UINT_MAX;
 
-	// ¿äÃ» ÄÉ¸¯ÅÍ°¡ À¯È¿¼º Ã¼Å©
+	// ìš”ì²­ ì¼€ë¦­í„°ê°€ ìœ íš¨ì„± ì²´í¬
 	ServerActor* pOwner = m_pGLGaeaServer->GetActor( this, pInSummonInfo->m_sOwnerID );
 	//GLChar* pOwner = m_pGLGaeaServer->GetChar( pInSummonInfo->m_dwOwnerGaeaID );
 	if ( !pOwner ){
 		return UINT_MAX;
 	}
 
-	// ¼Ò¼öÁ¡ Á¤¹Ğµµ °ü·Ã ¹®Á¦ È®ÀÎ IsCollision
+	// ì†Œìˆ˜ì  ì •ë°€ë„ ê´€ë ¨ ë¬¸ì œ í™•ì¸ IsCollision
 	D3DXVECTOR3 vPosition(vPos.x, vPos.y, vPos.z);
 	D3DXVECTOR3 vCollision;
 
@@ -1610,17 +1627,17 @@ DWORD GLLandMan::DropSummon ( PGLSUMMON pInSummonInfo, const D3DXVECTOR3 &vPos, 
 		vPosition = vCollision;
 	}
 
-	// ¶³¾îÁú À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù.
+	// ë–¨ì–´ì§ˆ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤.
 	LANDQUADNODE* pLandNode = m_LandTree.FindNode ( (int)vPosition.x, (int)vPosition.z );
 	if ( !pLandNode )	return	UINT_MAX;
 
-	// GUID »ı¼º
+	// GUID ìƒì„±
     if ( m_pLandManager->freeSummonID.empty() == true )
         return UINT_MAX;
 
     const DWORD dwGlobalID(m_pLandManager->freeSummonID.front());
 
-	// ¼ÒÈ¯¼ö »ı¼º
+	// ì†Œí™˜ìˆ˜ ìƒì„±
 	PGLSUMMONFIELD pNewSummon(NULL);
 	pNewSummon = m_pGLGaeaServer->NEW_SUMMON ();
 	if ( NULL == pNewSummon )
@@ -1630,12 +1647,12 @@ DWORD GLLandMan::DropSummon ( PGLSUMMON pInSummonInfo, const D3DXVECTOR3 &vPos, 
 	HRESULT hr = pNewSummon->Create ( m_pd3dDevice, this, pInSummonInfo, pOwner, vCollision, sTarget );
 	if ( FAILED ( hr ) )
 	{
-		// »ı¼º½ÇÆĞ Ã³¸®
+		// ìƒì„±ì‹¤íŒ¨ ì²˜ë¦¬
 		m_pGLGaeaServer->RELEASE_SUMMON ( pNewSummon );
 		return UINT_MAX;
 	}
 
-	// °ü¸® ID ºÎ¿©.
+	// ê´€ë¦¬ ID ë¶€ì—¬.
 	//
 	pNewSummon->SetCurrentMap(m_mapID);
 	pNewSummon->SetGaeaID(dwGlobalID);	
@@ -1643,21 +1660,21 @@ DWORD GLLandMan::DropSummon ( PGLSUMMON pInSummonInfo, const D3DXVECTOR3 &vPos, 
 	pNewSummon->SetAIType( dwAIType );
 	pNewSummon->SetEnableEventSkill( bEventSkill );
 
-	// °ü¸® ³ëµå Æ÷ÀÎÅÍ.
+	// ê´€ë¦¬ ë…¸ë“œ í¬ì¸í„°.
 	//
-	SetSummon(dwGlobalID, pNewSummon); // - Àü¿ª.
+	SetSummon(dwGlobalID, pNewSummon); // - ì „ì—­.
 
-	//pNewSummon->m_pGlobNode = m_GlobSummonList.ADDHEAD ( pNewSummon );				    // - Àü¿ª.
-	pNewSummon->m_pQuadNode = pLandNode;											    // - Æ®¸® ³ëµå.
-	pNewSummon->m_pCellNode = pLandNode->pData->m_SummonList.ADDHEAD ( pNewSummon );	// - Æ®¸® ³ëµå.
+	//pNewSummon->m_pGlobNode = m_GlobSummonList.ADDHEAD ( pNewSummon );				    // - ì „ì—­.
+	pNewSummon->m_pQuadNode = pLandNode;											    // - íŠ¸ë¦¬ ë…¸ë“œ.
+	pNewSummon->m_pCellNode = pLandNode->pData->m_SummonList.ADDHEAD ( pNewSummon );	// - íŠ¸ë¦¬ ë…¸ë“œ.
 
-	// Note : ¼ÒÈ¯ °¹¼ö °Ë»ç
+	// Note : ì†Œí™˜ ê°¯ìˆ˜ ê²€ì‚¬
 	//
 	SUMMON_TYPE emType = pNewSummon->GETSUMMONTYPE();
 	DWORD dwTypeMaxSummon = 0;
 	if ( emType < SUMMON_TYPE_SIZE && emType != SUMMON_TYPE_NONE )
 	{
-		// Å¸ÀÔº° ÃÖ´ë ¼ÒÈ¯ °¹¼ö °Ë»ç;
+		// íƒ€ì…ë³„ ìµœëŒ€ ì†Œí™˜ ê°¯ìˆ˜ ê²€ì‚¬;
 		dwTypeMaxSummon = GLCONST_SUMMON::dwMaxSummon[emType];
 	}
 
@@ -1669,14 +1686,14 @@ DWORD GLLandMan::DropSummon ( PGLSUMMON pInSummonInfo, const D3DXVECTOR3 &vPos, 
 		dwAITypeMaxSummon = spScriptedFSM->GetTypeMaxCount();
 	}
 
-	// °¢ AI Typeº° Á¦ÇÑ + 10°³ Á¦ÇÑ;
+	// ê° AI Typeë³„ ì œí•œ + 10ê°œ ì œí•œ;
 	if ( dwTypeMaxSummon <= pOwner->GetChildSummonTypeCount( emType ) ||
 		dwAITypeMaxSummon <= pOwner->GetChildSummonAITypeCount( dwAIType ) ||
 		10 <= pOwner->GetChildCrowCount() )
 	{
 		bool bFalling = false;
 
-		// Script °ü¸® ¼ÒÈ¯¼ö°¡ ¾Æ´Ñ °æ¿ì;
+		// Script ê´€ë¦¬ ì†Œí™˜ìˆ˜ê°€ ì•„ë‹Œ ê²½ìš°;
 		if ( SUMMON_TYPE_NORMAL != emType )
 		{
 			if ( dwTypeMaxSummon <= pOwner->GetChildSummonTypeCount( emType ) ||
@@ -1702,7 +1719,7 @@ DWORD GLLandMan::DropSummon ( PGLSUMMON pInSummonInfo, const D3DXVECTOR3 &vPos, 
 		}
 	}
 
-	// °°Àº CrowIDÀÇ ÃÖ´ë ¼ÒÈ¯ °³¼ö Á¦ÇÑÀÇ °æ¿ì;
+	// ê°™ì€ CrowIDì˜ ìµœëŒ€ ì†Œí™˜ ê°œìˆ˜ ì œí•œì˜ ê²½ìš°;
 	if ( dwMaxSummon <= pOwner->GetChildSummonIDCount( pNewSummon->m_sSummonID ) )
 	{
 		Faction::GLActorID sRemoveSummonID = pOwner->RemoveFirstChildSummon( emType, dwAIType, pNewSummon->m_sSummonID );
@@ -1714,7 +1731,7 @@ DWORD GLLandMan::DropSummon ( PGLSUMMON pInSummonInfo, const D3DXVECTOR3 &vPos, 
 		}
 	}
 
-	// ÁÖÀÎ¿¡°Ô GUID µî·Ï
+	// ì£¼ì¸ì—ê²Œ GUID ë“±ë¡
 	//
 	//pOwner->m_dwSummonGUIDList.insert(pOwner->m_dwSummonGUIDList.end(), dwGlobalID);
 	pOwner->InsertChildCrow( Faction::GLActorID( CROW_SUMMON, dwGlobalID ) );
@@ -1736,7 +1753,7 @@ BOOL GLLandMan::DropOutSummon ( DWORD dwGlobID, const BOOL bErrlog )
 		return FALSE;
 	}
 
-	// Note : ÁÖÀÎ¿¡°Ô ÇØÁö
+	// Note : ì£¼ì¸ì—ê²Œ í•´ì§€
 	ServerActor* pSummonOwner = m_pGLGaeaServer->GetActor( this, pSummon->m_sOwnerID );
 	//GLChar* pSummonOwner = m_pGLGaeaServer->GetChar64(pSummon->m_OwnerDbNum, pSummon->m_OwnerSvrGroupNum);
 	if ( !pSummonOwner )
@@ -1749,7 +1766,7 @@ BOOL GLLandMan::DropOutSummon ( DWORD dwGlobID, const BOOL bErrlog )
 	//pSummonOwner->m_dwSummonGUIDList.remove(dwGlobID);
 	pSummonOwner->RemoveChildCrow( Faction::GLActorID( CROW_SUMMON, dwGlobID ) );
 
-	// Global-ID ÇØÁö
+	// Global-ID í•´ì§€
     m_pLandManager->freeSummonID.push_back(dwGlobID);
 	ResetSummon(dwGlobID);
 	
@@ -1766,7 +1783,7 @@ BOOL GLLandMan::DropOutSummon ( DWORD dwGlobID, const BOOL bErrlog )
 		}
 	}
 
-	// ¸Ş¸ğ¸® ÇØÁö.
+	// ë©”ëª¨ë¦¬ í•´ì§€.
 	//
 	m_pGLGaeaServer->RELEASE_SUMMON ( pSummon );
 
@@ -1780,11 +1797,11 @@ BOOL GLLandMan::DropOutItem( DWORD dwGlobID, bool DbUpdate /*= false*/ )
     if (!pItemDrop)
         return FALSE;
 	
-	// Global-ID ÇØÁö
+	// Global-ID í•´ì§€
     m_pLandManager->freeItemID.push_back(dwGlobID);
 	ResetDropItem(dwGlobID);
 
-	// QuadNode-List ÇØÁö.
+	// QuadNode-List í•´ì§€.
 	//
 	LANDQUADNODE* pLandNode = pItemDrop->pQuadNode;
 	if ( pLandNode && pLandNode->pData )
@@ -1799,18 +1816,18 @@ BOOL GLLandMan::DropOutItem( DWORD dwGlobID, bool DbUpdate /*= false*/ )
 		}
 	}
 
-	// ÆÖÄ«µåÀÏ °æ¿ì ¾ÆÀÌÅÛÀÌ »ç¶óÁö¸é ÆÖDB »èÁ¦
+	// íŒ»ì¹´ë“œì¼ ê²½ìš° ì•„ì´í…œì´ ì‚¬ë¼ì§€ë©´ íŒ»DB ì‚­ì œ
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem( pItemDrop->sItemCustom.GetNativeID() );
 	if ( pITEM && pITEM->sBasicOp.emItemType == ITEM_PET_CARD && pItemDrop->sItemCustom.PetDbNum() != 0 )
 	{
-		// ÆêÄ«µå ·ÎÁ÷ º¯°æÀ¸·Î DB»èÁ¦ Á¦°ÅÇÏ°í ·Î±× Ãß°¡
+		// í«ì¹´ë“œ ë¡œì§ ë³€ê²½ìœ¼ë¡œ DBì‚­ì œ ì œê±°í•˜ê³  ë¡œê·¸ ì¶”ê°€
 		sc::writeLogError(
             sc::string::format(
                 "GLLandMan Error PetCard Delet -> PetNum : %1%",
                 pItemDrop->sItemCustom.PetDbNum()));
 	}
 
-	// µğºñ Ã³¸®
+	// ë””ë¹„ ì²˜ë¦¬
 	if ( DbUpdate )
 	{
 		if ( db::DB_NONE != pItemDrop->sItemCustom.GetDbState() && db::DB_INSERT != pItemDrop->sItemCustom.GetDbState() )
@@ -1821,7 +1838,7 @@ BOOL GLLandMan::DropOutItem( DWORD dwGlobID, bool DbUpdate /*= false*/ )
 		}
 	}
 
-	// ¸Ş¸ğ¸® ÇØÁö.
+	// ë©”ëª¨ë¦¬ í•´ì§€.
 	//
 	//m_pLandManager->itemMemoryPool.releaseMem(pItemDrop);
 	m_pLandManager->itemMemoryPool.destroy(pItemDrop);
@@ -1837,11 +1854,11 @@ BOOL GLLandMan::DropOutMoney ( DWORD dwGlobID )
 	if (!pMoneyDrop)
 		return FALSE;
 	
-	// Global-ID ÇØÁö
+	// Global-ID í•´ì§€
     m_pLandManager->freeMoneyID.push_back(dwGlobID);
 	ResetDropMoney(dwGlobID);
 
-	// QuadNode-List ÇØÁö
+	// QuadNode-List í•´ì§€
 	LANDQUADNODE* pLandNode = pMoneyDrop->pQuadNode;
 	if ( pLandNode && pLandNode->pData )
 	{
@@ -1855,7 +1872,7 @@ BOOL GLLandMan::DropOutMoney ( DWORD dwGlobID )
 		}
 	}
 
-	// ¸Ş¸ğ¸® ÇØÁö.
+	// ë©”ëª¨ë¦¬ í•´ì§€.
 	//
 	//m_pLandManager->moneyMemoryPool.releaseMem(pMoneyDrop);
 	m_pLandManager->moneyMemoryPool.destroy(pMoneyDrop);
@@ -1896,7 +1913,7 @@ BOOL GLLandMan::DropOutCrow ( DWORD dwGlobID )
     if ( !pCrow )
 		return FALSE;
 
-	// ±×·ì ¸÷ÀÌ¸é ±×·ì ¸÷¸®½ºÆ®¿¡¼­ »«´Ù
+	// ê·¸ë£¹ ëª¹ì´ë©´ ê·¸ë£¹ ëª¹ë¦¬ìŠ¤íŠ¸ì—ì„œ ëº€ë‹¤
 	if ( pCrow->IsGroupMember() )
 	{
 		DEL_GROUPMEMBER( pCrow->GetGroupName(), dwGlobID );
@@ -1907,11 +1924,11 @@ BOOL GLLandMan::DropOutCrow ( DWORD dwGlobID )
 		}
 	}
 
-	// Global-ID ÇØÁö
+	// Global-ID í•´ì§€
     m_pLandManager->freeCrowID.push_back(dwGlobID);
 	ResetCrow(dwGlobID);
 
-	// QuadNode-List ÇØÁö.
+	// QuadNode-List í•´ì§€.
 	//
 	LANDQUADNODE* pLandNode = pCrow->m_pQuadNode;
 	if ( pLandNode && pLandNode->pData )
@@ -1926,10 +1943,10 @@ BOOL GLLandMan::DropOutCrow ( DWORD dwGlobID )
 		}
 	}
 
-	// ¸¸ÀÏ ¸÷ ½ºÄÉÁìÀ» ½Â°è(¸µÅ©)½ÃÄ×´Ù¸é ¸÷½ºÄÉÁìÀÇ ÇÃ·¡±×¸¦ ±×´ë·Î µĞ´Ù.
+	// ë§Œì¼ ëª¹ ìŠ¤ì¼€ì¥´ì„ ìŠ¹ê³„(ë§í¬)ì‹œì¼°ë‹¤ë©´ ëª¹ìŠ¤ì¼€ì¥´ì˜ í”Œë˜ê·¸ë¥¼ ê·¸ëŒ€ë¡œ ë‘”ë‹¤.
 	if( !pCrow->m_pCrowData->m_sAction.m_bMobLink )
 	{
-		// ¸÷½ºÄÉÁìÀÇ »ıÁ¸ ÇÃ·¡±×¸¦ ¿ÀÇÁ½ÃÅ´.
+		// ëª¹ìŠ¤ì¼€ì¥´ì˜ ìƒì¡´ í”Œë˜ê·¸ë¥¼ ì˜¤í”„ì‹œí‚´.
 		GLMobSchedule* pMobSch = pCrow->GetMobSchedule();
 		if ( pMobSch )
 		{
@@ -1938,7 +1955,7 @@ BOOL GLLandMan::DropOutCrow ( DWORD dwGlobID )
 		}
 	}
 
-	// ¸Ş¸ğ¸® ÇØÁö
+	// ë©”ëª¨ë¦¬ í•´ì§€
 	m_pGLGaeaServer->RELEASE_CROW ( pCrow );
 	//SAFE_DELETE ( pCrow );
 
@@ -1978,11 +1995,11 @@ BOOL GLLandMan::DropOutMaterial ( DWORD dwGlobID )
 	if (!pMaterial)
 		return FALSE;
 
-	// Global-ID ÇØÁö
+	// Global-ID í•´ì§€
     m_pLandManager->freeMaterialID.push_back(dwGlobID);
 	ResetMaterial(dwGlobID);
 	
-	// QuadNode-List ÇØÁö
+	// QuadNode-List í•´ì§€
 	LANDQUADNODE* pLandNode = pMaterial->m_pQuadNode;	
 	if ( pLandNode && pLandNode->pData )
 	{
@@ -1996,7 +2013,7 @@ BOOL GLLandMan::DropOutMaterial ( DWORD dwGlobID )
 		}
 	}
 
-	// ¸÷½ºÄÉÁìÀÇ »ıÁ¸ ÇÃ·¡±×¸¦ ¿ÀÇÁ½ÃÅ´.
+	// ëª¹ìŠ¤ì¼€ì¥´ì˜ ìƒì¡´ í”Œë˜ê·¸ë¥¼ ì˜¤í”„ì‹œí‚´.
 	GLMobSchedule* pMobSch = pMaterial->GetMobSchedule();
 	if ( pMobSch )
 	{
@@ -2004,7 +2021,7 @@ BOOL GLLandMan::DropOutMaterial ( DWORD dwGlobID )
 		//pMobSch->m_dwGlobID = UINT_MAX;
 	}
 
-	// ¸Ş¸ğ¸® ÇØÁö
+	// ë©”ëª¨ë¦¬ í•´ì§€
 	m_pGLGaeaServer->RELEASE_MATERIAL ( pMaterial );
 
 	return TRUE;
@@ -2017,7 +2034,7 @@ BOOL GLLandMan::MoveCrow ( DWORD dwGlobID, const D3DXVECTOR3 &vPos )
 	GLCrow* pCrow = GetCrow(dwGlobID);
 	if( !pCrow )
 	{
-		// Note : Level Edit ÀÛ¾÷½Ã ¿©±â¼­ NULL °ªÀÌ ³ª¿Ô´Ù. 
+		// Note : Level Edit ì‘ì—…ì‹œ ì—¬ê¸°ì„œ NULL ê°’ì´ ë‚˜ì™”ë‹¤. 
 		sc::writeLogError(std::string("GLLandMan::MoveCrow() - pCrow==NULL"));
 		return FALSE;
 	}
@@ -2031,16 +2048,16 @@ BOOL GLLandMan::MoveCrow ( DWORD dwGlobID, const D3DXVECTOR3 &vPos )
 		return FALSE;
 	}
 
-	// Á¾Àü ¼¿¿¡¼­ ¹ş¾î³ªÁö ¾Ê¾ÒÀ» °æ¿ì ±×´ë·Î µĞ´Ù
+	// ì¢…ì „ ì…€ì—ì„œ ë²—ì–´ë‚˜ì§€ ì•Šì•˜ì„ ê²½ìš° ê·¸ëŒ€ë¡œ ë‘”ë‹¤
 	if ( pPrevNode->IsWithInThisNode ( (int)vPos.x, (int)vPos.z ) )
 		return FALSE;
 
-	// »õ ÁöÁ¡ÀÇ À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù.
+	// ìƒˆ ì§€ì ì˜ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤.
 	LANDQUADNODE* pNextNode = m_LandTree.FindNode ( (int)vPos.x, (int)vPos.z );
 	if ( !pNextNode )
 		return FALSE;
 
-	// ÀÌÀü ¸®½ºÆ®¿¡¼­ Á¦°Å.	
+	// ì´ì „ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì œê±°.	
 	if ( pPrevNode && pPrevNode->pData )
 	{
 		if ( pPrevNode->pData->m_CROWList.DELNODE ( pCrow->m_pCellNode ) == false )
@@ -2067,9 +2084,9 @@ BOOL GLLandMan::MoveCrow ( DWORD dwGlobID, const D3DXVECTOR3 &vPos )
 	//	
 
 
-	// Ã£Àº ³ëµå¿¡ »ğÀÔ.
-	pCrow->m_pQuadNode = pNextNode;											// - Æ®¸® ³ëµå.
-	pCrow->m_pCellNode = pNextNode->pData->m_CROWList.ADDHEAD ( pCrow );	// - Æ®¸® ³ëµå.
+	// ì°¾ì€ ë…¸ë“œì— ì‚½ì….
+	pCrow->m_pQuadNode = pNextNode;											// - íŠ¸ë¦¬ ë…¸ë“œ.
+	pCrow->m_pCellNode = pNextNode->pData->m_CROWList.ADDHEAD ( pCrow );	// - íŠ¸ë¦¬ ë…¸ë“œ.
 		//mjeon
 		//sc::CGLLIST.ADDHEAD() returns the pointer of newly added node(pointer of sc::SGLNODE).
 		//IOW, pCrow->m_pCellNode points the node of itself in the linked-list.
@@ -2176,7 +2193,7 @@ BOOL GLLandMan::RemoveChar ( GLChar* pChar )
 	if( !pChar )
 		return FALSE;
 
-	// Faction ÀÌ ÀÖ´Ù¸é Á¦°ÅÇÑ´Ù;
+	// Faction ì´ ìˆë‹¤ë©´ ì œê±°í•œë‹¤;
 	Faction::ManagerField* pFactionMan = GetFactionManager();
 	if ( pFactionMan )
 	{
@@ -2235,18 +2252,18 @@ BOOL GLLandMan::MovePet ( DWORD dwGUID, const D3DXVECTOR3 &vPos )
 	if ( !pOwner->IsActState(EM_GETVA_AFTER) )
 		return FALSE;
 
-	// Á¾Àü ¼¿¿¡¼­ ¹ş¾î³ªÁö ¾Ê¾ÒÀ» °æ¿ì ±×´ë·Î µĞ´Ù
+	// ì¢…ì „ ì…€ì—ì„œ ë²—ì–´ë‚˜ì§€ ì•Šì•˜ì„ ê²½ìš° ê·¸ëŒ€ë¡œ ë‘”ë‹¤
 	LANDQUADNODE* pPrevNode = pPet->m_pQuadNode;
 	if ( pPrevNode )
         if ( pPrevNode->IsWithInThisNode ( (int)vPos.x, (int)vPos.z ) )
 			return FALSE;
 
-	// »õ ÁöÁ¡ÀÇ À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù.
+	// ìƒˆ ì§€ì ì˜ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤.
 	LANDQUADNODE* pNextNode = m_LandTree.FindNode ( (int)vPos.x, (int)vPos.z );
 	if ( !pNextNode )
 		return FALSE;
 
-	// ÀÌÀü ¸®½ºÆ®¿¡¼­ Á¦°Å.
+	// ì´ì „ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì œê±°.
 	if ( pPrevNode && pPrevNode->pData )
 	{
 		if ( pPrevNode->pData->m_PETList.DELNODE ( pPet->m_pCellNode ) == false )
@@ -2259,9 +2276,9 @@ BOOL GLLandMan::MovePet ( DWORD dwGUID, const D3DXVECTOR3 &vPos )
 		}
 	}
 
-	// Ã£Àº ³ëµå¿¡ »ğÀÔ.
-	pPet->m_pQuadNode = pNextNode;										// - Æ®¸® ³ëµå.
-	pPet->m_pCellNode = pNextNode->pData->m_PETList.ADDHEAD ( pPet );	// - Æ®¸® ³ëµå.
+	// ì°¾ì€ ë…¸ë“œì— ì‚½ì….
+	pPet->m_pQuadNode = pNextNode;										// - íŠ¸ë¦¬ ë…¸ë“œ.
+	pPet->m_pCellNode = pNextNode->pData->m_PETList.ADDHEAD ( pPet );	// - íŠ¸ë¦¬ ë…¸ë“œ.
 
 	return TRUE;
 }
@@ -2285,16 +2302,16 @@ BOOL GLLandMan::MoveSummon ( DWORD dwGUID, const D3DXVECTOR3 &vPos )
 		return FALSE;
 	}
 
-	// Á¾Àü ¼¿¿¡¼­ ¹ş¾î³ªÁö ¾Ê¾ÒÀ» °æ¿ì ±×´ë·Î µĞ´Ù
+	// ì¢…ì „ ì…€ì—ì„œ ë²—ì–´ë‚˜ì§€ ì•Šì•˜ì„ ê²½ìš° ê·¸ëŒ€ë¡œ ë‘”ë‹¤
 	if ( pPrevNode->IsWithInThisNode ( (int)vPos.x, (int)vPos.z ) )
 		return FALSE;
 
-	// »õ ÁöÁ¡ÀÇ À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù.
+	// ìƒˆ ì§€ì ì˜ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤.
 	LANDQUADNODE* pNextNode = m_LandTree.FindNode ( (int)vPos.x, (int)vPos.z );
 	if ( !pNextNode )
 		return FALSE;
 
-	// ÀÌÀü ¸®½ºÆ®¿¡¼­ Á¦°Å.
+	// ì´ì „ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì œê±°.
 	if ( pPrevNode && pPrevNode->pData )
 	{
 		if ( pPrevNode->pData->m_SummonList.DELNODE ( pSummon->m_pCellNode ) == false )
@@ -2307,9 +2324,9 @@ BOOL GLLandMan::MoveSummon ( DWORD dwGUID, const D3DXVECTOR3 &vPos )
 		}
 	}
 
-	// Ã£Àº ³ëµå¿¡ »ğÀÔ.
-	pSummon->m_pQuadNode = pNextNode;											// - Æ®¸® ³ëµå.
-	pSummon->m_pCellNode = pNextNode->pData->m_SummonList.ADDHEAD ( pSummon );	// - Æ®¸® ³ëµå.
+	// ì°¾ì€ ë…¸ë“œì— ì‚½ì….
+	pSummon->m_pQuadNode = pNextNode;											// - íŠ¸ë¦¬ ë…¸ë“œ.
+	pSummon->m_pCellNode = pNextNode->pData->m_SummonList.ADDHEAD ( pSummon );	// - íŠ¸ë¦¬ ë…¸ë“œ.
 
 	return TRUE;
 }
@@ -2331,18 +2348,18 @@ BOOL GLLandMan::MoveChar ( DWORD dwGaeaID, const D3DXVECTOR3 &vPos )
 
 	LANDQUADNODE* pPrevNode = pChar->m_pQuadNode;
 
-	// Á¾Àü ¼¿¿¡¼­ ¹ş¾î³ªÁö ¾Ê¾ÒÀ» °æ¿ì ±×´ë·Î µĞ´Ù.
+	// ì¢…ì „ ì…€ì—ì„œ ë²—ì–´ë‚˜ì§€ ì•Šì•˜ì„ ê²½ìš° ê·¸ëŒ€ë¡œ ë‘”ë‹¤.
 	//
 	if ( pPrevNode )
 		if ( pPrevNode->IsWithInThisNode ( (int)vPos.x, (int)vPos.z ) )
 			return FALSE;
 
-	// »õ ÁöÁ¡ÀÇ À§Ä¡ ³ëµå¸¦ Ã£´Â´Ù.
+	// ìƒˆ ì§€ì ì˜ ìœ„ì¹˜ ë…¸ë“œë¥¼ ì°¾ëŠ”ë‹¤.
 	LANDQUADNODE* pNextNode = m_LandTree.FindNode ( (int)vPos.x, (int)vPos.z );
 	if ( !pNextNode )
 		return FALSE;
 
-	// ÀÌÀü ¸®½ºÆ®¿¡¼­ Á¦°Å.
+	// ì´ì „ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì œê±°.
 	if ( pPrevNode && pPrevNode->pData )
 	{
 		if ( pPrevNode->pData->m_PCList.DELNODE ( pChar->m_pCellNode ) == false )
@@ -2355,9 +2372,9 @@ BOOL GLLandMan::MoveChar ( DWORD dwGaeaID, const D3DXVECTOR3 &vPos )
 		}
 	}
 
-	// Ã£Àº ³ëµå¿¡ »ğÀÔ.
-	pChar->m_pQuadNode = pNextNode;										// - Æ®¸® ³ëµå.
-	pChar->m_pCellNode = pNextNode->pData->m_PCList.ADDHEAD ( pChar );	// - Æ®¸® ³ëµå.
+	// ì°¾ì€ ë…¸ë“œì— ì‚½ì….
+	pChar->m_pQuadNode = pNextNode;										// - íŠ¸ë¦¬ ë…¸ë“œ.
+	pChar->m_pCellNode = pNextNode->pData->m_PCList.ADDHEAD ( pChar );	// - íŠ¸ë¦¬ ë…¸ë“œ.
 
 	return TRUE;
 }
@@ -2435,7 +2452,7 @@ GLChar* GLLandMan::FindEnemyChar ( const PGLCROW pFinder )
 
 	for ( ; pQuadNode; pQuadNode = pQuadNode->pFindNext )
 	{
-		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ÀÎµ¦½º°¡ ¼¿»çÀÌÁî¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.");
+		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ì¸ë±ìŠ¤ê°€ ì…€ì‚¬ì´ì¦ˆë¥¼ ì´ˆê³¼í•˜ì˜€ìŠµë‹ˆë‹¤.");
 
 		GLLandNode *pLandNode = pQuadNode->pData;
 		
@@ -2446,7 +2463,7 @@ GLChar* GLLandMan::FindEnemyChar ( const PGLCROW pFinder )
 			if( !pChar )
 				continue;
 
-			// GM Ä³¸¯Àº ¼±°ø ÇÏÁö ¾Ê°Ô.
+			// GM ìºë¦­ì€ ì„ ê³µ í•˜ì§€ ì•Šê²Œ.
 			//
 			if ( !pChar->IsValidBody() )
 				continue;
@@ -2454,7 +2471,7 @@ GLChar* GLLandMan::FindEnemyChar ( const PGLCROW pFinder )
 			if ( !pChar->IsVisibleDetect(pFinder) )
 				continue;
 
-			//	´ë·Ã½Ã¿¡´Â ¸÷ÀÌ ÄÉ¸¯ÅÍ¸¦ ¼±°øÇÏÁö ¾ÊÀ½.
+			//	ëŒ€ë ¨ì‹œì—ëŠ” ëª¹ì´ ì¼€ë¦­í„°ë¥¼ ì„ ê³µí•˜ì§€ ì•ŠìŒ.
 			if ( pChar->GETCONFTING()->IsCONFRONTING() )
 				continue;
 
@@ -2463,7 +2480,7 @@ GLChar* GLLandMan::FindEnemyChar ( const PGLCROW pFinder )
 
 			if ( emAttRgType==EMATT_SHORT )
 			{
-				// ±Ù°Å¸® °ø°İÀÏ °æ¿ì.
+				// ê·¼ê±°ë¦¬ ê³µê²©ì¼ ê²½ìš°.
 				if ( pChar->IsFreeARSlot() )
 				{
 					D3DXVECTOR3 vLengA = pChar->GetPosition() - vCenter;
@@ -2559,7 +2576,7 @@ GLChar* GLLandMan::FindEnemyChar ( const PGLCROW pFinder )
 		{
 			const std_afunc::CHARDIST &Target = *iter;
 
-			// ½Ã¾ß°¡ È®º¸µÇ´Â°¡?
+			// ì‹œì•¼ê°€ í™•ë³´ë˜ëŠ”ê°€?
 			//
 			vTargetPos = Target.pChar->GetPosition();
 			vTargetPos.y += 15.0f;
@@ -2587,11 +2604,11 @@ GLChar* GLLandMan::FindEnemyChar ( const PGLCROW pFinder )
 //
 //	float fTarLeng(0.0f);
 //
-//	// A ~ B »çÀÌÀÇ ÁßÁ¡.
+//	// A ~ B ì‚¬ì´ì˜ ì¤‘ì .
 //	int nX = int ( vDetectPosA.x + vDetectPosB.x ) / 2;
 //	int nZ = int ( vDetectPosA.z + vDetectPosB.z ) / 2;
 //
-//	// ÁßÁ¡¿¡¼­ »çÀÌµå ±îÁöÀÇ °Å¸®.
+//	// ì¤‘ì ì—ì„œ ì‚¬ì´ë“œ ê¹Œì§€ì˜ ê±°ë¦¬.
 //	int nSX = abs ( int ( vDetectPosA.x - vDetectPosB.x ) / 2 );
 //	int nSZ = abs ( int ( vDetectPosA.x - vDetectPosB.x ) / 2 );
 //
@@ -2604,7 +2621,7 @@ GLChar* GLLandMan::FindEnemyChar ( const PGLCROW pFinder )
 //	D3DXVECTOR3 vMax, vMin;
 //	for ( ; pQuadNode; pQuadNode = pQuadNode->pFindNext )
 //	{
-//		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ÀÎµ¦½º°¡ ¼¿»çÀÌÁî¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.");
+//		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ì¸ë±ìŠ¤ê°€ ì…€ì‚¬ì´ì¦ˆë¥¼ ì´ˆê³¼í•˜ì˜€ìŠµë‹ˆë‹¤.");
 //
 //		GLLandNode *pLandNode = pQuadNode->pData;
 //		
@@ -2651,7 +2668,7 @@ GLChar* GLLandMan::FindEnemyChar ( const PGLCROW pFinder )
 //
 //			const std_afunc::CHARDIST &Target = *iter;
 //
-//			// ½Ã¾ß°¡ È®º¸µÇ´Â°¡?
+//			// ì‹œì•¼ê°€ í™•ë³´ë˜ëŠ”ê°€?
 //			//
 //			//vTargetPos = Target.pChar->GetPosition();
 //			//vTargetPos.y += 15.0f;
@@ -2691,7 +2708,7 @@ GLChar* GLLandMan::FindEnemyChar ( const PGLCROW pFinder )
 //
 //	for ( ; pQuadNode; pQuadNode = pQuadNode->pFindNext )
 //	{
-//		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ÀÎµ¦½º°¡ ¼¿»çÀÌÁî¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.");
+//		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ì¸ë±ìŠ¤ê°€ ì…€ì‚¬ì´ì¦ˆë¥¼ ì´ˆê³¼í•˜ì˜€ìŠµë‹ˆë‹¤.");
 //
 //		GLLandNode *pLandNode = pQuadNode->pData;
 //		
@@ -2729,7 +2746,7 @@ GLChar* GLLandMan::FindEnemyChar ( const PGLCROW pFinder )
 //
 //			const std_afunc::CHARDIST &Target = *iter;
 //
-//			// ½Ã¾ß°¡ È®º¸µÇ´Â°¡?
+//			// ì‹œì•¼ê°€ í™•ë³´ë˜ëŠ”ê°€?
 //			//
 //			//vTargetPos = Target.pChar->GetPosition();
 //			//vTargetPos.y += 15.0f;
@@ -2769,7 +2786,7 @@ ARRAY_CROW* GLLandMan::DetectCROW ( const D3DXVECTOR3 &vDetectPos, const int nRa
 
 	for ( ; pQuadNode; pQuadNode = pQuadNode->pFindNext )
 	{
-		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ÀÎµ¦½º°¡ ¼¿»çÀÌÁî¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.");
+		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ì¸ë±ìŠ¤ê°€ ì…€ì‚¬ì´ì¦ˆë¥¼ ì´ˆê³¼í•˜ì˜€ìŠµë‹ˆë‹¤.");
 
 		GLLandNode* pLandNode = pQuadNode->pData;
         if (!pLandNode)
@@ -2808,7 +2825,7 @@ ARRAY_CROW* GLLandMan::DetectCROW ( const D3DXVECTOR3 &vDetectPos, const int nRa
 
 			const std_afunc::CROWDIST &Target = *iter;
 
-			// ½Ã¾ß°¡ È®º¸µÇ´Â°¡?
+			// ì‹œì•¼ê°€ í™•ë³´ë˜ëŠ”ê°€?
 			//
 			//vTargetPos = Target.pCrow->GetPosition();
 			//vTargetPos.y += 15.0f;
@@ -2831,11 +2848,11 @@ VEC_SK_TAR* GLLandMan::Detect_CROW_PC( const D3DXVECTOR3 &vDetectPosA, const D3D
 
 	float fTarLeng(0.0f);
 
-	// A ~ B »çÀÌÀÇ ÁßÁ¡.
+	// A ~ B ì‚¬ì´ì˜ ì¤‘ì .
 	int nX = int ( vDetectPosA.x + vDetectPosB.x ) / 2;
 	int nZ = int ( vDetectPosA.z + vDetectPosB.z ) / 2;
 
-	// ÁßÁ¡¿¡¼­ »çÀÌµå ±îÁöÀÇ °Å¸®.
+	// ì¤‘ì ì—ì„œ ì‚¬ì´ë“œ ê¹Œì§€ì˜ ê±°ë¦¬.
 	int nSX = abs ( int ( vDetectPosA.x - vDetectPosB.x ) / 2 );
 	int nSZ = abs ( int ( vDetectPosA.x - vDetectPosB.x ) / 2 );
 
@@ -2849,7 +2866,7 @@ VEC_SK_TAR* GLLandMan::Detect_CROW_PC( const D3DXVECTOR3 &vDetectPosA, const D3D
 	D3DXVECTOR3 vMax, vMin;
 	for ( ; pQuadNode; pQuadNode = pQuadNode->pFindNext )
 	{
-		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ÀÎµ¦½º°¡ ¼¿»çÀÌÁî¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.");
+		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ì¸ë±ìŠ¤ê°€ ì…€ì‚¬ì´ì¦ˆë¥¼ ì´ˆê³¼í•˜ì˜€ìŠµë‹ˆë‹¤.");
 
 		GLLandNode *pLandNode = pQuadNode->pData;
 
@@ -2901,7 +2918,7 @@ VEC_SK_TAR* GLLandMan::Detect_CROW_PC( const D3DXVECTOR3 &vDetectPos, const int 
 
 	for ( ; pQuadNode; pQuadNode = pQuadNode->pFindNext )
 	{
-		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ÀÎµ¦½º°¡ ¼¿»çÀÌÁî¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.");
+		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ì¸ë±ìŠ¤ê°€ ì…€ì‚¬ì´ì¦ˆë¥¼ ì´ˆê³¼í•˜ì˜€ìŠµë‹ˆë‹¤.");
 
 		GLLandNode *pLandNode = pQuadNode->pData;
 
@@ -2919,7 +2936,7 @@ VEC_SK_TAR* GLLandMan::Detect_CROW_PC( const D3DXVECTOR3 &vDetectPos, const int 
 			if ( pChar->IsSafeZone() )
 				continue;
 
-			// ´ë·ÃÀÏ¶§´Â Å¸°ÙÀ» ¿Ö Ã£Áö ¾ÊÀ»±î?
+			// ëŒ€ë ¨ì¼ë•ŒëŠ” íƒ€ê²Ÿì„ ì™œ ì°¾ì§€ ì•Šì„ê¹Œ?
 			//if ( pChar->GETCONFTING()->IsCONFRONTING() )
 			//	continue;
 			if( pChar->IsNonTargetable())
@@ -2961,7 +2978,7 @@ VEC_SK_TAR* GLLandMan::Detect_CROW_MOB( const D3DXVECTOR3 &vDetectPos, const int
 
 	for ( ; pQuadNode; pQuadNode = pQuadNode->pFindNext )
 	{
-		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ÀÎµ¦½º°¡ ¼¿»çÀÌÁî¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.");
+		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ì¸ë±ìŠ¤ê°€ ì…€ì‚¬ì´ì¦ˆë¥¼ ì´ˆê³¼í•˜ì˜€ìŠµë‹ˆë‹¤.");
 
 		GLLandNode* pLandNode = pQuadNode->pData;
 		if (!pLandNode)
@@ -3007,7 +3024,7 @@ VEC_SK_TAR* GLLandMan::Detect_CROW_SUMMON( const D3DXVECTOR3 &vDetectPos, const 
 
 	for ( ; pQuadNode; pQuadNode = pQuadNode->pFindNext )
 	{
-		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ÀÎµ¦½º°¡ ¼¿»çÀÌÁî¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.");
+		GASSERT(m_LandTree.GetCellNum()>pQuadNode->dwCID&&"ì¸ë±ìŠ¤ê°€ ì…€ì‚¬ì´ì¦ˆë¥¼ ì´ˆê³¼í•˜ì˜€ìŠµë‹ˆë‹¤.");
 
 		GLLandNode* pLandNode = pQuadNode->pData;
 		if (!pLandNode)
@@ -3057,7 +3074,7 @@ LANDQUADNODE* GLLandMan::FindCellNode ( int nx, int nz )
 	return m_LandTree.FindNode ( nx, nz );
 }
 
-// [shhan][2015.09.01] »ç¿ëÀÌ ¾ÈµÇ°í ÀÖÀ½.
+// [shhan][2015.09.01] ì‚¬ìš©ì´ ì•ˆë˜ê³  ìˆìŒ.
 //
 //HRESULT GLLandMan::SendMsgPCViewAround ( int nX, int nZ, GLChar* const pReqChar, const LPNET_MSG_GENERIC &nmg )
 //{
@@ -3084,10 +3101,10 @@ LANDQUADNODE* GLLandMan::FindCellNode ( int nx, int nz )
 //			    dwClientID = pCur->Data->ClientSlot();
 //			    if (dwClientID != dwReqClientID)
 //				{
-//					// [shhan][2015.09.01] rm #1631 - [½ºÅ³]½Ã¾ßÁ¦ÇÑ È¿°ú ¼öÁ¤ ¿äÃ»
+//					// [shhan][2015.09.01] rm #1631 - [ìŠ¤í‚¬]ì‹œì•¼ì œí•œ íš¨ê³¼ ìˆ˜ì • ìš”ì²­
 //					//
-//					// ½Ã¾ß°¡ Á¼¾ÆÁø À¯Àú¿¡°Ô´Â msg ¸¦ º¸³¾ ÇÊ¿ä°¡ ¾ø´Ù.
-//					// º¸³»¸é ÃßÈÄ ÇØÅ·ÀÇ ¿ì·Á°¡ ÀÖ´Ù.
+//					// ì‹œì•¼ê°€ ì¢ì•„ì§„ ìœ ì €ì—ê²ŒëŠ” msg ë¥¼ ë³´ë‚¼ í•„ìš”ê°€ ì—†ë‹¤.
+//					// ë³´ë‚´ë©´ ì¶”í›„ í•´í‚¹ì˜ ìš°ë ¤ê°€ ìˆë‹¤.
 //					//
 //					if ( pCur->GETVISIBLESIGHT() != MAX_VIEWRANGE )
 //					{
@@ -3212,7 +3229,7 @@ HRESULT GLLandMan::SendMsgPC ( DWORD dwCharDbNum, EMNET_MSG MsgType, const msgpa
 
 HRESULT GLLandMan::UpdateSummon ( float fTime, float fElapsedTime )
 {
-	// Summmon ¾÷µ¥ÀÌÆ®
+	// Summmon ì—…ë°ì´íŠ¸
 
     for (SUMMON_DROP_MAP_ITER iter=m_SummonDrop.begin(); iter!=m_SummonDrop.end(); )
     {        
@@ -3225,12 +3242,12 @@ HRESULT GLLandMan::UpdateSummon ( float fTime, float fElapsedTime )
 
         pSummon->FrameMove(fTime, fElapsedTime);
         
-        // Note : Á×À¸¸é »èÁ¦
+        // Note : ì£½ìœ¼ë©´ ì‚­ì œ
         if (pSummon->IsDie())
         {
             ++iter;
 
-			// ¸¸¾à ÁÖÀÎÀÌ Ä³¸¯ÅÍÀÌ¸ç °í¿ë ¼ÒÈ¯¼ö¸¦ »ç¿ë °¡´ÉÇÑ »óÅÂÀÌ¸é;
+			// ë§Œì•½ ì£¼ì¸ì´ ìºë¦­í„°ì´ë©° ê³ ìš© ì†Œí™˜ìˆ˜ë¥¼ ì‚¬ìš© ê°€ëŠ¥í•œ ìƒíƒœì´ë©´;
 			ServerActor* pSummonOwner = m_pGLGaeaServer->GetActor( this, pSummon->m_sOwnerID );
 			/*GLChar* pSummonOwner = m_pGLGaeaServer->GetChar64(
 				pSummon->m_OwnerDbNum, pSummon->m_OwnerSvrGroupNum );*/
@@ -3239,7 +3256,7 @@ HRESULT GLLandMan::UpdateSummon ( float fTime, float fElapsedTime )
 				GLChar* pChar = static_cast< GLChar* >( pSummonOwner );
 				if ( pChar /*&& pChar->m_sSummonable.bSummonable*/ )
 				{
-					// ÇöÀç °í¿ëÇÑ ¼ÒÈ¯¼ö¿Í ºñ±³ÇÏ¿© °°À¸¸é ¸®¼ÂÇÑ´Ù;
+					// í˜„ì¬ ê³ ìš©í•œ ì†Œí™˜ìˆ˜ì™€ ë¹„êµí•˜ì—¬ ê°™ìœ¼ë©´ ë¦¬ì…‹í•œë‹¤;
 					if ( pSummon->GetGaeaID() == pChar->m_sSummonable.hireInfo.dwGaeaID )
 					{
 						//sc::writeLogInfo( "Reset Hire Summon!!!" );
@@ -3248,7 +3265,7 @@ HRESULT GLLandMan::UpdateSummon ( float fTime, float fElapsedTime )
 				}
 			}
 
-			// Á¦°Å;
+			// ì œê±°;
 			DropOutSummon(pSummon->GetGaeaID());
         }
         else
@@ -3261,7 +3278,7 @@ HRESULT GLLandMan::UpdateSummon ( float fTime, float fElapsedTime )
 
 HRESULT GLLandMan::UpdateItem ( float fTime, float fElapsedTime )
 {
-	// Drop Item ¾÷µ¥ÀÌÆ® ----------------------------------------------------
+	// Drop Item ì—…ë°ì´íŠ¸ ----------------------------------------------------
 
 	DWORD dwBackupPartyID;
 
@@ -3293,7 +3310,7 @@ HRESULT GLLandMan::UpdateItem ( float fTime, float fElapsedTime )
             ++iter;
         }*/
 
-		// rm #826 1Â÷ ¼öÁ¤Àº ¿ä±â¼­ ÇÔ..1Â÷ ¼öÁ¤ÈÄ ¹®Á¦°¡ ¶Ç´Ù½Ã ¹ß»ıÇÏ¸é Á»´õ ±î´Ù·Î¿î ·ÎÁ÷ Ãß°¡ ¿¹Á¤( ·çÆÃ·êÀÌ Á» ¹Ù²ğ¼ö ÀÖ´Ù. )
+		// rm #826 1ì°¨ ìˆ˜ì •ì€ ìš”ê¸°ì„œ í•¨..1ì°¨ ìˆ˜ì •í›„ ë¬¸ì œê°€ ë˜ë‹¤ì‹œ ë°œìƒí•˜ë©´ ì¢€ë” ê¹Œë‹¤ë¡œìš´ ë¡œì§ ì¶”ê°€ ì˜ˆì •( ë£¨íŒ…ë£°ì´ ì¢€ ë°”ë€”ìˆ˜ ìˆë‹¤. )
 		
 		dwBackupPartyID = PARTY_NULL;
 		
@@ -3326,7 +3343,7 @@ HRESULT GLLandMan::UpdateItem ( float fTime, float fElapsedTime )
 		}
 		else
 		if( pItem->emGroup == EMGROUP_PARTY && pItem->bLock ) {
-			// ¶ôÀ» Ç®¾î¾ß ÇÑ´Ù.
+			// ë½ì„ í’€ì–´ì•¼ í•œë‹¤.
 			GLPartyTenderManagerField* pTenderMgr = m_pGLGaeaServer->GetPartyTenderItemManager();
 
 			const GLPartyID partyId( dwBackupPartyID );
@@ -3364,7 +3381,7 @@ HRESULT GLLandMan::UpdateItem ( float fTime, float fElapsedTime )
         if (pMoney->IsDropOut())
         {
             ++iter;
-            // ÁÖÀÇ DropOutMoney ¾È¿¡¼­ ÇöÀç iterator °¡ »èÁ¦µÈ´Ù.
+            // ì£¼ì˜ DropOutMoney ì•ˆì—ì„œ í˜„ì¬ iterator ê°€ ì‚­ì œëœë‹¤.
             DropOutMoney(pMoney->dwGlobID);
         }
         else
@@ -3381,7 +3398,7 @@ BOOL GLLandMan::DropSaveCommission()
     for (CROW_DROP_MAP_ITER iter=m_CrowDrop.begin(); iter!=m_CrowDrop.end(); ++iter)    
     {
         GLCrow* pCrow = iter->second;
-        //	¼ÒÈ¯µÈ NPC »èÁ¦
+        //	ì†Œí™˜ëœ NPC ì‚­ì œ
         if (pCrow && pCrow->m_bNpcRecall)
             m_pGLGaeaServer->SaveNpcCommissionDB(pCrow->m_dwCallCharID, pCrow->m_dwCallUserID, pCrow->m_lnCommission);
     }
@@ -3418,7 +3435,7 @@ void GLLandMan::UpdateMaterial( float fTime, float fElapsedTime )
         BOOL bDie = pMaterial->IsDie();
         float Age = pMaterial->GetAge();
 
-        // »ç¶óÁ®¾ßÇÒ Crow Ã³¸®
+        // ì‚¬ë¼ì ¸ì•¼í•  Crow ì²˜ë¦¬
         if (pMaterial->m_pCrowData->m_sAction.m_dwActFlag & EMCROWACT_AUTODROP)
         {
             if (Age > pMaterial->m_pCrowData->m_sAction.m_fLiveTime)
@@ -3477,7 +3494,7 @@ void GLLandMan::UpdateCrowNormal(float fTime, float fElapsedTime)
         LONGLONG Commission = pCrow->m_lnCommission;
         BOOL bDie = pCrow->IsDie();
 
-        // »ç¶óÁ®¾ßÇÒ Crow Ã³¸®
+        // ì‚¬ë¼ì ¸ì•¼í•  Crow ì²˜ë¦¬
         if (pCrow->m_pCrowData->m_sAction.m_dwActFlag & EMCROWACT_AUTODROP)
         {
             if (pCrow->GetAge() > pCrow->m_pCrowData->m_sAction.m_fLiveTime)
@@ -3491,8 +3508,8 @@ void GLLandMan::UpdateCrowNormal(float fTime, float fElapsedTime)
             }
         }
 
-        // pCrow °¡ »èÁ¦µÇ¾ú´Ù. »ç¿ëÇÏ¸é ¾ÈµÈ´Ù.
-        // ¼ÒÈ¯µÈ NPC »èÁ¦
+        // pCrow ê°€ ì‚­ì œë˜ì—ˆë‹¤. ì‚¬ìš©í•˜ë©´ ì•ˆëœë‹¤.
+        // ì†Œí™˜ëœ NPC ì‚­ì œ
         if (!bBoss && bNpcRecall)
         {
             __time64_t tCurTime = CTime::GetCurrentTime().GetTime();
@@ -3549,7 +3566,7 @@ HRESULT GLLandMan::UpdateReserveDropCrow(float fTime, float fElapsedTime)
 }
 //
 //mjeon
-// InstantMap°ú TutorialMapÀÇ Ã³¸®¸¦ ÇÕÄ¡µµ·Ï ÇÑ´Ù. (ºÒÇÊ¿äÇÑ ÄÚµåÁßº¹, ¿¬»ê µî)
+// InstantMapê³¼ TutorialMapì˜ ì²˜ë¦¬ë¥¼ í•©ì¹˜ë„ë¡ í•œë‹¤. (ë¶ˆí•„ìš”í•œ ì½”ë“œì¤‘ë³µ, ì—°ì‚° ë“±)
 //
 BOOL GLLandMan::Empty()
 {
@@ -3572,7 +3589,7 @@ void GLLandMan::EnterLand(GLChar *pChar)
     }	
 	if( pChar )
 	{
-		// ÀÌµ¿ Ã³¸®°¡ ¿Ï·áµÇ±â Á÷Àü¿¡ ÇØ¾ßÇÒ ÀÏÀ» ¼öÇàÇÑ´Ù;
+		// ì´ë™ ì²˜ë¦¬ê°€ ì™„ë£Œë˜ê¸° ì§ì „ì— í•´ì•¼í•  ì¼ì„ ìˆ˜í–‰í•œë‹¤;
 		pChar->ToDoRightBeforeRecallDone( this, GetMapID() );
 	
 		pChar->SetCurrentMap( m_mapID );
@@ -3601,9 +3618,9 @@ void GLLandMan::EnterLand(GLChar *pChar)
 	//
 	//mjeon.CaptureTheField
 	//
-	//  ¿©±â¿¡¼­ CTF¿¡ °ü·ÃµÈ °¢Á¾ µ¿±âÈ­ ÀÛ¾÷À» ÇÏÀÚ.
-	//  Ä³¸¯ÅÍ°¡ FieldServer·Î ½Å±ÔÁ¢¼ÓÇÒ °æ¿ì(´Ù¸¥ FieldServer·ÎºÎÅÍÀÇ ÀÌµ¿ Æ÷ÇÔ - GLGaeaServer::DropPC()·ÎºÎÅÍ)¿Í
-	//  ±âÁ¸ FieldServer¿¡¼­ ¸Ê¸¸ ÀÌµ¿ÇÒ °æ¿ì(GLGaeaServer::RequestInvenRecallThisSvr()·ÎºÎÅÍ) ¸ğµÎ ÀÌ ·çÆ¾À» °ÅÄ£´Ù.
+	//  ì—¬ê¸°ì—ì„œ CTFì— ê´€ë ¨ëœ ê°ì¢… ë™ê¸°í™” ì‘ì—…ì„ í•˜ì.
+	//  ìºë¦­í„°ê°€ FieldServerë¡œ ì‹ ê·œì ‘ì†í•  ê²½ìš°(ë‹¤ë¥¸ FieldServerë¡œë¶€í„°ì˜ ì´ë™ í¬í•¨ - GLGaeaServer::DropPC()ë¡œë¶€í„°)ì™€
+	//  ê¸°ì¡´ FieldServerì—ì„œ ë§µë§Œ ì´ë™í•  ê²½ìš°(GLGaeaServer::RequestInvenRecallThisSvr()ë¡œë¶€í„°) ëª¨ë‘ ì´ ë£¨í‹´ì„ ê±°ì¹œë‹¤.
 	//
 }
 
@@ -3611,7 +3628,7 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 {
 	HRESULT hr;
 	
-    // Land ¿¡¼­ »èÁ¦ÇÒ Ä³¸¯ÅÍ¸¦ Áö¿î´Ù
+    // Land ì—ì„œ ì‚­ì œí•  ìºë¦­í„°ë¥¼ ì§€ìš´ë‹¤
     FrameMoveClearDelList();
 
 	//
@@ -3680,9 +3697,9 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 	// 5.MobSchMan.FrameMove
 	//
     /**
-        ¸ó½ºÅÍ ¸®Á¨¿ë ÄÁÅ×ÀÌ³Ê.
-        ÇØ´ç ÄÁÅ×ÀÌ³Ê´Â ¸÷À» ¹İº¹ÀûÀ¸·Î ¸®Á¨ÇÏ±â À§ÇØ¼­ »ç¿ëÇÏ´Â ÄÁÅ×ÀÌ³Ê´Ù.
-        ¸®Á¨¸¸ ¹İº¹À¸·Î ÇÏ°ÔµÇ¸ç ¸÷ ½ºÄÉÁì·¯´Â ÀÚµ¿À¸·Î °ü¸®µÇÁö ¾Ê´Â´Ù.
+        ëª¬ìŠ¤í„° ë¦¬ì  ìš© ì»¨í…Œì´ë„ˆ.
+        í•´ë‹¹ ì»¨í…Œì´ë„ˆëŠ” ëª¹ì„ ë°˜ë³µì ìœ¼ë¡œ ë¦¬ì  í•˜ê¸° ìœ„í•´ì„œ ì‚¬ìš©í•˜ëŠ” ì»¨í…Œì´ë„ˆë‹¤.
+        ë¦¬ì  ë§Œ ë°˜ë³µìœ¼ë¡œ í•˜ê²Œë˜ë©° ëª¹ ìŠ¤ì¼€ì¥´ëŸ¬ëŠ” ìë™ìœ¼ë¡œ ê´€ë¦¬ë˜ì§€ ì•ŠëŠ”ë‹¤.
     */
 	PROFILE_BEGIN("m_mapMobSchManRegen->FrameMove()");
         //hr = m_MobSchMan->FrameMove ( fTime, fElapsedTime );
@@ -3703,9 +3720,9 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 	//
 	// 6.MobSchManEx.FrameMove
 	//
-    /** ¸ó½ºÅÍ ÀÚµ¿°ü¸® ÄÁÅ×ÀÌ³Ê.
-        ÀÌ ÄÁÅ×ÀÌ³Ê´Â ¸÷À» ÇÑ¹ø¸¸ ¸®Á¨½ÃÅ°´Â ¿ëµµ·Î »ç¿ëÇÑ´Ù. 
-        ¸ğµç ¸ó½ºÅÍ°¡ ¼Ò¸êµÇ¸é ½ºÄÉÁì·¯°¡ ÀÚµ¿À¸·Î Æó±âµÇ¾î °ü¸®µÈ´Ù.
+    /** ëª¬ìŠ¤í„° ìë™ê´€ë¦¬ ì»¨í…Œì´ë„ˆ.
+        ì´ ì»¨í…Œì´ë„ˆëŠ” ëª¹ì„ í•œë²ˆë§Œ ë¦¬ì  ì‹œí‚¤ëŠ” ìš©ë„ë¡œ ì‚¬ìš©í•œë‹¤. 
+        ëª¨ë“  ëª¬ìŠ¤í„°ê°€ ì†Œë©¸ë˜ë©´ ìŠ¤ì¼€ì¥´ëŸ¬ê°€ ìë™ìœ¼ë¡œ íê¸°ë˜ì–´ ê´€ë¦¬ëœë‹¤.
     */
     PROFILE_BEGIN("m_mapMobSchManOnce->FrameMove()");
     MOB_SCH_MAN_LIST_ITER it = m_mapMobSchManOnce.begin();
@@ -3716,7 +3733,7 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 
         if( spMobSch->GetAliveCount() <= 0 )
         {
-			// ³²¾ÆÀÖ´Â°Ô ¾ø´Â °æ¿ì ¹Ù·Î »èÁ¦ÇÑ´Ù ( ¿¹¾àÇÏ¿© »èÁ¦ÇÒ ÇÊ¿ä°¡ ¾ø´Ù );
+			// ë‚¨ì•„ìˆëŠ”ê²Œ ì—†ëŠ” ê²½ìš° ë°”ë¡œ ì‚­ì œí•œë‹¤ ( ì˜ˆì•½í•˜ì—¬ ì‚­ì œí•  í•„ìš”ê°€ ì—†ë‹¤ );
 			CleanUpMobSchMan( spMobSch.get() );
 			m_mapMobSchManOnce.erase( it++ );
 		}
@@ -3731,8 +3748,8 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 	// 7.DropCrow
 	//
 	PROFILE_BEGIN("UpdateReserveDropCrow()");
-	// ¿¹¾àµÇ¾î ÀÖ´Â ¸÷ ¸®½ºÆ®¸¦ °ü¸®;
-	// °»½Å ½Ã°£ÀÌ Áö³ª¸é ¸Ê¿¡ µîÀå;
+	// ì˜ˆì•½ë˜ì–´ ìˆëŠ” ëª¹ ë¦¬ìŠ¤íŠ¸ë¥¼ ê´€ë¦¬;
+	// ê°±ì‹  ì‹œê°„ì´ ì§€ë‚˜ë©´ ë§µì— ë“±ì¥;
 	//
 	{
 		UpdateReserveDropCrow(fTime, fElapsedTime);
@@ -3744,7 +3761,7 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 	// 8.UpdateSkillAct
 	//
 	PROFILE_BEGIN("UpdateSkillAct()");
-		// Áö¿¬µÈ ½ºÅ³ ¿µÇâ Ã³¸®.
+		// ì§€ì—°ëœ ìŠ¤í‚¬ ì˜í–¥ ì²˜ë¦¬.
 		//
 		UpdateSkillAct(fElapsedTime);
 	PROFILE_END("UpdateSkillAct()");
@@ -3782,8 +3799,8 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 			pPetfield->FrameMove(fTime, fElapsedTime);
 			if (pPetfield->IsNotEnoughFull()) 
 			{
-				//GLLandMan::FrameMove°¡ TBB¿¡ ÀÇÇØ ÂÉ°³Á®¼­ º´·ÄÃ³¸®µÉ °æ¿ì, m_pGLGaeaServerÀÇ member¿¡ Á¢±ÙÇØ¾ßÇÒ °æ¿ì ÇØ´ç member´Â µ¿½Ã¼ºÀÌ º¸ÀåµÇ¾î¾ß ÇÑ´Ù.
-				//±×·¯¹Ç·Î TBB¸¦ »ç¿ëÇÒ °æ¿ì vector -> concurrent_vector·Î ±³Ã¼.
+				//GLLandMan::FrameMoveê°€ TBBì— ì˜í•´ ìª¼ê°œì ¸ì„œ ë³‘ë ¬ì²˜ë¦¬ë  ê²½ìš°, m_pGLGaeaServerì˜ memberì— ì ‘ê·¼í•´ì•¼í•  ê²½ìš° í•´ë‹¹ memberëŠ” ë™ì‹œì„±ì´ ë³´ì¥ë˜ì–´ì•¼ í•œë‹¤.
+				//ê·¸ëŸ¬ë¯€ë¡œ TBBë¥¼ ì‚¬ìš©í•  ê²½ìš° vector -> concurrent_vectorë¡œ êµì²´.
 				m_pGLGaeaServer->ReserveDropOutPet ( SDROPOUTPETINFO(pPetfield->m_dwGUID,false,false) );
 			}
 		}
@@ -3795,7 +3812,7 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 	// 11.Move Characters
 	//
 	PROFILE_BEGIN("MoveChar()");
-		// PC 'MOVE CELL'°¡ µî·ÏµÈ ¼¿À» ¾÷µ¥ÀÌÆ®ÇÔ.
+		// PC 'MOVE CELL'ê°€ ë“±ë¡ëœ ì…€ì„ ì—…ë°ì´íŠ¸í•¨.
 		//
 		pCharNode = m_GlobPCList.m_pHead;
 		for ( ; pCharNode; pCharNode = pCharNode->pNext )
@@ -3824,8 +3841,8 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 	// 13.UpdateViewAround
 	//
 	PROFILE_BEGIN("pCharNode->Data->UpdateViewAround()");
-	// ÄÉ¸¯ÅÍ°¡ º¸°í ÀÖ´Â ¿µ¿ªÀ» °Ë»çÇÏ°í °»½ÅÇÑ´Ù. - °¡Àå ¸¶Áö¸· ºÎºĞ¿¡¼­ ÇØ¾ßÇÔ.
-	//		´Ù¸¥ (PC,MOB,NPC)µî ÀÌµ¿°³Ã¼°¡ ¸ğµÎ 'MOVE CELL' À» ÇÑÈÄ¿¡ ÇàÇØÁ®¾ß ÇÑ´Ù.
+	// ì¼€ë¦­í„°ê°€ ë³´ê³  ìˆëŠ” ì˜ì—­ì„ ê²€ì‚¬í•˜ê³  ê°±ì‹ í•œë‹¤. - ê°€ì¥ ë§ˆì§€ë§‰ ë¶€ë¶„ì—ì„œ í•´ì•¼í•¨.
+	//		ë‹¤ë¥¸ (PC,MOB,NPC)ë“± ì´ë™ê°œì²´ê°€ ëª¨ë‘ 'MOVE CELL' ì„ í•œí›„ì— í–‰í•´ì ¸ì•¼ í•œë‹¤.
 	//
 	{
 		pCharNode = m_GlobPCList.m_pHead;
@@ -3842,7 +3859,7 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 	// 14.Weather
 	//
 	PROFILE_BEGIN("Weather()");
-	// ³¯¾¾ º¯È­ Å¬¶óÀÌ¾ğÆ®¿¡ ¾÷µ¥ÀÌÆ®.
+	// ë‚ ì”¨ ë³€í™” í´ë¼ì´ì–¸íŠ¸ì— ì—…ë°ì´íŠ¸.
 	//
 	UpdateWeather();
 	PROFILE_END("Weather()");
@@ -3860,15 +3877,15 @@ HRESULT GLLandMan::FrameMove(float fTime, float fElapsedTime, __time64_t &Curren
 	PROFILE_END( "UpdateRemoveMobSchManLayer()" );
 
 
-    // Land ¿¡¼­ »èÁ¦ÇÒ Ä³¸¯ÅÍ¸¦ Áö¿î´Ù
-    // GLGaeaServer::FrameMove »ó´Ü¿¡¼­ ½ÇÁ¦·Î Char ¸¦ »èÁ¦ÇÏ±â ¶§¹®¿¡ ¿©±â¼­ Áö¿öÁÖÁö ¾ÊÀ¸¸é
-    // Áö¿öÁø Ä³¸¯ÅÍ°¡ ³²¾ÆÀÖ¾î ¹®Á¦°¡ ¹ß»ıÇÒ °¡´É¼ºÀÌ ÀÖ´Ù.
+    // Land ì—ì„œ ì‚­ì œí•  ìºë¦­í„°ë¥¼ ì§€ìš´ë‹¤
+    // GLGaeaServer::FrameMove ìƒë‹¨ì—ì„œ ì‹¤ì œë¡œ Char ë¥¼ ì‚­ì œí•˜ê¸° ë•Œë¬¸ì— ì—¬ê¸°ì„œ ì§€ì›Œì£¼ì§€ ì•Šìœ¼ë©´
+    // ì§€ì›Œì§„ ìºë¦­í„°ê°€ ë‚¨ì•„ìˆì–´ ë¬¸ì œê°€ ë°œìƒí•  ê°€ëŠ¥ì„±ì´ ìˆë‹¤.
     FrameMoveClearDelList();
 
     ExtraFrameMoveInstantMap(fElapsedTime);
 
     
-    // ¼ö¼ö·á °ü·Ã Åë°è, ·Î±×¸¦ À§ÇÑ FramMove;
+    // ìˆ˜ìˆ˜ë£Œ ê´€ë ¨ í†µê³„, ë¡œê·¸ë¥¼ ìœ„í•œ FramMove;
     /*const SMAPNODE* pMapNode = m_pGLGaeaServer->FindMapNode( GetBaseMapID() );
     if ( (pMapNode) && (true == pMapNode->IsCommission()) )
     {
@@ -3912,7 +3929,7 @@ void GLLandMan::UpdateWeather()
 	{
 
 		//////////////////////////////////////////////////////////////////////////
-		/// ÀüÃ¼ ¸ÊÀÌ Ãß°¡µÇ´Â ³¯¾¾
+		/// ì „ì²´ ë§µì´ ì¶”ê°€ë˜ëŠ” ë‚ ì”¨
 
 		dwNowWeather = glPeriod.GetWeather ();
 
@@ -3936,7 +3953,7 @@ void GLLandMan::UpdateWeather()
 			m_dwOldWeather = dwNowWeather;
 		}
 
-		// ÀÏ½ÃÀû ³¯¾¾ È¿°ú. ( ¹ø°³ µîµî. )
+		// ì¼ì‹œì  ë‚ ì”¨ íš¨ê³¼. ( ë²ˆê°œ ë“±ë“±. )
 		//
 		DWORD dwWhimsical = glPeriod.GetWhimsicalWeather();
 		
@@ -3959,7 +3976,7 @@ void GLLandMan::UpdateWeather()
 		}
 
 		//////////////////////////////////////////////////////////////////////////
-		/// Æ¯Á¤ ¸Ê¿¡ Ãß°¡µÇ´Â ³¯¾¾
+		/// íŠ¹ì • ë§µì— ì¶”ê°€ë˜ëŠ” ë‚ ì”¨
 		// Add OneMap Weather
 		vecMapNowWeather = glPeriod.GetOneMapWeather();
 		bool bNewWeather = FALSE;
@@ -4017,7 +4034,7 @@ void GLLandMan::UpdateWeather()
 		}
 
 
-		// ÀÏ½ÃÀû ³¯¾¾ È¿°ú. ( ¹ø°³ µîµî. )
+		// ì¼ì‹œì  ë‚ ì”¨ íš¨ê³¼. ( ë²ˆê°œ ë“±ë“±. )
 		//
 		for( i = 0; i < m_vecMapOldWeather.size(); i++ )
 		{
@@ -4046,7 +4063,7 @@ void GLLandMan::UpdateWeather()
 
 HRESULT	GLLandMan::RendQuad ( LPDIRECT3DDEVICEQ pd3dDevice )
 {
-	// Æ®¸®°¡ »ı¼ºµÇ¾úÀ»¶§¸¸ ±×·ÁÁØ´Ù.
+	// íŠ¸ë¦¬ê°€ ìƒì„±ë˜ì—ˆì„ë•Œë§Œ ê·¸ë ¤ì¤€ë‹¤.
 	//
 	if ( m_spNaviMesh )
 	{
@@ -4124,10 +4141,10 @@ BOOL GLLandMan::IsCollisionNavi ( D3DXVECTOR3 &vPoint1, D3DXVECTOR3 &vPoint2, D3
 }
 
 /**
- * °ø°İ½Ã ¹Ş´Â HP°ª.
+ * ê³µê²©ì‹œ ë°›ëŠ” HPê°’.
  *
  * @param sACT					[in] struct SSKILLACT.
- * @param nHP					[out] HP°ª (º¯°æµÇÁö ¾ÊÀ¸¸é ÀÌÀü°ª º¸Á¸).
+ * @param nHP					[out] HPê°’ (ë³€ê²½ë˜ì§€ ì•Šìœ¼ë©´ ì´ì „ê°’ ë³´ì¡´).
  */
 void GetAttackHP(const SSKILLACT& sACT, int& nHP)
 {
@@ -4145,8 +4162,8 @@ void GetAttackHP(const SSKILLACT& sACT, int& nHP)
 			break;
 		} //switch
 
-        // µ¥¹ÌÁö 0 ÀÌ µÇ´Â ¹®Á¦·Î ÀÓ½Ã·Î ³ÖÀº ÄÚµåÀÌ´Ù.
-        // ¾ğÁ¨°¡´Â ÄÚµå¸¦ ¼öÁ¤ÇØ¾ß ÇÑ´Ù. 2012-01-30 jgkim
+        // ë°ë¯¸ì§€ 0 ì´ ë˜ëŠ” ë¬¸ì œë¡œ ì„ì‹œë¡œ ë„£ì€ ì½”ë“œì´ë‹¤.
+        // ì–¸ì  ê°€ëŠ” ì½”ë“œë¥¼ ìˆ˜ì •í•´ì•¼ í•œë‹¤. 2012-01-30 jgkim
         if (nHP == 0)
             nHP = -1;
 
@@ -4154,7 +4171,7 @@ void GetAttackHP(const SSKILLACT& sACT, int& nHP)
 } //GetAttackHP
 
 /**
- * DoSkillActÇÔ¼ö¿¡¼­ Ã³¸®ÇÑ °á°ú ¼Û½Å.
+ * DoSkillActí•¨ìˆ˜ì—ì„œ ì²˜ë¦¬í•œ ê²°ê³¼ ì†¡ì‹ .
  *
  * @param sACT					[in] struct SSKILLACT.
  * @param pACTOR				[in] a actor.
@@ -4171,16 +4188,16 @@ void GLLandMan::SendSkillAct( const SSKILLACT& sACT, ServerActor* pACTOR, Server
         int nActualVarHP(nVAR_HP);
         int nActualVarMP(sACT.nVAR_MP);
         int nActualVarSP(sACT.nVAR_SP);
-		// Å¸°ÙÀÇ ±âÃÊ Ã¼·Â º¯È­.
+		// íƒ€ê²Ÿì˜ ê¸°ì´ˆ ì²´ë ¥ ë³€í™”.
 		pREACTOR->VAR_BODY_POINT ( sACT.sID.emCrow, sACT.sID.GaeaId, sACT.dwDamageFlag, nActualVarHP, nActualVarMP, nActualVarSP );
 		if( sACT.dwDamageFlag & DAMAGE_TYPE_SHOCK )
 			pREACTOR->TurnAction(GLAT_SHOCK);
 
-		// ¹ßµ¿µÈ ½ºÅ³ °ª MSG.
+		// ë°œë™ëœ ìŠ¤í‚¬ ê°’ MSG.
 		GLMSG::SNETPC_SKILLFACT_BRD		NetMsgBRD;
 		NetMsgBRD.emCrow 		= sACT.sID_TAR.emCrow;
 		NetMsgBRD.dwID   		= sACT.sID_TAR.GaeaId;
-		NetMsgBRD.sACTOR.emCrow 	= sACT.sID.emCrow;				//	½ºÅ³À» »ç¿ëÇÑ ÇàÀ§ÀÚ ¸¶Å·.
+		NetMsgBRD.sACTOR.emCrow 	= sACT.sID.emCrow;				//	ìŠ¤í‚¬ì„ ì‚¬ìš©í•œ í–‰ìœ„ì ë§ˆí‚¹.
 		NetMsgBRD.sACTOR.dwID   	= sACT.sID.GaeaId;
 		NetMsgBRD.sSkillID			= sACT.sSkillID;		
 		NetMsgBRD.dwDamageFlag	= sACT.dwDamageFlag;
@@ -4190,7 +4207,7 @@ void GLLandMan::SendSkillAct( const SSKILLACT& sACT, ServerActor* pACTOR, Server
 		NetMsgBRD.wSkillLevel		= sACT.wSkillLevel;
         NetMsgBRD.wSchool 			= pACTOR->GetSchool();
 
-		pREACTOR->SendMsgViewAround(&NetMsgBRD);								// '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+		pREACTOR->SendMsgViewAround(&NetMsgBRD);								// 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 
 		if( sACT.sID_TAR.emCrow == CROW_PC )
 		{
@@ -4201,7 +4218,7 @@ void GLLandMan::SendSkillAct( const SSKILLACT& sACT, ServerActor* pACTOR, Server
 				pChar->RestoreActStateByInvisible();
 			}
 			pChar->RELEASE_ENDURE_PROC();			
-			m_pGLGaeaServer->SENDTOCLIENT( pREACTOR->GETCLIENTID (), &NetMsgBRD );		// ½ºÅ³ ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+			m_pGLGaeaServer->SENDTOCLIENT( pREACTOR->GETCLIENTID (), &NetMsgBRD );		// ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 		} //if
 
 		pREACTOR->ReactDamage( pACTOR, sACT.dwDamageFlag );
@@ -4212,13 +4229,13 @@ void GLLandMan::SendSkillAct( const SSKILLACT& sACT, ServerActor* pACTOR, Server
         int nActualGatherHP(sACT.nGATHER_HP);
         int nActualGatherMP(sACT.nGATHER_MP);
         int nActualGatherSP(sACT.nGATHER_SP);
-		pACTOR->VAR_BODY_POINT ( sACT.sID.emCrow, sACT.sID.GaeaId, HEAL_TYPE_GATHER, nActualGatherHP, nActualGatherMP, nActualGatherSP );		// ÀÚ½Å¿¡°Ô Èí¼ö°ª ¹İ¿µ.
+		pACTOR->VAR_BODY_POINT ( sACT.sID.emCrow, sACT.sID.GaeaId, HEAL_TYPE_GATHER, nActualGatherHP, nActualGatherMP, nActualGatherSP );		// ìì‹ ì—ê²Œ í¡ìˆ˜ê°’ ë°˜ì˜.
 
-		// ¹ßµ¿µÈ ½ºÅ³ °ª MSG.
+		// ë°œë™ëœ ìŠ¤í‚¬ ê°’ MSG.
 		GLMSG::SNETPC_SKILLFACT_BRD			NetMsgBRD;
 		NetMsgBRD.emCrow		= sACT.sID.emCrow;
 		NetMsgBRD.dwID			= sACT.sID.GaeaId;
-		NetMsgBRD.sACTOR.emCrow	= sACT.sID.emCrow;					// ½ºÅ³À» »ç¿ëÇÑ ÇàÀ§ÀÚ ¸¶Å·.
+		NetMsgBRD.sACTOR.emCrow	= sACT.sID.emCrow;					// ìŠ¤í‚¬ì„ ì‚¬ìš©í•œ í–‰ìœ„ì ë§ˆí‚¹.
 		NetMsgBRD.sACTOR.dwID	= sACT.sID.GaeaId;
 		NetMsgBRD.dwDamageFlag	= sACT.dwDamageFlag;
 		NetMsgBRD.nVAR_HP 		= nActualGatherHP;
@@ -4228,10 +4245,10 @@ void GLLandMan::SendSkillAct( const SSKILLACT& sACT, ServerActor* pACTOR, Server
         if( pACTOR )
             NetMsgBRD.wSchool = pACTOR->GetSchool();
 
-		pACTOR->SendMsgViewAround(&NetMsgBRD);									// '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+		pACTOR->SendMsgViewAround(&NetMsgBRD);									// 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 
 		if( sACT.sID_TAR.emCrow == CROW_PC )	
-			m_pGLGaeaServer->SENDTOCLIENT( pACTOR->GETCLIENTID(), &NetMsgBRD );		// ½ºÅ³ ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+			m_pGLGaeaServer->SENDTOCLIENT( pACTOR->GETCLIENTID(), &NetMsgBRD );		// ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 	} //if
 } //GLLandMan::SendSkillAct
 
@@ -4246,7 +4263,7 @@ void GLLandMan::DoSkillAct( const SSKILLACT &sACT )
 	if ( !pREACTOR->IsValidBody() )
 		return;
 
-	// °ø°İ ¼Ó¼ºÀÌ°í ÇÃ·¹ÀÌ¾î¿¡¼­ ÇÃ·¹ÀÌ¾î¸¦ °ø°İ½Ã¿¡, ´ë·ÃÀÚÀÎÁö °Ë»ç.
+	// ê³µê²© ì†ì„±ì´ê³  í”Œë ˆì´ì–´ì—ì„œ í”Œë ˆì´ì–´ë¥¼ ê³µê²©ì‹œì—, ëŒ€ë ¨ìì¸ì§€ ê²€ì‚¬.
 	bool			bREACT		= true;
 	int				nVAR_HP		= sACT.nVAR_HP;
 	GLChar*			pChar		= NULL;
@@ -4345,7 +4362,7 @@ void GLLandMan::DoSkillActEx( const SSKILLACTEX &sACTEX )
 	
 	PGLSKILL	pSkill	= GLSkillMan::GetInstance().GetData( sACTEX.idSKILL );	
 
-	if( pSkill != NULL )		// »ó´ë¹æ¿¡°Ô Áö¼ÓÇü ½ºÅ³ ÀÌÆÑÆ®¸¦ »ğÀÔ ½Ãµµ. ( ½ºÅ³ ¼³Á¤¿¡ µû¶ó Áö¼Ó¼º ¿©ºÎ ´Ù¸§. )
+	if( pSkill != NULL )		// ìƒëŒ€ë°©ì—ê²Œ ì§€ì†í˜• ìŠ¤í‚¬ ì´íŒ©íŠ¸ë¥¼ ì‚½ì… ì‹œë„. ( ìŠ¤í‚¬ ì„¤ì •ì— ë”°ë¼ ì§€ì†ì„± ì—¬ë¶€ ë‹¤ë¦„. )
 	{
 		DAMAGE_SPEC*	pDamageSpec = pREACTOR->GetDamageSpecPtr();
 		if ( CHECK_FLAG_SKILL(pDamageSpec->m_emImmuneActionType, pSkill->m_sBASIC.emACTION_TYPE) ||
@@ -4356,10 +4373,10 @@ void GLLandMan::DoSkillActEx( const SSKILLACTEX &sACTEX )
 
 		pREACTOR->RECEIVE_SKILLFACT( sACTEX.idSKILL, sACTEX.wSKILL_LVL, dwSELSLOT, sACTEX.sID );
 
-		// Áö¼ÓÇü ½ºÅ³ÀÏ °æ¿ì.
+		// ì§€ì†í˜• ìŠ¤í‚¬ì¼ ê²½ìš°.
 		if( dwSELSLOT != UINT_MAX )
 		{
-			// ¹ßµ¿µÈ ½ºÅ³ °ª MSG.
+			// ë°œë™ëœ ìŠ¤í‚¬ ê°’ MSG.
 			GLMSG::SNETPC_SKILLHOLD_BRD		NetMsgBRD;
 			NetMsgBRD.emCrow    = sACTEX.sID_TAR.emCrow;
 			NetMsgBRD.dwID		= sACTEX.sID_TAR.GaeaId;
@@ -4370,7 +4387,7 @@ void GLLandMan::DoSkillActEx( const SSKILLACTEX &sACTEX )
             NetMsgBRD.sID       = sACTEX.sID;
 						
 			if( sACTEX.sID_TAR.emCrow == CROW_PC )
-			{ // '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+			{ // 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 				GLChar*		pChar	= (GLChar*) pREACTOR;
 				if( pSkill && !( pChar->VehicleState() && pSkill->m_sBASIC.emIMPACT_SIDE != EMIMPACT_SIDE_ENEMY) )
 				{																					
@@ -4406,7 +4423,7 @@ void GLLandMan::DoSkillActEx( const SSKILLACTEX &sACTEX )
 				}
 			}
 			else
-			{ // ½ºÅ³ ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+			{ // ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 				pREACTOR->SendMsgViewAround(&NetMsgBRD);
 			} //if..else
 		} //if
@@ -4415,7 +4432,7 @@ void GLLandMan::DoSkillActEx( const SSKILLACTEX &sACTEX )
 	if( sACTEX.dwCUREFLAG!=NULL )
 		pREACTOR->CURE_STATEBLOW ( sACTEX.dwCUREFLAG );
 
-    // »óÅÂÀÌ»ó Á¦°Å ÇÃ·¡±×°¡ ÀÖ´Ù¸é
+    // ìƒíƒœì´ìƒ ì œê±° í”Œë˜ê·¸ê°€ ìˆë‹¤ë©´
     for ( DWORD i = 0 ; i < SKILL::EMACTION_TYPE_NSIZE; ++i )
     {
         if ( sACTEX.dwRemoveFlag[i] == true )
@@ -4424,7 +4441,7 @@ void GLLandMan::DoSkillActEx( const SSKILLACTEX &sACTEX )
 	
 	if( sACTEX.sSTATEBLOW.emBLOW!=EMBLOW_NONE && pREACTOR->STATEBLOW ( sACTEX.sSTATEBLOW ))
 	{		
-		// »óÅÂÀÌ»ó ¹ß»ı Msg.
+		// ìƒíƒœì´ìƒ ë°œìƒ Msg.
 		GLMSG::SNETPC_STATEBLOW_SOURCE_BRD NetMsgState;
 		NetMsgState.emCrow		= sACTEX.sID_TAR.emCrow;
 		NetMsgState.dwID		= sACTEX.sID_TAR.GaeaId;
@@ -4437,19 +4454,19 @@ void GLLandMan::DoSkillActEx( const SSKILLACTEX &sACTEX )
         if( pACTOR )
             NetMsgState.wSchool = pACTOR->GetSchool();
 
-		// '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+		// 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 		//
 		pREACTOR->SendMsgViewAround(&NetMsgState);
 
-		// ½ºÅ³ ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+		// ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 		if ( sACTEX.sID_TAR.emCrow == CROW_PC )
 			m_pGLGaeaServer->SENDTOCLIENT ( pREACTOR->GETCLIENTID (), &NetMsgState );
 	} //if
 
-	// °­ÇÑÅ¸°İ, ²ø¾î¿À±â, ¹Ğ¾î³»±â
+	// ê°•í•œíƒ€ê²©, ëŒì–´ì˜¤ê¸°, ë°€ì–´ë‚´ê¸°
 	if( sACTEX.fPUSH_PULL != 0.0f )
 	{
-		//	¼±µµ ÀÎÁõÁßÀÎÁö Ã¼Å©ÇØ¾ß µÊ
+		//	ì„ ë„ ì¸ì¦ì¤‘ì¸ì§€ ì²´í¬í•´ì•¼ ë¨
 		if( m_bGuidBattleMap && m_pGuidance )
 		{
 			if( pREACTOR->GetCrow() == CROW_PC && m_pGuidance->m_dwCERTIFY_CHARID == pREACTOR->GetCharID() )
@@ -4507,7 +4524,7 @@ void GLLandMan::DoSkillActExII( const SSKILLACTEX &sACTEX, const SSKILLACTEX &sC
 		}
 	}
 
-	if( pSkill != NULL )		// »ó´ë¹æ¿¡°Ô Áö¼ÓÇü ½ºÅ³ ÀÌÆÑÆ®¸¦ »ğÀÔ ½Ãµµ. ( ½ºÅ³ ¼³Á¤¿¡ µû¶ó Áö¼Ó¼º ¿©ºÎ ´Ù¸§. )
+	if( pSkill != NULL )		// ìƒëŒ€ë°©ì—ê²Œ ì§€ì†í˜• ìŠ¤í‚¬ ì´íŒ©íŠ¸ë¥¼ ì‚½ì… ì‹œë„. ( ìŠ¤í‚¬ ì„¤ì •ì— ë”°ë¼ ì§€ì†ì„± ì—¬ë¶€ ë‹¤ë¦„. )
 	{
 		DAMAGE_SPEC*	pDamageSpec = pREACTOR->GetDamageSpecPtr();
 		if ( CHECK_FLAG_SKILL(pDamageSpec->m_emImmuneActionType, pSkill->m_sBASIC.emACTION_TYPE) ||
@@ -4520,10 +4537,10 @@ void GLLandMan::DoSkillActExII( const SSKILLACTEX &sACTEX, const SSKILLACTEX &sC
 
 		pREACTOR->RECEIVE_SKILLFACTII( sACTEX.idSKILL, sACTEX.wSKILL_LVL, dwSELSLOT, sACTEX.sID );
 
-		// Áö¼ÓÇü ½ºÅ³ÀÏ °æ¿ì.
+		// ì§€ì†í˜• ìŠ¤í‚¬ì¼ ê²½ìš°.
 		if( dwSELSLOT != UINT_MAX )
 		{
-			// ¹ßµ¿µÈ ½ºÅ³ °ª MSG.
+			// ë°œë™ëœ ìŠ¤í‚¬ ê°’ MSG.
 			GLMSG::SNETPC_SKILLHOLD_BRD		NetMsgBRD;
 			NetMsgBRD.emCrow    = sACTEX.sID_TAR.emCrow;
 			NetMsgBRD.dwID		= sACTEX.sID_TAR.GaeaId;
@@ -4567,7 +4584,7 @@ void GLLandMan::DoSkillActExII( const SSKILLACTEX &sACTEX, const SSKILLACTEX &sC
 			bool bCaApply = false;
 
 			if( sACTEX.sID_TAR.emCrow == CROW_PC )
-			{ // '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+			{ // 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 				GLChar*		pChar	= (GLChar*) pREACTOR;
 				if( pSkill && !( pChar->VehicleState() && pSkill->m_sBASIC.emIMPACT_SIDE != EMIMPACT_SIDE_ENEMY) )
 				{																					
@@ -4603,7 +4620,7 @@ void GLLandMan::DoSkillActExII( const SSKILLACTEX &sACTEX, const SSKILLACTEX &sC
 				}
 			}
 			else
-			{ // ½ºÅ³ ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+			{ // ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 				pREACTOR->SendMsgViewAround(&NetMsgBRD);
 			} //if..else
 		} //if
@@ -4612,7 +4629,7 @@ void GLLandMan::DoSkillActExII( const SSKILLACTEX &sACTEX, const SSKILLACTEX &sC
 	if( sACTEX.dwCUREFLAG!=NULL )
 		pREACTOR->CURE_STATEBLOW ( sACTEX.dwCUREFLAG );
 
-	// »óÅÂÀÌ»ó Á¦°Å ÇÃ·¡±×°¡ ÀÖ´Ù¸é
+	// ìƒíƒœì´ìƒ ì œê±° í”Œë˜ê·¸ê°€ ìˆë‹¤ë©´
 	for ( DWORD i = 0 ; i < SKILL::EMACTION_TYPE_NSIZE; ++i )
 	{
 		if ( sACTEX.dwRemoveFlag[i] == true && bSkillHitEnd )
@@ -4654,7 +4671,7 @@ void GLLandMan::DoSkillActExII( const SSKILLACTEX &sACTEX, const SSKILLACTEX &sC
 	//if( sACTEX.sSTATEBLOW.emBLOW!=EMBLOW_NONE && pREACTOR->STATEBLOW ( sACTEX.sSTATEBLOW ))
 	if( sState.emBLOW!=EMBLOW_NONE && pREACTOR->STATEBLOW ( sState ))
 	{		
-		// »óÅÂÀÌ»ó ¹ß»ı Msg.
+		// ìƒíƒœì´ìƒ ë°œìƒ Msg.
 		GLMSG::SNETPC_STATEBLOW_SOURCE_BRD NetMsgState;
 		NetMsgState.emCrow		= sACTEX.sID_TAR.emCrow;
 		NetMsgState.dwID		= sACTEX.sID_TAR.GaeaId;
@@ -4667,19 +4684,19 @@ void GLLandMan::DoSkillActExII( const SSKILLACTEX &sACTEX, const SSKILLACTEX &sC
 		if( pACTOR )
 			NetMsgState.wSchool = pACTOR->GetSchool();
 
-		// '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+		// 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 		//
 		pREACTOR->SendMsgViewAround(&NetMsgState);
 
-		// ½ºÅ³ ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+		// ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 		if ( sACTEX.sID_TAR.emCrow == CROW_PC )
 			m_pGLGaeaServer->SENDTOCLIENT ( pREACTOR->GETCLIENTID (), &NetMsgState );
 	} //if
 
-	// °­ÇÑÅ¸°İ, ²ø¾î¿À±â, ¹Ğ¾î³»±â
+	// ê°•í•œíƒ€ê²©, ëŒì–´ì˜¤ê¸°, ë°€ì–´ë‚´ê¸°
 	if( sACTEX.fPUSH_PULL != 0.0f )
 	{
-		//	¼±µµ ÀÎÁõÁßÀÎÁö Ã¼Å©ÇØ¾ß µÊ
+		//	ì„ ë„ ì¸ì¦ì¤‘ì¸ì§€ ì²´í¬í•´ì•¼ ë¨
 		if( m_bGuidBattleMap && m_pGuidance )
 		{
 			if( pREACTOR->GetCrow() == CROW_PC && m_pGuidance->m_dwCERTIFY_CHARID == pREACTOR->GetCharID() )
@@ -4695,7 +4712,7 @@ void GLLandMan::DoSkillActExII( const SSKILLACTEX &sACTEX, const SSKILLACTEX &sC
 }
 
 /**
- * ²ø·¯¿À±â, ¹Ğ¾î³»±â ÀÌµ¿°¡´ÉÇÑÁö Ã¼Å©ÇÏ°í À§Ä¡¸¦ ±¸ÇÑ´Ù.
+ * ëŒëŸ¬ì˜¤ê¸°, ë°€ì–´ë‚´ê¸° ì´ë™ê°€ëŠ¥í•œì§€ ì²´í¬í•˜ê³  ìœ„ì¹˜ë¥¼ êµ¬í•œë‹¤.
  */
 bool GLLandMan::GetPushPullPos( D3DXVECTOR3&		vDestPos,
 								ServerActor*		pACTOR,
@@ -4707,7 +4724,7 @@ bool GLLandMan::GetPushPullPos( D3DXVECTOR3&		vDestPos,
 
 	float			fPushPull	 = fPUSH_PULL;
 	D3DXVECTOR3		vREACTOR_POS = pREACTOR->GetPosition();  		
-	D3DXVECTOR3		vDir		 = ( vREACTOR_POS - pACTOR->GetPosition() );	//	REACTOR -> ACTOR ¹æÇâÀÇ ¹éÅÍ.
+	D3DXVECTOR3		vDir		 = ( vREACTOR_POS - pACTOR->GetPosition() );	//	REACTOR -> ACTOR ë°©í–¥ì˜ ë°±í„°.
 
 //	vDir.y = 0.0f;
 	D3DXVec3Normalize( &vDir, &vDir );
@@ -4743,7 +4760,7 @@ bool GLLandMan::GetPushPullPos( D3DXVECTOR3&		vDestPos,
 			{							
 				vPosB = vREACTOR_POS + vDir * ( fNewPushPull * fAbs );
 
-				// SimpleCollision Ãæµ¹ÀÌ ¾ÈµÇ¸é ¹Ù´Ú°Ë»ç¸¦ ÇÏ°Ô ÇÑ´Ù.
+				// SimpleCollision ì¶©ëŒì´ ì•ˆë˜ë©´ ë°”ë‹¥ê²€ì‚¬ë¥¼ í•˜ê²Œ í•œë‹¤.
 				if ( !IsLayerSimpleCollision( vPosA, vPosB, 5.f ) )
 				{
 					spNavi->IsCollision ( D3DXVECTOR3(vPosB.x,vPosB.y+5.0f,vPosB.z), D3DXVECTOR3(vPosB.x,vPosB.y-5.0f,vPosB.z), vDestPos, dwCoB, bCoB );	
@@ -4830,26 +4847,26 @@ void GLLandMan::SwapPosAct( const STARGETID& 	dwActorID,
 
 void GLLandMan::RegSkillAct ( const SSKILLACT &sACT )
 {	
-	if ( sACT.IsDELAY() )	// Áö¿¬Ã³¸®.
+	if ( sACT.IsDELAY() )	// ì§€ì—°ì²˜ë¦¬.
 		m_listSkillAct.push_back(sACT);	
-	else					// Áï½ÃÃ³¸®.
+	else					// ì¦‰ì‹œì²˜ë¦¬.
 		DoSkillAct(sACT);
 }
 
 void GLLandMan::RegSkillActEx ( const SSKILLACTEX &sACTEX )
 {
 	if ( sACTEX.IsDELAY() )
-		m_listSkillActEx.push_back(sACTEX);	// Áö¿¬Ã³¸®.	
+		m_listSkillActEx.push_back(sACTEX);	// ì§€ì—°ì²˜ë¦¬.	
 	else
-		DoSkillActEx(sACTEX);				// Áï½ÃÃ³¸®.
+		DoSkillActEx(sACTEX);				// ì¦‰ì‹œì²˜ë¦¬.
 }
 
 void GLLandMan::RegSkillActExII ( const SSKILLACTEX &sACTEX, const SSKILLACTEX &sCAACTEX )
 {
 	if ( sACTEX.IsDELAY() )
-		m_listSkillActEx.push_back(sACTEX);	// Áö¿¬Ã³¸®. Àá½Ãº¸·ù
+		m_listSkillActEx.push_back(sACTEX);	// ì§€ì—°ì²˜ë¦¬. ì ì‹œë³´ë¥˜
 	else
-		DoSkillActExII(sACTEX, sCAACTEX);				// Áï½ÃÃ³¸®.
+		DoSkillActExII(sACTEX, sCAACTEX);				// ì¦‰ì‹œì²˜ë¦¬.
 }
 
 void GLLandMan::UpdateSkillAct ( float fElapsedTime )
@@ -4886,7 +4903,7 @@ void GLLandMan::UpdateSkillAct ( float fElapsedTime )
 
 BOOL GLLandMan::AddMobSchManLayer ( UINT nLayerIndex, BOOL bOnce )
 {
-    // Once Layer ¸¦ »ç¿ëÇÒ °ÍÀÎ°¡?;
+    // Once Layer ë¥¼ ì‚¬ìš©í•  ê²ƒì¸ê°€?;
     if ( bOnce )
     {
 		for ( UINT i=0; i<m_vecRemovedMobSchManOnce.size(); ++i )
@@ -4894,7 +4911,7 @@ BOOL GLLandMan::AddMobSchManLayer ( UINT nLayerIndex, BOOL bOnce )
 			const UINT nTempLayerIndex = m_vecRemovedMobSchManOnce.at( i );
 			if ( nTempLayerIndex == nLayerIndex )
 			{
-				// »èÁ¦ ¿¹¾à ÁßÀÎ °æ¿ì¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Ù;
+				// ì‚­ì œ ì˜ˆì•½ ì¤‘ì¸ ê²½ìš°ì—ëŠ” ì‚¬ìš©í•  ìˆ˜ ì—†ë‹¤;
 				sc::writeLogInfo( sc::string::format(
 					"[ MobSchedule ] [ %1% Once Layer don't delete, because It is scheduling for to delete. ]",
 					nLayerIndex ) );
@@ -4909,12 +4926,12 @@ BOOL GLLandMan::AddMobSchManLayer ( UINT nLayerIndex, BOOL bOnce )
 			SpMobScheduleManServer spMobSch = *it;
 			if ( spMobSch->GetLayerIndex() == static_cast< DWORD >( nLayerIndex ) )
 			{
-				// ÀÌ¹Ì Layer °¡ Á¸ÀçÇÒ °æ¿ì ·¹ÀÌ¾î¸¦ »ı¼ºÇÏÁö ¾Ê´Â´Ù;
+				// ì´ë¯¸ Layer ê°€ ì¡´ì¬í•  ê²½ìš° ë ˆì´ì–´ë¥¼ ìƒì„±í•˜ì§€ ì•ŠëŠ”ë‹¤;
 				return TRUE;
 			}
 		}
 
-		// Once Layer ¸¦ »õ·Ó°Ô »ı¼ºÇÑ´Ù;
+		// Once Layer ë¥¼ ìƒˆë¡­ê²Œ ìƒì„±í•œë‹¤;
         SpMobScheduleManServer spMobSchMan( new GLMobScheduleManServer() );
 		if ( NULL == spMobSchMan.get() )
 			return FALSE;
@@ -4924,7 +4941,7 @@ BOOL GLLandMan::AddMobSchManLayer ( UINT nLayerIndex, BOOL bOnce )
         
         m_mapMobSchManOnce.push_back( spMobSchMan );
 
-		// Once Layer ¿¡¼­´Â Layer Effect ¸¦ »ç¿ëÇÏÁö ¾Ê´Â´Ù;
+		// Once Layer ì—ì„œëŠ” Layer Effect ë¥¼ ì‚¬ìš©í•˜ì§€ ì•ŠëŠ”ë‹¤;
 		// SNET_LEVEL_LAYER_FC
     }  
     else
@@ -4934,7 +4951,7 @@ BOOL GLLandMan::AddMobSchManLayer ( UINT nLayerIndex, BOOL bOnce )
 			const UINT nTempLayerIndex = m_vecRemovedMobSchManRegen.at( i );
 			if ( nTempLayerIndex == nLayerIndex )
 			{
-				// »èÁ¦ ¿¹¾à ÁßÀÎ °æ¿ì¿¡´Â »ç¿ëÇÒ ¼ö ¾ø´Ù;
+				// ì‚­ì œ ì˜ˆì•½ ì¤‘ì¸ ê²½ìš°ì—ëŠ” ì‚¬ìš©í•  ìˆ˜ ì—†ë‹¤;
 				sc::writeLogInfo( sc::string::format(
 					"[ MobSchedule ] [ %1% Regen Layer don't delete, because It is scheduling for to delete. ]",
 					nLayerIndex ) );
@@ -4948,15 +4965,15 @@ BOOL GLLandMan::AddMobSchManLayer ( UINT nLayerIndex, BOOL bOnce )
 		{
 			SpMobScheduleManServer spMobSch( it->second );
 
-			// Client ¿¡ ¼ÂÆÃµÈ Layer Effect ¸¦ ·»´õ¸µ ÇÏ¶ó°í ¾Ë·ÁÁØ´Ù;
+			// Client ì— ì…‹íŒ…ëœ Layer Effect ë¥¼ ë Œë”ë§ í•˜ë¼ê³  ì•Œë ¤ì¤€ë‹¤;
 			GLMSG::SNET_LEVEL_LAYER_FC sNetMsg( GLMSG::SNET_LEVEL_LAYER_FC::LEVEL_LAYER_ACTIVE, nLayerIndex );
 			SendMsgPC ( &sNetMsg );
 
-			// ÀÌ¹Ì Layer °¡ Á¸ÀçÇÒ °æ¿ì ·¹ÀÌ¾î¸¦ »ı¼ºÇÏÁö ¾Ê´Â´Ù;
+			// ì´ë¯¸ Layer ê°€ ì¡´ì¬í•  ê²½ìš° ë ˆì´ì–´ë¥¼ ìƒì„±í•˜ì§€ ì•ŠëŠ”ë‹¤;
 			return TRUE;
 		}
 
-        // Base Layer ¸¦ ºÒ·¯¿Í¼­ ±×´ë·Î »ç¿ëÇÑ´Ù;
+        // Base Layer ë¥¼ ë¶ˆëŸ¬ì™€ì„œ ê·¸ëŒ€ë¡œ ì‚¬ìš©í•œë‹¤;
         SpMobScheduleManServer spData = GetMobSchMan( nLayerIndex );
         if( spData == NULL )
             return FALSE;
@@ -4965,7 +4982,7 @@ BOOL GLLandMan::AddMobSchManLayer ( UINT nLayerIndex, BOOL bOnce )
 		spData->SetLayerIndex( static_cast< DWORD >( nLayerIndex ) );
         m_mapMobSchManRegen.insert( std::make_pair( nLayerIndex, spData )  );
 
-		// Client ¿¡ ¼ÂÆÃµÈ Layer Effect ¸¦ ·»´õ¸µ ÇÏ¶ó°í ¾Ë·ÁÁØ´Ù;
+		// Client ì— ì…‹íŒ…ëœ Layer Effect ë¥¼ ë Œë”ë§ í•˜ë¼ê³  ì•Œë ¤ì¤€ë‹¤;
 		GLMSG::SNET_LEVEL_LAYER_FC sNetMsg( GLMSG::SNET_LEVEL_LAYER_FC::LEVEL_LAYER_ACTIVE, nLayerIndex );
 		SendMsgPC ( &sNetMsg );
     }
@@ -4975,9 +4992,9 @@ BOOL GLLandMan::AddMobSchManLayer ( UINT nLayerIndex, BOOL bOnce )
 
 /*void GLLandMan::CopyBaseLayer ( UINT nOnceLayerIndex, UINT nBaseLayerIndex )
 {
-	// 0 ¹ø Base Layer ´Â ±âº» ·¹ÀÌ¾î·Î È°¿ëÇÏ±â ¶§¹®¿¡ º¹»ç¸¦ Çã°¡ÇÏÁö ¾Ê´Â´Ù;
-	// 0 ¹øÀ» ±»ÀÌ »ç¿ëÇÏÁö ¾Ê°íµµ ¾ó¸¶µçÁö ±¸ÇöÀÌ °¡´ÉÇÏ±â ¶§¹®¿¡ À¢¸¸ÇÏ¸é;
-	// ÀÌ´ë·Î µÎÀÚ;
+	// 0 ë²ˆ Base Layer ëŠ” ê¸°ë³¸ ë ˆì´ì–´ë¡œ í™œìš©í•˜ê¸° ë•Œë¬¸ì— ë³µì‚¬ë¥¼ í—ˆê°€í•˜ì§€ ì•ŠëŠ”ë‹¤;
+	// 0 ë²ˆì„ êµ³ì´ ì‚¬ìš©í•˜ì§€ ì•Šê³ ë„ ì–¼ë§ˆë“ ì§€ êµ¬í˜„ì´ ê°€ëŠ¥í•˜ê¸° ë•Œë¬¸ì— ì›¬ë§Œí•˜ë©´;
+	// ì´ëŒ€ë¡œ ë‘ì;
 	if ( 0 == nBaseLayerIndex )
 		return;
 
@@ -5003,7 +5020,7 @@ BOOL GLLandMan::AddMobSchManLayer ( UINT nLayerIndex, BOOL bOnce )
 				GLMobSchedule* pNewMobSch = m_pGLGaeaServer->NEW_MOBSCHEDULE();
 				*pNewMobSch = *pCurBaseMobSch;
 
-				// Mob Schduler ¿¡¼­ °ü¸®ÇÏµµ·Ï ÇÑ´Ù;
+				// Mob Schduler ì—ì„œ ê´€ë¦¬í•˜ë„ë¡ í•œë‹¤;
 				spOnceMobSchMan->AddMobSch( pNewMobSch );
 
 				pCurMobSchNode = pCurMobSchNode->pNext;
@@ -5033,7 +5050,7 @@ void GLLandMan::DelMobSchManRegenLayer ( UINT nLayerIndex, const bool bDelete )
 
 			m_mapMobSchManRegen.erase( it );
 
-			// Client ¿¡ Layer Effect ¸¦ Áö¿ì¶ó°í ¾Ë·ÁÁØ´Ù;
+			// Client ì— Layer Effect ë¥¼ ì§€ìš°ë¼ê³  ì•Œë ¤ì¤€ë‹¤;
 			GLMSG::SNET_LEVEL_LAYER_FC sNetMsg(
 				GLMSG::SNET_LEVEL_LAYER_FC::LEVEL_LAYER_ONE_DEACTIVE,
 				nLayerIndex );
@@ -5090,7 +5107,7 @@ void GLLandMan::DelAllMobSchManRegenLayer ( const bool bDelete )
 		m_mapMobSchManRegen.clear();
 	}
 
-	// Client ¿¡ Layer Effect ¸¦ Áö¿ì¶ó°í ¾Ë·ÁÁØ´Ù;
+	// Client ì— Layer Effect ë¥¼ ì§€ìš°ë¼ê³  ì•Œë ¤ì¤€ë‹¤;
 	GLMSG::SNET_LEVEL_LAYER_FC sNetMsg(
 		GLMSG::SNET_LEVEL_LAYER_FC::LEVEL_LAYER_ONE_DEACTIVE,
 		0 );
@@ -5209,7 +5226,7 @@ HRESULT GLLandMan::UpdateRemoveMobSchManLayer ( void )
 			m_mapMobSchManRegen.erase( it );
 		}
 
-		// Client ¿¡ ¼ÂÆÃµÈ Layer Effect ¸¦ Áö¿ì¶ó°í ¾Ë·ÁÁØ´Ù.
+		// Client ì— ì…‹íŒ…ëœ Layer Effect ë¥¼ ì§€ìš°ë¼ê³  ì•Œë ¤ì¤€ë‹¤.
 		GLMSG::SNET_LEVEL_LAYER_FC sNetMsg( GLMSG::SNET_LEVEL_LAYER_FC::LEVEL_LAYER_ONE_DEACTIVE, nLayerIndex );
 		SendMsgPC ( &sNetMsg );
 	}
@@ -5256,7 +5273,7 @@ HRESULT GLLandMan::UpdateRemoveMobSchManLayer ( void )
 // }
 
 // *****************************************************
-// Desc: ÁöÁ¤ÇÑ Å¬·´¿øÀ» Á¦¿ÜÇÑ ¸ğµç ÄÉ¸¯ÅÍ °­Á¦ ÀÌµ¿
+// Desc: ì§€ì •í•œ í´ëŸ½ì›ì„ ì œì™¸í•œ ëª¨ë“  ì¼€ë¦­í„° ê°•ì œ ì´ë™
 // *****************************************************
 BOOL GLLandMan::DoGateOutPCAll ( DWORD dwExceptClubID, DWORD dwGateID )
 {
@@ -5268,8 +5285,8 @@ BOOL GLLandMan::DoGateOutPCAll ( DWORD dwExceptClubID, DWORD dwGateID )
 	if (!pCLUB)
         return FALSE;
 
-	// °áÁ¤Àü ¸Ê¿¡ Á¸ÀçÇÏ´Â µ¿¸ÍÀÇ ¸É¹ö¸¦ Á¦¿ÜÇÑ ¸ğµç ÄÉ¸¯ÅÍ °­Á¦ ÀÌµ¿.
-	// µ¿¸ÍÀÌ ÀÖÀ»¶§
+	// ê²°ì •ì „ ë§µì— ì¡´ì¬í•˜ëŠ” ë™ë§¹ì˜ ë§´ë²„ë¥¼ ì œì™¸í•œ ëª¨ë“  ì¼€ë¦­í„° ê°•ì œ ì´ë™.
+	// ë™ë§¹ì´ ìˆì„ë•Œ
 	if ( pCLUB->IsAlliance() )
 	{
 		std::tr1::shared_ptr<GLClubField> pCHIEFCLUB = m_pGLGaeaServer->GetClub(pCLUB->m_dwAlliance);
@@ -5365,8 +5382,8 @@ BOOL GLLandMan::DoMapEffectPC ( DWORD dwClubID, SMAP_EFFECT& sMapEffect )
 	if ( !pCLUB )
 		return FALSE;
 
-	// °áÁ¤Àü ¸Ê¿¡ Á¸ÀçÇÏ´Â µ¿¸ÍÀÇ ¸É¹ö¸¦ Á¦¿ÜÇÑ ¸ğµç ÄÉ¸¯ÅÍ °­Á¦ ÀÌµ¿.
-	// µ¿¸ÍÀÌ ÀÖÀ»¶§
+	// ê²°ì •ì „ ë§µì— ì¡´ì¬í•˜ëŠ” ë™ë§¹ì˜ ë§´ë²„ë¥¼ ì œì™¸í•œ ëª¨ë“  ì¼€ë¦­í„° ê°•ì œ ì´ë™.
+	// ë™ë§¹ì´ ìˆì„ë•Œ
 	if ( pCLUB->IsAlliance() )
 	{
 		std::tr1::shared_ptr<GLClubField> pCHIEFCLUB = m_pGLGaeaServer->GetClub(pCLUB->m_dwAlliance);
@@ -5468,9 +5485,9 @@ const bool GLLandMan::AddGlobPcDelList(sc::SGLNODE<GLChar*>* pNode)
 			}
 		}
         
-		// ±âÁ¸ÄÚµå´Â DELNODE ¸¦ È£ÃâÇØ¼­ ¹Ù·Î Áö¿ü´Ù.
-		// ÇÏÁö¸¸ º´·ÄÃ³¸® ¹× ±âÅ¸ »óÈ²¿¡¼­ ¹Ù·Î Áö¿ï¶§ ¹®Á¦°¡ ¹ß»ıÇÏ¿© 
-		// Áö¿ï Ç×¸ñµéÀ» µî·ÏÇØ ³õ°í ÀÌÈÄ¿¡ ÇÑ²¨¹ø¿¡ Áö¿ìµµ·Ï ¼öÁ¤ÇÑ´Ù.
+		// ê¸°ì¡´ì½”ë“œëŠ” DELNODE ë¥¼ í˜¸ì¶œí•´ì„œ ë°”ë¡œ ì§€ì› ë‹¤.
+		// í•˜ì§€ë§Œ ë³‘ë ¬ì²˜ë¦¬ ë° ê¸°íƒ€ ìƒí™©ì—ì„œ ë°”ë¡œ ì§€ìš¸ë•Œ ë¬¸ì œê°€ ë°œìƒí•˜ì—¬ 
+		// ì§€ìš¸ í•­ëª©ë“¤ì„ ë“±ë¡í•´ ë†“ê³  ì´í›„ì— í•œêº¼ë²ˆì— ì§€ìš°ë„ë¡ ìˆ˜ì •í•œë‹¤.
 		return m_GlobPCList.DELNODE(pNode);
 
         //sc::CriticalSectionOwnerLock OwnerLock(m_GlobPCListLock);
@@ -5611,28 +5628,28 @@ void GLLandMan::CollectPC(CHARDBNUM_LIST& list)
 }
 
 /************************************************************************/
-/* Trigger System ¿¡¼­ ¸ÊÀ» ³ª°¡°Ô ÇÏ´Â ºÎºĞÀÌ´Ù;                     */
+/* Trigger System ì—ì„œ ë§µì„ ë‚˜ê°€ê²Œ í•˜ëŠ” ë¶€ë¶„ì´ë‹¤;                     */
 /************************************************************************/
 void GLLandMan::Teleport ( const DWORD dwCharDbNum )
 {
     GLChar* pChar = GetCharByDbNum( dwCharDbNum );
     if ( pChar )
     {
-		/// ÀÌµ¿Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù;
+		/// ì´ë™ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤;
 		MoveSystem::SMOVE_INFO sMoveInfo;
 		sMoveInfo.dwChaDBNum = dwCharDbNum;
 		sMoveInfo.sMapID = pChar->m_sSaveMapID;
 		sMoveInfo.vPosition = pChar->m_vSavePos;
 
-		/// ÀÌµ¿ÇÑ´Ù;
+		/// ì´ë™í•œë‹¤;
 		MoveSystem::CMoveManagerField::Instance()->MoveMap( sMoveInfo );
 
-        /*// ¼­ºê ¸ğµ¨(¼ÒÈ¯¼ö, Æê, Å»°Í)µé Ã³¸®
+        /*// ì„œë¸Œ ëª¨ë¸(ì†Œí™˜ìˆ˜, í«, íƒˆê²ƒ)ë“¤ ì²˜ë¦¬
         m_pGLGaeaServer->DropOutAllSummon(pChar);
         m_pGLGaeaServer->DropOutPET(pChar->m_dwPetGUID, true, true);
         m_pGLGaeaServer->SaveVehicle(pChar->ClientSlot(), pChar->GetGaeaID(), true);
 
-        // ¿¡ÀÌÀüÆ®¸¦ ÅëÇØ ÀÌµ¿ Ã³¸®
+        // ì—ì´ì „íŠ¸ë¥¼ í†µí•´ ì´ë™ ì²˜ë¦¬
         GLMSG::SNETPC_REQ_RECALL_AG NetMsgAg;
         NetMsgAg.dwChaNum = pChar->CharDbNum();
         NetMsgAg.mapIDTo = pChar->m_sSaveMapID;
@@ -5689,11 +5706,11 @@ VEC_SK_TAR* GLLandMan::Detect_CROW( DWORD emCrow, const D3DXVECTOR3 &vDetectPos,
 	if ( !m_vecDetectID.empty() )
 		m_vecDetectID.erase ( m_vecDetectID.begin(), m_vecDetectID.end() );
 
-	//	Ä³¸¯ÅÍ.
+	//	ìºë¦­í„°.
 	//if (emCrow & CROW_EX_PC)
 		Detect_CROW_PC ( vDetectPos, nRange );
 
-	// ¸÷
+	// ëª¹
 	//if (emCrow & CROW_EX_MOB)
 		Detect_CROW_MOB ( vDetectPos, nRange );
 
@@ -5701,7 +5718,7 @@ VEC_SK_TAR* GLLandMan::Detect_CROW( DWORD emCrow, const D3DXVECTOR3 &vDetectPos,
 	//if (emCrow & CROW_EX_MATERIAL)
 	//	m_pLandMClient->GetCollisionLineToAabbDropMaterial(m_vecDetectID, vFromPt, vTargetPt, false, NULL, FALSE);
 
-	////	¼ÒÈ¯¼ö
+	////	ì†Œí™˜ìˆ˜
 	//if (emCrow & CROW_EX_SUMMON)
 		Detect_CROW_SUMMON ( vDetectPos, nRange );
 
@@ -5722,9 +5739,9 @@ VEC_SK_TAR* GLLandMan::Detect_CROW( DWORD emCrow, const D3DXVECTOR3 &vDetectPos,
 
 BOOL GLLandMan::IsObstacle( D3DXVECTOR3 vThisPos, D3DXVECTOR3 vPreviousPos  )
 {
-    // Àå¾Ö¹°ÆÇÁ¤ ·ÎÁ÷Àº ºÎÇÏ°¡ Å©°í Çö ·ÎÁ÷ÀÌ ºñÈ¿À²ÀûÀ¸·Î µÇ¾î ÀÖ¾î¼­ Áö±İ ÇöÀç µüÈ÷ »ç¿ëµÇ´Â °÷ÀÌ ¾ø¾î¼­ »ç¿ëÇÏÁö ¾Êµµ·Ï ÇÔ;
-    // ¸¸¾à »ç¿ëÇÏ°í ½Í´Ù¸é »õ·Î ¸¸µå´Â°ÍÀ» ÃßÃµ;
-    // Àå¾Ö¹° ¾×ÅÍ¸¦ µû·Î °ü¸®ÇÏ´Â ÀÚ·á±¸Á¶¸¦ µµÀÔÇÏ´Â°ÍÀÌ ¼Óµµ¸é¿¡¼­ ºü¸¦°ÍÀ¸·Î º¸ÀÓ;
+    // ì¥ì• ë¬¼íŒì • ë¡œì§ì€ ë¶€í•˜ê°€ í¬ê³  í˜„ ë¡œì§ì´ ë¹„íš¨ìœ¨ì ìœ¼ë¡œ ë˜ì–´ ìˆì–´ì„œ ì§€ê¸ˆ í˜„ì¬ ë”±íˆ ì‚¬ìš©ë˜ëŠ” ê³³ì´ ì—†ì–´ì„œ ì‚¬ìš©í•˜ì§€ ì•Šë„ë¡ í•¨;
+    // ë§Œì•½ ì‚¬ìš©í•˜ê³  ì‹¶ë‹¤ë©´ ìƒˆë¡œ ë§Œë“œëŠ”ê²ƒì„ ì¶”ì²œ;
+    // ì¥ì• ë¬¼ ì•¡í„°ë¥¼ ë”°ë¡œ ê´€ë¦¬í•˜ëŠ” ìë£Œêµ¬ì¡°ë¥¼ ë„ì…í•˜ëŠ”ê²ƒì´ ì†ë„ë©´ì—ì„œ ë¹ ë¥¼ê²ƒìœ¼ë¡œ ë³´ì„;
 	BOOL bMOVE = FALSE;
 	D3DXVECTOR3 vDist;
 	D3DXVECTOR3 vDistPrevious;
@@ -6073,7 +6090,7 @@ void GLLandMan::TriggerStop()
 	if( m_spTriggerFinger ) m_spTriggerFinger->Stop();
 }
 
-// Layer °¡ È°¼ºÈ­ µÇ¾î ÀÖ´Ù¸é Layer Effect Rendering À» ÇÏ¶ó°í Client ¿¡°Ô º¸³»ÁØ´Ù.
+// Layer ê°€ í™œì„±í™” ë˜ì–´ ìˆë‹¤ë©´ Layer Effect Rendering ì„ í•˜ë¼ê³  Client ì—ê²Œ ë³´ë‚´ì¤€ë‹¤.
 void GLLandMan::SendLayerActiveInfo()
 {
 	MOB_SCH_MAN_MAP_CITER citer = m_mapMobSchManRegen.begin();
@@ -6081,7 +6098,7 @@ void GLLandMan::SendLayerActiveInfo()
 	{
 		if ( IsExistLayerObjectForServer( (*citer).first ) )
 		{
-			// Client ¿¡ ¼ÂÆÃµÈ Layer Effect ¸¦ ·»´õ¸µ ÇÏ¶ó°í ¾Ë·ÁÁØ´Ù.
+			// Client ì— ì…‹íŒ…ëœ Layer Effect ë¥¼ ë Œë”ë§ í•˜ë¼ê³  ì•Œë ¤ì¤€ë‹¤.
 			GLMSG::SNET_LEVEL_LAYER_FC sNetMsg( GLMSG::SNET_LEVEL_LAYER_FC::LEVEL_LAYER_ACTIVE, (*citer).first );
 			SendMsgPC ( &sNetMsg );
 		}

@@ -33,6 +33,7 @@
 #include "../Database/DBAction/DbAction.h"
 #include "../FeatureSet1/PaidRebirthServerState.h"
 #include "../FeatureSet1/FarmPotionGrantPolicy.h"
+#include "../FeatureSet1/FishingConfig.h"
 #include "../AroundSlot/GLARoundSlot.h"
 #include "../LandEvent/GLLandEventServer.h"
 #include "../ServerActor.h"
@@ -1779,6 +1780,13 @@ public:
 	void SENDBOXITEMINFO(bool bFirstJoin, DWORD requestId);
 
 	void SENDRANKINGSINFO( bool bPK = false, bool bLevel = false , bool bRich = false, bool bReset = true );
+
+public:
+	friend struct gsfeature::FishingServerOps;
+	gsfeature::SFishingServerState m_sFishing;
+	void StopFishing( bool bNotifyClient = true );
+	void FrameMoveFishing( float fElapsedTime );
+	HRESULT MsgGsFishingReq( NET_MSG_GENERIC* nmg );
 
 public:
 	void PostSetFlagTakenAttach(LONGLONG llPostID);

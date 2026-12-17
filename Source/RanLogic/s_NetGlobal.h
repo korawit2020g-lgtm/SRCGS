@@ -3116,6 +3116,10 @@ enum EMNET_MSG
 	// Client guard / file integrity verification; append immediately before NET_MSG_GCTRL_MAX.
 	NET_MSG_CLIENT_GUARD_ALERT_CF,
 	NET_MSG_CLIENT_FILE_HASH_CF,
+	// Fishing Event System (3D Rod + AFK/Minigame/Hybrid); append immediately before NET_MSG_GCTRL_MAX.
+	NET_MSG_GS_FISHING_REQ_CF,
+	NET_MSG_GS_FISHING_FB_FC,
+	NET_MSG_GS_FISHING_STATE_BRD,
 	NET_MSG_GCTRL_MAX,
 	//============================================================================
 };

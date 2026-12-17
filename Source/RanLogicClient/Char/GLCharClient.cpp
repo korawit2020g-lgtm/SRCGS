@@ -13,6 +13,7 @@
 #include "../../EngineLib/DxMeshs/SkinMesh/NSSkinAniThread.h"
 #include "../../EngineLib/DxMeshs/SkinMesh/DxSkinAnimation.h"
 #include "../../EngineLib/DxMeshs/SkinMesh/SANIMCONINFO.h"
+#include "FishingVisualRenderer.h"
 #include "../../Enginelib/DxMeshs/SkinMesh/DxVehicleData.h"
 #include "../../Enginelib/DxMeshs/SkinMesh/DxVehicle.h"
 #include "../../EngineLib/DxTools/IrradianceVolume/NSLightMapAmbientColor.h"
@@ -146,7 +147,7 @@ const BOOL GLCharClient::CalcVisibleDetect(const float fTime)
 		return FALSE;
 
 // 	if ( IsActState(EM_REQ_VISIBLENONE + EM_REQ_VISIBLEOFF) )
-// 		return FALSE; // GM ±â´ÉÀ¸·Î ÀÎÇÑ Åõ¸í »óÅÂÀÌ°Å³ª ¿ÏÀü Åõ¸í »óÅÂ¸é º¸ÀÌÁö ¾ÊÀ½;
+// 		return FALSE; // GM ê¸°ëŠ¥ìœ¼ë¡œ ì¸í•œ íˆ¬ëª… ìƒíƒœì´ê±°ë‚˜ ì™„ì „ íˆ¬ëª… ìƒíƒœë©´ ë³´ì´ì§€ ì•ŠìŒ;
 
 	GLCharacter* pCharacter = m_pGaeaClient->GetCharacter();
 
@@ -155,19 +156,19 @@ const BOOL GLCharClient::CalcVisibleDetect(const float fTime)
 
 	if ( m_pLandManClient->IsCullByObjectMap() == true )
 	{
-		// ³» ÄÉ¸¯ÅÍ ½Ã¾ß¿¡ ¾ø´Ù¸é ¾Èº¸ÀÓ;
+		// ë‚´ ì¼€ë¦­í„° ì‹œì•¼ì— ì—†ë‹¤ë©´ ì•ˆë³´ì„;
 		if ( m_spCollisionByObject->GetCollsion() )
 			return FALSE; 
 
 		//if ( m_pGaeaClient->IsCollision(vMyPosition, vPosition, EMCC_CULL_NONE_ONLY_WALL) == true )
-		//	return FALSE; // ³» ÄÉ¸¯ÅÍ ½Ã¾ß¿¡ ¾ø´Ù¸é ¾Èº¸ÀÓ;
+		//	return FALSE; // ë‚´ ì¼€ë¦­í„° ì‹œì•¼ì— ì—†ë‹¤ë©´ ì•ˆë³´ì„;
 	}
 
 	if ( IsCheckedSkillFlagSpecial(EMSPECA_INVISIBLE) == FALSE )
-		return TRUE; // Àº½Å ÁßÀÌ ¾Æ´Ï¸é ¾Æ·¡ °Ë»çµé ¼öÇàÇÏÁö ¾ÊÀ½;	
+		return TRUE; // ì€ì‹  ì¤‘ì´ ì•„ë‹ˆë©´ ì•„ë˜ ê²€ì‚¬ë“¤ ìˆ˜í–‰í•˜ì§€ ì•ŠìŒ;	
 
 	if ( GLCharClient::GetPartyID() == pCharacter->GetPartyID() )
-		return TRUE; // ´ë»ó°ú ³»°¡ °°Àº ÆÄÆ¼¸é º¸ÀÓ;	
+		return TRUE; // ëŒ€ìƒê³¼ ë‚´ê°€ ê°™ì€ íŒŒí‹°ë©´ ë³´ì„;	
 
 	const SRECVISIBLE& RECVISIBLE = pCharacter->m_sRECVISIBLE;	
 
@@ -177,9 +178,9 @@ const BOOL GLCharClient::CalcVisibleDetect(const float fTime)
 	if ( pCharacter->IsCheckedSkillFlagSpecial(EMSPECA_RECVISIBLE) &&
 		(m_sINVISIBLE.dwLevelINVISIBLE <= RECVISIBLE.dwLevelRECVISIBLE) &&
 		(fDistance < RECVISIBLE.fRadiusRECVISIBLE) )
-		return TRUE; // Àº½Å °¨Áö ±â´ÉÀÌ È°¼ºÈ­ µÇ¾î ÀÖ°í Á¶°ÇÀ» ¸¸Á·ÇÏ¸é º¸ÀÓ;
+		return TRUE; // ì€ì‹  ê°ì§€ ê¸°ëŠ¥ì´ í™œì„±í™” ë˜ì–´ ìˆê³  ì¡°ê±´ì„ ë§Œì¡±í•˜ë©´ ë³´ì„;
 
-	return CalcVisibleDetectAuto(fTime, fDistance, vDistance); // ÀÚµ¿ Àº½Å °¨Áö;
+	return CalcVisibleDetectAuto(fTime, fDistance, vDistance); // ìë™ ì€ì‹  ê°ì§€;
 }
 
 const BOOL GLCharClient::CalcVisibleDetectAuto(const float fTime, const float fDistance, const D3DXVECTOR3& vDistance)
@@ -187,7 +188,7 @@ const BOOL GLCharClient::CalcVisibleDetectAuto(const float fTime, const float fD
 	if ( fDistance > GLHIDESET::fInvisiblePerceiveRadius )
 		m_sRECVISIBLE.bFLAG = false;
 	else if ( (fTime - m_sRECVISIBLE.fLatestCheckTime) > GLHIDESET::fInvisibleUpdateTime )
-	{ // ÀÚµ¿ Àº½Å °¨Áö ½Ã°£ÀÌ ¸¸·áµÇ¸é ´Ù½Ã °Ë»ç, ±×·¸Áö ¾ÊÀ¸¸é ±âÁ¸ »óÅÂ °ª ±×´ë·Î ¹İÈ¯;
+	{ // ìë™ ì€ì‹  ê°ì§€ ì‹œê°„ì´ ë§Œë£Œë˜ë©´ ë‹¤ì‹œ ê²€ì‚¬, ê·¸ë ‡ì§€ ì•Šìœ¼ë©´ ê¸°ì¡´ ìƒíƒœ ê°’ ê·¸ëŒ€ë¡œ ë°˜í™˜;
 		m_sRECVISIBLE.fLatestCheckTime = fTime;
 
 		GLCharacter* pCharacter = m_pGaeaClient->GetCharacter();		
@@ -238,7 +239,7 @@ HRESULT GLCharClient::Create(GLLandManClient* pLandManClient, std::tr1::shared_p
 	//	m_sVehicle.m_PutOnItems[i].Assign( spCharData->m_sVehicle.m_PutOnItems[i] );
 	//}
 
-	// ÇöÀç ½ºÅ³ FACT ¾÷µ¥ÀÌÆ®.
+	// í˜„ì¬ ìŠ¤í‚¬ FACT ì—…ë°ì´íŠ¸.
 	//
 	for ( int i=0; i<SKILLFACT_SIZE; ++i )
 	{
@@ -249,7 +250,7 @@ HRESULT GLCharClient::Create(GLLandManClient* pLandManClient, std::tr1::shared_p
         RECEIVE_SKILLFACT ( sDropFact.sNATIVEID, static_cast<WORD>(sDropFact.cLEVEL), sDropFact.wSLOT, sDropFact.sTargetID, SSKILLFACT::STIME(sDropFact) );
 	}
 	
-	// ÇöÀç »óÅÂÀÌ»ó ¾÷µ¥ÀÌÆ®
+	// í˜„ì¬ ìƒíƒœì´ìƒ ì—…ë°ì´íŠ¸
 	for ( int i=0; i<EMBLOW_MULTI; ++i )
 	{
 		SSTATEBLOW& sDropBlow = spCharData->sSTATEBLOWS[i];
@@ -286,7 +287,7 @@ HRESULT GLCharClient::Create(GLLandManClient* pLandManClient, std::tr1::shared_p
 		bAmbientUp = FALSE;
 	}
 
-	// ÄÉ¸¯ÅÍÀÇ ¿ÜÇüÀ» ¼³Á¤.
+	// ì¼€ë¦­í„°ì˜ ì™¸í˜•ì„ ì„¤ì •.
 	EMCHARINDEX emIndex = CharClassToIndex((EMCHARCLASS)m_CharData.m_Base.emClass);
 	DxSkinCharData* pSkinChar = DxSkinCharDataContainer::GetInstance().LoadData( GLCONST_CHAR::szCharSkin[emIndex], pd3dDevice );
 	if ( !pSkinChar )
@@ -313,19 +314,19 @@ HRESULT GLCharClient::Create(GLLandManClient* pLandManClient, std::tr1::shared_p
 	UpdateSuit ();
 	UPDATE_ITEM();
 
-	// Note : 1.AABB Box¸¦ °¡Á®¿Â´Ù. 2.³ôÀÌ¸¦ °è»êÇØ ³õ´Â´Ù.
+	// Note : 1.AABB Boxë¥¼ ê°€ì ¸ì˜¨ë‹¤. 2.ë†’ì´ë¥¼ ê³„ì‚°í•´ ë†“ëŠ”ë‹¤.
 	m_pSkinChar->GetAABBBox( m_vMaxOrg, m_vMinOrg );
 	m_fHeight = m_vMaxOrg.y - m_vMinOrg.y;
 
-	// ¿¡´Ï¸ŞÀÌ¼Ç ÃÊ±âÈ­.
+	// ì—ë‹ˆë©”ì´ì…˜ ì´ˆê¸°í™”.
 	//
 	ReSelectAnimation ();
 
-	// ÀÌµ¿ Á¦¾î ÃÊ±âÈ­.
+	// ì´ë™ ì œì–´ ì´ˆê¸°í™”.
 	const D3DXVECTOR3& vPosition = m_CharData.m_Base.vPos;
 	const D3DXVECTOR3& vDirect = m_CharData.m_Base.vDir;
 	
-	m_dwSummonGUIDList.clear(); // ¼ÒÈ¯¼ö GUID ¸®½ºÆ®
+	m_dwSummonGUIDList.clear(); // ì†Œí™˜ìˆ˜ GUID ë¦¬ìŠ¤íŠ¸
 	RemoveAllChildCrow();
 
 	m_CHARINDEX = CharClassToIndex((EMCHARCLASS)m_CharData.m_Base.emClass);
@@ -347,7 +348,7 @@ HRESULT GLCharClient::Create(GLLandManClient* pLandManClient, std::tr1::shared_p
 	{
 	case GLAT_MOVE:
 		{
-			// ÀÌµ¿ ½ÃÅ°±â À§ÇØ ³»ºÎ Àü´Ş ¸Ş½ÃÁö ¹ß»ı.
+			// ì´ë™ ì‹œí‚¤ê¸° ìœ„í•´ ë‚´ë¶€ ì „ë‹¬ ë©”ì‹œì§€ ë°œìƒ.
 			//
 			GLMSG::SNETPC_GOTO_BRD NetMsgGoto;
 			NetMsgGoto.dwActState = spCharData->m_Base.dwActState;
@@ -411,7 +412,7 @@ HRESULT GLCharClient::Create(GLLandManClient* pLandManClient, std::tr1::shared_p
 		DEFAULTANI( m_pSkinChar );
 	}
 
-	// ·ÎµùÁßÀÏ¼öµµ ÀÖ´Ù.
+	// ë¡œë”©ì¤‘ì¼ìˆ˜ë„ ìˆë‹¤.
 	//if ( !m_pSkinChar->GETCURANIMNODE() )
 	//{
 	//	
@@ -423,7 +424,7 @@ HRESULT GLCharClient::Create(GLLandManClient* pLandManClient, std::tr1::shared_p
 	//		m_pSkinChar->GETCURSTYPE()));
 	//}
 
-	// Å¬·´¸¶Å© ¹öÀü È®ÀÎ.
+	// í´ëŸ½ë§ˆí¬ ë²„ì „ í™•ì¸.
 	//
 	m_pGaeaClient->ReqClubMarkInfo(m_CharData.m_Base.dwGuild, m_CharData.m_Base.dwGuildMarkVer);
 
@@ -433,7 +434,7 @@ HRESULT GLCharClient::Create(GLLandManClient* pLandManClient, std::tr1::shared_p
 		//m_pInterface->ItemShopAddShopIcon( m_dwGaeaID );
 	}
 
-	// ±¹°¡ ¼¼ÆÃ;
+	// êµ­ê°€ ì„¸íŒ…;
 	m_sCountryInfo.dwID = spCharData->m_Base.dwCountryID;
 
 	return S_OK;
@@ -484,7 +485,7 @@ HRESULT GLCharClient::UpdateBoardSuit ()
 
 	for ( int i=0; i<SLOT_NSIZE_S_2; i++ )
 	{
-		// ÇöÀç ÀåÂøÁßÀÎ ¹«±â°¡ ¾Æ´Ï¸é ³Ñ¾î°£´Ù.
+		// í˜„ì¬ ì¥ì°©ì¤‘ì¸ ë¬´ê¸°ê°€ ì•„ë‹ˆë©´ ë„˜ì–´ê°„ë‹¤.
 		if( !IsCurUseArm( EMSLOT(i) ) )
             continue;
 
@@ -504,7 +505,7 @@ HRESULT GLCharClient::UpdateBoardSuit ()
 
 			SetPiece ( pItem->GetWearingFile(emIndex), m_pd3dDevice, NULL, ItemClient.GETGRADE_EFFECT(), EMSCD_ALL_THREAD );
 
-			// ÄÚ½ºÆ¬ ±âº» »ö ÀÔÈ÷±â. by luxes.
+			// ì½”ìŠ¤íŠ¬ ê¸°ë³¸ ìƒ‰ ì…íˆê¸°. by luxes.
 			PDXCHARPART pCharPart = m_pSkinChar->GetPiece( SLOT_2_PIECE(EMSLOT(i)) );
 			if ( pCharPart )
 			{
@@ -514,7 +515,7 @@ HRESULT GLCharClient::UpdateBoardSuit ()
 				pCharPart->SetSubColor( dwSubColor );
 			}
 
-			// ÄÚ½ºÆ¬ º¯°æÇÑ »ö ÀÔÈ÷±â. by luxes.
+			// ì½”ìŠ¤íŠ¬ ë³€ê²½í•œ ìƒ‰ ì…íˆê¸°. by luxes.
 			if ( m_CharData.m_PutOnItems[i].sNativeID != NATIVEID_NULL() )
 			{
 				if (m_CharData.m_PutOnItems[i].dwMainColor != D3DCOLOR_RGBA ( 0, 0, 0, 0 )
@@ -549,7 +550,7 @@ HRESULT GLCharClient::UpdateBaseSuit ()
 		std::string strHEAD_CPS = sCONST.strHEAD_CPS[m_CharData.m_Base.wFace];
 
 		PDXCHARPART pCharPart = NULL;
-		pCharPart = m_pSkinChar->GetPiece(PIECE_HEAD);		//	ÇöÀç ÀåÂø ½ºÅ².
+		pCharPart = m_pSkinChar->GetPiece(PIECE_HEAD);		//	í˜„ì¬ ì¥ì°© ìŠ¤í‚¨.
 
 		if ( pCharPart && strcmp(strHEAD_CPS.c_str(),pCharPart->GetFileName()) )
 		{
@@ -559,7 +560,7 @@ HRESULT GLCharClient::UpdateBaseSuit ()
 
 	for ( int i=0; i<SLOT_NSIZE_S_2; i++ )
 	{
-		// ÇöÀç ÀåÂøÁßÀÎ ¹«±â°¡ ¾Æ´Ï¸é ³Ñ¾î°£´Ù.
+		// í˜„ì¬ ì¥ì°©ì¤‘ì¸ ë¬´ê¸°ê°€ ì•„ë‹ˆë©´ ë„˜ì–´ê°„ë‹¤.
 		if( !IsCurUseArm( EMSLOT(i) ) )
             continue;
 
@@ -578,7 +579,7 @@ HRESULT GLCharClient::UpdateBaseSuit ()
                 continue;
 
 			SetPiece ( pItem->GetWearingFile(emIndex), m_pd3dDevice, NULL, ItemClient.GETGRADE_EFFECT(), EMSCD_ALL_THREAD );
-			// ÄÚ½ºÆ¬ ±âº» »ö ÀÔÈ÷±â. by luxes.
+			// ì½”ìŠ¤íŠ¬ ê¸°ë³¸ ìƒ‰ ì…íˆê¸°. by luxes.
 			PDXCHARPART pCharPart = m_pSkinChar->GetPiece( SLOT_2_PIECE(EMSLOT(i)) );
 			if ( pCharPart )
 			{
@@ -588,7 +589,7 @@ HRESULT GLCharClient::UpdateBaseSuit ()
 				pCharPart->SetSubColor( dwSubColor );
 			}
 
-			// ÄÚ½ºÆ¬ º¯°æÇÑ »ö ÀÔÈ÷±â. by luxes.
+			// ì½”ìŠ¤íŠ¬ ë³€ê²½í•œ ìƒ‰ ì…íˆê¸°. by luxes.
 			if ( m_CharData.m_PutOnItems[i].sNativeID != NATIVEID_NULL() )
 			{
 				if (m_CharData.m_PutOnItems[i].dwMainColor != D3DCOLOR_RGBA ( 0, 0, 0, 0 )
@@ -605,7 +606,7 @@ HRESULT GLCharClient::UpdateBaseSuit ()
 		}
 	}
     
-    //  Å»°Í Å¸ÀÔÀº ¹«Á¶°Ç Reset½ÃÅ²´Ù.
+    //  íƒˆê²ƒ íƒ€ì…ì€ ë¬´ì¡°ê±´ Resetì‹œí‚¨ë‹¤.
     ResetPiece(SLOT_2_PIECE(EMSLOT(SLOT_VEHICLE)));
 
 	for( BYTE i = 0; i < EM_SIMPLESKIN_NUM; i++ )
@@ -644,7 +645,7 @@ HRESULT GLCharClient::UpdateAllSuit ()
 		std::string strHEAD_CPS = sCONST.strHEAD_CPS[m_CharData.m_Base.wFace];
 
 		PDXCHARPART pCharPart = NULL;
-		pCharPart = m_pSkinChar->GetPiece(PIECE_HEAD);		//	ÇöÀç ÀåÂø ½ºÅ².
+		pCharPart = m_pSkinChar->GetPiece(PIECE_HEAD);		//	í˜„ì¬ ì¥ì°© ìŠ¤í‚¨.
 
 		if ( pCharPart  /*|| m_pSkinCharMulti*/ )
 		{
@@ -657,7 +658,7 @@ HRESULT GLCharClient::UpdateAllSuit ()
 		std::string strHAIR_CPS = sCONST.strHAIR_CPS[m_CharData.m_Base.wHair];
 
 		PDXCHARPART pCharPart = NULL;
-		pCharPart = m_pSkinChar->GetPiece(PIECE_HAIR);		//	ÇöÀç ÀåÂø ½ºÅ².
+		pCharPart = m_pSkinChar->GetPiece(PIECE_HAIR);		//	í˜„ì¬ ì¥ì°© ìŠ¤í‚¨.
 
 		if ( pCharPart  /*|| m_pSkinCharMulti*/ )
 		{
@@ -671,7 +672,7 @@ HRESULT GLCharClient::UpdateAllSuit ()
 	const D3DXVECTOR3& vDirect = GetDirect();
 	for ( int i=0; i<SLOT_NSIZE_S_2; i++ )
 	{
-		// ÇöÀç ÀåÂøÁßÀÎ ¹«±â°¡ ¾Æ´Ï¸é ³Ñ¾î°£´Ù.
+		// í˜„ì¬ ì¥ì°©ì¤‘ì¸ ë¬´ê¸°ê°€ ì•„ë‹ˆë©´ ë„˜ì–´ê°„ë‹¤.
 		if( !IsCurUseArm( EMSLOT(i) ) ) continue;
 
 		SITEMCLIENT &ItemClient = m_CharData.m_PutOnItems[i];
@@ -692,16 +693,16 @@ HRESULT GLCharClient::UpdateAllSuit ()
 
 		if ( nidITEM == SNATIVEID(false) )
 		{
-			// ±âº» ½ºÅ²°ú Áö±İ ÀåÂøµÈ ½ºÅ²ÀÌ Æ²¸± °æ¿ì.
+			// ê¸°ë³¸ ìŠ¤í‚¨ê³¼ ì§€ê¸ˆ ì¥ì°©ëœ ìŠ¤í‚¨ì´ í‹€ë¦´ ê²½ìš°.
 			//	SLOT->PIECE.
-			DxSkinPieceBase* pSkinPiece = NULL;	//	±âº» ½ºÅ².
-			PDXCHARPART pCharPart = NULL;	//	ÇöÀç ÀåÂø ½ºÅ².
+			DxSkinPieceBase* pSkinPiece = NULL;	//	ê¸°ë³¸ ìŠ¤í‚¨.
+			PDXCHARPART pCharPart = NULL;	//	í˜„ì¬ ì¥ì°© ìŠ¤í‚¨.
 
 			EMPIECECHAR emPiece = SLOT_2_PIECE(EMSLOT(i));
 			if ( emPiece!=PIECE_NONE )
 			{
-				pSkinPiece = pSkinChar->GetPiece( m_pd3dDevice, emPiece, EMSCD_ALL_THREAD );	//	±âº» ½ºÅ².
-				pCharPart = m_pSkinChar->GetPiece(emPiece);	//	ÇöÀç ÀåÂø ½ºÅ².
+				pSkinPiece = pSkinChar->GetPiece( m_pd3dDevice, emPiece, EMSCD_ALL_THREAD );	//	ê¸°ë³¸ ìŠ¤í‚¨.
+				pCharPart = m_pSkinChar->GetPiece(emPiece);	//	í˜„ì¬ ì¥ì°© ìŠ¤í‚¨.
 			}
 
 			if ( pSkinPiece )
@@ -754,7 +755,7 @@ HRESULT GLCharClient::UpdateAllSuit ()
 
 							}
 
-							//¿ÀÅä¹ÙÀÌ ±âº» »ö±ò ÀÔÈ÷±â
+							//ì˜¤í† ë°”ì´ ê¸°ë³¸ ìƒ‰ê¹” ì…íˆê¸°
 							for ( INT i = ACCE_TYPE_PARTS_A; i < ACCE_TYPE_SIZE; i++ )
 							{
 								PDXCHARPART pSkinPiece = m_sVehicle.m_pSkinChar->GetVehiclePart( i );
@@ -772,7 +773,7 @@ HRESULT GLCharClient::UpdateAllSuit ()
 								}
 							}
 
-							//¿ÀÅä¹ÙÀÌ »ö±ò º¯°æÇÑ °ª ÀÔÈ÷±â
+							//ì˜¤í† ë°”ì´ ìƒ‰ê¹” ë³€ê²½í•œ ê°’ ì…íˆê¸°
 							for( INT i = ACCE_TYPE_PARTS_A; i < ACCE_TYPE_SIZE; i++ )
 							{
 								PDXCHARPART pSkinPiece = m_sVehicle.m_pSkinChar->GetVehiclePart( i );
@@ -854,7 +855,7 @@ HRESULT GLCharClient::UpdateAllSuit ()
 				{
 					SetPiece ( pItem->GetWearingFile(emIndex), m_pd3dDevice, NULL, ItemClient.GETGRADE_EFFECT(), EMSCD_ALL_THREAD, FALSE, NULL, pItem->GetSelfBodyEffect() );
 
-                    // Note : Ãß°¡Àû Grade È¿°ú
+                    // Note : ì¶”ê°€ì  Grade íš¨ê³¼
                     EMSLOT emSlot = EMSLOT(i);
                     if ( emSlot == SLOT_UPPER || emSlot == SLOT_LOWER || emSlot == SLOT_HAND || emSlot == SLOT_FOOT )
                     {
@@ -892,7 +893,7 @@ HRESULT GLCharClient::UpdateAllSuit ()
                     }
 
 
-					// ÄÚ½ºÆ¬ ±âº» »ö ÀÔÈ÷±â. by luxes.
+					// ì½”ìŠ¤íŠ¬ ê¸°ë³¸ ìƒ‰ ì…íˆê¸°. by luxes.
 					PDXCHARPART pCharPart = m_pSkinChar->GetPiece( SLOT_2_PIECE(EMSLOT(i)) );
 					if ( pCharPart )
 					{
@@ -902,7 +903,7 @@ HRESULT GLCharClient::UpdateAllSuit ()
 						pCharPart->SetSubColor( dwSubColor );
 					}
 
-					// ÄÚ½ºÆ¬ º¯°æÇÑ »ö ÀÔÈ÷±â. by luxes.
+					// ì½”ìŠ¤íŠ¬ ë³€ê²½í•œ ìƒ‰ ì…íˆê¸°. by luxes.
 					if ( m_CharData.m_PutOnItems[i].sNativeID != NATIVEID_NULL() )
 					{
 						if (m_CharData.m_PutOnItems[i].dwMainColor != D3DCOLOR_RGBA ( 0, 0, 0, 0 )
@@ -917,7 +918,7 @@ HRESULT GLCharClient::UpdateAllSuit ()
 						}
 					}
 
-					//// Note : ¾ÆÀÌÅÛ ÀÌÆåÆ®
+					//// Note : ì•„ì´í…œ ì´í™íŠ¸
 					//if ( pItem->GetSelfBodyEffect() && pItem->GetSelfBodyEffect()[0] )
 					//{
 					//	EMPIECECHAR emPiece = SLOT_2_PIECE(EMSLOT(i));					
@@ -936,11 +937,11 @@ HRESULT GLCharClient::UpdateAllSuit ()
 		}
 	}
 
-	//°úÇĞºÎ ÃÑ¶§¹®¿¡ EXÇÇ½º¸¦ ÀĞ¾î¿Â´Ù
+	//ê³¼í•™ë¶€ ì´ë•Œë¬¸ì— EXí”¼ìŠ¤ë¥¼ ì½ì–´ì˜¨ë‹¤
 
 	for ( int i=0; i<SLOT_NSIZE_S_2; i++ )
 	{
-		// ÇöÀç ÀåÂøÁßÀÎ ¹«±â°¡ ¾Æ´Ï¸é ³Ñ¾î°£´Ù.
+		// í˜„ì¬ ì¥ì°©ì¤‘ì¸ ë¬´ê¸°ê°€ ì•„ë‹ˆë©´ ë„˜ì–´ê°„ë‹¤.
 		if( !IsCurUseArm( EMSLOT(i) ) ) continue;
 
 		SITEMCLIENT &ItemClient = m_CharData.m_PutOnItems[i];
@@ -970,7 +971,7 @@ HRESULT GLCharClient::UpdateAllSuit ()
 				EMPIECECHAR emPiece = PIECE_NONE;
 				SetPiece ( pItem->GetWearingFileEx(emIndex), m_pd3dDevice, NULL, ItemClient.GETGRADE_EFFECT(), EMSCD_ALL_THREAD, FALSE, &emPiece, pItem->GetSelfBodyEffect() );
 
-				//// Note : ¾ÆÀÌÅÛ ÀÌÆåÆ®
+				//// Note : ì•„ì´í…œ ì´í™íŠ¸
 				//if ( pItem->GetSelfBodyEffect() && pItem->GetSelfBodyEffect()[0] )
 				//{
 				//	if ( m_pSkinChar->GetPiece(emPiece) && m_pSkinChar->GetPiece(emPiece)->GetFileName()[0] )
@@ -1005,10 +1006,10 @@ HRESULT GLCharClient::UpdateAllSuit ()
 		}
 	}
 
-	// Àü½Å ÀÌÆåÆ® °»½Å;
+	// ì „ì‹  ì´í™íŠ¸ ê°±ì‹ ;
 	UpdateGeneralEffect();
 
-	//	½ºÅ³ ¹öÇÁ, »óÅÂÀÌ»ó È¿°ú »ı¼º.
+	//	ìŠ¤í‚¬ ë²„í”„, ìƒíƒœì´ìƒ íš¨ê³¼ ìƒì„±.
 	FACTEFF::ReNewEffect ( 
 		STARGETID(CROW_PC, m_dwGaeaID, vPosition), 
 		m_pSkinChar, m_sSKILLFACT, SKILLFACT_SIZE, m_sSTATEBLOWS, GetTransMatrix(), vDirect );
@@ -1074,17 +1075,17 @@ HRESULT GLCharClient::UpdateSuit_Weapon()
 	const D3DXVECTOR3& vPosition = GetPosition();
 	const D3DXVECTOR3& vDirect = GetDirect();
 
-	// ÀåÂøÇÑ ¾ÆÀÌÅÛ ¾÷µ¥ÀÌÆ®
+	// ì¥ì°©í•œ ì•„ì´í…œ ì—…ë°ì´íŠ¸
 	bool bSuccess = false;
 	for ( int i=0; i<SLOT_NSIZE_S_2; i++ )
 	{	
-		// ÇöÀç ÀåÂøÁßÀÎ ¹«±â°¡ ¾Æ´Ï¸é ³Ñ¾î°£´Ù.
+		// í˜„ì¬ ì¥ì°©ì¤‘ì¸ ë¬´ê¸°ê°€ ì•„ë‹ˆë©´ ë„˜ì–´ê°„ë‹¤.
 		if( !IsCurUseArm( EMSLOT(i) ) )
 			continue;
 
 		SITEMCLIENT &ItemClient = m_CharData.m_PutOnItems[i];
 
-		// º¹Àå ¾ÆÀÌÅÛ
+		// ë³µì¥ ì•„ì´í…œ
 		SNATIVEID nidITEM = ItemClient.nidDISGUISE;
 		if (nidITEM == SNATIVEID(false))
 			nidITEM = ItemClient.sNativeID;
@@ -1096,7 +1097,7 @@ HRESULT GLCharClient::UpdateSuit_Weapon()
 			{
 				switch( i )
 				{
-					// ¹«±â¸¸ ¼ÂÆÃ.
+					// ë¬´ê¸°ë§Œ ì…‹íŒ….
 				case SLOT_RHAND:
 				case SLOT_LHAND:
 				case SLOT_RHAND_S:
@@ -1134,7 +1135,7 @@ HRESULT GLCharClient::UpdateSuit_Weapon()
 					break;
 				};	
 
-				// Note : Ãß°¡Àû Grade È¿°ú
+				// Note : ì¶”ê°€ì  Grade íš¨ê³¼
 				EMSLOT emSlot = EMSLOT(i);
 				if ( emSlot == SLOT_UPPER || emSlot == SLOT_LOWER || emSlot == SLOT_HAND || emSlot == SLOT_FOOT )
 				{
@@ -1163,7 +1164,7 @@ HRESULT GLCharClient::UpdateSuit_Weapon()
 					}
 				}
 
-				// ÄÚ½ºÆ¬ ±âº» »ö ÀÔÈ÷±â. by luxes.
+				// ì½”ìŠ¤íŠ¬ ê¸°ë³¸ ìƒ‰ ì…íˆê¸°. by luxes.
 				PDXCHARPART pCharPart = m_pSkinChar->GetPiece( SLOT_2_PIECE(EMSLOT(i)) );
 				if ( pCharPart )
 				{
@@ -1173,7 +1174,7 @@ HRESULT GLCharClient::UpdateSuit_Weapon()
 					pCharPart->SetSubColor( dwSubColor );
 				}
 
-				// ÄÚ½ºÆ¬ º¯°æÇÑ »ö ÀÔÈ÷±â. by luxes.
+				// ì½”ìŠ¤íŠ¬ ë³€ê²½í•œ ìƒ‰ ì…íˆê¸°. by luxes.
 				if ( m_CharData.m_PutOnItems[i].sNativeID != NATIVEID_NULL() )
 				{
 					if (m_CharData.m_PutOnItems[i].dwMainColor != D3DCOLOR_RGBA ( 0, 0, 0, 0 )
@@ -1194,10 +1195,10 @@ HRESULT GLCharClient::UpdateSuit_Weapon()
 	if ( false == bSuccess )
 		return E_FAIL;
 
-	// Àü½Å ÀÌÆåÆ® °»½Å;
+	// ì „ì‹  ì´í™íŠ¸ ê°±ì‹ ;
 	UpdateGeneralEffect();
 
-	//	½ºÅ³ ¹öÇÁ, »óÅÂÀÌ»ó È¿°ú »ı¼º.
+	//	ìŠ¤í‚¬ ë²„í”„, ìƒíƒœì´ìƒ íš¨ê³¼ ìƒì„±.
 	FACTEFF::ReNewEffect
 	( 
 		STARGETID(CROW_PC, m_dwGaeaID, vPosition), 
@@ -1237,7 +1238,7 @@ HRESULT GLCharClient::SetPiece( const TCHAR* szFile, LPDIRECT3DDEVICEQ pd3dDevic
 			return hr;
 	}
 
-	// ¸ŞÀÎÀÇ ¼¼ÆÃ¿¡ ½ÇÆĞÇÏ¸é ºĞ½ÅÀÇ ¼¼ÆÃ¿¡´Â ÀÚµ¿À¸·Î ½ÇÆĞÇÑ´Ù;
+	// ë©”ì¸ì˜ ì„¸íŒ…ì— ì‹¤íŒ¨í•˜ë©´ ë¶„ì‹ ì˜ ì„¸íŒ…ì—ëŠ” ìë™ìœ¼ë¡œ ì‹¤íŒ¨í•œë‹¤;
 	if ( m_pSkinCharMulti )
 		hr = m_pSkinCharMulti->SetPiece ( szFile, pd3dDevice, dwFlag, nLevel, emFlags, bAttachSub, pOutPiecetype, pSelfBodyEffect  );
 
@@ -1268,7 +1269,7 @@ HRESULT GLCharClient::SetPiece(EMPIECECHAR emPieceChar,
 		}
 	}
 
-	// ¸ŞÀÎÀÇ ¼¼ÆÃ¿¡ ½ÇÆĞÇÏ¸é ºĞ½ÅÀÇ ¼¼ÆÃ¿¡´Â ÀÚµ¿À¸·Î ½ÇÆĞÇÑ´Ù;
+	// ë©”ì¸ì˜ ì„¸íŒ…ì— ì‹¤íŒ¨í•˜ë©´ ë¶„ì‹ ì˜ ì„¸íŒ…ì—ëŠ” ìë™ìœ¼ë¡œ ì‹¤íŒ¨í•œë‹¤;
 	if ( m_pSkinCharMulti )
 		hr = m_pSkinCharMulti->SetPiece( emPieceChar, strFileChange, pd3dDevice, dwFlag, nLevel, emFlags, bAttachSub, pOutPiecetype, pSelfBodyEffect );
 
@@ -1350,7 +1351,7 @@ BOOL GLCharClient::PutPassiveEffect( DxSkinChar *pSkinChar, const char* szEffFil
 	if ( FALSE == bOk )
 		return bOk;
 
-	// ¸ŞÀÎÀÇ ¼¼ÆÃ¿¡ ½ÇÆĞÇÏ¸é ºĞ½ÅÀÇ ¼¼ÆÃ¿¡´Â ÀÚµ¿À¸·Î ½ÇÆĞÇÑ´Ù;
+	// ë©”ì¸ì˜ ì„¸íŒ…ì— ì‹¤íŒ¨í•˜ë©´ ë¶„ì‹ ì˜ ì„¸íŒ…ì—ëŠ” ìë™ìœ¼ë¡œ ì‹¤íŒ¨í•œë‹¤;
 	if ( m_pSkinCharMulti )
 		bOk = m_pSkinCharMulti->PutPassiveEffect( szEffFile, pDir, fTarDir  );
 	return bOk;
@@ -1407,7 +1408,7 @@ HRESULT GLCharClient::FrameMoveSkin( DxSkinChar *pSkinChar, const float fTime, c
 	if ( E_FAIL == hr )
 		return hr;
 
-	// ¸ŞÀÎÀÇ ¼¼ÆÃ¿¡ ½ÇÆĞÇÏ¸é ºĞ½ÅÀÇ ¼¼ÆÃ¿¡´Â ÀÚµ¿À¸·Î ½ÇÆĞÇÑ´Ù;
+	// ë©”ì¸ì˜ ì„¸íŒ…ì— ì‹¤íŒ¨í•˜ë©´ ë¶„ì‹ ì˜ ì„¸íŒ…ì—ëŠ” ìë™ìœ¼ë¡œ ì‹¤íŒ¨í•œë‹¤;
 	if ( m_pSkinCharMulti )
 		hr = m_pSkinCharMulti->FrameMove( fTime, fElapsedTime, bNoneOverFrame, matRot , bContinue, bFreeze, bAttackMode, bBoardRender );
 
@@ -1426,7 +1427,7 @@ void GLCharClient::UpdateGeneralEffect()
 {
 	const STARGETID sTargetID(CROW_PC,m_dwGaeaID, GetPosition());
 	SITEM* pCHECKITEM = NULL; 
-	// ±âÁ¸ Àü½Å ÀÌÆåÆ® »èÁ¦;
+	// ê¸°ì¡´ ì „ì‹  ì´í™íŠ¸ ì‚­ì œ;
 	if ( m_sGeneralEffItemID != NATIVEID_NULL() && (pCHECKITEM = GLogicData::GetInstance().GetItem ( m_sGeneralEffItemID )) != NULL)
 	{
 		if ( DxEffGroupPlayer::GetInstance().FindPassiveEffect(pCHECKITEM->GetGeneralEffect(), sTargetID) )
@@ -1438,11 +1439,11 @@ void GLCharClient::UpdateGeneralEffect()
 	char* szInputGeneralEff = NULL;	
 	EMSUIT emHighSuitSlot = SUIT_NSIZE;
 
-	// ÀåÂøÇÑ ¾ÆÀÌÅÛ Áß °Ë»ç;
+	// ì¥ì°©í•œ ì•„ì´í…œ ì¤‘ ê²€ì‚¬;
 	INT i;
 	for ( i=0; i<SLOT_NSIZE_S_2; i++ )
 	{	
-		// ÇöÀç ÀåÂøÁßÀÎ ¹«±â¸¸ °Ë»çÇÑ´Ù; 
+		// í˜„ì¬ ì¥ì°©ì¤‘ì¸ ë¬´ê¸°ë§Œ ê²€ì‚¬í•œë‹¤; 
 		if( !IsCurUseArm( EMSLOT(i) ) ) 
 			continue;
 
@@ -1491,7 +1492,7 @@ void GLCharClient::DisableDebuffSkillFact()
         PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( m_sSKILLFACT[i].sNATIVEID );
 		if ( !pSkill ) continue;
 
-		// ÀûÀÌ °Ç ½ºÅ³ È¿°ú¸¸ Á¦°Å
+		// ì ì´ ê±´ ìŠ¤í‚¬ íš¨ê³¼ë§Œ ì œê±°
 		if ( pSkill->m_sBASIC.emIMPACT_SIDE == EMIMPACT_SIDE_ENEMY  )
         {
             FACTEFF::DeleteSkillFactEffect ( STARGETID(CROW_PC,m_dwGaeaID,_vPosition), m_pSkinChar, m_sSKILLFACT[i].sNATIVEID );
@@ -1515,16 +1516,16 @@ void GLCharClient::DisableSkillFact()
         PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( m_sSKILLFACT[i].sNATIVEID );
 		if ( !pSkill ) continue;
 
-		// ½ºÅ³ ÀÚ½Å ¹öÇÁ
+		// ìŠ¤í‚¬ ìì‹  ë²„í”„
 		if ( pSkill->m_sBASIC.emIMPACT_TAR != TAR_SELF || pSkill->m_sBASIC.emIMPACT_REALM != REALM_SELF ) continue;
 
 		const bool bHiddenWeapon = pSkill->m_sLEARN.bHiddenWeapon;
 		SKILL::GLSKILL_ATT emSKILL_RITEM = pSkill->m_sBASIC.emUSE_RITEM;
 
-		// ½ºÅ³ µµ±¸ Á¾¼Ó ¾øÀ½
+		// ìŠ¤í‚¬ ë„êµ¬ ì¢…ì† ì—†ìŒ
 		if ( emSKILL_RITEM == SKILL::SKILLATT_NOCARE )	continue;
 
-		// ½ºÅ³ °ú ¹«±â°¡ ºÒÀÏÄ¡
+		// ìŠ¤í‚¬ ê³¼ ë¬´ê¸°ê°€ ë¶ˆì¼ì¹˜
 		if( !pRightItem || !CHECHSKILL_ITEM(emSKILL_RITEM,CONVERT_ITEMATT( pRightItem->sSuitOp.emAttack ),bHiddenWeapon) )
 		{
 			FACTEFF::DeleteSkillFactEffect ( STARGETID(CROW_PC, m_dwGaeaID, _vPosition), m_pSkinChar, m_sSKILLFACT[i].sNATIVEID );
@@ -1552,10 +1553,10 @@ void GLCharClient::ReSelectAnimation ()
 
 	m_emANISUBTYPE = CHECK_ANISUB ( pRHAND, pLHAND, CharClassToIndex( GetClass() ) );
 
-	// Á¦½ºÃ³ÁßÀÌ¸é ¾Ö´Ï¸ŞÀÌ¼Ç ¸®¼Â ¾ÈÇÔ.
+	// ì œìŠ¤ì²˜ì¤‘ì´ë©´ ì• ë‹ˆë©”ì´ì…˜ ë¦¬ì…‹ ì•ˆí•¨.
 	if ( isAction(GLAT_TALK, GLAT_GATHERING) )
 	{
-		// ¿¡´Ï¸ŞÀÌ¼Ç ÃÊ±âÈ­.
+		// ì—ë‹ˆë©”ì´ì…˜ ì´ˆê¸°í™”.
 		//
 		SELECTANI ( m_pSkinChar, m_pSkinChar->GETCURMTYPE(), m_emANISUBTYPE );
 	}
@@ -1572,7 +1573,7 @@ void GLCharClient::ReSelectAnimation ()
 
 void GLCharClient::TurnAction ( EMACTIONTYPE toAction )
 {
-	// ÀÌÀü ¾×¼Ç Ãë¼Ò.
+	// ì´ì „ ì•¡ì…˜ ì·¨ì†Œ.
 	//
 	switch ( GetAction() )
 	{
@@ -1623,7 +1624,7 @@ void GLCharClient::TurnAction ( EMACTIONTYPE toAction )
 		break;
 	};
 
-	// ¾×¼Ç ÃÊ±âÈ­.
+	// ì•¡ì…˜ ì´ˆê¸°í™”.
 	//
 	//SetAction(toAction);	
 	SetAction( toAction );
@@ -1701,7 +1702,7 @@ void GLCharClient::TurnAction ( EMACTIONTYPE toAction )
 
 	case GLAT_ATTACK:
 
-		// °°Àº ¾Ö´Ï¸ŞÀÌ¼ÇÀ¸·Î °ø°İÇÏ¸é ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ Áß°£ Áß°£ ¾È³ª¿À´Â °æ¿ì°¡ »ı°Ü¼­, ¸®¼ÂÀ» ÇØÁØ´Ù.
+		// ê°™ì€ ì• ë‹ˆë©”ì´ì…˜ìœ¼ë¡œ ê³µê²©í•˜ë©´ ì• ë‹ˆë©”ì´ì…˜ì´ ì¤‘ê°„ ì¤‘ê°„ ì•ˆë‚˜ì˜¤ëŠ” ê²½ìš°ê°€ ìƒê²¨ì„œ, ë¦¬ì…‹ì„ í•´ì¤€ë‹¤.
 		if ( m_pSkinChar )
 		{
 			SELECTANI( m_pSkinChar, AN_GUARD_N, m_emANISUBTYPE );
@@ -1712,13 +1713,13 @@ void GLCharClient::TurnAction ( EMACTIONTYPE toAction )
 
 	case GLAT_SKILL_WAIT:
 		{
-			// °°Àº ¾Ö´Ï¸ŞÀÌ¼ÇÀ¸·Î °ø°İÇÏ¸é ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ Áß°£ Áß°£ ¾È³ª¿À´Â °æ¿ì°¡ »ı°Ü¼­, ¸®¼ÂÀ» ÇØÁØ´Ù.
+			// ê°™ì€ ì• ë‹ˆë©”ì´ì…˜ìœ¼ë¡œ ê³µê²©í•˜ë©´ ì• ë‹ˆë©”ì´ì…˜ì´ ì¤‘ê°„ ì¤‘ê°„ ì•ˆë‚˜ì˜¤ëŠ” ê²½ìš°ê°€ ìƒê²¨ì„œ, ë¦¬ì…‹ì„ í•´ì¤€ë‹¤.
 			if ( m_pSkinChar )
 			{
 				SELECTANI( m_pSkinChar, AN_GUARD_N, m_emANISUBTYPE );
 			}
 
-			// ½ºÅ³ Á¤º¸ °¡Á®¿È.
+			// ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 			PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( m_idACTIVESKILL.wMainID, m_idACTIVESKILL.wSubID );
 			if ( !pSkill )								return;
 
@@ -1745,7 +1746,7 @@ void GLCharClient::TurnAction ( EMACTIONTYPE toAction )
 				m_emANISUBSKILL = pSkill->m_sEXT_DATA.emANISTYPE;
 			}
 
-			// ¹æÇâÀ» ÀüÈ¯½ÃÅ²´Ù;
+			// ë°©í–¥ì„ ì „í™˜ì‹œí‚¨ë‹¤;
 			const D3DXVECTOR3 vReDirect = UpdateSkillDirection(
 				m_pGaeaClient,
 				GetPosition(),
@@ -1785,7 +1786,7 @@ void GLCharClient::TurnAction ( EMACTIONTYPE toAction )
 	case GLAT_FEIGN_DIE		:
 		break;
 	default:
-		GASSERT("GLCharacter::TurnAction() ÁØºñµÇÁö ¾ÊÀº ACTION ÀÌ µé¾î¿Ô½À´Ï´Ù.");
+		GASSERT("GLCharacter::TurnAction() ì¤€ë¹„ë˜ì§€ ì•Šì€ ACTION ì´ ë“¤ì–´ì™”ìŠµë‹ˆë‹¤.");
 		break;
 	};
 	
@@ -1845,7 +1846,7 @@ HRESULT GLCharClient::UpdateAnimation ( float fTime, float fElapsedTime )
 			}
 			else
 			{
-				BOOL bPANT(FALSE); // Çæ¶±°Å¸².
+				BOOL bPANT(FALSE); // í—ë–¡ê±°ë¦¼.
 
 				if ( pRenderChar->GETANI ( AN_GUARD_L, m_emANISUBTYPE ) )
 				{
@@ -1948,6 +1949,31 @@ HRESULT GLCharClient::UpdateAnimation ( float fTime, float fElapsedTime )
 					{
 						emSType = AN_SUB_PASSENGER_WALK;
 					}
+				}
+			}
+
+			if ( m_sFishing.bActive )
+			{
+				if ( m_sFishing.byPhase == gsfeature::FISHING_PHASE_CASTING &&
+					 pRenderChar->GETANI( AN_ATTACK, AN_SUB_SPEAR ) )
+				{
+					emMType = AN_ATTACK;
+					emSType = AN_SUB_SPEAR;
+				}
+				else if ( pRenderChar->GETANI( AN_GUARD_N, AN_SUB_SPEAR ) )
+				{
+					emMType = AN_GUARD_N;
+					emSType = AN_SUB_SPEAR;
+				}
+				else if ( pRenderChar->GETANI( AN_GUARD_N, AN_SUB_STICK ) )
+				{
+					emMType = AN_GUARD_N;
+					emSType = AN_SUB_STICK;
+				}
+				else if ( pRenderChar->GETANI( AN_PLACID, AN_SUB_NONE ) )
+				{
+					emMType = AN_PLACID;
+					emSType = AN_SUB_NONE;
 				}
 			}
 
@@ -2134,10 +2160,10 @@ HRESULT GLCharClient::UpdateAnimation ( float fTime, float fElapsedTime )
 				m_sVehicle.m_pSkinChar->SELECTANI( m_emANIVehicleSKILL );
 			}
 
-			// ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ ·Îµå µÇ¾î¼­ ÀÛµ¿ÀÌ µÈ´Ù.
+			// ì• ë‹ˆë©”ì´ì…˜ì´ ë¡œë“œ ë˜ì–´ì„œ ì‘ë™ì´ ëœë‹¤.
 			if ( pRenderChar->GETCURMTYPE() == m_emANIMAINSKILL && pRenderChar->GETCURSTYPE() == m_emANISUBSKILL )
 			{
-				// ½ºÅ³À» ½ÇÇàÇÑ´Ù;
+				// ìŠ¤í‚¬ì„ ì‹¤í–‰í•œë‹¤;
 				TurnAction ( GLAT_SKILL );
 			}
 		}
@@ -2374,13 +2400,13 @@ HRESULT GLCharClient::UpdateAnimation ( float fTime, float fElapsedTime )
 		break;
 	};
 
-	// ½ºÅ² ¾÷µ¥ÀÌÆ®.
+	// ìŠ¤í‚¨ ì—…ë°ì´íŠ¸.
 	//
 	SetPositionSkin( pRenderChar, GetPosition() + D3DXVECTOR3(0.0f, m_sAirborne.getHeight(), 0.0f) );
 
 	BOOL bContinue = isAction(GLAT_ATTACK, GLAT_SKILL);
 
-	// »óÅÂ ÀÌ»ó¿¡ µû¶ó ¸ğ¼Ç ¼Óµµ¸¦ Á¶Á¤ÇÑ´Ù.
+	// ìƒíƒœ ì´ìƒì— ë”°ë¼ ëª¨ì…˜ ì†ë„ë¥¼ ì¡°ì •í•œë‹¤.
 	//
 	float fSkinAniElap = fElapsedTime;
 	switch ( GetAction() )
@@ -2403,24 +2429,24 @@ HRESULT GLCharClient::UpdateAnimation ( float fTime, float fElapsedTime )
 	CalculateMatrix( GetPosition() + D3DXVECTOR3(0.0f, m_sAirborne.getHeight(), 0.0f) );
 
 
-	// CalculateMatrix ¿¡¼­ Matrix °ªÀº ´Ù ¾ò¾ú´Ù.
-	// ¿©±â´Â ±× °è»êµÈ Matrix °ªÀ» ³Ö´Â Àå¼Ò
+	// CalculateMatrix ì—ì„œ Matrix ê°’ì€ ë‹¤ ì–»ì—ˆë‹¤.
+	// ì—¬ê¸°ëŠ” ê·¸ ê³„ì‚°ëœ Matrix ê°’ì„ ë„£ëŠ” ì¥ì†Œ
 	if ( !IsActState(EM_REQ_VISIBLENONE) )
 	{
-		// ¹ÙÀÌÅ© Å¸¸é ¾ğÁ¦°¡ µÇ¾úµç °è»êÀº µÇ¾ß ÇÑ´Ù.
+		// ë°”ì´í¬ íƒ€ë©´ ì–¸ì œê°€ ë˜ì—ˆë“  ê³„ì‚°ì€ ë˜ì•¼ í•œë‹¤.
 		if ( m_emVehicle == EMVEHICLE_DRIVER )
 		{
 			DxVehicle* pVehicle = m_sVehicle.m_pSkinChar;
 
-			// µå¶óÀÌ¹ö¸é ³ª¿Í ³»°¡ ÅÂ¿î Ä³¸¯ÅÍÀÇ FrameMove ¸¦ ÇØ¾ß ÇÑ´Ù.
-			// VehicleÀ» ÅÀÁö¸¸ µå¶óÀÌ¹ö°¡ ¾Æ´Ò°æ¿ì´Â °è»êÇÏÁö ¾Ê´Â´Ù. ´Ù¸¥°÷¿¡¼­ ÇÏ±â ¶§¹®.
+			// ë“œë¼ì´ë²„ë©´ ë‚˜ì™€ ë‚´ê°€ íƒœìš´ ìºë¦­í„°ì˜ FrameMove ë¥¼ í•´ì•¼ í•œë‹¤.
+			// Vehicleì„ íƒ”ì§€ë§Œ ë“œë¼ì´ë²„ê°€ ì•„ë‹ê²½ìš°ëŠ” ê³„ì‚°í•˜ì§€ ì•ŠëŠ”ë‹¤. ë‹¤ë¥¸ê³³ì—ì„œ í•˜ê¸° ë•Œë¬¸.
 			if( pVehicle )
 			{
-				// ³» Ä³¸¯ÅÍ°¡ Å¸°í ÀÖ´Â°¡~?
-				// ³»°¡ Å¸°í ÀÖ´Ù¸é bNoneOverFrame À» TRUE ·Î Áà¼­ ¶³¸²ÀÌ ¾øµµ·Ï ÇÑ´Ù.
+				// ë‚´ ìºë¦­í„°ê°€ íƒ€ê³  ìˆëŠ”ê°€~?
+				// ë‚´ê°€ íƒ€ê³  ìˆë‹¤ë©´ bNoneOverFrame ì„ TRUE ë¡œ ì¤˜ì„œ ë–¨ë¦¼ì´ ì—†ë„ë¡ í•œë‹¤.
 				BOOL bInGLCharacter(FALSE);
 
-				// Vehicle ¿¡ Åº Char FrameMove
+				// Vehicle ì— íƒ„ Char FrameMove
 				for( WORD i = 0; i < MAX_PASSENGER_COUNT; i++ )
 				{
 					DWORD dwPassengerID = m_sVehicle.PassengerId(i);
@@ -2434,7 +2460,7 @@ HRESULT GLCharClient::UpdateAnimation ( float fTime, float fElapsedTime )
 				// Vehicle FrameMove
 				pVehicle->FrameMove ( fTime, fSkinAniElap, bInGLCharacter, m_matBikeTrans, bContinue, bFreeze );
 
-				// Vehicle ¿¡ Åº Char FrameMove
+				// Vehicle ì— íƒ„ Char FrameMove
 				for( WORD i = 0; i < MAX_PASSENGER_COUNT; i++ )
 				{
 					DWORD dwPassengerID = m_sVehicle.PassengerId(i);
@@ -2455,13 +2481,13 @@ HRESULT GLCharClient::UpdateAnimation ( float fTime, float fElapsedTime )
 			}
 			else
 			{
-				// pVehicle°¡ NULL ÀÌ¶ó¸é, º¸µå¸¦ Å¸°í ÀÖÀ» °æ¿ìÀÓ.
+				// pVehicleê°€ NULL ì´ë¼ë©´, ë³´ë“œë¥¼ íƒ€ê³  ìˆì„ ê²½ìš°ì„.
 
 				if ( RANPARAM::emAroundDetail == EM_AROUND_ONLYNAME || RANPARAM::emAroundDetail == EM_AROUND_BOARD || RENDERPARAM::g_bForceLowHardwareMode )
 				{
-					// [shhan][2014.12.19] ÀÌ°É ÇÏÁö ¾ÊÀ¸¸é m_vecReserveFunction ¿¡ °ªÀÌ °è¼Ó ´©ÀûµÇ¾î¼­ ¸Ş¸ğ¸® ºÎÁ·Çö»óÀÌ ³ªÅ¸³­´Ù.
+					// [shhan][2014.12.19] ì´ê±¸ í•˜ì§€ ì•Šìœ¼ë©´ m_vecReserveFunction ì— ê°’ì´ ê³„ì† ëˆ„ì ë˜ì–´ì„œ ë©”ëª¨ë¦¬ ë¶€ì¡±í˜„ìƒì´ ë‚˜íƒ€ë‚œë‹¤.
 					//
-					// ·»´õÇÏÁö ¾Ê´Â´Ù.
+					// ë Œë”í•˜ì§€ ì•ŠëŠ”ë‹¤.
 					//
 					ClearReserveActionForSkinChar( pRenderChar );
 				}
@@ -2471,17 +2497,17 @@ HRESULT GLCharClient::UpdateAnimation ( float fTime, float fElapsedTime )
 				}
 			}
 		}
-		else if ( m_emVehicle == EMVEHICLE_PASSENGER )	// Å¾½ÂÀÚÀÏ °æ¿ì ¹ÙÀÌÅ© ÁÖÀÎ(GLCharacter,GLCharClient) ¿¡¼­ FrameMove ¸¦ ÇØÁØ´Ù.
+		else if ( m_emVehicle == EMVEHICLE_PASSENGER )	// íƒ‘ìŠ¹ìì¼ ê²½ìš° ë°”ì´í¬ ì£¼ì¸(GLCharacter,GLCharClient) ì—ì„œ FrameMove ë¥¼ í•´ì¤€ë‹¤.
 		{
-			// ¾Æ¹«ÀÛ¾÷µµ ¾ÈÇÔ.
+			// ì•„ë¬´ì‘ì—…ë„ ì•ˆí•¨.
 		}
-		else	// ¾Æ¹«°Íµµ Å¾½ÂÇÏÁö ¾Ê´Â »óÅÂÀÓ.
+		else	// ì•„ë¬´ê²ƒë„ íƒ‘ìŠ¹í•˜ì§€ ì•ŠëŠ” ìƒíƒœì„.
 		{
 			if ( RANPARAM::emAroundDetail == EM_AROUND_ONLYNAME || RANPARAM::emAroundDetail == EM_AROUND_BOARD || RENDERPARAM::g_bForceLowHardwareMode )
 			{
-				// [shhan][2014.12.19] ÀÌ°É ÇÏÁö ¾ÊÀ¸¸é m_vecReserveFunction ¿¡ °ªÀÌ °è¼Ó ´©ÀûµÇ¾î¼­ ¸Ş¸ğ¸® ºÎÁ·Çö»óÀÌ ³ªÅ¸³­´Ù.
+				// [shhan][2014.12.19] ì´ê±¸ í•˜ì§€ ì•Šìœ¼ë©´ m_vecReserveFunction ì— ê°’ì´ ê³„ì† ëˆ„ì ë˜ì–´ì„œ ë©”ëª¨ë¦¬ ë¶€ì¡±í˜„ìƒì´ ë‚˜íƒ€ë‚œë‹¤.
 				//
-				// ·»´õÇÏÁö ¾Ê´Â´Ù.
+				// ë Œë”í•˜ì§€ ì•ŠëŠ”ë‹¤.
 				//
 				ClearReserveActionForSkinChar( pRenderChar );
 			}
@@ -2492,7 +2518,7 @@ HRESULT GLCharClient::UpdateAnimation ( float fTime, float fElapsedTime )
 		}
 	}
 
-	// ºñ ÀüÅõ Áö¿ªÀÏ¶§ Ç¥½Ã ¾ÈµÇ¾ß ÇÏ´Â ¾ÆÀÌÅÛ(´Ü°Ë,ÅõÃ´) ÀÎÁö °Ë»çÈÄ ·£´õ ²ô±â.
+	// ë¹„ ì „íˆ¬ ì§€ì—­ì¼ë•Œ í‘œì‹œ ì•ˆë˜ì•¼ í•˜ëŠ” ì•„ì´í…œ(ë‹¨ê²€,íˆ¬ì²™) ì¸ì§€ ê²€ì‚¬í›„ ëœë” ë„ê¸°.
 	//
 	if ( bPeaceZone )
 	{
@@ -2603,13 +2629,13 @@ float GLCharClient::GetMoveVelo()
 
 void GLCharClient::UpdateSpecialSkill()
 {
-	// º¯½Å ½ºÅ³ Ã¼Å©
+	// ë³€ì‹  ìŠ¤í‚¬ ì²´í¬
 	if( m_dwTransformSkill != SNATIVEID::ID_NULL )
 	{
 		if( m_sSKILLFACT[m_dwTransformSkill].IsSpecialSkill( SKILL::EMSSTYPE_TRANSFORM ) )
 		{
 			const D3DXVECTOR3& _vPosition = GetPositionActor();
-			// ¾²·¯Áö´Â ¸ğ¼ÇÀÌ¸é º¯½ÅÇØÁ¦
+			// ì“°ëŸ¬ì§€ëŠ” ëª¨ì…˜ì´ë©´ ë³€ì‹ í•´ì œ
 			STARGETID sTargetID(CROW_PC,m_dwGaeaID, _vPosition);
 			if( isAction( GLAT_FALLING ) )
 			{
@@ -2677,8 +2703,8 @@ void GLCharClient::UpdateSpecialSkill()
 
 
 /**
- * Áö¼Ó È¿°úÀÇ ½Ã°£ÀÌ ¸¸·áµÈ °æ¿ì È£Ãâ µÇ´Â ÇÔ¼ö; 
- * @ Param dwSkillfactIndex		[in] ¸¸·áµÈ Áö¼ÓÈ¿°úÀÇ ÀÎµ¦½º;
+ * ì§€ì† íš¨ê³¼ì˜ ì‹œê°„ì´ ë§Œë£Œëœ ê²½ìš° í˜¸ì¶œ ë˜ëŠ” í•¨ìˆ˜; 
+ * @ Param dwSkillfactIndex		[in] ë§Œë£Œëœ ì§€ì†íš¨ê³¼ì˜ ì¸ë±ìŠ¤;
 **/
 void GLCharClient::UPDATE_DATA_END(const DWORD dwSkillfactIndex, BOOL bTimeDel, BOOL bForceEnd )
 {
@@ -2719,9 +2745,9 @@ void GLCharClient::UPDATE_DATA_END(const DWORD dwSkillfactIndex, BOOL bTimeDel, 
             }
 			break;
         case EMSPECA_TAUNT:
-			// [shhan][2015.03.30] Å¸°Ù°ú ¸ğ¼ÇÀº ÃÊ±âÈ­ ÇÒ ÇÊ¿ä°¡ ÀÖ´Â°¡~?
-			//						rm #1029 - ±¦È÷ EMSPECA_TAUNT Á¾·á½Ã ´Ù¸¥À¯Àú°¡ º¸¾ÒÀ» ¶§ ¿òÁ÷ÀÓÀÌ ¸ØÃçº¸ÀÏ ¼ö ÀÖ´Ù.
-            ////µµ¹ßÀÌ ³¡³ª¸é Å¸°ÙÀ» Ç¬´Ù.
+			// [shhan][2015.03.30] íƒ€ê²Ÿê³¼ ëª¨ì…˜ì€ ì´ˆê¸°í™” í•  í•„ìš”ê°€ ìˆëŠ”ê°€~?
+			//						rm #1029 - ê´œíˆ EMSPECA_TAUNT ì¢…ë£Œì‹œ ë‹¤ë¥¸ìœ ì €ê°€ ë³´ì•˜ì„ ë•Œ ì›€ì§ì„ì´ ë©ˆì¶°ë³´ì¼ ìˆ˜ ìˆë‹¤.
+            ////ë„ë°œì´ ëë‚˜ë©´ íƒ€ê²Ÿì„ í‘¼ë‹¤.
             //TurnAction(GLAT_IDLE);
             //m_sTargetID = TARGETID_NULL;
             break;
@@ -2763,13 +2789,29 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 {
 	HRESULT hr=S_OK;
 	
-	// ÁöÇü È¿°ú ¾÷µ¥ÀÌÆ®
+	// ì§€í˜• íš¨ê³¼ ì—…ë°ì´íŠ¸
 	UpdateLandEffect();
 
-	//	¸Ê È¿°ú ¾÷µ¥ÀÌÆ®
+	//	ë§µ íš¨ê³¼ ì—…ë°ì´íŠ¸
 	UpdateMapEffect();
 
-	// Note : µµ½Ã¶ô »ç¿ë °¡´ÉÇÑ Áö¿ªÀÌ¸é ¸ğµç LUNCHBOX¸¦ Enable ÇÑ´Ù
+	// Note : ë„ì‹œë½ ì‚¬ìš© ê°€ëŠ¥í•œ ì§€ì—­ì´ë©´ ëª¨ë“  LUNCHBOXë¥¼ Enable í•œë‹¤
+	if ( m_sFishing.bActive )
+	{
+		m_sFishing.fPhaseElapsed += fElapsedTime;
+		m_sFishing.fTotalElapsed += fElapsedTime;
+		D3DXVECTOR3 vFishDir( m_sFishing.fDirX, 0.0f, m_sFishing.fDirZ );
+		if ( D3DXVec3LengthSq( &vFishDir ) > 0.0001f )
+		{
+			D3DXVec3Normalize( &vFishDir, &vFishDir );
+			SetDirect( vFishDir );
+		}
+		if ( !isAction( GLAT_IDLE ) || ( GetTickCount64() - m_sFishing.ullLastSyncTick ) > 6500ULL )
+		{
+			m_sFishing.Reset();
+		}
+	}
+
 	PLANDMANCLIENT pLand = m_pGaeaClient->GetActiveMap();
 	if ( !pLand )
 		return S_OK;
@@ -2781,11 +2823,11 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 	}
 	else
 	{
-		// Note : ¸ğµç LUNCHBOX¸¦ Disable ÇÑ´Ù
+		// Note : ëª¨ë“  LUNCHBOXë¥¼ Disable í•œë‹¤
 		SETENABLEALLLUNCHBOX ( FALSE );
 	}
 
-    // ½ºÅÏÁßÀÌ¶óµµ ¹Ğ°í´ç±â±â ¾×¼Ç ÁßÀÌ¶ó¸é ¿òÁ÷ÀÓÀ» ¸ØÃßÁö ¾Ê´Â´Ù
+    // ìŠ¤í„´ì¤‘ì´ë¼ë„ ë°€ê³ ë‹¹ê¸°ê¸° ì•¡ì…˜ ì¤‘ì´ë¼ë©´ ì›€ì§ì„ì„ ë©ˆì¶”ì§€ ì•ŠëŠ”ë‹¤
     if ( m_bSTATE_STUN && !isAction( GLAT_PUSHPULL ) )
     {
         if ( ClientActor::PathIsActive() && m_emVehicle != EMVEHICLE_PASSENGER )
@@ -2795,7 +2837,7 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
         }
     }
 
-	// »óÅÂ °»½Å.
+	// ìƒíƒœ ê°±ì‹ .
 	//
 	m_sAirborne.update(fElapsedTime);
 	UPDATE_DATA ( fTime, fElapsedTime, TRUE );
@@ -2816,7 +2858,7 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 		}
 	}*/
 
-	//// ÄÉ¸¯ ÇöÀç À§Ä¡ ¾÷´ëÀÌÆ®.
+	//// ì¼€ë¦­ í˜„ì¬ ìœ„ì¹˜ ì—…ëŒ€ì´íŠ¸.
 	////
 	//const D3DXVECTOR3& vPosition = ClientActor::RefreshPosition(0.0f);
 
@@ -2826,8 +2868,8 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
             m_CharData.m_Base.m_fCDMSafeTime -= fElapsedTime;
 	}
 
-	// °ø°İ ¸ñÇ¥ÀÇ À¯È¿¼º °Ë»ç.
-	//		(ÁÖÀÇ) Å¸°¹Á¤º¸ »ç¿ëÀü ¹İµå½Ã È£ÃâÇÏ¿© À¯È¿¼º °Ë»ç ÇÊ¿ä.
+	// ê³µê²© ëª©í‘œì˜ ìœ íš¨ì„± ê²€ì‚¬.
+	//		(ì£¼ì˜) íƒ€ê°¯ì •ë³´ ì‚¬ìš©ì „ ë°˜ë“œì‹œ í˜¸ì¶œí•˜ì—¬ ìœ íš¨ì„± ê²€ì‚¬ í•„ìš”.
 	//
 	ClientActor* pTarget = m_pGaeaClient->GetCopyActor ( m_sTargetID );
 	if ( !pTarget )
@@ -2837,7 +2879,7 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 			TurnAction ( GLAT_IDLE );
 	}
 
-	// ¿¡´Ï¸ŞÀÌ¼Ç, ½ºÅ² ¾÷µ¥ÀÌÆ®.
+	// ì—ë‹ˆë©”ì´ì…˜, ìŠ¤í‚¨ ì—…ë°ì´íŠ¸.
 	//
 	DxSkinChar* pRenderChar = NULL;
 	if ( (pRenderChar = m_pTransformSet->GetTransformSkinChar(m_sHALLUCINATE.dwTransformID, m_sHALLUCINATE.bTransform)) == NULL )
@@ -2860,7 +2902,7 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 	{
 	case GLAT_MOVE:
 		{
-			// ÄÉ¸¯ÀÇ ÀÌµ¿ ¾÷µ¥ÀÌÆ®.
+			// ì¼€ë¦­ì˜ ì´ë™ ì—…ë°ì´íŠ¸.
 			//
 			ClientActor::SetMaxSpeed(GetMoveVelo());
 			ClientActor::Update( pLand->GetvecLayerCollision(), fElapsedTime);
@@ -2888,11 +2930,11 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 
 
 
-			// ÄÉ¸¯ÀÇ ÇöÀç À§Ä¡ ¾÷µ¥ÀÌÆ®.
+			// ì¼€ë¦­ì˜ í˜„ì¬ ìœ„ì¹˜ ì—…ë°ì´íŠ¸.
 			//
 			//const D3DXVECTOR3& vRePosition = ClientActor::RefreshPosition(0.0f);
 
-			// ÇöÀç ¹æÇâ ¾÷µ¥ÀÌÆ®.
+			// í˜„ì¬ ë°©í–¥ ì—…ë°ì´íŠ¸.
 			//
 			const D3DXVECTOR3& vMovement = ClientActor::GetNextPosition();
 			if ( vMovement.x != FLT_MAX && vMovement.y != FLT_MAX && vMovement.z != FLT_MAX )
@@ -2911,7 +2953,7 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 		{
 			AttackProc ( fElapsedTime );
 
-			// °ø°İ ¹æÇâÀ¸·Î È¸Àü.
+			// ê³µê²© ë°©í–¥ìœ¼ë¡œ íšŒì „.
 			//
 			ClientActor* pTarget = m_pGaeaClient->GetCopyActor ( m_sTargetID );
 			if ( pTarget )
@@ -2927,7 +2969,7 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 		{
 			SkillProc ( fElapsedTime );
 
-			// °ø°İ ¹æÇâÀ¸·Î È¸Àü.
+			// ê³µê²© ë°©í–¥ìœ¼ë¡œ íšŒì „.
 			//
 			const D3DXVECTOR3 vReDirect = UpdateSkillDirection(m_pGaeaClient, ClientActor::GetPositionActor(), GetDirect(), m_idACTIVESKILL, m_vTARPOS, m_sTARIDS);
 			ClientActor::SetDirect(vReDirect);
@@ -2965,11 +3007,11 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 	// [AnimationMove]
 	SkinAniControl_AnimationMove();
 
-	// [shhan][2015.01.27] RefreshPosition ¸¦ ¾ÈÇØÁÖ´Ï PUSHPULL µÉ ½Ã Ä³¸¯ÅÍ Çü»ó°ú ÀÌ¸§, Å¸ÄÏÆÃ µÇ´Â À§Ä¡°¡ µû·Î ºĞ¸®µÇ´Â ¹®Á¦°¡ »ı°å´Ù.
-	//						m_vPosition °ÍÀ» ¾ø¾Ù °æ¿ì´Â PUSHPULL Test µµ °°ÀÌ ÇØºÁ¾ß ÇÒ°Í °°À½.
+	// [shhan][2015.01.27] RefreshPosition ë¥¼ ì•ˆí•´ì£¼ë‹ˆ PUSHPULL ë  ì‹œ ìºë¦­í„° í˜•ìƒê³¼ ì´ë¦„, íƒ€ì¼“íŒ… ë˜ëŠ” ìœ„ì¹˜ê°€ ë”°ë¡œ ë¶„ë¦¬ë˜ëŠ” ë¬¸ì œê°€ ìƒê²¼ë‹¤.
+	//						m_vPosition ê²ƒì„ ì—†ì•¨ ê²½ìš°ëŠ” PUSHPULL Test ë„ ê°™ì´ í•´ë´ì•¼ í• ê²ƒ ê°™ìŒ.
 	ClientActor::RefreshPosition(0.f);
 
-	// ½ºÅ³ ÀÌÆåÆ® ¾÷µ¥ÀÌÆ®.
+	// ìŠ¤í‚¬ ì´í™íŠ¸ ì—…ë°ì´íŠ¸.
 	//
 	FACTEFF::UpdateSkillEffect(
 		m_pGaeaClient,
@@ -2985,27 +3027,27 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 		UpdateSpecialSkill();
 	}
 
-	// ¿©±â¼­ DxSkinChar ÀÇ ÃÖÁ¾ FrameMove °¡ ÀÌ·ç¾î Áø´Ù.
-	// ÀÌ ½ÃÁ¡ ºÎÅÍ ·»´õ¸µ ³¡³¯ ¶§ ±îÁö Part ¸¦ º¯°æÇÏ´Â ÀÛ¾÷ÀÌ ÀÌ·ç¾îÁö¸é ¹®Á¦°¡ ¹ß»ıÇÑ´Ù.
+	// ì—¬ê¸°ì„œ DxSkinChar ì˜ ìµœì¢… FrameMove ê°€ ì´ë£¨ì–´ ì§„ë‹¤.
+	// ì´ ì‹œì  ë¶€í„° ë Œë”ë§ ëë‚  ë•Œ ê¹Œì§€ Part ë¥¼ ë³€ê²½í•˜ëŠ” ì‘ì—…ì´ ì´ë£¨ì–´ì§€ë©´ ë¬¸ì œê°€ ë°œìƒí•œë‹¤.
 	UpdateAnimation ( fTime, fElapsedTime );
 	
 
 
 	//////////////////////////////////////////////////////////////////////////
-	// Skin °ü·Ã À§Ä¡¸¦ »ç¿ëÇÑ´Ù. ( vPositionOfSkin ) ( airbone Àû¿ëµÈ °ª )
+	// Skin ê´€ë ¨ ìœ„ì¹˜ë¥¼ ì‚¬ìš©í•œë‹¤. ( vPositionOfSkin ) ( airbone ì ìš©ëœ ê°’ )
 	//////////////////////////////////////////////////////////////////////////
 
 	const D3DXVECTOR3& vPositionOfSkin = ClientActor::GetPositionActor() + D3DXVECTOR3(0.0f, m_sAirborne.getHeight(), 0.0f);
 
-	// AABB °è»ê.
+	// AABB ê³„ì‚°.
 	//
 	m_vMax = vPositionOfSkin + m_vMaxOrg;
 	m_vMin = vPositionOfSkin + m_vMinOrg;
 
 
 	//////////////////////////////////////////////////////////////////////////
-	//			Name Collision À» Thread »ó¿¡¼­ È®ÀÎÇÏµµ·Ï À¯µµÇÑ´Ù.
-	// Thread »óÀ¸·Î ³Ñ±ä´Ù.
+	//			Name Collision ì„ Thread ìƒì—ì„œ í™•ì¸í•˜ë„ë¡ ìœ ë„í•œë‹¤.
+	// Thread ìƒìœ¼ë¡œ ë„˜ê¸´ë‹¤.
 	m_spNameCollision->InitData( spLandMan );
 	NSSkinAniThread::AddNameCollision( m_spNameCollision, DxViewPort::GetInstance().GetFromPt(), vPositionOfSkin + D3DXVECTOR3(0.0f, 8.0f, 0.0f) );
 
@@ -3015,17 +3057,17 @@ HRESULT GLCharClient::FrameMove ( const boost::shared_ptr<DxLandMan>& spLandMan,
 		const D3DXVECTOR3 vCharPosition(GetPositionActor() + D3DXVECTOR3(0.0f, 12.0f, 0.0f));
 
 		//////////////////////////////////////////////////////////////////////////
-		//			Name Collision À» Thread »ó¿¡¼­ È®ÀÎÇÏµµ·Ï À¯µµÇÑ´Ù.
-		//				airbone °ªÀÌ Àû¿ëµÈ °ÍÀ» »ç¿ëÇÏÁö´Â ¾Ê´Â´Ù.
-		// Thread »óÀ¸·Î ³Ñ±ä´Ù.
+		//			Name Collision ì„ Thread ìƒì—ì„œ í™•ì¸í•˜ë„ë¡ ìœ ë„í•œë‹¤.
+		//				airbone ê°’ì´ ì ìš©ëœ ê²ƒì„ ì‚¬ìš©í•˜ì§€ëŠ” ì•ŠëŠ”ë‹¤.
+		// Thread ìƒìœ¼ë¡œ ë„˜ê¸´ë‹¤.
 		m_spCollisionByObject->InitData( spLandMan );
 		NSSkinAniThread::AddCollisionByObject( m_spCollisionByObject, vUserPosition, vCharPosition );
 	}
 
 
 	//////////////////////////////////////////////////////////////////////////
-	//			ActorWorldLight À» Thread »ó¿¡¼­ È®ÀÎÇÏµµ·Ï À¯µµÇÑ´Ù.
-	// Thread »óÀ¸·Î ³Ñ±ä´Ù.
+	//			ActorWorldLight ì„ Thread ìƒì—ì„œ í™•ì¸í•˜ë„ë¡ ìœ ë„í•œë‹¤.
+	// Thread ìƒìœ¼ë¡œ ë„˜ê¸´ë‹¤.
 	m_spWorldLight->InitData( spLandMan );
 	NSSkinAniThread::AddActorWorldLight( m_spWorldLight, vPositionOfSkin );
 
@@ -3042,7 +3084,7 @@ void GLCharClient::UpdateCharPos_RenderChar( LPDIRECT3DDEVICEQ pd3dDevice, BOOL 
 	if ( m_spWorldLight->IsNotCalculateColor() )
 		return;
 
-	// º¸µåÀÏ °æ¿ì m_sVehicle.m_pSkinChar °¡ NULL ÀÏ ¼öµµ ÀÖ´Ù.
+	// ë³´ë“œì¼ ê²½ìš° m_sVehicle.m_pSkinChar ê°€ NULL ì¼ ìˆ˜ë„ ìˆë‹¤.
 	if( m_emVehicle==EMVEHICLE_DRIVER && m_sVehicle.m_pSkinChar )
 	{
 		RenderMyChar( pd3dDevice, m_sVehicle.m_pSkinChar, TRUE, bHALF_VISIBLE );
@@ -3058,7 +3100,7 @@ void GLCharClient::UpdateCharPos_RenderChar( LPDIRECT3DDEVICEQ pd3dDevice, BOOL 
 
 void GLCharClient::UpdateCharPos_RenderChar_SoftAlpha( LPDIRECT3DDEVICEQ pd3dDevice, BOOL bHALF_VISIBLE )
 {
-	// º¸µåÀÏ °æ¿ì m_sVehicle.m_pSkinChar °¡ NULL ÀÏ ¼öµµ ÀÖ´Ù.
+	// ë³´ë“œì¼ ê²½ìš° m_sVehicle.m_pSkinChar ê°€ NULL ì¼ ìˆ˜ë„ ìˆë‹¤.
 	if( m_emVehicle==EMVEHICLE_DRIVER && m_sVehicle.m_pSkinChar )
 	{
 		RenderMyChar( pd3dDevice, m_sVehicle.m_pSkinChar, FALSE, bHALF_VISIBLE );
@@ -3076,7 +3118,7 @@ void GLCharClient::UpdateCharPos_RenderChar_MaterialEffect( LPDIRECT3DDEVICEQ pd
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_SRCALPHA );
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 
-	// º¸µåÀÏ °æ¿ì m_sVehicle.m_pSkinChar °¡ NULL ÀÏ ¼öµµ ÀÖ´Ù.
+	// ë³´ë“œì¼ ê²½ìš° m_sVehicle.m_pSkinChar ê°€ NULL ì¼ ìˆ˜ë„ ìˆë‹¤.
 	if( m_emVehicle==EMVEHICLE_DRIVER && m_sVehicle.m_pSkinChar )
 	{
 		RenderMyCharMaterialEffect( pd3dDevice, m_sVehicle.m_pSkinChar, bHALF_VISIBLE );
@@ -3100,11 +3142,11 @@ void GLCharClient::RenderMyChar( LPDIRECT3DDEVICEQ pd3dDevice, DxSkinCharBase* p
 	NSMaterialSkinManager::SetMob( FALSE );
 	pRenderChar->SetWorldLight( m_spWorldLight->m_vDiffuseResult, m_spWorldLight->m_vPointLightResult );
 
-	if ( bHALF_VISIBLE )	// Ä³¸¯ÅÍ ¹İÅõ¸í ·»´õ
+	if ( bHALF_VISIBLE )	// ìºë¦­í„° ë°˜íˆ¬ëª… ë Œë”
 	{
 		if ( bOpaqueState )
 		{
-			// ¾Æ¹«°Íµµ ÇÏÁö ¾Ê´Â´Ù.
+			// ì•„ë¬´ê²ƒë„ í•˜ì§€ ì•ŠëŠ”ë‹¤.
 		}
 		else
 		{
@@ -3121,7 +3163,7 @@ void GLCharClient::RenderMyChar( LPDIRECT3DDEVICEQ pd3dDevice, DxSkinCharBase* p
 			}
 		}		
 	}
-	else		// Á¤»ó·»´õ
+	else		// ì •ìƒë Œë”
 	{
 		if ( bOpaqueState )
 		{
@@ -3156,11 +3198,11 @@ void GLCharClient::RenderMyCharMaterialEffect( LPDIRECT3DDEVICEQ pd3dDevice, DxS
 
 	NSMaterialSkinManager::SetMob( FALSE );
 
-	if ( bHALF_VISIBLE )	// Ä³¸¯ÅÍ ¹İÅõ¸í ·»´õ
+	if ( bHALF_VISIBLE )	// ìºë¦­í„° ë°˜íˆ¬ëª… ë Œë”
 	{
 		pRenderChar->RenderMaterialEffect ( pd3dDevice, 0.5f );
 	}
-	else		// Á¤»ó·»´õ
+	else		// ì •ìƒë Œë”
 	{
 		pRenderChar->RenderMaterialEffect ( pd3dDevice, 1.f );
 	}
@@ -3226,24 +3268,24 @@ HRESULT GLCharClient::Render ( LPDIRECT3DDEVICEQ pd3dDevice, CLIPVOLUME &cv, BOO
 	//	CalculateAmbientColor( pd3dDevice, pLandMan, GetPosition() );
 	//}
 
-	// ¹ÙÀÌÅ© Å¸¸é ¹«Á¶°Ç ´Ù º¸¿©ÁÖµµ·Ï ÇÑ´Ù.
-	// ¹ÙÀÌÅ© Å¸¸é ¾ğÁ¦°¡ µÇ¾úµç °è»êÀº µÇ¾ß ÇÑ´Ù.
+	// ë°”ì´í¬ íƒ€ë©´ ë¬´ì¡°ê±´ ë‹¤ ë³´ì—¬ì£¼ë„ë¡ í•œë‹¤.
+	// ë°”ì´í¬ íƒ€ë©´ ì–¸ì œê°€ ë˜ì—ˆë“  ê³„ì‚°ì€ ë˜ì•¼ í•œë‹¤.
 	if ( m_emVehicle == EMVEHICLE_DRIVER && m_sVehicle.m_pSkinChar )
 	{
-		// ¿îÀüÀÚ´Â RANPARAM::emAroundDetail »ó°ü¾øÀÌ º¸¿©ÁØ´Ù.
+		// ìš´ì „ìëŠ” RANPARAM::emAroundDetail ìƒê´€ì—†ì´ ë³´ì—¬ì¤€ë‹¤.
 		UpdateCharPos_RenderChar( pd3dDevice, bHALF_VISIBLE );
 	}
 	else if ( m_emVehicle == EMVEHICLE_PASSENGER )
 	{
-		// Å¾½ÂÀÚ´Â RANPARAM::emAroundDetail »ó°ü¾øÀÌ º¸¿©ÁØ´Ù.
+		// íƒ‘ìŠ¹ìëŠ” RANPARAM::emAroundDetail ìƒê´€ì—†ì´ ë³´ì—¬ì¤€ë‹¤.
 		UpdateCharPos_RenderChar( pd3dDevice, bHALF_VISIBLE );
 	}
 	else
 	{
-		// Æò»ó½Ã ¸ğ½ÀÀÌ°Å³ª È¤Àº º¸µå¸¦ Å¸°í ÀÖÀ» °æ¿ì´Â RANPARAM::emAroundDetail ¿¡ µû¸¥´Ù.
+		// í‰ìƒì‹œ ëª¨ìŠµì´ê±°ë‚˜ í˜¹ì€ ë³´ë“œë¥¼ íƒ€ê³  ìˆì„ ê²½ìš°ëŠ” RANPARAM::emAroundDetail ì— ë”°ë¥¸ë‹¤.
 		if ( RANPARAM::emAroundDetail == EM_AROUND_ONLYNAME )
 		{
-			// ·»´õÇÏÁö ¾Ê´Â´Ù.
+			// ë Œë”í•˜ì§€ ì•ŠëŠ”ë‹¤.
 		}
 		else if ( RANPARAM::emAroundDetail == EM_AROUND_BOARD || RENDERPARAM::g_bForceLowHardwareMode )
 		{
@@ -3340,6 +3382,12 @@ HRESULT GLCharClient::Render ( LPDIRECT3DDEVICEQ pd3dDevice, CLIPVOLUME &cv, BOO
 	//	UpdateCharPos_RenderChar( pd3dDevice, bHALF_VISIBLE );
 	//}
 
+	if ( m_sFishing.bActive )
+	{
+		gsfeature::FishingVisualRenderer::Instance().RenderOpaque(
+			pd3dDevice, pRenderChar, vPosition, m_sFishing );
+	}
+
 	return S_OK;
 }
 
@@ -3349,24 +3397,24 @@ HRESULT GLCharClient::RenderSoftAlpha( LPDIRECT3DDEVICEQ pd3dDevice )
 
 	if ( m_emVehicle == EMVEHICLE_DRIVER && m_sVehicle.m_pSkinChar )
 	{
-		// ¿îÀüÀÚ´Â RANPARAM::emAroundDetail »ó°ü¾øÀÌ º¸¿©ÁØ´Ù.
+		// ìš´ì „ìëŠ” RANPARAM::emAroundDetail ìƒê´€ì—†ì´ ë³´ì—¬ì¤€ë‹¤.
 		UpdateCharPos_RenderChar_SoftAlpha( pd3dDevice, bHALF_VISIBLE );
 	}
 	else if ( m_emVehicle == EMVEHICLE_PASSENGER )
 	{
-		// Å¾½ÂÀÚ´Â RANPARAM::emAroundDetail »ó°ü¾øÀÌ º¸¿©ÁØ´Ù.
+		// íƒ‘ìŠ¹ìëŠ” RANPARAM::emAroundDetail ìƒê´€ì—†ì´ ë³´ì—¬ì¤€ë‹¤.
 		UpdateCharPos_RenderChar_SoftAlpha( pd3dDevice, bHALF_VISIBLE );
 	}
 	else
 	{
-		// Æò»ó½Ã ¸ğ½ÀÀÌ°Å³ª È¤Àº º¸µå¸¦ Å¸°í ÀÖÀ» °æ¿ì´Â RANPARAM::emAroundDetail ¿¡ µû¸¥´Ù.
+		// í‰ìƒì‹œ ëª¨ìŠµì´ê±°ë‚˜ í˜¹ì€ ë³´ë“œë¥¼ íƒ€ê³  ìˆì„ ê²½ìš°ëŠ” RANPARAM::emAroundDetail ì— ë”°ë¥¸ë‹¤.
 		if ( RANPARAM::emAroundDetail == EM_AROUND_ONLYNAME )
 		{
-			// ·»´õÇÏÁö ¾Ê´Â´Ù.
+			// ë Œë”í•˜ì§€ ì•ŠëŠ”ë‹¤.
 		}
 		else if ( RANPARAM::emAroundDetail == EM_AROUND_BOARD || RENDERPARAM::g_bForceLowHardwareMode )
 		{
-			// ·»´õÇÏÁö ¾Ê´Â´Ù.
+			// ë Œë”í•˜ì§€ ì•ŠëŠ”ë‹¤.
 		}
 		else
 		{
@@ -3428,6 +3476,12 @@ HRESULT GLCharClient::RenderSoftAlpha( LPDIRECT3DDEVICEQ pd3dDevice )
 	//	UpdateCharPos_RenderChar_SoftAlpha( pd3dDevice, bHALF_VISIBLE );
 	//}
 
+	if ( m_sFishing.bActive )
+	{
+		gsfeature::FishingVisualRenderer::Instance().RenderSoftAlphaAndHud(
+			pd3dDevice, m_sFishing, false );
+	}
+
 	return S_OK;
 }
 
@@ -3442,14 +3496,14 @@ HRESULT GLCharClient::RenderMaterialSkinEffect( LPDIRECT3DDEVICEQ pd3dDevice )
 	if ( (m_emVehicle == EMVEHICLE_DRIVER && m_sVehicle.m_pSkinChar) ||
 		m_emVehicle == EMVEHICLE_PASSENGER )
 	{
-		// Å¾½ÂÀÚ´Â RANPARAM::emAroundDetail »ó°ü¾øÀÌ º¸¿©ÁØ´Ù.
+		// íƒ‘ìŠ¹ìëŠ” RANPARAM::emAroundDetail ìƒê´€ì—†ì´ ë³´ì—¬ì¤€ë‹¤.
 		UpdateCharPos_RenderChar_MaterialEffect( pd3dDevice, bHALF_VISIBLE );
 	}
 	else
 	{
 		if ( RANPARAM::emAroundDetail == EM_AROUND_ONLYNAME )
 		{
-			// ·»´õÇÏÁö ¾Ê´Â´Ù.
+			// ë Œë”í•˜ì§€ ì•ŠëŠ”ë‹¤.
 		}
 		else if ( RANPARAM::emAroundDetail == EM_AROUND_BOARD || RENDERPARAM::g_bForceLowHardwareMode )
 		{
@@ -3478,7 +3532,7 @@ HRESULT GLCharClient::RenderShadow ( LPDIRECT3DDEVICEQ pd3dDevice, CLIPVOLUME &c
     if ( !COLLISION::IsCollisionVolume ( cv, m_vMax, m_vMin ) )
         return S_OK;
 
-	// ±×¸²ÀÚ ·£´õ¸µ.
+	// ê·¸ë¦¼ì ëœë”ë§.
 	//
 	if ( m_sVehicle.m_pSkinChar )
 	{
@@ -3513,7 +3567,7 @@ HRESULT GLCharClient::RenderShadow_SpotLight ( LPDIRECT3DDEVICEQ pd3dDevice, con
 	if ( !COLLISION::IsCollisionVolume ( cv, m_vMax, m_vMin ) )
 		return S_OK;
 
-	// ±×¸²ÀÚ ·£´õ¸µ.
+	// ê·¸ë¦¼ì ëœë”ë§.
 	//
 	if ( m_sVehicle.m_pSkinChar )
 	{
@@ -3600,7 +3654,7 @@ void GLCharClient::ReceiveDamage(const int nDamage, DWORD dwDamageFlag, const WO
 	if ( dwDamageFlag & DAMAGE_TYPE_CRUSHING_BLOW )
 	{
 		const D3DXVECTOR3& vPosition = GetPosition();
-		// °­ÇÑÅ¸°İ ÀÌÆåÆ®
+		// ê°•í•œíƒ€ê²© ì´í™íŠ¸
 		D3DXVECTOR3 vDIR = sACTOR.vPos - vPosition;
 
 		D3DXVECTOR3 vDIR_ORG(1,0,0);
@@ -3612,7 +3666,7 @@ void GLCharClient::ReceiveDamage(const int nDamage, DWORD dwDamageFlag, const WO
 		matTrans._42 = vPosition.y + 10.0f;
 		matTrans._43 = vPosition.z;
 
-		// ÀÚ±â À§Ä¡ ÀÌÆåÆ® ¹ß»ı½ÃÅ´.
+		// ìê¸° ìœ„ì¹˜ ì´í™íŠ¸ ë°œìƒì‹œí‚´.
 		DxEffGroupPlayer::GetInstance().NewEffGroup ( GLCONST_CHAR::strCRUSHING_BLOW_EFFECT.c_str(), matTrans, &sACTOR, TRUE, FALSE );
 	}
 
@@ -3623,7 +3677,7 @@ void GLCharClient::ReceiveDamage(const int nDamage, DWORD dwDamageFlag, const WO
 	RECEIVE_DAMAGE_AFTER();	
 	GLCHARLOGIC::RELEASE_ENDURE_PROC();
 
-	// ¹æ¾î½ºÅ³ÀÇ ÀÌÆåÆ®°¡ ÀÖÀ»¶§ ¹ßµ¿½ÃÅ´.
+	// ë°©ì–´ìŠ¤í‚¬ì˜ ì´í™íŠ¸ê°€ ìˆì„ë•Œ ë°œë™ì‹œí‚´.
 	SKT_EFF_HOLDOUT ( sACTOR, dwDamageFlag );
 }
 
@@ -3652,9 +3706,9 @@ void GLCharClient::ReceiveBlocking(const STARGETID& sACTOR)
 		bCollision = TRUE;
 	}
 /*
-	// DROP CHARÀÇ »çÀÌÁî¹®Á¦·Î Ãë¼Ò, µû·Î ½ºÅ³ »ç¶óÁ³´Ù´Â ¸Ş¼¼Áö¸¦ ¼­¹ö¿¡¼­ º¸³½´Ù.
+	// DROP CHARì˜ ì‚¬ì´ì¦ˆë¬¸ì œë¡œ ì·¨ì†Œ, ë”°ë¡œ ìŠ¤í‚¬ ì‚¬ë¼ì¡Œë‹¤ëŠ” ë©”ì„¸ì§€ë¥¼ ì„œë²„ì—ì„œ ë³´ë‚¸ë‹¤.
 
-	// Note : µ¥¹ÌÁö ¹«È¿ È°¼ºÈ­ ¿©ºÎ
+	// Note : ë°ë¯¸ì§€ ë¬´íš¨ í™œì„±í™” ì—¬ë¶€
 	for ( int i=0; i<SKILLFACT_SIZE; ++i )
 	{
 		SSKILLFACT &sSKEFF = m_sSKILLFACT[i];
@@ -3666,7 +3720,7 @@ void GLCharClient::ReceiveBlocking(const STARGETID& sACTOR)
 		{
 			if ( sSKEFF.vecSPEC[j].emSPEC != EMSPECA_IGNORED_DAMAGE ) continue;
 
-			// Note : °ª °¨¼Ò
+			// Note : ê°’ ê°ì†Œ
 			if ( sSKEFF.dwCount )
 			{
 				--sSKEFF.dwCount;
@@ -3674,7 +3728,7 @@ void GLCharClient::ReceiveBlocking(const STARGETID& sACTOR)
 
 			if ( sSKEFF.dwCount == 0 )
 			{
-				// Note : »èÁ¦ÈÄ Å»Ãâ
+				// Note : ì‚­ì œí›„ íƒˆì¶œ
 
 				if ( bCollision)
 				{
@@ -3709,7 +3763,7 @@ void GLCharClient::ReceiveSwing ()
 }
 
 
-// Note : bjju. »óÈ²¿¡ µû¶ó Effect¸¦ Ã³¸®ÇÏ´Â ÇÔ¼ö
+// Note : bjju. ìƒí™©ì— ë”°ë¼ Effectë¥¼ ì²˜ë¦¬í•˜ëŠ” í•¨ìˆ˜
 void GLCharClient::FactEffectProcessing ( EMFACTEFFPROCESSING emFactEffCase )
 {
 	switch ( emFactEffCase )
@@ -3806,7 +3860,7 @@ void GLCharClient::StartDealyAction( const SCHARSKILL& sSkill, std::tr1::shared_
 
 	EMSLOT				emRHand = pOwnerChar->GetCurRHand();
 	STARGETID			sTARG( pOwnerChar->GETCROW(), pOwnerChar->GetGaeaID() );
-	EMELEMENT			emELMT = ( pSkill->m_sAPPLY.emELEMENT == EMELEMENT_ARM ) ? pOwnerChar->GET_ITEM_ELMT() : (EMELEMENT_SPIRIT);	// ½ºÅ³ ½ÃÀÛ°ú µ¿½Ã¿¡ ³ªÅ¸³ª´Â ÀÌÆÑÆ®. ¹ßµ¿.
+	EMELEMENT			emELMT = ( pSkill->m_sAPPLY.emELEMENT == EMELEMENT_ARM ) ? pOwnerChar->GET_ITEM_ELMT() : (EMELEMENT_SPIRIT);	// ìŠ¤í‚¬ ì‹œì‘ê³¼ ë™ì‹œì— ë‚˜íƒ€ë‚˜ëŠ” ì´íŒ©íŠ¸. ë°œë™.
 	if( pSkill->m_sEXT_DATA.emSELFBODY == SKILL::EMTIME_FIRST )
 		DxEffGroupPlayer::GetInstance().NewEffBody( pSkill->m_sEXT_DATA.GETSELFBODY(emELMT), &sTARG, &pOwnerChar->GetDirect() );
 
@@ -3882,7 +3936,7 @@ void GLCharClient::NewBlowEffect(SSTATEBLOW* const pStateBlows)
 
 		FACTEFF::NewBlowEffect (
 			STARGETID(CROW_PC, m_dwGaeaID, vPosition),
-			m_pSkinChar, sNewBlow.emBLOW, GetTransMatrix(), GetDirect() );	// È¿°ú »ı¼º
+			m_pSkinChar, sNewBlow.emBLOW, GetTransMatrix(), GetDirect() );	// íš¨ê³¼ ìƒì„±
 	}
 }
 
@@ -3921,7 +3975,7 @@ void GLCharClient::Play_Disguise( int iIdx, BOOL bOn )
 		m_pSkinChar->DEFAULTANI();
 		m_pSkinChar->StopLoopSound();
 
-		// ¹«±â¸¦ À§ÇÑ UpdateSuit;
+		// ë¬´ê¸°ë¥¼ ìœ„í•œ UpdateSuit;
 		if ( E_FAIL == UpdateSuit_Weapon() )
 		{
 			if ( m_pTransformSet )
@@ -3967,7 +4021,7 @@ void GLCharClient::Stop_Disguise()
 
 void GLCharClient::UpdateSkillEff()
 {
-	/// º¯Àå /////////////////////
+	/// ë³€ì¥ /////////////////////
 	BOOL bOn   = RF_DISGUISE( m_EffSkillVarSet ).IsOn();
 	UINT Index = RF_DISGUISE( m_EffSkillVarSet ).GetIndex();
 
@@ -3975,8 +4029,8 @@ void GLCharClient::UpdateSkillEff()
 	SITEM* pItem = GLItemMan::GetInstance().GetItem( sLHandItem.sNativeID.dwID );
 	if ( pItem )
 	{
-		// Table ID °¡ °°À» °æ¿ì¿¡¸¸ Index¸¦ º¯°æÇÑ´Ù;
-		// µ¥ÀÌÅÍ¸¦ ´Ã¸®Áö ¾Ê±â À§ÇÏ¿© Pet Á¤º¸¸¦ ÀÌ¿ëÇÑ´Ù;
+		// Table ID ê°€ ê°™ì„ ê²½ìš°ì—ë§Œ Indexë¥¼ ë³€ê²½í•œë‹¤;
+		// ë°ì´í„°ë¥¼ ëŠ˜ë¦¬ì§€ ì•Šê¸° ìœ„í•˜ì—¬ Pet ì •ë³´ë¥¼ ì´ìš©í•œë‹¤;
 		if ( RF_DISGUISE( m_EffSkillVarSet ).GetTableID() == pItem->sPet.sPetID.Mid() )
 			Index = pItem->sPet.sPetID.Sid();
 	}
@@ -3991,7 +4045,7 @@ void GLCharClient::UpdateSkillEff()
 
 void GLCharClient::SkinAniControl_AnimationMove()
 {
-	// ¾Ö´Ï¸ŞÀÌ¼Ç¿¡¼­ Ä³¸¯ÅÍ¸¦ ÀÌµ¿½ÃÄÑÁáÀ» ¼öµµ ÀÖÀ¸´Ï È®ÀÎÇÏÀÚ.
+	// ì• ë‹ˆë©”ì´ì…˜ì—ì„œ ìºë¦­í„°ë¥¼ ì´ë™ì‹œì¼œì¤¬ì„ ìˆ˜ë„ ìˆìœ¼ë‹ˆ í™•ì¸í•˜ì.
 	if( m_pSkinChar->IsAnimationMove() )
 	{
 		D3DXVECTOR3 vPos;
@@ -4002,4 +4056,27 @@ void GLCharClient::SkinAniControl_AnimationMove()
 		vPos += GetPositionActor();
 		SetPositionActor( vPos );
 	}
+}
+
+void GLCharClient::OnFishingStateBrd( const gsfeature::NET_GS_FISHING_STATE_BRD* pBrd )
+{
+	if ( !pBrd ) return;
+	if ( !pBrd->byActive || pBrd->byPhase == gsfeature::FISHING_PHASE_NONE )
+	{
+		m_sFishing.Reset();
+		return;
+	}
+	const bool bPhaseChanged = ( !m_sFishing.bActive || m_sFishing.byPhase != pBrd->byPhase );
+	if ( !m_sFishing.bActive )
+		m_sFishing.fTotalElapsed = 0.0f;
+	m_sFishing.bActive = true;
+	m_sFishing.byPhase = pBrd->byPhase;
+	m_sFishing.byRodTier = pBrd->byRodTier;
+	m_sFishing.fPhaseDuration = pBrd->fPhaseDuration;
+	if ( bPhaseChanged )
+		m_sFishing.fPhaseElapsed = 0.0f;
+	m_sFishing.fDirX = pBrd->fDirX;
+	m_sFishing.fDirZ = pBrd->fDirZ;
+	m_sFishing.vBobberPos = pBrd->vBobberPos;
+	m_sFishing.ullLastSyncTick = GetTickCount64();
 }

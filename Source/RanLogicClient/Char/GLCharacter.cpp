@@ -1220,6 +1220,7 @@ HRESULT GLCharacter::Resurrect ( const int nHP, const int nMP, const int nSP, D3
 
 HRESULT GLCharacter::MoveActiveMap ( boost::shared_ptr<NavigationMesh> spNavi, const D3DXVECTOR3 &vPos, bool bWait )
 {
+	m_sFishing.Reset();
 	if ( bWait ) 
 		DoActWait ( DoActWait_MoveActiveMap );
 
@@ -2590,6 +2591,10 @@ void GLCharacter::BeginAction( EMACTIONTYPE emAction )
 
 void GLCharacter::TurnAction( EMACTIONTYPE toAction )
 {
+	if ( m_sFishing.bActive && toAction != GLAT_IDLE )
+	{
+		ReqFishingStop();
+	}
 	// FALLING 이나 DIE 액션에서 IDLE 액션으로 이동하는 것은 부활처리중에만 이루어질 수 있다;
 	if ( ( GetAction() == GLAT_FALLING || GetAction() == GLAT_DIE ) &&
 		toAction == GLAT_IDLE &&
