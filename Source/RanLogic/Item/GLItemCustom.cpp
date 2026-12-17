@@ -121,7 +121,7 @@ const DWORD RandomOpt::FixOption::getNSize(void) const
 
 const bool RandomOpt::operator ==(const RandomOpt& rhs)
 {
-	// °³Á¶ È½¼ö¿¡ ´ëÇÑ ºñ±³´Â ÇÏÁö ¾Ê´Â´Ù;
+	// ê°œì¡° íšŸìˆ˜ì— ëŒ€í•œ ë¹„êµëŠ” í•˜ì§€ ì•ŠëŠ”ë‹¤;
 	for ( DWORD _i(RandomOpt::NSIZE); _i--; )
 	{
 		if ( option[_i] != rhs.option[_i] )
@@ -226,7 +226,7 @@ const bool RandomOpt::setOption(const BYTE nType, const float fValue)
 	return RandomOpt::setOption(nIndex, nType, fValue);
 }
 
-// ÁöÁ¤µÈ °÷¿¡ °ªÀ» ¼³Á¤ ÇÔ;
+// ì§€ì •ëœ ê³³ì— ê°’ì„ ì„¤ì • í•¨;
 const bool RandomOpt::setOption(const DWORD nIndex, const BYTE nType, const float fValue)
 {
 	short nVALUE(0);
@@ -437,7 +437,7 @@ const BYTE RandomOpt::getCount(const DWORD nIndex) const
 const int RandomOpt::reset(const BYTE cDAMAGE, const BYTE cDEFENSE, const ITEM_RANDOMOP_UTILL::FixOption& fixOption, const DWORD nFixMaximum)
 {
 	const BYTE cPassType(cDAMAGE == 0 ? (cDEFENSE == 0 ? RandomOption::RANDOM_OPTION_NULL : RandomOption::RANDOM_OPTION_GRIND_DEFENCE) : RandomOption::RANDOM_OPTION_GRIND_DAMAGE);
-	// ¹æ¾î/°ø°Ý ¿¬¸¶ ¿É¼ÇÀÌ ºÙ¾î ÀÖ´Â °æ¿ì Áö¿ìÁö ¾ÊÀ½;
+	// ë°©ì–´/ê³µê²© ì—°ë§ˆ ì˜µì…˜ì´ ë¶™ì–´ ìžˆëŠ” ê²½ìš° ì§€ìš°ì§€ ì•ŠìŒ;
 
 	const DWORD sizeFixed(fixOption.getNSize());
 	const DWORD sizeFixable(nFixMaximum);
@@ -450,12 +450,12 @@ const int RandomOpt::reset(const BYTE cDAMAGE, const BYTE cDEFENSE, const ITEM_R
 			continue;
 
 		if ( (fixOption == cOptType) && (sizeFixed <= sizeFixable) )
-		{ // °íÁ¤ ¿É¼Ç¿¡ Æ÷ÇÔ µÇ¾î ÀÖÀ¸¸é °íÁ¤ È½¼ö Ä«¿îÆÃÀ» ÇÑ´Ù;
+		{ // ê³ ì • ì˜µì…˜ì— í¬í•¨ ë˜ì–´ ìžˆìœ¼ë©´ ê³ ì • íšŸìˆ˜ ì¹´ìš´íŒ…ì„ í•œë‹¤;
 			++option[_i].cOptCount;
 		}		
 		else
-		{ // °íÁ¤ ¿É¼ÇÀÌ ¾Æ´Ï°Å³ª °íÁ¤ °¹¼ö¸¦ Á¶ÀÛ ÇÑ °æ¿ì »èÁ¦ ÇÑ´Ù;
-			// À§¿¡¼­ ÀÏ°ýÀûÀ¸·Î ÇÏ´Â°Ô ÁÁÀ¸³ª, °­È­ ¿É¼ÇÀº ³²°ÜµÖ¾ß ÇÏ±â¿¡ ÀÌ¿Í °°ÀÌ ÇÑ´Ù;
+		{ // ê³ ì • ì˜µì…˜ì´ ì•„ë‹ˆê±°ë‚˜ ê³ ì • ê°¯ìˆ˜ë¥¼ ì¡°ìž‘ í•œ ê²½ìš° ì‚­ì œ í•œë‹¤;
+			// ìœ„ì—ì„œ ì¼ê´„ì ìœ¼ë¡œ í•˜ëŠ”ê²Œ ì¢‹ìœ¼ë‚˜, ê°•í™” ì˜µì…˜ì€ ë‚¨ê²¨ë‘¬ì•¼ í•˜ê¸°ì— ì´ì™€ ê°™ì´ í•œë‹¤;
 			RandomOpt::remove(_i);
 		}
 	}
@@ -866,7 +866,7 @@ bool SITEMCUSTOM::operator == ( const SITEMCUSTOM &value )
 		sTLGrind == value.sTLGrind &&
 		guid == value.guid && 
 		itemState.getState() == value.itemState.getState()
-		// ±âº»´É·ÂÄ¡´Â Ã¼Å©ÇÏÁö ¾Ê´Â´Ù;
+		// ê¸°ë³¸ëŠ¥ë ¥ì¹˜ëŠ” ì²´í¬í•˜ì§€ ì•ŠëŠ”ë‹¤;
 		)
 	{
 		return true;
@@ -945,7 +945,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_100 &sOld )
 		}
 	}
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -991,7 +991,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_101 &sOld )
 		}
 	}
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1039,7 +1039,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_102 &sOld )
 		}
 	}
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1087,7 +1087,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_103 &sOld )
 		}
 	}
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1137,7 +1137,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_104 &sOld )
 		}
 	}
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1187,7 +1187,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_105 &sOld )
 		}
 	}
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1235,7 +1235,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_106 &sOld )
 		}
 	}
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1285,7 +1285,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_107 &sOld )
 		}
 	}
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1317,7 +1317,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_108 &sOld )
 	cRESIST_POISON = sOld.cRESIST_POISON;
 	cRESIST_SPIRIT = sOld.cRESIST_SPIRIT;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1353,7 +1353,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_109 &sOld )
 	randomOption.assign(2, sOld.cOptTYPE3, sOld.nOptVALUE3);
 	randomOption.assign(3, sOld.cOptTYPE4, sOld.nOptVALUE4);	
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1391,7 +1391,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_110 &sOld )
 
 	m_PetDbNum			= sOld.dwPetID;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1430,7 +1430,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_111 &sOld )
 	m_PetDbNum			= sOld.dwPetID;
 	m_VehicleDbNum		= sOld.dwVehicleID;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1471,7 +1471,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_112 &sOld )
 
 	bVietnamGainItem	= sOld.bVietnamGainItem;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1516,7 +1516,7 @@ void SITEMCUSTOM::Assign( const SITEMCUSTOM_113 &sOld )
     dwMainColor			= sOld.dwMainColor;
     dwSubColor			= sOld.dwSubColor;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1560,13 +1560,13 @@ void SITEMCUSTOM::Assign( const SITEMCUSTOM_114 &sOld )
 	dwMainColor			= sOld.dwMainColor;
 	dwSubColor			= sOld.dwSubColor;
 
-    // ³»±¸µµ°¡ ±âÁ¸ MAX -> 0À¸·Î
-    //¼Ò¸ðµÇ´ø°ÍÀ» 0->MAX·Î °è»êµµµÇ·Ï º¯°æ µÇ¾ú´Ù.
-    // ¶§¹®¿¡ ¹«»óÀ¸·Î ±×³É ³»±¸µµ¸¦ Ç®·Î ¸¸µé¾î ¹ö¸°´Ù.
+    // ë‚´êµ¬ë„ê°€ ê¸°ì¡´ MAX -> 0ìœ¼ë¡œ
+    //ì†Œëª¨ë˜ë˜ê²ƒì„ 0->MAXë¡œ ê³„ì‚°ë„ë˜ë¡ ë³€ê²½ ë˜ì—ˆë‹¤.
+    // ë•Œë¬¸ì— ë¬´ìƒìœ¼ë¡œ ê·¸ëƒ¥ ë‚´êµ¬ë„ë¥¼ í’€ë¡œ ë§Œë“¤ì–´ ë²„ë¦°ë‹¤.
 	wDurability = 0;
 	dwDurabilityCount = 0;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1607,17 +1607,17 @@ void SITEMCUSTOM::Assign( const SITEMCUSTOM_115 &sOld )
     dwMainColor			= sOld.dwMainColor;
     dwSubColor			= sOld.dwSubColor;
 
-    // ³»±¸µµ°¡ ±âÁ¸ MAX -> 0À¸·Î
-    //¼Ò¸ðµÇ´ø°ÍÀ» 0->MAX·Î °è»êµµµÇ·Ï º¯°æ µÇ¾ú´Ù.
-    // ¶§¹®¿¡ ¹«»óÀ¸·Î ±×³É ³»±¸µµ¸¦ Ç®·Î ¸¸µé¾î ¹ö¸°´Ù.
+    // ë‚´êµ¬ë„ê°€ ê¸°ì¡´ MAX -> 0ìœ¼ë¡œ
+    //ì†Œëª¨ë˜ë˜ê²ƒì„ 0->MAXë¡œ ê³„ì‚°ë„ë˜ë¡ ë³€ê²½ ë˜ì—ˆë‹¤.
+    // ë•Œë¬¸ì— ë¬´ìƒìœ¼ë¡œ ê·¸ëƒ¥ ë‚´êµ¬ë„ë¥¼ í’€ë¡œ ë§Œë“¤ì–´ ë²„ë¦°ë‹¤.
     
-    // ´ÙÀ½ ¹öÀü¿¡¼­´Â ´ÙÀ½°ú °°ÀÌ ´ëÀÔ ÇØ¾ßÇÑ´Ù.
+    // ë‹¤ìŒ ë²„ì „ì—ì„œëŠ” ë‹¤ìŒê³¼ ê°™ì´ ëŒ€ìž… í•´ì•¼í•œë‹¤.
     //wDurability = sOld.wDurability;
     //dwDurabilityCount = sOld.dwDurabilityCount;.
     wDurability = 0;
     dwDurabilityCount = 0;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1661,7 +1661,7 @@ void SITEMCUSTOM::Assign( const SITEMCUSTOM_116 &sOld )
     wDurability         = sOld.wDurability;
     dwDurabilityCount   = sOld.dwDurabilityCount;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1707,7 +1707,7 @@ void SITEMCUSTOM::Assign( const SITEMCUSTOM_117 &sOld )
 
 	wRanPointTradeCount = sOld.wRanPointTradeCount;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1754,7 +1754,7 @@ void SITEMCUSTOM::Assign( const SITEMCUSTOM_118 &sOld )
 	wRanPointTradeCount = sOld.wRanPointTradeCount;
 	costumeUser         = sOld.costumeUser;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1802,7 +1802,7 @@ void SITEMCUSTOM::Assign( const SITEMCUSTOM_119 &sOld )
 	costumeUser         = sOld.costumeUser;
 	sTLGrind			= sOld.sTLGrind;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1853,7 +1853,7 @@ void SITEMCUSTOM::Assign( const SITEMCUSTOM_120 &sOld )
 	guid		= sOld.guid;
 	itemState	= sOld.itemState;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1905,7 +1905,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_121& sOld )
 	guid = sOld.guid;
 	itemState = sOld.itemState;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1957,7 +1957,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_122& sOld )
 	guid = sOld.guid;
 	itemState = sOld.itemState;
 
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 	{
@@ -1965,7 +1965,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_122& sOld )
 		sAddonInfo.DefaultInitialize( pITEM );
 	}
 
-	// ÀÌÀü ¹öÀü¿¡ ÀÖÀ¸¹Ç·Î Ãß°¡·Î ¼¼ÆÃÇÑ´Ù;
+	// ì´ì „ ë²„ì „ì— ìžˆìœ¼ë¯€ë¡œ ì¶”ê°€ë¡œ ì„¸íŒ…í•œë‹¤;
 	sBasicInfo.SetBasicAttackDamage( sOld.sBasicAttackDamage );
 	sBasicInfo.SetBasicDefence( sOld.wBasicDefence );
 }
@@ -2014,7 +2014,7 @@ void SITEMCUSTOM::Assign ( const SITEMCUSTOM_123& sOld )
 	itemState = sOld.itemState;
 
 	sBasicInfo = sOld.sBasicInfo;
-	// ¾ÆÀÌÅÛ ±âº» Á¤º¸¸¦ Default ·Î ÃÊ±âÈ­ÇÑ´Ù;
+	// ì•„ì´í…œ ê¸°ë³¸ ì •ë³´ë¥¼ Default ë¡œ ì´ˆê¸°í™”í•œë‹¤;
 	const SITEM* pITEM = GLogicData::GetInstance().GetItem ( sNativeID );
 	if ( pITEM )
 		sAddonInfo.DefaultInitialize( pITEM );
@@ -2646,7 +2646,7 @@ void SITEMCUSTOM::AutoAssignForMigration( se::ByteStream& ByteStream )
 	}
 	else if ( dwVersion==SITEMCUSTOM::VERSION )
 	{
-		// ¾ÆÀÌÅÛ ¹öÀüÀÌ ¿Ã¶ó°¡µµ xxx_migration(MIGRATION) ÇÔ¼öµéÀº ¼öÁ¤ÇÒ ÇÊ¿ä ¾øÀ½
+		// ì•„ì´í…œ ë²„ì „ì´ ì˜¬ë¼ê°€ë„ xxx_migration(MIGRATION) í•¨ìˆ˜ë“¤ì€ ìˆ˜ì •í•  í•„ìš” ì—†ìŒ
 		GASSERT(dwSize==sizeof(SITEMCUSTOM));
 		ByteStream.ReadBuffer( (LPBYTE)&sItemCustom, sizeof(SITEMCUSTOM) );
 
@@ -2695,7 +2695,7 @@ EMITEMLEVEL SITEMCUSTOM::GetItemLevel () const
 }
 
 // *****************************************************
-// Desc: ÀÎÃ¾Æ® µ¥¹ÌÁö
+// Desc: ì¸ì²¸íŠ¸ ë°ë¯¸ì§€
 // *****************************************************
 WORD SITEMCUSTOM::GETGRADE_DAMAGE ( float fDurability  ) const
 {
@@ -2707,65 +2707,65 @@ WORD SITEMCUSTOM::GETGRADE_DAMAGE ( float fDurability  ) const
 
     if ( cGRADE > GRADE_HIGH )
 	{
-		WORD wDAMAGE = getdamage(fDurability).wHigh; // ¹°¸® µ¥¹ÌÁö
+		WORD wDAMAGE = getdamage(fDurability).wHigh; // ë¬¼ë¦¬ ë°ë¯¸ì§€
 		
-		WORD wMaDAMAGE = getmadamage(fDurability);   // ±â·Â µ¥¹ÌÁö
+		WORD wMaDAMAGE = getmadamage(fDurability);   // ê¸°ë ¥ ë°ë¯¸ì§€
 		WORD wDAMAGE_RATE = max (wDAMAGE,wMaDAMAGE);
 		
 		BYTE cOVER = cGRADE - GRADE_HIGH - 1;
 		BYTE cOVER_N = GRADE_HIGH - GRADE_NORMAL;
 		
-		//	"ºñÀ²"
-		//		*, GRADE_NORMAL µî±Þ ÀÌ»óÀº ºñÀ²·Î Áõ°¡.
+		//	"ë¹„ìœ¨"
+		//		*, GRADE_NORMAL ë“±ê¸‰ ì´ìƒì€ ë¹„ìœ¨ë¡œ ì¦ê°€.
 		//wDAMAGE_RATE = (WORD) ( wDAMAGE_RATE * GLCONST_CHAR::fDAMAGE_GRADE * cOVER_N * 0.01f );
 		wDAMAGE_RATE = (WORD) ( ( wDAMAGE_RATE * sInfoByItemLevel.fDamageRateByGrade * cOVER_N ) / 100 );
-		//		*, GRADE_NORMAL µî±Þ ÀÌÇÏ´Â °íÁ¤ºñÀ²·Î Áõ°¡.
+		//		*, GRADE_NORMAL ë“±ê¸‰ ì´í•˜ëŠ” ê³ ì •ë¹„ìœ¨ë¡œ ì¦ê°€.
 		//wDAMAGE_RATE += GLCONST_CHAR::wDAMAGE_GRADE * GRADE_NORMAL;
 		wDAMAGE_RATE += sInfoByItemLevel.wDamageByGrade * GRADE_NORMAL;
-		//		*, GRADE_HIGH µî±Þ ÀÌ»óÀº µî±Þº° ºñÀ²·Î Áõ°¡
+		//		*, GRADE_HIGH ë“±ê¸‰ ì´ìƒì€ ë“±ê¸‰ë³„ ë¹„ìœ¨ë¡œ ì¦ê°€
 		//wDAMAGE_RATE = (WORD)( wDAMAGE_RATE * GLCONST_CHAR::fDAMAGE_GRADE_TOP[cOVER] );
 		wDAMAGE_RATE = (WORD)( wDAMAGE_RATE * sInfoByItemLevel.fArrDamageRateByHighGrade[cOVER] );
 
-		//	"°íÁ¤"
+		//	"ê³ ì •"
 		//DWORD dwDAMAGE_VALUE = GLCONST_CHAR::wDAMAGE_GRADE * GRADE_HIGH;
 		DWORD dwDAMAGE_VALUE = sInfoByItemLevel.wDamageByGrade * GRADE_HIGH;
-		//	"°íÁ¤"
+		//	"ê³ ì •"
 		//dwDAMAGE_VALUE = (WORD)(dwDAMAGE_VALUE * GLCONST_CHAR::fDAMAGE_GRADE_TOP[cOVER]);
 		dwDAMAGE_VALUE = (WORD)(dwDAMAGE_VALUE * sInfoByItemLevel.fArrDamageRateByHighGrade[cOVER]);
 		dwDAMAGE_VALUE = dwDAMAGE_VALUE > USHRT_MAX ? USHRT_MAX : WORD(dwDAMAGE_VALUE);
 
-		//	"ºñÀ²", "°íÁ¤" Áß Å«°ÍÀ» ¼±ÅÃ.
+		//	"ë¹„ìœ¨", "ê³ ì •" ì¤‘ í°ê²ƒì„ ì„ íƒ.
 		return (WORD)max ( wDAMAGE_RATE, dwDAMAGE_VALUE );
 
 
 	}
 	else if ( cGRADE > GRADE_NORMAL )
 	{
-		//	"¿¬¸¶ °ø°Ý·Â" »êÃâ½Ã ¹°¸®µ¥¹ÌÁö¿Í ±â·ÂÄ¡ Áõ°¡À² µÎ°¡Áö Áß Å«°ÍÀ» ¼±ÅÃ.
-		WORD wDAMAGE = getdamage(fDurability).wHigh; // ¹°¸® µ¥¹ÌÁö
-		WORD wMaDAMAGE = getmadamage(fDurability);   // ±â·Â µ¥¹ÌÁö
+		//	"ì—°ë§ˆ ê³µê²©ë ¥" ì‚°ì¶œì‹œ ë¬¼ë¦¬ë°ë¯¸ì§€ì™€ ê¸°ë ¥ì¹˜ ì¦ê°€ìœ¨ ë‘ê°€ì§€ ì¤‘ í°ê²ƒì„ ì„ íƒ.
+		WORD wDAMAGE = getdamage(fDurability).wHigh; // ë¬¼ë¦¬ ë°ë¯¸ì§€
+		WORD wMaDAMAGE = getmadamage(fDurability);   // ê¸°ë ¥ ë°ë¯¸ì§€
 		WORD wDAMAGE_RATE = max (wDAMAGE,wMaDAMAGE);
 
 		BYTE cOVER = cGRADE-GRADE_NORMAL;
 
-		//	"ºñÀ²"
-		//		*, GRADE_NORMAL µî±Þ ÀÌ»óÀº ºñÀ²·Î Áõ°¡.
+		//	"ë¹„ìœ¨"
+		//		*, GRADE_NORMAL ë“±ê¸‰ ì´ìƒì€ ë¹„ìœ¨ë¡œ ì¦ê°€.
 		//wDAMAGE_RATE = (WORD) ( wDAMAGE_RATE * GLCONST_CHAR::fDAMAGE_GRADE * cOVER * 0.01f );
 		wDAMAGE_RATE = (WORD) ( wDAMAGE_RATE * sInfoByItemLevel.fDamageRateByGrade * cOVER * 0.01f );
-		//		*, GRADE_NORMAL µî±Þ ÀÌÇÏ´Â °íÁ¤ºñÀ²·Î Áõ°¡.
+		//		*, GRADE_NORMAL ë“±ê¸‰ ì´í•˜ëŠ” ê³ ì •ë¹„ìœ¨ë¡œ ì¦ê°€.
 		//wDAMAGE_RATE += GLCONST_CHAR::wDAMAGE_GRADE * GRADE_NORMAL;
 		wDAMAGE_RATE += sInfoByItemLevel.wDamageByGrade * GRADE_NORMAL;
 
-		//	"°íÁ¤"
+		//	"ê³ ì •"
 		//DWORD dwDAMAGE_VALUE = GLCONST_CHAR::wDAMAGE_GRADE * cGRADE;
 		DWORD dwDAMAGE_VALUE = sInfoByItemLevel.wDamageByGrade * cGRADE;
 		dwDAMAGE_VALUE = dwDAMAGE_VALUE > USHRT_MAX ? USHRT_MAX : WORD(dwDAMAGE_VALUE);
 
-		//	"ºñÀ²", "°íÁ¤" Áß Å«°ÍÀ» ¼±ÅÃ.
+		//	"ë¹„ìœ¨", "ê³ ì •" ì¤‘ í°ê²ƒì„ ì„ íƒ.
 		return (WORD)max ( wDAMAGE_RATE, dwDAMAGE_VALUE );
 	}
 
-	//	"°íÁ¤"
+	//	"ê³ ì •"
 	//DWORD dwDAMAGE_VALUE = GLCONST_CHAR::wDAMAGE_GRADE * cGRADE;
 	DWORD dwDAMAGE_VALUE = sInfoByItemLevel.wDamageByGrade * cGRADE;
 	dwDAMAGE_VALUE = dwDAMAGE_VALUE > USHRT_MAX ? USHRT_MAX : WORD(dwDAMAGE_VALUE);
@@ -2782,10 +2782,10 @@ WORD SITEMCUSTOM::GETGRADE_DEFENSE () const
 	if ( (WORD)cGRADE > sInfoByItemLevel.wMaxGrade /*GLCONST_CHAR::wGRADE_MAX*/ )
 		cGRADE = (BYTE)sInfoByItemLevel.wMaxGrade/*(BYTE)GLCONST_CHAR::wGRADE_MAX*/;
 
-	//	¹æ¾î·Â ºñÀ² °ª.
+	//	ë°©ì–´ë ¥ ë¹„ìœ¨ ê°’.
 	if ( cGRADE > GRADE_HIGH )
 	{
-		//	"¿¬¸¶ ¹æ¾î·Â" »êÃâ.
+		//	"ì—°ë§ˆ ë°©ì–´ë ¥" ì‚°ì¶œ.
 		WORD wDEFENSE_RATE = getdefense();
 
 		BYTE cOVER = cGRADE - GRADE_HIGH - 1;
@@ -2794,33 +2794,33 @@ WORD SITEMCUSTOM::GETGRADE_DEFENSE () const
 		//wDEFENSE_RATE = (WORD) ( wDEFENSE_RATE*GLCONST_CHAR::fDEFENSE_GRADE * 0.01f );
 		//wDEFENSE_RATE = (WORD)(wDEFENSE_RATE*cOVER_N);
 
-		//	"ºñÀ²"
-		//		*, GRADE_NORMAL µî±Þ ÀÌ»óÀº ºñÀ²·Î Áõ°¡.
+		//	"ë¹„ìœ¨"
+		//		*, GRADE_NORMAL ë“±ê¸‰ ì´ìƒì€ ë¹„ìœ¨ë¡œ ì¦ê°€.
 		//wDEFENSE_RATE = (WORD) ( wDEFENSE_RATE*GLCONST_CHAR::fDEFENSE_GRADE * cOVER_N * 0.01f );
 		wDEFENSE_RATE = (WORD) ( wDEFENSE_RATE*sInfoByItemLevel.fDefenceRateByGrade * cOVER_N * 0.01f );
-		//		*, GRADE_NORMAL µî±Þ ÀÌÇÏ´Â °íÁ¤ºñÀ²·Î Áõ°¡.
+		//		*, GRADE_NORMAL ë“±ê¸‰ ì´í•˜ëŠ” ê³ ì •ë¹„ìœ¨ë¡œ ì¦ê°€.
 		//wDEFENSE_RATE += GLCONST_CHAR::wDEFENSE_GRADE*GRADE_NORMAL;
 		wDEFENSE_RATE += sInfoByItemLevel.wDefenceByGrade*GRADE_NORMAL;
-		//		*, GRADE_HIGH µî±Þ ÀÌ»óÀº µî±Þº° ºñÀ²·Î Áõ°¡
+		//		*, GRADE_HIGH ë“±ê¸‰ ì´ìƒì€ ë“±ê¸‰ë³„ ë¹„ìœ¨ë¡œ ì¦ê°€
 		//wDEFENSE_RATE = (WORD) ( wDEFENSE_RATE * GLCONST_CHAR::fDEFENSE_GRADE_TOP[cOVER] );
 		wDEFENSE_RATE = (WORD) ( wDEFENSE_RATE * sInfoByItemLevel.fArrDefenceRateByHighGrade[cOVER] );
 
-		//	"°íÁ¤"
+		//	"ê³ ì •"
 		//WORD wDEFENSE_VALUE = GLCONST_CHAR::wDEFENSE_GRADE * GRADE_HIGH;
 		WORD wDEFENSE_VALUE = sInfoByItemLevel.wDefenceByGrade * GRADE_HIGH;
 		
-		//	"°íÁ¤"
+		//	"ê³ ì •"
 		//wDEFENSE_VALUE = (WORD)(wDEFENSE_VALUE * GLCONST_CHAR::fDEFENSE_GRADE_TOP[cOVER]);	
 		wDEFENSE_VALUE = (WORD)(wDEFENSE_VALUE * sInfoByItemLevel.fArrDefenceRateByHighGrade[cOVER]);	
 
-		//	"ºñÀ²", "°íÁ¤" Áß Å«°ÍÀ» ¼±ÅÃ.
+		//	"ë¹„ìœ¨", "ê³ ì •" ì¤‘ í°ê²ƒì„ ì„ íƒ.
 		return max ( wDEFENSE_RATE, wDEFENSE_VALUE );
 
 
 	}
 	else if ( cGRADE > GRADE_NORMAL )
 	{
-		//	"¿¬¸¶ ¹æ¾î·Â" »êÃâ.
+		//	"ì—°ë§ˆ ë°©ì–´ë ¥" ì‚°ì¶œ.
 		WORD wDEFENSE_RATE = getdefense();
 
 
@@ -2830,23 +2830,23 @@ WORD SITEMCUSTOM::GETGRADE_DEFENSE () const
 
 		//wDEFENSE_RATE = (WORD)(wDEFENSE_RATE*cOVER);
 
-		//	"ºñÀ²"
-		//		*, GRADE_NORMAL µî±Þ ÀÌ»óÀº ºñÀ²·Î Áõ°¡.
+		//	"ë¹„ìœ¨"
+		//		*, GRADE_NORMAL ë“±ê¸‰ ì´ìƒì€ ë¹„ìœ¨ë¡œ ì¦ê°€.
 		//wDEFENSE_RATE = (WORD) ( wDEFENSE_RATE*GLCONST_CHAR::fDEFENSE_GRADE * cOVER * 0.01f );
 		wDEFENSE_RATE = (WORD) ( wDEFENSE_RATE*sInfoByItemLevel.fDefenceRateByGrade * cOVER * 0.01f );
-		//		*, GRADE_NORMAL µî±Þ ÀÌÇÏ´Â °íÁ¤ºñÀ²·Î Áõ°¡.
+		//		*, GRADE_NORMAL ë“±ê¸‰ ì´í•˜ëŠ” ê³ ì •ë¹„ìœ¨ë¡œ ì¦ê°€.
 		//wDEFENSE_RATE += GLCONST_CHAR::wDEFENSE_GRADE*GRADE_NORMAL;
 		wDEFENSE_RATE += sInfoByItemLevel.wDefenceByGrade*GRADE_NORMAL;
 
-		//	"°íÁ¤"
+		//	"ê³ ì •"
 		//WORD wDEFENSE_VALUE = GLCONST_CHAR::wDEFENSE_GRADE * cGRADE;
 		WORD wDEFENSE_VALUE = sInfoByItemLevel.wDefenceByGrade * cGRADE;
 
-		//	"ºñÀ²", "°íÁ¤" Áß Å«°ÍÀ» ¼±ÅÃ.
+		//	"ë¹„ìœ¨", "ê³ ì •" ì¤‘ í°ê²ƒì„ ì„ íƒ.
 		return max ( wDEFENSE_RATE, wDEFENSE_VALUE );
 	}
 
-	//	"°íÁ¤"
+	//	"ê³ ì •"
 	//WORD wDEFENSE_VALUE = GLCONST_CHAR::wDEFENSE_GRADE * cGRADE;
 	WORD wDEFENSE_VALUE = sInfoByItemLevel.wDefenceByGrade * cGRADE;
 	return wDEFENSE_VALUE;
@@ -2938,7 +2938,7 @@ BYTE SITEMCUSTOM::GETGRADE ( EMGRINDING_TYPE emTYPE ) const
 {
 	switch ( emTYPE )
 	{
-		//	Note : EMGRINDING_NUNE À¸·Î µî±Þ ÁúÀÇ½Ã¿¡ ¾ÆÀÌÅÛ ÅëÇÕ µî±Þ Ç¥½Ã. ( ´Ü ÀúÇ× ºÎºÐ Á¦¿Ü )
+		//	Note : EMGRINDING_NUNE ìœ¼ë¡œ ë“±ê¸‰ ì§ˆì˜ì‹œì— ì•„ì´í…œ í†µí•© ë“±ê¸‰ í‘œì‹œ. ( ë‹¨ ì €í•­ ë¶€ë¶„ ì œì™¸ )
 	case EMGRINDING_NUNE:
 		{
 			BYTE cDAM = grade_damage();
@@ -2977,7 +2977,7 @@ BYTE SITEMCUSTOM::GETGRADE_EFFECT () const
 
 	if ( cGRADE==0 )	return 0;
 
-	// +9 µî±Þ ÀÌÇÏÀÏ °æ¿ì 
+	// +9 ë“±ê¸‰ ì´í•˜ì¼ ê²½ìš° 
 	if( cGRADE <= 9 )
 	{
 		return cGRADE = 1 + (cGRADE-1)/2;
@@ -3295,7 +3295,7 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 
 #define USAGE_RANDOM_OPT_SE
 #ifdef USAGE_RANDOM_OPT_SE
-//#ifdef DAUMTESTPARAM	// ÇÑ±¹ Å×¼·¿¡¼­¸¸ 2Â÷ ·£´ý ¿É¼Ç ÆÄÀÏ »ç¿ë
+//#ifdef DAUMTESTPARAM	// í•œêµ­ í…Œì„­ì—ì„œë§Œ 2ì°¨ ëžœë¤ ì˜µì…˜ íŒŒì¼ ì‚¬ìš©
 	const bool SITEMCUSTOM::GENERATE_RANDOM_OPT(const bool bGenItem, const ITEM_RANDOMOP_UTILL::FixOption& fixOption, SITEM* pItemStamp)
 	{
 		RandomOption::Entity *pRANDOM_SET(GLItemMan::GetInstance().GetItemRandomOpt(GetNativeID()));
@@ -3304,23 +3304,23 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 
 		const RandomOption::Entity& _entityRandomOption(*pRANDOM_SET);
 
-		//	·£´ý ¿É¼Ç ¹ß»ý È®À² °Ë»ç.
+		//	ëžœë¤ ì˜µì…˜ ë°œìƒ í™•ìœ¨ ê²€ì‚¬.
 		const float _fRateRandomOptionGenerate(_entityRandomOption.getRateRandomOptionGenerate());
         if (bGenItem && !sc::Random::getInstance().IsSucceed(_fRateRandomOptionGenerate))
 			return true;		
 
 		unsigned int nGEN( 0 );
-		bool bSuccess = false; // °¢ ¿É¼Ç¸¶´Ù ¼º°øÈ®·üÀÌ Á¸ÀçÇÏ±â¶§¹®¿¡ ÃÖ¾ÇÀÇ °æ¿ì ¸ðµÎ ½ÇÆÐÇØ¼­ ¿É¼ÇÀÌ ¾ÈºÙ´Â °æ¿ì°¡ ¹ß»ýÇÏ¹Ç·Î ÃÖ¼Ò 1°³´Â ºÙÀ»¼ö ÀÖµµ·Ï º¸ÀåÇÏ±â À§ÇØ¼­ »ç¿ë
+		bool bSuccess = false; // ê° ì˜µì…˜ë§ˆë‹¤ ì„±ê³µí™•ë¥ ì´ ì¡´ìž¬í•˜ê¸°ë•Œë¬¸ì— ìµœì•…ì˜ ê²½ìš° ëª¨ë‘ ì‹¤íŒ¨í•´ì„œ ì˜µì…˜ì´ ì•ˆë¶™ëŠ” ê²½ìš°ê°€ ë°œìƒí•˜ë¯€ë¡œ ìµœì†Œ 1ê°œëŠ” ë¶™ì„ìˆ˜ ìžˆë„ë¡ ë³´ìž¥í•˜ê¸° ìœ„í•´ì„œ ì‚¬ìš©
 
 		const RandomOption::GENERATE _typeGenerate(bGenItem == true ? RandomOption::GENERATE_DROP : RandomOption::GENERATE_REMODEL);
 		const unsigned int _sizeValueBunch(_entityRandomOption.getSizeValueBunch(_typeGenerate));
-		//  ·£´ý¿É¼Ç ¼³Á¤ ¹æ¹ý;
-		//  * ÀÎµ¦½º ¼ø¼­¸¦ ¼¯À½;
-		//  * Â÷·Ê´ë·Î È®·ü °Ë»çÈÄ Åë°úÇÑ´Ù¸é Àû¿ë;
-		//  * ½ÇÆÐ½Ã ½ÇÆÐ ÀÎµ¦½º ±â·ÏÈÄ ÃÖ¼Ò/ÃÖ´ë ¿É¼Ç°³¼ö¿¡ ¸Â°Ô ´Ù½Ã ÀçÁ¶Á¤;
-		//     Á¶°Ç¿¡ ¸Â°Ô ¹Ýº¹¹®°è¼Óµ¹¸®´Â°Íº¸´Ù À§ ¹æ½ÄÀÌ ´õ È¿À²ÀûÀÓ;
+		//  ëžœë¤ì˜µì…˜ ì„¤ì • ë°©ë²•;
+		//  * ì¸ë±ìŠ¤ ìˆœì„œë¥¼ ì„žìŒ;
+		//  * ì°¨ë¡€ëŒ€ë¡œ í™•ë¥  ê²€ì‚¬í›„ í†µê³¼í•œë‹¤ë©´ ì ìš©;
+		//  * ì‹¤íŒ¨ì‹œ ì‹¤íŒ¨ ì¸ë±ìŠ¤ ê¸°ë¡í›„ ìµœì†Œ/ìµœëŒ€ ì˜µì…˜ê°œìˆ˜ì— ë§žê²Œ ë‹¤ì‹œ ìž¬ì¡°ì •;
+		//     ì¡°ê±´ì— ë§žê²Œ ë°˜ë³µë¬¸ê³„ì†ëŒë¦¬ëŠ”ê²ƒë³´ë‹¤ ìœ„ ë°©ì‹ì´ ë” íš¨ìœ¨ì ìž„;
 
-		//	¼³Á¤ÇÑ ¿É¼ÇÁß ÀÓÀÇ ¼øÀ§·Î ºÎ¿© ÇÏ±â À§ÇØ¼­ ¼ø¼­¸¦ ¼¯À½.
+		//	ì„¤ì •í•œ ì˜µì…˜ì¤‘ ìž„ì˜ ìˆœìœ„ë¡œ ë¶€ì—¬ í•˜ê¸° ìœ„í•´ì„œ ìˆœì„œë¥¼ ì„žìŒ.
 		std::vector< DWORD > vecORDER, vecFailedOrder;		
 		vecORDER.reserve( _sizeValueBunch );
 		for( DWORD _index(0); _index < _sizeValueBunch; ++_index )
@@ -3328,7 +3328,7 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 
 		std::random_shuffle(vecORDER.begin(), vecORDER.end());
 
-		// °³Á¶ ½Ã À¯Àú°¡ ¿¬¸¶¸¦ ÇßÀ¸¸é ·£´ý¿ÉÀÇ ¿¬¸¶µµ ÃÊ±âÈ­ ½ÃÅ°Áö ¾ÊÀ¸¹Ç·Î, ·£´ý¿É ºÙÀ» ¼ö ÀÖ´Â °¹¼ö¸¦ º¸Á¤ÇÑ´Ù
+		// ê°œì¡° ì‹œ ìœ ì €ê°€ ì—°ë§ˆë¥¼ í–ˆìœ¼ë©´ ëžœë¤ì˜µì˜ ì—°ë§ˆë„ ì´ˆê¸°í™” ì‹œí‚¤ì§€ ì•Šìœ¼ë¯€ë¡œ, ëžœë¤ì˜µ ë¶™ì„ ìˆ˜ ìžˆëŠ” ê°¯ìˆ˜ë¥¼ ë³´ì •í•œë‹¤
 		const WORD wFixMaximum(pItemStamp == NULL ? 0 : pItemStamp->sSuitOp.wReModelNum);
 		if ( bGenItem == false )
 			nGEN = (unsigned int)RESETOptVALUE(fixOption, wFixMaximum);
@@ -3337,15 +3337,15 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 		RandomOption::RANDOM_OPTION defaultOptOption = RandomOption::RANDOM_OPTION_NULL;
 		RandomOption::ValueBunch defuultOptValueBunch ; 
 
-		//	·£´ý¿É¼Ç ¹ß»ý.
+		//	ëžœë¤ì˜µì…˜ ë°œìƒ.
 		const unsigned int _sizeRandomOptionGenerate(_entityRandomOption.getSizeRandomOptionGenerate(_typeGenerate));
 		for( unsigned int _index(0); (_index < _sizeValueBunch) && (nGEN < _sizeRandomOptionGenerate); ++_index )
 		{
-			//	ÀÓÀÇ ¼øÀ§ ·£´ý ¼³Á¤.
+			//	ìž„ì˜ ìˆœìœ„ ëžœë¤ ì„¤ì •.
 			float fNowRate = sc::Random::getInstance().GetFloatPercent();
 			const DWORD dwORDER = vecORDER[_index];
 
-			// »õ·Î »ý¼ºµÇ´Â ¾ÆÀÌÅÛ°ú °³Á¶ÇÏ´Â ¾ÆÀÌÅÛÀÇ ·£´ý ¿É¼Ç ¼³Á¤À» ±¸ºÐÇÑ´Ù
+			// ìƒˆë¡œ ìƒì„±ë˜ëŠ” ì•„ì´í…œê³¼ ê°œì¡°í•˜ëŠ” ì•„ì´í…œì˜ ëžœë¤ ì˜µì…˜ ì„¤ì •ì„ êµ¬ë¶„í•œë‹¤
 			const RandomOption::ValueBunchVector& _vectorValueBunch(*_entityRandomOption.getVectorValueBunch(_typeGenerate));
 
 			const RandomOption::ValueBunch& _valueBunch(_vectorValueBunch[dwORDER]);
@@ -3354,8 +3354,8 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 			if ( _typeRandomOption == RandomOption::RANDOM_OPTION_NULL )
 				continue;
 
-			// °³Á¶ ½Ã ·£´ý ¿É¼Ç Å¸ÀÔÀÌ °ø°Ý·Â ¿¬¸¶ÀÌ°í, À¯Àú°¡ °ø°Ý·Â ¿¬¸¶¸¦ ÀÌ¹Ì ÇßÀ¸¸é ¿É¼Ç ¹ß»ýÀ» Ãë¼ÒÇÑ´Ù.
-			// °³Á¶ ½Ã ·£´ý ¿É¼Ç Å¸ÀÔÀÌ ¹æ¾î·Â ¿¬¸¶ÀÌ°í, À¯Àú°¡ ¹æ¾î·Â ¿¬¸¶¸¦ ÀÌ¹Ì ÇßÀ¸¸é ¿É¼Ç ¹ß»ýÀ» Ãë¼ÒÇÑ´Ù.
+			// ê°œì¡° ì‹œ ëžœë¤ ì˜µì…˜ íƒ€ìž…ì´ ê³µê²©ë ¥ ì—°ë§ˆì´ê³ , ìœ ì €ê°€ ê³µê²©ë ¥ ì—°ë§ˆë¥¼ ì´ë¯¸ í–ˆìœ¼ë©´ ì˜µì…˜ ë°œìƒì„ ì·¨ì†Œí•œë‹¤.
+			// ê°œì¡° ì‹œ ëžœë¤ ì˜µì…˜ íƒ€ìž…ì´ ë°©ì–´ë ¥ ì—°ë§ˆì´ê³ , ìœ ì €ê°€ ë°©ì–´ë ¥ ì—°ë§ˆë¥¼ ì´ë¯¸ í–ˆìœ¼ë©´ ì˜µì…˜ ë°œìƒì„ ì·¨ì†Œí•œë‹¤.
 			if ( bGenItem == false )
 			{
 				switch ( _typeRandomOption )
@@ -3374,11 +3374,11 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 			if ( fixOption == (BYTE)_typeRandomOption )
 				continue;
 
-			// ¸ðµÎ ½ÇÆÐÇÒ °æ¿ì¸¦ À§ÇØ¼­ ¸¶Áö¸·À¸·Î ¿É¼Ç ºÎ¿© ½Ãµµ¸¦ Çß´ø °ªÀ» ÀúÀå
+			// ëª¨ë‘ ì‹¤íŒ¨í•  ê²½ìš°ë¥¼ ìœ„í•´ì„œ ë§ˆì§€ë§‰ìœ¼ë¡œ ì˜µì…˜ ë¶€ì—¬ ì‹œë„ë¥¼ í–ˆë˜ ê°’ì„ ì €ìž¥
 			defaultOptOption = _typeRandomOption;
 			defuultOptValueBunch = _valueBunch;
 
-			//	¹ß»ýÈ®À²¿¡ ÀûÇÕÇÒ¶§ ¹ß»ý.
+			//	ë°œìƒí™•ìœ¨ì— ì í•©í• ë•Œ ë°œìƒ.
 			if ( fNowRate < _valueBunch.getRateChoose() )
 			{
 
@@ -3386,14 +3386,14 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 				const float _fValue(_value.getValue(RandomOption::bValueInteger[_valueBunch.getTypeRandomOption()]));
 				
 
-				// È®·ü¿¡ ¸Â°Ô ¼³Á¤µÈ ±¸°£À» ÇÏ³ª ¾ò¾î¿Â´Ù
+				// í™•ë¥ ì— ë§žê²Œ ì„¤ì •ëœ êµ¬ê°„ì„ í•˜ë‚˜ ì–»ì–´ì˜¨ë‹¤
 				if ( SETOptVALUEEmpty(_typeRandomOption, _fValue) == true )
 				{
 					++nGEN;
 					bSuccess = true;
 				}
 			}
-			else // SETOptVALUEEmpty¿¡ ½ÇÆÐÇÏ¸é °ª¼¼ÆÃ ÀÚÃ¼°¡ ºÒ°¡´ÉÇÔ;
+			else // SETOptVALUEEmptyì— ì‹¤íŒ¨í•˜ë©´ ê°’ì„¸íŒ… ìžì²´ê°€ ë¶ˆê°€ëŠ¥í•¨;
 			{
 				vecFailedOrder.push_back(dwORDER);
 			}
@@ -3401,12 +3401,12 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 
 		std::random_shuffle(vecFailedOrder.begin(), vecFailedOrder.end());
 		//gbgim;
-		// µå¶ø  ¾ÆÀÌÅÛÀÌ ¾Æ´Ò°æ¿ì, ÃÖ¼Ò ·£´ý¿É¼Ç Ã¼Å©ÈÄ ÁöÁ¤ÇØÁØ´Ù;
+		// ë“œëž  ì•„ì´í…œì´ ì•„ë‹ê²½ìš°, ìµœì†Œ ëžœë¤ì˜µì…˜ ì²´í¬í›„ ì§€ì •í•´ì¤€ë‹¤;
 		if ( bGenItem == false )
 		{
 			for ( int i = 0; (nGEN < _entityRandomOption.GetMinGain()) && (i < (int)vecFailedOrder.size()); ++i )
 			{
-				// »õ·Î »ý¼ºµÇ´Â ¾ÆÀÌÅÛ°ú °³Á¶ÇÏ´Â ¾ÆÀÌÅÛÀÇ ·£´ý ¿É¼Ç ¼³Á¤À» ±¸ºÐÇÑ´Ù;
+				// ìƒˆë¡œ ìƒì„±ë˜ëŠ” ì•„ì´í…œê³¼ ê°œì¡°í•˜ëŠ” ì•„ì´í…œì˜ ëžœë¤ ì˜µì…˜ ì„¤ì •ì„ êµ¬ë¶„í•œë‹¤;
 				const DWORD dwORDER = vecFailedOrder[i];
 				const RandomOption::ValueBunchVector& _vectorValueBunch(*_entityRandomOption.getVectorValueBunch(_typeGenerate));
 
@@ -3418,7 +3418,7 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 
 				const RandomOption::Value& _value(_valueBunch.getValue());				
 				const float _fValue(_value.getValue(RandomOption::bValueInteger[_valueBunch.getTypeRandomOption()]));
-				// È®·ü¿¡ ¸Â°Ô ¼³Á¤µÈ ±¸°£À» ÇÏ³ª ¾ò¾î¿Â´Ù;
+				// í™•ë¥ ì— ë§žê²Œ ì„¤ì •ëœ êµ¬ê°„ì„ í•˜ë‚˜ ì–»ì–´ì˜¨ë‹¤;
 				if ( SETOptVALUEEmpty(_typeRandomOption, _fValue) == true )
 				{
 					++nGEN;
@@ -3428,13 +3428,13 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 		}
 		//
 
-		// SETOptVALUEEmpty() ¿¡¼­ Áßº¹ Ã³¸®¸¦ ÇÏ°í ÀÖ´Ù;
-		// ·£´ý ¿É¼Ç Áßº¹ ¹®Á¦°¡ ÀçÇö µÇÁö ¾Ê´Â´Ù¸é ¾Æ·¡ ÄÚµå¸¦ Áö¿ì°í Àû¿ë ÇØºÁ¾ß ÇÑ´Ù;
+		// SETOptVALUEEmpty() ì—ì„œ ì¤‘ë³µ ì²˜ë¦¬ë¥¼ í•˜ê³  ìžˆë‹¤;
+		// ëžœë¤ ì˜µì…˜ ì¤‘ë³µ ë¬¸ì œê°€ ìž¬í˜„ ë˜ì§€ ì•ŠëŠ”ë‹¤ë©´ ì•„ëž˜ ì½”ë“œë¥¼ ì§€ìš°ê³  ì ìš© í•´ë´ì•¼ í•œë‹¤;
 		unsigned int _nIndex(-1);
 		do
 		{
 			_nIndex = -1;
-			// Áßº¹ Å¸ÀÔÀÌ ÀÖ´ÂÁö °Ë»çÇØ¼­ »èÁ¦ Ã³¸® ÇØÁØ´Ù;
+			// ì¤‘ë³µ íƒ€ìž…ì´ ìžˆëŠ”ì§€ ê²€ì‚¬í•´ì„œ ì‚­ì œ ì²˜ë¦¬ í•´ì¤€ë‹¤;
 			for ( DWORD _i(_sizeRandomOptionGenerate); _i--; )
 			{
 				if ( randomOption.option[_i].cOptType == 0 )
@@ -3458,7 +3458,7 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 
 	const bool SITEMCUSTOM::ConfirmValidRandomOpt ()
 	{
-		// ¾ÆÀÌÅÛÀÇ ·£´ý ¿É¼Ç °¡´É Á¤º¸¸¦ ¾ò¾î¿Â´Ù;
+		// ì•„ì´í…œì˜ ëžœë¤ ì˜µì…˜ ê°€ëŠ¥ ì •ë³´ë¥¼ ì–»ì–´ì˜¨ë‹¤;
 		RandomOption::Entity* pRANDOM_SET =
 			GLItemMan::GetInstance().GetItemRandomOpt( GetNativeID() );
 		if ( NULL == pRANDOM_SET )
@@ -3466,24 +3466,24 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 
 		const RandomOption::Entity& sEntityRandomOption = *pRANDOM_SET;
 
-		// ÇöÀç ¾ÆÀÌÅÛÀÇ ·£´ý¿É¼ÇÀÇ À¯È¿¼ºÀ» Ã¼Å©ÇÑ´Ù;
+		// í˜„ìž¬ ì•„ì´í…œì˜ ëžœë¤ì˜µì…˜ì˜ ìœ íš¨ì„±ì„ ì²´í¬í•œë‹¤;
 		for ( int i=0; i<RandomOpt::NSIZE; ++i )
 		{
-			// ·£´ý ¿É¼Ç Å¸ÀÔÀ» ¾ò¾î¿Â´Ù;
+			// ëžœë¤ ì˜µì…˜ íƒ€ìž…ì„ ì–»ì–´ì˜¨ë‹¤;
 			const RandomOption::RANDOM_OPTION randomOptType =
 				static_cast< const RandomOption::RANDOM_OPTION >(
 				randomOption.getType( i ) );
 
-			// Å¸ÀÔÀÇ Á¤º¸¸¦ ¾ò¾î¿Â´Ù;
+			// íƒ€ìž…ì˜ ì •ë³´ë¥¼ ì–»ì–´ì˜¨ë‹¤;
 			RandomOption::Information sInformation;
 			if ( sEntityRandomOption.getInformation(
 				RandomOption::GENERATE_DROP,
 				RandomOption::RANDOM_OPTION( randomOptType ),
 				sInformation ) )
 			{
-				// °ªÀ» ¾ò¾î¿Í¼­ ÃÖ´ë°ª À¯È¿¼ºÀ» Ã¼Å©ÇÑ´Ù;
-				// ÃÖ¼Ò°ªÀº °³Á¶ ·£´ý¿É¼ÇÀÇ °æ¿ì ´õ ÀÛÀ» ¼öµµ ÀÖ±â ¶§¹®¿¡;
-				// Ã¼Å©ÇÏÁö ¾Ê´Â´Ù;
+				// ê°’ì„ ì–»ì–´ì™€ì„œ ìµœëŒ€ê°’ ìœ íš¨ì„±ì„ ì²´í¬í•œë‹¤;
+				// ìµœì†Œê°’ì€ ê°œì¡° ëžœë¤ì˜µì…˜ì˜ ê²½ìš° ë” ìž‘ì„ ìˆ˜ë„ ìžˆê¸° ë•Œë¬¸ì—;
+				// ì²´í¬í•˜ì§€ ì•ŠëŠ”ë‹¤;
 				const int nValue = static_cast< const int >(
 					randomOption.getValue( i ) );
 				if ( nValue > sInformation.valueIntegerHigh )
@@ -3499,7 +3499,7 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 			}
 		}
 
-		// ¸ðµÎ À¯È¿ÇÑ °æ¿ì À¯È¿ÇÑ ¾ÆÀÌÅÛÀÌ´Ù;
+		// ëª¨ë‘ ìœ íš¨í•œ ê²½ìš° ìœ íš¨í•œ ì•„ì´í…œì´ë‹¤;
 		return true;
 	}
 
@@ -3533,13 +3533,13 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 
 		const SRANDOM_GEN &sRANDOM = *pRANDOM_SET;
 
-		//	·£´ý ¿É¼Ç ¹ß»ý È®À² °Ë»ç.
+		//	ëžœë¤ ì˜µì…˜ ë°œìƒ í™•ìœ¨ ê²€ì‚¬.
 		if( !RANDOM_GEN( sRANDOM.fRATE ) )
 			return true;
 
 		int nGEN( 0 );
 
-		//	¼³Á¤ÇÑ ¿É¼ÇÁß ÀÓÀÇ ¼øÀ§·Î ºÎ¿© ÇÏ±â À§ÇØ¼­ ¼ø¼­¸¦ ¼¯À½.
+		//	ì„¤ì •í•œ ì˜µì…˜ì¤‘ ìž„ì˜ ìˆœìœ„ë¡œ ë¶€ì—¬ í•˜ê¸° ìœ„í•´ì„œ ìˆœì„œë¥¼ ì„žìŒ.
 		std::vector< DWORD > vecORDER;
 		vecORDER.reserve( SRANDOM_GEN::MAX_SET );
 		for( DWORD i=0; i<sRANDOM.dwSET_NUM; ++i )
@@ -3547,18 +3547,18 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 
 		std::random_shuffle( vecORDER.begin(), vecORDER.end() );
 
-		//	·£´ý¿É¼Ç ¹ß»ý.
+		//	ëžœë¤ì˜µì…˜ ë°œìƒ.
 		for( i=0; i<sRANDOM.dwSET_NUM && nGEN<SRANDOM_GEN::MAX_OPT; ++i )
 		{
 			float fNowRate = sc::Random::getInstance().GetFloatPercent();
 			DWORD dwORDER = vecORDER[i];
 
-			//	ÀÓÀÇ ¼øÀ§ ·£´ý ¼³Á¤.
+			//	ìž„ì˜ ìˆœìœ„ ëžœë¤ ì„¤ì •.
 			const SRANDOM_OPT_SET &sSET = sRANDOM.sSET[dwORDER];
 			if( sSET.wTYPE == RandomOption::RANDOM_OPTION_NULL )
 				continue;
 
-			//	¹ß»ýÈ®À²¿¡ ÀûÇÕÇÒ¶§ ¹ß»ý.
+			//	ë°œìƒí™•ìœ¨ì— ì í•©í• ë•Œ ë°œìƒ.
 			if( fNowRate<sSET.fRATE )
 			{
 				float fPOS = sc::Random::getInstance().GetFloatPercent();
@@ -3576,28 +3576,28 @@ BOOL SITEMCUSTOM::IsSetRandOpt() const
 	}
 #endif
 
-// ¾ÆÀÌÅÛ ±âº» ´É·ÂÄ¡ ·£´ý ºÎ¿©;
+// ì•„ì´í…œ ê¸°ë³¸ ëŠ¥ë ¥ì¹˜ ëžœë¤ ë¶€ì—¬;
 const bool SITEMCUSTOM::GenerateBasicStat ( const bool _bDropItem, const WORD _wFixedIndex )
 {
-	// ¾ÆÀÌÅÛ µ¥ÀÌÅÍ¸¦ ¹Þ¾Æ¿Â´Ù;
+	// ì•„ì´í…œ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¨ë‹¤;
 	const SITEM* pItem = GLogicData::GetInstance().GetItem( GetNativeID() );
 	if ( NULL == pItem )
 		return false;
 
-	// ¾ÆÀÌÅÛÀÇ µî±ÞÀ» ±¸ÇÑ´Ù;
+	// ì•„ì´í…œì˜ ë“±ê¸‰ì„ êµ¬í•œë‹¤;
 	EMITEMLEVEL emItemLevel = pItem->GetItemLevel();
 
-	// ¾ÆÀÌÅÛÀÇ ±âº» °ø°Ý·Â, ¹æ¾î·ÂÀÇ ·£´ý´É·ÂÄ¡ Index ¸¦ ±¸ÇÑ´Ù;
+	// ì•„ì´í…œì˜ ê¸°ë³¸ ê³µê²©ë ¥, ë°©ì–´ë ¥ì˜ ëžœë¤ëŠ¥ë ¥ì¹˜ Index ë¥¼ êµ¬í•œë‹¤;
 	int nBasicAttackDamageType = pItem->GetBasicAttackDamageType();
 	int nBasicAttackDamageIndex = pItem->GetBasicAttackDamageIndex();
 	int nBasicDefenceType = pItem->GetBasicDefenceType();
 	int nBasicDefenceIndex = pItem->GetBasicDefenceIndex();
 
-	// µî±Þ º° ±âº» °ø°Ý·Â, ¹æ¾î·Â ·£´ý ¼¼Æ® ¸Å´ÏÀúÀÇ »çÀÌÁî¸¦ ±¸ÇÑ´Ù;
+	// ë“±ê¸‰ ë³„ ê¸°ë³¸ ê³µê²©ë ¥, ë°©ì–´ë ¥ ëžœë¤ ì„¸íŠ¸ ë§¤ë‹ˆì €ì˜ ì‚¬ì´ì¦ˆë¥¼ êµ¬í•œë‹¤;
 	int nBasicAttackDamageIndex_MaxSize = GLItemBasicStatMan::Instance()->GetSizeAttackItemSetMan( emItemLevel, nBasicAttackDamageType );
 	int nBasicDefenceIndex_MaxSize = GLItemBasicStatMan::Instance()->GetSizeDefenceItemSetMan( emItemLevel, nBasicDefenceType );
 
-	// µå¶øµÇ´Â ¾ÆÀÌÅÛÀÏ °æ¿ì Ã³¸®ÇÑ´Ù;
+	// ë“œëžë˜ëŠ” ì•„ì´í…œì¼ ê²½ìš° ì²˜ë¦¬í•œë‹¤;
 	if ( _bDropItem )
 	{
 		if ( 0 <= nBasicAttackDamageIndex && nBasicAttackDamageIndex < nBasicAttackDamageIndex_MaxSize )
@@ -3606,8 +3606,8 @@ const bool SITEMCUSTOM::GenerateBasicStat ( const bool _bDropItem, const WORD _w
 		}
 		else
 		{
-			// ·£´ý´É·ÂÄ¡ Index°¡ Á¤»óÀûÀÎ °ªÀÌ ¾Æ´Ò °æ¿ì ( ÀÏ¹ÝÀûÀ¸·Î -1 ¾Æ´Ï¶ó¸é ¼¼ÆÃ ½Ç¼ö );
-			// °íÀ¯ ´É·ÂÄ¡¸¦ ¼¼ÆÃÇÑ´Ù;
+			// ëžœë¤ëŠ¥ë ¥ì¹˜ Indexê°€ ì •ìƒì ì¸ ê°’ì´ ì•„ë‹ ê²½ìš° ( ì¼ë°˜ì ìœ¼ë¡œ -1 ì•„ë‹ˆë¼ë©´ ì„¸íŒ… ì‹¤ìˆ˜ );
+			// ê³ ìœ  ëŠ¥ë ¥ì¹˜ë¥¼ ì„¸íŒ…í•œë‹¤;
 			sBasicInfo.DefaultInitialize_BasicAttackDamage( pItem );
 		}
 
@@ -3617,12 +3617,12 @@ const bool SITEMCUSTOM::GenerateBasicStat ( const bool _bDropItem, const WORD _w
 		}
 		else
 		{
-			// ·£´ý´É·ÂÄ¡ Index°¡ Á¤»óÀûÀÎ °ªÀÌ ¾Æ´Ò °æ¿ì ( ÀÏ¹ÝÀûÀ¸·Î -1 ¾Æ´Ï¶ó¸é ¼¼ÆÃ ½Ç¼ö );
-			// °íÀ¯ ´É·ÂÄ¡¸¦ ¼¼ÆÃÇÑ´Ù;
+			// ëžœë¤ëŠ¥ë ¥ì¹˜ Indexê°€ ì •ìƒì ì¸ ê°’ì´ ì•„ë‹ ê²½ìš° ( ì¼ë°˜ì ìœ¼ë¡œ -1 ì•„ë‹ˆë¼ë©´ ì„¸íŒ… ì‹¤ìˆ˜ );
+			// ê³ ìœ  ëŠ¥ë ¥ì¹˜ë¥¼ ì„¸íŒ…í•œë‹¤;
 			sBasicInfo.DefaultInitialize_BasicDefence( pItem );
 		}
 	}
-	// ¸¸µé¾îÁö´Â ¾ÆÀÌÅÛÀÇ °æ¿ì Ã³¸®ÇÑ´Ù;
+	// ë§Œë“¤ì–´ì§€ëŠ” ì•„ì´í…œì˜ ê²½ìš° ì²˜ë¦¬í•œë‹¤;
 	else
 	{
 		if ( !( _wFixedIndex & EMREBUILD_FIXED_BASICSTATS_ATTACKDAMAGE ) )
@@ -3633,8 +3633,8 @@ const bool SITEMCUSTOM::GenerateBasicStat ( const bool _bDropItem, const WORD _w
 			}
 			else
 			{
-				// ·£´ý´É·ÂÄ¡ Index°¡ Á¤»óÀûÀÎ °ªÀÌ ¾Æ´Ò °æ¿ì ( ÀÏ¹ÝÀûÀ¸·Î -1 ¾Æ´Ï¶ó¸é ¼¼ÆÃ ½Ç¼ö );
-				// °íÀ¯ ´É·ÂÄ¡¸¦ ¼¼ÆÃÇÑ´Ù;
+				// ëžœë¤ëŠ¥ë ¥ì¹˜ Indexê°€ ì •ìƒì ì¸ ê°’ì´ ì•„ë‹ ê²½ìš° ( ì¼ë°˜ì ìœ¼ë¡œ -1 ì•„ë‹ˆë¼ë©´ ì„¸íŒ… ì‹¤ìˆ˜ );
+				// ê³ ìœ  ëŠ¥ë ¥ì¹˜ë¥¼ ì„¸íŒ…í•œë‹¤;
 				sBasicInfo.DefaultInitialize_BasicAttackDamage( pItem );
 			}
 		}
@@ -3647,8 +3647,8 @@ const bool SITEMCUSTOM::GenerateBasicStat ( const bool _bDropItem, const WORD _w
 			}
 			else
 			{
-				// ·£´ý´É·ÂÄ¡ Index°¡ Á¤»óÀûÀÎ °ªÀÌ ¾Æ´Ò °æ¿ì ( ÀÏ¹ÝÀûÀ¸·Î -1 ¾Æ´Ï¶ó¸é ¼¼ÆÃ ½Ç¼ö );
-				// °íÀ¯ ´É·ÂÄ¡¸¦ ¼¼ÆÃÇÑ´Ù;
+				// ëžœë¤ëŠ¥ë ¥ì¹˜ Indexê°€ ì •ìƒì ì¸ ê°’ì´ ì•„ë‹ ê²½ìš° ( ì¼ë°˜ì ìœ¼ë¡œ -1 ì•„ë‹ˆë¼ë©´ ì„¸íŒ… ì‹¤ìˆ˜ );
+				// ê³ ìœ  ëŠ¥ë ¥ì¹˜ë¥¼ ì„¸íŒ…í•œë‹¤;
 				sBasicInfo.DefaultInitialize_BasicDefence( pItem );
 			}
 		}
@@ -3657,15 +3657,15 @@ const bool SITEMCUSTOM::GenerateBasicStat ( const bool _bDropItem, const WORD _w
 	return true;
 }
 
-// ¸µÅ© ½ºÅ³ ·£´ý ºÎ¿©;
+// ë§í¬ ìŠ¤í‚¬ ëžœë¤ ë¶€ì—¬;
 const bool SITEMCUSTOM::GenerateLinkSkill ( void )
 {
-	// ¾ÆÀÌÅÛ µ¥ÀÌÅÍ¸¦ ¹Þ¾Æ¿Â´Ù;
+	// ì•„ì´í…œ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¨ë‹¤;
 	const SITEM* pItem = GLogicData::GetInstance().GetItem( GetNativeID() );
 	if ( NULL == pItem )
 		return false;
 
-	// ¾ÆÀÌÅÛÀÇ ¸µÅ© ½ºÅ³ ¼¼Æ® Index ¸¦ ±¸ÇÑ´Ù;
+	// ì•„ì´í…œì˜ ë§í¬ ìŠ¤í‚¬ ì„¸íŠ¸ Index ë¥¼ êµ¬í•œë‹¤;
 	int nLinkSkillIndex = pItem->GetLinkSkillIndex();
 
 	int nLinkSkillIndex_MaxSize = GLItemLinkSkillMan::Instance()->GetSizeLinkSkillSet();
@@ -3676,8 +3676,8 @@ const bool SITEMCUSTOM::GenerateLinkSkill ( void )
 	}
 	else
 	{
-		// ¸µÅ© ½ºÅ³ ¼¼Æ® Index °¡ Á¤»óÀûÀÎ °ªÀÌ ¾Æ´Ò °æ¿ì ( ÀÏ¹ÝÀûÀ¸·Î -1 ¾Æ´Ï¶ó¸é ¼¼ÆÃ ½Ç¼ö );
-		// °íÀ¯ ¸µÅ© ½ºÅ³À» ¼¼ÆÃÇÑ´Ù;
+		// ë§í¬ ìŠ¤í‚¬ ì„¸íŠ¸ Index ê°€ ì •ìƒì ì¸ ê°’ì´ ì•„ë‹ ê²½ìš° ( ì¼ë°˜ì ìœ¼ë¡œ -1 ì•„ë‹ˆë¼ë©´ ì„¸íŒ… ì‹¤ìˆ˜ );
+		// ê³ ìœ  ë§í¬ ìŠ¤í‚¬ì„ ì„¸íŒ…í•œë‹¤;
 		sBasicInfo.DefaultInitialize_LinkSkill( pItem );
 	}
 
@@ -3686,12 +3686,12 @@ const bool SITEMCUSTOM::GenerateLinkSkill ( void )
 
 const bool SITEMCUSTOM::GenerateAddOption ( const bool _bDropItem )
 {
-	// ¾ÆÀÌÅÛ µ¥ÀÌÅÍ¸¦ ¹Þ¾Æ¿Â´Ù;
+	// ì•„ì´í…œ ë°ì´í„°ë¥¼ ë°›ì•„ì˜¨ë‹¤;
 	const SITEM* pItem = GLogicData::GetInstance().GetItem( GetNativeID() );
 	if ( NULL == pItem )
 		return false;
 
-	// ÃÊ±âÈ­ÇÑ´Ù;
+	// ì´ˆê¸°í™”í•œë‹¤;
 	const UINT nMax( min( SITEMCUSTOM_ADDON::ADDON_SIZE, ITEM::SSUIT::ADDON_SIZE ) );
 	for ( UINT i=0; i<nMax; ++i )
 	{
@@ -3701,7 +3701,7 @@ const bool SITEMCUSTOM::GenerateAddOption ( const bool _bDropItem )
 			sAddonInfo.m_sADDON[i].emTYPE = EMADD_NONE;
 	}
 
-	// °¡»ê¿É¼ÇÀ» ¸¸µç´Ù;
+	// ê°€ì‚°ì˜µì…˜ì„ ë§Œë“ ë‹¤;
 	bool bReturn = false;
 	if ( true == _bDropItem )
 	{
@@ -3720,7 +3720,7 @@ const bool SITEMCUSTOM::GenerateAddOption ( const bool _bDropItem )
 }
 
 // *****************************************************
-// Desc: ¾ÆÀÌÅÛ °ø°Ý µ¥¹ÌÁö ¹ÝÈ¯
+// Desc: ì•„ì´í…œ ê³µê²© ë°ë¯¸ì§€ ë°˜í™˜
 // *****************************************************
 GLPADATA SITEMCUSTOM::getdamage (float fDurability, EMCHARINDEX charIdx, int nLevel) const
 {
@@ -3747,7 +3747,7 @@ GLPADATA SITEMCUSTOM::getdamage (float fDurability, EMCHARINDEX charIdx, int nLe
 			sDAMAGE = GetBasicAttackDamage();
 	}
 
-	// ·»´ø ¼öÄ¡ ÇÕ»ê
+	// ë Œë˜ ìˆ˜ì¹˜ í•©ì‚°
 	
 	const float fRATE(GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_DAMAGE));
 	const float fVALUE(GETOptVALUE(RandomOption::RANDOM_OPTION_VALUE_DAMAGE));
@@ -3758,9 +3758,9 @@ GLPADATA SITEMCUSTOM::getdamage (float fDurability, EMCHARINDEX charIdx, int nLe
 		sDAMAGE.wHigh *= fDurability;
 	}
 
-	// ¿¬¸¶´Â ·£´ý ¿É¼Ç°ª¿¡ ¿µÇâÀ» ¹ÌÄ¡¸é ¾ÈµÊ. ( ±âÈ¹ÀÇµµ.. )
-	// ±×·¡¼­ ¿¬¸¶¸¦ ³Ö°í ¹Þ´Â °ª°ú ¾Æ´Ñ °ª µÑ´Ù ÇÊ¿äÇÔ.
-	// ¿¬¸¶°ü·ÃÇØ¼­ ÄÚµå°¡ Àß¸øµÈ°Ô ¸¹¾Æ ÀÌ·¸°Ô º¯¼ö¸¦ Ãß°¡ÇÏ´Â ¹æÇâÀ¸·Î ¼öÁ¤ÇÔ.
+	// ì—°ë§ˆëŠ” ëžœë¤ ì˜µì…˜ê°’ì— ì˜í–¥ì„ ë¯¸ì¹˜ë©´ ì•ˆë¨. ( ê¸°íšì˜ë„.. )
+	// ê·¸ëž˜ì„œ ì—°ë§ˆë¥¼ ë„£ê³  ë°›ëŠ” ê°’ê³¼ ì•„ë‹Œ ê°’ ë‘˜ë‹¤ í•„ìš”í•¨.
+	// ì—°ë§ˆê´€ë ¨í•´ì„œ ì½”ë“œê°€ ìž˜ëª»ëœê²Œ ë§Žì•„ ì´ë ‡ê²Œ ë³€ìˆ˜ë¥¼ ì¶”ê°€í•˜ëŠ” ë°©í–¥ìœ¼ë¡œ ìˆ˜ì •í•¨.
 
 	if ( fRATE!=0.0f && (charIdx != GLCI_NUM_ACTOR && nLevel != -1) )
 	{
@@ -3777,7 +3777,7 @@ GLPADATA SITEMCUSTOM::getdamage (float fDurability, EMCHARINDEX charIdx, int nLe
 }
 
 // *****************************************************
-// Desc: ±â·Â(¸¶·Â) µ¥¹ÌÁö ¹ÝÈ¯
+// Desc: ê¸°ë ¥(ë§ˆë ¥) ë°ë¯¸ì§€ ë°˜í™˜
 // *****************************************************
 WORD SITEMCUSTOM::getmadamage ( float fDurability ) const
 {
@@ -3796,7 +3796,7 @@ WORD SITEMCUSTOM::getmadamage ( float fDurability ) const
 		}
 	}
 
-	// ±â·Â µ¥¹ÌÁö¿¡µµ ·£´ý ¼öÄ¡¸¦ °¡»êÇÑ´Ù
+	// ê¸°ë ¥ ë°ë¯¸ì§€ì—ë„ ëžœë¤ ìˆ˜ì¹˜ë¥¼ ê°€ì‚°í•œë‹¤
 	float fRATE  = GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_DAMAGE);
 	float fVALUE = GETOptVALUE(RandomOption::RANDOM_OPTION_VALUE_DAMAGE);
 
@@ -3827,7 +3827,7 @@ short SITEMCUSTOM::getdefense (EMCHARINDEX charIdx, int nLevel) const
 
 	const SITEM* pDisguise = GLogicData::GetInstance().GetItem( nidDISGUISE );
 
-	// ÄÚ½ºÆ¬ ´É·ÂÄ¡ Àû¿ë À¯/¹«
+	// ì½”ìŠ¤íŠ¬ ëŠ¥ë ¥ì¹˜ ì ìš© ìœ /ë¬´
 	bool bCsApply = IsCSApplied();
 
 	if( bCsApply )
@@ -3875,43 +3875,43 @@ short SITEMCUSTOM::getdefense (EMCHARINDEX charIdx, int nLevel) const
 		// nDEFENSE = short(nDEFENSE*(100.0f+fRATE)*0.01f) + short(fVALUE);
 		nDEFENSE = nDEFENSE + fVALUE + (GLCONST_CHAR::cCONSTCLASS[charIdx].fLVLUP_DP * nLevel * (fRATE*0.01f));
 		
-		//·£´ý ¿É¼Ç
-		//¹æ¾îµµ fRATE°¡ 0 º¸´Ù Å©Áö¸¸ ¹æ¾î Áõ°¡·®ÀÌ 1 ÀÌÇÏÀÏ °æ¿ì ÃÖ¼Ò°ªÀº 1·Î ÁöÁ¤
+		//ëžœë¤ ì˜µì…˜
+		//ë°©ì–´ë„ fRATEê°€ 0 ë³´ë‹¤ í¬ì§€ë§Œ ë°©ì–´ ì¦ê°€ëŸ‰ì´ 1 ì´í•˜ì¼ ê²½ìš° ìµœì†Œê°’ì€ 1ë¡œ ì§€ì •
 		if( (nprevDEFENSE == nDEFENSE) &&  (fRATE != 0.0f) ) nDEFENSE += 1;
 	}
 	
 	return nDEFENSE;
 }
 
-// ¿©±â ¿Ö Å¸ÀÔÃ¼Å©¾ÈÇÏ°í ¹Û¾Æ³ÖÁö?;
+// ì—¬ê¸° ì™œ íƒ€ìž…ì²´í¬ì•ˆí•˜ê³  ë°–ì•„ë„£ì§€?;
 float SITEMCUSTOM::GETMOVESPEED() const
 {
 	const SITEM *pITEM = GLogicData::GetInstance().GetItem(GetNativeID());
 	if ( !pITEM )	return 0;
 	const ITEM::SSUIT &sSUIT = pITEM->sSuitOp;
 
-	// ¾Æ·¡ Á» ÀÌ»óÇÑµ¥? Å¸ÀÔÃ¼Å© ¾ÈÇÏ°í ¹Û¾Æ³Ö¾îµµµÇ³ª?;
+	// ì•„ëž˜ ì¢€ ì´ìƒí•œë°? íƒ€ìž…ì²´í¬ ì•ˆí•˜ê³  ë°–ì•„ë„£ì–´ë„ë˜ë‚˜?;
 	//float fSpeed = sSUIT.sVOLUME.fVolume;
 	float fSpeed = 0.f;
 
-	// °¡»ê¿É¼Çµµ ÀÌÁ¦ °¡º¯¿É¼ÇÀÌ±â ¶§¹®¿¡ ¹Ù·Î Ã¼Å©ÇÏ¸é µÈ´Ù;
+	// ê°€ì‚°ì˜µì…˜ë„ ì´ì œ ê°€ë³€ì˜µì…˜ì´ê¸° ë•Œë¬¸ì— ë°”ë¡œ ì²´í¬í•˜ë©´ ëœë‹¤;
 	//fSpeed = sAddonInfo.GetValue_OptType<float>(EMADDEX_INC_MOVE_SPEED);
-	/// °¡»ê¿É¼ÇÀÌ µ¿±âÈ­°¡ ¾ÈµÇ´Â°Í °°´Ù, ¼öÁ¤ ÈÄ Àû¿ëÇØ¾ßÇÑ´Ù
+	/// ê°€ì‚°ì˜µì…˜ì´ ë™ê¸°í™”ê°€ ì•ˆë˜ëŠ”ê²ƒ ê°™ë‹¤, ìˆ˜ì • í›„ ì ìš©í•´ì•¼í•œë‹¤
 	sSUIT.GetHaveAddonValue_float(EMADDEX_INC_MOVE_SPEED, fSpeed);
 
 	const SITEM* pDisguise = GLogicData::GetInstance().GetItem( nidDISGUISE );
 	if( NULL != pDisguise )
 	{
-		//º¯È­·® È¿°ú¸¸ Ã³¸® º¯È­À² ¿É¼ÇÀº GETMOVESPEEDR() ÇÔ¼ö¿¡¼­ Ã³¸®
+		//ë³€í™”ëŸ‰ íš¨ê³¼ë§Œ ì²˜ë¦¬ ë³€í™”ìœ¨ ì˜µì…˜ì€ GETMOVESPEEDR() í•¨ìˆ˜ì—ì„œ ì²˜ë¦¬
 		const ITEM::SSUIT& sDisguiseSuit = pDisguise->sSuitOp;
 		float fDisguiseSpeed = 0.0f;
 
-		// ÄÚ½ºÃõÀÇ °æ¿ì¿¡´Â °¡º¯ ¿É¼ÇÀ¸·Î¼­ »ç¿ëÇÒ ¼ö ¾øÀ¸¹Ç·Î °íÁ¤ ¿É¼ÇÀÌ ÀÖÀ» °æ¿ì¸¸ ºÒ·¯¿Â´Ù;
+		// ì½”ìŠ¤ì¸”ì˜ ê²½ìš°ì—ëŠ” ê°€ë³€ ì˜µì…˜ìœ¼ë¡œì„œ ì‚¬ìš©í•  ìˆ˜ ì—†ìœ¼ë¯€ë¡œ ê³ ì • ì˜µì…˜ì´ ìžˆì„ ê²½ìš°ë§Œ ë¶ˆëŸ¬ì˜¨ë‹¤;
 		if ( sDisguiseSuit.GetHaveAddonValue_float(EMADDEX_INC_MOVE_SPEED, fDisguiseSpeed) == true )
 			fSpeed += fDisguiseSpeed;
 	}
 
-	// ·»´ø ¼öÄ¡ ÇÕ»ê
+	// ë Œë˜ ìˆ˜ì¹˜ í•©ì‚°
 	float fRATE = GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_SPEED_MOVE);
 	if ( fRATE!=0 )
 	{
@@ -3929,12 +3929,12 @@ float SITEMCUSTOM::GETMOVESPEED_EXCEPTDISGUISE() const
 
 	float fSpeed = 0.0f;
 
-	// °¡»ê¿É¼Çµµ ÀÌÁ¦ °¡º¯¿É¼ÇÀÌ±â ¶§¹®¿¡ ¹Ù·Î Ã¼Å©ÇÏ¸é µÈ´Ù;
+	// ê°€ì‚°ì˜µì…˜ë„ ì´ì œ ê°€ë³€ì˜µì…˜ì´ê¸° ë•Œë¬¸ì— ë°”ë¡œ ì²´í¬í•˜ë©´ ëœë‹¤;
 	//fSpeed = sAddonInfo.GetValue_OptType<float>(EMADDEX_INC_MOVE_SPEED);
-	/// °¡»ê¿É¼ÇÀÌ µ¿±âÈ­°¡ ¾ÈµÇ´Â°Í °°´Ù, ¼öÁ¤ ÈÄ Àû¿ëÇØ¾ßÇÑ´Ù
+	/// ê°€ì‚°ì˜µì…˜ì´ ë™ê¸°í™”ê°€ ì•ˆë˜ëŠ”ê²ƒ ê°™ë‹¤, ìˆ˜ì • í›„ ì ìš©í•´ì•¼í•œë‹¤
 	sSUIT.GetHaveAddonValue_float(EMADDEX_INC_MOVE_SPEED, fSpeed);
 
-	// ·»´ø ¼öÄ¡ ÇÕ»ê
+	// ë Œë˜ ìˆ˜ì¹˜ í•©ì‚°
 	float fRATE = GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_SPEED_MOVE);
 	if ( fRATE!=0 )
 	{
@@ -3952,9 +3952,9 @@ float SITEMCUSTOM::GETMOVESPEEDR() const
 
 	float fSpeed = 0.f;
 
-	// °¡»ê¿É¼Çµµ ÀÌÁ¦ °¡º¯¿É¼ÇÀÌ±â ¶§¹®¿¡ ¹Ù·Î Ã¼Å©ÇÏ¸é µÈ´Ù;
+	// ê°€ì‚°ì˜µì…˜ë„ ì´ì œ ê°€ë³€ì˜µì…˜ì´ê¸° ë•Œë¬¸ì— ë°”ë¡œ ì²´í¬í•˜ë©´ ëœë‹¤;
 	//fSpeed = sAddonInfo.GetValue_OptType<float>(EMADDEX_INCR_MOVE_SPEED);
-	/// °¡»ê¿É¼ÇÀÌ µ¿±âÈ­°¡ ¾ÈµÇ´Â°Í °°´Ù, ¼öÁ¤ ÈÄ Àû¿ëÇØ¾ßÇÑ´Ù
+	/// ê°€ì‚°ì˜µì…˜ì´ ë™ê¸°í™”ê°€ ì•ˆë˜ëŠ”ê²ƒ ê°™ë‹¤, ìˆ˜ì • í›„ ì ìš©í•´ì•¼í•œë‹¤
 	sSUIT.GetHaveAddonValue_float(EMADDEX_INCR_MOVE_SPEED, fSpeed);
 
 	fSpeed += GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_SPEED_MOVE);
@@ -3964,7 +3964,7 @@ float SITEMCUSTOM::GETMOVESPEEDR() const
 // 	}
 
 /*
-	// ·»´ø ¼öÄ¡ ÇÕ»ê
+	// ë Œë˜ ìˆ˜ì¹˜ í•©ì‚°
 	float fRATE = GETOptVALUE(EMR_OPT_MOVE_SPEED);
 	if ( fRATE!=0 )
 	{
@@ -4229,9 +4229,9 @@ float SITEMCUSTOM::GETINCHP () const
 
 	float fINC(0);
 
-	// °¡»ê¿É¼Çµµ ÀÌÁ¦ °¡º¯¿É¼ÇÀÌ±â ¶§¹®¿¡ ¹Ù·Î Ã¼Å©ÇÏ¸é µÈ´Ù;
+	// ê°€ì‚°ì˜µì…˜ë„ ì´ì œ ê°€ë³€ì˜µì…˜ì´ê¸° ë•Œë¬¸ì— ë°”ë¡œ ì²´í¬í•˜ë©´ ëœë‹¤;
 	//fINC = sAddonInfo.GetValue_OptType<float>(EMADDEX_INCR_HP);
-	/// °¡»ê¿É¼ÇÀÌ µ¿±âÈ­°¡ ¾ÈµÇ´Â°Í °°´Ù, ¼öÁ¤ ÈÄ Àû¿ëÇØ¾ßÇÑ´Ù
+	/// ê°€ì‚°ì˜µì…˜ì´ ë™ê¸°í™”ê°€ ì•ˆë˜ëŠ”ê²ƒ ê°™ë‹¤, ìˆ˜ì • í›„ ì ìš©í•´ì•¼í•œë‹¤
 	sSUIT.GetHaveAddonValue_float(EMADDEX_INCR_HP, fINC);
 
 	fINC += GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_RECOVERY_HP);
@@ -4247,9 +4247,9 @@ float SITEMCUSTOM::GETINCMP () const
 
 	float fINC(0);
 
-	// °¡»ê¿É¼Çµµ ÀÌÁ¦ °¡º¯¿É¼ÇÀÌ±â ¶§¹®¿¡ ¹Ù·Î Ã¼Å©ÇÏ¸é µÈ´Ù;
+	// ê°€ì‚°ì˜µì…˜ë„ ì´ì œ ê°€ë³€ì˜µì…˜ì´ê¸° ë•Œë¬¸ì— ë°”ë¡œ ì²´í¬í•˜ë©´ ëœë‹¤;
 	//fINC = sAddonInfo.GetValue_OptType<float>(EMADDEX_INCR_MP);
-	/// °¡»ê¿É¼ÇÀÌ µ¿±âÈ­°¡ ¾ÈµÇ´Â°Í °°´Ù, ¼öÁ¤ ÈÄ Àû¿ëÇØ¾ßÇÑ´Ù
+	/// ê°€ì‚°ì˜µì…˜ì´ ë™ê¸°í™”ê°€ ì•ˆë˜ëŠ”ê²ƒ ê°™ë‹¤, ìˆ˜ì • í›„ ì ìš©í•´ì•¼í•œë‹¤
 	sSUIT.GetHaveAddonValue_float(EMADDEX_INCR_MP, fINC);
 
 	fINC += GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_RECOVERY_MP);
@@ -4265,9 +4265,9 @@ float SITEMCUSTOM::GETINCSP () const
 
 	float fINC(0);
 
-	// °¡»ê¿É¼Çµµ ÀÌÁ¦ °¡º¯¿É¼ÇÀÌ±â ¶§¹®¿¡ ¹Ù·Î Ã¼Å©ÇÏ¸é µÈ´Ù;
+	// ê°€ì‚°ì˜µì…˜ë„ ì´ì œ ê°€ë³€ì˜µì…˜ì´ê¸° ë•Œë¬¸ì— ë°”ë¡œ ì²´í¬í•˜ë©´ ëœë‹¤;
 	//fINC = sAddonInfo.GetValue_OptType<float>(EMADDEX_INCR_SP);
-	/// °¡»ê¿É¼ÇÀÌ µ¿±âÈ­°¡ ¾ÈµÇ´Â°Í °°´Ù, ¼öÁ¤ ÈÄ Àû¿ëÇØ¾ßÇÑ´Ù
+	/// ê°€ì‚°ì˜µì…˜ì´ ë™ê¸°í™”ê°€ ì•ˆë˜ëŠ”ê²ƒ ê°™ë‹¤, ìˆ˜ì • í›„ ì ìš©í•´ì•¼í•œë‹¤
 	sSUIT.GetHaveAddonValue_float(EMADDEX_INCR_SP, fINC);
 
 	fINC += GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_RECOVERY_SP);
@@ -4283,9 +4283,9 @@ float SITEMCUSTOM::GETINCAP () const
 
 	float fINC(0);
 
-	// °¡»ê¿É¼Çµµ ÀÌÁ¦ °¡º¯¿É¼ÇÀÌ±â ¶§¹®¿¡ ¹Ù·Î Ã¼Å©ÇÏ¸é µÈ´Ù;
+	// ê°€ì‚°ì˜µì…˜ë„ ì´ì œ ê°€ë³€ì˜µì…˜ì´ê¸° ë•Œë¬¸ì— ë°”ë¡œ ì²´í¬í•˜ë©´ ëœë‹¤;
 	//fINC = sAddonInfo.GetValue_OptType<float>(EMADDEX_INCR_AP);
-	/// °¡»ê¿É¼ÇÀÌ µ¿±âÈ­°¡ ¾ÈµÇ´Â°Í °°´Ù, ¼öÁ¤ ÈÄ Àû¿ëÇØ¾ßÇÑ´Ù
+	/// ê°€ì‚°ì˜µì…˜ì´ ë™ê¸°í™”ê°€ ì•ˆë˜ëŠ”ê²ƒ ê°™ë‹¤, ìˆ˜ì • í›„ ì ìš©í•´ì•¼í•œë‹¤
 	sSUIT.GetHaveAddonValue_float(EMADDEX_INCR_AP, fINC);
 
 	fINC += GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_RECOVERY_HP_MP_SP);
@@ -4504,7 +4504,7 @@ BOOL SETPUTONITEMS_BYBUF ( SITEMCUSTOM *pPutOnItems, se::ByteStream &ByteStream 
     {
         if ( i>=SLOT_TSIZE )	break;
 
-        //	Note : ÇâÈÄ ¹öÀü¿¡¼­ ÀÌÀü ¹öÀüÀ» ´ëÀÔ ¿¬»êÀ¸·Î Ã³¸® ÇÒ ºÎºÐ.
+        //	Note : í–¥í›„ ë²„ì „ì—ì„œ ì´ì „ ë²„ì „ì„ ëŒ€ìž… ì—°ì‚°ìœ¼ë¡œ ì²˜ë¦¬ í•  ë¶€ë¶„.
         //
         if ( dwVersion==0x0100 )
         {
@@ -5081,7 +5081,7 @@ BOOL SETPUTONITEMS_BYBUF_FOR_MIGRATION( SITEMCUSTOM *pPutOnItems, se::ByteStream
 		}
 		else if ( dwVersion == SITEMCUSTOM::VERSION )
 		{
-			// ¾ÆÀÌÅÛ ¹öÀüÀÌ ¿Ã¶ó°¡µµ xxx_migration(MIGRATION) ÇÔ¼öµéÀº ¼öÁ¤ÇÒ ÇÊ¿ä ¾øÀ½
+			// ì•„ì´í…œ ë²„ì „ì´ ì˜¬ë¼ê°€ë„ xxx_migration(MIGRATION) í•¨ìˆ˜ë“¤ì€ ìˆ˜ì •í•  í•„ìš” ì—†ìŒ
 			GASSERT( dwSize == sizeof( SITEMCUSTOM ) );
 			ByteStream.ReadBuffer( ( LPBYTE )&sItemCustom, sizeof( SITEMCUSTOM ) );
 
@@ -5103,7 +5103,7 @@ BOOL SETPUTONITEMS_BYBUF_FOR_MIGRATION( SITEMCUSTOM *pPutOnItems, se::ByteStream
 	return TRUE;
 }
 
-// SITEM ÀÇ ±âº» °ªÀ¸·Î ¼¼ÆÃÇÑ´Ù
+// SITEM ì˜ ê¸°ë³¸ ê°’ìœ¼ë¡œ ì„¸íŒ…í•œë‹¤
 void SITEMCUSTOM::SetDefaultValue ( const SITEM* pItem )
 {
     sNativeID = pItem->sBasicOp.sNativeID;
@@ -5115,8 +5115,8 @@ void SITEMCUSTOM::SetDefaultValue ( const SITEM* pItem )
 		bVietnamGainItem = true;
 
 	{
-		// Default Value ·£´ýÀ¸·Î ¼¼ÆÃÇÏÁö ¾Ê´Â´Ù;
-		// ·£´ýÀÌ ÇÊ¿äÇÑ °æ¿ì ¾ÆÀÌÅÛÀÌ »ý¼ºµÉ ¶§ ¾îÂ÷ÇÇ ´Ù½Ã ¼¼ÆÃµÈ´Ù;
+		// Default Value ëžœë¤ìœ¼ë¡œ ì„¸íŒ…í•˜ì§€ ì•ŠëŠ”ë‹¤;
+		// ëžœë¤ì´ í•„ìš”í•œ ê²½ìš° ì•„ì´í…œì´ ìƒì„±ë  ë•Œ ì–´ì°¨í”¼ ë‹¤ì‹œ ì„¸íŒ…ëœë‹¤;
 		sBasicInfo.DefaultInitialize( pItem );
 		sAddonInfo.DefaultInitialize( pItem );
 	}
@@ -5133,14 +5133,19 @@ void SITEMCUSTOM::SetGM_GEN_RANDOMGENNUM( const bool bEnableTrade, const sc::MGU
 
 bool SITEMCUSTOM::CheckItemFlag( EMITEM_FLAG emItemFlag, EMCHECKFLAG_OPTION emFlag /*=CHECKFLAGOP_ALL*/ ) const
 {
-	// 	if (GLUseFeatures::GetInstance().IsUsingOPItemCheck())
-	// 	{
-	// 		if ( emItemFlag & (TRADE_EXCHANGE|TRADE_THROW|ITEM_DISGUISE|ITEM_BOX_WRAPPABLE|TRADE_STORAGE) )
-	// 		{
-	// 			if ( IsOpItem() )
-	// 				return false;
-	// 		}
-	// 	}
+	if (GLUseFeatures::GetInstance().IsUsingOPItemCheck())
+	{
+		if ( emItemFlag & (TRADE_EXCHANGE|TRADE_THROW|ITEM_DISGUISE|ITEM_BOX_WRAPPABLE) )
+		{
+			if ( IsOpItem() )
+				return false;
+		}
+		if ( emItemFlag & LIMIT_LOCKER )
+		{
+			if ( IsOpItem() )
+				return true;
+		}
+	}
 
 	bool bBase      = false;
 	bool bCostume   = false;
@@ -5149,9 +5154,9 @@ bool SITEMCUSTOM::CheckItemFlag( EMITEM_FLAG emItemFlag, EMCHECKFLAG_OPTION emFl
 	{
 		SNATIVEID sTempNativeID = GetNativeID();
 
-		// Æ÷ÀåÁöÀÇ °æ¿ì ´ÙÀ½ÀÇ ³×°¡Áö °æ¿ì¿¡¸¸ Æ÷ÀåÁöÀÇ ¼³Á¤À» µû¶ó°¡µµ·Ï ÇÑ´Ù;
-		// ±âÈ¹ÆÀÀÇ ¿äÃ»À¸·Î µé¾î°£ ³»¿ëÀÌ¸ç ±âÈ¹ÆÀÀÌ ¸ð¸¦°Í °°¾Æ ±â·ÏÇØµÐ´Ù;
-		// ÀÌ¹Ì TRADE_STORAGE °¡ µé¾î°¥¶§ ÀÌ ºÎºÐÀÌ È®ÀÎÀÌ ¾ÈµÈ »ç·Ê°¡ ÀÖ´Ù, ÁÖÀÇÇÏÀÚ;
+		// í¬ìž¥ì§€ì˜ ê²½ìš° ë‹¤ìŒì˜ ë„¤ê°€ì§€ ê²½ìš°ì—ë§Œ í¬ìž¥ì§€ì˜ ì„¤ì •ì„ ë”°ë¼ê°€ë„ë¡ í•œë‹¤;
+		// ê¸°íšíŒ€ì˜ ìš”ì²­ìœ¼ë¡œ ë“¤ì–´ê°„ ë‚´ìš©ì´ë©° ê¸°íšíŒ€ì´ ëª¨ë¥¼ê²ƒ ê°™ì•„ ê¸°ë¡í•´ë‘”ë‹¤;
+		// ì´ë¯¸ TRADE_STORAGE ê°€ ë“¤ì–´ê°ˆë•Œ ì´ ë¶€ë¶„ì´ í™•ì¸ì´ ì•ˆëœ ì‚¬ë¡€ê°€ ìžˆë‹¤, ì£¼ì˜í•˜ìž;
 		if ( emItemFlag & ( TRADE_ALL|ITEM_BOX_WRAPPABLE|ITEM_SPLIT|LIMIT_LOCKER ) )
 			sTempNativeID = GetRealNativeID();
 
@@ -5179,27 +5184,27 @@ bool SITEMCUSTOM::CheckItemFlag( EMITEM_FLAG emItemFlag, EMCHECKFLAG_OPTION emFl
 }
 
 
-// »óÁ¡¿¡ ÆÇ¸Å °¡´É
+// ìƒì ì— íŒë§¤ ê°€ëŠ¥
 bool SITEMCUSTOM::IsSale() const
 {
-	// http://172.16.2.87/redmine/issues/4281 »óÁ¡¿¡ ¾ÆÀÌÅÛ ÆÇ¸ÅÇÒ ¶§µµ ÄÚ½ºÆ¬±îÁö ÇÔ²² °Ë»çÇÏµµ·Ï ÇÔ [8/31/2016 khkim]
+	// http://172.16.2.87/redmine/issues/4281 ìƒì ì— ì•„ì´í…œ íŒë§¤í•  ë•Œë„ ì½”ìŠ¤íŠ¬ê¹Œì§€ í•¨ê»˜ ê²€ì‚¬í•˜ë„ë¡ í•¨ [8/31/2016 khkim]
     return CheckItemFlag(TRADE_SALE, /*CHECKFLAGOP_NORMAL*/CHECKFLAGOP_ALL);
 }
 
-//	°³ÀÎ°£ ±³È¯ °¡´É.
+//	ê°œì¸ê°„ êµí™˜ ê°€ëŠ¥.
 bool SITEMCUSTOM::IsExchange() const
 {
     return CheckItemFlag(TRADE_EXCHANGE, CHECKFLAGOP_ALL);
 }
 
-//	Ã¢°í¿¡ ³ÖÀ»¼ö ÀÖ´ÂÁö
+//	ì°½ê³ ì— ë„£ì„ìˆ˜ ìžˆëŠ”ì§€
 bool SITEMCUSTOM::IsNotStorage() const
 {
-	// TRADE_STORAGE ´Â Ã¢°í¿¡ ³ÖÀ» ¼ö ÀÖ´ÂÁö ¿©ºÎ°¡ ¾Æ´Ï¶ó;
-	// Ã¢°í¿¡ ³ÖÀ» ¼ö ¾ø´ÂÁö ¿©ºÎ¸¦ ÆÇ´ÜÇÑ´Ù;
-	// ±×·¯¹Ç·Î ±»ÀÌ ¹Ý´ë·Î ¼³Á¤ÇÏÁö ¾Ê¾Æµµ ÀÇ¹Ì°¡ ¸íÈ®ÇÏ´Ù;
-	// http://172.16.2.87/redmine/issues/4281 À¯Àú¶ôÄ¿¿¡ ¾ÆÀÌÅÛÀ» ³ÖÀ» ¶§ ÄÚ½ºÆ¬±îÁö ÇÔ²² °Ë»çÇÏµµ·Ï ÇÔ [8/31/2016 khkim]
-	// °Å·¡, ¹ö¸®±â¿Í´Â ´Ù¸£°Ô ¿ø·¡ ¾ÆÀÌÅÛ, ÄÚ½ºÆ¬ µÑ´Ù °Ë»çÇØ¼­ OR Á¶°Ç ¸®ÅÏÇØ¾ß ÇÑ´Ù.
+	// TRADE_STORAGE ëŠ” ì°½ê³ ì— ë„£ì„ ìˆ˜ ìžˆëŠ”ì§€ ì—¬ë¶€ê°€ ì•„ë‹ˆë¼;
+	// ì°½ê³ ì— ë„£ì„ ìˆ˜ ì—†ëŠ”ì§€ ì—¬ë¶€ë¥¼ íŒë‹¨í•œë‹¤;
+	// ê·¸ëŸ¬ë¯€ë¡œ êµ³ì´ ë°˜ëŒ€ë¡œ ì„¤ì •í•˜ì§€ ì•Šì•„ë„ ì˜ë¯¸ê°€ ëª…í™•í•˜ë‹¤;
+	// http://172.16.2.87/redmine/issues/4281 ìœ ì €ë½ì»¤ì— ì•„ì´í…œì„ ë„£ì„ ë•Œ ì½”ìŠ¤íŠ¬ê¹Œì§€ í•¨ê»˜ ê²€ì‚¬í•˜ë„ë¡ í•¨ [8/31/2016 khkim]
+	// ê±°ëž˜, ë²„ë¦¬ê¸°ì™€ëŠ” ë‹¤ë¥´ê²Œ ì›ëž˜ ì•„ì´í…œ, ì½”ìŠ¤íŠ¬ ë‘˜ë‹¤ ê²€ì‚¬í•´ì„œ OR ì¡°ê±´ ë¦¬í„´í•´ì•¼ í•œë‹¤.
 	bool bBase = CheckItemFlag( LIMIT_LOCKER, CHECKFLAGOP_NORMAL );
 	bool bCostume = false;
 	if ( nidDISGUISE != NATIVEID_NULL() )
@@ -5210,31 +5215,31 @@ bool SITEMCUSTOM::IsNotStorage() const
 }
 
 
-//	ÇÊµå¿¡ ¹ö¸®±â °¡´É.
+//	í•„ë“œì— ë²„ë¦¬ê¸° ê°€ëŠ¥.
 bool SITEMCUSTOM::IsThrow() const
 {
     return CheckItemFlag(TRADE_THROW, CHECKFLAGOP_ALL);
 }
 
-// ¿©·¯ ÀÌº¥Æ® ¾ÆÀÌÅÛÁß ÇÑ°³ ÀÌ»ó ¸ø ÁÝ°Ô ÇÏ±â À§ÇÑ.
+// ì—¬ëŸ¬ ì´ë²¤íŠ¸ ì•„ì´í…œì¤‘ í•œê°œ ì´ìƒ ëª» ì¤ê²Œ í•˜ê¸° ìœ„í•œ.
 bool SITEMCUSTOM::IsEvent() const
 {
     return CheckItemFlag(TRADE_EVENT_SGL, CHECKFLAGOP_NORMAL);
 }
 
-//	ÆÄ¼â °¡´É
+//	íŒŒì‡„ ê°€ëŠ¥
 bool SITEMCUSTOM::IsGarbage() const
 {
     return CheckItemFlag(TRADE_GARBAGE, CHECKFLAGOP_NORMAL);
 }
 
-//	ÄÚ½ºÅù.
+//	ì½”ìŠ¤íˆ¼.
 bool SITEMCUSTOM::IsDisguise() const
 {
     return CheckItemFlag(ITEM_DISGUISE, CHECKFLAGOP_NORMAL);
 }
 
-//	ÄÚ½ºÅù.
+//	ì½”ìŠ¤íˆ¼.
 bool SITEMCUSTOM::IsWing() const
 {
     return CheckItemFlag(ITEM_TYPE_WING, CHECKFLAGOP_NORMAL);
@@ -5244,29 +5249,29 @@ bool SITEMCUSTOM::IsRestirctCostume() const
 {
 	return CheckItemFlag(ITEM_RESTRICT_COSTUME, CHECKFLAGOP_NORMAL);
 }
-//	½ÃÈ¿¼º. - // ½ÃÇÑºÎ ¾ÆÀÌÅÛÀÏ °æ¿ì À¯È¿ ±â°£.
+//	ì‹œíš¨ì„±. - // ì‹œí•œë¶€ ì•„ì´í…œì¼ ê²½ìš° ìœ íš¨ ê¸°ê°„.
 bool SITEMCUSTOM::IsTimeLimit( EMCHECKFLAG_OPTION emFlag /*= CHECKFLAGOP_ALL*/ ) const
 {
 	return CheckItemFlag(ITEM_TIMELMT, emFlag);
 }
 
-//	¸ðµç Ã¤³Î.
+//	ëª¨ë“  ì±„ë„.
 bool SITEMCUSTOM::IsChannel_All() const
 {
     return CheckItemFlag(ITEM_CHANNEL_ALL, CHECKFLAGOP_NORMAL);
 }
 
 
-//	±â´É Á¦ÇÑ
+//	ê¸°ëŠ¥ ì œí•œ
 bool SITEMCUSTOM::IsRestrict() const
 {
     return CheckItemFlag(ITEM_RESTRICT, CHECKFLAGOP_NORMAL);
 }
 
-// Æ÷ÀåÁö Æ÷Àå °¡´É¿©ºÎ;
+// í¬ìž¥ì§€ í¬ìž¥ ê°€ëŠ¥ì—¬ë¶€;
 bool SITEMCUSTOM::IsBoxWrappable() const
 {
-	// http://172.16.2.87/redmine/issues/4281 Æ÷ÀåÇÒ ¶§µµ ÄÚ½ºÆ¬±îÁö ÇÔ²² °Ë»çÇÏµµ·Ï ÇÔ [8/31/2016 khkim]
+	// http://172.16.2.87/redmine/issues/4281 í¬ìž¥í•  ë•Œë„ ì½”ìŠ¤íŠ¬ê¹Œì§€ í•¨ê»˜ ê²€ì‚¬í•˜ë„ë¡ í•¨ [8/31/2016 khkim]
     return CheckItemFlag(ITEM_BOX_WRAPPABLE, /*CHECKFLAGOP_NORMAL*/CHECKFLAGOP_ALL);
 }
 
@@ -5275,7 +5280,7 @@ bool SITEMCUSTOM::IsDecompose() const
 	bool bEnable = CheckItemFlag(ITEM_SPLIT, CHECKFLAGOP_NORMAL);
 	if ( true == bEnable )
 	{
-		// ÄÚ½ºÃõÀÌ ºÙ¾îÀÖ´Ù¸é ºÐÇØ°¡ ºÒ°¡´ÉÇØ¾ß ÇÑ´Ù;
+		// ì½”ìŠ¤ì¸”ì´ ë¶™ì–´ìžˆë‹¤ë©´ ë¶„í•´ê°€ ë¶ˆê°€ëŠ¥í•´ì•¼ í•œë‹¤;
 		if ( nidDISGUISE != NATIVEID_NULL() )
 		{
 			bEnable = false;
@@ -5285,7 +5290,7 @@ bool SITEMCUSTOM::IsDecompose() const
 	return bEnable;
 }
 
-bool SITEMCUSTOM::IsBoxWrapped() const     // Æ÷ÀåµÇ¾îÀÖ´Â°¡;
+bool SITEMCUSTOM::IsBoxWrapped() const     // í¬ìž¥ë˜ì–´ìžˆëŠ”ê°€;
 {
     const SITEM* pItem = GLogicData::GetInstance().GetItem ( sNativeID );
     if ( (pItem) && (pItem->sBasicOp.emItemType == ITEM_WRAPPED_BOX) )
@@ -5325,16 +5330,16 @@ void SITEMCUSTOM::TempEnchantRecovery()
 	const SITEM* pItem = GLogicData::GetInstance().GetItem( GetNativeID() );
 	if ( NULL == pItem )
 	{
-		// ÀÌ°÷Àº µé¾î¿Ã ¼ö ¾ø´Ù;
+		// ì´ê³³ì€ ë“¤ì–´ì˜¬ ìˆ˜ ì—†ë‹¤;
 		sc::writeLogError( "[ Item Log ] [ Failed TempEnchantRecovery. ]" );
 		return;
 	}
 
-	// 1. ¿¬¸¶ µî±ÞÀ» ÃÊ±âÈ­ ÇØÁØ´Ù;
+	// 1. ì—°ë§ˆ ë“±ê¸‰ì„ ì´ˆê¸°í™” í•´ì¤€ë‹¤;
 	cDAMAGE = 0;
 	cDEFENSE = 0;
 
-	// 2. Å¸ÀÔ¿¡ ¸Â´Â ÀúÀåÇÏ°í ÀÖ´ø ¿¬¸¶ µî±ÞÀ¸·Î µÇµ¹¸°´Ù;
+	// 2. íƒ€ìž…ì— ë§žëŠ” ì €ìž¥í•˜ê³  ìžˆë˜ ì—°ë§ˆ ë“±ê¸‰ìœ¼ë¡œ ë˜ëŒë¦°ë‹¤;
 	if ( EMREMODEL_TYPE_DAMAGE == pItem->sSuitOp.wReModelNum )
 	{
 		cDAMAGE = sTLGrind.cGradeValue;
@@ -5353,7 +5358,7 @@ void SITEMCUSTOM::TempEnchantRecovery()
 		cDAMAGE = sTLGrind.cGradeValue;
 	}*/
 
-	// 3. ÀÏ½Ã°­È­¸¦ ÃÊ±âÈ­ÇÑ´Ù;
+	// 3. ì¼ì‹œê°•í™”ë¥¼ ì´ˆê¸°í™”í•œë‹¤;
 	sTLGrind.resetInfo();
 }
 
@@ -5367,6 +5372,10 @@ bool SITEMCUSTOM::IsTempEnchant() const
 
 bool SITEMCUSTOM::IsOpItem(void) const
 {
+	const RandomOption::Manager& _managerRandomOption(RandomOption::Manager::getInstance());
+	if ( _managerRandomOption.size() == 0 )
+		return false;
+
 	for ( INT i(0); i < RandomOpt::NSIZE; ++i )
 	{
 		const int nType(getOptType(i));
@@ -5378,26 +5387,41 @@ bool SITEMCUSTOM::IsOpItem(void) const
 		// const bool bPerRandOpt(IsPerRandOpt(nType));
 
 		const SITEM* const pItemData = GLogicData::GetInstance().GetItem(GetNativeID());
+		if ( !pItemData )
+			continue;
+
 		if( (RandomOption::RANDOM_OPTION_NULL < nType) && (nType < RandomOption::RANDOM_OPTION_NSIZE) )
 		{
-			const RandomOption::Manager& _managerRandomOption(RandomOption::Manager::getInstance());
 			const RandomOption::Entity* const _pEntity(_managerRandomOption.find(pItemData->sRandomOpt.szNAME));
 			if ( _pEntity != NULL)
 			{				
 				RandomOption::Information _infoRemodel, _infoDrop;
 				const RandomOption::RANDOM_OPTION _typeRandomOption = RandomOption::RANDOM_OPTION(nType);
 
-				bool bExistInfo = _pEntity->getInformation(RandomOption::GENERATE_REMODEL, _typeRandomOption, _infoRemodel);
-				bExistInfo |= _pEntity->getInformation(RandomOption::GENERATE_DROP, _typeRandomOption, _infoDrop);
-//				if ( _pEntity->getInformation(RandomOption::GENERATE_REMODEL, _typeRandomOption, _infoRemodel) ||
-//					_pEntity->getInformation(RandomOption::GENERATE_DROP, _typeRandomOption, _infoDrop) )
-				if ( bExistInfo )
+				const bool bExistRemodel = _pEntity->getInformation(RandomOption::GENERATE_REMODEL, _typeRandomOption, _infoRemodel);
+				const bool bExistDrop = _pEntity->getInformation(RandomOption::GENERATE_DROP, _typeRandomOption, _infoDrop);
+				if ( bExistRemodel || bExistDrop )
 				{
 					RandomOpt sRandomOptionValue;
 					if ( IsPerRandOpt(nType) )
 					{
-						float fHighValue_Compare = ( _infoRemodel.valueFloatHigh < _infoDrop.valueFloatHigh ) ? _infoDrop.valueFloatHigh : _infoRemodel.valueFloatHigh;
-						float fLowValue_Compare = ( _infoRemodel.valueFloatLow < _infoDrop.valueFloatLow ) ? _infoRemodel.valueFloatLow : _infoDrop.valueFloatLow;
+						float fHighValue_Compare = 0.0f;
+						float fLowValue_Compare = 0.0f;
+						if ( bExistRemodel && bExistDrop )
+						{
+							fHighValue_Compare = ( _infoRemodel.valueFloatHigh < _infoDrop.valueFloatHigh ) ? _infoDrop.valueFloatHigh : _infoRemodel.valueFloatHigh;
+							fLowValue_Compare = ( _infoRemodel.valueFloatLow < _infoDrop.valueFloatLow ) ? _infoRemodel.valueFloatLow : _infoDrop.valueFloatLow;
+						}
+						else if ( bExistRemodel )
+						{
+							fHighValue_Compare = _infoRemodel.valueFloatHigh;
+							fLowValue_Compare = _infoRemodel.valueFloatLow;
+						}
+						else
+						{
+							fHighValue_Compare = _infoDrop.valueFloatHigh;
+							fLowValue_Compare = _infoDrop.valueFloatLow;
+						}
 
 						// Convert;
 						sRandomOptionValue.setOption( 0, static_cast< RandomOption::RANDOM_OPTION >( nType ), fHighValue_Compare );
@@ -5432,8 +5456,23 @@ bool SITEMCUSTOM::IsOpItem(void) const
 					}
 					else
 					{
-						int nHighValue_Compare = ( _infoRemodel.valueIntegerHigh < _infoDrop.valueIntegerHigh ) ? _infoDrop.valueIntegerHigh : _infoRemodel.valueIntegerHigh;
-						int nLowValue_Compare = ( _infoRemodel.valueIntegerLow < _infoDrop.valueIntegerLow ) ? _infoRemodel.valueIntegerLow : _infoDrop.valueIntegerLow;
+						int nHighValue_Compare = 0;
+						int nLowValue_Compare = 0;
+						if ( bExistRemodel && bExistDrop )
+						{
+							nHighValue_Compare = ( _infoRemodel.valueIntegerHigh < _infoDrop.valueIntegerHigh ) ? _infoDrop.valueIntegerHigh : _infoRemodel.valueIntegerHigh;
+							nLowValue_Compare = ( _infoRemodel.valueIntegerLow < _infoDrop.valueIntegerLow ) ? _infoRemodel.valueIntegerLow : _infoDrop.valueIntegerLow;
+						}
+						else if ( bExistRemodel )
+						{
+							nHighValue_Compare = _infoRemodel.valueIntegerHigh;
+							nLowValue_Compare = _infoRemodel.valueIntegerLow;
+						}
+						else
+						{
+							nHighValue_Compare = _infoDrop.valueIntegerHigh;
+							nLowValue_Compare = _infoDrop.valueIntegerLow;
+						}
 
 						// Convert;
 						sRandomOptionValue.setOption( 0, static_cast< RandomOption::RANDOM_OPTION >( nType ), static_cast< float >( nHighValue_Compare ) );
@@ -5472,7 +5511,7 @@ bool SITEMCUSTOM::IsOpItem(void) const
 					return true;
 				}
 			}
-			// ·£´ý¿É¼Ç µ¥ÀÌÅÍ°¡ ¾ø¾îµµ, GMCharEditÀ¸·Î °­Á¦»ðÀÔÀÌ °¡´ÉÇÔÀ¸·Î ÀÌ°Í ¶ÇÇÑ OP·Î °£ÁÖÇÑ´Ù;
+			// ëžœë¤ì˜µì…˜ ë°ì´í„°ê°€ ì—†ì–´ë„, GMCharEditìœ¼ë¡œ ê°•ì œì‚½ìž…ì´ ê°€ëŠ¥í•¨ìœ¼ë¡œ ì´ê²ƒ ë˜í•œ OPë¡œ ê°„ì£¼í•œë‹¤;
 			else
 			{
 				return true;
@@ -5488,7 +5527,7 @@ bool SITEMCUSTOM::BoxWrapping(const SNATIVEID& _wrapperID)
     if ( pItem == NULL )
         return false;
 
-    // ÇöÀç PetDbNumÀ» ¿øº»¾ÆÀÌÅÛÀÇ IdÀúÀå¼Ò·Î ¾²°í ÀÖ±â¶§¹®¿¡ ÆêÄ«µå´Â Æ÷ÀåÀÌ ¾ÈµÈ´Ù;
+    // í˜„ìž¬ PetDbNumì„ ì›ë³¸ì•„ì´í…œì˜ Idì €ìž¥ì†Œë¡œ ì“°ê³  ìžˆê¸°ë•Œë¬¸ì— íŽ«ì¹´ë“œëŠ” í¬ìž¥ì´ ì•ˆëœë‹¤;
     if ( pItem->sBasicOp.emItemType == ITEM_PET_CARD )
         return false;
 
@@ -5505,7 +5544,7 @@ bool SITEMCUSTOM::BoxWrapping(const SNATIVEID& _wrapperID)
     return true;
 }
 
-bool SITEMCUSTOM::BoxUnwrapping() // ¹Ú½º Æ÷ÀåÁö ¼³Á¤;
+bool SITEMCUSTOM::BoxUnwrapping() // ë°•ìŠ¤ í¬ìž¥ì§€ ì„¤ì •;
 {
     if ( IsBoxWrapped() == false )
         return false;
@@ -5524,7 +5563,7 @@ SNATIVEID SITEMCUSTOM::GetBoxWrappedItemID() const
     return SNATIVEID(m_PetDbNum);
 }
 
-std::string SITEMCUSTOM::GETNAME() const            //  ¾ÆÀÌÅÛ ÀÌ¸§;
+std::string SITEMCUSTOM::GETNAME() const            //  ì•„ì´í…œ ì´ë¦„;
 {
     std::string strItemName = "";
     const SITEM* pContentItemData = GLogicData::GetInstance().GetItem( GetBoxWrappedItemID() );
@@ -5533,7 +5572,7 @@ std::string SITEMCUSTOM::GETNAME() const            //  ¾ÆÀÌÅÛ ÀÌ¸§;
 
     BYTE uGRADE = GETGRADE( EMGRINDING_NUNE );
 
-    // TODO : »ö Á¤º¸´Â ÆÄÀÏ¿¡¼­ °¡Á®¿À°Ô º¯°æÇØ¾ß ÇÑ´Ù.
+    // TODO : ìƒ‰ ì •ë³´ëŠ” íŒŒì¼ì—ì„œ ê°€ì ¸ì˜¤ê²Œ ë³€ê²½í•´ì•¼ í•œë‹¤.
     if ( uGRADE )
     {
         int nGrade = static_cast<int>(uGRADE);

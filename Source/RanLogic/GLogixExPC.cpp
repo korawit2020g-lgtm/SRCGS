@@ -356,7 +356,7 @@ void GLCHARLOGIC::RESET_DATA ()
 
 	m_bSafeZone = false;
 
-	//m_dwSummonGUIDList.clear(); // ¼ÒÈ¯¼ö GUID ¸®½ºÆ®
+	//m_dwSummonGUIDList.clear(); // ì†Œí™˜ìˆ˜ GUID ë¦¬ìŠ¤íŠ¸
     m_dwLandEventList.clear();
 
 	m_fSUMMONACTIVETIME = 0.0f;
@@ -459,9 +459,9 @@ void GLCHARLOGIC::INIT_NEW_CHAR (
 	SCHARDATA2::Assign ( CharData2 );
 	m_cInventory.SetItemGenTime();
 
-	m_dwUserID		= dwUserID;			// À¯Àú¹øÈ£.
-	m_dwServerID	= dwServerID;		// ¼­¹ö±×·ì.
-	SetName(szCharName);	// Ä³¸¯ÅÍ¸í.
+	m_dwUserID		= dwUserID;			// ìœ ì €ë²ˆí˜¸.
+	m_dwServerID	= dwServerID;		// ì„œë²„ê·¸ë£¹.
+	SetName(szCharName);	// ìºë¦­í„°ëª….
 
 	m_wSchool		= wSchool;
 	m_wHair			= wHair;
@@ -469,7 +469,7 @@ void GLCHARLOGIC::INIT_NEW_CHAR (
 	m_wHairColor	= _wHairColor;
 	m_wSex			= _wSex;
 
-	// ÀÎº¥Åä¸® ±âº» È®Àå ÁÙ¼ö ¼³Á¤;
+	// ì¸ë²¤í† ë¦¬ ê¸°ë³¸ í™•ìž¥ ì¤„ìˆ˜ ì„¤ì •;
 	m_wINVENLINE += GLCONST_CHAR::wInvenExtendEventLine;
 	m_cInventory.SetAddLine ( GetOnINVENLINE(), true );
 
@@ -480,7 +480,7 @@ void GLCHARLOGIC::INIT_NEW_CHAR (
 	if ( cCONST.dwHAIRNUM <= m_wHair )				m_wHair = 0;
 	if ( cCONST.dwHEADNUM <= m_wFace )				m_wFace = 0;
 
-	//	Note : ÃÊ±â ½ÃÀÛ À§Ä¡ ¼³Á¤. ( ÇÐ±³¿¡ µû¶ó Æ²¸². )
+	//	Note : ì´ˆê¸° ì‹œìž‘ ìœ„ì¹˜ ì„¤ì •. ( í•™êµì— ë”°ë¼ í‹€ë¦¼. )
 	//
     if ( GLCONST_CHAR::wSCHOOLNUM <= m_wSchool )
         m_wSchool = 0;
@@ -521,43 +521,43 @@ void GLCHARLOGIC::OptionMoveDown()
 void GLCHARLOGIC::SUM_ADDITION ( float fCONFT_POINT_RATE )
 {
 	int i=0;
-	int nLEVEL = GETLEVEL();												//	ÄÉ¸¯ÅÍÀÇ ·¡º§.
-	EMCHARINDEX emCI = GETCHARINDEX ();										//	ÄÉ¸¯ÅÍÀÇ Á¾·ù ÀÎµ¦½º.
-	const GLCONST_CHARCLASS &cCHARCONST = GLCONST_CHAR::cCONSTCLASS[emCI];	//	ÄÉ¸¯ÅÍÀÇ »ó¼öµé.
+	int nLEVEL = GETLEVEL();												//	ì¼€ë¦­í„°ì˜ ëž˜ë²¨.
+	EMCHARINDEX emCI = GETCHARINDEX ();										//	ì¼€ë¦­í„°ì˜ ì¢…ë¥˜ ì¸ë±ìŠ¤.
+	const GLCONST_CHARCLASS &cCHARCONST = GLCONST_CHAR::cCONSTCLASS[emCI];	//	ì¼€ë¦­í„°ì˜ ìƒìˆ˜ë“¤.
 	const float ZBLEVEL(float(nLEVEL-1));												//	Zero base Level.
 
-	//	Note : Æä½Ãºê ½ºÅ³ °¡»ê°ª ÇÕ»ê.
+	//	Note : íŽ˜ì‹œë¸Œ ìŠ¤í‚¬ ê°€ì‚°ê°’ í•©ì‚°.
 	//
 	RESET_PASSIVE();
 	SUM_PASSIVE ();
 
-	//	Note : ¾ÆÀÌÅÛ¿¡ ºÙÀº ºÎ°¡ È¿°úµé ÇÕ»ê.
+	//	Note : ì•„ì´í…œì— ë¶™ì€ ë¶€ê°€ íš¨ê³¼ë“¤ í•©ì‚°.
 	//
 	SUM_ITEM ();
 
-	//	Note : ±âº» ½ºÅÝ °ª °è»ê.
-	//		STATS = ÃÊ±â¼öÄ¡ + ·¡º§¿¡ µû¸¥ ÀÚµ¿Áõ°¡¼öÄ¡ + Ä³¸¯ÅÍ °¡¿ëÆ÷ÀÎÆ®·Î ºÐº£µÈ ¼öÄ¡ + ¾ÆÀÌÅÛ ¿É¼Ç.
+	//	Note : ê¸°ë³¸ ìŠ¤í…Ÿ ê°’ ê³„ì‚°.
+	//		STATS = ì´ˆê¸°ìˆ˜ì¹˜ + ëž˜ë²¨ì— ë”°ë¥¸ ìžë™ì¦ê°€ìˆ˜ì¹˜ + ìºë¦­í„° ê°€ìš©í¬ì¸íŠ¸ë¡œ ë¶„ë² ëœ ìˆ˜ì¹˜ + ì•„ì´í…œ ì˜µì…˜.
 	//
 	m_sSUMSTATS.RESET();
 	m_sSUMSTATS = cCHARCONST.sBEGIN_STATS + cCHARCONST.sLVLUP_STATS*ZBLEVEL + m_sStats + m_sSUMITEM.sStats;
 	m_sSUMSTATS_SKILL = m_sSUMSTATS;
 
-	//	Note : ±â°ø, ±â¹æ °è»ê.
+	//	Note : ê¸°ê³µ, ê¸°ë°© ê³„ì‚°.
 	m_powerAttack = int ( ( cCHARCONST.wBEGIN_AP + int(cCHARCONST.fLVLUP_AP*ZBLEVEL) ) * cCHARCONST.fCONV_AP );
 	m_powerDefence = int ( ( cCHARCONST.wBEGIN_DP + int(cCHARCONST.fLVLUP_DP*ZBLEVEL) ) * cCHARCONST.fCONV_DP );
 
-	//	Note : °ÝÅõÄ¡, »ç°ÝÄ¡.
+	//	Note : ê²©íˆ¬ì¹˜, ì‚¬ê²©ì¹˜.
 	int powerAttribute[SKILL::EMAPPLY_NSIZE] = {0, 0, 0};
 	powerAttribute[SKILL::EMAPPLY_MELEE] = int(( cCHARCONST.wBEGIN_PA + int(cCHARCONST.fLVLUP_PA*ZBLEVEL) ) * cCHARCONST.fCONV_PA );
 	powerAttribute[SKILL::EMAPPLY_RANGE] = int(( cCHARCONST.wBEGIN_SA + int(cCHARCONST.fLVLUP_SA*ZBLEVEL) ) * cCHARCONST.fCONV_SA );
 	powerAttribute[SKILL::EMAPPLY_MAGIC] = 0;
 
-	//	Note : °ÝÅõÄ¡, »ç°ÝÄ¡, ¸¶·ÂÄ¡¿¡ STATS °ª ¹Ý¿µ.
+	//	Note : ê²©íˆ¬ì¹˜, ì‚¬ê²©ì¹˜, ë§ˆë ¥ì¹˜ì— STATS ê°’ ë°˜ì˜.
 	powerAttribute[SKILL::EMAPPLY_MELEE] += int( m_sSUMSTATS.wPow * cCHARCONST.fPA_POW + m_sSUMSTATS.wDex * cCHARCONST.fPA_DEX );
 	powerAttribute[SKILL::EMAPPLY_RANGE] += int( m_sSUMSTATS.wPow * cCHARCONST.fSA_POW + m_sSUMSTATS.wDex * cCHARCONST.fSA_DEX );
 	powerAttribute[SKILL::EMAPPLY_MAGIC] += int( m_sSUMSTATS.wDex * cCHARCONST.fMA_DEX + m_sSUMSTATS.wSpi * cCHARCONST.fMA_SPI + m_sSUMSTATS.wInt * cCHARCONST.fMA_INT );
 
-	//	Note : °ÝÅõÄ¡, »ç°ÝÄ¡, ¸¶·ÂÄ¡¿¡ SUM_ITEM °ª ¹Ý¿µ.
+	//	Note : ê²©íˆ¬ì¹˜, ì‚¬ê²©ì¹˜, ë§ˆë ¥ì¹˜ì— SUM_ITEM ê°’ ë°˜ì˜.
 	const int sumMelee(m_sSUMITEM.nPA + m_sSUM_PASSIVE.m_nPA);
 	GLOGICEX::VARIATION ( powerAttribute[SKILL::EMAPPLY_MELEE], INT_MAX, sumMelee );
 
@@ -567,7 +567,7 @@ void GLCHARLOGIC::SUM_ADDITION ( float fCONFT_POINT_RATE )
 	const int sumMagic(m_sSUMITEM.nMA + m_sSUM_PASSIVE.m_nMA);
 	GLOGICEX::VARIATION ( powerAttribute[SKILL::EMAPPLY_MAGIC], INT_MAX, sumMagic );
 
-	// ¾Æ·¡ È¿°úµéÀº ¾ÆÀÌÅÛ ÇÕ»ê ÀÌÈÄ ½ºÅ³ÆÐ½Ãºê ÇÕ»ê ÀÌÈÄ È¯»êµÇ¾î Ã³¸®µÇ¾îÁ®¾ßÇÑ´Ù;
+	// ì•„ëž˜ íš¨ê³¼ë“¤ì€ ì•„ì´í…œ í•©ì‚° ì´í›„ ìŠ¤í‚¬íŒ¨ì‹œë¸Œ í•©ì‚° ì´í›„ í™˜ì‚°ë˜ì–´ ì²˜ë¦¬ë˜ì–´ì ¸ì•¼í•œë‹¤;
 	/*const INT nAllHitRatioToMelee(m_nSUM_HIT*GetIncR_AllHitRatioToMelee())
 		, nAllHitRatioToRange(m_nSUM_HIT*GetIncR_AllHitRatioToRange())
 		, nAllHitRatioToMagic(m_nSUM_HIT*GetIncR_AllHitRatioToMagic());
@@ -575,13 +575,13 @@ void GLCHARLOGIC::SUM_ADDITION ( float fCONFT_POINT_RATE )
 	GLOGICEX::VARIATION ( powerAttribute[SKILL::EMAPPLY_RANGE], INT_MAX, nAllHitRatioToRange );
 	GLOGICEX::VARIATION ( powerAttribute[SKILL::EMAPPLY_MAGIC], INT_MAX, nAllHitRatioToMagic );*/
 
-	//	Note : ÇÕ»ê ¼öÄ¡ ¼³Á¤.
+	//	Note : í•©ì‚° ìˆ˜ì¹˜ ì„¤ì •.
 	//
 	m_powerAttribute[SKILL::EMAPPLY_MELEE] = m_sumPowerAttribute[SKILL::EMAPPLY_MELEE] = powerAttribute[SKILL::EMAPPLY_MELEE];
 	m_powerAttribute[SKILL::EMAPPLY_RANGE] = m_sumPowerAttribute[SKILL::EMAPPLY_RANGE] = powerAttribute[SKILL::EMAPPLY_RANGE];
 	m_powerAttribute[SKILL::EMAPPLY_MAGIC] = m_sumPowerAttribute[SKILL::EMAPPLY_MAGIC] = powerAttribute[SKILL::EMAPPLY_MAGIC];
 
-	//	Note : HP, MP, SP ÃÑ·® È®Á¤.
+	//	Note : HP, MP, SP ì´ëŸ‰ í™•ì •.
     //
 	const float fTotalHPRate = (1.0f + m_sSUM_PASSIVE.m_fHP_RATE + m_fHP_RATE) * fCONFT_POINT_RATE;
     const int  nHPMax(m_sHP.nMax);
@@ -590,7 +590,7 @@ void GLCHARLOGIC::SUM_ADDITION ( float fCONFT_POINT_RATE )
 	GLOGICEX::VARIATION( nHPTemp, INT_MAX, int ( m_sSUMSTATS.wStr*cCHARCONST.fHP_STR + m_sSUMITEM.nHP + m_sSUM_PASSIVE.m_nHP));
 	GLOGICEX::VARIATION( m_sHP.nMax, INT_MAX, int(float(nHPTemp) * fTotalHPRate));
 
-	// HPÁõÆø·üÀÌ ¾Æ¹«¸® °¨¼ÒÇØµµ MaxHP´Â 1ÀÌÇÏ·Î´Â ³»·Á°¥ ¼ö ¾ø´Ù. [7/16/2014 hsshin];
+	// HPì¦í­ë¥ ì´ ì•„ë¬´ë¦¬ ê°ì†Œí•´ë„ MaxHPëŠ” 1ì´í•˜ë¡œëŠ” ë‚´ë ¤ê°ˆ ìˆ˜ ì—†ë‹¤. [7/16/2014 hsshin];
 	if ( m_sHP.nMax <= 0 )
 		m_sHP.nMax = 1;
 	
@@ -608,9 +608,9 @@ void GLCHARLOGIC::SUM_ADDITION ( float fCONFT_POINT_RATE )
 	GLOGICEX::VARIATION( nSPTemp, USHRT_MAX, int ( m_sSUMSTATS.wSta*cCHARCONST.fSP_STA + m_sSUMITEM.nSP + m_sSUM_PASSIVE.m_nSP));
 	GLOGICEX::VARIATION( m_sSP.nMax, USHRT_MAX, int(float(nSPTemp) * fTotalSPRate));
 
-    //! ÁõÆøÀ²ÀÌ ´Þ¶óÁ³À»¶§ ÃÖÃÊ¿¡¸¸ Now°ªµµ °°ÀÌ º¯È­½ÃÅ°±â À§ÇÏ¿©
+    //! ì¦í­ìœ¨ì´ ë‹¬ë¼ì¡Œì„ë•Œ ìµœì´ˆì—ë§Œ Nowê°’ë„ ê°™ì´ ë³€í™”ì‹œí‚¤ê¸° ìœ„í•˜ì—¬
      if ( m_fHP_TOTALRATE != 0.0f )
-	 { // float ¿ÀÂ÷·Î ÀÎÇØ 0.000001 Â÷ÀÌ°¡ ³­´Ù;
+	 { // float ì˜¤ì°¨ë¡œ ì¸í•´ 0.000001 ì°¨ì´ê°€ ë‚œë‹¤;
 		 if ( static_cast<int>((m_fHP_TOTALRATE - fTotalHPRate) * 1000.0f) != 0 )
 			m_sHP.nNow = int(float(m_sHP.nNow) * (float(m_sHP.nMax) / float(nHPMax)));
 	 }
@@ -629,16 +629,16 @@ void GLCHARLOGIC::SUM_ADDITION ( float fCONFT_POINT_RATE )
     m_sMP.LIMIT();
     m_sSP.LIMIT();
 
-	//	Note : ¸íÁßÀ², È¸ÇÇÀ² °è»ê.
+	//	Note : ëª…ì¤‘ìœ¨, íšŒí”¼ìœ¨ ê³„ì‚°.
 	m_nHIT = int ( m_sSUMSTATS.wDex*cCHARCONST.fHIT_DEX + m_sSUMITEM.nHitRate + m_sSUM_PASSIVE.m_nHIT );
 	m_nAVOID = int ( m_sSUMSTATS.wDex*cCHARCONST.fAVOID_DEX + m_sSUMITEM.nAvoidRate + m_sSUM_PASSIVE.m_nAVOID );
 
 	m_nDEFENSE_BODY = int ( m_powerDefence + m_sSUMSTATS.wDex*cCHARCONST.fDEFENSE_DEX );
 
-	//	Note : ¹æ¾î·Â ( DP + POW*°è¼ö + ITEM_DEF ) * °ø°£ÀûÀÀ º¸Á¤.
+	//	Note : ë°©ì–´ë ¥ ( DP + POW*ê³„ìˆ˜ + ITEM_DEF ) * ê³µê°„ì ì‘ ë³´ì •.
 	m_nDEFENSE_SKILL = m_nDEFENSE = int ( m_nDEFENSE_BODY + m_sSUMITEM.nDefense + m_sSUM_PASSIVE.m_nDEFENSE );
 	
-	//	Note : °ø°Ý·Â.
+	//	Note : ê³µê²©ë ¥.
 	m_gdDAMAGE.nMax = m_gdDAMAGE.nNow = int ( m_powerAttack + m_sSUM_PASSIVE.m_nDAMAGE );
 
 	m_gdDAMAGE_SKILL = m_gdDAMAGE;
@@ -653,13 +653,13 @@ void GLCHARLOGIC::SUM_ADDITION ( float fCONFT_POINT_RATE )
 	m_gdDAMAGE_BASIC.nMax = nPhysicsDamageMax < 0 ? INT_MAX : nPhysicsDamageMax;
 
 	if ( ISLONGRANGE_ARMS() )
-		m_gdDAMAGE_BASIC.VAR_PARAM ( m_sumPowerAttribute[SKILL::EMAPPLY_RANGE] );	//	»ç°Ý.
+		m_gdDAMAGE_BASIC.VAR_PARAM ( m_sumPowerAttribute[SKILL::EMAPPLY_RANGE] );	//	ì‚¬ê²©.
 	else
-		m_gdDAMAGE_BASIC.VAR_PARAM ( m_sumPowerAttribute[SKILL::EMAPPLY_MELEE] );	//	°ÝÅõ.
-	// ¸¶¹ý °ø°Ýµµ ÀÖ¾î¾ß ÇÔ;
+		m_gdDAMAGE_BASIC.VAR_PARAM ( m_sumPowerAttribute[SKILL::EMAPPLY_MELEE] );	//	ê²©íˆ¬.
+	// ë§ˆë²• ê³µê²©ë„ ìžˆì–´ì•¼ í•¨;
 
 	
-	//	Note : ÀúÇ×·Â. ( ÇöÁ¦´Â ¾ÆÀÌÅÆ¿¡¸¸ ¿µÇâÀ» ¹ÞÀ½. )
+	//	Note : ì €í•­ë ¥. ( í˜„ì œëŠ” ì•„ì´íƒ¬ì—ë§Œ ì˜í–¥ì„ ë°›ìŒ. )
 	m_sSUMRESIST.RESET();
 	m_sSUMRESIST = m_sSUM_PASSIVE.m_sSUMRESIST + m_sSUMITEM.sResist;
 
@@ -680,13 +680,13 @@ void GLCHARLOGIC::SUM_ADDITION ( float fCONFT_POINT_RATE )
 		m_wATTRANGE = GLCONST_CHAR::wMAXATRANGE_SHORT;
 	}
 
-	//	Note : ¸ðÀÚ¶ó´Â ¼öÄ¡µé ÇÕ»ê. ( STATS, LEVEL )
+	//	Note : ëª¨ìžë¼ëŠ” ìˆ˜ì¹˜ë“¤ í•©ì‚°. ( STATS, LEVEL )
 	//
 	m_wACCEPTP = 0;
 	m_wACCEPTP += CALC_ACCEPTP ( GET_SLOT_ITEM(emLHand) );
 	m_wACCEPTP += CALC_ACCEPTP ( GET_SLOT_ITEM(emRHand) );
 
-	//	Note : "SP¼Òºñ·Î Ãæ´çµÇ´Â ¿ä±¸¼öÄ¡" + "¾ÆÀÌÅÛ »ç¿ë½Ã ¼Òºñ SP ÇÕ»ê"
+	//	Note : "SPì†Œë¹„ë¡œ ì¶©ë‹¹ë˜ëŠ” ìš”êµ¬ìˆ˜ì¹˜" + "ì•„ì´í…œ ì‚¬ìš©ì‹œ ì†Œë¹„ SP í•©ì‚°"
 	//
 	m_wSUM_DisSP = m_wACCEPTP;
 
@@ -845,7 +845,7 @@ bool GLCHARLOGIC::SUM_ITEM_BASIC_CS( const SITEMCUSTOM& rItemCustom, float fDura
 		
 		switch( eStat )
 		{
-		// ÀÏ¹Ý
+		// ì¼ë°˜
 		case E_EXPMULTIPLE   : 
 			{
 				float fExpMultiple = 1.0f + fValue;
@@ -879,7 +879,7 @@ bool GLCHARLOGIC::SUM_ITEM_BASIC_CS( const SITEMCUSTOM& rItemCustom, float fDura
 				}
 			}
 			break;
-		// °¡»ê
+		// ê°€ì‚°
 		case E_ADD_HITRATE	 : m_sSUMITEM.nHitRate += iValue;	  break;
 		case E_ADD_AVOIDRATE : m_sSUMITEM.nAvoidRate += iValue; break;
 		case E_ADD_DAMAGE    :
@@ -897,7 +897,7 @@ bool GLCHARLOGIC::SUM_ITEM_BASIC_CS( const SITEMCUSTOM& rItemCustom, float fDura
 		case E_ADD_ENERGY    : m_sSUMITEM.nMA	      += iValue; break;
 		case E_ADD_SHOOTING  : m_sSUMITEM.nSA	      += iValue; break;
 		case E_ADD_MELEE     : m_sSUMITEM.nPA	      += iValue; break;
-		// º¯È­À²
+		// ë³€í™”ìœ¨
 		case E_R_HP_INC      : m_sSUMITEM.fIncR_HP    += fValue; break;
 		case E_R_MP_INC      : m_sSUMITEM.fIncR_MP    += fValue; break;
 		case E_R_SP_INC      : m_sSUMITEM.fIncR_SP    += fValue; break;
@@ -938,19 +938,19 @@ bool GLCHARLOGIC::SUM_ITEM_BASIC_WEAPON( EMSLOT emSLOT, float fDurability, const
 
 	if( sItem.sSuitOp.emSuit != SUIT_HANDHELD ) return false;
 
-	// RM #4695 - [¾ÆÀÌÅÛÅøÆÁ]ÄÚ½ºÆ¬ Âø¿ë½Ã Ä³¸¯ÅÍÁ¤º¸Ã¢ ºñÁ¤»ó Àû¿ë ¼öÁ¤ ¿äÃ»
-	// fDurability - float ¿ÀÂ÷ »ý±ä »óÅÂ·Î °ªÀÌ ³Ñ¾î¿À´Âµ¥
-	// ¾Æ·¡¼­ int·Î Çü º¯È¯À» ÇÏ¸é¼­ ½ÇÁ¦ °ªÀÌ 1ÀÌ»ó¾¿ Â÷ÀÌ³ª°Ô µÈ´Ù.
-	// °ª º¸Á¤À» Á» ÇØÁÖÀÚ.
+	// RM #4695 - [ì•„ì´í…œíˆ´íŒ]ì½”ìŠ¤íŠ¬ ì°©ìš©ì‹œ ìºë¦­í„°ì •ë³´ì°½ ë¹„ì •ìƒ ì ìš© ìˆ˜ì • ìš”ì²­
+	// fDurability - float ì˜¤ì°¨ ìƒê¸´ ìƒíƒœë¡œ ê°’ì´ ë„˜ì–´ì˜¤ëŠ”ë°
+	// ì•„ëž˜ì„œ intë¡œ í˜• ë³€í™˜ì„ í•˜ë©´ì„œ ì‹¤ì œ ê°’ì´ 1ì´ìƒì”© ì°¨ì´ë‚˜ê²Œ ëœë‹¤.
+	// ê°’ ë³´ì •ì„ ì¢€ í•´ì£¼ìž.
 	float fApplyValue = fDurability + 0.000001f;
 
-	/* ==  ±âº» ´É·ÂÄ¡ ============================================================ */
+	/* ==  ê¸°ë³¸ ëŠ¥ë ¥ì¹˜ ============================================================ */
 	if( !GLCONST_CHAR::nDurabilityApply[DURABILITY_APPLY_BASIC] )
 		fApplyValue = 1.f;
 
 	GLPADATA& sDamage = sItemCustom.getdamage( 0.0f, m_CHARINDEX, m_wLevel);
 
-	// ±âº» °ø°Ý·Â
+	// ê¸°ë³¸ ê³µê²©ë ¥
 	//int nMinDmg = static_cast<int>( sItem.sSuitOp.gdDamage.wLow ); 
 	//int nMaxDmg = static_cast<int>( sItem.sSuitOp.gdDamage.wHigh );
 	int nMinDmg = static_cast<int>( sItemCustom.GetBasicAttackDamage().GetLow() ); 
@@ -964,15 +964,15 @@ bool GLCHARLOGIC::SUM_ITEM_BASIC_WEAPON( EMSLOT emSLOT, float fDurability, const
 
 	GLDWDATA tempDamage = GLDWDATA( iMin, iMax ) * fApplyValue;
 
-	// ±âº» ¹æ¾î·Â
+	// ê¸°ë³¸ ë°©ì–´ë ¥
 	//int nBasicDef = static_cast<int>( sItem.sSuitOp.nDefense);
 	int nBasicDef = static_cast<int>( sItemCustom.GetBasicDefence() );
 	nExtraValue = sItemCustom.GETGRADE_DEFENSE();
 
 	int iDefense = static_cast<int>( (nBasicDef + nExtraValue) * fApplyValue );
-	// ±âº» ¸íÁß·ü 
+	// ê¸°ë³¸ ëª…ì¤‘ë¥  
 	int nBasicHitRate = static_cast<int>( sItem.sSuitOp.nHitRate * fApplyValue );
-	// ±âº» È¸ÇÇ·ü
+	// ê¸°ë³¸ íšŒí”¼ë¥ 
 	int nBasicAvoidRate = static_cast<int>( sItem.sSuitOp.nAvoidRate * fApplyValue );
 
 	m_sSUMITEM.gdDamage			+= tempDamage;
@@ -982,7 +982,7 @@ bool GLCHARLOGIC::SUM_ITEM_BASIC_WEAPON( EMSLOT emSLOT, float fDurability, const
 
 	WORD wMaDAMAGE = 0;
 
-	/* == °¡»ê ´É·ÂÄ¡ ===================================================================== */
+	/* == ê°€ì‚° ëŠ¥ë ¥ì¹˜ ===================================================================== */
 
 	fApplyValue = fDurability;
 
@@ -997,12 +997,12 @@ bool GLCHARLOGIC::SUM_ITEM_BASIC_WEAPON( EMSLOT emSLOT, float fDurability, const
 			continue;
 		}
 
-		// °¡»ê¿É¼Ç °ªÀ» °¡Á®¿Â´Ù;
+		// ê°€ì‚°ì˜µì…˜ ê°’ì„ ê°€ì ¸ì˜¨ë‹¤;
 		const int nValue = static_cast< int >( sItemCustom.sAddonInfo.GetValue< int >( addon, ITEM::bAddonValueInteger[ dwType ] ) * fApplyValue );
 		const WORD wValue = static_cast< WORD >( sItemCustom.sAddonInfo.GetValue< WORD >( addon, ITEM::bAddonValueInteger[ dwType ] ) * fApplyValue );
 		const float fValue = static_cast< float >( sItemCustom.sAddonInfo.GetValue< float >( addon, ITEM::bAddonValueInteger[ dwType ] ) * fApplyValue );
 
-		// °¡»ê¿É¼ÇÀ» ¼¼ÆÃÇÑ´Ù;
+		// ê°€ì‚°ì˜µì…˜ì„ ì„¸íŒ…í•œë‹¤;
 		switch ( dwType )
 		{
 		case EMADD_HITRATE:
@@ -1211,7 +1211,7 @@ bool GLCHARLOGIC::SUM_ITEM_BASIC_WEAPON( EMSLOT emSLOT, float fDurability, const
 	m_sSUMITEM.sResist.nIce			+= static_cast<int>( ( sItem.sSuitOp.sResist.nIce      + sItemCustom.GETGRADE_RESIST_ICE()   ) * fApplyValue );
 	m_sSUMITEM.sResist.nPoison		+= static_cast<int>( ( sItem.sSuitOp.sResist.nPoison   + sItemCustom.GETGRADE_RESIST_POISON()) * fApplyValue );
 	m_sSUMITEM.sResist.nSpirit		+= static_cast<int>( ( sItem.sSuitOp.sResist.nSpirit   + sItemCustom.GETGRADE_RESIST_SPIRIT()) * fApplyValue );
-	/* == ·£´ý¿É¼Ç ´É·ÂÄ¡ ===================================================================== */
+	/* == ëžœë¤ì˜µì…˜ ëŠ¥ë ¥ì¹˜ ===================================================================== */
 
 	fApplyValue = fDurability;
 
@@ -1285,10 +1285,10 @@ bool GLCHARLOGIC::SUM_ITEM_BASIC_WEAPON( EMSLOT emSLOT, float fDurability, const
 	m_sSUMITEM.sResist.nPoison		+= iRegistRandom;
 	m_sSUMITEM.sResist.nSpirit		+= iRegistRandom; 
 
-	// ¾ÆÀÌÅÛÀÇ °æÇèÄ¡ ¹èÀ² ±¸ÇÏ±â
+	// ì•„ì´í…œì˜ ê²½í—˜ì¹˜ ë°°ìœ¨ êµ¬í•˜ê¸°
 	float fExpMultiple = sItem.GetExpMultiple();
 
-	//³»±¸µµ Àû¿ë
+	//ë‚´êµ¬ë„ ì ìš©
 	if( (fExpMultiple > 1.0f) /*|| (fDurability < 1.0f) */)
 	{
 		float fValue = 1.0f;
@@ -1346,17 +1346,17 @@ void GLCHARLOGIC::SUM_ITEM_BASIC ()
 		const SITEMCUSTOM& sItemCustom = GET_SLOT_ITEM ( emSLOT );
 		SITEM &sItem = *m_pITEMS[emSLOT];
 
-        // ³»±¸µµ¿¡ µû¸¥ ¹«±â ¼º´É
-        float fDurabilityPerformance = 1.0f;   // ±âº»ÀûÀ¸·Î 100%
+        // ë‚´êµ¬ë„ì— ë”°ë¥¸ ë¬´ê¸° ì„±ëŠ¥
+        float fDurabilityPerformance = 1.0f;   // ê¸°ë³¸ì ìœ¼ë¡œ 100%
 
-        // ³»±¸µµ ±â´É ON & OFF
+        // ë‚´êµ¬ë„ ê¸°ëŠ¥ ON & OFF
         if ( GLUseFeatures::GetInstance().IsUsingItemDurability() )
         {
-            // ÇöÀç ÀåºñÇÏ°íÀÖ´Â ÀåºñÀÇ ºÎÀ§
+            // í˜„ìž¬ ìž¥ë¹„í•˜ê³ ìžˆëŠ” ìž¥ë¹„ì˜ ë¶€ìœ„
             EMSUIT emSuit = SLOT_2_SUIT( emSLOT );
             if( emSuit < SUIT_NSIZE )
             {
-                // ³»±¸µµ±â´ÉÀ» »ç¿ëÇÒÁö ¿©ºÎ
+                // ë‚´êµ¬ë„ê¸°ëŠ¥ì„ ì‚¬ìš©í• ì§€ ì—¬ë¶€
                 if(  ItemDurability::GetInstance().IsUse(emSuit) )
 				{
                     fDurabilityPerformance = ItemDurability::GetInstance().GetPerformance( sItemCustom );
@@ -1371,10 +1371,10 @@ void GLCHARLOGIC::SUM_ITEM_BASIC ()
 
 		if( SUM_ITEM_BASIC_WEAPON( emSLOT, fDurabilityPerformance, sItemCustom ) ) continue;
 				
-		//	ºÎÀûÀº ¹°¸® °ø°Ý¿¡´Â °¡»êÀÌ µÇÁö ¾ÊÀ½. => ±âÈ¹ÆÀ ¿äÃ»À¸·Î Á¦°Å. 2012-08-01.
+		//	ë¶€ì ì€ ë¬¼ë¦¬ ê³µê²©ì—ëŠ” ê°€ì‚°ì´ ë˜ì§€ ì•ŠìŒ. => ê¸°íšíŒ€ ìš”ì²­ìœ¼ë¡œ ì œê±°. 2012-08-01.
 		/*if ( sItem.sBasicOp.emItemType==ITEM_CHARM )
 			continue;*/
-		// °¡»êÈ¿°ú´Â ³»±¸µµ°¡ Àû¿ëÀÌ ¾ÈµÈ´Ù => ±âÈ¹ÆÀ È®ÀÎ 2014-06-05
+		// ê°€ì‚°íš¨ê³¼ëŠ” ë‚´êµ¬ë„ê°€ ì ìš©ì´ ì•ˆëœë‹¤ => ê¸°íšíŒ€ í™•ì¸ 2014-06-05
 		for ( DWORD addon=0; addon<SITEMCUSTOM_ADDON::ADDON_SIZE; ++addon )
 		{
 			const DWORD dwType = static_cast< DWORD >( sItemCustom.sAddonInfo.m_sADDON[addon].emTYPE );
@@ -1384,12 +1384,12 @@ void GLCHARLOGIC::SUM_ITEM_BASIC ()
 				continue;
 			}
 
-			// °¡»ê¿É¼Ç °ªÀ» °¡Á®¿Â´Ù;
+			// ê°€ì‚°ì˜µì…˜ ê°’ì„ ê°€ì ¸ì˜¨ë‹¤;
 			const int nValue = static_cast< int >( sItemCustom.sAddonInfo.GetValue< int >( addon, ITEM::bAddonValueInteger[ dwType ] ) * fDurabilityPerformance );
 			const WORD wValue = static_cast< WORD >( sItemCustom.sAddonInfo.GetValue< WORD >( addon, ITEM::bAddonValueInteger[ dwType ] ) * fDurabilityPerformance );
 			const float fValue = static_cast< float >( sItemCustom.sAddonInfo.GetValue< float >( addon, ITEM::bAddonValueInteger[ dwType ] ) * fDurabilityPerformance );
 
-			// °¡»ê¿É¼ÇÀ» ¼¼ÆÃÇÑ´Ù;
+			// ê°€ì‚°ì˜µì…˜ì„ ì„¸íŒ…í•œë‹¤;
 			switch ( dwType )
 			{
 			case EMADD_NONE:
@@ -1455,7 +1455,7 @@ void GLCHARLOGIC::SUM_ITEM_BASIC ()
 			case EMADD_SA:
 				m_sSUMITEM.nSA += nValue;
 				break;
-				//case EMADD_MA:	//	ÀÌ ¿É¼ÇÀº GETMaDAMAGE() À¸·Î ÃÑÇÕÀ» ±¸ÇÑµÚ Ã³¸®.
+				//case EMADD_MA:	//	ì´ ì˜µì…˜ì€ GETMaDAMAGE() ìœ¼ë¡œ ì´í•©ì„ êµ¬í•œë’¤ ì²˜ë¦¬.
 				//	m_sSUMITEM.nMA	+= sItemCustom.sAddonInfo.m_sADDON[addon].nVALUE;
 				//	break;
 
@@ -1478,7 +1478,7 @@ void GLCHARLOGIC::SUM_ITEM_BASIC ()
 				break;
 
 			case EMADDEX_INCR_MOVE_SPEED:
-				// ³ªÁß¿¡ ÇÕ»êÀ¸·Î º¯°æ
+				// ë‚˜ì¤‘ì— í•©ì‚°ìœ¼ë¡œ ë³€ê²½
 				if (emSLOT != SLOT_VEHICLE)
 					m_sSUMITEM.fIncR_MoveSpeed += sItemCustom.GETMOVESPEEDR() * fDurabilityPerformance;
 				else if (m_emVehicle != EMVEHICLE_OFF)
@@ -1557,12 +1557,12 @@ void GLCHARLOGIC::SUM_ITEM_BASIC ()
 
 			case EMADDEX_INC_MOVE_SPEED:
 				// [shhan][2015.01.27] rm #763
-				//						[MY]ÄÚ½ºÆ¬ ÀÌµ¿¼Óµµ È¿°ú ¼öÁ¤¿äÃ»
-				//						SUM_ITEM_BASIC(), GETMOVESPEED() ¿¡ ÄÚ½ºÆ¬ ¼öÄ¡°¡ ÇÕ»êµÇ°í
-				//						SUM_ITEM_COSTUM(), ¿¡¼­ sVOLUME °ªÀ» ¶Ç ´õÇØ¼­ ¹®Á¦°¡ µÈ´Ù.
-				//						SUM_ITEM_BASIC() ÀÛ¾÷½Ã GETMOVESPEED_EXCEPTDISGUISE() °ÍÀ» »ç¿ëÇÏµµ·Ï ÇÑ´Ù.
+				//						[MY]ì½”ìŠ¤íŠ¬ ì´ë™ì†ë„ íš¨ê³¼ ìˆ˜ì •ìš”ì²­
+				//						SUM_ITEM_BASIC(), GETMOVESPEED() ì— ì½”ìŠ¤íŠ¬ ìˆ˜ì¹˜ê°€ í•©ì‚°ë˜ê³ 
+				//						SUM_ITEM_COSTUM(), ì—ì„œ sVOLUME ê°’ì„ ë˜ ë”í•´ì„œ ë¬¸ì œê°€ ëœë‹¤.
+				//						SUM_ITEM_BASIC() ìž‘ì—…ì‹œ GETMOVESPEED_EXCEPTDISGUISE() ê²ƒì„ ì‚¬ìš©í•˜ë„ë¡ í•œë‹¤.
 				//
-				// ³ªÁß¿¡ ÇÕ»êÀ¸·Î º¯°æ
+				// ë‚˜ì¤‘ì— í•©ì‚°ìœ¼ë¡œ ë³€ê²½
 				if (emSLOT != SLOT_VEHICLE)
 					m_sSUMITEM.fInc_MoveSpeed += sItemCustom.GETMOVESPEED_EXCEPTDISGUISE() * fDurabilityPerformance;
 				else if	(m_emVehicle != EMVEHICLE_OFF)
@@ -1621,11 +1621,11 @@ void GLCHARLOGIC::SUM_ITEM_BASIC ()
 		m_sSUMITEM.fIncR_MP += (sItemCustom.GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_RECOVERY_MP) + sItemCustom.GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_RECOVERY_HP_MP_SP)) * fDurabilityPerformance;
 		m_sSUMITEM.fIncR_SP += (sItemCustom.GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_RECOVERY_SP) + sItemCustom.GETOptVALUE(RandomOption::RANDOM_OPTION_RATE_RECOVERY_HP_MP_SP)) * fDurabilityPerformance;
 
-		// ÀÌµ¿¼Óµµ ·£´ý¿É¼Ç Àû¿ë( ÆÄÃ÷´Â À§¿¡¼­ Àû¿ë m_fVehicleSpeedVol ) 
+		// ì´ë™ì†ë„ ëžœë¤ì˜µì…˜ ì ìš©( íŒŒì¸ ëŠ” ìœ„ì—ì„œ ì ìš© m_fVehicleSpeedVol ) 
 		//		if ( emSLOT != SLOT_VEHICLE ) m_sSUMITEM.fInc_MoveSpeed += sItemCustom.GETOptVALUE( RandomOption::RANDOM_OPTION_RATE_SPEED_MOVE );
 		//		else if ( m_bVehicle ) m_sSUMITEM.fInc_MoveSpeed += sItemCustom.GETOptVALUE( RandomOption::RANDOM_OPTION_RATE_SPEED_MOVE );
 
-		//	Note : ¾ÆÀÌÅÛ ±âº» ´É·Â ADD ¼öÄ¡.
+		//	Note : ì•„ì´í…œ ê¸°ë³¸ ëŠ¥ë ¥ ADD ìˆ˜ì¹˜.
 		//
 		m_sSUMITEM.gdDamage			+= (sItemCustom.GETDAMAGE(m_CHARINDEX, m_wLevel) * fDurabilityPerformance);
 		m_sSUMITEM.nDefense			+= static_cast<int>( sItemCustom.GETDEFENSE(m_CHARINDEX, m_wLevel) * fDurabilityPerformance );
@@ -1634,7 +1634,7 @@ void GLCHARLOGIC::SUM_ITEM_BASIC ()
 		m_sSUMITEM.nHitRate			+= static_cast<int>( sItemCustom.GETHITRATE() * fDurabilityPerformance );
 
 		
-		// Note : ¿¬¸¶·Î ÀÎÇÑ [+] ¼öÄ¡ ÇÕ»ê.
+		// Note : ì—°ë§ˆë¡œ ì¸í•œ [+] ìˆ˜ì¹˜ í•©ì‚°.
 		// 
 		m_sSUMITEM.sResist.nElectric	+= static_cast<int>( sItemCustom.GETRESIST_ELEC() * fDurabilityPerformance );
 		m_sSUMITEM.sResist.nFire		+= static_cast<int>( sItemCustom.GETRESIST_FIRE() * fDurabilityPerformance );
@@ -1642,14 +1642,14 @@ void GLCHARLOGIC::SUM_ITEM_BASIC ()
 		m_sSUMITEM.sResist.nPoison		+= static_cast<int>( sItemCustom.GETRESIST_POISON() * fDurabilityPerformance );
 		m_sSUMITEM.sResist.nSpirit		+= static_cast<int>( sItemCustom.GETRESIST_SPIRIT() * fDurabilityPerformance ); 
 			
-		//	Note : ±â·ÂÄ¡¿¡ °ø°Ý·Â °¡»ê.
+		//	Note : ê¸°ë ¥ì¹˜ì— ê³µê²©ë ¥ ê°€ì‚°.
 		//
 		m_sSUMITEM.nMA	+= static_cast<int>( sItemCustom.GETMaDAMAGE() * fDurabilityPerformance );
 
-		// ¾ÆÀÌÅÛÀÇ °æÇèÄ¡ ¹èÀ² ±¸ÇÏ±â
+		// ì•„ì´í…œì˜ ê²½í—˜ì¹˜ ë°°ìœ¨ êµ¬í•˜ê¸°
 		float fExpMultiple = sItem.GetExpMultiple();
 
-		//³»±¸µµ Àû¿ë
+		//ë‚´êµ¬ë„ ì ìš©
 		if( (fExpMultiple > 1.0f) || (fDurabilityPerformance < 1.0f ) || (fDurabilityPerformance > 1.0f ))
 		{
 			fExpMultiple = ( (fExpMultiple - 1.0f) * fDurabilityPerformance ) + 1.0f;
@@ -1710,8 +1710,8 @@ void GLCHARLOGIC::SUM_ITEM_COSTUM ()
         if (sCustomeItem.IsDisguise()==false)
             continue;
 
-        // ±âÈ¹ º¯°æ( ´ã´çÀÚ : ÀÌÀÍ¼¼, ¹éÃµ¿ì ) 140619 cwback
-        // ÄÚ½ºÆ¬Àº ¼öÄ¡¸¦ º¯°æÇÏÁö ¾Ê´Â´Ù.
+        // ê¸°íš ë³€ê²½( ë‹´ë‹¹ìž : ì´ìµì„¸, ë°±ì²œìš° ) 140619 cwback
+        // ì½”ìŠ¤íŠ¬ì€ ìˆ˜ì¹˜ë¥¼ ë³€ê²½í•˜ì§€ ì•ŠëŠ”ë‹¤.
 
 		for ( DWORD addon=0; addon<SITEMCUSTOM_ADDON::ADDON_SIZE; ++addon )
 		{
@@ -1722,12 +1722,12 @@ void GLCHARLOGIC::SUM_ITEM_COSTUM ()
 				continue;
 			}
 
-			// °¡»ê¿É¼Ç °ªÀ» °¡Á®¿Â´Ù;
+			// ê°€ì‚°ì˜µì…˜ ê°’ì„ ê°€ì ¸ì˜¨ë‹¤;
 			const int nValue = static_cast< int >( sCustomeItem.sAddonInfo.GetValue< int >( addon, ITEM::bAddonValueInteger[ dwType ] ) );
 			const WORD wValue = static_cast< WORD >( sCustomeItem.sAddonInfo.GetValue< WORD >( addon, ITEM::bAddonValueInteger[ dwType ] ) );
 			const float fValue = static_cast< float >( sCustomeItem.sAddonInfo.GetValue< float >( addon, ITEM::bAddonValueInteger[ dwType ] ) );
 
-			// °¡»ê¿É¼ÇÀ» ¼¼ÆÃÇÑ´Ù;
+			// ê°€ì‚°ì˜µì…˜ì„ ì„¸íŒ…í•œë‹¤;
 			switch ( dwType )
 			{
 			case EMADD_NONE:
@@ -1891,7 +1891,7 @@ void GLCHARLOGIC::SUM_ITEM_COSTUM ()
 				break;
 
 			case EMADDEX_INC_MOVE_SPEED:
-				// ³ªÁß¿¡ ÇÕ»êÀ¸·Î º¯°æ
+				// ë‚˜ì¤‘ì— í•©ì‚°ìœ¼ë¡œ ë³€ê²½
 				m_sSUMITEM.fInc_MoveSpeed += fValue;
 				break;
 
@@ -1926,8 +1926,8 @@ void GLCHARLOGIC::SUM_ITEM_COSTUM ()
 		}
 
         {
-            //! ÄÚ½ºÆ¬¿¡ Àû¿ëµÈ ÀúÇ× ¼öÄ¡µµ ÇÕ»êµÇµµ·Ï º¯°æ µÇ¾ú´Ù. - 2012.11.06 cwBack;
-            //! ±âÈ¹¼­ [ ¾ÆÀÌÅÛ ÅøÆÁ Á¤º¸ Ãß°¡»çÇ× ] - 2012.11.01
+            //! ì½”ìŠ¤íŠ¬ì— ì ìš©ëœ ì €í•­ ìˆ˜ì¹˜ë„ í•©ì‚°ë˜ë„ë¡ ë³€ê²½ ë˜ì—ˆë‹¤. - 2012.11.06 cwBack;
+            //! ê¸°íšì„œ [ ì•„ì´í…œ íˆ´íŒ ì •ë³´ ì¶”ê°€ì‚¬í•­ ] - 2012.11.01
             m_sSUMITEM.sResist.nElectric	+= static_cast<int>( pItem->sSuitOp.sResist.nElectric );
             m_sSUMITEM.sResist.nFire		+= static_cast<int>( pItem->sSuitOp.sResist.nFire );
             m_sSUMITEM.sResist.nIce			+= static_cast<int>( pItem->sSuitOp.sResist.nIce );
@@ -1936,7 +1936,7 @@ void GLCHARLOGIC::SUM_ITEM_COSTUM ()
         }
         
 
-		// ¾ÆÀÌÅÛÀÇ °æÇèÄ¡ ¹èÀ² ±¸ÇÏ±â
+		// ì•„ì´í…œì˜ ê²½í—˜ì¹˜ ë°°ìœ¨ êµ¬í•˜ê¸°
 		float fExpMultiple = pItem->GetExpMultiple();
 		if( fExpMultiple > 1.0f )
 		{
@@ -1950,7 +1950,7 @@ void GLCHARLOGIC::SUM_ITEM_SET ()
 {
 	if ( !GLUseFeatures::GetInstance().IsUsingSetItemUse() ) return;
 
-	//¼ÂÆ®¾ÆÀÌÅÛ °Ë»ö
+	//ì…‹íŠ¸ì•„ì´í…œ ê²€ìƒ‰
 	GLItemSet::GetInstance().SearchSetItem(m_vInfoPutOnSetItem, m_PutOnItems, SLOT_TSIZE, m_bUseArmSub );
 }
 
@@ -2044,7 +2044,7 @@ void GLCHARLOGIC::SUM_PASSIVE_BASIC( PGLSKILL pSkill, WORD wLev )
 		break;
 
 	case SKILL::EMFOR_SUMMON_HIRE:
-		// ¼ÒÈ¯ ÆÐ½Ãºê°¡ ÀÖ¾î¾ß¸¸ °í¿ë ¼ÒÈ¯¼ö¸¦ ÀÌ¿ëÇÒ ¼ö ÀÖ´Ù;
+		// ì†Œí™˜ íŒ¨ì‹œë¸Œê°€ ìžˆì–´ì•¼ë§Œ ê³ ìš© ì†Œí™˜ìˆ˜ë¥¼ ì´ìš©í•  ìˆ˜ ìžˆë‹¤;
 		m_sSummonable.bSummonable = true;
 		m_sSummonable.dwSummonLevel = wLev;
 		SummonStateVisibleUpdate();
@@ -2162,7 +2162,7 @@ void GLCHARLOGIC::SUM_PASSIVE_SPEC( PGLSKILL pSkill, WORD wLev )
 			break;
 
 		case EMSPECA_ATTACKVELO:
-			//	°ø°Ý ¼Óµµ °è³äÀÌ¹Ç·Î ( °ø°Ý ½Ã°£À» -0.1 (-10%) °¨¼Ò ½ÃÅ°±â À§ÇØ¼­´Â ºÎÈ£ ¹ÝÀüÀ» ÇÏ¿©¾ßÇÔ. )
+			//	ê³µê²© ì†ë„ ê³„ë…ì´ë¯€ë¡œ ( ê³µê²© ì‹œê°„ì„ -0.1 (-10%) ê°ì†Œ ì‹œí‚¤ê¸° ìœ„í•´ì„œëŠ” ë¶€í˜¸ ë°˜ì „ì„ í•˜ì—¬ì•¼í•¨. )
 			m_sSUM_PASSIVE.m_fATTVELO -= sSPEC.fVAR1;
 			break;
 
@@ -2241,7 +2241,7 @@ void GLCHARLOGIC::SUM_PASSIVE ()
 
 		const SCHARSKILL	&sCharSkill = (*iter).second;
 
-		// ¹è¿î ½ºÅ³ÀÌ À¯È¿ÇÑÁö¸¦ °Ë»çÇÑ´Ù;
+		// ë°°ìš´ ìŠ¤í‚¬ì´ ìœ íš¨í•œì§€ë¥¼ ê²€ì‚¬í•œë‹¤;
 		const EMSKILL_VALIDATION emSkillValidation = VALIDATION_EXPSKILL( sCharSkill.sNativeID.dwID );
 		if ( EMSKILL_VALIDATION_OK != emSkillValidation )
 		{
@@ -2265,7 +2265,7 @@ void GLCHARLOGIC::SUM_PASSIVE ()
 			if( pSkill->m_sBASIC.emROLE != SKILL::EMROLE_PASSIVE )
 				continue;
 
-			//	Note : ¾ÆÀÌÅÛ Âø¿ë Á¶°Ç °Ë»ç.
+			//	Note : ì•„ì´í…œ ì°©ìš© ì¡°ê±´ ê²€ì‚¬.
 			//
 			bool				bvalid_left		= true;
 			bool				bvalid_right	= true;
@@ -2315,7 +2315,7 @@ void GLCHARLOGIC::INIT_RECOVER ( int nRECOVER )
 	m_sMP.CHECKMIN ( (m_sMP.nMax * nRECOVER) / 100 + 1 );
 	m_sSP.CHECKMIN ( (m_sSP.nMax * nRECOVER) / 100 + 1 );
 
-	// CP ÃÊ±âÈ­
+	// CP ì´ˆê¸°í™”
 //	m_sCP.SetData( 0, MAX_CP );
 
 	for ( unsigned int _i(EMBLOW_MULTI); _i--; )
@@ -2332,7 +2332,7 @@ void GLCHARLOGIC::RELEASE_SLOT_ITEM ( EMSLOT _slot )
 {
 	m_PutOnItems[_slot] = SITEMCUSTOM ( SNATIVEID(false) );
 
-	//	Note : ¾ÆÀÌÅÛ Æ÷ÀÎÅÍ ÃÊ±âÈ­.
+	//	Note : ì•„ì´í…œ í¬ì¸í„° ì´ˆê¸°í™”.
 	//
 	m_pITEMS[_slot] = NULL;
 }
@@ -2341,7 +2341,7 @@ void GLCHARLOGIC::SLOT_ITEM ( const SITEMCUSTOM &sItemCustom, EMSLOT _slot )
 {
 	m_PutOnItems[_slot] = sItemCustom;
 
-	//	Note : ¾ÆÀÌÅÛ Æ÷ÀÎÅÍ ÃÊ±âÈ­.
+	//	Note : ì•„ì´í…œ í¬ì¸í„° ì´ˆê¸°í™”.
 	//
 	if ( VALID_SLOT_ITEM(_slot) )
 		m_pITEMS[_slot] =  GLogicData::GetInstance().GetItem ( m_PutOnItems[_slot].GetNativeID() );
@@ -2351,7 +2351,7 @@ void GLCHARLOGIC::HOLD_ITEM( const SITEMCUSTOM& sItemCustom )
 {
 	m_PutOnItems[SLOT_HOLD] = sItemCustom;
 
-	//	Note : ¾ÆÀÌÅÛ Æ÷ÀÎÅÍ ÃÊ±âÈ­.
+	//	Note : ì•„ì´í…œ í¬ì¸í„° ì´ˆê¸°í™”.
 	//
 	if ( VALID_SLOT_ITEM( SLOT_HOLD ) )
 		m_pITEMS[SLOT_HOLD] = GLogicData::GetInstance().GetItem( m_PutOnItems[SLOT_HOLD].GetNativeID() );
@@ -2361,13 +2361,13 @@ void GLCHARLOGIC::RELEASE_HOLD_ITEM ()
 {
 	m_PutOnItems[SLOT_HOLD] = SITEMCUSTOM ( SNATIVEID(false) );
 
-	//	Note : ¾ÆÀÌÅÛ Æ÷ÀÎÅÍ ÃÊ±âÈ­.
+	//	Note : ì•„ì´í…œ í¬ì¸í„° ì´ˆê¸°í™”.
 	//
 	m_pITEMS[SLOT_HOLD] = NULL;
 }
 
 
-//	¿Þ¼Õ, ¿À¸¥¼Õ ¾ÆÀÌÅÛÁß¿¡¼­ 'BLOW' ¼Ó¼ºÀÌ ÀÖ´Â ¾ÆÀÌÅÛÀ» ¹ÝÈ¯.
+//	ì™¼ì†, ì˜¤ë¥¸ì† ì•„ì´í…œì¤‘ì—ì„œ 'BLOW' ì†ì„±ì´ ìžˆëŠ” ì•„ì´í…œì„ ë°˜í™˜.
 SITEM* GLCHARLOGIC::GET_ELMT_ITEM ()
 {
 	EMSLOT emRHand = GetCurRHand();
@@ -2394,7 +2394,7 @@ BOOL GLCHARLOGIC::INIT_DATA ( BOOL bNEW, BOOL bReGen, float fCONFT_POINT_RATE, b
 	m_CHARINDEX = GETCHARINDEX ();
 	const GLCONST_CHARCLASS &cCHARCONST = GLCONST_CHAR::cCONSTCLASS[m_CHARINDEX];
 
-	//	Note : ¾ÆÀÌÅÛ Æ÷ÀÎÅÍ °¡Á®¿À±â.
+	//	Note : ì•„ì´í…œ í¬ì¸í„° ê°€ì ¸ì˜¤ê¸°.
 	//
 	memset ( m_pITEMS, 0x00, sizeof(SITEM*)*SLOT_TSIZE );
 	for( int i = 0; i < SLOT_TSIZE; i++ )
@@ -2403,13 +2403,13 @@ BOOL GLCHARLOGIC::INIT_DATA ( BOOL bNEW, BOOL bReGen, float fCONFT_POINT_RATE, b
 		{
 			m_pITEMS[i] = GLogicData::GetInstance().GetItem ( m_PutOnItems[i].GetNativeID() );
 
-			//	¾ÆÀÌÅÛ Å×ÀÌºí¿¡ ¾ø´Â ¾ÆÀÌÅÛÀº »èÁ¦.
+			//	ì•„ì´í…œ í…Œì´ë¸”ì— ì—†ëŠ” ì•„ì´í…œì€ ì‚­ì œ.
 			if ( !m_pITEMS[i] )
 				RELEASE_SLOT_ITEM ( EMSLOT(i) );
 		}
 	}
 
-	//	Note : ADD °ª °è»ê.
+	//	Note : ADD ê°’ ê³„ì‚°.
 	SUM_ADDITION( fCONFT_POINT_RATE );
 
 	if ( bNEW )
@@ -2471,7 +2471,7 @@ BOOL GLCHARLOGIC::INIT_DATA ( BOOL bNEW, BOOL bReGen, float fCONFT_POINT_RATE, b
 		}
 	}
 	
-	//	ÇöÀç ·¹º§¿¡¼­ º¸À¯°¡´ÉÇÑ ÃÖ´ë °æÇèÄ¡ °è»ê.
+	//	í˜„ìž¬ ë ˆë²¨ì—ì„œ ë³´ìœ ê°€ëŠ¥í•œ ìµœëŒ€ ê²½í—˜ì¹˜ ê³„ì‚°.
 	m_sExperience.lnMax = GET_LEVELUP_EXP();
 	
 	if( bInitRemainExp )
@@ -2480,17 +2480,17 @@ BOOL GLCHARLOGIC::INIT_DATA ( BOOL bNEW, BOOL bReGen, float fCONFT_POINT_RATE, b
 	return TRUE;
 }
 
-// ¼ÒÈ¯¼öÀÇ µ¥¹ÌÁö °è»ê
+// ì†Œí™˜ìˆ˜ì˜ ë°ë¯¸ì§€ ê³„ì‚°
 const int GLCHARLOGIC::GETSUMMONDAMGE ()
 {
-	// °¢ ¼Õ¿¡ ³¢°í ÀÖ´Â ¾ÆÀÌÅÛ;
+	// ê° ì†ì— ë¼ê³  ìžˆëŠ” ì•„ì´í…œ;
 	EMSLOT emRHand = GetCurRHand();
 	EMSLOT emLHand = GetCurLHand();
 
-	// ±âº» ´ë¹ÌÁö;
+	// ê¸°ë³¸ ëŒ€ë¯¸ì§€;
 	GLDWDATA gdDamage(m_gdDAMAGE_SKILL);
 
-	// ºÎÀû, ÃÑ¾Ë µîÀÇ ´ë¹ÌÁö ÇÕ»ê;
+	// ë¶€ì , ì´ì•Œ ë“±ì˜ ëŒ€ë¯¸ì§€ í•©ì‚°;
 	/*SITEM* pLItem = GET_SLOT_ITEMDATA(emLHand);
 	if ( pLItem )
 	{
@@ -2503,7 +2503,7 @@ const int GLCHARLOGIC::GETSUMMONDAMGE ()
 	gdDamage.nNow  += int(sDATA.wLow);
 	gdDamage.nMax += int(sDATA.wHigh);
 
-	// Stat Å¸ÀÔº° °ø½Ä º¯È­;
+	// Stat íƒ€ìž…ë³„ ê³µì‹ ë³€í™”;
 	SKILL::EMAPPLY emApply = GetStatType();
 	switch ( emApply )
 	{
@@ -2516,26 +2516,26 @@ const int GLCHARLOGIC::GETSUMMONDAMGE ()
 		gdDamage.nMax += m_sSUMITEM.gdDamage.nMax;
 		break;
 	case SKILL::EMAPPLY_MAGIC:
-		// ¸¶·ÂÄ¡ÀÇ °æ¿ì ¸¶·ÂÄ¡¿¡ ´Ù Æ÷ÇÔµÇ¾î ÀÖ´Ù;
+		// ë§ˆë ¥ì¹˜ì˜ ê²½ìš° ë§ˆë ¥ì¹˜ì— ë‹¤ í¬í•¨ë˜ì–´ ìžˆë‹¤;
 		break;
 	}
 
-	// ´ë¹ÌÁö°¡ À½¼öÀÏ °æ¿ìÀÇ ¿¹¿ÜÃ³¸®;
+	// ëŒ€ë¯¸ì§€ê°€ ìŒìˆ˜ì¼ ê²½ìš°ì˜ ì˜ˆì™¸ì²˜ë¦¬;
 	gdDamage.nNow = gdDamage.nNow < 0 ? 0 : gdDamage.nNow;
 	gdDamage.nMax = gdDamage.nMax < 0 ? 0 : gdDamage.nMax;
 
-	// Stat Å¸ÀÔ º° °ÝÅõÄ¡, »ç°ÝÄ¡, ¸¶·ÂÄ¡ ¹Ý¿µ;
+	// Stat íƒ€ìž… ë³„ ê²©íˆ¬ì¹˜, ì‚¬ê²©ì¹˜, ë§ˆë ¥ì¹˜ ë°˜ì˜;
 	gdDamage.VAR_PARAM( m_sumPowerAttribute[ emApply ] );
 
-	// °ø°Ý·Â, º¯È­À² ¹Ý¿µ;
+	// ê³µê²©ë ¥, ë³€í™”ìœ¨ ë°˜ì˜;
 	gdDamage.nNow  = int(float(gdDamage.nNow)  * m_fDamageRate);
 	gdDamage.nMax = int(float(gdDamage.nMax) * m_fDamageRate);
 
-	// ´ë¹ÌÁö°¡ À½¼öÀÏ °æ¿ìÀÇ ¿¹¿ÜÃ³¸®;
+	// ëŒ€ë¯¸ì§€ê°€ ìŒìˆ˜ì¼ ê²½ìš°ì˜ ì˜ˆì™¸ì²˜ë¦¬;
 	gdDamage.nNow = gdDamage.nNow < 0 ? 0 : gdDamage.nNow;
 	gdDamage.nMax = gdDamage.nMax < 0 ? 0 : gdDamage.nMax;
 
-	// ´ë¹ÌÁö ÃÖ´ë ÃÖ¼Ò°ª »çÀÌÀÇ ·£´ý ´ë¹ÌÁö °áÁ¤;
+	// ëŒ€ë¯¸ì§€ ìµœëŒ€ ìµœì†Œê°’ ì‚¬ì´ì˜ ëžœë¤ ëŒ€ë¯¸ì§€ ê²°ì •;
 	const int nDAMAGE_NOW(int(gdDamage.nNow + (gdDamage.nMax-gdDamage.nNow) * sc::Random::RANDOM_POS()));
 
 	return nDAMAGE_NOW;
@@ -2556,7 +2556,7 @@ void GLCHARLOGIC::RELEASE_ENDURE_PROC(void)
 {
 	const DWORD nRELEASE_ENDURE = m_sRELEASE_ENDURE.nRELEASE_ENDURE;
 	if ( nRELEASE_ENDURE )
-	{ // ÇÇ°Ý½Ã ½ºÅ³ È¿°ú ÇØÁ¦ ½ºÅ³ÀÌ °É·ÁÀÖ¾ú´Ù¸é Ã³¸®;  // ÀÏ¹Ý °ø°Ý ÇÇÇØ;
+	{ // í”¼ê²©ì‹œ ìŠ¤í‚¬ íš¨ê³¼ í•´ì œ ìŠ¤í‚¬ì´ ê±¸ë ¤ìžˆì—ˆë‹¤ë©´ ì²˜ë¦¬;  // ì¼ë°˜ ê³µê²© í”¼í•´;
 		const DWORD dwPercentage = sc::Random::getInstance().GetPercent();
 		for ( unsigned int _i = 0; _i < nRELEASE_ENDURE; ++_i )
 		{			
@@ -2619,8 +2619,8 @@ void GLCHARLOGIC::RECEIVE_EVENTFACT_END ( const EMGM_EVENT_TYPE emType )
 	m_sEVENTFACT.ResetEVENT( emType );
 }
 
-//	Note : ? ¾ÆÀÌÅÛÀÇ À¯È¿ ½Ã°£À» °»½Å½ÃÅ²´Ù.
-//			¸®ÅÏ ÄÚµå´Â Á¾·á½ÃÁ¡¿¡ false, ±×¿Ü »çÇ×¿¡ true
+//	Note : ? ì•„ì´í…œì˜ ìœ íš¨ ì‹œê°„ì„ ê°±ì‹ ì‹œí‚¨ë‹¤.
+//			ë¦¬í„´ ì½”ë“œëŠ” ì¢…ë£Œì‹œì ì— false, ê·¸ì™¸ ì‚¬í•­ì— true
 //
 bool GLCHARLOGIC::UPDATE_QITEMFACT ( float fElapsedTime )
 {
@@ -2639,8 +2639,8 @@ bool GLCHARLOGIC::UPDATE_QITEMFACT ( float fElapsedTime )
 
 void GLCHARLOGIC::UPDATE_MAX_POINT ( float fCONFT_POINT_RATE, const bool bRATE_MAINTENANCE )
 {
-	EMCHARINDEX emCI = GETCHARINDEX ();										//	ÄÉ¸¯ÅÍÀÇ Á¾·ù ÀÎµ¦½º.
-	const GLCONST_CHARCLASS &cCHARCONST = GLCONST_CHAR::cCONSTCLASS[emCI];	//	ÄÉ¸¯ÅÍÀÇ »ó¼öµé.
+	EMCHARINDEX emCI = GETCHARINDEX ();										//	ì¼€ë¦­í„°ì˜ ì¢…ë¥˜ ì¸ë±ìŠ¤.
+	const GLCONST_CHARCLASS &cCHARCONST = GLCONST_CHAR::cCONSTCLASS[emCI];	//	ì¼€ë¦­í„°ì˜ ìƒìˆ˜ë“¤.
 
     float fTotalHPRate = 0.0f;
     float fTotalMPRate = 0.0f;
@@ -2652,7 +2652,7 @@ void GLCHARLOGIC::UPDATE_MAX_POINT ( float fCONFT_POINT_RATE, const bool bRATE_M
 
 	int nHPTemp(0);
 	
-	// ·£´ý¿É¼Ç È¿°ú;
+	// ëžœë¤ì˜µì…˜ íš¨ê³¼;
 	const INT nSPRatioToHP(GetIncR_AllSPRatioToHp()*m_sSP.dwMax);
 //	GLOGICEX::VARIATION( nHPTemp, INT_MAX, int (float(m_sSUMSTATS_SKILL.wStr) * cCHARCONST.fHP_STR) + m_sSUMITEM.nHP + m_sSUM_PASSIVE.m_nHP + m_nHP_ADD_SKILL);
 	GLOGICEX::VARIATION( nHPTemp, INT_MAX, int (float(m_sSUMSTATS_SKILL.wStr * cCHARCONST.fHP_STR)) + m_sSUMITEM.nHP + m_sSUM_PASSIVE.m_nHP + m_nHP_ADD_SKILL + nSPRatioToHP);
@@ -2668,7 +2668,7 @@ void GLCHARLOGIC::UPDATE_MAX_POINT ( float fCONFT_POINT_RATE, const bool bRATE_M
 		if ( m_sSUMITEM.nInc_HP_PartyPlay != 0 )
 			GLOGICEX::VARIATION( m_sHP.nMax, INT_MAX, m_sSUMITEM.nInc_HP_PartyPlay);
 	}
-	// HPÁõÆø·üÀÌ ¾Æ¹«¸® °¨¼ÒÇØµµ MaxHP´Â 1ÀÌÇÏ·Î´Â ³»·Á°¥ ¼ö ¾ø´Ù. [7/16/2014 hsshin];
+	// HPì¦í­ë¥ ì´ ì•„ë¬´ë¦¬ ê°ì†Œí•´ë„ MaxHPëŠ” 1ì´í•˜ë¡œëŠ” ë‚´ë ¤ê°ˆ ìˆ˜ ì—†ë‹¤. [7/16/2014 hsshin];
 	if ( m_sHP.nMax <= 0 )
 		m_sHP.nMax = 1;
 
@@ -2690,11 +2690,11 @@ void GLCHARLOGIC::UPDATE_MAX_POINT ( float fCONFT_POINT_RATE, const bool bRATE_M
 	GLOGICEX::VARIATION(m_sSP.nMax, USHRT_MAX, int(float(nSPTemp) * fTotalSPRate ) );
 
 
-    //! ÁõÆøÀ²ÀÌ ´Þ¶óÁ³À»¶§ ÃÖÃÊ¿¡¸¸ Now°ªµµ °°ÀÌ º¯È­½ÃÅ°±â À§ÇÏ¿©
+    //! ì¦í­ìœ¨ì´ ë‹¬ë¼ì¡Œì„ë•Œ ìµœì´ˆì—ë§Œ Nowê°’ë„ ê°™ì´ ë³€í™”ì‹œí‚¤ê¸° ìœ„í•˜ì—¬
     if ( bRATE_MAINTENANCE && m_fHP_TOTALRATE != 0.0f )
 	{		
 		if ( static_cast<int>((m_fHP_TOTALRATE - fTotalHPRate) * 1000.0f) != 0 )
-		{ // float ¿ÀÂ÷·Î ÀÎÇØ 0.000001 Â÷ÀÌ°¡ ³­´Ù;
+		{ // float ì˜¤ì°¨ë¡œ ì¸í•´ 0.000001 ì°¨ì´ê°€ ë‚œë‹¤;
 			if ( nHPMax > 0 )
 				m_sHP.nNow = int(float(m_sHP.nNow) * (float(m_sHP.nMax) / float(nHPMax)));
 			else
@@ -2754,11 +2754,11 @@ void GLCHARLOGIC::PrevUPDATE_DATA(const float fElapsedTime)
 
 	m_fDamageRate = 1.0f + m_sSUM_PASSIVE.m_fDAMAGE_RATE;
 	m_fDefenseRate = 1.0f + m_sSUM_PASSIVE.m_fDEFENSE_RATE;
-	m_fHitRate = 1.0f;		//ÆÐ½Ãºê Ãß°¡ ¾ÈµÊ
-	m_fAvoidRate = 1.0f;	//ÆÐ½Ãºê Ãß°¡ ¾ÈµÊ
+	m_fHitRate = 1.0f;		//íŒ¨ì‹œë¸Œ ì¶”ê°€ ì•ˆë¨
+	m_fAvoidRate = 1.0f;	//íŒ¨ì‹œë¸Œ ì¶”ê°€ ì•ˆë¨
 
 	m_sSUMRESIST_SKILL = m_sSUMRESIST;
-	m_sSUMSTATS_SKILL = m_sSUMSTATS;	//¾ÆÀÌÅÛ ÀåÂø ½ºÅÝÀ» È®ÀÎÇÒ¶§ ÇöÀç ÇØ´ç ÃÊ±â°ªÀ» »ç¿ëÇÏ°í ÀÖ´Ù ¼öÁ¤ÇÒ¶§ °°ÀÌ ¼öÁ¤
+	m_sSUMSTATS_SKILL = m_sSUMSTATS;	//ì•„ì´í…œ ìž¥ì°© ìŠ¤í…Ÿì„ í™•ì¸í• ë•Œ í˜„ìž¬ í•´ë‹¹ ì´ˆê¸°ê°’ì„ ì‚¬ìš©í•˜ê³  ìžˆë‹¤ ìˆ˜ì •í• ë•Œ ê°™ì´ ìˆ˜ì •
 
 	m_sDamageSpec.RESET();
 	m_sDamageSpec = m_sSUM_PASSIVE.m_sDamageSpec;
@@ -3006,7 +3006,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
 		m_sRECVISIBLE.SET(spec.sSPEC);
 		break;
 
-    //	°ø°Ý ¼Óµµ °è³äÀÌ¹Ç·Î ( °ø°Ý ½Ã°£À» -0.1 (-10%) °¨¼Ò ½ÃÅ°±â À§ÇØ¼­´Â ºÎÈ£ ¹ÝÀüÀ» ÇÏ¿©¾ßÇÔ. )
+    //	ê³µê²© ì†ë„ ê³„ë…ì´ë¯€ë¡œ ( ê³µê²© ì‹œê°„ì„ -0.1 (-10%) ê°ì†Œ ì‹œí‚¤ê¸° ìœ„í•´ì„œëŠ” ë¶€í˜¸ ë°˜ì „ì„ í•˜ì—¬ì•¼í•¨. )
     case EMSPECA_ATTACKVELO:	
 		m_fATTVELO -= spec.sSPEC.fVAR1;
 		break;
@@ -3019,7 +3019,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
         }
 		break;
 
-    case EMSPECA_PSY_DAMAGE_REDUCE: // ½ºÅ³ È¿°ú ºñÀ² Àû¿ë. by luxes.
+    case EMSPECA_PSY_DAMAGE_REDUCE: // ìŠ¤í‚¬ íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	    if ( m_sDamageSpec.m_fPsyDamageReduce < spec.sSPEC.fVAR1 )
 	    {
 		    m_sDamageSpec.m_fPsyDamageReduce = spec.sSPEC.fVAR1;
@@ -3027,7 +3027,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
 	    }
 	    break;
 
-    case EMSPECA_MAGIC_DAMAGE_REDUCE: // ½ºÅ³ È¿°ú ºñÀ² Àû¿ë. by luxes.
+    case EMSPECA_MAGIC_DAMAGE_REDUCE: // ìŠ¤í‚¬ íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	    if ( m_sDamageSpec.m_fMagicDamageReduce < spec.sSPEC.fVAR1 )
 	    {
 		    m_sDamageSpec.m_fMagicDamageReduce = spec.sSPEC.fVAR1;
@@ -3035,7 +3035,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
 	    }
 	    break;
 
-    case EMSPECA_PSY_DAMAGE_REFLECTION: // ½ºÅ³ È¿°ú ºñÀ² Àû¿ë. by luxes.
+    case EMSPECA_PSY_DAMAGE_REFLECTION: // ìŠ¤í‚¬ íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	    if ( m_sDamageSpec.m_fPsyDamageReflection < spec.sSPEC.fVAR1 )
 	    {
 		    m_sDamageSpec.m_fPsyDamageReflection = spec.sSPEC.fVAR1;		
@@ -3045,7 +3045,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
 	    }
 	    break;
 
-    case EMSPECA_MAGIC_DAMAGE_REFLECTION: // ½ºÅ³ È¿°ú ºñÀ² Àû¿ë. by luxes.
+    case EMSPECA_MAGIC_DAMAGE_REFLECTION: // ìŠ¤í‚¬ íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	    if ( m_sDamageSpec.m_fMagicDamageReflection < spec.sSPEC.fVAR1 )
 	    {
 		    m_sDamageSpec.m_fMagicDamageReflection = spec.sSPEC.fVAR1;	
@@ -3055,7 +3055,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
 	    }
 	    break;
 
-    case EMSPECA_DEFENSE_SKILL_ACTIVE: // ½ºÅ³ È¿°ú ºñÀ² Àû¿ë. by luxes.
+    case EMSPECA_DEFENSE_SKILL_ACTIVE: // ìŠ¤í‚¬ íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	    {
 		    m_sDefenseSkill.m_dwSkillID = spec.sSPEC.dwNativeID;
 		    m_sDefenseSkill.m_wLevel = static_cast<WORD>(spec.sSPEC.dwFLAG);
@@ -3099,7 +3099,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
 	    }
 	    break;
 
-    case EMSPECA_CURSE: // ½ºÅ³ È¿°ú ºñÀ² Àû¿ë. by luxes.
+    case EMSPECA_CURSE: // ìŠ¤í‚¬ íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	    {
 		    if ( m_sDamageSpec.m_fDamageCurse < spec.sSPEC.fVAR1 )
 		    {
@@ -3121,8 +3121,8 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
     case EMSPECA_STUN:
 	    {
 		    m_dwActionLimit |= EMACTION_LIMIT_ITEM;
-		    //	´Ù¸¥ Ç×¸ñÀº »óÅÂÀÌ»ó ±âÀý È¿°ú·Î ´ëÃ¼
-		    m_fSTATE_MOVE_RATE = 0.0f;								//	±âÀý.
+		    //	ë‹¤ë¥¸ í•­ëª©ì€ ìƒíƒœì´ìƒ ê¸°ì ˆ íš¨ê³¼ë¡œ ëŒ€ì²´
+		    m_fSTATE_MOVE_RATE = 0.0f;								//	ê¸°ì ˆ.
 		    m_bSTATE_STUN = true;
 	    }
 	    break;
@@ -3155,7 +3155,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
     case EMSPECA_ITEMDROP_SPECIFIC:
         break;
 
-    case EMSPECA_VEHICLE_GETOFF: // ºÀÁÖ  
+    case EMSPECA_VEHICLE_GETOFF: // ë´‰ì£¼  
 		m_bSkillFactsSpecial[EMSPECA_VEHICLE_GETOFF] = DWORD(spec.sSPEC.fVAR2) ? true : false;
         break;
     case EMSPECA_LINK_HP:
@@ -3236,7 +3236,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
 	case EMSPECA_SP_VALUE:
 		m_nSP_ADD_SKILL			+= static_cast<int>( spec.sSPEC.fVAR1 );
 		break;
-	case EMSPECA_CP_VALUE:		//UPDATE_DATA¿¡ Ã³¸® ±¸¹® ¾øÀ½
+	case EMSPECA_CP_VALUE:		//UPDATE_DATAì— ì²˜ë¦¬ êµ¬ë¬¸ ì—†ìŒ
 		m_nCP_ADD_SKILL			+= static_cast<int>( spec.sSPEC.fVAR1 );
 		break;
 	
@@ -3326,9 +3326,9 @@ void GLCHARLOGIC::UPDATE_DATA_SkillSpecial( const SSKILLFACT& sSKEFF, const SKIL
     case EMSPECA_MOVEVELO_LIMIT:
         {
             if ( spec.sSPEC.fVAR1 >= 0.0f )
-                m_fMoveVeloLimit_Min = max(m_fMoveVeloLimit_Min, spec.sSPEC.fVAR1); // fVar1 : ÃÖ¼Ò ÀÌ¼ÓÁ¦ÇÑ (1.0 == 100%) ´õ Å« °ªÀ¸·Î °»½ÅµÈ´Ù.;
+                m_fMoveVeloLimit_Min = max(m_fMoveVeloLimit_Min, spec.sSPEC.fVAR1); // fVar1 : ìµœì†Œ ì´ì†ì œí•œ (1.0 == 100%) ë” í° ê°’ìœ¼ë¡œ ê°±ì‹ ëœë‹¤.;
             if ( spec.sSPEC.fVAR2 >= 0.0f )
-                m_fMoveVeloLimit_Max = min(m_fMoveVeloLimit_Max, spec.sSPEC.fVAR2); // fVar2 : ÃÖ´ë ÀÌ¼ÓÁ¦ÇÑ (1.0 == 100%) ´õ ÀÛÀº °ªÀ¸·Î °»½ÅµÈ´Ù.;
+                m_fMoveVeloLimit_Max = min(m_fMoveVeloLimit_Max, spec.sSPEC.fVAR2); // fVar2 : ìµœëŒ€ ì´ì†ì œí•œ (1.0 == 100%) ë” ìž‘ì€ ê°’ìœ¼ë¡œ ê°±ì‹ ëœë‹¤.;
         }
         break;
     } //switch
@@ -3338,11 +3338,11 @@ void GLCHARLOGIC::UPDATE_DATA_SetItemBonus()
 {
 	if ( !GLUseFeatures::GetInstance().IsUsingSetItemUse() ) return;
 
-	//¼ÂÆ® È¿°ú¿¡ Àû¿ë µÇ°í ÀÖÁö ¾Ê´Â º¯¼öÅ¸ÀÔµé ÃßÈÄ ¿É¼Ç Ã³¸®°¡ µÈ´Ù¸é »ç¿ëµÇ´Â º¯¼ö·Î º¯È¯ ÇØÁà¾ß ÇÑ´Ù
+	//ì…‹íŠ¸ íš¨ê³¼ì— ì ìš© ë˜ê³  ìžˆì§€ ì•ŠëŠ” ë³€ìˆ˜íƒ€ìž…ë“¤ ì¶”í›„ ì˜µì…˜ ì²˜ë¦¬ê°€ ëœë‹¤ë©´ ì‚¬ìš©ë˜ëŠ” ë³€ìˆ˜ë¡œ ë³€í™˜ í•´ì¤˜ì•¼ í•œë‹¤
 	SSKILLFACT			sNonuseSkilFact;
 	SDURATION_DAMAGE	sNonuseDamage;
 
-	//¼ÂÆ®È¿°ú¿¡ »ç¿ëµÉ º¯¼ö Å¸ÀÔSSPEC_ADDON_LEVEL
+	//ì…‹íŠ¸íš¨ê³¼ì— ì‚¬ìš©ë  ë³€ìˆ˜ íƒ€ìž…SSPEC_ADDON_LEVEL
 	for( UINT i = 0; i < m_vInfoPutOnSetItem.size(); ++i )
 	{
 		const SSETITEM *sSetItem = GLItemSet::GetInstance().GetInfoSetItem(m_vInfoPutOnSetItem[i].dwSetID);
@@ -3350,7 +3350,7 @@ void GLCHARLOGIC::UPDATE_DATA_SetItemBonus()
 
 		for( UINT j = 0; j < sSetItem->vecBonus.size(); ++j )
 		{
-			// ¼ÂÆ®¾ÆÀÌÅÛ¿¡ »ç¿ë °¡´ÉÇÑ ¿É¼Ç È®ÀÎ Ã³¸®´Â ÇÏÁö ¾Ê´Â´Ù !!È®ÀÎ¸¸!!
+			// ì…‹íŠ¸ì•„ì´í…œì— ì‚¬ìš© ê°€ëŠ¥í•œ ì˜µì…˜ í™•ì¸ ì²˜ë¦¬ëŠ” í•˜ì§€ ì•ŠëŠ”ë‹¤ !!í™•ì¸ë§Œ!!
 			if( !GLItemSet::GetInstance().IsUsableOpt(sSetItem->vecBonus[j].sSpec.emSPEC) ) continue;
 
 			if( m_vInfoPutOnSetItem[i].vItemID.size() >= sSetItem->vecBonus[j].byTerms )
@@ -3379,10 +3379,10 @@ void GLCHARLOGIC::UPDATE_DATA_SkillFacts(
         if ( !sSKEFF.IsAgeInfinite() )
             sSKEFF.fAGE -= fElapsedTime;
 
-		//	Å¬¶óÀÌ¾ðÆ®°¡ ¾Æ´Ò °æ¿ì ¿©±â¼­ ½ºÅ³ ÀÌÆåÆ®¸¦ ºñÈ°¼ºÈ­, Å¬¶óÀÌ¾ðÆ®´Â UpdateSkillEffect()¿¡¼­ ÇÔ.
+		//	í´ë¼ì´ì–¸íŠ¸ê°€ ì•„ë‹ ê²½ìš° ì—¬ê¸°ì„œ ìŠ¤í‚¬ ì´íŽ™íŠ¸ë¥¼ ë¹„í™œì„±í™”, í´ë¼ì´ì–¸íŠ¸ëŠ” UpdateSkillEffect()ì—ì„œ í•¨.
         if ( !bClient )
         {
-			// ¹Ý°ÝÀÌ ¼º°øÀûÀ¸·Î ÀÌ·ç¾îÁ³À» °æ¿ì ¹Ý°ÝÀ» ÇÏÁö ¾Ê´Â´Ù;
+			// ë°˜ê²©ì´ ì„±ê³µì ìœ¼ë¡œ ì´ë£¨ì–´ì¡Œì„ ê²½ìš° ë°˜ê²©ì„ í•˜ì§€ ì•ŠëŠ”ë‹¤;
 			if ( false == m_SkillCAIndex.IsAlive( i ) )
 			{
 				UPDATE_DATA_END( i );
@@ -3400,7 +3400,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillFacts(
 				m_bActionType[pSkill->m_sBASIC.emACTION_TYPE] = true;
 		} //if
 
-        // Note : Å» °Í Å¸°í È¿°ú À¯Áö.
+        // Note : íƒˆ ê²ƒ íƒ€ê³  íš¨ê³¼ ìœ ì§€.
         bool bKeepForType = true;
 
         if ( m_emVehicle != EMVEHICLE_OFF )
@@ -3480,7 +3480,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillFacts(
 
 		for ( DWORD j = 0; j < sSKEFF.vecADDON.size(); ++j )
 		{
-            // Note : Å» °Í Å¸°í È¿°ú À¯Áö.
+            // Note : íƒˆ ê²ƒ íƒ€ê³  íš¨ê³¼ ìœ ì§€.
             bool bKeepImpactAddonSkill = true;
             
             if ( m_emVehicle != EMVEHICLE_OFF )
@@ -3501,7 +3501,7 @@ void GLCHARLOGIC::UPDATE_DATA_SkillFacts(
 
 		for ( DWORD j = 0; j < sSKEFF.vecSPEC.size(); ++j )
 		{
-            // Note : Å» °Í Å¸°í È¿°ú À¯Áö.
+            // Note : íƒˆ ê²ƒ íƒ€ê³  íš¨ê³¼ ìœ ì§€.
             bool bKeepSpecAddonSkill = true;
 
             if ( m_emVehicle != EMVEHICLE_OFF )
@@ -3540,18 +3540,18 @@ void GLCHARLOGIC::UPDATE_DATA_BlowMulti( float fElapsedTime, BOOL bClient )
 		switch ( sSTATEBLOW.emBLOW )
 		{
 		case EMBLOW_NUMB:
-			m_fSTATE_MOVE_RATE += sSTATEBLOW.fSTATE_VAR1;			//	ÀÌµ¿¼Óµµ °¨¼Ò.
-			m_fSTATE_DELAY += sSTATEBLOW.fSTATE_VAR2;			//	µô·¡ÀÌ Áõ°¡.
+			m_fSTATE_MOVE_RATE += sSTATEBLOW.fSTATE_VAR1;			//	ì´ë™ì†ë„ ê°ì†Œ.
+			m_fSTATE_DELAY += sSTATEBLOW.fSTATE_VAR2;			//	ë”œëž˜ì´ ì¦ê°€.
 			break;
 
 		case EMBLOW_STUN:
-			m_fSTATE_MOVE_RATE = 0.0f;								//	±âÀý.
+			m_fSTATE_MOVE_RATE = 0.0f;								//	ê¸°ì ˆ.
 			m_bSTATE_PANT = true;
 			m_bSTATE_STUN = true;
 			break;
 
 		case EMBLOW_STONE:
-			m_fSTATE_MOVE_RATE += sSTATEBLOW.fSTATE_VAR1;			//	ÀÌµ¿¼Óµµ °¨¼Ò.
+			m_fSTATE_MOVE_RATE += sSTATEBLOW.fSTATE_VAR1;			//	ì´ë™ì†ë„ ê°ì†Œ.
 			m_fTempVarHP += sSTATEBLOW.fSTATE_VAR2*fElapsedTime;
 			break;
 
@@ -3560,8 +3560,8 @@ void GLCHARLOGIC::UPDATE_DATA_BlowMulti( float fElapsedTime, BOOL bClient )
 			break;
 
 		case EMBLOW_FROZEN:
-			m_fSTATE_MOVE_RATE += sSTATEBLOW.fSTATE_VAR1;			//	ÀÌµ¿¼Óµµ °¨¼Ò.
-			m_fSTATE_DAMAGE += sSTATEBLOW.fSTATE_VAR2;			//	´ë¹ÌÁö Áõ°¡.
+			m_fSTATE_MOVE_RATE += sSTATEBLOW.fSTATE_VAR1;			//	ì´ë™ì†ë„ ê°ì†Œ.
+			m_fSTATE_DAMAGE += sSTATEBLOW.fSTATE_VAR2;			//	ëŒ€ë¯¸ì§€ ì¦ê°€.
 			break;
 
 		case EMBLOW_MAD:
@@ -3586,13 +3586,13 @@ void GLCHARLOGIC::UPDATE_DATA_QItemFact()
 {
 	if ( m_sQITEMFACT.IsACTIVE() )
 	{
-        // Note : Å» °Í Å¸°í È¿°ú À¯Áö.
+        // Note : íƒˆ ê²ƒ íƒ€ê³  íš¨ê³¼ ìœ ì§€.
         bool	bKeepQBox = true;
         if ( m_emVehicle != EMVEHICLE_OFF )
         {
             for ( int i = 0; i < GLCONST_CHAR::wNON_APPLY_QBOX_ON_VEHICLE_NUM; i++ )
             {
-                // Note : Å» °Í Å¸°í ÀÖÀ» ¶§ Àû¿ë¾ÈÇÒ QBOX È¿°úµé.
+                // Note : íƒˆ ê²ƒ íƒ€ê³  ìžˆì„ ë•Œ ì ìš©ì•ˆí•  QBOX íš¨ê³¼ë“¤.
                 if ( m_sQITEMFACT.emType == GLCONST_CHAR::wNON_APPLY_QBOX_ON_VEHICLE[ i ] )
                 {
                     bKeepQBox = false;
@@ -3657,38 +3657,38 @@ void GLCHARLOGIC::UPDATE_DATA_LandEffects()
 
 		switch( landEffect.emLandEffectType ) 
 		{
-		case EMLANDEFFECT_ATK_SPEED: // °ø°Ý¼Óµµ
+		case EMLANDEFFECT_ATK_SPEED: // ê³µê²©ì†ë„
 			m_fATTVELO	  += landEffect.fValue;
 			break;
 
-		case EMLANDEFFECT_MOVE_SPEED: // ÀÌµ¿¼Óµµ
+		case EMLANDEFFECT_MOVE_SPEED: // ì´ë™ì†ë„
 			m_fSKILL_MOVE += landEffect.fValue;
 			break;
 
-		case EMLANDEFFECT_HP_RATE:	  // HP ÁõÆøÀ²
+		case EMLANDEFFECT_HP_RATE:	  // HP ì¦í­ìœ¨
 			m_fHP_RATE    += landEffect.fValue;
 			break;
 
-		case EMLANDEFFECT_MP_RATE:    // MP ÁõÆøÀ²
+		case EMLANDEFFECT_MP_RATE:    // MP ì¦í­ìœ¨
 			m_fMP_RATE    += landEffect.fValue;
 			break;
 
-		case EMLANDEFFECT_RECOVER_RATE: // È¸º¹À²
+		case EMLANDEFFECT_RECOVER_RATE: // íšŒë³µìœ¨
 			m_fBasicRateHP += landEffect.fValue;
 			m_fVariationRateHP += landEffect.fValue;
 			m_fVariationRateMP += landEffect.fValue;
 			m_fVariationRateSP += landEffect.fValue;
 			break;
 
-		case EMLANDEFFECT_DAMAGE_RATE:	// °ø°ÝÄ¡ º¯È­À²
+		case EMLANDEFFECT_DAMAGE_RATE:	// ê³µê²©ì¹˜ ë³€í™”ìœ¨
 			m_fDamageRate += landEffect.fValue;
 			break;
 
-		case EMLANDEFFECT_DEFENSE_RATE:	// ¹æ¾îÄ¡ º¯È­À²
+		case EMLANDEFFECT_DEFENSE_RATE:	// ë°©ì–´ì¹˜ ë³€í™”ìœ¨
 			m_fDefenseRate += landEffect.fValue;
 			break;
 
-		case EMLANDEFFECT_RESIST_RATE:	// ÀúÇ× ¼öÄ¡			
+		case EMLANDEFFECT_RESIST_RATE:	// ì €í•­ ìˆ˜ì¹˜			
 			m_sSUMRESIST_SKILL += (int)landEffect.fValue;
 			break;
 
@@ -3711,34 +3711,34 @@ void GLCHARLOGIC::UPDATE_DATA_MapEffects()
 
 		switch( mapEffect.emType ) 
 		{
-		case EMMAP_EFFECT_ATTACK_SPEED: // °ø°Ý¼Óµµ
+		case EMMAP_EFFECT_ATTACK_SPEED: // ê³µê²©ì†ë„
 			m_fATTVELO	  += mapEffect.fRate;
 			break;
 
-		case EMMAP_EFFECT_MOVE_SPEED: // ÀÌµ¿¼Óµµ
+		case EMMAP_EFFECT_MOVE_SPEED: // ì´ë™ì†ë„
 			m_fSKILL_MOVE += mapEffect.fRate;
 			break;
 
-		case EMMAP_EFFECT_HP_RATE:	  // HP ÁõÆø·ü
+		case EMMAP_EFFECT_HP_RATE:	  // HP ì¦í­ë¥ 
 			m_fHP_RATE    += mapEffect.fRate;
 			break;
 
-		case EMMAP_EFFECT_MP_RATE:    // MP ÁõÆø·ü
+		case EMMAP_EFFECT_MP_RATE:    // MP ì¦í­ë¥ 
 			m_fMP_RATE    += mapEffect.fRate;
 			break;
 
-		case EMMAP_EFFECT_ALL_RATE: // È¸º¹À²
+		case EMMAP_EFFECT_ALL_RATE: // íšŒë³µìœ¨
 			m_fBasicRateHP += mapEffect.fRate;
 			m_fVariationRateHP += mapEffect.fRate;
 			m_fVariationRateMP += mapEffect.fRate;
 			m_fVariationRateSP += mapEffect.fRate;
 			break;
 
-		case EMMAP_EFFECT_DAMAGE_RATE:	// °ø°ÝÄ¡ º¯È­À²
+		case EMMAP_EFFECT_DAMAGE_RATE:	// ê³µê²©ì¹˜ ë³€í™”ìœ¨
 			m_fDamageRate += mapEffect.fRate;
 			break;
 
-		case EMMAP_EFFECT_DEFENSE_RATE:	// ¹æ¾îÄ¡ º¯È­À²
+		case EMMAP_EFFECT_DEFENSE_RATE:	// ë°©ì–´ì¹˜ ë³€í™”ìœ¨
 			m_fDefenseRate += mapEffect.fRate;
 			break;
 		} //switch
@@ -3747,7 +3747,7 @@ void GLCHARLOGIC::UPDATE_DATA_MapEffects()
 
 void GLCHARLOGIC::UPDATE_DATA_PetSkill( float fElapsedTime )
 {
-	//		  ¼öÄ¡°ªÀÇ ÃÖ´ëÄ¡¸¸ Àû¿ëµÈ´Ù (Áßº¹ ½ºÅ³)
+	//		  ìˆ˜ì¹˜ê°’ì˜ ìµœëŒ€ì¹˜ë§Œ ì ìš©ëœë‹¤ (ì¤‘ë³µ ìŠ¤í‚¬)
 	FLOAT fPETSKILL_INCR_HP		= 0.0f;
 	FLOAT fPETSKILL_INCR_MP		= 0.0f;
 	FLOAT fPETSKILL_INCR_SP		= 0.0f;
@@ -3760,23 +3760,23 @@ void GLCHARLOGIC::UPDATE_DATA_PetSkill( float fElapsedTime )
 		{
 			switch ( m_sPETSKILLFACT[i].emTYPE )
 			{
-			case SKILL::EMFOR_PET_HEAL:				//	ÁÖÀÎÀÇ HP È¸º¹ ¼Óµµ »ó½Â
+			case SKILL::EMFOR_PET_HEAL:				//	ì£¼ì¸ì˜ HP íšŒë³µ ì†ë„ ìƒìŠ¹
                 fPETSKILL_INCR_HP = __max(fPETSKILL_INCR_HP, m_sPETSKILLFACT[i].fMVAR);
 				break;
-			case SKILL::EMFOR_PET_SUPPROT:			//	ÁÖÀÎÀÇ HP, MP, SP È¸º¹·ü »ó½Â
+			case SKILL::EMFOR_PET_SUPPROT:			//	ì£¼ì¸ì˜ HP, MP, SP íšŒë³µë¥  ìƒìŠ¹
                 fPETSKILL_INCR_HP = __max(fPETSKILL_INCR_HP, m_sPETSKILLFACT[i].fMVAR);
                 fPETSKILL_INCR_MP = __max(fPETSKILL_INCR_MP, m_sPETSKILLFACT[i].fMVAR);
                 fPETSKILL_INCR_SP = __max(fPETSKILL_INCR_SP, m_sPETSKILLFACT[i].fMVAR);
 				break;
-			case SKILL::EMFOR_PET_BACKUP_ATK:		//	ÁÖÀÎÀÇ °ø°Ý·Â(À²) »ó½Â
+			case SKILL::EMFOR_PET_BACKUP_ATK:		//	ì£¼ì¸ì˜ ê³µê²©ë ¥(ìœ¨) ìƒìŠ¹
                 fPETSKILL_DAMAGERATE = __max(fPETSKILL_DAMAGERATE, m_sPETSKILLFACT[i].fMVAR/100.0f);
 				break;
-			case SKILL::EMFOR_PET_BACKUP_DEF:		//	ÁÖÀÎÀÇ ¹æ¾î·Â(À²) »ó½Â
+			case SKILL::EMFOR_PET_BACKUP_DEF:		//	ì£¼ì¸ì˜ ë°©ì–´ë ¥(ìœ¨) ìƒìŠ¹
                 fPETSKILL_DEFENSERATE = __max(fPETSKILL_DEFENSERATE, m_sPETSKILLFACT[i].fMVAR/100.0f);
 				break;
 			};
 
-            // ½ºÅ³ ¶óÀÌÇÁÅ¸ÀÓ °»½Å
+            // ìŠ¤í‚¬ ë¼ì´í”„íƒ€ìž„ ê°±ì‹ 
             if ( !m_sPETSKILLFACT[i].IsAgeInfinite() )
                 m_sPETSKILLFACT[i].fAGE -= fElapsedTime;    
 		}
@@ -3794,8 +3794,8 @@ void GLCHARLOGIC::UPDATE_DATA_Stats( int& nSUM_PA, int& nSUM_SA, int& nSUM_MA )
 {
 	if ( m_sSUMSTATS_SKILL != m_sSUMSTATS )
 	{	
-		EMCHARINDEX emCI = GETCHARINDEX ();										//	ÄÉ¸¯ÅÍÀÇ Á¾·ù ÀÎµ¦½º.
-		const GLCONST_CHARCLASS &cCHARCONST = GLCONST_CHAR::cCONSTCLASS[emCI];	//	ÄÉ¸¯ÅÍÀÇ »ó¼öµé.
+		EMCHARINDEX emCI = GETCHARINDEX ();										//	ì¼€ë¦­í„°ì˜ ì¢…ë¥˜ ì¸ë±ìŠ¤.
+		const GLCONST_CHARCLASS &cCHARCONST = GLCONST_CHAR::cCONSTCLASS[emCI];	//	ì¼€ë¦­í„°ì˜ ìƒìˆ˜ë“¤.
 
 		nSUM_PA += static_cast<int>(( ( m_sSUMSTATS_SKILL.wPow - m_sSUMSTATS.wPow ) * cCHARCONST.fPA_POW ) + 
 						   ( ( m_sSUMSTATS_SKILL.wDex - m_sSUMSTATS.wDex ) * cCHARCONST.fPA_DEX ));		
@@ -3807,7 +3807,7 @@ void GLCHARLOGIC::UPDATE_DATA_Stats( int& nSUM_PA, int& nSUM_SA, int& nSUM_MA )
 						   ( ( m_sSUMSTATS_SKILL.wSpi - m_sSUMSTATS.wSpi ) * cCHARCONST.fMA_SPI ) +		
 						   ( ( m_sSUMSTATS_SKILL.wInt - m_sSUMSTATS.wInt ) * cCHARCONST.fMA_INT ));
 
-		//	Note : ¸íÁßÀ², È¸ÇÇÀ² °è»ê.
+		//	Note : ëª…ì¤‘ìœ¨, íšŒí”¼ìœ¨ ê³„ì‚°.
 		m_nSUM_HIT += int ( ( m_sSUMSTATS_SKILL.wDex - m_sSUMSTATS.wDex ) * cCHARCONST.fHIT_DEX );
 		m_nSUM_AVOID += int ( ( m_sSUMSTATS_SKILL.wDex - m_sSUMSTATS.wDex ) * cCHARCONST.fAVOID_DEX );
 		m_nDEFENSE_SKILL += int ( ( m_sSUMSTATS_SKILL.wDex - m_sSUMSTATS.wDex ) * cCHARCONST.fDEFENSE_DEX );
@@ -3817,7 +3817,7 @@ void GLCHARLOGIC::UPDATE_DATA_Stats( int& nSUM_PA, int& nSUM_SA, int& nSUM_MA )
 
 void GLCHARLOGIC::UPDATE_DATA(float fTime, float fElapsedTime, BOOL bClient, float fCONFT_POINT_RATE)
 {
-	//	»ç¿ëµÈ ½ºÅ³ µô·¡ÀÌ °»½Å.
+	//	ì‚¬ìš©ëœ ìŠ¤í‚¬ ë”œëž˜ì´ ê°±ì‹ .
 	UPDATESKILLDELAY ( fElapsedTime );
 
 	PrevUPDATE_DATA(fElapsedTime);
@@ -3833,7 +3833,7 @@ void GLCHARLOGIC::UPDATE_DATA(float fTime, float fElapsedTime, BOOL bClient, flo
 	
 	UPDATE_DATA_SetItemBonus();
 
-	//	Memo :	? ¾ÆÀÌÅÛ ÀÌº¥Æ® Àû¿ë
+	//	Memo :	? ì•„ì´í…œ ì´ë²¤íŠ¸ ì ìš©
 	if( m_sEVENTFACT.IsACTIVE( EMGM_EVENT_SPEED ) )
 		m_fSKILL_MOVE += (m_sEVENTFACT.wSpeed/100.0f);
 
@@ -3843,7 +3843,7 @@ void GLCHARLOGIC::UPDATE_DATA(float fTime, float fElapsedTime, BOOL bClient, flo
 	if( m_sEVENTFACT.IsACTIVE( EMGM_EVENT_ATTACK ) )
 		m_fDamageRate += (m_sEVENTFACT.wAttack/100.0f);
 
-    // IP Event Àû¿ë.
+    // IP Event ì ìš©.
     if ( m_sEVENTFACT.IsIPEvent() )
     {
         DWORD AttackValue_IPEvent = ran_event::GLIPEvent::Instance()->GetAttackValue();
@@ -3890,16 +3890,16 @@ void GLCHARLOGIC::UPDATE_DATA(float fTime, float fElapsedTime, BOOL bClient, flo
     }
     //
 
-	// Note : ÆÖÀÇ º¸Á¶½ºÅ³ Ã³¸®
+	// Note : íŒ»ì˜ ë³´ì¡°ìŠ¤í‚¬ ì²˜ë¦¬
 	UPDATE_DATA_PetSkill( fElapsedTime );
 
-	// ÁöÇü È¿°ú Ã³¸®
+	// ì§€í˜• íš¨ê³¼ ì²˜ë¦¬
 	UPDATE_DATA_LandEffects();
 
-	//	¸Ê È¿°úµé
+	//	ë§µ íš¨ê³¼ë“¤
 	UPDATE_DATA_MapEffects();
 
-	//	Áö¼Ó µ¥¹ÌÁö °»½Å
+	//	ì§€ì† ë°ë¯¸ì§€ ê°±ì‹ 
 	for ( int i = 0; i < EMELEMENT_MAXNUM; ++i ) 
 	{
 		if ( !m_sDurDamage[i].IsEqual( sDurDamage[i] ) )
@@ -3909,38 +3909,38 @@ void GLCHARLOGIC::UPDATE_DATA(float fTime, float fElapsedTime, BOOL bClient, flo
 		}
 	}
 
-	//	½ºÅ³È¿°ú·Î ½ºÅÈÀÌ Æ²·ÁÁö¸é °è»êÀ» ´Ù½Ã ÇÑ´Ù.
+	//	ìŠ¤í‚¬íš¨ê³¼ë¡œ ìŠ¤íƒ¯ì´ í‹€ë ¤ì§€ë©´ ê³„ì‚°ì„ ë‹¤ì‹œ í•œë‹¤.
 	UPDATE_DATA_Stats( nSUM_PA, nSUM_SA, nSUM_MA );
 
-	//	Note : HP, MP, SP ÃÑ·® È®Á¤.
+	//	Note : HP, MP, SP ì´ëŸ‰ í™•ì •.
 	//
 	UPDATE_MAX_POINT ( fCONFT_POINT_RATE );
 
-	//	¹æ¾î·Â. º¯È­À² ¹Ý¿µ.
+	//	ë°©ì–´ë ¥. ë³€í™”ìœ¨ ë°˜ì˜.
 	m_nDEFENSE_SKILL = int ( m_nDEFENSE_SKILL * m_fDefenseRate );
 	if ( m_nDEFENSE_SKILL < 0 )
 		m_nDEFENSE_SKILL = 1;
 	
-	//¸íÁß·ü, º¯È­À² ¹Ý¿µ.
+	//ëª…ì¤‘ë¥ , ë³€í™”ìœ¨ ë°˜ì˜.
 	m_nSUM_HIT = int ( m_nSUM_HIT * m_fHitRate );	
 
-	//È¸ÇÇÀ² º¯È­À² ¹Ý¿µ
+	//íšŒí”¼ìœ¨ ë³€í™”ìœ¨ ë°˜ì˜
 	m_nSUM_AVOID = int ( m_nSUM_AVOID * m_fAvoidRate );	
 
 	m_sSUMRESIST_SKILL.LIMIT();
 
-	//	°ø°Ý ¼Óµµ. ( Áö¼Ó skill ¼Ó¼º °¡»êµÈ ºÎºÐ¿¡ state, passive skill ¼Ó¼º °¡»ê. )
+	//	ê³µê²© ì†ë„. ( ì§€ì† skill ì†ì„± ê°€ì‚°ëœ ë¶€ë¶„ì— state, passive skill ì†ì„± ê°€ì‚°. )
 	m_fATTVELO += m_fSTATE_MOVE_RATE + m_sSUM_PASSIVE.m_fATTVELO;
 
 	m_fSTATE_DELAY += m_fSKILLDELAY + m_sSUM_PASSIVE.m_fSKILLDELAY;
 
-	//	°ø°Ý °¡´É°Å¸®.
+	//	ê³µê²© ê°€ëŠ¥ê±°ë¦¬.
 	m_wSUM_ATTRANGE = m_wATTRANGE + m_wATTRANGE_SKILL;
 
-	//	½ºÅ³ È¿°ú·Î º¯°æµÈ µ¥¹ÌÁö Àû¿ë ¹× °ø°Ý·Â. º¯È­À² ¹Ý¿µ;
+	//	ìŠ¤í‚¬ íš¨ê³¼ë¡œ ë³€ê²½ëœ ë°ë¯¸ì§€ ì ìš© ë° ê³µê²©ë ¥. ë³€í™”ìœ¨ ë°˜ì˜;
 	m_gdDAMAGE_BASIC = m_gdDAMAGE_SKILL;
 
-	//	°ÝÅõÄ¡ »ç°ÝÄ¡ ¸¶·ÂÄ¡ ¼³Á¤.
+	//	ê²©íˆ¬ì¹˜ ì‚¬ê²©ì¹˜ ë§ˆë ¥ì¹˜ ì„¤ì •.
 	const float fAllHitRatioToMelee = GetIncR_AllHitRatioToMelee();
 	const float fAllHitRatioToRange = GetIncR_AllHitRatioToRange();
 	const float fAllHitRatioToMagic = GetIncR_AllHitRatioToMagic();
@@ -3957,7 +3957,7 @@ void GLCHARLOGIC::UPDATE_DATA(float fTime, float fElapsedTime, BOOL bClient, flo
 	const int nTotalMagic(m_powerAttribute[SKILL::EMAPPLY_MAGIC] + nSUM_MA + m_nMA_ADD + nAllHitRatioToMagic);
 	m_sumPowerAttribute[SKILL::EMAPPLY_MAGIC] = nTotalMagic < 0 ? 0 : nTotalMagic;
 
-	// °ø°Ý·Â;
+	// ê³µê²©ë ¥;
 	const float fAllMPRatioToAttack = GetIncR_AllMPRatioToAttack();
 	const int nAllMPRatioToAttack = static_cast< const int >( m_sMP.nMax * fAllMPRatioToAttack );
 
@@ -3968,11 +3968,11 @@ void GLCHARLOGIC::UPDATE_DATA(float fTime, float fElapsedTime, BOOL bClient, flo
 	m_gdDAMAGE_BASIC.nMax = nDamageHigh < 0 ? 0 : nDamageHigh;	
 	
 	if ( ISLONGRANGE_ARMS() )
-		m_gdDAMAGE_BASIC.VAR_PARAM (m_sumPowerAttribute[SKILL::EMAPPLY_RANGE]);	//	Àå°Å¸® °ø°Ý.
+		m_gdDAMAGE_BASIC.VAR_PARAM (m_sumPowerAttribute[SKILL::EMAPPLY_RANGE]);	//	ìž¥ê±°ë¦¬ ê³µê²©.
 	else
-		m_gdDAMAGE_BASIC.VAR_PARAM (m_sumPowerAttribute[SKILL::EMAPPLY_MELEE]);	//	±ÙÁ¢ °ø°Ý.	
+		m_gdDAMAGE_BASIC.VAR_PARAM (m_sumPowerAttribute[SKILL::EMAPPLY_MELEE]);	//	ê·¼ì ‘ ê³µê²©.	
 	
-	// ½ºÅ³È¿°ú : ÀüÃ¼ µ¥¹ÌÁö Áõ°¡ º¯È­À²
+	// ìŠ¤í‚¬íš¨ê³¼ : ì „ì²´ ë°ë¯¸ì§€ ì¦ê°€ ë³€í™”ìœ¨
 	m_gdDAMAGE_BASIC.nNow *= m_fDamageRate;
 	m_gdDAMAGE_BASIC.nMax *= m_fDamageRate;
 
@@ -3996,13 +3996,13 @@ void GLCHARLOGIC::UPDATE_DATA(float fTime, float fElapsedTime, BOOL bClient, flo
 		m_wATTRANGE = GLCONST_CHAR::wMAXATRANGE_SHORT;
 	}
 
-	//	Note : ¸ðÀÚ¶ó´Â ¼öÄ¡µé ÇÕ»ê ( ½ºÅ³·Î º¯°æµÈ ½ºÅÈ ¼öÄ¡µµ Æ÷ÇÔ ) 
+	//	Note : ëª¨ìžë¼ëŠ” ìˆ˜ì¹˜ë“¤ í•©ì‚° ( ìŠ¤í‚¬ë¡œ ë³€ê²½ëœ ìŠ¤íƒ¯ ìˆ˜ì¹˜ë„ í¬í•¨ ) 
 	//
 	m_wACCEPTP = 0;
 	m_wACCEPTP += CALC_ACCEPTP_EX ( GET_SLOT_ITEM(emLHand) );
 	m_wACCEPTP += CALC_ACCEPTP_EX ( GET_SLOT_ITEM(emRHand) );
 
-	//	Note : "SP¼Òºñ·Î Ãæ´çµÇ´Â ¿ä±¸¼öÄ¡" + "¾ÆÀÌÅÛ »ç¿ë½Ã ¼Òºñ SP ÇÕ»ê" + ¼ÂÆ® ¾ÆÀÌÅÛÈ¿°ú SP ¼Òºñ ¿É¼Ç°ª
+	//	Note : "SPì†Œë¹„ë¡œ ì¶©ë‹¹ë˜ëŠ” ìš”êµ¬ìˆ˜ì¹˜" + "ì•„ì´í…œ ì‚¬ìš©ì‹œ ì†Œë¹„ SP í•©ì‚°" + ì…‹íŠ¸ ì•„ì´í…œíš¨ê³¼ SP ì†Œë¹„ ì˜µì…˜ê°’
 	//
 	m_wSUM_DisSP = m_wACCEPTP + m_wACCEPTP_SKILL;
 
@@ -4015,10 +4015,10 @@ void GLCHARLOGIC::UPDATE_DATA(float fTime, float fElapsedTime, BOOL bClient, flo
 	if ( pLHAND )
 		m_wSUM_DisSP += pLHAND->sSuitOp.wReqSP;
 
-    // º¯È­ Àû¿ë ´ÜÀ§ ½Ã°£;
+    // ë³€í™” ì ìš© ë‹¨ìœ„ ì‹œê°„;
 	float fElap = (fElapsedTime/GLCONST_CHAR::fUNIT_TIME);
 
-    m_fVariationApplyRateHP = max(0, m_fVariationApplyRateHP);  // º¯È­ Àû¿ëºñÀ²Àº -°ªÀÌ µÉ ¼ö ¾ø´Ù;
+    m_fVariationApplyRateHP = max(0, m_fVariationApplyRateHP);  // ë³€í™” ì ìš©ë¹„ìœ¨ì€ -ê°’ì´ ë  ìˆ˜ ì—†ë‹¤;
     m_fVariationApplyRateMP = max(0, m_fVariationApplyRateMP);
     m_fVariationApplyRateSP = max(0, m_fVariationApplyRateSP);
 
@@ -4032,13 +4032,13 @@ void GLCHARLOGIC::UPDATE_DATA(float fTime, float fElapsedTime, BOOL bClient, flo
 	float fTempVarMP = m_fTempVarMP * fRValue;
 	float fTempVarSP = m_fTempVarSP * fRValue;
 
-    // HPº¯È­ ÃÖÁ¾·® = (( ÃÖ´ëHP * HPº¯È­À² ) + ±âº»HPº¯È­·® + ¾ÆÀÌÅÛ HPº¯È­·®) * HPº¯È­ Àû¿ëºñÀ²;
+    // HPë³€í™” ìµœì¢…ëŸ‰ = (( ìµœëŒ€HP * HPë³€í™”ìœ¨ ) + ê¸°ë³¸HPë³€í™”ëŸ‰ + ì•„ì´í…œ HPë³€í™”ëŸ‰) * HPë³€í™” ì ìš©ë¹„ìœ¨;
 	float fVariationHP = fElap * (((float(m_sHP.nMax) * m_fVariationRateHP) + GLCONST_CHAR::fHP_INC + m_sSUMITEM.fInc_HP) * m_fVariationApplyRateHP);
 	float fVariationMP = fElap * (((float(m_sMP.nMax) * m_fVariationRateMP) + GLCONST_CHAR::fMP_INC + m_sSUMITEM.fInc_MP) * m_fVariationApplyRateMP);
 	float fVariationSP = fElap * (((float(m_sSP.nMax) * m_fVariationRateSP) + GLCONST_CHAR::fSP_INC + m_sSUMITEM.fInc_SP) * m_fVariationApplyRateSP);
     float fVariationCP = 0.0f;
 
-	GLOGICEX::UPDATE_POINT ( m_sHP, m_fTempVarHP, fVariationHP, 1 );  // HPº¯È­·®À¸·Î´Â Á×Áö´Â ¾Ê´Â´Ù;
+	GLOGICEX::UPDATE_POINT ( m_sHP, m_fTempVarHP, fVariationHP, 1 );  // HPë³€í™”ëŸ‰ìœ¼ë¡œëŠ” ì£½ì§€ëŠ” ì•ŠëŠ”ë‹¤;
 	GLOGICEX::UPDATE_POINT ( m_sMP, m_fTempVarMP, fVariationMP, 0 );
 	GLOGICEX::UPDATE_POINT ( m_sSP, m_fTempVarSP, fVariationSP, 0 );
 
@@ -4116,7 +4116,7 @@ float GLCHARLOGIC::GETMOVE_TOTAL()
 // 	const SITEM* pItem = GLogicData::GetInstance().GetItem ( sItemCustom.GetNativeID() );
 // 	if ( pItem==NULL )	return EMSLOTCHECK_FAILED;
 // 
-// 	// Ä«µå ¾ÆÀÌÅÛÀÇ °æ¿ì °ãÃ³Áö´Âµ¥ °ãÃÄÁ®ÀÖ´Â »óÅÂ¿¡¼­´Â ÀåÂøÀÌ ºÒ°¡´É ÇÏµµ·Ï ¼öÁ¤;
+// 	// ì¹´ë“œ ì•„ì´í…œì˜ ê²½ìš° ê²¹ì²˜ì§€ëŠ”ë° ê²¹ì³ì ¸ìžˆëŠ” ìƒíƒœì—ì„œëŠ” ìž¥ì°©ì´ ë¶ˆê°€ëŠ¥ í•˜ë„ë¡ ìˆ˜ì •;
 // 	if ( pItem->sSuitOp.emSuit == SUIT_ACCESSORIES && (emSlot == SLOT_LACCESSORIES || emSlot == SLOT_RACCESSORIES) )
 // 	{
 // 		if ( sItemCustom.wTurnNum > 1 )
@@ -4128,7 +4128,7 @@ float GLCHARLOGIC::GETMOVE_TOTAL()
 // 	return CHECKSLOT_ITEM(sItemCustom.GetNativeID(), emSlot);
 // }
 
-//	´Ü¼øÈ÷ ÀåÂøÀ§Ä¡ ÀÎÁö¸¸ °Ë»ç.
+//	ë‹¨ìˆœížˆ ìž¥ì°©ìœ„ì¹˜ ì¸ì§€ë§Œ ê²€ì‚¬.
 EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emSlot )
 {
 	if ( sNativeID==NATIVEID_NULL() )		return EMSLOTCHECK_FAILED;
@@ -4142,9 +4142,9 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 		return EMSLOTCHECK_FAILED;
 
 	if ( sItem.sSuitOp.IsSTATE(EMITEM_SUIT_UNIQUE) == true )
-	{ // °íÀ¯ ¾ÆÀÌÅÛÀÌ°í, ½½·ÔÀÌ ÇÑ°³ ÀÌ»óÀÎ °æ¿ì À¯È¿¼º °Ë»ç¸¦ ÇØÁÖ¾î¾ß ÇÔ;		
+	{ // ê³ ìœ  ì•„ì´í…œì´ê³ , ìŠ¬ë¡¯ì´ í•œê°œ ì´ìƒì¸ ê²½ìš° ìœ íš¨ì„± ê²€ì‚¬ë¥¼ í•´ì£¼ì–´ì•¼ í•¨;		
 		switch ( emSlot )
-		{ // ¹Ý´ëÆí ÀÚ¸®¿¡ °°Àº ¾ÆÀÌÅÛÀÌ ÀÖÀ¸¸é ÀÓÀÇ·Î µ¥ÀÌÅ¸¸¦ Á¶ÀÛ ÇÑ °Í(ÇØÅ·);
+		{ // ë°˜ëŒ€íŽ¸ ìžë¦¬ì— ê°™ì€ ì•„ì´í…œì´ ìžˆìœ¼ë©´ ìž„ì˜ë¡œ ë°ì´íƒ€ë¥¼ ì¡°ìž‘ í•œ ê²ƒ(í•´í‚¹);
 		case SLOT_LFINGER:
 			if ( GET_SLOT_ITEM(SLOT_RFINGER).GetNativeID() == sNativeID )
 				return EMSLOTCHECK_FAILED_UNIQUE; 
@@ -4164,11 +4164,11 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 		}
 	}
 
-	//	ÇØ´ç ½½·Ô¿¡ ÀåÂø°¡´ÉÇÑ SUITÁ¾·ù.
+	//	í•´ë‹¹ ìŠ¬ë¡¯ì— ìž¥ì°©ê°€ëŠ¥í•œ SUITì¢…ë¥˜.
 	EMSUIT emSuit= SLOT_2_SUIT ( emSlot );
 	if ( sItem.sSuitOp.emSuit != emSuit )	return EMSLOTCHECK_FAILED;
 
-	/*	±âÈ¹ ¿äÃ»¿¡ ÀÇÇØ ÁÖ¼®Ã³¸®
+	/*	ê¸°íš ìš”ì²­ì— ì˜í•´ ì£¼ì„ì²˜ë¦¬
 	if ( sItem.sBasicOp.emItemType  == ITEM_REVIVE )
 	{
 		if ( emSlot != SLOT_NECK )
@@ -4179,7 +4179,7 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 		 sItem.sBasicOp.emItemType  == ITEM_INC_GRINDINGRATE ||
 		 sItem.sBasicOp.emItemType  == ITEM_ANTI_RESET )
 	{
-		// ¸ñ°ú ÆÈÂî¿¡¸¸ °¡´É
+		// ëª©ê³¼ íŒ”ì°Œì—ë§Œ ê°€ëŠ¥
 		if ( emSlot != SLOT_NECK && emSlot != SLOT_WRIST )
 			return EMSLOTCHECK_FAILED;
 	}
@@ -4190,26 +4190,26 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 		if ( emSlot != SLOT_VEHICLE ) return EMSLOTCHECK_FAILED;
 	}
 
-	// SLOT_RHAND, SLOT_RHAND_S, SLOT_LHAND, SLOT_LHAND_S Áß ÇÏ³ªÀÌ´Ù;
+	// SLOT_RHAND, SLOT_RHAND_S, SLOT_LHAND, SLOT_LHAND_S ì¤‘ í•˜ë‚˜ì´ë‹¤;
 	if ( SUIT_HANDHELD == emSuit )
 	{
-		// ¾ç¼Õ¹«±â ¾ÆÀÌÅÛÀÌ¶ó¸é Ã³¸®ÇÑ´Ù;
+		// ì–‘ì†ë¬´ê¸° ì•„ì´í…œì´ë¼ë©´ ì²˜ë¦¬í•œë‹¤;
 		if ( sItem.sSuitOp.IsBOTHHAND() )
 		{
 			if ( SLOT_RHAND != emSlot && SLOT_RHAND_S != emSlot )
 				return EMSLOTCHECK_FAILED;
 		}
-		// ÇÑ¼Õ¹«±â ¾ÆÀÌÅÛÀÌ¶ó¸é Ã³¸®ÇÑ´Ù;
+		// í•œì†ë¬´ê¸° ì•„ì´í…œì´ë¼ë©´ ì²˜ë¦¬í•œë‹¤;
 		else
 		{
-			// ¾ç¼Õ ¸ðµÎ »ç¿ë°¡´ÉÇÑ ¾ÆÀÌÅÛÀÌ ¾Æ´Ï¶ó¸é Ã³¸®ÇÑ´Ù;
+			// ì–‘ì† ëª¨ë‘ ì‚¬ìš©ê°€ëŠ¥í•œ ì•„ì´í…œì´ ì•„ë‹ˆë¼ë©´ ì²˜ë¦¬í•œë‹¤;
 			if ( HAND_BOTH != sItem.sSuitOp.emHand )
 			{
-				// ¿À¸¥¼Õ ¾ÆÀÌÅÛÀÎµ¥ ¿À¸¥ÂÊ ½½·ÔÀÌ ¾Æ´Ï¶ó¸é ½ÇÆÐÇÑ´Ù;
+				// ì˜¤ë¥¸ì† ì•„ì´í…œì¸ë° ì˜¤ë¥¸ìª½ ìŠ¬ë¡¯ì´ ì•„ë‹ˆë¼ë©´ ì‹¤íŒ¨í•œë‹¤;
 				if ( HAND_RIGHT == sItem.sSuitOp.emHand && SLOT_RHAND != emSlot && SLOT_RHAND_S != emSlot )
 					return EMSLOTCHECK_FAILED;
 
-				// ¿Þ¼Õ ¾ÆÀÌÅÛÀÎµ¥ ¿ÞÂÊ ½½·ÔÀÌ ¾Æ´Ï¶ó¸é ½ÇÆÐÇÑ´Ù;
+				// ì™¼ì† ì•„ì´í…œì¸ë° ì™¼ìª½ ìŠ¬ë¡¯ì´ ì•„ë‹ˆë¼ë©´ ì‹¤íŒ¨í•œë‹¤;
 				if ( HAND_LEFT == sItem.sSuitOp.emHand && SLOT_LHAND != emSlot && SLOT_LHAND_S != emSlot )
 					return EMSLOTCHECK_FAILED;
 			}
@@ -4245,17 +4245,17 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 						break;
 					}
 
-					// ¿Þ¼Õ ¾ÆÀÌÅÛÀÇ °æ¿ì ¿À¸¥¼Õ ¾ÆÀÌÅÛÀÌ ¾øÀ¸¸é Âø¿ëÀÌ ºÒ°¡´ÉÇÏ´Ù;
+					// ì™¼ì† ì•„ì´í…œì˜ ê²½ìš° ì˜¤ë¥¸ì† ì•„ì´í…œì´ ì—†ìœ¼ë©´ ì°©ìš©ì´ ë¶ˆê°€ëŠ¥í•˜ë‹¤;
 					if ( NULL == m_pITEMS[ emRHand ] )
 						return EMSLOTCHECK_FAILED;
 
-					// ÇÑ¼Õ ¹«±â¶ó¸é Á¡°ËÇÑ´Ù;
+					// í•œì† ë¬´ê¸°ë¼ë©´ ì ê²€í•œë‹¤;
 					const EMCHARINDEX emClass = GETCHARINDEX();
 					switch ( sItem.sBasicOp.emItemType )
 					{
 					case ITEM_ARROW:
 						{
-							// È­»ì Âø¿ë½Ã¿¡´Â ¿À¸¥¼Õ¿¡ È°À» °¡Áö°í ÀÖÁö ¾Ê´Ù¸é Âø¿ë ºÒ°¡´ÉÇÏ´Ù;
+							// í™”ì‚´ ì°©ìš©ì‹œì—ëŠ” ì˜¤ë¥¸ì†ì— í™œì„ ê°€ì§€ê³  ìžˆì§€ ì•Šë‹¤ë©´ ì°©ìš© ë¶ˆê°€ëŠ¥í•˜ë‹¤;
 							if ( GLCI_ARCHER_M == emClass || GLCI_ARCHER_W == emClass )
 							{
 								if ( ITEMATT_BOW != m_pITEMS[ emRHand ]->sSuitOp.emAttack &&
@@ -4271,7 +4271,7 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 
 					case ITEM_CHARM:
 						{
-							// ºÎÀû Âø¿ë½Ã¿¡´Â ¿À¸¥¼Õ¿¡ Ã¢À» °¡Áö°í ÀÖÁö ¾Ê´Ù¸é Âø¿ë ºÒ°¡´ÉÇÏ´Ù;
+							// ë¶€ì  ì°©ìš©ì‹œì—ëŠ” ì˜¤ë¥¸ì†ì— ì°½ì„ ê°€ì§€ê³  ìžˆì§€ ì•Šë‹¤ë©´ ì°©ìš© ë¶ˆê°€ëŠ¥í•˜ë‹¤;
 							if ( GLCI_SPIRIT_M == emClass || GLCI_SPIRIT_W == emClass )
 							{
 								if ( ITEMATT_SPEAR != m_pITEMS[ emRHand ]->sSuitOp.emAttack &&
@@ -4287,7 +4287,7 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 
 					case ITEM_BULLET:
 						{
-							// ÃÑ¾Ë Âø¿ë½Ã¿¡´Â ¿À¸¥¼Õ¿¡ ÃÑÀ» °¡Áö°í ÀÖÁö ¾Ê´Ù¸é Âø¿ë ºÒ°¡´ÉÇÏ´Ù;
+							// ì´ì•Œ ì°©ìš©ì‹œì—ëŠ” ì˜¤ë¥¸ì†ì— ì´ì„ ê°€ì§€ê³  ìžˆì§€ ì•Šë‹¤ë©´ ì°©ìš© ë¶ˆê°€ëŠ¥í•˜ë‹¤;
 							if ( GLCI_SCIENTIST_M == emClass || GLCI_SCIENTIST_W == emClass )
 							{
 								if ( ITEMATT_PISTOL != m_pITEMS[emRHand]->sSuitOp.emAttack && 
@@ -4305,7 +4305,7 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 
 					case ITEM_CHANGE_ACTORS_DISGUISE_INFO:
 						{
-							// º¯¼úºÎ º¯Àå¾ÆÀÌÅÛÀ» Âø¿ë½Ã¿¡´Â ¿À¸¥¼Õ¿¡ º¯¼úºÎ Àü¿ë ¾ÆÀÌÅÛÀ» °¡Áö°í ÀÖÁö ¾Ê´Ù¸é Âø¿ë ºÒ°¡´ÉÇÏ´Ù;
+							// ë³€ìˆ ë¶€ ë³€ìž¥ì•„ì´í…œì„ ì°©ìš©ì‹œì—ëŠ” ì˜¤ë¥¸ì†ì— ë³€ìˆ ë¶€ ì „ìš© ì•„ì´í…œì„ ê°€ì§€ê³  ìžˆì§€ ì•Šë‹¤ë©´ ì°©ìš© ë¶ˆê°€ëŠ¥í•˜ë‹¤;
 							if ( GLCI_ACTOR_M == emClass || GLCI_ACTOR_W == emClass )
 							{
 								if ( ITEMATT_ACTOR_HAMMER != m_pITEMS[emRHand]->sSuitOp.emAttack && 
@@ -4330,21 +4330,21 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 	/*EMSLOT emRHand = GetCurRHand();
 	EMSLOT emLHand = GetCurLHand();
 
-	//	¼Õ¿¡ µå´Â µµ±¸Áß ÇÑ¼Õ¿ëÀÏ¶§.
+	//	ì†ì— ë“œëŠ” ë„êµ¬ì¤‘ í•œì†ìš©ì¼ë•Œ.
 	if ( emSuit==SUIT_HANDHELD )
 	{
-		//	¾ç¼Õ ¹«±â·ù.
+		//	ì–‘ì† ë¬´ê¸°ë¥˜.
 		//
 		if ( sItem.sSuitOp.IsBOTHHAND() )
 		{
 			if ( emSlot!= SLOT_RHAND && emSlot!= SLOT_RHAND_S  )											
 				return EMSLOTCHECK_FAILED;
 		}
-		//	ÇÑ¼Õ ¹«±â·ù.
+		//	í•œì† ë¬´ê¸°ë¥˜.
 		//
 		else
 		{
-			if ( sItem.sSuitOp.emHand!=HAND_BOTH )	//	¾ç¼Õ ¸ðµÎ °¡´ÉÇÏ¸é Á¡°Ë ¾ÈÇÔ.
+			if ( sItem.sSuitOp.emHand!=HAND_BOTH )	//	ì–‘ì† ëª¨ë‘ ê°€ëŠ¥í•˜ë©´ ì ê²€ ì•ˆí•¨.
 			{
 				if ( sItem.sSuitOp.emHand==HAND_RIGHT && emSlot!= SLOT_RHAND && emSlot!= SLOT_RHAND_S )
 					return EMSLOTCHECK_FAILED;
@@ -4355,19 +4355,19 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 
 			if ( sItem.sBasicOp.emItemType==ITEM_ARROW )
 			{
-				//	È­»ì Âø¿ë½Ã¿¡´Â ¿À¸¥¼Õ¿¡ È°À» °¡Áö°í ÀÖÁö ¾Ê´Ù¸é Âø¿ë ºÒ°¡´É.
+				//	í™”ì‚´ ì°©ìš©ì‹œì—ëŠ” ì˜¤ë¥¸ì†ì— í™œì„ ê°€ì§€ê³  ìžˆì§€ ì•Šë‹¤ë©´ ì°©ìš© ë¶ˆê°€ëŠ¥.
 				if ( !m_pITEMS[emRHand] || m_pITEMS[emRHand]->sSuitOp.emAttack!=ITEMATT_BOW )	
 					return EMSLOTCHECK_FAILED;
 			}
 			else if ( sItem.sBasicOp.emItemType==ITEM_CHARM )
 			{
-				//	ºÎÀû Âø¿ë½Ã¿¡´Â ¿À¸¥¼Õ¿¡ Ã¢À» °¡Áö°í ÀÖÁö ¾Ê´Ù¸é Âø¿ë ºÒ°¡´É.
+				//	ë¶€ì  ì°©ìš©ì‹œì—ëŠ” ì˜¤ë¥¸ì†ì— ì°½ì„ ê°€ì§€ê³  ìžˆì§€ ì•Šë‹¤ë©´ ì°©ìš© ë¶ˆê°€ëŠ¥.
 				if ( !m_pITEMS[emRHand] || m_pITEMS[emRHand]->sSuitOp.emAttack!=ITEMATT_SPEAR )	
 					return EMSLOTCHECK_FAILED;
 			}
 			else if ( sItem.sBasicOp.emItemType==ITEM_BULLET )
 			{
-				//	ºÎÀû Âø¿ë½Ã¿¡´Â ¿À¸¥¼Õ¿¡ Ã¢À» °¡Áö°í ÀÖÁö ¾Ê´Ù¸é Âø¿ë ºÒ°¡´É.
+				//	ë¶€ì  ì°©ìš©ì‹œì—ëŠ” ì˜¤ë¥¸ì†ì— ì°½ì„ ê°€ì§€ê³  ìžˆì§€ ì•Šë‹¤ë©´ ì°©ìš© ë¶ˆê°€ëŠ¥.
 				if ( !m_pITEMS[emRHand] )
 					return EMSLOTCHECK_FAILED;
 
@@ -4378,7 +4378,7 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 			}
 			else if ( sItem.sBasicOp.emItemType==ITEM_CHANGE_ACTORS_DISGUISE_INFO )
 			{
-				// º¯¼úºÎ º¹Àå ¾ÆÀÌÅÛ Âø¿ë½Ã¿¡´Â ¿À¸¥¼Õ¿¡ º¯¼úºÎÅÛÀ» °¡Áö°í ÀÖ¾î¾ß Âø¿ë °¡´ÉÇÔ;
+				// ë³€ìˆ ë¶€ ë³µìž¥ ì•„ì´í…œ ì°©ìš©ì‹œì—ëŠ” ì˜¤ë¥¸ì†ì— ë³€ìˆ ë¶€í…œì„ ê°€ì§€ê³  ìžˆì–´ì•¼ ì°©ìš© ê°€ëŠ¥í•¨;
 				if ( NULL == m_pITEMS[emRHand] )
 					return EMSLOTCHECK_FAILED;
 
@@ -4393,7 +4393,7 @@ EMSLOTCHECK_RESULT GLCHARLOGIC::CHECKSLOT_ITEM ( SNATIVEID sNativeID, EMSLOT emS
 	return EMSLOTCHECK_OK;
 }
 
-//	³ÖÀ»·Á´Â ½½·ÔÀÌ ºñ¿´´ÂÁö °Ë»çÇÑ´Ù.
+//	ë„£ì„ë ¤ëŠ” ìŠ¬ë¡¯ì´ ë¹„ì˜€ëŠ”ì§€ ê²€ì‚¬í•œë‹¤.
 BOOL GLCHARLOGIC::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
 {
 	const SITEM* pItem = GLogicData::GetInstance().GetItem ( sNativeID );
@@ -4409,7 +4409,7 @@ BOOL GLCHARLOGIC::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
 
 		const EMCHARINDEX emClass = GETCHARINDEX();
 
-		//	³ÖÀ»·Á°í ÇÏ´Â ¾ÆÀÌÅÆÀÌ ¾ç¼Õµµ±¸ÀÏ ¶§.
+		//	ë„£ì„ë ¤ê³  í•˜ëŠ” ì•„ì´íƒ¬ì´ ì–‘ì†ë„êµ¬ì¼ ë•Œ.
 		if ( pItem->sSuitOp.IsBOTHHAND() )
 		{
 			if ( m_pITEMS[emRHand] || m_pITEMS[emLHand] )
@@ -4417,7 +4417,7 @@ BOOL GLCHARLOGIC::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
 				bEmptySlot = FALSE;
 			}
 
-			//	¸¸¾à ³ÖÀ»·Á´Â°Ô È°ÀÌ¶ó¸é. ¿Þ¼Õ¿¡ È­»ìÀÌ ÀÖ¾îµµ µÊ. ´Ü ¿À¸¥¼ÕÀº ºñ¾î ÀÖ¾î¾ß.
+			//	ë§Œì•½ ë„£ì„ë ¤ëŠ”ê²Œ í™œì´ë¼ë©´. ì™¼ì†ì— í™”ì‚´ì´ ìžˆì–´ë„ ë¨. ë‹¨ ì˜¤ë¥¸ì†ì€ ë¹„ì–´ ìžˆì–´ì•¼.
 			if ( GLCI_ARCHER_M == emClass || GLCI_ARCHER_W == emClass )
 			{
 				if ( pItem->sSuitOp.emAttack==ITEMATT_BOW ||
@@ -4435,7 +4435,7 @@ BOOL GLCHARLOGIC::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
 				}
 			}
 
-			//	³ÖÀ¸·Á´Â °ÍÀÌ Ã¢ Á¾·ùÀÏ¶§ ¿Þ¼Õ¿¡ ºÎÀûÀÌ ÀÖ¾îµµ µÊ.
+			//	ë„£ìœ¼ë ¤ëŠ” ê²ƒì´ ì°½ ì¢…ë¥˜ì¼ë•Œ ì™¼ì†ì— ë¶€ì ì´ ìžˆì–´ë„ ë¨.
 			if ( GLCI_SPIRIT_M == emClass || GLCI_SPIRIT_W == emClass )
 			{
 				if ( pItem->sSuitOp.emAttack==ITEMATT_SPEAR ||
@@ -4453,7 +4453,7 @@ BOOL GLCHARLOGIC::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
 				}
 			}
 			
-			//	³ÖÀ¸·Á´Â °ÍÀÌ ÃÑ Á¾·ùÀÏ¶§ ¿Þ¼Õ¿¡ ÃÑ¾ËÀÌ ÀÖ¾îµµ µÊ.
+			//	ë„£ìœ¼ë ¤ëŠ” ê²ƒì´ ì´ ì¢…ë¥˜ì¼ë•Œ ì™¼ì†ì— ì´ì•Œì´ ìžˆì–´ë„ ë¨.
 			if ( GLCI_SCIENTIST_M == emClass || GLCI_SCIENTIST_W == emClass )
 			{
 				if ( pItem->sSuitOp.emAttack==ITEMATT_PISTOL || 
@@ -4473,7 +4473,7 @@ BOOL GLCHARLOGIC::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
 				}
 			}
 
-			//	³ÖÀ¸·Á´Â °ÍÀÌ º¯¼úºÎ ¾ÆÀÌÅÛÀÏ ¶§ ¿Þ¼Õ¿¡ º¯¼úºÎ º¹Àå ¾ÆÀÌÅÛÀÌ ÀÖ¾îµµ µÊ;
+			//	ë„£ìœ¼ë ¤ëŠ” ê²ƒì´ ë³€ìˆ ë¶€ ì•„ì´í…œì¼ ë•Œ ì™¼ì†ì— ë³€ìˆ ë¶€ ë³µìž¥ ì•„ì´í…œì´ ìžˆì–´ë„ ë¨;
 			if ( GLCI_ACTOR_M == emClass || GLCI_ACTOR_W == emClass )
 			{
 				if ( pItem->sSuitOp.emAttack == ITEMATT_ACTOR_HAMMER || 
@@ -4493,21 +4493,21 @@ BOOL GLCHARLOGIC::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
 				}
 			}
 		}
-		//	³ÖÀ»·Á´Â ¾ÆÀÌÅÆÀÌ ÇÑ¼Õµµ±¸ÀÏ ¶§.
+		//	ë„£ì„ë ¤ëŠ” ì•„ì´íƒ¬ì´ í•œì†ë„êµ¬ì¼ ë•Œ.
 		else
 		{
-			//	±âÁ¸ ¹«±â°¡ ¾ç¼ÕÀÏ¶§.
+			//	ê¸°ì¡´ ë¬´ê¸°ê°€ ì–‘ì†ì¼ë•Œ.
 			if ( m_pITEMS[emRHand] && m_pITEMS[emRHand]->sSuitOp.IsBOTHHAND() )
 			{
 				bEmptySlot = FALSE;
 			}
-			//	±âÁ¸ ¹«±â°¡ ÇÑ¼ÕÀÏ¶§.
+			//	ê¸°ì¡´ ë¬´ê¸°ê°€ í•œì†ì¼ë•Œ.
 			else
 			{
 				if ( m_pITEMS[emSlot] )		bEmptySlot = FALSE;
 			}
 
-			//	³ÖÀ»·Á´Â ¾ÆÀÌÅÆÀÌ È­»ìÀÏ¶§.
+			//	ë„£ì„ë ¤ëŠ” ì•„ì´íƒ¬ì´ í™”ì‚´ì¼ë•Œ.
 			if ( GLCI_ARCHER_M == emClass || GLCI_ARCHER_W == emClass )
 			{
 				if ( pItem->sBasicOp.emItemType==ITEM_ARROW )
@@ -4526,7 +4526,7 @@ BOOL GLCHARLOGIC::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
 				}
 			}
 
-			//	³ÖÀ»·Á´Â ¾ÆÀÌÅÆÀÌ ºÎÀûÀÏ¶§.
+			//	ë„£ì„ë ¤ëŠ” ì•„ì´íƒ¬ì´ ë¶€ì ì¼ë•Œ.
 			if ( GLCI_SPIRIT_M == emClass || GLCI_SPIRIT_W == emClass )
 			{
 				if ( pItem->sBasicOp.emItemType==ITEM_CHARM )
@@ -4545,7 +4545,7 @@ BOOL GLCHARLOGIC::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
 				}
 			}
 
-			//	³ÖÀ»·Á´Â ¾ÆÀÌÅÆÀÌ ÃÑ¾ËÀÏ¶§.
+			//	ë„£ì„ë ¤ëŠ” ì•„ì´íƒ¬ì´ ì´ì•Œì¼ë•Œ.
 			if ( GLCI_SCIENTIST_M == emClass || GLCI_SCIENTIST_W == emClass )
 			{
 				if ( pItem->sBasicOp.emItemType==ITEM_BULLET )
@@ -4566,7 +4566,7 @@ BOOL GLCHARLOGIC::ISEMPTY_SLOT ( SNATIVEID sNativeID, EMSLOT emSlot )
 				}
 			}
 
-			//	³ÖÀ¸·Á´Â ¾ÆÀÌÅÛÀÌ º¯¼úºÎ º¹Àå ¾ÆÀÌÅÛÀÏ ¶§;
+			//	ë„£ìœ¼ë ¤ëŠ” ì•„ì´í…œì´ ë³€ìˆ ë¶€ ë³µìž¥ ì•„ì´í…œì¼ ë•Œ;
 			if ( GLCI_ACTOR_M == emClass || GLCI_ACTOR_W == emClass )
 			{
 				if ( pItem->sBasicOp.emItemType == ITEM_CHANGE_ACTORS_DISGUISE_INFO )
@@ -4648,15 +4648,15 @@ BOOL GLCHARLOGIC::ACCEPT_ITEM( const SITEMCUSTOM& sItemCustom )
 			return FALSE;
 	}
 
-	//2014.9.18 ½ºÅ³È¿°úÀÇ ½ºÅÝÁõ°¡È¿°úµµ ¾ÆÀÌÅÛ ÀåÂø¼öÄ¡ °è»ê¿¡ Æ÷ÇÔ½ÃÅ°±â À§ÇØ ¼öÁ¤(CRM#3014);
+	//2014.9.18 ìŠ¤í‚¬íš¨ê³¼ì˜ ìŠ¤í…Ÿì¦ê°€íš¨ê³¼ë„ ì•„ì´í…œ ìž¥ì°©ìˆ˜ì¹˜ ê³„ì‚°ì— í¬í•¨ì‹œí‚¤ê¸° ìœ„í•´ ìˆ˜ì •(CRM#3014);
 	if (!m_sSUMSTATS_SKILL.CHECK_REQ ( sItem.sBasicOp.sReqStats, nAPT ))
 		return FALSE;
 
-	//  È°µ¿ ¿ä±¸ Æ÷ÀÎÆ® Ã¼Å©
+	//  í™œë™ ìš”êµ¬ í¬ì¸íŠ¸ ì²´í¬
 	if ( !CHECK_ACTIVITY_POINT(sItem) )
 		return FALSE;
 
-	//  ±â¿©µµ Ã¼Å©
+	//  ê¸°ì—¬ë„ ì²´í¬
 	if ( !CHECK_CONTRIBUTION_POINT(sItem) )
 		return FALSE;
 
@@ -4804,8 +4804,8 @@ BOOL GLCHARLOGIC::SIMPLE_CHECK_ITEM ( const SITEMCUSTOM& sItemCustom, SNATIVEID 
 	int nEditedWearableLevel = static_cast< int >(
 		sItemCustom.GETOptVALUE( RandomOption::RANDOM_OPTION_VALUE_WEARABLELEVEL_ADD ) );
 
-	//	Memo : ÄÚ½ºÆ¬°ú ¹æ¾î±¸ÀÇ ÀÚ°Ý¿ä°ÇÀ» Ã¼Å©ÇÑ´Ù.
-	//		µÎ ¹æ¾î±¸ÀÇ ±³ÁýÇÕÀÌ Âø¿ë°¡´É Á¶°ÇÀÌ´Ù.
+	//	Memo : ì½”ìŠ¤íŠ¬ê³¼ ë°©ì–´êµ¬ì˜ ìžê²©ìš”ê±´ì„ ì²´í¬í•œë‹¤.
+	//		ë‘ ë°©ì–´êµ¬ì˜ êµì§‘í•©ì´ ì°©ìš©ê°€ëŠ¥ ì¡°ê±´ì´ë‹¤.
 	if( !(sItem.sBasicOp.dwReqCharClass&m_emClass) ||
 		!(sItemDisguise.sBasicOp.dwReqCharClass&m_emClass) )	return FALSE;
 	if ( !(sItem.sBasicOp.dwReqSchool&index2school(m_wSchool)) ) return FALSE;
@@ -4820,7 +4820,7 @@ BOOL GLCHARLOGIC::SIMPLE_CHECK_ITEM ( const SITEMCUSTOM& sItemCustom, SNATIVEID 
 
 
 /*-----------------------------------------------------------------------------------------------------------------------*/
-// ½ºÅ³ À¯È¿¼º Ã¼Å© °ü·Ã;
+// ìŠ¤í‚¬ ìœ íš¨ì„± ì²´í¬ ê´€ë ¨;
 
 void GLCHARLOGIC::SET_VALIDATION_EXPSKILL_MAP ()
 {
@@ -4837,24 +4837,24 @@ void GLCHARLOGIC::SET_VALIDATION_EXPSKILL_MAP ()
 
 const EMSKILL_VALIDATION GLCHARLOGIC::VALIDATION_EXPSKILL ( const DWORD _dwSkillID )
 {
-	// ±â´ÉÀÌ ²¨Á®ÀÖÀ» °æ¿ì ¹«Á¶°Ç ¼º°ø½ÃÅ²´Ù;
+	// ê¸°ëŠ¥ì´ êº¼ì ¸ìžˆì„ ê²½ìš° ë¬´ì¡°ê±´ ì„±ê³µì‹œí‚¨ë‹¤;
 	if ( false == GLUseFeatures::GetInstance().IsUsingValidationSkill() )
 	{
 		return EMSKILL_VALIDATION_OK;
 	}
 
-	// GM ÀÏ °æ¿ì ¹«Á¶°Ç ¼º°ø½ÃÅ²´Ù;
+	// GM ì¼ ê²½ìš° ë¬´ì¡°ê±´ ì„±ê³µì‹œí‚¨ë‹¤;
 	if ( UserLevel() >= USER_GM3 )
 	{
 		return EMSKILL_VALIDATION_OK;
 	}
 
-	// º¯ÀåÇßÀ» °æ¿ì º¯ÀåÇÏ±â ÀüÀÇ Real Skill ID ¸¦ ±¸ÇÑ´Ù;
+	// ë³€ìž¥í–ˆì„ ê²½ìš° ë³€ìž¥í•˜ê¸° ì „ì˜ Real Skill ID ë¥¼ êµ¬í•œë‹¤;
 	SNATIVEID sTempSkillID( _dwSkillID );
 	SNATIVEID sTempRealSkillID( false );
 	ChangeToOrgSkill( sTempSkillID, sTempRealSkillID );
 
-	// ½ºÅ³ À¯È¿¼º ¸Ê¿¡¼­ Ã£´Â´Ù;
+	// ìŠ¤í‚¬ ìœ íš¨ì„± ë§µì—ì„œ ì°¾ëŠ”ë‹¤;
 	SKILL_VALIDATION_MAP_ITER iterValidSkill = m_mapValidSkill.find( sTempRealSkillID.dwID );
 	if ( iterValidSkill != m_mapValidSkill.end() )
 	{
@@ -4862,21 +4862,21 @@ const EMSKILL_VALIDATION GLCHARLOGIC::VALIDATION_EXPSKILL ( const DWORD _dwSkill
 		return emSkillValidation;
 	}
 
-	// ¸Ê¿¡ ¾ø´Â °æ¿ì´Â ¹è¿ìÁö ¾ÊÀº °æ¿ìÀÌ´Ù;
+	// ë§µì— ì—†ëŠ” ê²½ìš°ëŠ” ë°°ìš°ì§€ ì•Šì€ ê²½ìš°ì´ë‹¤;
 	return EMSKILL_VALIDATION_NONE_LEARN;
 }
 
 const EMSKILL_VALIDATION GLCHARLOGIC::_ValidationSkill ( const SNATIVEID& _sSkillID )
 {
-	/// ½ºÅ³ Á¤º¸¸¦ °¡Á®¿Â´Ù;
+	/// ìŠ¤í‚¬ ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤;
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData( _sSkillID.wMainID, _sSkillID.wSubID );
 	if ( NULL == pSkill )
 	{
-		// Á¸ÀçÇÏÁö ¾Ê´Â ½ºÅ³Àº À¯È¿ÇÏÁö ¾ÊÀº ½ºÅ³ÀÌ´Ù;
+		// ì¡´ìž¬í•˜ì§€ ì•ŠëŠ” ìŠ¤í‚¬ì€ ìœ íš¨í•˜ì§€ ì•Šì€ ìŠ¤í‚¬ì´ë‹¤;
 		return EMSKILL_VALIDATION_NONE_SKILL;
 	}
 
-	/// ÇöÀç ¹è¿î ½ºÅ³ÀÇ ½ºÅ³·¹º§À» ±¸ÇÑ´Ù;
+	/// í˜„ìž¬ ë°°ìš´ ìŠ¤í‚¬ì˜ ìŠ¤í‚¬ë ˆë²¨ì„ êµ¬í•œë‹¤;
 	WORD wSKILL_LEVEL = 0;
 	SKILL_MAP_ITER learnIter = m_ExpSkills.find( _sSkillID.dwID );
 	if ( learnIter != m_ExpSkills.end() )
@@ -4884,7 +4884,7 @@ const EMSKILL_VALIDATION GLCHARLOGIC::_ValidationSkill ( const SNATIVEID& _sSkil
 		SCHARSKILL& sSkill = (*learnIter).second;
 		wSKILL_LEVEL = sSkill.wLevel;
 
-		// Á¸ÀçÇÒ ¼ö ¾ø´Â ·¹º§À» °¡Á³À» °æ¿ì À¯È¿ÇÏÁö ¾ÊÀº ½ºÅ³ÀÌ´Ù;
+		// ì¡´ìž¬í•  ìˆ˜ ì—†ëŠ” ë ˆë²¨ì„ ê°€ì¡Œì„ ê²½ìš° ìœ íš¨í•˜ì§€ ì•Šì€ ìŠ¤í‚¬ì´ë‹¤;
 		if ( SKILL::MAX_LEVEL <= wSKILL_LEVEL )
 			return EMSKILL_VALIDATION_INVALID_SKILLLEVEL;
 		if ( pSkill->m_sBASIC.dwMAXLEVEL <= wSKILL_LEVEL )
@@ -4892,35 +4892,35 @@ const EMSKILL_VALIDATION GLCHARLOGIC::_ValidationSkill ( const SNATIVEID& _sSkil
 	}
 	else
 	{
-		// ¹è¿ìÁö ¾Ê¾Ò´Ù¸é À¯È¿ÇÏÁö ¾ÊÀº ½ºÅ³ÀÌ´Ù;
+		// ë°°ìš°ì§€ ì•Šì•˜ë‹¤ë©´ ìœ íš¨í•˜ì§€ ì•Šì€ ìŠ¤í‚¬ì´ë‹¤;
 		return EMSKILL_VALIDATION_NONE_LEARN;
 	}
 
-	/// ½ºÅ³ÀÇ ½ÀµæÁ¶°ÇÀ» °Ë»çÇÑ´Ù;
+	/// ìŠ¤í‚¬ì˜ ìŠµë“ì¡°ê±´ì„ ê²€ì‚¬í•œë‹¤;
 	SKILL::SLEARN& sSKILL_LEARN = pSkill->m_sLEARN;
 	SKILL::SLEARN_LVL& sSKILL_LEARN_LVL = pSkill->m_sLEARN.sLVL_STEP[ wSKILL_LEVEL ];
 	if ( !( m_emClass&sSKILL_LEARN.dwCLASS ) && !( _sSkillID.wMainID == EMSKILL_BIKE ) )
 		return EMSKILL_VALIDATION_INVALID_CLASS;
 
-	// ¼Ó¼ºÀ» °Ë»çÇÑ´Ù;
+	// ì†ì„±ì„ ê²€ì‚¬í•œë‹¤;
 	if ( sSKILL_LEARN.emBRIGHT != BRIGHT_BOTH )
 	{
 		if ( GETBRIGHT() != sSKILL_LEARN.emBRIGHT )
 			return EMSKILL_VALIDATION_INVALID_BRIGHT;
 	}
 
-	// ·¹º§À» °Ë»çÇÑ´Ù;
+	// ë ˆë²¨ì„ ê²€ì‚¬í•œë‹¤;
 	if ( static_cast< WORD >( GETLEVEL() ) < sSKILL_LEARN_LVL.dwLEVEL )
 		return EMSKILL_VALIDATION_INVALID_LEVEL;
 
-	// ¿ä±¸½ºÅ³À» °Ë»çÇÑ´Ù;
+	// ìš”êµ¬ìŠ¤í‚¬ì„ ê²€ì‚¬í•œë‹¤;
 	if ( NATIVEID_NULL() != sSKILL_LEARN.sSKILL )
 	{
 		if ( FALSE == ISLEARNED_SKILL( sSKILL_LEARN.sSKILL, static_cast< WORD >( sSKILL_LEARN_LVL.dwSKILL_LVL ) ) )
 			return EMSKILL_VALIDATION_INVALID_NEEDSKILL;
 	}
 
-	// ½ºÅÈ °Ë»ç´Â ÇÏÁö ¾Ê´Â´Ù ( ÇÊ¿ä½ºÅÈ ¼öÄ¡°¡ ¾ÆÀÌÅÛ µûÀ§¿¡ ÀÇÇØ¼­ º¯µ¿µÉ ¼ö ÀÖ´Ù );
+	// ìŠ¤íƒ¯ ê²€ì‚¬ëŠ” í•˜ì§€ ì•ŠëŠ”ë‹¤ ( í•„ìš”ìŠ¤íƒ¯ ìˆ˜ì¹˜ê°€ ì•„ì´í…œ ë”°ìœ„ì— ì˜í•´ì„œ ë³€ë™ë  ìˆ˜ ìžˆë‹¤ );
 
 
 	return EMSKILL_VALIDATION_OK;
@@ -4965,7 +4965,7 @@ WORD GLCHARLOGIC::CALC_ACCEPTP ( const SITEMCUSTOM& sItemCustom )
 	return static_cast< WORD >( nATP );
 }
 
-//	½ºÅ³·Î º¯°æµÈ µ¥ÀÌÅÍ¸¦ °¡Áö°í °è»êÇÑ´Ù.
+//	ìŠ¤í‚¬ë¡œ ë³€ê²½ëœ ë°ì´í„°ë¥¼ ê°€ì§€ê³  ê³„ì‚°í•œë‹¤.
 WORD GLCHARLOGIC::CALC_ACCEPTP_EX ( const SITEMCUSTOM& sItemCustom )
 {
 	int nATP = 0;
@@ -5019,7 +5019,7 @@ EMBEGINATTACK_FB GLCHARLOGIC::BEGIN_ATTACK ( WORD wStrikeNum )
 		case ITEMATT_PISTOL:
 		case ITEMATT_RAILGUN:
 		case ITEMATT_PORTALGUN:
-			{ // »ç¿ë°¡´É¼ö °¨¼Ò ½ÃÅ´;
+			{ // ì‚¬ìš©ê°€ëŠ¥ìˆ˜ ê°ì†Œ ì‹œí‚´;
 				if ( !pLHAND || (pLHAND->sBasicOp.emItemType != ITEM_BULLET) )
 					return EMBEGINA_BULLET;
 
@@ -5035,7 +5035,7 @@ EMBEGINATTACK_FB GLCHARLOGIC::BEGIN_ATTACK ( WORD wStrikeNum )
 				if ( !pLHAND || (pLHAND->sBasicOp.emItemType != ITEM_ARROW) )
 					return EMBEGINA_ARROW;
 
-				//	»ç¿ë°¡´É¼ö °¨¼Ò ½ÃÅ´.
+				//	ì‚¬ìš©ê°€ëŠ¥ìˆ˜ ê°ì†Œ ì‹œí‚´.
 				WORD& wTurnNum = m_PutOnItems[emLHand].wTurnNum;
 				if ( wTurnNum >= wStrikeNum )
 					wTurnNum -= wStrikeNum;
@@ -5052,7 +5052,7 @@ EMBEGINATTACK_FB GLCHARLOGIC::BEGIN_ATTACK ( WORD wStrikeNum )
 	if ( pLHAND )
 		wDisSP += pLHAND->sSuitOp.wReqSP;
 
-	//	SP ¿©·Â Ã¤Å©.
+	//	SP ì—¬ë ¥ ì±„í¬.
 	if ( m_sSP.nNow < int(wDisSP*wStrikeNum) )
 		return EMBEGINA_SP;
 
@@ -5061,7 +5061,7 @@ EMBEGINATTACK_FB GLCHARLOGIC::BEGIN_ATTACK ( WORD wStrikeNum )
 
 BOOL GLCHARLOGIC::VALID_LEVELUP () const
 {
-	// ±Ø°­ºÎ´Â ÃÖ´ë ·¹º§ Ã¼Å©¸¦ ´Ù¸£°Ô ÇÑ´Ù.
+	// ê·¹ê°•ë¶€ëŠ” ìµœëŒ€ ë ˆë²¨ ì²´í¬ë¥¼ ë‹¤ë¥´ê²Œ í•œë‹¤.
 	if( m_CHARINDEX == GLCI_EXTREME_M || m_CHARINDEX == GLCI_EXTREME_W )
 	{
 		if (m_wLevel >= GLCONST_CHAR::wMAX_EXTREME_LEVEL)
@@ -5104,15 +5104,15 @@ void GLCHARLOGIC::LEVLEUP(bool bInitNowExp, bool bJumping, bool bCalExp )
 
 	if ( /*m_wLevel < GLCONST_CHAR::wMAX_LEVEL*/bMaxLevel )
 	{
-		//	ÇöÁ¦ °æÇèÄ¡ °¨»ê.
+		//	í˜„ì œ ê²½í—˜ì¹˜ ê°ì‚°.
 		//GASSERT(m_sExperience.lnNow>=GET_LEVELUP_EXP());
 		if( bCalExp )
 			m_sExperience.lnNow -= GET_LEVELUP_EXP();
 
-		//	·¦¾÷µÊ.
+		//	ëž©ì—…ë¨.
 		++m_wLevel;
 
-		//	·¦¾÷½Ã º¸³Ê½º Æ÷ÀÎÆ®
+		//	ëž©ì—…ì‹œ ë³´ë„ˆìŠ¤ í¬ì¸íŠ¸
 		if( m_CHARINDEX == GLCI_EXTREME_M || m_CHARINDEX == GLCI_EXTREME_W )
 		{
 			m_wStatsPoint += GLCONST_CHAR::wLVL_2ndSTATS_P;
@@ -5130,16 +5130,16 @@ void GLCHARLOGIC::LEVLEUP(bool bInitNowExp, bool bJumping, bool bCalExp )
 			GLCharSlotMan::Instance()->SkillPointUp( CharDbNum(), GLCONST_CHAR::wLVL_SKILL_P );
 		}
 
-		//	¸ðµç ¼öÄ¡¸¦ ´Ù½Ã ÃÊ±âÈ­ ÇÑ´Ù.
+		//	ëª¨ë“  ìˆ˜ì¹˜ë¥¼ ë‹¤ì‹œ ì´ˆê¸°í™” í•œë‹¤.
 		INIT_DATA(FALSE,FALSE,1.0f,bInitNowExp, bJumping);
 
-		//	Ã¤·ÂÀ» ¸ðµÎ È¸º¹ ½ÃÄÑÁØ´Ù.
+		//	ì±„ë ¥ì„ ëª¨ë‘ íšŒë³µ ì‹œì¼œì¤€ë‹¤.
 		m_sHP.TO_FULL ();
 		m_sMP.TO_FULL ();
 		m_sSP.TO_FULL ();	
 	}
 
-	// À¯È¿ÇÑ ½ºÅ³ °Ë»ç;
+	// ìœ íš¨í•œ ìŠ¤í‚¬ ê²€ì‚¬;
 	SET_VALIDATION_EXPSKILL_MAP();
 }
 
@@ -5157,10 +5157,10 @@ void GLCHARLOGIC::STATSUP ( EMSTATS emStats )
 	case EMSTA: ++m_sStats.wSta; break;
 	};
 
-	//	À×¿© STATE¸¦ °¨¼Ò.
+	//	ìž‰ì—¬ STATEë¥¼ ê°ì†Œ.
 	--m_wStatsPoint;
 
-	//	¸ðµç ¼öÄ¡¸¦ ´Ù½Ã ÃÊ±âÈ­ ÇÑ´Ù.
+	//	ëª¨ë“  ìˆ˜ì¹˜ë¥¼ ë‹¤ì‹œ ì´ˆê¸°í™” í•œë‹¤.
 //	INIT_DATA(FALSE,FALSE);
 
 }
@@ -5215,14 +5215,14 @@ void GLCHARLOGIC::STATSUP_CMD( EMSTATS emStats, DWORD value ){
 }
 
 // *****************************************************
-// Desc: ½ºÅ³Á¤º¸ ¸®¼Â
+// Desc: ìŠ¤í‚¬ì •ë³´ ë¦¬ì…‹
 // *****************************************************
 bool GLCHARLOGIC::RESET_SKILL ()
 {
 	EMCHARINDEX emINDEX = CharClassToIndex(m_emClass);
 	const SCHARDATA2& sCHARDATA = GLCONST_CHAR::GET_CHAR_DATA2(m_wSchool,emINDEX);
 
-	//	Note : Äù½ºÆ®¿¡¼­ È¹µæÇÑ ½ºÅ³ Æ÷ÀÎÆ®.
+	//	Note : í€˜ìŠ¤íŠ¸ì—ì„œ íšë“í•œ ìŠ¤í‚¬ í¬ì¸íŠ¸.
 	//
 	DWORD dwGiftSkill(0);
 
@@ -5240,7 +5240,7 @@ bool GLCHARLOGIC::RESET_SKILL ()
 		dwGiftSkill += pQUEST->m_dwGiftSKILLPOINT;
 	}
 
-	//	Note : ½ºÅ³ Æ÷ÀÎÆ® ÃÊ±âÈ­.
+	//	Note : ìŠ¤í‚¬ í¬ì¸íŠ¸ ì´ˆê¸°í™”.
 	//
 	if( m_CHARINDEX == GLCI_EXTREME_M || m_CHARINDEX == GLCI_EXTREME_W )
 	{
@@ -5251,7 +5251,7 @@ bool GLCHARLOGIC::RESET_SKILL ()
 		m_dwSkillPoint = sCHARDATA.m_dwSkillPoint + (m_wLevel-sCHARDATA.m_wLevel)*GLCONST_CHAR::wLVL_SKILL_P + dwGiftSkill;
 	}
 
-	//	Note : ½ºÅ³°ú ¿¬°áµÈ »çÀü Á¤º¸ ¸®¼Â.
+	//	Note : ìŠ¤í‚¬ê³¼ ì—°ê²°ëœ ì‚¬ì „ ì •ë³´ ë¦¬ì…‹.
 	//
 	m_wSKILLQUICK_ACT = 0;
 	for ( int i=0; i<EMSKILLQUICK_SIZE; ++i )
@@ -5260,35 +5260,35 @@ bool GLCHARLOGIC::RESET_SKILL ()
 	}
 
 
-	//	Note : ½ÀµæÇÑ ½ºÅ³ ÃÊ±âÈ­.
+	//	Note : ìŠµë“í•œ ìŠ¤í‚¬ ì´ˆê¸°í™”.
 	//
 
 	m_ExpSkills.clear();
 	m_ExpChangeSkills.clear();
 	//	m_ExpSkills = sCHARDATA.m_ExpSkills;
 
-	//	Note : ¸ðµç ¼öÄ¡¸¦ ´Ù½Ã ÃÊ±âÈ­ ÇÑ´Ù.
+	//	Note : ëª¨ë“  ìˆ˜ì¹˜ë¥¼ ë‹¤ì‹œ ì´ˆê¸°í™” í•œë‹¤.
 	//
 	INIT_DATA(FALSE,FALSE);
 
-	// À¯È¿ÇÑ ½ºÅ³ °Ë»ç;
+	// ìœ íš¨í•œ ìŠ¤í‚¬ ê²€ì‚¬;
 	SET_VALIDATION_EXPSKILL_MAP();
 
 	return true;
 }
 
 // *****************************************************
-// Desc: ½ºÅÝÁ¤º¸ ¸®¼Â
+// Desc: ìŠ¤í…Ÿì •ë³´ ë¦¬ì…‹
 // *****************************************************
 bool GLCHARLOGIC::RESET_STATS ( const WORD* pResetStats )
 {
-	// Note : ÀüÃ¼ ½ºÅÝ Æ÷ÀÎÆ® ÃÊ±âÈ­
+	// Note : ì „ì²´ ìŠ¤í…Ÿ í¬ì¸íŠ¸ ì´ˆê¸°í™”
 	if ( pResetStats==NULL )
 	{
 		EMCHARINDEX emINDEX = CharClassToIndex(m_emClass);
 		const SCHARDATA2& sCHARDATA = GLCONST_CHAR::GET_CHAR_DATA2(m_wSchool,emINDEX);
 
-		//	Note : Äù½ºÆ®¿¡¼­ È¹µæÇÑ ½ºÅÝ Æ÷ÀÎÆ®.
+		//	Note : í€˜ìŠ¤íŠ¸ì—ì„œ íšë“í•œ ìŠ¤í…Ÿ í¬ì¸íŠ¸.
 		//
 		WORD wGiftStats(0);
 
@@ -5322,13 +5322,13 @@ bool GLCHARLOGIC::RESET_STATS ( const WORD* pResetStats )
 	SCHARSTATS sStats(m_sStats);
 	WORD	   wPoint = 0;
 
-	// Note : °¢ ½ºÅÝº°·Î Â÷°¨
+	// Note : ê° ìŠ¤í…Ÿë³„ë¡œ ì°¨ê°
 	for ( int i=0; i<EMSIZE; ++i )
 	{
 		WORD &wSTAT = sStats.GET((EMSTATS)i);
 		if ( wSTAT == 0 ) continue;
 
-		// Note : °¨¼Ò ¼öÄ¡°¡ ±âÁ¸ ¼öÄ¡º¸´Ù ´õ Å©Áö ¾Ê¾Æ¾ß ÇÑ´Ù.
+		// Note : ê°ì†Œ ìˆ˜ì¹˜ê°€ ê¸°ì¡´ ìˆ˜ì¹˜ë³´ë‹¤ ë” í¬ì§€ ì•Šì•„ì•¼ í•œë‹¤.
 		if ( wSTAT < pResetStats[i])
 		{
 			wPoint += wSTAT;
@@ -5340,13 +5340,13 @@ bool GLCHARLOGIC::RESET_STATS ( const WORD* pResetStats )
 		wPoint += pResetStats[i];
 	}
 
-	// Note : ¼º°øÀûÀ¸·Î ³¡³µÀ¸¸é ´Ù½Ã º¹»ç.
+	// Note : ì„±ê³µì ìœ¼ë¡œ ëë‚¬ìœ¼ë©´ ë‹¤ì‹œ ë³µì‚¬.
 	m_sStats = sStats;
 
-	//	Note : ÇöÀç ÀÜ¿© ½ºÅÝ Æ÷ÀÎÆ®¿¡ °¡»ê.
+	//	Note : í˜„ìž¬ ìž”ì—¬ ìŠ¤í…Ÿ í¬ì¸íŠ¸ì— ê°€ì‚°.
 	m_wStatsPoint += wPoint;
 
-	//	Note : ¸ðµç ¼öÄ¡¸¦ ´Ù½Ã ÃÊ±âÈ­ ÇÑ´Ù.
+	//	Note : ëª¨ë“  ìˆ˜ì¹˜ë¥¼ ë‹¤ì‹œ ì´ˆê¸°í™” í•œë‹¤.
 	INIT_DATA(FALSE,FALSE);
 
 	return true;
@@ -5485,16 +5485,16 @@ void GLCHARLOGIC::GetEffList( DWORD dwSlot, BYTE* pSSPECA, BYTE* pSIMA )
 		}
 	}	
 }
-// Note : °³ÆíÀÌÀüÀÇ ¸Á°¢ÀÇ ¾à ½ºÅÈ ÃÊ°¡È­
+// Note : ê°œíŽ¸ì´ì „ì˜ ë§ê°ì˜ ì•½ ìŠ¤íƒ¯ ì´ˆê°€í™”
 bool GLCHARLOGIC::RESET_STATS_OLD ( const WORD wDIS )
 {
 	EMCHARINDEX emINDEX = CharClassToIndex(m_emClass);
 	const SCHARDATA2& sCHARDATA = GLCONST_CHAR::GET_CHAR_DATA2(m_wSchool,emINDEX);
 
-	// ÀüÃ¼ ½ºÅÝ Æ÷ÀÎÆ® ÃÊ±âÈ­
+	// ì „ì²´ ìŠ¤í…Ÿ í¬ì¸íŠ¸ ì´ˆê¸°í™”
 	if ( wDIS==USHRT_MAX )
 	{
-		//	Note : Äù½ºÆ®¿¡¼­ È¹µæÇÑ ½ºÅÝ Æ÷ÀÎÆ®.
+		//	Note : í€˜ìŠ¤íŠ¸ì—ì„œ íšë“í•œ ìŠ¤í…Ÿ í¬ì¸íŠ¸.
 		//
 		WORD wGiftStats(0);
 
@@ -5525,14 +5525,14 @@ bool GLCHARLOGIC::RESET_STATS_OLD ( const WORD wDIS )
 		return true;
 	}
 
-	// ¸Á°¢¾à µî±Þ¿¡ µû¸¥ ÃÊ±âÈ­
+	// ë§ê°ì•½ ë“±ê¸‰ì— ë”°ë¥¸ ì´ˆê¸°í™”
 	WORD wNOW_DIS(0);
 	while(1)
 	{
 		if ( wNOW_DIS>=wDIS )		break;
 		if ( m_sStats.IsZERO() )	break;
 
-		// °¢ ½ºÅÝº°·Î ÇÏ³ª¾¿ Â÷°¨
+		// ê° ìŠ¤í…Ÿë³„ë¡œ í•˜ë‚˜ì”© ì°¨ê°
 		for ( int i=0; i<EMSIZE; ++i )
 		{
 			if ( wNOW_DIS>=wDIS )		break;
@@ -5546,10 +5546,10 @@ bool GLCHARLOGIC::RESET_STATS_OLD ( const WORD wDIS )
 		}
 	}
 
-	//	Note : ÇöÀç ÀÜ¿© ½ºÅÝ Æ÷ÀÎÆ®¿¡ °¡»ê.
+	//	Note : í˜„ìž¬ ìž”ì—¬ ìŠ¤í…Ÿ í¬ì¸íŠ¸ì— ê°€ì‚°.
 	m_wStatsPoint += wNOW_DIS;
 
-	//	Note : ¸ðµç ¼öÄ¡¸¦ ´Ù½Ã ÃÊ±âÈ­ ÇÑ´Ù.
+	//	Note : ëª¨ë“  ìˆ˜ì¹˜ë¥¼ ë‹¤ì‹œ ì´ˆê¸°í™” í•œë‹¤.
 	//
 	INIT_DATA(FALSE,FALSE);
 
@@ -5558,7 +5558,7 @@ bool GLCHARLOGIC::RESET_STATS_OLD ( const WORD wDIS )
 
 bool GLCHARLOGIC::RESET_STATS_SKILL ( const WORD* pResetStats )
 {
-	//	Note : ¸®¼Â È£Ãâ ¼ø¼­°¡ stats, skill¼øÀÌ¿©¾ß ÇÑ´Ù.
+	//	Note : ë¦¬ì…‹ í˜¸ì¶œ ìˆœì„œê°€ stats, skillìˆœì´ì—¬ì•¼ í•œë‹¤.
 	RESET_STATS ( pResetStats );
 	RESET_SKILL ();
 
@@ -5577,7 +5577,7 @@ void GLCHARLOGIC::GET_EVENLY_DECREASE_STATS ( WORD* pOutResetStats, WORD wAmount
 	EMCHARINDEX emINDEX = CharClassToIndex(m_emClass);
 	const SCHARDATA2& sCHARDATA = GLCONST_CHAR::GET_CHAR_DATA2(m_wSchool,emINDEX);
 
-	// ÀüÃ¼ ½ºÅÝ Æ÷ÀÎÆ®
+	// ì „ì²´ ìŠ¤í…Ÿ í¬ì¸íŠ¸
 	if ( wAmount==USHRT_MAX )
 	{
 		for ( int i=0; i<EMSIZE; ++i )
@@ -5596,7 +5596,7 @@ void GLCHARLOGIC::GET_EVENLY_DECREASE_STATS ( WORD* pOutResetStats, WORD wAmount
 		if ( wNowAmount>=wAmount )	break;
 		if ( sStats.IsZERO()     )	break;
 
-		// °¢ ½ºÅÝº°·Î ÇÏ³ª¾¿ Â÷°¨
+		// ê° ìŠ¤í…Ÿë³„ë¡œ í•˜ë‚˜ì”© ì°¨ê°
 		for ( int i=0; i<EMSIZE; ++i )
 		{
 			if ( wNowAmount>=wAmount )	break;
@@ -5745,12 +5745,12 @@ void GLCHARLOGIC::LEARN_CHANGE_SKILL ( const GLSKILL* pOrgSkill, WORD wLv )
 
 void GLCHARLOGIC::LEARN_SKILL ( SNATIVEID skill_id )
 {
-	//	Note : ½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	Note : ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if( !pSkill )
 		return;
 
-	//	Note : °æÇèÄ¡ °¨¼Ò½ÃÅ´.
+	//	Note : ê²½í—˜ì¹˜ ê°ì†Œì‹œí‚´.
 	//
 	SKILL::SLEARN_LVL &sSKILL_LEARN_LVL = pSkill->m_sLEARN.sLVL_STEP[0];
 	if( m_dwSkillPoint < sSKILL_LEARN_LVL.dwSKP )
@@ -5758,7 +5758,7 @@ void GLCHARLOGIC::LEARN_SKILL ( SNATIVEID skill_id )
 
 	m_dwSkillPoint -= sSKILL_LEARN_LVL.dwSKP;
 
-	//	Note : ¹è¿î ½ºÅ³·Î µî·ÏÇÔ.
+	//	Note : ë°°ìš´ ìŠ¤í‚¬ë¡œ ë“±ë¡í•¨.
 	//
 	m_ExpSkills.insert ( std::make_pair(skill_id.dwID,SCHARSKILL(skill_id,0)) );
 
@@ -5781,23 +5781,23 @@ void GLCHARLOGIC::LEARN_SKILL ( SNATIVEID skill_id )
 		}
 	}
 
-	//	Note : Æä½Ãºê ½ºÅ³ÀÌ º¯È­ ÇÒ¶§ ÃÊ±â ¼öÄ¡µéÀ» ¸ðµÎ Àç °è»êÇÑ´Ù.
+	//	Note : íŽ˜ì‹œë¸Œ ìŠ¤í‚¬ì´ ë³€í™” í• ë•Œ ì´ˆê¸° ìˆ˜ì¹˜ë“¤ì„ ëª¨ë‘ ìž¬ ê³„ì‚°í•œë‹¤.
 	//
 	if( pSkill->HavePassiveFunc() )
 		INIT_DATA ( FALSE, FALSE );
 
-	// À¯È¿ÇÑ ½ºÅ³ °Ë»ç;
+	// ìœ íš¨í•œ ìŠ¤í‚¬ ê²€ì‚¬;
 	SET_VALIDATION_EXPSKILL_MAP();
 }
 
 void GLCHARLOGIC::LEARN_SKILL_SIMPLE ( SNATIVEID skill_id )
 {
-	//	Note : ½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	Note : ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if( !pSkill )
 		return;
 
-	//	Note : ¹è¿î ½ºÅ³·Î µî·ÏÇÔ.
+	//	Note : ë°°ìš´ ìŠ¤í‚¬ë¡œ ë“±ë¡í•¨.
 	//
 	m_ExpSkills.insert ( std::make_pair(skill_id.dwID,SCHARSKILL(skill_id,0)) );
 
@@ -5820,23 +5820,23 @@ void GLCHARLOGIC::LEARN_SKILL_SIMPLE ( SNATIVEID skill_id )
 		}
 	}
 
-	//	Note : Æä½Ãºê ½ºÅ³ÀÌ º¯È­ ÇÒ¶§ ÃÊ±â ¼öÄ¡µéÀ» ¸ðµÎ Àç °è»êÇÑ´Ù.
+	//	Note : íŽ˜ì‹œë¸Œ ìŠ¤í‚¬ì´ ë³€í™” í• ë•Œ ì´ˆê¸° ìˆ˜ì¹˜ë“¤ì„ ëª¨ë‘ ìž¬ ê³„ì‚°í•œë‹¤.
 	//
 	if( pSkill->HavePassiveFunc() )
 		INIT_DATA ( FALSE, FALSE );
 
-	// À¯È¿ÇÑ ½ºÅ³ °Ë»ç;
+	// ìœ íš¨í•œ ìŠ¤í‚¬ ê²€ì‚¬;
 	SET_VALIDATION_EXPSKILL_MAP();
 }
 
 bool GLCHARLOGIC::LEARN_SKILL_QUEST ( SNATIVEID skill_id )
 {
-	//	Note : ½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	Note : ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( !pSkill )
 		return false;
 
-	//	Note : ¹è¿î ½ºÅ³·Î µî·ÏÇÔ.
+	//	Note : ë°°ìš´ ìŠ¤í‚¬ë¡œ ë“±ë¡í•¨.
 	//
 
 	m_ExpSkills.insert ( std::make_pair(skill_id.dwID,SCHARSKILL(skill_id,0)) );
@@ -5860,14 +5860,14 @@ bool GLCHARLOGIC::LEARN_SKILL_QUEST ( SNATIVEID skill_id )
 		}
 	}
 
-	//	Note : Æä½Ãºê ½ºÅ³ÀÌ º¯È­ ÇÒ¶§ ÃÊ±â ¼öÄ¡µéÀ» ¸ðµÎ Àç °è»êÇÑ´Ù.
+	//	Note : íŽ˜ì‹œë¸Œ ìŠ¤í‚¬ì´ ë³€í™” í• ë•Œ ì´ˆê¸° ìˆ˜ì¹˜ë“¤ì„ ëª¨ë‘ ìž¬ ê³„ì‚°í•œë‹¤.
 	//
 	if ( pSkill->m_sBASIC.emROLE == SKILL::EMROLE_PASSIVE )
 	{
 		INIT_DATA ( FALSE, FALSE );
 	}
 
-	// À¯È¿ÇÑ ½ºÅ³ °Ë»ç;
+	// ìœ íš¨í•œ ìŠ¤í‚¬ ê²€ì‚¬;
 	SET_VALIDATION_EXPSKILL_MAP();
 
 	return true;
@@ -5875,7 +5875,7 @@ bool GLCHARLOGIC::LEARN_SKILL_QUEST ( SNATIVEID skill_id )
 
 VOID GLCHARLOGIC::LVLUP_SKILL ( SNATIVEID skill_id, WORD wToLevel )
 {
-	//	Note : ½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	Note : ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( !pSkill )
 		return;
@@ -5886,7 +5886,7 @@ VOID GLCHARLOGIC::LVLUP_SKILL ( SNATIVEID skill_id, WORD wToLevel )
 
 	SCHARSKILL &sSkill = (*learniter).second;
 
-	//	Note : °æÇèÄ¡ °¨¼Ò½ÃÅ´.
+	//	Note : ê²½í—˜ì¹˜ ê°ì†Œì‹œí‚´.
 	//
 	SKILL::SLEARN_LVL &sSKILL_LEARN_LVL = pSkill->m_sLEARN.sLVL_STEP[wToLevel];
 	if ( m_dwSkillPoint < sSKILL_LEARN_LVL.dwSKP )
@@ -5894,18 +5894,18 @@ VOID GLCHARLOGIC::LVLUP_SKILL ( SNATIVEID skill_id, WORD wToLevel )
 
 	m_dwSkillPoint -= sSKILL_LEARN_LVL.dwSKP;
 
-	//	Note : ½ºÅ³ ·¹º§ ¾÷.
+	//	Note : ìŠ¤í‚¬ ë ˆë²¨ ì—….
 	//
 	++sSkill.wLevel;
 
 	UPDATE_CHANGE_CHARSKILL(  sSkill );
 
-	//	Note : Æä½Ãºê ½ºÅ³ÀÌ º¯È­ ÇÒ¶§ ÃÊ±â ¼öÄ¡µéÀ» ¸ðµÎ Àç °è»êÇÑ´Ù.
+	//	Note : íŽ˜ì‹œë¸Œ ìŠ¤í‚¬ì´ ë³€í™” í• ë•Œ ì´ˆê¸° ìˆ˜ì¹˜ë“¤ì„ ëª¨ë‘ ìž¬ ê³„ì‚°í•œë‹¤.
 	//
 	if ( pSkill->HavePassiveFunc() )
 		INIT_DATA ( FALSE, FALSE );
 
-	// À¯È¿ÇÑ ½ºÅ³ °Ë»ç;
+	// ìœ íš¨í•œ ìŠ¤í‚¬ ê²€ì‚¬;
 	SET_VALIDATION_EXPSKILL_MAP();
 }
 
@@ -5932,7 +5932,7 @@ void GLCHARLOGIC::SAVE_CURRENT_SLOT_INFO ( void )
 {
 	se::ByteStream sByteStream;
 
-	// Ä³¸¯ÅÍ ½½·ÔÀ» ÀúÀåÇÑ´Ù;
+	// ìºë¦­í„° ìŠ¬ë¡¯ì„ ì €ìž¥í•œë‹¤;
 	SCHAR_SLOT_DATA sCharSlotData;
 
 	sCharSlotData.m_sStats = m_sStats;
@@ -5953,27 +5953,27 @@ void GLCHARLOGIC::SAVE_CURRENT_SLOT_INFO ( void )
 
 const bool GLCHARLOGIC::CHANGE_CHARACTER_SLOT ( const WORD _wSlotIndex, const bool _bForce )
 {
-	// »õ·Î¿î ½½·ÔÀÇ Á¤º¸¸¦ °¡Á®¿Â´Ù;
+	// ìƒˆë¡œìš´ ìŠ¬ë¡¯ì˜ ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤;
 	const SCHAR_SLOT_DATA& sChangeCharSlotData =
 		GLCharSlotMan::Instance()->GetSlotData( CharDbNum(), _wSlotIndex );
 
-	// ±âº» °³¹æ ½½·ÔÀÌ ¾Æ´Ò°æ¿ì Ã¼Å©ÇÑ´Ù;
+	// ê¸°ë³¸ ê°œë°© ìŠ¬ë¡¯ì´ ì•„ë‹ê²½ìš° ì²´í¬í•œë‹¤;
 	if ( ( GLCharSlotMan::Instance()->GetDefaultActiveSlotCount() <= _wSlotIndex ) && ( false == _bForce ) )
 	{
-		// ½½·ÔÀÌ Àá°ÜÀÖÀ¸¸é Ãë¼ÒÇÑ´Ù;
+		// ìŠ¬ë¡¯ì´ ìž ê²¨ìžˆìœ¼ë©´ ì·¨ì†Œí•œë‹¤;
 		if ( true == m_arrLockSlotState[ _wSlotIndex ] )
 			return false;
 	}
 
 	se::ByteStream sByteStream;
 
-	// ÇöÀç ½½·ÔÀÇ Á¤º¸¸¦ ÀúÀåÇÑ´Ù;
+	// í˜„ìž¬ ìŠ¬ë¡¯ì˜ ì •ë³´ë¥¼ ì €ìž¥í•œë‹¤;
 	SAVE_CURRENT_SLOT_INFO();
 
-	// ½ºÅ³ ¹× ½ºÅÈÀ» ÃÊ±âÈ­ÇÑ´Ù;
+	// ìŠ¤í‚¬ ë° ìŠ¤íƒ¯ì„ ì´ˆê¸°í™”í•œë‹¤;
 	RESET_STATS_SKILL( NULL );
 
-	// ¹Ù²ð ½½·ÔÁ¤º¸¸¦ ¼¼ÆÃÇÑ´Ù ( ½½·ÔÀÌ È°¼ºÈ­ »óÅÂÀÏ °æ¿ì¿¡¸¸ ¼¼ÆÃÇÑ´Ù );
+	// ë°”ë€” ìŠ¬ë¡¯ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤ ( ìŠ¬ë¡¯ì´ í™œì„±í™” ìƒíƒœì¼ ê²½ìš°ì—ë§Œ ì„¸íŒ…í•œë‹¤ );
 	if ( sChangeCharSlotData.IsActiveSlot() )
 	{
 		m_sStats = sChangeCharSlotData.m_sStats;
@@ -5987,13 +5987,13 @@ const bool GLCHARLOGIC::CHANGE_CHARACTER_SLOT ( const WORD _wSlotIndex, const bo
 		SETSKILL_QUICKSLOT( sByteStream );
 	}
 
-	// ÇöÀç ½½·Ô Á¤º¸¸¦ ÀúÀåÇÑ´Ù;
+	// í˜„ìž¬ ìŠ¬ë¡¯ ì •ë³´ë¥¼ ì €ìž¥í•œë‹¤;
 	m_wSlotIndex = _wSlotIndex;
 
-	// ¸ðµç ¼öÄ¡¸¦ ´Ù½Ã ÃÊ±âÈ­ ÇÑ´Ù;
+	// ëª¨ë“  ìˆ˜ì¹˜ë¥¼ ë‹¤ì‹œ ì´ˆê¸°í™” í•œë‹¤;
 	INIT_DATA( FALSE, FALSE );
 
-	// À¯È¿ÇÑ ½ºÅ³À» °Ë»çÇÑ´Ù;
+	// ìœ íš¨í•œ ìŠ¤í‚¬ì„ ê²€ì‚¬í•œë‹¤;
 	SET_VALIDATION_EXPSKILL_MAP();
 
 	return true;
@@ -6014,12 +6014,12 @@ const WORD GLCHARLOGIC::GET_CURRENT_CHARACTER_SLOT ( void ) const
 
 const bool GLCHARLOGIC::IS_USEABLE_SKILL ( const SNATIVEID& sSkillID, const WORD wSkillLevel ) const
 {
-	// Á¸ÀçÇÏ´Â ½ºÅ³ÀÎÁö È®ÀÎÇÑ´Ù;
+	// ì¡´ìž¬í•˜ëŠ” ìŠ¤í‚¬ì¸ì§€ í™•ì¸í•œë‹¤;
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData( sSkillID.Mid(), sSkillID.Sid() );
 	if ( NULL == pSkill )
 		return false;
 
-	// »ç¿ë°¡´ÉÇÑ ½ºÅ³ÀÎÁö È®ÀÎÇÑ´Ù;
+	// ì‚¬ìš©ê°€ëŠ¥í•œ ìŠ¤í‚¬ì¸ì§€ í™•ì¸í•œë‹¤;
 	if ( RF_DISGUISE( m_EffSkillVarSet ).IsOn() )
 	{
 		SKILL_MAP_CITER mapIterSkill = m_ExpChangeSkills.find( sSkillID.Id() );
@@ -6092,7 +6092,7 @@ void GLCHARLOGIC::ChangeToOrgSkill(const SNATIVEID& rID, SNATIVEID& sOrgSkill )
 
 BOOL GLCHARLOGIC::ISLEARNED_SKILLEX ( SNATIVEID skill_id, SCHARSKILL& charSkill )
 {
-	//	Note : ÀÍÈù ½ºÅ³ÀÎÁö °Ë»ç.
+	//	Note : ìµížŒ ìŠ¤í‚¬ì¸ì§€ ê²€ì‚¬.
 	SKILL_MAP_ITER learniter = m_ExpSkills.find ( skill_id.dwID );
 	if ( learniter == m_ExpSkills.end() )
 	{
@@ -6119,12 +6119,12 @@ BOOL GLCHARLOGIC::ISLEARNED_SKILLEX ( SNATIVEID skill_id, SCHARSKILL& charSkill 
 
 BOOL GLCHARLOGIC::ISLEARNED_SKILL ( SNATIVEID skill_id, WORD wLEVEL )
 {
-	//	Note : ½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	Note : ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( !pSkill )
 		return FALSE;
 
-	//	Note : ÀÍÈù ½ºÅ³ÀÎÁö °Ë»ç.
+	//	Note : ìµížŒ ìŠ¤í‚¬ì¸ì§€ ê²€ì‚¬.
 	SKILL_MAP_ITER learniter = m_ExpSkills.find ( skill_id.dwID );
 	if ( learniter == m_ExpSkills.end() )
 	{
@@ -6154,12 +6154,12 @@ BOOL GLCHARLOGIC::ISLEARNED_SKILL ( SNATIVEID skill_id, WORD wLEVEL )
 
 BOOL GLCHARLOGIC::ISMASTER_SKILL ( SNATIVEID skill_id )
 {
-	//	Note : ½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	Note : ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( !pSkill )
 		return FALSE;
 
-	//	Note : ÀÍÈù ½ºÅ³ÀÎÁö °Ë»ç.
+	//	Note : ìµížŒ ìŠ¤í‚¬ì¸ì§€ ê²€ì‚¬.
 	//
 	SKILL_MAP_ITER learniter = m_ExpSkills.find ( skill_id.dwID );
 	if ( learniter==m_ExpSkills.end() )
@@ -6177,7 +6177,7 @@ BOOL GLCHARLOGIC::ISMASTER_SKILL ( SNATIVEID skill_id )
 
 SCHARSKILL* GLCHARLOGIC::GETLEARNED_SKILL ( SNATIVEID skill_id )
 {
-	//	Note : ÀÍÈù ½ºÅ³ÀÎÁö °Ë»ç.
+	//	Note : ìµížŒ ìŠ¤í‚¬ì¸ì§€ ê²€ì‚¬.
 	//
 	SKILL_MAP_ITER learniter = m_ExpSkills.find ( skill_id.dwID );
 
@@ -6203,18 +6203,18 @@ EMSKILL_LEARNCHECK GLCHARLOGIC::CHECKLEARNABLE_SKILL ( SNATIVEID skill_id )
 {
 	WORD wSKILL_LEVEL = 0;
 
-	//	Note : ½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	Note : ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( !pSkill )
 		return EMSKILL_LEARN_UNKNOWN;
 
-	//	Note : ÀÍÈù ½ºÅ³ÀÎÁö °Ë»ç.
+	//	Note : ìµížŒ ìŠ¤í‚¬ì¸ì§€ ê²€ì‚¬.
 	//
 	SKILL_MAP_ITER learniter = m_ExpSkills.find ( skill_id.dwID );
 	if ( learniter!=m_ExpSkills.end() )
 	{
 		SCHARSKILL &sSkill = (*learniter).second;
-		wSKILL_LEVEL = sSkill.wLevel + 1;			//	ÇöÁ¦ ½ºÅ³ LEVEL
+		wSKILL_LEVEL = sSkill.wLevel + 1;			//	í˜„ì œ ìŠ¤í‚¬ LEVEL
 
 		if ( wSKILL_LEVEL == SKILL::MAX_LEVEL )
 			return EMSKILL_LEARN_MAX;
@@ -6225,7 +6225,7 @@ EMSKILL_LEARNCHECK GLCHARLOGIC::CHECKLEARNABLE_SKILL ( SNATIVEID skill_id )
 	SKILL::SLEARN &sSKILL_LEARN = pSkill->m_sLEARN;
 	SKILL::SLEARN_LVL &sSKILL_LEARN_LVL = pSkill->m_sLEARN.sLVL_STEP[wSKILL_LEVEL];
 
-	//	Note : ½ºÅ³ ½ÀµæÁ¶°Ç °Ë»ç.
+	//	Note : ìŠ¤í‚¬ ìŠµë“ì¡°ê±´ ê²€ì‚¬.
 	//
 	if ( !(m_emClass&sSKILL_LEARN.dwCLASS) && !(skill_id.wMainID == EMSKILL_BIKE ) )
 		return EMSKILL_LEARN_NOTCLASS;
@@ -6244,18 +6244,18 @@ EMSKILL_LEARNCHECK GLCHARLOGIC::CHECKLEARNABLE_SKILL ( SNATIVEID skill_id )
 
 	if ( sSKILL_LEARN.bOnlyOneStats )
 	{
-		//2014.9.18 ½ºÅ³È¿°úÀÇ ½ºÅÝÁõ°¡È¿°úµµ ¾ÆÀÌÅÛ ÀåÂø¼öÄ¡ °è»ê¿¡ Æ÷ÇÔ½ÃÅ°±â À§ÇØ ¼öÁ¤(CRM#3014)
+		//2014.9.18 ìŠ¤í‚¬íš¨ê³¼ì˜ ìŠ¤í…Ÿì¦ê°€íš¨ê³¼ë„ ì•„ì´í…œ ìž¥ì°©ìˆ˜ì¹˜ ê³„ì‚°ì— í¬í•¨ì‹œí‚¤ê¸° ìœ„í•´ ìˆ˜ì •(CRM#3014)
 		if ( !m_sSUMSTATS_SKILL.CHECK_REQ_ONLY_ONE ( sSKILL_LEARN_LVL.sSTATS ) )
 			return EMSKILL_LEARN_NOTTERM;
 	}
 	else
 	{
-		//2014.9.18 ½ºÅ³È¿°úÀÇ ½ºÅÝÁõ°¡È¿°úµµ ¾ÆÀÌÅÛ ÀåÂø¼öÄ¡ °è»ê¿¡ Æ÷ÇÔ½ÃÅ°±â À§ÇØ ¼öÁ¤(CRM#3014)
+		//2014.9.18 ìŠ¤í‚¬íš¨ê³¼ì˜ ìŠ¤í…Ÿì¦ê°€íš¨ê³¼ë„ ì•„ì´í…œ ìž¥ì°©ìˆ˜ì¹˜ ê³„ì‚°ì— í¬í•¨ì‹œí‚¤ê¸° ìœ„í•´ ìˆ˜ì •(CRM#3014)
 		if ( !m_sSUMSTATS_SKILL.CHECK_REQ ( sSKILL_LEARN_LVL.sSTATS ) )
 			return EMSKILL_LEARN_NOTTERM;
 	}
 
-	//	¿ä±¸½ºÅ³ Á¶°Ç °Ë»ç.
+	//	ìš”êµ¬ìŠ¤í‚¬ ì¡°ê±´ ê²€ì‚¬.
 	if ( NATIVEID_NULL()!=sSKILL_LEARN.sSKILL )
 	{
 		if ( !ISLEARNED_SKILL(sSKILL_LEARN.sSKILL,WORD(sSKILL_LEARN_LVL.dwSKILL_LVL)) )
@@ -6269,12 +6269,12 @@ EMSKILL_LEARNCHECK GLCHARLOGIC::CHECKLEARNABLE_SKILL ( SNATIVEID skill_id, WORD 
 {
 	WORD wSKILL_LEVEL = wLevel;
 
-	//	Note : ½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	Note : ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( !pSkill )
 		return EMSKILL_LEARN_UNKNOWN;
 
-	//	Note : ÀÍÈù ½ºÅ³ÀÎÁö °Ë»ç.
+	//	Note : ìµížŒ ìŠ¤í‚¬ì¸ì§€ ê²€ì‚¬.
 	//
 	//SKILL_MAP_ITER learniter = m_ExpSkills.find ( skill_id.dwID );
 	//if ( learniter!=m_ExpSkills.end() )
@@ -6285,7 +6285,7 @@ EMSKILL_LEARNCHECK GLCHARLOGIC::CHECKLEARNABLE_SKILL ( SNATIVEID skill_id, WORD 
 	SKILL::SLEARN &sSKILL_LEARN = pSkill->m_sLEARN;
 	SKILL::SLEARN_LVL &sSKILL_LEARN_LVL = pSkill->m_sLEARN.sLVL_STEP[wSKILL_LEVEL];
 
-	//	Note : ½ºÅ³ ½ÀµæÁ¶°Ç °Ë»ç.
+	//	Note : ìŠ¤í‚¬ ìŠµë“ì¡°ê±´ ê²€ì‚¬.
 	//
 	if ( !(m_emClass&sSKILL_LEARN.dwCLASS) && !(skill_id.wMainID == EMSKILL_BIKE ) )
 		return EMSKILL_LEARN_NOTCLASS;
@@ -6304,18 +6304,18 @@ EMSKILL_LEARNCHECK GLCHARLOGIC::CHECKLEARNABLE_SKILL ( SNATIVEID skill_id, WORD 
 
 	if ( sSKILL_LEARN.bOnlyOneStats )
 	{
-		//2014.9.18 ½ºÅ³È¿°úÀÇ ½ºÅÝÁõ°¡È¿°úµµ ¾ÆÀÌÅÛ ÀåÂø¼öÄ¡ °è»ê¿¡ Æ÷ÇÔ½ÃÅ°±â À§ÇØ ¼öÁ¤(CRM#3014)
+		//2014.9.18 ìŠ¤í‚¬íš¨ê³¼ì˜ ìŠ¤í…Ÿì¦ê°€íš¨ê³¼ë„ ì•„ì´í…œ ìž¥ì°©ìˆ˜ì¹˜ ê³„ì‚°ì— í¬í•¨ì‹œí‚¤ê¸° ìœ„í•´ ìˆ˜ì •(CRM#3014)
 		if ( !m_sSUMSTATS_SKILL.CHECK_REQ_ONLY_ONE ( sSKILL_LEARN_LVL.sSTATS ) )
 			return EMSKILL_LEARN_NOTTERM;
 	}
 	else
 	{
-		//2014.9.18 ½ºÅ³È¿°úÀÇ ½ºÅÝÁõ°¡È¿°úµµ ¾ÆÀÌÅÛ ÀåÂø¼öÄ¡ °è»ê¿¡ Æ÷ÇÔ½ÃÅ°±â À§ÇØ ¼öÁ¤(CRM#3014)
+		//2014.9.18 ìŠ¤í‚¬íš¨ê³¼ì˜ ìŠ¤í…Ÿì¦ê°€íš¨ê³¼ë„ ì•„ì´í…œ ìž¥ì°©ìˆ˜ì¹˜ ê³„ì‚°ì— í¬í•¨ì‹œí‚¤ê¸° ìœ„í•´ ìˆ˜ì •(CRM#3014)
 		if ( !m_sSUMSTATS_SKILL.CHECK_REQ ( sSKILL_LEARN_LVL.sSTATS ) )
 			return EMSKILL_LEARN_NOTTERM;
 	}
 
-	//	¿ä±¸½ºÅ³ Á¶°Ç °Ë»ç.
+	//	ìš”êµ¬ìŠ¤í‚¬ ì¡°ê±´ ê²€ì‚¬.
 	if ( NATIVEID_NULL()!=sSKILL_LEARN.sSKILL )
 	{
 		if ( !ISLEARNED_SKILL(sSKILL_LEARN.sSKILL,WORD(sSKILL_LEARN_LVL.dwSKILL_LVL)) )
@@ -6332,22 +6332,25 @@ void GLCHARLOGIC::SETACTIVESKILL ( SNATIVEID skill_id )
 
 EMSKILLCHECK GLCHARLOGIC::CHECHSKILL ( SNATIVEID skill_id, WORD wStrikeNum, EMVEHICLE_WHETHER emVehicle, DWORD dwCheckOption ) 
 {
-	// ½ºÅ³ À¯È¿¼º °Ë»ç;
-	const EMSKILL_VALIDATION emSkillValidation = VALIDATION_EXPSKILL( skill_id.dwID );
-	if ( EMSKILL_VALIDATION_OK != emSkillValidation )
+	// ìŠ¤í‚¬ ìœ íš¨ì„± ê²€ì‚¬;
+	if ( GLUseFeatures::GetInstance().IsUsingValidationSkill() && !(dwCheckOption & EMSKILLCHECKOPTION_EXCEPT_NOTLEARN) )
 	{
-		sc::writeLogError( sc::string::format(
-			"[ Skill ] [ Failed Reaction Skill... %1% ( %2% ), Skill : %3%/%4%, Fail Flag : %5% ]",
-			GetName(),
-			CharDbNum(),
-			skill_id.Mid(),
-			skill_id.Sid(),
-			emSkillValidation ) );
+		const EMSKILL_VALIDATION emSkillValidation = VALIDATION_EXPSKILL( skill_id.dwID );
+		if ( EMSKILL_VALIDATION_OK != emSkillValidation )
+		{
+			sc::writeLogError( sc::string::format(
+				"[ Skill ] [ Failed Reaction Skill... %1% ( %2% ), Skill : %3%/%4%, Fail Flag : %5% ]",
+				GetName(),
+				CharDbNum(),
+				skill_id.Mid(),
+				skill_id.Sid(),
+				emSkillValidation ) );
 
-		return EMSKILL_FAILED;
+			return EMSKILL_FAILED;
+		}
 	}
 
-	//	Note : ÀÍÈù ½ºÅ³ÀÎÁö °Ë»ç.
+	//	Note : ìµížŒ ìŠ¤í‚¬ì¸ì§€ ê²€ì‚¬.
 	//
 	SCHARSKILL sSkill;
 	if ( dwCheckOption&EMSKILLCHECKOPTION_EXCEPT_NOTLEARN )
@@ -6368,27 +6371,27 @@ EMSKILLCHECK GLCHARLOGIC::CHECHSKILL ( SNATIVEID skill_id, WORD wStrikeNum, EMVE
 	}
 	else
 	{		
-		//	Note : ½ºÅ³ µô·¡ÀÌ Å¸ÀÓÀÌ Áö³´´ÂÁö Á¡°Ë.
+		//	Note : ìŠ¤í‚¬ ë”œëž˜ì´ íƒ€ìž„ì´ ì§€ë‚«ëŠ”ì§€ ì ê²€.
 		//
 		SKILL::DELAY_MAP_ITER delayiter = m_SKILLDELAY.find ( skill_id.dwID );
 		if ( delayiter!=m_SKILLDELAY.end() )									
-			return EMSKILL_DELAYTIME; // ½ºÅ³ µô·¡ÀÌ ½Ã°£ÀÌ Áö³ªÁö ¾ÊÀ½.
+			return EMSKILL_DELAYTIME; // ìŠ¤í‚¬ ë”œëž˜ì´ ì‹œê°„ì´ ì§€ë‚˜ì§€ ì•ŠìŒ.
 
 		ISLEARNED_SKILLEX(skill_id, sSkill);
 	}
 
-	//	Note : ½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	Note : ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id );
 	if ( !pSkill )
 		return EMSKILL_FAILED;
 	SKILL::CDATA_LVL &sSKILL_DATA = pSkill->m_sAPPLY.sDATA_LVL[sSkill.wLevel];
 
 
-	//	Note : »ç¿ëÇÒ ¼ö ÀÖ´Â ½ºÅ³Á¾·ùÀÎÁö °Ë»ç.
+	//	Note : ì‚¬ìš©í•  ìˆ˜ ìžˆëŠ” ìŠ¤í‚¬ì¢…ë¥˜ì¸ì§€ ê²€ì‚¬.
 	if ( pSkill->m_sBASIC.emROLE!=SKILL::EMROLE_NORMAL )
 		return EMSKILL_FAILED;
 
-	//	Note : ½ºÅ³ »ç¿ë½Ã Âø¿ëÇØ¾ß ÇÏ´Â ¾ÆÀÌÅÛ Á¶°Ç °Ë»ç.
+	//	Note : ìŠ¤í‚¬ ì‚¬ìš©ì‹œ ì°©ìš©í•´ì•¼ í•˜ëŠ” ì•„ì´í…œ ì¡°ê±´ ê²€ì‚¬.
 	EMSKILLCHECK emRetArms = EMSKILL_OK;
 	EMSLOT emLHand, emLHand_S;
 	EMSLOT emRHand, emRHand_S;
@@ -6418,10 +6421,10 @@ EMSKILLCHECK GLCHARLOGIC::CHECHSKILL ( SNATIVEID skill_id, WORD wStrikeNum, EMVE
 
 	UINT nMaxCheckArms = 1;
 
-	//! ¸ÞÀÎ/¼­ºê µÎ¹ø°Ë»ç
+	//! ë©”ì¸/ì„œë¸Œ ë‘ë²ˆê²€ì‚¬
 	if ( dwCheckOption&EMSKILLCHECKOPTION_SUBARMS )
 	{
-		//! ±Ø°­ºÎ ÀÏ¶§¸¸
+		//! ê·¹ê°•ë¶€ ì¼ë•Œë§Œ
 		if( m_emClass&GLCC_EXTREME_M || m_emClass&GLCC_EXTREME_W )
 		{
 			nMaxCheckArms = 2;
@@ -6464,8 +6467,8 @@ EMSKILLCHECK GLCHARLOGIC::CHECHSKILL ( SNATIVEID skill_id, WORD wStrikeNum, EMVE
 			}
 		}
 
-		//	Note : È­»ì ¼Ò¸ð½Ã ¼Ò¸ð·® ¿©À¯ Ã¼Å©.
-		//		--> ¼Ò¸ð·®ÀÌ 2 °³ÀÎ´ë ÇÑ°³¸¸ ³²¾ÆÀÖ´Â »óÈ²? ¿¡´Â ³²Àº ¼ýÀÚ¸¸ ¼ÒÁøÇÏ°í ½ºÅ³Àº ¹ßµ¿µÇ°Ô ÇØÁÜ.
+		//	Note : í™”ì‚´ ì†Œëª¨ì‹œ ì†Œëª¨ëŸ‰ ì—¬ìœ  ì²´í¬.
+		//		--> ì†Œëª¨ëŸ‰ì´ 2 ê°œì¸ëŒ€ í•œê°œë§Œ ë‚¨ì•„ìžˆëŠ” ìƒí™©? ì—ëŠ” ë‚¨ì€ ìˆ«ìžë§Œ ì†Œì§„í•˜ê³  ìŠ¤í‚¬ì€ ë°œë™ë˜ê²Œ í•´ì¤Œ.
 		//
 		if ( sSKILL_DATA.wUSE_ARROWNUM!=0 )
 		{
@@ -6482,11 +6485,11 @@ EMSKILLCHECK GLCHARLOGIC::CHECHSKILL ( SNATIVEID skill_id, WORD wStrikeNum, EMVE
 				goto _FAILED_CHECK_ARMS;
 			}
 
-			//	°¹¼ö´Â Á¡°ËÇÏÁö ¾Ê´Â´Ù. ¸ðÀÚ¶ö °æ¿ì ÀÖ´Â°Å ÇÑµµ¿¡¼­¸¸ ¼Ò¸ð½ÃÅ´.
+			//	ê°¯ìˆ˜ëŠ” ì ê²€í•˜ì§€ ì•ŠëŠ”ë‹¤. ëª¨ìžëž„ ê²½ìš° ìžˆëŠ”ê±° í•œë„ì—ì„œë§Œ ì†Œëª¨ì‹œí‚´.
 		}
 
-		//	Note : ºÎÀû ¼Ò¸ð½Ã ¼Ò¸ð·® ¿©À¯ Ã¼Å©.
-		//		--> ¼Ò¸ð·®ÀÌ 2 °³ÀÎ´ë ÇÑ°³¸¸ ³²¾ÆÀÖ´Â »óÈ²? ¿¡´Â ³²Àº ¼ýÀÚ¸¸ ¼ÒÁøÇÏ°í ½ºÅ³Àº ¹ßµ¿µÇ°Ô ÇØÁÜ.
+		//	Note : ë¶€ì  ì†Œëª¨ì‹œ ì†Œëª¨ëŸ‰ ì—¬ìœ  ì²´í¬.
+		//		--> ì†Œëª¨ëŸ‰ì´ 2 ê°œì¸ëŒ€ í•œê°œë§Œ ë‚¨ì•„ìžˆëŠ” ìƒí™©? ì—ëŠ” ë‚¨ì€ ìˆ«ìžë§Œ ì†Œì§„í•˜ê³  ìŠ¤í‚¬ì€ ë°œë™ë˜ê²Œ í•´ì¤Œ.
 		//
 		if ( sSKILL_DATA.wUSE_CHARMNUM!=0 )
 		{
@@ -6503,11 +6506,11 @@ EMSKILLCHECK GLCHARLOGIC::CHECHSKILL ( SNATIVEID skill_id, WORD wStrikeNum, EMVE
 				goto _FAILED_CHECK_ARMS;
 			}
 
-			//	°¹¼ö´Â Á¡°ËÇÏÁö ¾Ê´Â´Ù. ¸ðÀÚ¶ö °æ¿ì ÀÖ´Â°Å ÇÑµµ¿¡¼­¸¸ ¼Ò¸ð½ÃÅ´.
+			//	ê°¯ìˆ˜ëŠ” ì ê²€í•˜ì§€ ì•ŠëŠ”ë‹¤. ëª¨ìžëž„ ê²½ìš° ìžˆëŠ”ê±° í•œë„ì—ì„œë§Œ ì†Œëª¨ì‹œí‚´.
 		}
 
-		//	Note : ÃÑ¾Ë ¼Ò¸ð½Ã ¼Ò¸ð·® ¿©À¯ Ã¼Å©.
-		//		--> ¼Ò¸ð·®ÀÌ 2 °³ÀÎ´ë ÇÑ°³¸¸ ³²¾ÆÀÖ´Â »óÈ²? ¿¡´Â ³²Àº ¼ýÀÚ¸¸ ¼ÒÁøÇÏ°í ½ºÅ³Àº ¹ßµ¿µÇ°Ô ÇØÁÜ.
+		//	Note : ì´ì•Œ ì†Œëª¨ì‹œ ì†Œëª¨ëŸ‰ ì—¬ìœ  ì²´í¬.
+		//		--> ì†Œëª¨ëŸ‰ì´ 2 ê°œì¸ëŒ€ í•œê°œë§Œ ë‚¨ì•„ìžˆëŠ” ìƒí™©? ì—ëŠ” ë‚¨ì€ ìˆ«ìžë§Œ ì†Œì§„í•˜ê³  ìŠ¤í‚¬ì€ ë°œë™ë˜ê²Œ í•´ì¤Œ.
 		//
 		if ( sSKILL_DATA.wUSE_BULLETNUM!=0 )
 		{
@@ -6524,11 +6527,11 @@ EMSKILLCHECK GLCHARLOGIC::CHECHSKILL ( SNATIVEID skill_id, WORD wStrikeNum, EMVE
 				goto _FAILED_CHECK_ARMS;
 			}
 
-			//	°¹¼ö´Â Á¡°ËÇÏÁö ¾Ê´Â´Ù. ¸ðÀÚ¶ö °æ¿ì ÀÖ´Â°Å ÇÑµµ¿¡¼­¸¸ ¼Ò¸ð½ÃÅ´.
+			//	ê°¯ìˆ˜ëŠ” ì ê²€í•˜ì§€ ì•ŠëŠ”ë‹¤. ëª¨ìžëž„ ê²½ìš° ìžˆëŠ”ê±° í•œë„ì—ì„œë§Œ ì†Œëª¨ì‹œí‚´.
 		}
 
-		//	Note : ¹èÅÍ¸® ¼Ò¸ð½Ã ¼Ò¸ð·® ¿©À¯ Ã¼Å©.
-		//		--> ¼Ò¸ð·®ÀÌ 2 °³ÀÎ´ë ÇÑ°³¸¸ ³²¾ÆÀÖ´Â »óÈ²? ¿¡´Â ³²Àº ¼ýÀÚ¸¸ ¼ÒÁøÇÏ°í ½ºÅ³Àº ¹ßµ¿µÇ°Ô ÇØÁÜ.
+		//	Note : ë°°í„°ë¦¬ ì†Œëª¨ì‹œ ì†Œëª¨ëŸ‰ ì—¬ìœ  ì²´í¬.
+		//		--> ì†Œëª¨ëŸ‰ì´ 2 ê°œì¸ëŒ€ í•œê°œë§Œ ë‚¨ì•„ìžˆëŠ” ìƒí™©? ì—ëŠ” ë‚¨ì€ ìˆ«ìžë§Œ ì†Œì§„í•˜ê³  ìŠ¤í‚¬ì€ ë°œë™ë˜ê²Œ í•´ì¤Œ.
 		//
 		if ( sSKILL_DATA.nUSE_BATTERY != 0 )
 		{
@@ -6551,16 +6554,16 @@ EMSKILLCHECK GLCHARLOGIC::CHECHSKILL ( SNATIVEID skill_id, WORD wStrikeNum, EMVE
 				goto _FAILED_CHECK_ARMS;
 			}
 
-			if( emVehicle != EMSKILL_NOTDRIVER ) // ¾î¶»°Ô °íÃÄ¾ß µÇ´ÂÁö ¾Ë¼ö ¾ø´Ù.
+			if( emVehicle != EMSKILL_NOTDRIVER ) // ì–´ë–»ê²Œ ê³ ì³ì•¼ ë˜ëŠ”ì§€ ì•Œìˆ˜ ì—†ë‹¤.
 			{
 				emRetArms = EMSKILL_NOTDRIVER;
 				goto _FAILED_CHECK_ARMS;
 			}
 
-			//	°¹¼ö´Â Á¡°ËÇÏÁö ¾Ê´Â´Ù. ¸ðÀÚ¶ö °æ¿ì ÀÖ´Â°Å ÇÑµµ¿¡¼­¸¸ ¼Ò¸ð½ÃÅ´.
+			//	ê°¯ìˆ˜ëŠ” ì ê²€í•˜ì§€ ì•ŠëŠ”ë‹¤. ëª¨ìžëž„ ê²½ìš° ìžˆëŠ”ê±° í•œë„ì—ì„œë§Œ ì†Œëª¨ì‹œí‚´.
 		}
 
-		// »ç¿ë°¡´ÉÇÑ ½ºÅ³ÀÌ ¾Æ´Ò°æ¿ì Ã³¸®ÇÑ´Ù;
+		// ì‚¬ìš©ê°€ëŠ¥í•œ ìŠ¤í‚¬ì´ ì•„ë‹ê²½ìš° ì²˜ë¦¬í•œë‹¤;
 		if ( false == IS_USEABLE_SKILL( skill_id, sSkill.wLevel ) )
 			return EMSKILL_NOTLEARN;
 
@@ -6580,7 +6583,7 @@ _FAILED_CHECK_ARMS:
 	}
 
 	const int sizeStrike(wStrikeNum);
-	//	Note : ±âÃÊ Ã¼·Â ¼Ò¸ð·® Á¡°Ë.
+	//	Note : ê¸°ì´ˆ ì²´ë ¥ ì†Œëª¨ëŸ‰ ì ê²€.
 	if ( m_sHP.nNow <= int(sSKILL_DATA.wUSE_HP * sizeStrike) )
         return EMSKILL_NOTHP;
 
@@ -6604,11 +6607,11 @@ _FAILED_CHECK_ARMS:
 	if ( m_sSP.nNow < int(nDisSP * sizeStrike) )
 		return EMSKILL_NOTSP;
 
-	//  Note : ½ºÅ³ »ç¿ë½Ã ÇÊ¿ä cp Ã¼Å©
+	//  Note : ìŠ¤í‚¬ ì‚¬ìš©ì‹œ í•„ìš” cp ì²´í¬
 	if ( m_sCP.wNow < (sSKILL_DATA.wUSE_CP * wStrikeNum) )
 		return EMSKILL_NOTCP;
 
-	//	NEED : ÇâÈÄ ÆÄÆ¼½ºÅ³ÀÌ ±¸¼ºµÇ¾úÀ»¶§.
+	//	NEED : í–¥í›„ íŒŒí‹°ìŠ¤í‚¬ì´ êµ¬ì„±ë˜ì—ˆì„ë•Œ.
 	//
 	//sSKILL_DATA.wUSE_SP_PTY;
 
@@ -6648,7 +6651,7 @@ void GLCHARLOGIC::ACCOUNTSKILL ( const SCHARSKILL& sSkill, WORD wStrikeNum, bool
 
 	SKILL::CDATA_LVL&		sSKILL_DATA = pSkill->m_sAPPLY.sDATA_LVL[sSkill.wLevel];
 
-	//	½ºÅ³ µô·¡ÀÌ µî·Ï.
+	//	ìŠ¤í‚¬ ë”œëž˜ì´ ë“±ë¡.
 	/*const float fDecreaseT(sSKILL_DATA.fDELAYTIME*GetDecR_SkillDelayT(pSkill->m_sBASIC.dwGRADE-1))
 		, fDelayTime(sSKILL_DATA.fDELAYTIME-fDecreaseT);*/
 	const float fDelayTime(sSKILL_DATA.fDELAYTIME);
@@ -6658,11 +6661,11 @@ void GLCHARLOGIC::ACCOUNTSKILL ( const SCHARSKILL& sSkill, WORD wStrikeNum, bool
 
 	sSkilldelay.fDefultMaxDelayTime = sSkilldelay.fDelayTime;
 
-	//	Note : »óÅÂÀÌ»óÀÇ µô·¡ÀÌ °¨¾È.
+	//	Note : ìƒíƒœì´ìƒì˜ ë”œëž˜ì´ ê°ì•ˆ.
 	sSkilldelay.fDelayTime = sSkilldelay.fDelayTime * m_fSTATE_DELAY;
     sSkilldelay.fMAXDelayTime = sSkilldelay.fDelayTime;
 
-	//	Note : ¼­¹ö¿¡¼­´Â ¸Þ½ÃÁö µô·¡ÀÌ ¸¹Å­ °¨¼Ò½ÃÄÑ ÁØ´Ù.
+	//	Note : ì„œë²„ì—ì„œëŠ” ë©”ì‹œì§€ ë”œëž˜ì´ ë§Ží¼ ê°ì†Œì‹œì¼œ ì¤€ë‹¤.
 	if( bServer )
 		APPLY_MSGDELAY( sSkilldelay.fDelayTime );
 
@@ -6670,14 +6673,14 @@ void GLCHARLOGIC::ACCOUNTSKILL ( const SCHARSKILL& sSkill, WORD wStrikeNum, bool
 
 	EMSLOT emLHand = GetCurLHand();
 
-	//	È­»ì ¼Ò¸ð.
+	//	í™”ì‚´ ì†Œëª¨.
 	if( sSKILL_DATA.wUSE_ARROWNUM!= 0 )
 	{
 		SITEM*		pItem = GET_SLOT_ITEMDATA(emLHand);
 		if( pItem )
 		{
-			//	È­»ì ¼Ò¸ðÇÏ´Â ½ºÅ³¿¡¼­´Â È­»ìÅëÀÌ ¹Ýµå½Ã ÀÖ¾î¾ß ÇÏÁö¸¸ ½½·ÔÀÇ Á¶ÀÛÀ¸·Î ¾ø¾î Áú¼öµµ ÀÖÀ½.
-			//	È­»ì ³²Àº °¹¼ö´Â Á¡°ËÇÏÁö ¾Ê´Â´Ù.
+			//	í™”ì‚´ ì†Œëª¨í•˜ëŠ” ìŠ¤í‚¬ì—ì„œëŠ” í™”ì‚´í†µì´ ë°˜ë“œì‹œ ìžˆì–´ì•¼ í•˜ì§€ë§Œ ìŠ¬ë¡¯ì˜ ì¡°ìž‘ìœ¼ë¡œ ì—†ì–´ ì§ˆìˆ˜ë„ ìžˆìŒ.
+			//	í™”ì‚´ ë‚¨ì€ ê°¯ìˆ˜ëŠ” ì ê²€í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			WORD &wTurnNum = m_PutOnItems[emLHand].wTurnNum;
 			if( wTurnNum >= sSKILL_DATA.wUSE_ARROWNUM )
 				wTurnNum -= sSKILL_DATA.wUSE_ARROWNUM;
@@ -6686,14 +6689,14 @@ void GLCHARLOGIC::ACCOUNTSKILL ( const SCHARSKILL& sSkill, WORD wStrikeNum, bool
 		} //if
 	} //if
 
-	//	ºÎÀû ¼Ò¸ð.
+	//	ë¶€ì  ì†Œëª¨.
 	if( sSKILL_DATA.wUSE_CHARMNUM!= 0 )
 	{
 		SITEM* pItem = GET_SLOT_ITEMDATA(emLHand);
 		if ( pItem )
 		{
-			//	ºÎÀû ¼Ò¸ðÇÏ´Â ½ºÅ³¿¡¼­´Â È­»ìÅëÀÌ ¹Ýµå½Ã ÀÖ¾î¾ß ÇÏÁö¸¸ ½½·ÔÀÇ Á¶ÀÛÀ¸·Î ¾ø¾î Áú¼öµµ ÀÖÀ½.
-			//	ºÎÀû ³²Àº °¹¼ö´Â Á¡°ËÇÏÁö ¾Ê´Â´Ù.
+			//	ë¶€ì  ì†Œëª¨í•˜ëŠ” ìŠ¤í‚¬ì—ì„œëŠ” í™”ì‚´í†µì´ ë°˜ë“œì‹œ ìžˆì–´ì•¼ í•˜ì§€ë§Œ ìŠ¬ë¡¯ì˜ ì¡°ìž‘ìœ¼ë¡œ ì—†ì–´ ì§ˆìˆ˜ë„ ìžˆìŒ.
+			//	ë¶€ì  ë‚¨ì€ ê°¯ìˆ˜ëŠ” ì ê²€í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			WORD &wTurnNum = m_PutOnItems[emLHand].wTurnNum;
 			if( wTurnNum >= sSKILL_DATA.wUSE_CHARMNUM )
 				wTurnNum -= sSKILL_DATA.wUSE_CHARMNUM;
@@ -6702,13 +6705,13 @@ void GLCHARLOGIC::ACCOUNTSKILL ( const SCHARSKILL& sSkill, WORD wStrikeNum, bool
 		} //if
 	} //if
 
-	//	ÃÑ¾Ë ¼Ò¸ð.
+	//	ì´ì•Œ ì†Œëª¨.
 	if( sSKILL_DATA.wUSE_BULLETNUM!= 0 )
 	{
 		SITEM* pItem = GET_SLOT_ITEMDATA(emLHand);
 		if( pItem )
 		{
-			//	ÃÑ¾Ë ³²Àº °¹¼ö´Â Á¡°ËÇÏÁö ¾Ê´Â´Ù.
+			//	ì´ì•Œ ë‚¨ì€ ê°¯ìˆ˜ëŠ” ì ê²€í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			WORD &wTurnNum = m_PutOnItems[emLHand].wTurnNum;
 			if( wTurnNum >= sSKILL_DATA.wUSE_BULLETNUM )
 				wTurnNum -= sSKILL_DATA.wUSE_BULLETNUM;
@@ -6717,7 +6720,7 @@ void GLCHARLOGIC::ACCOUNTSKILL ( const SCHARSKILL& sSkill, WORD wStrikeNum, bool
 		} //if
 	} //if
 
-	//	±âÃÊ Ã¼·Â ¼Ò¸ð.
+	//	ê¸°ì´ˆ ì²´ë ¥ ì†Œëª¨.
 	m_sHP.DECREASE(int(sSKILL_DATA.wUSE_HP * wStrikeNum));
 	m_sMP.DECREASE(int(sSKILL_DATA.wUSE_MP * wStrikeNum));
 	m_sCP.DECREASE(int(sSKILL_DATA.wUSE_CP * wStrikeNum));
@@ -6726,7 +6729,7 @@ void GLCHARLOGIC::ACCOUNTSKILL ( const SCHARSKILL& sSkill, WORD wStrikeNum, bool
 
 bool GLCHARLOGIC::CHECKPROBABILITYSKILL(const PGLSKILL pSkill, const WORD wLevel)
 {
-	// È®·ü/Á¶°ÇÀÌ Åë°ú µÇ¾úÀ» ¶§¸¸ ÀÛ¿ëÇÏ´Â ½ºÅ³ÀÇ °æ¿ì ÀÌ°÷¿¡¼­ È®·ü °è»ê ÈÄ ½ÇÆÐÇÏ¸é false ¸®ÅÏ;
+	// í™•ë¥ /ì¡°ê±´ì´ í†µê³¼ ë˜ì—ˆì„ ë•Œë§Œ ìž‘ìš©í•˜ëŠ” ìŠ¤í‚¬ì˜ ê²½ìš° ì´ê³³ì—ì„œ í™•ë¥  ê³„ì‚° í›„ ì‹¤íŒ¨í•˜ë©´ false ë¦¬í„´;
 	for ( int i=0; i<SKILLFACT_SIZE; ++i )
 	{
 // 		const size_t SizeADDON = pSkill->m_sAPPLY.vecADDON.size();
@@ -6757,8 +6760,8 @@ bool GLCHARLOGIC::CHECKPROBABILITYSKILL(const PGLSKILL pSkill, const WORD wLevel
 
 EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_TL_CONDITION_CHECK( const SITEMCUSTOM &sCusItem, const SITEM* pHold, const SITEMCUSTOM& sHoldItemCustom, CTime time )
 {
-	// ¿¬¸¶ÀÇ °æ¿ì Æ÷ÀåµÈ ¾ÆÀÌÅÛÀ» µû¶ó°¡Áö ¾Ê´Â´Ù;
-	// Æ÷ÀåÁö¸¦ µû¶ó°£´Ù;
+	// ì—°ë§ˆì˜ ê²½ìš° í¬ìž¥ëœ ì•„ì´í…œì„ ë”°ë¼ê°€ì§€ ì•ŠëŠ”ë‹¤;
+	// í¬ìž¥ì§€ë¥¼ ë”°ë¼ê°„ë‹¤;
 	const SITEM* pItem = GLogicData::GetInstance().GetItem ( sCusItem.GetRealNativeID() );
 
 	if ( !pItem ) return EMGRINDINGCONDITION_FAILED;
@@ -6768,33 +6771,33 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_TL_CONDITION_CHECK( const SITEMCUSTOM 
 	WORD			 wENCHANT_MIN	   = 0;
 	WORD		     wENCHANT_MAX	   = GRADE_LIMIT_MAX;
 
-	// dwCureVolume °ªÀº °­È­Â÷¼ö·Î »ç¿ëÇÑ´Ù. ÀÌ¹Ì °­È­µÈ ¾ÆÀÌÅÛÀÇ µî±Þº¸´Ù °°°Å³ª ³·À»½Ã¿¡´Â »ç¿ëÇÒ¼ö ¾ø´Ù.
+	// dwCureVolume ê°’ì€ ê°•í™”ì°¨ìˆ˜ë¡œ ì‚¬ìš©í•œë‹¤. ì´ë¯¸ ê°•í™”ëœ ì•„ì´í…œì˜ ë“±ê¸‰ë³´ë‹¤ ê°™ê±°ë‚˜ ë‚®ì„ì‹œì—ëŠ” ì‚¬ìš©í• ìˆ˜ ì—†ë‹¤.
 	if( !sCusItem.IsTempEnchant() && cGRADE >= pHold->sDrugOp.dwCureVolume ) return EMGRINDINGCONDITION_MIN;
 
 	if ( pHold->sBasicOp.emItemType != ITEM_TEMP_ENCHANT) return EMGRINDINGCONDITION_DEFCLASS;
 
-	// °­È­ºÒ°¡ ÀÎÁö Ã¼Å©
+	// ê°•í™”ë¶ˆê°€ ì¸ì§€ ì²´í¬
 	BOOL bGrinding = (pItem->sBasicOp.emItemType == ITEM_SUIT) &&
 		( EMREMODEL_TYPE_DAMAGE == pItem->sSuitOp.wReModelNum || EMREMODEL_TYPE_DEFENCEANDRESIST == pItem->sSuitOp.wReModelNum );
 	if ( !bGrinding )
 	{
 		return EMGRINDINGCONDITION_NOITEM;
 	}
-	//! ÇÊ¼öÃ¼Å© 2
+	//! í•„ìˆ˜ì²´í¬ 2
 	if ( cGRADE >= GRADE_LIMIT_MAX )
 	{
 		return EMGRINDINGCONDITION_MAX;
 	}
 
-	// ±â°£Á¦ÀÌ´õ¶óµµ ½Ã°£Ã¼Å©ÇØ¼­ »ç¿ë°¡´ÉÇÑÁö ÆÇ´ÜÇÑ´Ù;
+	// ê¸°ê°„ì œì´ë”ë¼ë„ ì‹œê°„ì²´í¬í•´ì„œ ì‚¬ìš©ê°€ëŠ¥í•œì§€ íŒë‹¨í•œë‹¤;
 	if ( sCusItem.IsTimeLimit( SITEMCUSTOM::CHECKFLAGOP_NORMAL ) )
 	{
-		// Å¸°Ù¾ÆÀÌÅÛÀÇ Àû¿ë½Ã°£À» ±¸ÇÑ´Ù;
+		// íƒ€ê²Ÿì•„ì´í…œì˜ ì ìš©ì‹œê°„ì„ êµ¬í•œë‹¤;
 		CTime sTargetItemTime( sCusItem.tBORNTIME );
 		CTimeSpan sTargetItemSPAN( pItem->sDrugOp.tTIME_LMT );
 		sTargetItemTime += sTargetItemSPAN + sCusItem.GetPeriodExBasic();
 
-		// È¦µå¾ÆÀÌÅÛ ( ÀÏ½Ã°­È­¾ÆÀÌÅÛ ) ÀÇ ¿¹»ó Àû¿ë½Ã°£À» ±¸ÇÑ´Ù;
+		// í™€ë“œì•„ì´í…œ ( ì¼ì‹œê°•í™”ì•„ì´í…œ ) ì˜ ì˜ˆìƒ ì ìš©ì‹œê°„ì„ êµ¬í•œë‹¤;
 		CTime sHoldItemTime = CTime::GetCurrentTime();
 		CTimeSpan sHoldItemSPAN( pHold->sDrugOp.tDuration );
 		sHoldItemTime += sHoldItemSPAN;
@@ -6802,7 +6805,7 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_TL_CONDITION_CHECK( const SITEMCUSTOM 
 		if ( sTargetItemTime < sHoldItemTime )
 			return EMGRINDINGCONDITION_TIME_LIMIT;
 
-		// ±â°£Á¦ÀÏ °æ¿ì »ç¿ëºÒ°¡;
+		// ê¸°ê°„ì œì¼ ê²½ìš° ì‚¬ìš©ë¶ˆê°€;
 		//return EMGRINDINGCONDITION_TIME_LIMIT;
 	}
 
@@ -6820,8 +6823,8 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_TL_CONDITION_CHECK( const SITEMCUSTOM 
 
 EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sCusItem, const SITEM* pHold, const SITEMCUSTOM& sHoldItemCustom )
 {
-	// ¿¬¸¶ÀÇ °æ¿ì Æ÷ÀåµÈ ¾ÆÀÌÅÛÀ» µû¶ó°¡Áö ¾Ê´Â´Ù;
-	// Æ÷ÀåÁö¸¦ µû¶ó°£´Ù;
+	// ì—°ë§ˆì˜ ê²½ìš° í¬ìž¥ëœ ì•„ì´í…œì„ ë”°ë¼ê°€ì§€ ì•ŠëŠ”ë‹¤;
+	// í¬ìž¥ì§€ë¥¼ ë”°ë¼ê°„ë‹¤;
 	const SITEM* pItem = GLogicData::GetInstance().GetItem ( sCusItem.GetRealNativeID() );
 	if ( !pItem )
 	{
@@ -6851,7 +6854,7 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sC
 	{
 		return EMGRINDINGCONDITION_TLGRIND_ENCHANT;
 	}
-	//! Grinding opt ÆÄÀÏÀÌ ÀÖ´Ù¸é ÆÄÀÏ ³»¿ëÀ» µû¶ó°£´Ù.
+	//! Grinding opt íŒŒì¼ì´ ìžˆë‹¤ë©´ íŒŒì¼ ë‚´ìš©ì„ ë”°ë¼ê°„ë‹¤.
 	SGRINDING_OPT* pGrindingOpt = NULL;
 
 	if ( !pHold->sGrindingOp.strGRINDER_OPT_FILE.empty() )
@@ -6894,7 +6897,7 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sC
 		bIGNOREDEFAULTREQ = pGrindingOpt->dwATTRIBUTE&EMGRINDING_ATTRIBUTE_IGNOREDEFAULTREQ ? true : false;
 	}
 
-	//! ÇÊ¼öÃ¼Å© 1
+	//! í•„ìˆ˜ì²´í¬ 1
 	BOOL bGrinding = (pItem->sBasicOp.emItemType == ITEM_SUIT) &&
 		( EMREMODEL_TYPE_DAMAGE == pItem->sSuitOp.wReModelNum || EMREMODEL_TYPE_DEFENCEANDRESIST == pItem->sSuitOp.wReModelNum );
 	if ( !bGrinding )
@@ -6902,13 +6905,13 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sC
 		return EMGRINDINGCONDITION_NOITEM;
 	}
 
-	//! ÇÊ¼öÃ¼Å© 2
+	//! í•„ìˆ˜ì²´í¬ 2
 	if ( cGRADE >= GRADE_LIMIT_MAX )
 	{
 		return EMGRINDINGCONDITION_MAX;
 	}
 
-	//! ½ºÅ©¸³Æ®¿¡ Grinding Logic ÀÌ ÀÖ´Ù¸é ·ÎÁ÷À» µû¶ó°£´Ù.
+	//! ìŠ¤í¬ë¦½íŠ¸ì— Grinding Logic ì´ ìžˆë‹¤ë©´ ë¡œì§ì„ ë”°ë¼ê°„ë‹¤.
 	if ( pGrindingOpt && pGrindingOpt->ISENABLELOGIC_CONDITION() )
 	{
 		CGrindingScript* pScript = pGrindingOpt->GETSCRIPT();
@@ -6920,7 +6923,7 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sC
 		}
 	}
 
-	//! ±âº»Ã¼Å© 1 Å¸ÀÔ Ã¼Å©
+	//! ê¸°ë³¸ì²´í¬ 1 íƒ€ìž… ì²´í¬
 	if ( EMREMODEL_TYPE_DAMAGE == pItem->sSuitOp.wReModelNum )
 	{
 		if ( EMGRINDING_DAMAGE != emGRINDING ||
@@ -6962,13 +6965,13 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sC
 		}
 	}*/
 
-	//! ±âº»Ã¼Å© 2 ¿¬¸¶ °¡´ÉÇÑ ÃÖ¼Ò ¼öÄ¡ Ã¼Å©
+	//! ê¸°ë³¸ì²´í¬ 2 ì—°ë§ˆ ê°€ëŠ¥í•œ ìµœì†Œ ìˆ˜ì¹˜ ì²´í¬
 	if ( cGRADE < wENCHANT_MIN )
 	{
 		return EMGRINDINGCONDITION_MIN;
 	}
 
-	//! ±âº»Ã¼Å© 3 ¿¬¸¶ °¡´ÉÇÑ ÃÖ´ë ¼öÄ¡ Ã¼Å©
+	//! ê¸°ë³¸ì²´í¬ 3 ì—°ë§ˆ ê°€ëŠ¥í•œ ìµœëŒ€ ìˆ˜ì¹˜ ì²´í¬
 	if ( !pGrindingOpt || pGrindingOpt->ISENCHANTMAXNULL() )
 	{
 		if ( emGRINDING == EMGRINDING_DAMAGE || emGRINDING == EMGRINDING_DEFENSE )
@@ -7007,7 +7010,7 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sC
 		}
 	}
 
-	//! ±âº» ¿ä±¸»çÇ× ¹«½Ã°¡ ¾Æ´Ï¶ó¸é
+	//! ê¸°ë³¸ ìš”êµ¬ì‚¬í•­ ë¬´ì‹œê°€ ì•„ë‹ˆë¼ë©´
 	if ( !bIGNOREDEFAULTREQ )
 	{
 		if ( cGRADE >= GRADE_HIGH && pItem->sGrindingOp.emGRINDER_TYPE != EMGRINDER_TOP )
@@ -7015,7 +7018,7 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sC
 			return EMGRINDINGCONDITION_NOTBESTITEM;
 		}
 
-		//! ¿¬¸¶Á¦ µî±Þ, ³·Àº ¿¬¸¶Á¦·Î ³ôÀº ¿¬¸¶ ºÒ°¡´É
+		//! ì—°ë§ˆì œ ë“±ê¸‰, ë‚®ì€ ì—°ë§ˆì œë¡œ ë†’ì€ ì—°ë§ˆ ë¶ˆê°€ëŠ¥
 		if ( cGRADE >= GRADE_HIGH && emGRINDERLEVEL != EMGRINDER_TOP )
 		{
 			return EMGRINDINGCONDITION_NOTBEST;
@@ -7025,7 +7028,7 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sC
 			return EMGRINDINGCONDITION_NOTHIGH;
 		}
 
-		//! ¿¬¸¶Á¦ ¼ö·® È®ÀÎ
+		//! ì—°ë§ˆì œ ìˆ˜ëŸ‰ í™•ì¸
 		if ( cGRADE >= GRADE_HIGH )
 		{
 			WORD wNUM = GRINDING_CONSUME_NUM(sCusItem, pHold, sHoldItemCustom);
@@ -7041,7 +7044,7 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sC
 			}
 		}
 
-		//Note : °í±Þ ¿¬¸¶Á¦ÀÏ °æ¿ìµî GRADE_NORMAL ±Þ ¹Ì¸¸ ¿¬¸¶ ºÒ°¡´É.
+		//Note : ê³ ê¸‰ ì—°ë§ˆì œì¼ ê²½ìš°ë“± GRADE_NORMAL ê¸‰ ë¯¸ë§Œ ì—°ë§ˆ ë¶ˆê°€ëŠ¥.
 		//
 		//if ( pInvenItem->sItemCustom.GETGRADE(pHold->sGrindingOp.emTYPE)<GRADE_NORMAL && pHold->sGrindingOp.bHIGH )
 		//{
@@ -7052,7 +7055,7 @@ EMGRINDINGCONDITION GLCHARLOGIC::GRINDING_CONDITION_CHECK( const SITEMCUSTOM &sC
 	}
 	else
 	{
-		//! ½ºÅ©¸³Æ®¿¡ ¼Ò¸ð°³¼ö°¡ Á¸ÀçÇÏ¸é °¹¼ö È®ÀÎÀ» ÇÑ´Ù
+		//! ìŠ¤í¬ë¦½íŠ¸ì— ì†Œëª¨ê°œìˆ˜ê°€ ì¡´ìž¬í•˜ë©´ ê°¯ìˆ˜ í™•ì¸ì„ í•œë‹¤
 		if ( pGrindingOpt && !pGrindingOpt->ISCONSUMENULL() )
 		{
 			WORD wNUM = GRINDING_CONSUME_NUM(sCusItem, pHold, sHoldItemCustom);
@@ -7088,7 +7091,7 @@ WORD GLCHARLOGIC::GRINDING_CONSUME_NUM( const SITEMCUSTOM &sCusItem, const SITEM
 	EMGRINDING_TYPE  emGRINDING	 = pHold->sGrindingOp.emTYPE;
 	BYTE			 cGRADE		 = sCusItem.GETGRADE( emGRINDING );
 
-	//! Grinding opt ÆÄÀÏÀÌ ÀÖ´Ù¸é ÆÄÀÏ ³»¿ëÀ» µû¶ó°£´Ù.
+	//! Grinding opt íŒŒì¼ì´ ìžˆë‹¤ë©´ íŒŒì¼ ë‚´ìš©ì„ ë”°ë¼ê°„ë‹¤.
 	if ( !pHold->sGrindingOp.strGRINDER_OPT_FILE.empty() )
 	{
 		SGRINDING_OPT* pGrindingOpt = GLItemMan::GetInstance().GetItemGrindingOpt( pHold->sBasicOp.sNativeID );
@@ -7098,7 +7101,7 @@ WORD GLCHARLOGIC::GRINDING_CONSUME_NUM( const SITEMCUSTOM &sCusItem, const SITEM
 			return NULL;
 		}
 
-		//! ±×¸®°í ½ºÅ©¸³Æ®¿¡ Grinding Logic ÀÌ ÀÖ´Ù¸é ·ÎÁ÷À» µû¶ó°£´Ù.
+		//! ê·¸ë¦¬ê³  ìŠ¤í¬ë¦½íŠ¸ì— Grinding Logic ì´ ìžˆë‹¤ë©´ ë¡œì§ì„ ë”°ë¼ê°„ë‹¤.
 		if ( pGrindingOpt->ISENABLELOGIC_CONSUME() )
 		{
 			CGrindingScript* pScript = pGrindingOpt->GETSCRIPT();
@@ -7110,7 +7113,7 @@ WORD GLCHARLOGIC::GRINDING_CONSUME_NUM( const SITEMCUSTOM &sCusItem, const SITEM
 			}
 		}
 
-		//! ±âº» ¿ä±¸»çÇ× Ã¼Å© ¹«½Ã°¡ ÀÖ´Ù¸é
+		//! ê¸°ë³¸ ìš”êµ¬ì‚¬í•­ ì²´í¬ ë¬´ì‹œê°€ ìžˆë‹¤ë©´
 		if ( pGrindingOpt->dwATTRIBUTE&EMGRINDING_ATTRIBUTE_IGNOREDEFAULTREQ )
 		{
 			return 1;
@@ -7128,7 +7131,7 @@ WORD GLCHARLOGIC::GRINDING_CONSUME_NUM( const SITEMCUSTOM &sCusItem, const SITEM
 		}
 	}
 
-	//! ¿¬¸¶Á¦ ¼ö·® È®ÀÎ
+	//! ì—°ë§ˆì œ ìˆ˜ëŸ‰ í™•ì¸
 	if ( cGRADE >= GRADE_HIGH )
 	{			
 		//return GLCONST_CHAR::wUSE_GRADE_NUM[cGRADE-GRADE_HIGH];
@@ -7158,7 +7161,7 @@ void GLCHARLOGIC::DOTLGRINDING( SITEMCUSTOM &sCusItem, const SITEM *pHold, BYTE&
 	}
 	else
 	{
-		// µé¾î¿Ã ¼ö ¾ø´Ù;
+		// ë“¤ì–´ì˜¬ ìˆ˜ ì—†ë‹¤;
 		sc::writeLogError( "[ Item Log ] [ Failed DOTLGRINDING. ]" );
 
 		return;
@@ -7225,14 +7228,14 @@ DWORD GLCHARLOGIC::DOGRINDING(
 		return dwGrindingResult;
 	}
 
-	// ¾ÆÀÌÅÛ µî±Þ º° Á¤º¸¸¦ °¡Áö°í ¿Â´Ù;
+	// ì•„ì´í…œ ë“±ê¸‰ ë³„ ì •ë³´ë¥¼ ê°€ì§€ê³  ì˜¨ë‹¤;
 	EMITEMLEVEL emItemLevel = pItem->sBasicOp.emLevel;
 	const SINFO_BYITEMLEVEL& sInfoByItemLevel = GLItemLevelMan::Instance()->GetInfoByItemLevel( emItemLevel );
 
-	// ¹üÀ§ ¿¬¸¶ÀÏ °æ¿ì ÀÎµ¦½º¸¦ ÇÏ³ª ´õ »ç¿ëÇÑ´Ù.
+	// ë²”ìœ„ ì—°ë§ˆì¼ ê²½ìš° ì¸ë±ìŠ¤ë¥¼ í•˜ë‚˜ ë” ì‚¬ìš©í•œë‹¤.
 	const UINT nGRADE_LIMIT_MAX = GRADE_LIMIT_MAX+1;
 
-	// ±âº» È®·ü ¼¼ÆÃ
+	// ê¸°ë³¸ í™•ë¥  ì„¸íŒ…
 	float fGRADERATE[nGRADE_LIMIT_MAX];
 	//memcpy(fGRADERATE, GLCONST_CHAR::fGRADE_RATE, sizeof(GLCONST_CHAR::fGRADE_RATE));
 	memcpy(fGRADERATE, sInfoByItemLevel.fArrSuccessRateByGrade, sizeof(sInfoByItemLevel.fArrSuccessRateByGrade));
@@ -7242,7 +7245,7 @@ DWORD GLCHARLOGIC::DOGRINDING(
 	WORD			wENCHANT_MIN		= 0;
 	WORD			wENCHANT_MAX		= GRADE_LIMIT_MAX;
 	BYTE			cGRADE				= sCusItem.GETGRADE( emGRINDING );
-	BYTE			cADDGRADE			= 0; // ·£´ý¿É¼ÇÀ¸·Î ÀÎÇØ Ãß°¡µÈ ¿¬¸¶¼öÄ¡
+	BYTE			cADDGRADE			= 0; // ëžœë¤ì˜µì…˜ìœ¼ë¡œ ì¸í•´ ì¶”ê°€ëœ ì—°ë§ˆìˆ˜ì¹˜
 	//BYTE			cRESULTGRADE		= 0;
 	bool			bRANDOM				= false;
 	bool			bNODEGRATION		= false;
@@ -7251,7 +7254,7 @@ DWORD GLCHARLOGIC::DOGRINDING(
 	bool			bIGNOREDEFAULTREQ	= false;
 	bool			bADDED				= false;
 
-	//! Grinding opt ÆÄÀÏÀÌ ÀÖ´Ù¸é ÆÄÀÏ ³»¿ëÀ» µû¶ó°£´Ù.
+	//! Grinding opt íŒŒì¼ì´ ìžˆë‹¤ë©´ íŒŒì¼ ë‚´ìš©ì„ ë”°ë¼ê°„ë‹¤.
 	SGRINDING_OPT* pGrindingOpt = NULL;
 
 	if ( !pHold->sGrindingOp.strGRINDER_OPT_FILE.empty() )
@@ -7264,7 +7267,7 @@ DWORD GLCHARLOGIC::DOGRINDING(
 			return dwGrindingResult;
 		}
 
-		//! ±×¸®°í ½ºÅ©¸³Æ®¿¡ Grinding Logic ÀÌ ÀÖ´Ù¸é ·ÎÁ÷À» µû¶ó°£´Ù.
+		//! ê·¸ë¦¬ê³  ìŠ¤í¬ë¦½íŠ¸ì— Grinding Logic ì´ ìžˆë‹¤ë©´ ë¡œì§ì„ ë”°ë¼ê°„ë‹¤.
 		if ( pGrindingOpt->ISENABLELOGIC() )
 		{
 			CGrindingScript* pScript = pGrindingOpt->GETSCRIPT();
@@ -7321,7 +7324,7 @@ DWORD GLCHARLOGIC::DOGRINDING(
 		bADDED				= pGrindingOpt->dwATTRIBUTE&EMGRINDING_ATTRIBUTE_ADDED ? true : false;
 	}
 
-	// ·£´ý¿É¼ÇÀ¸·Î ÀÎÇØ Ãß°¡µÈ ¿¬¸¶¼öÄ¡ °è»ê
+	// ëžœë¤ì˜µì…˜ìœ¼ë¡œ ì¸í•´ ì¶”ê°€ëœ ì—°ë§ˆìˆ˜ì¹˜ ê³„ì‚°
 	switch( emGRINDING )
 	{
 	case EMGRINDING_DAMAGE:
@@ -7365,14 +7368,14 @@ DWORD GLCHARLOGIC::DOGRINDING(
 		return dwGrindingResult;
 	}
 
-	// º¸È£ ¹«½Ã°¡ °É·ÁÀÖ´Ù¸é ¿ÏÈ­ÁÖ,¼Ò¹æÁÖ µî ¹«½Ã
+	// ë³´í˜¸ ë¬´ì‹œê°€ ê±¸ë ¤ìžˆë‹¤ë©´ ì™„í™”ì£¼,ì†Œë°©ì£¼ ë“± ë¬´ì‹œ
 	if ( bIGNOREPROTECTED )
 	{
 		dwGrindingOption &= ~EMGRINDINGOPTION_ANTIRESET;
 		dwGrindingOption &= ~EMGRINDINGOPTION_ANTIDISAPPEAR;
 	}
 
-	// ¹üÀ§¿¬¸¶, È¤Àº È®·ü Áõ°¡ ¹«½Ã°¡ °É·ÁÀÖ´Ù¸é °­È­ÁÖ,ÀÌº¥Æ®¸¦ ¹«½Ã
+	// ë²”ìœ„ì—°ë§ˆ, í˜¹ì€ í™•ë¥  ì¦ê°€ ë¬´ì‹œê°€ ê±¸ë ¤ìžˆë‹¤ë©´ ê°•í™”ì£¼,ì´ë²¤íŠ¸ë¥¼ ë¬´ì‹œ
 	if ( bIGNORERATEINC || bRANDOM )
 	{
 		dwGrindingOption &= ~EMGRINDINGOPTION_INC_GRINDINGRATE;
@@ -7389,22 +7392,22 @@ DWORD GLCHARLOGIC::DOGRINDING(
 			dwGrindingOption &= ~EMGRINDINGOPTION_INC_GRINDINGRATE;
 		}
 
-		// Note : °­È­ÁÖ¸¦ °¡Áö°í ÀÖ´Ù¸é Àû¿ë
+		// Note : ê°•í™”ì£¼ë¥¼ ê°€ì§€ê³  ìžˆë‹¤ë©´ ì ìš©
 		if ( dwGrindingOption&EMGRINDINGOPTION_INC_GRINDINGRATE )
 		{
-			// Note : ¿¹¿Ü»çÇ×À¸·Î ¿ÏÈ­ÁÖ°¡ ÀÖ´Ù¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù
+			// Note : ì˜ˆì™¸ì‚¬í•­ìœ¼ë¡œ ì™„í™”ì£¼ê°€ ìžˆë‹¤ë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤
 			if ( !(dwGrindingOption&EMGRINDINGOPTION_ANTIRESET) )
 			{
 				/*std::transform(
 					fGRADERATE,
-					//fGRADERATE+nGRADE_LIMIT_MAX, // ¹üÀ§ ÃÊ°ú·Î ¿À·ù°¡ ¹ß»ý, ÀÓ½Ã·Î Á¦ÇÑ
+					//fGRADERATE+nGRADE_LIMIT_MAX, // ë²”ìœ„ ì´ˆê³¼ë¡œ ì˜¤ë¥˜ê°€ ë°œìƒ, ìž„ì‹œë¡œ ì œí•œ
 					fGRADERATE+GRADE_LIMIT_MAX,
 					GLCONST_CHAR::fGRADE_ITEMOPTION_INC_GRINDINGRATE,
 					fGRADERATE,
 					boost::lambda::_1 += boost::lambda::_2);*/
 				std::transform(
 					fGRADERATE,
-					//fGRADERATE+nGRADE_LIMIT_MAX, // ¹üÀ§ ÃÊ°ú·Î ¿À·ù°¡ ¹ß»ý, ÀÓ½Ã·Î Á¦ÇÑ
+					//fGRADERATE+nGRADE_LIMIT_MAX, // ë²”ìœ„ ì´ˆê³¼ë¡œ ì˜¤ë¥˜ê°€ ë°œìƒ, ìž„ì‹œë¡œ ì œí•œ
 					fGRADERATE+GRADE_LIMIT_MAX,
 					sInfoByItemLevel.fArrItemOptionIncreaseRateByGrade,
 					fGRADERATE,
@@ -7416,7 +7419,7 @@ DWORD GLCHARLOGIC::DOGRINDING(
 		}
 	}
 
-	// ¹üÀ§ ·£´ý ¿¬¸¶ÀÏ °æ¿ì
+	// ë²”ìœ„ ëžœë¤ ì—°ë§ˆì¼ ê²½ìš°
 	if ( bRANDOM )
 	{
 		WORD  wMIN = 0;
@@ -7435,8 +7438,8 @@ DWORD GLCHARLOGIC::DOGRINDING(
 			}
 		}
 
-		// ±âº» ¿ä±¸»çÇ× ¹«½Ã°¡ ¾Æ´Ï¶ó¸é °¢ µî±Þº°·Î ÃÖ¼Ò ÃÖ´ëÄ¡·Î ¸ÂÃá´Ù
-		// ÇÏÁö¸¸ bADDED ¿É¼ÇÀÌ ÀÖ´Ù¸é ¿¹¿Ü
+		// ê¸°ë³¸ ìš”êµ¬ì‚¬í•­ ë¬´ì‹œê°€ ì•„ë‹ˆë¼ë©´ ê° ë“±ê¸‰ë³„ë¡œ ìµœì†Œ ìµœëŒ€ì¹˜ë¡œ ë§žì¶˜ë‹¤
+		// í•˜ì§€ë§Œ bADDED ì˜µì…˜ì´ ìžˆë‹¤ë©´ ì˜ˆì™¸
 		if ( !bADDED && !bIGNOREDEFAULTREQ )
 		{
 			switch( emGRINDERLEVEL )
@@ -7464,7 +7467,7 @@ DWORD GLCHARLOGIC::DOGRINDING(
 			};
 		}
 
-		// µî±Þ °¨¼ÒÇÏÁö ¾Ê´Â ¿É¼ÇÀÌ ÀÖ´Ù¸é Àû¿ë
+		// ë“±ê¸‰ ê°ì†Œí•˜ì§€ ì•ŠëŠ” ì˜µì…˜ì´ ìžˆë‹¤ë©´ ì ìš©
 		if ( bNODEGRATION )
 		{
 			wMIN = max(wMIN, (WORD)cGRADE);
@@ -7478,7 +7481,7 @@ DWORD GLCHARLOGIC::DOGRINDING(
 		}
 		else
 		{
-			//! °á°ú ¹üÀ§ È®·üÀ» 100%·Î °­Á¦ÇÑ´Ù
+			//! ê²°ê³¼ ë²”ìœ„ í™•ë¥ ì„ 100%ë¡œ ê°•ì œí•œë‹¤
 			{
 				float fRATIO = 0.0f;
 				for ( WORD i=wMIN; i<=wMAX; ++i )
@@ -7513,12 +7516,12 @@ DWORD GLCHARLOGIC::DOGRINDING(
 			}
 		}
 
-		// ´õÇÏ´Â ¿É¼ÇÀÌÀÖ´Ù¸é ´õÇÑ´Ù
+		// ë”í•˜ëŠ” ì˜µì…˜ì´ìžˆë‹¤ë©´ ë”í•œë‹¤
 		if ( bADDED )
 		{
 			cRESULTGRADE = cGRADE + BYTE(wValue);
 
-			// ±âº» ¿ä±¸»çÇ× ¹«½Ã¿É¼ÇÀÌ ¾ø´Ù¸é ¾ÆÀÌÅÛ µî±ÞÀÇ ÃÖ´ëÄ¡¸¦ ³ÑÀ»¼ö ¾ø´Ù
+			// ê¸°ë³¸ ìš”êµ¬ì‚¬í•­ ë¬´ì‹œì˜µì…˜ì´ ì—†ë‹¤ë©´ ì•„ì´í…œ ë“±ê¸‰ì˜ ìµœëŒ€ì¹˜ë¥¼ ë„˜ì„ìˆ˜ ì—†ë‹¤
 			if ( !bIGNOREDEFAULTREQ )
 			{
 				switch( pItem->sGrindingOp.emGRINDER_TYPE )
@@ -7545,27 +7548,27 @@ DWORD GLCHARLOGIC::DOGRINDING(
 
 		cRESULTGRADE = min( cRESULTGRADE, (BYTE)wENCHANT_MAX );
 
-		// º¸È£¹«½Ã°¡ °É·ÁÀÖÁö ¾ÊÀ» °æ¿ì ¿ÏÈ­ÁÖ°¡ °á°úµî±ÞÀÌ ³·À¸¸é ³»·Á°¡´Â °ÍÀ» ¸·¾ÆÁØ´Ù
+		// ë³´í˜¸ë¬´ì‹œê°€ ê±¸ë ¤ìžˆì§€ ì•Šì„ ê²½ìš° ì™„í™”ì£¼ê°€ ê²°ê³¼ë“±ê¸‰ì´ ë‚®ìœ¼ë©´ ë‚´ë ¤ê°€ëŠ” ê²ƒì„ ë§‰ì•„ì¤€ë‹¤
 		if ( !bIGNOREPROTECTED )
 		{
 			if ( cRESULTGRADE < cGRADE && (dwGrindingOption&EMGRINDINGOPTION_ANTIRESET) )
 			{
-				// Note : ¿ÏÈ­ÁÖ¸¦ »ç¿ë Á™´Ù.
+				// Note : ì™„í™”ì£¼ë¥¼ ì‚¬ìš© í—€ë‹¤.
 				dwGrindingResult |= EMGRINDINGRESULT_ANTIRESET;
 				cRESULTGRADE = cGRADE;
 			}
 		}
 
 	}
-	// ÀÏ¹Ý ¿¬¸¶ÀÏ °æ¿ì
+	// ì¼ë°˜ ì—°ë§ˆì¼ ê²½ìš°
 	else
 	{
 		cRESULTGRADE = cGRADE+1;
 
-		//	4´Ü°è ÀÌ»óºÎÅÍ ½ÇÆÐ È®À² Á¸Á¦.
+		//	4ë‹¨ê³„ ì´ìƒë¶€í„° ì‹¤íŒ¨ í™•ìœ¨ ì¡´ì œ.
 		if ( cGRADE >= GRADE_NORMAL )
 		{
-			//	¼º°ø È®À².
+			//	ì„±ê³µ í™•ìœ¨.
 			float fRATE = fGRADERATE[cGRADE];
 
 			if ( fRATE > 100.0f ) fRATE = 100.0f;
@@ -7573,13 +7576,13 @@ DWORD GLCHARLOGIC::DOGRINDING(
 			BOOL bOK = sc::Random::getInstance().IsSucceed(fRATE);
 			if ( !bOK )
 			{
-				// °­È­ ½ÇÆÐ½Ã µî±Þ °¨¼Ò¸¦ ÇÏÁö ¾Ê´Â´Ù¸é ¸®ÅÏ
+				// ê°•í™” ì‹¤íŒ¨ì‹œ ë“±ê¸‰ ê°ì†Œë¥¼ í•˜ì§€ ì•ŠëŠ”ë‹¤ë©´ ë¦¬í„´
 				if ( bNODEGRATION )
 				{
 					return dwGrindingResult;
 				}
 
-				//	¸®»û È®À².
+				//	ë¦¬ìƒ› í™•ìœ¨.
 				//float fRESET = GLCONST_CHAR::fGRADE_RESET_RATE[cGRADE];
 				float fRESET = sInfoByItemLevel.fArrResetRateByGrade[cGRADE];
 				bOK = sc::Random::getInstance().IsSucceed(fRESET);
@@ -7587,13 +7590,13 @@ DWORD GLCHARLOGIC::DOGRINDING(
 				{
 					dwGrindingResult |= EMGRINDINGRESULT_RESET;
 					
-					// Note : ¿ÏÈ­ÁÖ¸¦ °¡Áö°í ÀÖ´Ù¸é Àû¿ë
+					// Note : ì™„í™”ì£¼ë¥¼ ê°€ì§€ê³  ìžˆë‹¤ë©´ ì ìš©
 					if ( dwGrindingOption&EMGRINDINGOPTION_ANTIRESET )
 					{
 						//sCusItem.DecreaseGrind( emGRINDING, GLCONST_CHAR::nGRADE_ITEMOPTION_ANTIRESET[cGRADE] );
 						sCusItem.DecreaseGrind( emGRINDING, sInfoByItemLevel.fArrItemOptionAntiResetRateByGrade[cGRADE] );
 
-						// Note : ¿ÏÈ­ÁÖ¸¦ »ç¿ë Á™´Ù.
+						// Note : ì™„í™”ì£¼ë¥¼ ì‚¬ìš© í—€ë‹¤.
 						dwGrindingResult |= EMGRINDINGRESULT_ANTIRESET;
 						dwGrindingResult &= ~EMGRINDINGRESULT_RESET;
 					}
@@ -7602,7 +7605,7 @@ DWORD GLCHARLOGIC::DOGRINDING(
 						sCusItem.ResetGrind(emGRINDING);
 					}
 				
-					//	ÆÄ¼Õ È®À².
+					//	íŒŒì† í™•ìœ¨.
 					bool bTER = sInfoByItemLevel.bTerminateItem /*CONST_CHAR::bENCHANT_TERMINATE_ITEM*/ && ( emGRINDING==EMGRINDING_DAMAGE || emGRINDING==EMGRINDING_DEFENSE );
 					if ( bTER )
 					{
@@ -7611,14 +7614,14 @@ DWORD GLCHARLOGIC::DOGRINDING(
 						bOK = sc::Random::getInstance().IsSucceed(fTERMINATE);
 						if ( bOK )
 						{
-							//Note : ¼Ò¹æÁÖ¸¦ °¡Áö°í ÀÖ´Ù¸é
+							//Note : ì†Œë°©ì£¼ë¥¼ ê°€ì§€ê³  ìžˆë‹¤ë©´
 							if( dwGrindingOption&EMGRINDINGOPTION_ANTIDISAPPEAR )
 							{
-								// Note : ¼Ò¹æÁÖ¸¦ »ç¿ëÇß´Ù.
+								// Note : ì†Œë°©ì£¼ë¥¼ ì‚¬ìš©í–ˆë‹¤.
 								dwGrindingResult |= EMGRINDINGRESULT_ANTIDISAPPEAR; 
 								dwGrindingResult &= ~EMGRINDINGRESULT_TERMINATE;
 
-								// Note : ¿ÏÈ­ÁÖ¸¦ °¡Áö°í ÀÖÁö ¾Ê´Ù¸é 0À¸·Î ¸®¼Â
+								// Note : ì™„í™”ì£¼ë¥¼ ê°€ì§€ê³  ìžˆì§€ ì•Šë‹¤ë©´ 0ìœ¼ë¡œ ë¦¬ì…‹
 								if ( !(dwGrindingOption & EMGRINDINGOPTION_ANTIRESET) )
 								{
 									sCusItem.ResetGrind(emGRINDING);
@@ -7626,7 +7629,7 @@ DWORD GLCHARLOGIC::DOGRINDING(
 							}
 							else
 							{
-								// Note : ÆÄ±«½Ã ¿ÏÈ­ÁÖ »ç¿ë ¾ÈÇÔ
+								// Note : íŒŒê´´ì‹œ ì™„í™”ì£¼ ì‚¬ìš© ì•ˆí•¨
 								dwGrindingResult &= ~EMGRINDINGRESULT_ANTIRESET;
 
 								dwGrindingResult |= EMGRINDINGRESULT_TERMINATE;
@@ -7640,14 +7643,14 @@ DWORD GLCHARLOGIC::DOGRINDING(
 		} // if ( cGRADE >= GRADE_NORMAL ) end
 		else
 		{
-			// 4´Ü°è ÀÌÇÏÀÏ°æ¿ì °­È­ÁÖ »ç¿ëÀ» ÇÏÁö ¾Ê´Â´Ù.
+			// 4ë‹¨ê³„ ì´í•˜ì¼ê²½ìš° ê°•í™”ì£¼ ì‚¬ìš©ì„ í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			dwGrindingResult &= ~EMGRINDINGRESULT_ANTIRESET;
 		}
 
 	} // if ( bRANDOM ) else end
 
 
-	//! ÃÖÁ¾ÀûÀ¸·Î Ãß°¡ ¿¬¸¶¼öÄ¡¸¸Å­ °¨¼Ò½ÃÄÑ¼­ Àû¿ë
+	//! ìµœì¢…ì ìœ¼ë¡œ ì¶”ê°€ ì—°ë§ˆìˆ˜ì¹˜ë§Œí¼ ê°ì†Œì‹œì¼œì„œ ì ìš©
 	if ( cADDGRADE <= cRESULTGRADE )
 	{
 		cRESULTGRADE -= cADDGRADE;
@@ -7657,7 +7660,7 @@ DWORD GLCHARLOGIC::DOGRINDING(
 		cRESULTGRADE = 0;
 	}
 
-	//	Note : ¿¬¸¶¿¡ ¼º°ø.
+	//	Note : ì—°ë§ˆì— ì„±ê³µ.
 	//
 	switch ( emGRINDING )
 	{
@@ -7675,9 +7678,9 @@ DWORD GLCHARLOGIC::DOGRINDING(
 	return dwGrindingResult;
 }
 
-//	Note : ÄÉ¸¯ÅÍ°¡ ¾ÆÀÌÅÛÀ» ¼ÒÁöÇÏ°í ÀÖ´ÂÁö °Ë»ç.
-//		Âø¿ëº¹Àå, ÀÎº¥Åä¸®¿¡¼­ °Ë»ö.
-//		ÀüÃ¼ ¾ÆÀÌÅÛÀÇ °¹¼ö¸¦ °¡Á®¿À´Â°É·Î ¼öÁ¤( Full¾ÆÀÌÅÛ¸¸ Ã¼Å©ÇÏ´Âµ¥¼­ ¼öÁ¤ ) 
+//	Note : ì¼€ë¦­í„°ê°€ ì•„ì´í…œì„ ì†Œì§€í•˜ê³  ìžˆëŠ”ì§€ ê²€ì‚¬.
+//		ì°©ìš©ë³µìž¥, ì¸ë²¤í† ë¦¬ì—ì„œ ê²€ìƒ‰.
+//		ì „ì²´ ì•„ì´í…œì˜ ê°¯ìˆ˜ë¥¼ ê°€ì ¸ì˜¤ëŠ”ê±¸ë¡œ ìˆ˜ì •( Fullì•„ì´í…œë§Œ ì²´í¬í•˜ëŠ”ë°ì„œ ìˆ˜ì • ) 
 //
 BOOL GLCHARLOGIC::ISHAVEITEM ( SNATIVEID sNID, DWORD dwNum )
 {
@@ -7731,7 +7734,7 @@ WORD GLCHARLOGIC::GETSKILLRANGE_TAR ( const GLSKILL &sSKILL ) const
 {
 	int nRANGE = sSKILL.m_sBASIC.wTARRANGE;
 
-	//	Å¸°ÙÀÌ ÀûÀÏ¶§¸¸ Àû¿ë
+	//	íƒ€ê²Ÿì´ ì ì¼ë•Œë§Œ ì ìš©
 	if ( sSKILL.m_sBASIC.emIMPACT_SIDE==EMIMPACT_SIDE_ENEMY )
 		nRANGE += (int) GETSUM_TARRANGE_ALL();
 
@@ -7746,7 +7749,7 @@ WORD GLCHARLOGIC::GETSKILLRANGE_APPLY ( const GLSKILL &sSKILL, const WORD dwLEVE
 	const SKILL::CDATA_LVL &sDATA_LVL = sSKILL.m_sAPPLY.sDATA_LVL[dwLEVEL];
 
 	int nRANGE = sDATA_LVL.wAPPLYRANGE;
-	//	Å¸°ÙÀÌ ÀûÀÏ¶§¸¸ Àû¿ë
+	//	íƒ€ê²Ÿì´ ì ì¼ë•Œë§Œ ì ìš©
 	if ( sSKILL.m_sBASIC.emIMPACT_SIDE==EMIMPACT_SIDE_ENEMY )
 		nRANGE += (int) GETSUM_APPLYRANGE_ALL();
 
@@ -7756,7 +7759,7 @@ WORD GLCHARLOGIC::GETSKILLRANGE_APPLY ( const GLSKILL &sSKILL, const WORD dwLEVE
 	return (WORD) nRANGE;
 }
 
-//	Note : ÇöÀç pk ·¹º§À» ¾Ë¾Æº»´Ù. ( UINT_MAX ÀÏ°æ¿ì pk ÇØ´ç»çÇ× ¾øÀ½. )
+//	Note : í˜„ìž¬ pk ë ˆë²¨ì„ ì•Œì•„ë³¸ë‹¤. ( UINT_MAX ì¼ê²½ìš° pk í•´ë‹¹ì‚¬í•­ ì—†ìŒ. )
 DWORD GLCHARLOGIC::GET_PK_LEVEL ()
 {
 	if ( m_nBright >= 0 )	return UINT_MAX;
@@ -7830,7 +7833,7 @@ bool GLCHARLOGIC::ISPLAYKILLING ()
 	return !m_mapPlayHostile.empty();
 }
 
-//	Note : ÀÚ½ÅÀÌ ¹üÁËÀÚÀÎ°¡?
+//	Note : ìžì‹ ì´ ë²”ì£„ìžì¸ê°€?
 bool GLCHARLOGIC::ISOFFENDER ()
 {
 	return ( m_nBright < GLCONST_CHAR::sPK_STATE[0].nPKPOINT );
@@ -7850,7 +7853,7 @@ bool GLCHARLOGIC::IS_HOSTILE_ACTOR ( DWORD dwCHARID )
 	return false;
 }
 
-//	Note : Àû´ëÀÚ µî·Ï. ( pk °ü·Ã ),	true : ½Å±Ô µî·Ï½Ã, false : ±âÁ¸ µî·Ï °»½Å½Ã.
+//	Note : ì ëŒ€ìž ë“±ë¡. ( pk ê´€ë ¨ ),	true : ì‹ ê·œ ë“±ë¡ì‹œ, false : ê¸°ì¡´ ë“±ë¡ ê°±ì‹ ì‹œ.
 bool GLCHARLOGIC::ADD_PLAYHOSTILE( const DWORD dwCHARID, const BOOL bBAD, const float fTime )
 {
 	if ( m_CharDbNum == dwCHARID )
@@ -7861,25 +7864,25 @@ bool GLCHARLOGIC::ADD_PLAYHOSTILE( const DWORD dwCHARID, const BOOL bBAD, const 
 
 	bool					bResult = true;
 	MAPPLAYHOSTILE_ITER		pos		= m_mapPlayHostile.find( dwCHARID );
-	// ÀÌ¹Ì µî·ÏµÇ¾î ÀÖÀ»¶§...
+	// ì´ë¯¸ ë“±ë¡ë˜ì–´ ìžˆì„ë•Œ...
 	if( pos != m_mapPlayHostile.end() )
 	{
 		bResult = false;
-		if( pos->second )		//	½Ã°£¸¸ °»½Å. Àû´ë bBAD´Â °»½ÅÇÏÁö ¾ÊÀ½. ( Ã³À½ °ø°ÝÀÚÀÇ °ª À¯Áö. )
+		if( pos->second )		//	ì‹œê°„ë§Œ ê°±ì‹ . ì ëŒ€ bBADëŠ” ê°±ì‹ í•˜ì§€ ì•ŠìŒ. ( ì²˜ìŒ ê³µê²©ìžì˜ ê°’ ìœ ì§€. )
 		{
 			pos->second->fTIME = fTime;
 			return false;
 		}
 		else
 		{
-			// ÀÌ¹Ì µî·ÏµÇ¾î ÀÖ¾úÁö¸¸ °ªÀÌ À¯È¿ÇÏÁö ¾Ê¾Æ¼­ »èÁ¦ÇÑ´Ù.
+			// ì´ë¯¸ ë“±ë¡ë˜ì–´ ìžˆì—ˆì§€ë§Œ ê°’ì´ ìœ íš¨í•˜ì§€ ì•Šì•„ì„œ ì‚­ì œí•œë‹¤.
 			sc::writeLogError(std::string("GLCHARLOGIC::ADD_PLAYHOSTILE, pos->second = NULL"));
 			m_mapPlayHostile.erase( pos );
 		} //fi..else
 	} //if
 
-	// µî·ÏµÇ¾î ÀÖÁö ¾Ê°Å³ª À¯È¿ÇÏÁö ¾ÊÀº °ªÀÌ¾ú±â ¶§¹®¿¡
-	// ½Å±Ô·Î µî·ÏÇÑ´Ù.
+	// ë“±ë¡ë˜ì–´ ìžˆì§€ ì•Šê±°ë‚˜ ìœ íš¨í•˜ì§€ ì•Šì€ ê°’ì´ì—ˆê¸° ë•Œë¬¸ì—
+	// ì‹ ê·œë¡œ ë“±ë¡í•œë‹¤.
 	SPLAYHOSTILE*	pHOSTILE = new SPLAYHOSTILE;
 	pHOSTILE->bBAD		= bBAD;
 	pHOSTILE->fTIME		= fTime;
@@ -7917,7 +7920,7 @@ bool GLCHARLOGIC::IS_PLAYHOSTILE ( DWORD dwCHARID )
 	return ( pos != m_mapPlayHostile.end() );
 }
 
-// Note : ³²¾ÆÀÖ´Â SKILLFACT °ø°£ÀÌ ÀÖ´Â°¡
+// Note : ë‚¨ì•„ìžˆëŠ” SKILLFACT ê³µê°„ì´ ìžˆëŠ”ê°€
 bool GLCHARLOGIC::IS_REMAIND_SKILLFACTARRAY ( EMSKILLFACT_TYPE emType )
 {
 	switch ( emType )
@@ -7966,7 +7969,7 @@ bool GLCHARLOGIC::IS_REMAIND_SKILLFACTARRAY ( EMSKILLFACT_TYPE emType )
 	return false;
 }
 
-// Note : ÇØ´ç ½ºÅ³ÀÌ Áßº¹µÇ´Â°¡
+// Note : í•´ë‹¹ ìŠ¤í‚¬ì´ ì¤‘ë³µë˜ëŠ”ê°€
 bool GLCHARLOGIC::IS_DUPLICATE_SKILLFACT (const GLSKILL* pSkill, EMSKILLFACT_TYPE emType, WORD &wOutSlot )
 {
 	if ( !pSkill )
@@ -8035,7 +8038,7 @@ bool GLCHARLOGIC::IS_DUPLICATE_SKILLFACT (const GLSKILL* pSkill, EMSKILLFACT_TYP
 				const DWORD _sizeMaxItem(m_ExperienceRate.getMaxSize());
 				if ( _sizeMaxItem == 1 )
 					return true;
-				// ÁßÃ¸ È½¼ö°¡ 1ÀÎ °æ¿ì Áßº¹À¸·Î Ã³¸®ÇÏ°í »õ·Î¿î È¿°ú·Î µ¤¾î ¾º¿î´Ù;
+				// ì¤‘ì²© íšŸìˆ˜ê°€ 1ì¸ ê²½ìš° ì¤‘ë³µìœ¼ë¡œ ì²˜ë¦¬í•˜ê³  ìƒˆë¡œìš´ íš¨ê³¼ë¡œ ë®ì–´ ì”Œìš´ë‹¤;
 
 				sc::writeLogInfo( sc::string::format(
 					"[ Skill ] [ SkillFact(%1%) - Age : %2%, Life : %3%, bIsExpiredTime : %4%, nEXPIREDTIME : %5% ]",
@@ -8068,7 +8071,7 @@ bool GLCHARLOGIC::IS_DUPLICATE_SKILLFACT (const GLSKILL* pSkill, EMSKILLFACT_TYP
 	return false;
 }
 
-// Note : ÇØ´ç ¹öÇÁ¸¦ °¡Áö°íÀÖ´Â°¡
+// Note : í•´ë‹¹ ë²„í”„ë¥¼ ê°€ì§€ê³ ìžˆëŠ”ê°€
 bool GLCHARLOGIC::IS_HAVE_SKILLFACT( const SNATIVEID skill_id, const WORD wLevel, OUT WORD &wOutSlot, const bool bOnlyEnable )
 {
     for (size_t i=0; i<SKILLFACT_SIZE; ++i)

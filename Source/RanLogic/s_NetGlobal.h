@@ -91,6 +91,11 @@ static sc::CMinLzo* g_pMinLzo;
 #define DBACTION_CLIENT_ID 0
 #define CLIENTID_NULL      MAXDWORD
 
+enum
+{
+	PCID_STRING_LENGTH = 64,
+};
+
 //AgentServer info
 struct A_SERVER_INFO
 {
@@ -3108,6 +3113,9 @@ enum EMNET_MSG
 	// GM fake-character console; append to preserve all previous packet IDs.
 	NET_MSG_GS_FAKE_CONSOLE_CF,
 	NET_MSG_GS_FAKE_CONSOLE_FC,
+	// Client guard / file integrity verification; append immediately before NET_MSG_GCTRL_MAX.
+	NET_MSG_CLIENT_GUARD_ALERT_CF,
+	NET_MSG_CLIENT_FILE_HASH_CF,
 	NET_MSG_GCTRL_MAX,
 	//============================================================================
 };

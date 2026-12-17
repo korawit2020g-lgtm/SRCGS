@@ -6,6 +6,7 @@
 
 #include "../Client/NetSessionClientMan.h"
 #include "./SessionServer.h"
+#include "../Util/SecurityAuditLog.h"
 
 // ----------------------------------------------------------------------------
 #include "../../SigmaCore/DebugInclude.h"
@@ -58,6 +59,21 @@ int CSessionServer::MsgProcess(MSG_LIST* pMsg)
 
 	NET_MSG_GENERIC* pPacket = reinterpret_cast<NET_MSG_GENERIC*> (pMsg->Buffer);
 	DWORD dwClient = pMsg->dwClient;
+	if (!pPacket || pPacket->Size() < sizeof(NET_MSG_GENERIC) || pPacket->Size() > NET_DATA_BUFSIZE)
+	{
+		const TCHAR* szUserId = (dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetUserID(dwClient) : NULL;
+		SecurityAudit::LogNetworkSecurity(sc::string::format(
+			"event=INVALID_MSG_SIZE server=Session slot=%1% ip=%2% user=%3% userDbNum=%4% chaDbNum=%5% msgType=%6% size=%7% action=disconnect",
+			dwClient,
+			(dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetClientIP(dwClient) : "",
+			szUserId ? szUserId : "",
+			(dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->UserDbNum(dwClient) : -1,
+			(dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->ChaDbNum(dwClient) : -1,
+			pPacket ? pPacket->nType : 0,
+			pPacket ? pPacket->Size() : 0));
+		CloseClient(dwClient);
+		return NET_ERROR;
+	}
 
 	//	MsgProfile
 	PROFILE_MSG_COUNT_RECV( pPacket->nType, pPacket->dwSize );
@@ -72,6 +88,17 @@ int CSessionServer::MsgProcess(MSG_LIST* pMsg)
 		if (emType < 0 || emType >= NET_MSG_GCTRL_MAX || NULL == m_MsgFunc[emType].Msgfunc)
 		{
 			sc::writeLogError( sc::string::format( "CSessionServer::MsgProcess Out of range or illegal message:%d", emType ) );
+			const TCHAR* szUserId = (dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetUserID(dwClient) : NULL;
+			SecurityAudit::LogNetworkSecurity(sc::string::format(
+				"event=ILLEGAL_MSG_TYPE server=Session slot=%1% ip=%2% user=%3% userDbNum=%4% chaDbNum=%5% msgType=%6% size=%7% action=disconnect",
+				dwClient,
+				(dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetClientIP(dwClient) : "",
+				szUserId ? szUserId : "",
+				(dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->UserDbNum(dwClient) : -1,
+				(dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->ChaDbNum(dwClient) : -1,
+				emType,
+				pPacket->Size()));
+			CloseClient(dwClient);
 		}
 		else
 		{

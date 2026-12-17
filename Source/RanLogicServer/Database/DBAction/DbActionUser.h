@@ -5,7 +5,7 @@
 
 #include "DbAction.h"
 
-//! Agent ¼­¹ö : Ä³¸¯ÅÍ »ı¼º¼ıÀÚ 1 °¨¼Ò
+//! Agent ì„œë²„ : ìºë¦­í„° ìƒì„±ìˆ«ì 1 ê°ì†Œ
 class CAgentUserChaNumDecrease : public db::DbAction
 {
 public:
@@ -17,7 +17,7 @@ protected:
 	int m_nUserNum;
 };
 
-//! TEST Session ¼­¹ö : Ä³¸¯ÅÍ »ı¼º¼ıÀÚ 1 °¨¼Ò
+//! TEST Session ì„œë²„ : ìºë¦­í„° ìƒì„±ìˆ«ì 1 ê°ì†Œ
 class CUserTestChaNumDecrease : public db::DbAction
 {
 public:
@@ -29,7 +29,7 @@ protected:
 	int m_nUserNum;
 };
 
-//! TEST Agent ¼­¹ö : Ä³¸¯ÅÍ »ı¼º¼ıÀÚ 1 °¨¼Ò
+//! TEST Agent ì„œë²„ : ìºë¦­í„° ìƒì„±ìˆ«ì 1 ê°ì†Œ
 class CAgentUserTestChaNumDecrease : public db::DbAction
 {
 public:
@@ -41,7 +41,7 @@ protected:
 	int m_nUserNum;
 };
 
-//! Session : »ı¼ºÇÒ ¼ö ÀÖ´Â Ä³¸¯ÅÍ ¼ö 1 Áõ°¡
+//! Session : ìƒì„±í•  ìˆ˜ ìˆëŠ” ìºë¦­í„° ìˆ˜ 1 ì¦ê°€
 class CUserChaNumIncrease : public db::DbAction
 {
 public:
@@ -53,7 +53,7 @@ protected:
 	int m_nUserNum;
 };
 
-//! Session ¼­¹ö : Ä³¸¯ÅÍ »ı¼º¼ıÀÚ 1 °¨¼Ò
+//! Session ì„œë²„ : ìºë¦­í„° ìƒì„±ìˆ«ì 1 ê°ì†Œ
 class CUserChaNumDecrease : public db::DbAction
 {
 public:
@@ -65,7 +65,7 @@ protected:
 	int m_nUserNum;
 };
 
-//! Agent : »ı¼ºÇÒ ¼ö ÀÖ´Â Ä³¸¯ÅÍ ¼ö 1 Áõ°¡
+//! Agent : ìƒì„±í•  ìˆ˜ ìˆëŠ” ìºë¦­í„° ìˆ˜ 1 ì¦ê°€
 class CAgentUserChaNumIncrease : public db::DbAction
 {
 public:
@@ -77,7 +77,7 @@ protected:
 	int m_nUserNum;
 };
 
-//! TEST Session : »ı¼ºÇÒ ¼ö ÀÖ´Â Ä³¸¯ÅÍ ¼ö 1 Áõ°¡
+//! TEST Session : ìƒì„±í•  ìˆ˜ ìˆëŠ” ìºë¦­í„° ìˆ˜ 1 ì¦ê°€
 class CUserTestChaNumIncrease : public db::DbAction
 {
 public:
@@ -89,7 +89,7 @@ protected:
 	int m_nUserNum;
 };
 
-//! TEST Agent : »ı¼ºÇÒ ¼ö ÀÖ´Â Ä³¸¯ÅÍ ¼ö 1 Áõ°¡
+//! TEST Agent : ìƒì„±í•  ìˆ˜ ìˆëŠ” ìºë¦­í„° ìˆ˜ 1 ì¦ê°€
 class CAgentUserTestChaNumIncrease : public db::DbAction
 {
 public:
@@ -113,7 +113,7 @@ protected:
     std::string m_strCharName;
 };
 
-//! ÀÏº» Agent : ·Î±×ÀÎ Ã³¸®ÇÒ ¶§ WhiteRock System°ú Åë½ÅÇÏ´Â ºÎºĞ Ãß°¡
+//! ì¼ë³¸ Agent : ë¡œê·¸ì¸ ì²˜ë¦¬í•  ë•Œ WhiteRock Systemê³¼ í†µì‹ í•˜ëŠ” ë¶€ë¶„ ì¶”ê°€
 class CAgentJapnaWRLogin : public db::DbAction
 {
 public:
@@ -137,7 +137,7 @@ protected:
 	DWORD	m_dwClientNum;
 };
 
-//! ÀÏº» Agent : ·Î±×¾Æ¿ô Ã³¸®ÇÒ ¶§ WhiteRock System°ú Åë½ÅÇÏ´Â ºÎºĞ Ãß°¡
+//! ì¼ë³¸ Agent : ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬í•  ë•Œ WhiteRock Systemê³¼ í†µì‹ í•˜ëŠ” ë¶€ë¶„ ì¶”ê°€
 class CAgentJapnaWRLogout : public db::DbAction
 {
 public:
@@ -198,8 +198,8 @@ protected:
 	CString m_strUserIP;
 };
 
-//! »ç¿ëÀÚ Ã¼Å©
-//! Thailand (ÅÂ±¹)
+//! ì‚¬ìš©ì ì²´í¬
+//! Thailand (íƒœêµ­)
 class CAgentThaiUserCheck : public db::DbAction
 {
 public:
@@ -207,8 +207,8 @@ public:
         const char* szUserID, // ID 
         const char* szPasswd, // PWD
         const std::string& UserIP, // IP
-        int nSvrGrp,          // ¼­¹ö±×·ì
-        int nSvrNum,          // ¼­¹ö¹øÈ£
+        int nSvrGrp,          // ì„œë²„ê·¸ë£¹
+        int nSvrNum,          // ì„œë²„ë²ˆí˜¸
         DWORD dwClient,
         DWORD dwClientNum);
 	virtual ~CAgentThaiUserCheck () {} ;
@@ -225,7 +225,7 @@ protected:
 
 /**
  * \ingroup NetServerLib
- * »ç¿ëÀÚ Ã¼Å©
+ * ì‚¬ìš©ì ì²´í¬
  * Taiwan / Hongkong
  */
 class CAgentUserCheck : public db::DbAction
@@ -236,9 +236,9 @@ public:
 		const TCHAR* szPasswd, // PWD
         const std::string& UserIP, // IP
 		const TCHAR* szRandomPasswd, // Random password
-		int nRandomNum, // ·£´ıÆĞ½º¿öµå ¹øÈ£
-		int nSvrGrp, // ¼­¹ö±×·ì
-		int nSvrNum, // ¼­¹ö¹øÈ£
+		int nRandomNum, // ëœë¤íŒ¨ìŠ¤ì›Œë“œ ë²ˆí˜¸
+		int nSvrGrp, // ì„œë²„ê·¸ë£¹
+		int nSvrNum, // ì„œë²„ë²ˆí˜¸
 		DWORD dwClient,
 		DWORD dwClientNum,
 		DWORD dwServiceProvider );
@@ -519,14 +519,14 @@ protected:
 
 
 /**
-* Daum »ç¿ëÀÚ Ã¼Å©
+* Daum ì‚¬ìš©ì ì²´í¬
 */
 
 //class CAgentDaumUserCheck : public CDbAction
 //{
 //public:
 //	/**
-//	* Daum »ç¿ëÀÚ Ã¼Å©
+//	* Daum ì‚¬ìš©ì ì²´í¬
 //	* \param szDaumGID 
 //	* \param szDaumUID 
 //	* \param szDaumSSNHEAD 
@@ -558,11 +558,11 @@ protected:
 //	CString m_strUserIP;
 //	int m_nSvrGrp;
 //	int m_nSvrNum;
-//	DWORD m_dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+//	DWORD m_dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 //};
 
 /**
- * Daum »ç¿ëÀÚ Ã¼Å©
+ * Daum ì‚¬ìš©ì ì²´í¬
  * \param szDecodedTID 
  * \param szUserIP 
  * \param nSvrGrp 
@@ -589,12 +589,12 @@ protected:
 	CString m_strUserIP;
 	int m_nSvrGrp;
 	int m_nSvrNum;
-	DWORD m_dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	DWORD m_dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 };
 
 
 /**
- * GSP : »ç¿ëÀÚ ·Î±×ÀÎ
+ * GSP : ì‚¬ìš©ì ë¡œê·¸ì¸
  * \param szDecodedTID 
  * \param szUserIP 
  * \param nSvrGrp 
@@ -621,13 +621,13 @@ protected:
 	CString m_strUserIP;
 	int m_nSvrGrp;
 	int m_nSvrNum;
-	DWORD m_dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	DWORD m_dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 };
 
 
 
 /**
- * TERRA : »ç¿ëÀÚ ·Î±×ÀÎ
+ * TERRA : ì‚¬ìš©ì ë¡œê·¸ì¸
  * \param szDecodedTID 
  * \param szUserIP 
  * \param nSvrGrp 
@@ -654,14 +654,14 @@ protected:
 	CString m_strUserIP;
 	int m_nSvrGrp;
 	int m_nSvrNum;
-	DWORD m_dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	DWORD m_dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 };
 
 
 
 /**
  * \ingroup NetServerLib
- * »ç¿ëÀÚ Ã¼Å©
+ * ì‚¬ìš©ì ì²´í¬
  * Taiwan / Hongkong
  */
 class CAgentGsUserCheck : public db::DbAction
@@ -671,11 +671,13 @@ public:
 		const TCHAR* szUserID, // ID 
 		const TCHAR* szPasswd, // PWD
         const std::string& UserIP, // IP
-		int nSvrGrp, // ¼­¹ö±×·ì
-		int nSvrNum, // ¼­¹ö¹øÈ£
+		int nSvrGrp, // ì„œë²„ê·¸ë£¹
+		int nSvrNum, // ì„œë²„ë²ˆí˜¸
 		DWORD dwClient,
 		DWORD dwClientNum,
-		DWORD dwServiceProvider );
+		DWORD dwServiceProvider,
+		const TCHAR* szHWID = _T(""),
+		const TCHAR* szMAC = _T("") );
 	virtual ~CAgentGsUserCheck() {} ;
 	virtual int Execute(NetServer* pServer) override;
 
@@ -686,11 +688,13 @@ protected:
 	int m_nSvrNum;
 	DWORD m_dwClientNum;
 	DWORD m_dwServiceProvider;
+	CString m_strHWID;
+	CString m_strMAC;
 };
 
 /**
  * \ingroup NetServerLib
- * »ç¿ëÀÚ Ã¼Å©
+ * ì‚¬ìš©ì ì²´í¬
  * EU
  */
 class CAgentGmUserCheck : public db::DbAction
@@ -700,8 +704,8 @@ public:
 		const TCHAR* szUserID, // ID 
 		const TCHAR* szPasswd, // PWD
         const std::string& UserIP, // IP
-		int nSvrGrp, // ¼­¹ö±×·ì
-		int nSvrNum, // ¼­¹ö¹øÈ£
+		int nSvrGrp, // ì„œë²„ê·¸ë£¹
+		int nSvrNum, // ì„œë²„ë²ˆí˜¸
 		DWORD dwClient,
 		DWORD dwClientNum,
 		DWORD dwServiceProvider );
@@ -719,7 +723,7 @@ protected:
 
 /**
  * \ingroup NetServerLib
- * »ç¿ëÀÚ Ã¼Å©
+ * ì‚¬ìš©ì ì²´í¬
  * US
  */
 class CAgentUsUserCheck : public db::DbAction
@@ -729,8 +733,8 @@ public:
 		const TCHAR* szUserID, // ID 
 		const TCHAR* szPasswd, // PWD
         const std::string& UserIP, // IP
-		int nSvrGrp, // ¼­¹ö±×·ì
-		int nSvrNum, // ¼­¹ö¹øÈ£
+		int nSvrGrp, // ì„œë²„ê·¸ë£¹
+		int nSvrNum, // ì„œë²„ë²ˆí˜¸
 		DWORD dwClient,
 		DWORD dwClientNum,
 		DWORD dwServiceProvider );
@@ -747,7 +751,7 @@ protected:
 };
 
 /**
- * Daum : »ç¿ëÀÚ Password Check
+ * Daum : ì‚¬ìš©ì Password Check
  * \param szDaumGID
  * \param szUserPass 
  * \param dwClient 
@@ -770,13 +774,13 @@ protected:
 	CString m_strDaumGID;
 	CString m_strUserPass;
 	int		m_nCheckFlag;
-	DWORD m_dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	DWORD m_dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 };
 
 
 
 /**
- * TERRA : »ç¿ëÀÚ Password Check
+ * TERRA : ì‚¬ìš©ì Password Check
  * \param szTLoginName
  * \param szUserPass 
  * \param dwClient 
@@ -799,13 +803,13 @@ protected:
 	CString m_strTLoginName;
 	CString m_strUserPass;
 	int		m_nCheckFlag;
-	DWORD m_dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	DWORD m_dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 };
 
 
 
 /**
-* Excite »ç¿ëÀÚ Ã¼Å©
+* Excite ì‚¬ìš©ì ì²´í¬
 */
 class CAgentExciteUserCheck : public db::DbAction
 {
@@ -825,13 +829,13 @@ protected:
 	CString m_strUserIP;
 	int m_nSvrGrp;
 	int m_nSvrNum;
-	DWORD m_dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	DWORD m_dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 };
 
 
 
 /**
-* ÀÏº» Gonzo »ç¿ëÀÚ Ã¼Å©
+* ì¼ë³¸ Gonzo ì‚¬ìš©ì ì²´í¬
 */
 class CAgentJapanUserCheck : public db::DbAction
 {
@@ -853,13 +857,13 @@ protected:
 	int m_nSvrGrp;
 	int m_nSvrNum;
 	int m_nUserNum;
-	DWORD m_dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	DWORD m_dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 };
 
 
 
 /**
- * EXCITE : »ç¿ëÀÚ Password Check
+ * EXCITE : ì‚¬ìš©ì Password Check
  * \param szExciteUserID
  * \param szUserPass
  * \param dwClient 
@@ -884,13 +888,13 @@ protected:
 	CString m_strExciteUserID2;
 	CString m_strUserPass;
 	int		m_nCheckFlag;
-	DWORD m_dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	DWORD m_dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 };
 
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// ÀÏ¹İ : »ç¿ëÀÚ ·Î±×¾Æ¿ô
+// ì¼ë°˜ : ì‚¬ìš©ì ë¡œê·¸ì•„ì›ƒ
 class CUserLogoutSvr : public db::DbAction
 {
 public:
@@ -903,9 +907,9 @@ protected:
 	int m_nSvrNum;
 };
 
-//! »ç¿ëÀÚ¸¦ ÀÏÁ¤½Ã°£ ºí·° ½ÃÅ²´Ù.
-//! nUserNum : »ç¿ëÀÚ¹øÈ£
-//! nDay : ºí·° ½ÃÅ³ ±â°£(ÀÏ)
+//! ì‚¬ìš©ìë¥¼ ì¼ì •ì‹œê°„ ë¸”ëŸ­ ì‹œí‚¨ë‹¤.
+//! nUserNum : ì‚¬ìš©ìë²ˆí˜¸
+//! nDay : ë¸”ëŸ­ ì‹œí‚¬ ê¸°ê°„(ì¼)
 class CUserBlock : public db::DbAction
 {
 public:
@@ -985,7 +989,7 @@ protected:
 
 };
 
-// ¿Ö ±×·±Áö´Â ¸ğ¸£°ÚÁö¸¸ UserDB¿¡ Log°¡ ÀÖ´Ù.
+// ì™œ ê·¸ëŸ°ì§€ëŠ” ëª¨ë¥´ê² ì§€ë§Œ UserDBì— Logê°€ ìˆë‹¤.
 class UserWriteGMLog : public db::DbAction
 {
 public:

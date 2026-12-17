@@ -19,6 +19,7 @@
 
 #include "../Country/GLVictoriousCountryManClient.h"
 
+#include "../PCID/GLPCID.h"
 #include "./s_NetClient.h"
 
 // ----------------------------------------------------------------------------
@@ -26,7 +27,7 @@
 // ----------------------------------------------------------------------------
 
 //
-//Taiwan, Hongkong, ³»ºÎ
+//Taiwan, Hongkong, ë‚´ë¶€
 //
 int CNetClient::SndLogin(const char* szUserID, const char* szUserPassword, const char* szRandomPassword, int nChannel)
 {
@@ -51,7 +52,7 @@ int CNetClient::SndLogin(const char* szUserID, const char* szUserPassword, const
 						LauncherVersion,
 						GameVersion);
 
-	/// ¾ÏÈ£¹æ½Ä Tea ¹æ½ÄÀ¸·Î º¯°æµÊ. 
+	/// ì•”í˜¸ë°©ì‹ Tea ë°©ì‹ìœ¼ë¡œ ë³€ê²½ë¨. 
 	/// 2005-11-16 Jgkim
 	
 	/*
@@ -105,14 +106,14 @@ int CNetClient::WorldBattleLogin(const char* szUserId, const char* szPassword, i
 	std::string strPassSha256;
 	strPassSha256 = sc::string::getSha256(std::string(szPassword));
 
-    // RC5 ¾ÏÈ£È­
+    // RC5 ì•”í˜¸í™”
     sc::RandomRC5 EncRc5(std::string(""));
 
     std::string Key = EncRc5.GetKey();
     std::string EncUserId = EncRc5.GetEncrypt(std::string(szUserId));
     std::string EncPassword = EncRc5.GetEncrypt(std::string(strPassSha256));
 
-    // Json message ±¸¼º
+    // Json message êµ¬ì„±
     NET_LOGIN_WB_CA SendData(Channel, Key, EncPassword, EncUserId);
     msgpack::sbuffer SendBuffer;
     msgpack::pack(SendBuffer, SendData);
@@ -130,7 +131,7 @@ int CNetClient::WorldBattleLogin(const char* szUserId, const char* szPassword, i
 }
 
 //
-//Daum Game(ÇÑ±¹)
+//Daum Game(í•œêµ­)
 //
 int CNetClient::DaumSndLogin(const TCHAR* szUUID, int nChannel)
 {
@@ -160,7 +161,7 @@ int CNetClient::DaumSndPassCheck(const TCHAR* szDaumGID, const TCHAR* szUserPass
 	::StringCchCopy( nld.szUserPass, DAUM_USERPASS+1, szUserPassword );
 	nld.nCheckFlag = nCheckFlag;
 
-	// Agent ¼­¹ö·Î Àü¼ÛÇÑ´Ù.
+	// Agent ì„œë²„ë¡œ ì „ì†¡í•œë‹¤.
 	return Send((char *) &nld);
 }
 
@@ -179,6 +180,14 @@ int CNetClient::GsSndWBLogin(const char* szUserID, const char* szUserPassword, i
 		return GsSndLogin(szUserID, szUserPassword, nChannel);
 
 	GS_NET_WB_LOGIN_DATA nld;
+	GLPCID::GetInstance().Collect();
+	GLPCID::GetInstance().CopyTo(
+		nld.szPCID_HWID, PCID_STRING_LENGTH + 1,
+		nld.szPCID_MAC, PCID_STRING_LENGTH + 1);
+	nld.szPCID_HWID[PCID_STRING_LENGTH] = '\0';
+	nld.szPCID_MAC[PCID_STRING_LENGTH] = '\0';
+	m_Tea.encrypt(nld.szPCID_HWID, PCID_STRING_LENGTH + 1);
+	m_Tea.encrypt(nld.szPCID_MAC, PCID_STRING_LENGTH + 1);
 		
 	nld.nChannel  = nChannel;
 	::StringCchCopy(nld.szUserid,	GS_USER_ID+1,	szUserID);
@@ -205,6 +214,14 @@ int CNetClient::GsSndLogin(const char* szUserID, const char* szUserPassword, int
 	::StringCchCopy(nld.szPassword,	GS_USER_PASS+1,	szUserPassword);
 	::StringCchCopy(nld.szEnCrypt,	ENCRYPT_KEY+1,	m_szEncryptKey);
 
+	GLPCID::GetInstance().Collect();
+	GLPCID::GetInstance().CopyTo(
+		nld.szPCID_HWID, PCID_STRING_LENGTH + 1,
+		nld.szPCID_MAC, PCID_STRING_LENGTH + 1);
+	nld.szPCID_HWID[PCID_STRING_LENGTH] = '\0';
+	nld.szPCID_MAC[PCID_STRING_LENGTH] = '\0';
+	m_Tea.encrypt (nld.szPCID_HWID, PCID_STRING_LENGTH + 1);
+	m_Tea.encrypt (nld.szPCID_MAC, PCID_STRING_LENGTH + 1);
 	m_Tea.encrypt (nld.szUserid, GS_USER_ID+1);
 	m_Tea.encrypt (nld.szPassword, GS_USER_PASS+1);
 	m_Tea.encrypt (nld.szEnCrypt, ENCRYPT_KEY+1);
@@ -259,7 +276,7 @@ int CNetClient::UsSndLogin( const char* userid, const char* userpass, int nChann
 }
 
 //
-//Thailand (ÅÂ±¹)
+//Thailand (íƒœêµ­)
 //
 int CNetClient::ThaiSndLogin(const char* userid, const char* userpass, int nChannel)
 {
@@ -273,7 +290,7 @@ int CNetClient::ThaiSndLogin(const char* userid, const char* userpass, int nChan
 	::StringCchCopy(tnld.szUserid,   USR_ID_LENGTH+1,   userid);
 	::StringCchCopy(tnld.szPassword, USR_PASS_LENGTH+1, userpass);
 
-	/// ¾ÏÈ£¹æ½Ä Tea ¹æ½ÄÀ¸·Î º¯°æµÊ. 
+	/// ì•”í˜¸ë°©ì‹ Tea ë°©ì‹ìœ¼ë¡œ ë³€ê²½ë¨. 
 	/// 2005-11-16 Jgkim
 	
 	/*
@@ -293,7 +310,7 @@ int CNetClient::ThaiSndLogin(const char* userid, const char* userpass, int nChan
 
 
 //
-//Terra (Malaysia, ÇÊ¸®ÇÉ, º£Æ®³²)
+//Terra (Malaysia, í•„ë¦¬í•€, ë² íŠ¸ë‚¨)
 //
 int CNetClient::TerraSndLogin(const char* szTID, int nChannel)
 {
@@ -322,7 +339,7 @@ int CNetClient::TerraSndPassCheck(const TCHAR* szUserid, const TCHAR* szUserPass
 	::StringCchCopy( nld.szUserPass, TERRA_USERPASS+1, szUserPassword );
 	nld.nCheckFlag = nCheckFlag;
 	
-	// Agent ¼­¹ö·Î Àü¼ÛÇÑ´Ù.
+	// Agent ì„œë²„ë¡œ ì „ì†¡í•œë‹¤.
 	return Send((char *) &nld);
 }
 
@@ -344,7 +361,7 @@ int CNetClient::JapanSndLogin(const char* szUserID, const char* szUserPassword, 
 	::StringCchCopy(nld.szEnCrypt,	ENCRYPT_KEY+1,		m_szEncryptKey);
 
 
-	/// ¾ÏÈ£¹æ½Ä Tea ¹æ½ÄÀ¸·Î º¯°æµÊ. 
+	/// ì•”í˜¸ë°©ì‹ Tea ë°©ì‹ìœ¼ë¡œ ë³€ê²½ë¨. 
 	/// 2005-11-16 Jgkim
 	
 	/*
@@ -366,13 +383,13 @@ int CNetClient::JapanSndLogin(const char* szUserID, const char* szUserPassword, 
 
 
 //
-//Excite Japan ·Î±×ÀÎ µ¥ÀÌÅÍ Àü¼Û
+//Excite Japan ë¡œê·¸ì¸ ë°ì´í„° ì „ì†¡
 //
 /*
 	szU			UserID		char 20
-	szT			À¯È¿±â°£	char 14
+	szT			ìœ íš¨ê¸°ê°„	char 14
 	szMD5		MD5 char	32
-	nChannel	Ã¤³Î¹øÈ£
+	nChannel	ì±„ë„ë²ˆí˜¸
 */
 int CNetClient::ExciteSndLogin(const char* szU, const char* szT, const char* szMD5, int nChannel)
 {
@@ -403,7 +420,7 @@ int CNetClient::ExciteSndPassCheck(const TCHAR* szUserid, const TCHAR* szUserPas
 	::StringCchCopy( nld.szUserPass, EXCITE_SEC_PASS+1, szUserPassword );
 	nld.nCheckFlag = nCheckFlag;
 
-	// Agent ¼­¹ö·Î Àü¼ÛÇÑ´Ù.
+	// Agent ì„œë²„ë¡œ ì „ì†¡í•œë‹¤.
 	return Send((char *) &nld);
 }
 
@@ -423,8 +440,8 @@ int CNetClient::SndRegister(const TCHAR* szUserID, const TCHAR* szUserEmail, con
 		
 	nld.m_nChannel  = nChannel;
 
-	CHINA_MD5::MD5 md5; // md5 ÇØ½¬¿ë Å¬·¡½º
-	// ºñ¹Ğ¹øÈ£ÀÇ ¹®ÀÚ¿­ ±æÀÌ¸¦ ±¸ÇÑ´Ù.
+	CHINA_MD5::MD5 md5; // md5 í•´ì‰¬ìš© í´ë˜ìŠ¤
+	// ë¹„ë°€ë²ˆí˜¸ì˜ ë¬¸ìì—´ ê¸¸ì´ë¥¼ êµ¬í•œë‹¤.
 	size_t nLength = 0;
 	HRESULT sRet = StringCchLength( szUserPassword, USR_PASS_LENGTH, &nLength );
 	
@@ -436,24 +453,24 @@ int CNetClient::SndRegister(const TCHAR* szUserID, const TCHAR* szUserEmail, con
 	if (sRet == STRSAFE_E_INVALID_PARAMETER)
 		return NET_ERROR;
 
-	//// ÇØ½¬°ªÀ» ¾ò±â À§ÇØ¼­ ÆĞ½º¿öµå ¹®ÀÚ¿­À» ³Ö´Â´Ù.
-	//// ÇØ½¬°ªÀ» ¾ò±â À§ÇØ ¾÷µ¥ÀÌÆ® ÇØ ÁØ´Ù.
+	//// í•´ì‰¬ê°’ì„ ì–»ê¸° ìœ„í•´ì„œ íŒ¨ìŠ¤ì›Œë“œ ë¬¸ìì—´ì„ ë„£ëŠ”ë‹¤.
+	//// í•´ì‰¬ê°’ì„ ì–»ê¸° ìœ„í•´ ì—…ë°ì´íŠ¸ í•´ ì¤€ë‹¤.
 	//md5.update( reinterpret_cast<const unsigned char*> (szUserPassword), nLength );	
-	//// ¾ò¾îÁø ÇØ½¬°ªÀ» strPass ¿¡ ³Ö´Â´Ù.
+	//// ì–»ì–´ì§„ í•´ì‰¬ê°’ì„ strPass ì— ë„£ëŠ”ë‹¤.
 	//std::string strPass = md5.asString();
 
 	//md5.update( reinterpret_cast<const unsigned char*> (szUserPassword2), nLength );	
-	//// ¾ò¾îÁø ÇØ½¬°ªÀ» strPass ¿¡ ³Ö´Â´Ù.
+	//// ì–»ì–´ì§„ í•´ì‰¬ê°’ì„ strPass ì— ë„£ëŠ”ë‹¤.
 	//std::string strPass2 = md5.asString();
 
-	// ¾ò¾îÁø ÇØ½¬°ªÀ» º¹»çÇØ ³Ö´Â´Ù.
-	StringCchCopy( nld.m_szUserid,   USR_ID_LENGTH+1, szUserID ); // ID ¸¦ º¹»çÇØ ³Ö´Â´Ù.
-	StringCchCopy( nld.m_szUserEmail,   USR_EMAIL_LENGTH+1, szUserEmail ); // ID ¸¦ º¹»çÇØ ³Ö´Â´Ù.
+	// ì–»ì–´ì§„ í•´ì‰¬ê°’ì„ ë³µì‚¬í•´ ë„£ëŠ”ë‹¤.
+	StringCchCopy( nld.m_szUserid,   USR_ID_LENGTH+1, szUserID ); // ID ë¥¼ ë³µì‚¬í•´ ë„£ëŠ”ë‹¤.
+	StringCchCopy( nld.m_szUserEmail,   USR_EMAIL_LENGTH+1, szUserEmail ); // ID ë¥¼ ë³µì‚¬í•´ ë„£ëŠ”ë‹¤.
 	StringCchCopy( nld.m_szPassword, USR_PASS_LENGTH, szUserPassword );
 	StringCchCopy( nld.m_szPassword2, USR_PASS_LENGTH, szUserPassword2 );
 	StringCchCopy( nld.m_szRandomPassword, USR_RAND_PASS_LENGTH+1, szRandomPassword);
 	
-	// ³Ö¾îÁø ¸ğµç °ªµéÀ» ¾ÏÈ£È­ ÇÑ´Ù.
+	// ë„£ì–´ì§„ ëª¨ë“  ê°’ë“¤ì„ ì•”í˜¸í™” í•œë‹¤.
 	if (!m_Tea.encrypt(nld.m_szUserid, sizeof(nld.m_szUserid)) ||
 		!m_Tea.encrypt(nld.m_szUserEmail, sizeof(nld.m_szUserEmail)) ||
 		!m_Tea.encrypt(nld.m_szPassword, sizeof(nld.m_szPassword)) ||
@@ -461,7 +478,7 @@ int CNetClient::SndRegister(const TCHAR* szUserID, const TCHAR* szUserEmail, con
 		return NET_ERROR;
 	m_Tea.encrypt( nld.m_szRandomPassword, USR_RAND_PASS_LENGTH+1 );
 
-	// Agent ¼­¹ö·Î Àü¼ÛÇÑ´Ù.
+	// Agent ì„œë²„ë¡œ ì „ì†¡í•œë‹¤.
 	return Send((char *) &nld);
 }
 
@@ -477,25 +494,25 @@ int CNetClient::ChinaSndLogin(const TCHAR* szUserID,const TCHAR* szUserPassword,
 		
 	nld.nChannel  = nChannel;
 
-	CHINA_MD5::MD5 md5; // md5 ÇØ½¬¿ë Å¬·¡½º
-	// ºñ¹Ğ¹øÈ£ÀÇ ¹®ÀÚ¿­ ±æÀÌ¸¦ ±¸ÇÑ´Ù.
+	CHINA_MD5::MD5 md5; // md5 í•´ì‰¬ìš© í´ë˜ìŠ¤
+	// ë¹„ë°€ë²ˆí˜¸ì˜ ë¬¸ìì—´ ê¸¸ì´ë¥¼ êµ¬í•œë‹¤.
 	size_t nLength = 0;
 	HRESULT sRet = StringCchLength( szUserPassword, USR_PASS_LENGTH, &nLength );
 	
 	if (sRet == STRSAFE_E_INVALID_PARAMETER)
 		return NET_ERROR;
 
-	// ÇØ½¬°ªÀ» ¾ò±â À§ÇØ¼­ ÆĞ½º¿öµå ¹®ÀÚ¿­À» ³Ö´Â´Ù.
-	// ÇØ½¬°ªÀ» ¾ò±â À§ÇØ ¾÷µ¥ÀÌÆ® ÇØ ÁØ´Ù.
+	// í•´ì‰¬ê°’ì„ ì–»ê¸° ìœ„í•´ì„œ íŒ¨ìŠ¤ì›Œë“œ ë¬¸ìì—´ì„ ë„£ëŠ”ë‹¤.
+	// í•´ì‰¬ê°’ì„ ì–»ê¸° ìœ„í•´ ì—…ë°ì´íŠ¸ í•´ ì¤€ë‹¤.
 	md5.update( reinterpret_cast<const unsigned char*> (szUserPassword), nLength );	
-	// ¾ò¾îÁø ÇØ½¬°ªÀ» strPass ¿¡ ³Ö´Â´Ù.
+	// ì–»ì–´ì§„ í•´ì‰¬ê°’ì„ strPass ì— ë„£ëŠ”ë‹¤.
 	std::string strPass = md5.asString();
-	// ¾ò¾îÁø ÇØ½¬°ªÀ» º¹»çÇØ ³Ö´Â´Ù.
-	StringCchCopy( nld.szUserid,   USR_ID_LENGTH+1, szUserID ); // ID ¸¦ º¹»çÇØ ³Ö´Â´Ù.
+	// ì–»ì–´ì§„ í•´ì‰¬ê°’ì„ ë³µì‚¬í•´ ë„£ëŠ”ë‹¤.
+	StringCchCopy( nld.szUserid,   USR_ID_LENGTH+1, szUserID ); // ID ë¥¼ ë³µì‚¬í•´ ë„£ëŠ”ë‹¤.
 	StringCchCopy( nld.szPassword, USR_PASS_LENGTH, strPass.c_str() );
 	StringCchCopy( nld.szRandomPassword, USR_RAND_PASS_LENGTH+1, szRandomPassword);
 	
-	// ³Ö¾îÁø ¸ğµç °ªµéÀ» ¾ÏÈ£È­ ÇÑ´Ù.
+	// ë„£ì–´ì§„ ëª¨ë“  ê°’ë“¤ì„ ì•”í˜¸í™” í•œë‹¤.
 	m_Tea.encrypt( nld.szUserid, USR_ID_LENGTH+1 );
 	m_Tea.encrypt( nld.szPassword, USR_PASS_LENGTH );
 	m_Tea.encrypt( nld.szRandomPassword, USR_RAND_PASS_LENGTH+1 );
@@ -504,7 +521,7 @@ int CNetClient::ChinaSndLogin(const TCHAR* szUserID,const TCHAR* szUserPassword,
 	//								(unsigned char*)nld.szPassword, 
 	//								(unsigned char*)nld.szRandomPassword );
 
-	// Agent ¼­¹ö·Î Àü¼ÛÇÑ´Ù.
+	// Agent ì„œë²„ë¡œ ì „ì†¡í•œë‹¤.
 	return Send((char *) &nld);
 }
 

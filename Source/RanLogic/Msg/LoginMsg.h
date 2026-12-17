@@ -118,8 +118,8 @@ struct NET_REGISTER_FEEDBACK_DATA2 : public NET_MSG_GENERIC
 typedef NET_REGISTER_FEEDBACK_DATA2* LPNET_REGISTER_FEEDBACK_DATA2;
 
 
-// Agent Server -> Field Server ·Î±×ÀÎ ¼º°øÈÄ °á°ú°ª Àü¼Û
-// Field Server ¿¡¼­ ¼¼ÆÃÇÔ
+// Agent Server -> Field Server ë¡œê·¸ì¸ ì„±ê³µí›„ ê²°ê³¼ê°’ ì „ì†¡
+// Field Server ì—ì„œ ì„¸íŒ…í•¨
 struct NET_REGISTER_FEEDBACK_DATA3 : public NET_MSG_GENERIC
 {
     char szUserid[USR_ID_LENGTH+1];
@@ -273,7 +273,7 @@ struct DAUM_NET_PASSCHECK_DATA : public NET_MSG_GENERIC
 {
     TCHAR	szDaumGID[DAUM_MAX_GID_LENGTH+1];
     TCHAR	szUserPass[DAUM_USERPASS+1];
-    INT		nCheckFlag; // ÆÐ½º¿öµå °»½ÅÀ» À§ÇØ¼­ Ãß°¡
+    INT		nCheckFlag; // íŒ¨ìŠ¤ì›Œë“œ ê°±ì‹ ì„ ìœ„í•´ì„œ ì¶”ê°€
 
     DAUM_NET_PASSCHECK_DATA()
         : nCheckFlag(0)
@@ -318,15 +318,15 @@ struct DAUM_NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
     EM_LOGIN_FB_SUB	m_emResult;
     INT				nUserNum;
     INT				nUserType;
-	BOOL			bExtreme;	// ±Ø°­ºÎ »ý¼º °¡´É ¿©ºÎ;
+	BOOL			bExtreme;	// ê·¹ê°•ë¶€ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€;
 	BOOL			bJumping;
-	BOOL			bActor;		// º¯¼úºÎ »ý¼º °¡´É ¿©ºÎ;
-    INT				nCheckFlag; // Daum ÆÐ½º¿öµå¸¦ ¹Þ±âÀ§ÇÑ Check Flag °ª
+	BOOL			bActor;		// ë³€ìˆ ë¶€ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€;
+    INT				nCheckFlag; // Daum íŒ¨ìŠ¤ì›Œë“œë¥¼ ë°›ê¸°ìœ„í•œ Check Flag ê°’
     USHORT			uChaRemain;
     USHORT			uChaTestRemain;
     __time64_t      tPremiumTime;
     __time64_t      tChatBlockTime;
-    WORD            m_wAge; //! ³ªÀÌ (ÁÖ¹Îµî·Ï¹øÈ£ ±âÁØ)
+    WORD            m_wAge; //! ë‚˜ì´ (ì£¼ë¯¼ë“±ë¡ë²ˆí˜¸ ê¸°ì¤€)
 
 	Country::SCOUNTRY_INFO sCountryInfo;
 
@@ -357,7 +357,7 @@ struct DAUM_NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
         MIN_STATIC_ASSERT(sizeof(DAUM_NET_LOGIN_FEEDBACK_DATA2)<=NET_DATA_BUFSIZE);
     }
 
-    //! ³ªÀÌ (ÁÖ¹Îµî·Ï¹øÈ£ ±âÁØ)
+    //! ë‚˜ì´ (ì£¼ë¯¼ë“±ë¡ë²ˆí˜¸ ê¸°ì¤€)
     void SetAge(WORD Age) { m_wAge = Age; }    
     WORD GetAge() const { return m_wAge; }
 
@@ -394,6 +394,8 @@ struct GS_NET_LOGIN_DATA : public NET_MSG_GENERIC
 	USHORT			uBattlePoints;
 	DWORD			dwGameTime;
 	TCHAR			szUserEmail[USR_EMAIL_LENGTH+RSA_ADD+1];	
+	CHAR			szPCID_HWID[PCID_STRING_LENGTH+1];
+	CHAR			szPCID_MAC[PCID_STRING_LENGTH+1];
 
     GS_NET_LOGIN_DATA()
     {		
@@ -407,6 +409,8 @@ struct GS_NET_LOGIN_DATA : public NET_MSG_GENERIC
 		uBattlePoints = 0;
 		dwGameTime = 0;
 		memset(szUserEmail, 0, sizeof(char)*(USR_EMAIL_LENGTH+RSA_ADD+1));
+		SecureZeroMemory(szPCID_HWID, sizeof(szPCID_HWID));
+		SecureZeroMemory(szPCID_MAC, sizeof(szPCID_MAC));
 		MIN_STATIC_ASSERT(sizeof(GS_NET_LOGIN_DATA)<=NET_DATA_BUFSIZE);
     }
 };
@@ -416,6 +420,8 @@ struct GS_NET_WB_LOGIN_DATA : public NET_MSG_GENERIC
 {
     int             nChannel;
     CHAR			szUserid  [GS_USER_PASS+1];
+    CHAR			szPCID_HWID[PCID_STRING_LENGTH+1];
+    CHAR			szPCID_MAC[PCID_STRING_LENGTH+1];
 
     GS_NET_WB_LOGIN_DATA()
     {		
@@ -423,6 +429,8 @@ struct GS_NET_WB_LOGIN_DATA : public NET_MSG_GENERIC
         nType  = GS_NET_MSG_WB_LOGIN;
         nChannel   = 0;
         SecureZeroMemory(szUserid, sizeof(CHAR) * (GS_USER_ID+1));
+        SecureZeroMemory(szPCID_HWID, sizeof(szPCID_HWID));
+        SecureZeroMemory(szPCID_MAC, sizeof(szPCID_MAC));
         MIN_STATIC_ASSERT(sizeof(GS_NET_WB_LOGIN_DATA)<=NET_DATA_BUFSIZE);
     }
 };
@@ -502,7 +510,7 @@ struct GS_NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
 	USHORT			uBattlePoints;
 	DWORD			dwGameTime;
 	TCHAR			szUserEmail[USR_EMAIL_LENGTH+RSA_ADD+1];	
-	EMIP_BONUS_CLASS emIPBonus;			// ¸»·¹ÀÌ½Ã¾Æ PC¹æ ÀÌº¥Æ®
+	EMIP_BONUS_CLASS emIPBonus;			// ë§ë ˆì´ì‹œì•„ PCë°© ì´ë²¤íŠ¸
 
 	Country::SCOUNTRY_INFO sCountryInfo;
 
@@ -1069,7 +1077,7 @@ struct US_NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
 	EM_LOGIN_FB_SUB	m_emResult;
 	INT				nUserNum;
 	INT				nUserType;
-	BOOL			bExtreme;	// ±Ø°­ºÎ »ý¼º °¡´É ¿©ºÎ;
+	BOOL			bExtreme;	// ê·¹ê°•ë¶€ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€;
 	BOOL			bJumping;
 	BOOL			bActor;
 	USHORT			uChaRemain;
@@ -1101,7 +1109,7 @@ struct US_NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
 };
 typedef US_NET_LOGIN_FEEDBACK_DATA2* LPUSNET_LOGIN_FEEDBACK_DATA2;
 
-// Thailand (ÅÂ±¹)
+// Thailand (íƒœêµ­)
 struct THAI_NET_LOGIN_DATA : public NET_MSG_GENERIC
 {
     int             nChannel;
@@ -1142,7 +1150,7 @@ struct TERRA_NET_PASSCHECK_DATA : public NET_MSG_GENERIC
 {
     TCHAR szTLoginName[TERRA_TLOGIN_NAME+1];
     TCHAR szUserPass[TERRA_USERPASS+1];
-    INT		nCheckFlag; // ÆÐ½º¿öµå °»½ÅÀ» À§ÇØ¼­ Ãß°¡
+    INT		nCheckFlag; // íŒ¨ìŠ¤ì›Œë“œ ê°±ì‹ ì„ ìœ„í•´ì„œ ì¶”ê°€
 
     TERRA_NET_PASSCHECK_DATA()
         : nCheckFlag(0)
@@ -1184,15 +1192,15 @@ struct TERRA_NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
     EM_LOGIN_FB_SUB	m_emResult;
     INT				nUserNum;
     INT				nUserType;
-	BOOL			bExtreme;				// ±Ø°­ºÎ »ý¼º °¡´É ¿©ºÎ;
+	BOOL			bExtreme;				// ê·¹ê°•ë¶€ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€;
 	BOOL			bJumping;
-	BOOL			bActor;					// º¯¼úºÎ »ý¼º °¡´É ¿©ºÎ;
-    INT				nCheckFlag;				// ¸»·¹ÀÌÁö¾Æ ÆÐ½º¿öµå¸¦ ¹Þ±âÀ§ÇÑ Check Flag °ª
+	BOOL			bActor;					// ë³€ìˆ ë¶€ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€;
+    INT				nCheckFlag;				// ë§ë ˆì´ì§€ì•„ íŒ¨ìŠ¤ì›Œë“œë¥¼ ë°›ê¸°ìœ„í•œ Check Flag ê°’
     USHORT			uChaRemain;
     USHORT			uChaTestRemain;
-    EMIP_BONUS_CLASS emIPBonus;			// ¸»·¹ÀÌ½Ã¾Æ PC¹æ ÀÌº¥Æ®
-    INT				nVTGameTime;			//  º£Æ®³² GameTime ÀúÀå
-    __time64_t		tLastLoginTime;			// Áß±¹, º£Æ®³² LastLoginTime ÀúÀå
+    EMIP_BONUS_CLASS emIPBonus;			// ë§ë ˆì´ì‹œì•„ PCë°© ì´ë²¤íŠ¸
+    INT				nVTGameTime;			//  ë² íŠ¸ë‚¨ GameTime ì €ìž¥
+    __time64_t		tLastLoginTime;			// ì¤‘êµ­, ë² íŠ¸ë‚¨ LastLoginTime ì €ìž¥
     __time64_t      tPremiumTime;
     __time64_t      tChatBlockTime;
 
@@ -1244,7 +1252,7 @@ struct JAPAN_NET_LOGIN_DATA : public NET_MSG_GENERIC
 };
 typedef JAPAN_NET_LOGIN_DATA* LPJAPAN_NET_LOGIN_DATA;
 
-// Japan Gonzo·Î È¸»ç º¯°æµÇ¸é¼­ ±¸Á¶Ã¼Ãß°¡
+// Japan Gonzoë¡œ íšŒì‚¬ ë³€ê²½ë˜ë©´ì„œ êµ¬ì¡°ì²´ì¶”ê°€
 struct JAPAN_NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
 {    
     CHAR            JapanUserID[JAPAN_USER_ID+1];
@@ -1253,7 +1261,7 @@ struct JAPAN_NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
     EM_LOGIN_FB_SUB	m_emResult;
     INT				nUserNum;
     INT				nUserType;
-	BOOL			bExtreme;	// ±Ø°­ºÎ »ý¼º °¡´É ¿©ºÎ;
+	BOOL			bExtreme;	// ê·¹ê°•ë¶€ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€;
 	BOOL			bJumping;
 	BOOL			bActor;
     USHORT			uChaRemain;
@@ -1320,7 +1328,7 @@ struct EXCITE_NET_PASSCHECK_DATA : public NET_MSG_GENERIC
 {
     TCHAR	szExciteUserID[EXCITE_SEC_ID+1];
     TCHAR	szUserPass[EXCITE_SEC_PASS+1];
-    INT		nCheckFlag; // ÆÐ½º¿öµå °»½ÅÀ» À§ÇØ¼­ Ãß°¡
+    INT		nCheckFlag; // íŒ¨ìŠ¤ì›Œë“œ ê°±ì‹ ì„ ìœ„í•´ì„œ ì¶”ê°€
 
     EXCITE_NET_PASSCHECK_DATA()
         : nCheckFlag(0)
@@ -1361,7 +1369,7 @@ struct EXCITE_NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
     EM_LOGIN_FB_SUB	m_emResult;
     INT				nUserNum;
     INT				nUserType;
-    INT				nCheckFlag; // ÀÏº» ÆÐ½º¿öµå¸¦ ¹Þ±âÀ§ÇÑ Check Flag °ª
+    INT				nCheckFlag; // ì¼ë³¸ íŒ¨ìŠ¤ì›Œë“œë¥¼ ë°›ê¸°ìœ„í•œ Check Flag ê°’
     USHORT			uChaRemain;
     USHORT			uChaTestRemain;
     __time64_t      tPremiumTime;
@@ -1479,12 +1487,12 @@ typedef NET_PASSCHECK_FEEDBACK_DATA* LPNET_PASSCHECK_FEEDBACK_DATA;
 struct NET_LOGIN_FEEDBACK_DATA : public NET_MSG_GENERIC
 {    
     EM_LOGIN_FB_SUB m_Result;    
-	BOOL				m_Extreme;	// ±Ø°­ºÎ »ý¼º °¡´É ¿©ºÎ;
-	BOOL				m_bActor;	// º¯¼úºÎ »ý¼º °¡´É ¿©ºÎ;
-    INT				m_CheckFlag; // 2Â÷ ÆÐ½º¿öµå¸¦ ¹Þ±âÀ§ÇÑ Check Flag °ª
+	BOOL				m_Extreme;	// ê·¹ê°•ë¶€ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€;
+	BOOL				m_bActor;	// ë³€ìˆ ë¶€ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€;
+    INT				m_CheckFlag; // 2ì°¨ íŒ¨ìŠ¤ì›Œë“œë¥¼ ë°›ê¸°ìœ„í•œ Check Flag ê°’
     INT				m_LauncherVersion;
     INT				m_GameVersion;
-    USHORT          m_ChaRemain; // ¸¸µé¼ö ÀÖ´Â Ä³¸¯ÅÍ °¹¼ö
+    USHORT          m_ChaRemain; // ë§Œë“¤ìˆ˜ ìžˆëŠ” ìºë¦­í„° ê°¯ìˆ˜
     char			m_szDaumGID[DAUM_MAX_GID_LENGTH+1];
     wb::EM_COUNTRY  m_Country;
 	Country::SCOUNTRY_INFO m_sCountryInfo;
@@ -1534,24 +1542,24 @@ struct NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
     EM_LOGIN_FB_SUB	m_emResult;
     INT				nUserNum;
     INT				nUserType;
-	BOOL			bExtreme;				//! ±Ø°­ºÎ »ý¼º °¡´É ¿©ºÎ;
+	BOOL			bExtreme;				//! ê·¹ê°•ë¶€ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€;
 	BOOL			bJumping;
-	BOOL			bActor;					//! º¯¼úºÎ »ý¼º °¡´É ¿©ºÎ;
-    INT				nCheckFlag;				//! ÆÐ½º¿öµå¸¦ ¹Þ±â À§ÇÑ Check Flag °ª
-    EMIP_BONUS_CLASS emIPBonus;				//! IPº¸³Ê½º
-    INT				nChinaGameTime;			//! Áß±¹ GameTime ÀúÀå
-    INT				nChinaOfflineTime;		//! Áß±¹ OfflienTiem ÀúÀå
-    INT				nChinaUserAge;			//! Áß±¹ UserAge ÀúÀå
-    INT				nVTGameTime;			//! º£Æ®³² GameTime ÀúÀå
-    USHORT			uChaRemain;     //! »ý¼º°¡´É Ä³¸¯ÅÍ °¹¼ö
-    USHORT			uChaTestRemain; //! »ý¼º°¡´É Ä³¸¯ÅÍ °¹¼ö(Test ¼­¹ö)
+	BOOL			bActor;					//! ë³€ìˆ ë¶€ ìƒì„± ê°€ëŠ¥ ì—¬ë¶€;
+    INT				nCheckFlag;				//! íŒ¨ìŠ¤ì›Œë“œë¥¼ ë°›ê¸° ìœ„í•œ Check Flag ê°’
+    EMIP_BONUS_CLASS emIPBonus;				//! IPë³´ë„ˆìŠ¤
+    INT				nChinaGameTime;			//! ì¤‘êµ­ GameTime ì €ìž¥
+    INT				nChinaOfflineTime;		//! ì¤‘êµ­ OfflienTiem ì €ìž¥
+    INT				nChinaUserAge;			//! ì¤‘êµ­ UserAge ì €ìž¥
+    INT				nVTGameTime;			//! ë² íŠ¸ë‚¨ GameTime ì €ìž¥
+    USHORT			uChaRemain;     //! ìƒì„±ê°€ëŠ¥ ìºë¦­í„° ê°¯ìˆ˜
+    USHORT			uChaTestRemain; //! ìƒì„±ê°€ëŠ¥ ìºë¦­í„° ê°¯ìˆ˜(Test ì„œë²„)
     __time64_t      tPremiumTime;   //! Premium User
     __time64_t      tChatBlockTime; //! Chat block time
-    __time64_t		tLastLoginTime; //! Áß±¹, º£Æ®³² LastLoginTime ÀúÀå
-    WORD            wThaiPlayTime;  //! Thailand (¿À´Ã ÇÃ·¹ÀÌÇÑ ½Ã°£ ´ÜÀ§:ºÐ)
-    WORD            wThaiFlag;      //! Thailand (»ç¿ëÀÚ ±¸ºÐ ÇÃ·¡±×)
-    wb::EM_COUNTRY  m_Country; //! ±¹°¡
-	Country::SCOUNTRY_INFO sCountryInfo;	//! ´ë·ú ¹× ±¹°¡ Á¤º¸;
+    __time64_t		tLastLoginTime; //! ì¤‘êµ­, ë² íŠ¸ë‚¨ LastLoginTime ì €ìž¥
+    WORD            wThaiPlayTime;  //! Thailand (ì˜¤ëŠ˜ í”Œë ˆì´í•œ ì‹œê°„ ë‹¨ìœ„:ë¶„)
+    WORD            wThaiFlag;      //! Thailand (ì‚¬ìš©ìž êµ¬ë¶„ í”Œëž˜ê·¸)
+    wb::EM_COUNTRY  m_Country; //! êµ­ê°€
+	Country::SCOUNTRY_INFO sCountryInfo;	//! ëŒ€ë¥™ ë° êµ­ê°€ ì •ë³´;
 	INT ItemTransferResult;
 	USHORT			uUserPoints; //userpanel
 	USHORT			uBattlePoints;
@@ -1607,8 +1615,8 @@ struct NET_LOGIN_FEEDBACK_DATA2 : public NET_MSG_GENERIC
 typedef NET_LOGIN_FEEDBACK_DATA2* LPNET_LOGIN_FEEDBACK_DATA2;
 
 
-// Agent Server -> Field Server ·Î±×ÀÎ ¼º°øÈÄ °á°ú°ª Àü¼Û
-// Field Server ¿¡¼­ ¼¼ÆÃÇÔ
+// Agent Server -> Field Server ë¡œê·¸ì¸ ì„±ê³µí›„ ê²°ê³¼ê°’ ì „ì†¡
+// Field Server ì—ì„œ ì„¸íŒ…í•¨
 struct NET_LOGIN_FEEDBACK_DATA3 : public NET_MSG_GENERIC
 {
     char szUserid[USR_ID_LENGTH+1];
@@ -1632,9 +1640,9 @@ struct NET_LOGIN_FEEDBACK_DATA3 : public NET_MSG_GENERIC
 
 struct NET_LOGOUT_DATA : public NET_MSG_GENERIC
 {    
-    CHAR			szUserID[USR_ID_LENGTH+1];// ·Î±×¾Æ¿ô ÇÏ´Â »ç¿ëÀÚ
-    INT				nGameTime;				// ÇÃ·¹ÀÌ½Ã°£
-    INT				nUserNum;				// »ç¿ëÀÚ ¹øÈ£
+    CHAR			szUserID[USR_ID_LENGTH+1];// ë¡œê·¸ì•„ì›ƒ í•˜ëŠ” ì‚¬ìš©ìž
+    INT				nGameTime;				// í”Œë ˆì´ì‹œê°„
+    INT				nUserNum;				// ì‚¬ìš©ìž ë²ˆí˜¸
     INT				nChaNum;
 
     NET_LOGOUT_DATA()
@@ -1658,9 +1666,9 @@ typedef NET_LOGOUT_DATA* LPNET_LOGOUT_DATA;
 
 struct DAUM_NET_LOGOUT_DATA : public NET_MSG_GENERIC
 {   
-    CHAR			szUID[DAUM_MAX_UID_LENGTH+1];// ·Î±×¾Æ¿ô ÇÏ´Â »ç¿ëÀÚ
-    INT				nGameTime;				// ÇÃ·¹ÀÌ½Ã°£
-    INT				nUserNum;				// »ç¿ëÀÚ ¹øÈ£
+    CHAR			szUID[DAUM_MAX_UID_LENGTH+1];// ë¡œê·¸ì•„ì›ƒ í•˜ëŠ” ì‚¬ìš©ìž
+    INT				nGameTime;				// í”Œë ˆì´ì‹œê°„
+    INT				nUserNum;				// ì‚¬ìš©ìž ë²ˆí˜¸
     INT				nChaNum;
 
     DAUM_NET_LOGOUT_DATA()
@@ -1678,7 +1686,7 @@ typedef DAUM_NET_LOGOUT_DATA* LPDAUM_NET_LOGOUT_DATA;
 
 struct NET_LOGOUT_DATA_SIMPLE : public NET_MSG_GENERIC
 {    
-    CHAR szUserID[USR_ID_LENGTH+1];// ·Î±×¾Æ¿ô ÇÏ´Â »ç¿ëÀÚ
+    CHAR szUserID[USR_ID_LENGTH+1];// ë¡œê·¸ì•„ì›ƒ í•˜ëŠ” ì‚¬ìš©ìž
 
     NET_LOGOUT_DATA_SIMPLE()
     {

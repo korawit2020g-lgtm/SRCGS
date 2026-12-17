@@ -102,7 +102,7 @@ HRESULT GLChar::MsgPMarketTitle(NET_MSG_GENERIC* nmg)
 		return S_FALSE;
 	}
 
-	// ÃÊ±âÈ­¸¦ ÇàÇÑ´Ù.
+	// ì´ˆê¸°í™”ë¥¼ í–‰í•œë‹¤.
 	m_pPrivateMarket->DoMarketClose();
 	m_pPrivateMarket->SetTITLE(pNetMsg->m_PrivateMarketTitle);
 
@@ -111,9 +111,9 @@ HRESULT GLChar::MsgPMarketTitle(NET_MSG_GENERIC* nmg)
 
 	if ( true == GLUseFeatures::GetInstance().IsUsingPrivateMarketSearchBuy() )
 	{
-		// cache ¼­¹ö¿¡ °³ÀÎ»óÁ¡ ÆÇ¸ÅÀÚ Á¤º¸ Àü¼ÛÇÑ´Ù.
-		// ½ÇÁ¦ °³ÀÎ»óÁ¡Àº ¾Æ·¡ÀÇ MsgPMarketOpen ¿¡¼­ »ı¼ºµÇÁö¸¸, ÀÌ ºÎºĞ¿¡¼­ ¸ÕÀú
-		// ÆÇ¸ÅÀÚ Á¤º¸¸¦ Àü¼ÛÇØÁØ´Ù.
+		// cache ì„œë²„ì— ê°œì¸ìƒì  íŒë§¤ì ì •ë³´ ì „ì†¡í•œë‹¤.
+		// ì‹¤ì œ ê°œì¸ìƒì ì€ ì•„ë˜ì˜ MsgPMarketOpen ì—ì„œ ìƒì„±ë˜ì§€ë§Œ, ì´ ë¶€ë¶„ì—ì„œ ë¨¼ì €
+		// íŒë§¤ì ì •ë³´ë¥¼ ì „ì†¡í•´ì¤€ë‹¤.
 		GLMSG::SNETPC_PMARKET_SELLER_REGISTER_FH NetMsgFH;
 		NetMsgFH.dwChaDbNum = GetCharID();
 		NetMsgFH.sMapID = GetCurrentMap().getGaeaMapID();
@@ -141,7 +141,7 @@ HRESULT GLChar::MsgPMarketReqItem( NET_MSG_GENERIC* nmg )
 		return E_FAIL;
 	}
 
-	if ( m_pPrivateMarket->IsOpen() )
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
 	{
 		NetMsgFB.emFB = EMPMARKET_REGITEM_FB_FAIL;
 		SendToClient( &NetMsgFB );
@@ -156,7 +156,7 @@ HRESULT GLChar::MsgPMarketReqItem( NET_MSG_GENERIC* nmg )
 		return S_FALSE;
 	}
 
-	//	Note : µî·ÏÇÒ ¼ö ÀÖ´Â ÇÑµµ¸¦ ³Ñ¾î¼­°í ÀÖ½À´Ï´Ù.
+	//	Note : ë“±ë¡í•  ìˆ˜ ìˆëŠ” í•œë„ë¥¼ ë„˜ì–´ì„œê³  ìˆìŠµë‹ˆë‹¤.
 	if ( m_pPrivateMarket->GetItemNum() >= EPrivateMarketTotalSlot )
 	{
 		NetMsgFB.emFB = EMPMARKET_REGITEM_FB_MAXNUM;
@@ -164,7 +164,7 @@ HRESULT GLChar::MsgPMarketReqItem( NET_MSG_GENERIC* nmg )
 		return S_FALSE;
 	}
 
-	// Note : µî·ÏÇÒ ¼ö ÀÖ´Â ±İ¾× ÇÑµµ¸¦ ³Ñ¾î¼­°í ÀÖ½À´Ï´Ù.
+	// Note : ë“±ë¡í•  ìˆ˜ ìˆëŠ” ê¸ˆì•¡ í•œë„ë¥¼ ë„˜ì–´ì„œê³  ìˆìŠµë‹ˆë‹¤.
 	if ( pNetMsg->llMoney > LL_LIMITED_A_UNIT_PRICE )
 	{
 		NetMsgFB.emFB = EMPMARKET_REGITEM_FB_LIMITED_MONEY;
@@ -181,7 +181,7 @@ HRESULT GLChar::MsgPMarketReqItem( NET_MSG_GENERIC* nmg )
 		return S_FALSE;
 	}
 
-	// ÆÖÄ«µåÀÌ¸é¼­ ÆÖÀÌ È°¼ºÈ­ µÇ¾î ÀÖÀ¸¸é »óÁ¡¿¡ µî·ÏÇÒ ¼ö ¾ø´Ù.
+	// íŒ»ì¹´ë“œì´ë©´ì„œ íŒ»ì´ í™œì„±í™” ë˜ì–´ ìˆìœ¼ë©´ ìƒì ì— ë“±ë¡í•  ìˆ˜ ì—†ë‹¤.
 	if ( pITEM->sBasicOp.emItemType == ITEM_PET_CARD )
 	{
 		PGLPETFIELD pMyPet = GetMyPet();
@@ -196,7 +196,7 @@ HRESULT GLChar::MsgPMarketReqItem( NET_MSG_GENERIC* nmg )
 
 	DWORD dwNum = pNetMsg->dwNum;
 
-	//	Note : ÀÌ¹Ì µî·ÏµÈ ¾ÆÀÌÅÛÀÎÁö °Ë»ç.
+	//	Note : ì´ë¯¸ ë“±ë¡ëœ ì•„ì´í…œì¸ì§€ ê²€ì‚¬.
 	bool bREGPOS = m_pPrivateMarket->IsRegInvenPos( SNATIVEID( pNetMsg->wPosX, pNetMsg->wPosY ) );
 	if ( bREGPOS )
 	{
@@ -205,7 +205,7 @@ HRESULT GLChar::MsgPMarketReqItem( NET_MSG_GENERIC* nmg )
 		return S_FALSE;
 	}
 
-	//	°Å·¡¿É¼Ç
+	//	ê±°ë˜ì˜µì…˜
 	if ( !( pINVENITEM->sItemCustom.IsExchange() != NULL ) )
 	{
 		NetMsgFB.emFB = EMPMARKET_REGITEM_FB_NOSALE;
@@ -213,7 +213,7 @@ HRESULT GLChar::MsgPMarketReqItem( NET_MSG_GENERIC* nmg )
 		return FALSE;
 	}
 	
-	// GMCharEdit ·Î ³ÖÀº ¾ÆÀÌÅÛÀº ÆÇ¸Å°¡ ºÒ°¡´ÉÇÏ´Ù.
+	// GMCharEdit ë¡œ ë„£ì€ ì•„ì´í…œì€ íŒë§¤ê°€ ë¶ˆê°€ëŠ¥í•˜ë‹¤.
 	if ( pINVENITEM->sItemCustom.IsGM_GENITEM() )
 	{
 		NetMsgFB.emFB = EMPMARKET_REGITEM_FB_NOSALE;
@@ -221,9 +221,16 @@ HRESULT GLChar::MsgPMarketReqItem( NET_MSG_GENERIC* nmg )
 		return FALSE;
 	}
 
-	//	Note : °ãÄ§ °¡´ÉÀÏ °æ¿ì µ¿ÀÏÇÑ Á¾·ùÀÇ ¾ÆÀÌÅÛÀÌ ÀÌ¹Ì µî·ÏµÇ¾î ÀÖ´ÂÁö °Ë»ç.
+	//	Note : ê²¹ì¹¨ ê°€ëŠ¥ì¼ ê²½ìš° ë™ì¼í•œ ì¢…ë¥˜ì˜ ì•„ì´í…œì´ ì´ë¯¸ ë“±ë¡ë˜ì–´ ìˆëŠ”ì§€ ê²€ì‚¬.
 	if ( pITEM->ISPILE() )
 	{
+		if ( dwNum == 0 || dwNum > USHRT_MAX )
+		{
+			NetMsgFB.emFB = EMPMARKET_REGITEM_FB_FAIL;
+			SendToClient( &NetMsgFB );
+			return S_FALSE;
+		}
+
 		bool bREG = m_pPrivateMarket->IsRegItem ( nidITEM );
 		if ( bREG )
 		{
@@ -232,7 +239,7 @@ HRESULT GLChar::MsgPMarketReqItem( NET_MSG_GENERIC* nmg )
 			return S_FALSE;
 		}
 
-		//	Note : ¼ÒÁöÇÏ°í ÀÖ´Â °³¼ö ¸¹Å­ ÆÇ¸Å °¡´É.
+		//	Note : ì†Œì§€í•˜ê³  ìˆëŠ” ê°œìˆ˜ ë§í¼ íŒë§¤ ê°€ëŠ¥.
 		DWORD dwTURN = m_cInventory.CountTurnItem ( nidITEM );
 		if ( dwNum >= dwTURN )
 		{
@@ -314,13 +321,20 @@ HRESULT GLChar::MsgPMarketOpen(NET_MSG_GENERIC* nmg)
 	GLMSG::SNETPC_PMARKET_OPEN *pNetMsg = (GLMSG::SNETPC_PMARKET_OPEN *) nmg;
 	GLMSG::SNETPC_PMARKET_OPEN_FB	NetMsgFB;
 
-	//// »óÁ¡ ¿­°í ¿òÁ÷ÀÌ´Â°Í ¹æÁö
+	//// ìƒì  ì—´ê³  ì›€ì§ì´ëŠ”ê²ƒ ë°©ì§€
 	//if ( !IsACTION ( GLAT_IDLE ) )
 	//{
 	//	NetMsgFB.emFB = EMPMARKET_OPEN_FB_FAIL;
 	//	m_pGLGaeaServer->SENDTOCLIENT ( m_dwClientID, (NET_MSG_GENERIC*) &NetMsgFB );
 	//	return S_FALSE;
 	//}
+
+	if ( m_sTrade.Valid() )
+	{
+		NetMsgFB.emFB = EMPMARKET_OPEN_FB_FAIL;
+		SendToClient( &NetMsgFB );
+		return S_FALSE;
+	}
 
 	if ( m_pPrivateMarket->IsOpen() )
 	{
@@ -355,7 +369,7 @@ HRESULT GLChar::MsgPMarketOpen(NET_MSG_GENERIC* nmg)
 		return S_FALSE;
 	}
 
-	// Note : ·¹º§ Á¶°Ç È®ÀÎ
+	// Note : ë ˆë²¨ ì¡°ê±´ í™•ì¸
 	//
 	if ( !SIMPLE_CHECK_ITEM( pINVENITEM->sItemCustom ) )
 	{
@@ -419,10 +433,10 @@ HRESULT GLChar::MsgPMarketOpen(NET_MSG_GENERIC* nmg)
 		return S_FALSE;
 	}
 
-	//	[ÀÚ½Å¿¡°Ô] ÀÎ¹ê ¾ÆÀÌÅÆ ¼Ò¸ğ½ÃÅ´.
+	//	[ìì‹ ì—ê²Œ] ì¸ë°´ ì•„ì´íƒ¬ ì†Œëª¨ì‹œí‚´.
 	ConsumeInvenItem( pNetMsg->wPosX, pNetMsg->wPosY );
 
-	//	Note : ÀÚ±â ÀÚ½Å¿¡°Ô.
+	//	Note : ìê¸° ìì‹ ì—ê²Œ.
     if (!merchantTitle.empty())
     {
         m_pPrivateMarket->SetTITLE(merchantTitle);
@@ -434,7 +448,7 @@ HRESULT GLChar::MsgPMarketOpen(NET_MSG_GENERIC* nmg)
 	NetMsgFB.emFB = EMPMARKET_OPEN_FB_OK;
 	SendToClient( &NetMsgFB );
 
-	//	Note : ÁÖº¯ ¸ğµÎ¿¡°Ô.
+	//	Note : ì£¼ë³€ ëª¨ë‘ì—ê²Œ.
 	GLMSG::SNETPC_PMARKET_OPEN_BRD NetMsgBRD;
 	NetMsgBRD.dwGaeaID = m_dwGaeaID;
 	NetMsgBRD.SetTitle(m_pPrivateMarket->GetTitle());
@@ -460,7 +474,7 @@ HRESULT GLChar::MsgPMarketOpen(NET_MSG_GENERIC* nmg)
 	if ( false == GLUseFeatures::GetInstance().IsUsingPrivateMarketSearchBuy() )
 	{
 		// Add Search Item Data
-		// ¸¸ÀÏ »óÁ¡À» ÇĞ¿ø ±¤Àå¿¡¼­ ¿­¾ú´Ù¸é ¾ÆÀÌÅÛ °Ë»ö ¸®½ºÆ®¿¡ Ãß°¡ÇÑ´Ù.		
+		// ë§Œì¼ ìƒì ì„ í•™ì› ê´‘ì¥ì—ì„œ ì—´ì—ˆë‹¤ë©´ ì•„ì´í…œ ê²€ìƒ‰ ë¦¬ìŠ¤íŠ¸ì— ì¶”ê°€í•œë‹¤.		
 		if ( _gaeaMapID.wMainID == 22 && _gaeaMapID.wSubID == 0 )
 		{
 			m_pGaeaServer->InsertSearchShop( m_dwGaeaID );
@@ -468,7 +482,7 @@ HRESULT GLChar::MsgPMarketOpen(NET_MSG_GENERIC* nmg)
 	}
 	else
 	{
-		// ÆÇ¸ÅÀÚ µî·Ï(ÀÌ¹Ì µî·ÏµÇ¾î ÀÖ´Ù¸é update µÈ´Ù.)
+		// íŒë§¤ì ë“±ë¡(ì´ë¯¸ ë“±ë¡ë˜ì–´ ìˆë‹¤ë©´ update ëœë‹¤.)
 		GLMSG::SNETPC_PMARKET_SELLER_REGISTER_FH NetMsgFH;
 		NetMsgFH.dwChaDbNum = GetCharID();
 		NetMsgFH.sMapID = _gaeaMapID;
@@ -478,7 +492,7 @@ HRESULT GLChar::MsgPMarketOpen(NET_MSG_GENERIC* nmg)
 		NetMsgFH.SetName( GetName() );
 		SendToIntegrationCache( &NetMsgFH );
 
-		// ¾ÆÀÌÅÛ µî·Ï
+		// ì•„ì´í…œ ë“±ë¡
 		GLPrivateMarket::MAPITEM& mapItemList = m_pPrivateMarket->GetItemList();
 		GLPrivateMarket::MAPITEM_ITER iterPos = mapItemList.begin();
 		GLPrivateMarket::MAPITEM_ITER iterEnd = mapItemList.end();
@@ -513,16 +527,16 @@ HRESULT GLChar::MsgPMarketClose(NET_MSG_GENERIC* nmg)
 
 	m_pPrivateMarket->DoMarketClose();
 
-	//	ÁÖº¯¿¡°Ô °³ÀÎ»óÁ¡ Á¾·á ¾Ë¸².
+	//	ì£¼ë³€ì—ê²Œ ê°œì¸ìƒì  ì¢…ë£Œ ì•Œë¦¼.
 	GLMSG::SNETPC_PMARKET_CLOSE_BRD	NetMsgBRD;
 	NetMsgBRD.dwGaeaID = m_dwGaeaID;
 	SendMsgViewAround(&NetMsgBRD);
 
-	//	ÀÚ½Å¿¡°Ô °³ÀÎ»óÁ¡ Á¾·á ¾Ë¸².
+	//	ìì‹ ì—ê²Œ ê°œì¸ìƒì  ì¢…ë£Œ ì•Œë¦¼.
 	SendToClient(&NetMsgBRD );
 
 	// Add Search Item Data
-	// ¸¸ÀÏ »óÁ¡À» ÇĞ¿ø ±¤Àå¿¡¼­ ¿­¾ú´Ù°¡ ´İ¾Ò´Ù¸é ¾ÆÀÌÅÛ °Ë»ö ¸®½ºÆ®¿¡¼­ »èÁ¦ÇÑ´Ù.
+	// ë§Œì¼ ìƒì ì„ í•™ì› ê´‘ì¥ì—ì„œ ì—´ì—ˆë‹¤ê°€ ë‹«ì•˜ë‹¤ë©´ ì•„ì´í…œ ê²€ìƒ‰ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì‚­ì œí•œë‹¤.
 	const SNATIVEID& _mapID(m_mapID.getGaeaMapID());
 	if ( _mapID.wMainID == 22 && _mapID.wSubID == 0 )
 	{
@@ -537,7 +551,7 @@ HRESULT GLChar::MsgPMarketClose(NET_MSG_GENERIC* nmg)
 
 	if ( GLUseFeatures::GetInstance().IsUsingPrivateMarketSearchBuy() )
 	{
-		// cache ¿¡ °³ÀÎ»óÁ¡ ´İ´Â´Ù´Â ¸Ş½ÃÁö Àü¼Û
+		// cache ì— ê°œì¸ìƒì  ë‹«ëŠ”ë‹¤ëŠ” ë©”ì‹œì§€ ì „ì†¡
 		GLMSG::SNETPC_PMARKET_CLOSE_FH NetMsgFH;
 		NetMsgFH.dwChaDbNum = CharDbNum();
 		NetMsgFH.nServerGroup = m_pGaeaServer->GetServerGroup();
@@ -568,13 +582,13 @@ void GLChar::ReqNetMsg_PMarketItem ( DWORD dwClientID )
 		NetMsgBrd.bSOLD = sSALEITEM.bSOLD;
 		SendToClient(dwClientID, &NetMsgBrd);
 
-		// »óÁ¡ÀÇ ¾ÆÀÌÅÛÀÌ ÆÖÄ«µåÀÌ¸é ÆÖÄ«µå Á¤º¸ ¿äÃ»
+		// ìƒì ì˜ ì•„ì´í…œì´ íŒ»ì¹´ë“œì´ë©´ íŒ»ì¹´ë“œ ì •ë³´ ìš”ì²­
 		const SITEM* pItem = GLogicData::GetInstance().GetItem( sSALEITEM.sITEMCUSTOM.GetNativeID() );
 		if ( pItem && pItem->sBasicOp.emItemType == ITEM_PET_CARD )
 		{
 			GLPetField* pPetInfo = new GLPetField(m_pGaeaServer);			
 
-			// DBÀÛ¾÷ ½ÇÆĞ½Ã È¤Àº »ı¼ºÈÄ ¸Ş¸ğ¸® ÇØÁ¦ÇØÁà¶ó
+			// DBì‘ì—… ì‹¤íŒ¨ì‹œ í˜¹ì€ ìƒì„±í›„ ë©”ëª¨ë¦¬ í•´ì œí•´ì¤˜ë¼
 			AddGameAdoJob(
                 db::DbActionPtr(
                     new db::PetGet(
@@ -616,8 +630,8 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 	GLChar* pTarChar = GetCharByDbNum( m_CharDbNum );
 	if ( !pTarChar )
 	{
-		// Åë°è ¹× ·Î±× ¼öÁ¤
-		// Ä³¸¯ÅÍ°¡ Á¸ÀçÇÏÁö ¾ÊÀ½. ¿ø·¡´Â return ÇØ¾ßÇÏÁö¸¸ ·Î±×¸¦ À§ÇØ¼­ Ãß°¡ÇÑ °ÍÀÌ¹Ç·Î ÀÏ´Ü ·Î±×¸¸ ³²±â°í Â÷ÈÄ ¹ß°ß½Ã Ã³¸®
+		// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
+		// ìºë¦­í„°ê°€ ì¡´ì¬í•˜ì§€ ì•ŠìŒ. ì›ë˜ëŠ” return í•´ì•¼í•˜ì§€ë§Œ ë¡œê·¸ë¥¼ ìœ„í•´ì„œ ì¶”ê°€í•œ ê²ƒì´ë¯€ë¡œ ì¼ë‹¨ ë¡œê·¸ë§Œ ë‚¨ê¸°ê³  ì°¨í›„ ë°œê²¬ì‹œ ì²˜ë¦¬
 		sc::writeLogError( sc::string::format( "Can not find GetCharByDbNum : %1% on MsgPMarketBuy", m_CharDbNum ) );
 	}
 
@@ -628,14 +642,14 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 		return S_FALSE;
 	}
 
-	//	Note : °³ÀÎ»óÁ¡ÀÌ ¿ÀÇÂ»óÅÂÀÎÁö °Ë»ç.
+	//	Note : ê°œì¸ìƒì ì´ ì˜¤í”ˆìƒíƒœì¸ì§€ ê²€ì‚¬.
 	if ( false == pSeller->m_pPrivateMarket->IsOpen() )
 	{
 		SendToClient( &NetMsgFB );
 		return S_FALSE;
 	}
 
-	//	Note : ÆÇ¸ÅÁßÀÎ ¹°Ç° Á¤º¸.
+	//	Note : íŒë§¤ì¤‘ì¸ ë¬¼í’ˆ ì •ë³´.
 	const SSALEITEM* pSALEITEM = pSeller->m_pPrivateMarket->GetItem( pNetMsg->sSALEPOS );
 	if ( NULL == pSALEITEM )
 	{
@@ -643,7 +657,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 		return S_FALSE;
 	}
 
-	//	Note : ÆÇ¸ÅÁßÀÎ ¹°Ç°ÀÌ ÀÌ¹Ì ÆÇ¸Å¿Ï·á‰ç´ÂÁö °Ë»ç.
+	//	Note : íŒë§¤ì¤‘ì¸ ë¬¼í’ˆì´ ì´ë¯¸ íŒë§¤ì™„ë£Œë¬ëŠ”ì§€ ê²€ì‚¬.
 	if ( pSALEITEM->bSOLD )
 	{
 		NetMsgFB.emFB = EMPMARKET_BUY_FB_SOLD;
@@ -658,7 +672,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 	if ( NULL == pITEM )
 		return S_FALSE;
 
-	// ½ÃÇÑºÎ ¾ÆÀÌÅÛ
+	// ì‹œí•œë¶€ ì•„ì´í…œ
 	if ( pSALEITEM->sITEMCUSTOM.IsTimeLimit( SITEMCUSTOM::CHECKFLAGOP_NORMAL )  )
 	{
 		CTimeSpan cSPAN( pITEM->sDrugOp.tTIME_LMT );
@@ -675,7 +689,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 		}
 	}
 
-	// ÄÚ½ºÆ¬
+	// ì½”ìŠ¤íŠ¬
 	if ( SNATIVEID( false ) != pSALEITEM->sITEMCUSTOM.nidDISGUISE )
 	{
 		if ( 0 != pSALEITEM->sITEMCUSTOM.tDISGUISE )
@@ -701,7 +715,25 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 		dwNum = 1;
 	}
 
-	//	Note : ±¸ÀÔÇÒ ¼ö·® ¸¹Å­ ³²¾Æ ÀÖ´ÂÁö °Ë»ç.
+	if ( dwNum == 0 || dwNum > USHRT_MAX || pSALEITEM->llPRICE <= 0 )
+	{
+		NetMsgFB.emFB = EMPMARKET_BUY_FB_NUM;
+		NetMsgFB.dwGaeaID = pNetMsg->dwGaeaID;
+		NetMsgFB.dwNum = pSALEITEM->dwNUMBER;
+		NetMsgFB.sSALEPOS = pNetMsg->sSALEPOS;
+		SendToClient( &NetMsgFB );
+		return S_FALSE;
+	}
+
+	if ( static_cast< LONGLONG >( dwNum ) > ( _I64_MAX / pSALEITEM->llPRICE ) )
+	{
+		sc::writeLogError( sc::string::format( "MsgPMarketBuy price overflow buyer:%1% num:%2% price:%3%", m_CharDbNum, dwNum, pSALEITEM->llPRICE ) );
+		NetMsgFB.emFB = EMPMARKET_BUY_FB_NUM;
+		SendToClient( &NetMsgFB );
+		return S_FALSE;
+	}
+
+	//	Note : êµ¬ì…í•  ìˆ˜ëŸ‰ ë§í¼ ë‚¨ì•„ ìˆëŠ”ì§€ ê²€ì‚¬.
 	if ( pSALEITEM->dwNUMBER < dwNum )
 	{
 		NetMsgFB.emFB = EMPMARKET_BUY_FB_NUM;
@@ -712,8 +744,9 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 		return S_FALSE;
 	}
 
-	//	Note : ÀÚ±İÀÌ ÃæºĞÇÑÁö °Ë»ç.
-	if ( GetInvenMoney() < ( dwNum * pSALEITEM->llPRICE ) )
+	//	Note : ìê¸ˆì´ ì¶©ë¶„í•œì§€ ê²€ì‚¬.
+	const LONGLONG llTotalPrice = static_cast< LONGLONG >( dwNum ) * pSALEITEM->llPRICE;
+	if ( llTotalPrice <= 0 || GetInvenMoney() < llTotalPrice )
 	{
 		NetMsgFB.emFB = EMPMARKET_BUY_FB_LOWMONEY;
 		SendToClient( &NetMsgFB );
@@ -742,7 +775,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 		return E_FAIL;
 	}
 
-	//	Note : °³ÀÎ»óÁ¡¿¡ µî·ÏµÈ ¾ÆÀÌÅÛÀÌ¶û ½ÇÁ¦·Î ÀÎº¥Åä¸®¿¡ ÀÖ´Â ¾ÆÀÌÅÛÀÌ ÀÏÄ¡ÇÏ´ÂÁö °Ë»ç.
+	//	Note : ê°œì¸ìƒì ì— ë“±ë¡ëœ ì•„ì´í…œì´ë‘ ì‹¤ì œë¡œ ì¸ë²¤í† ë¦¬ì— ìˆëŠ” ì•„ì´í…œì´ ì¼ì¹˜í•˜ëŠ”ì§€ ê²€ì‚¬.
 	//
 	BOOL bVALID_ITEM( FALSE );
 	if ( pITEM->ISPILE() )
@@ -770,7 +803,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 	}
 
 	// Add Search Item Data
-	//	Note : °³ÀÎ »óÁ¡ÀÇ Á¤º¸ °»½Å.
+	//	Note : ê°œì¸ ìƒì ì˜ ì •ë³´ ê°±ì‹ .
 	bool bSALE = false;
 	const SNATIVEID& _mapID(m_mapID.getGaeaMapID());
 	if ( _mapID.wMainID == 22 && _mapID.wSubID == 0 )
@@ -788,7 +821,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 		return E_FAIL;
 	}
 
-	//	Note : °Å·¡ ¼öÇà.
+	//	Note : ê±°ë˜ ìˆ˜í–‰.
 	if ( false == pITEM->ISPILE() )
 	{
 		WORD wPosX( 0 ), wPosY( 0 );
@@ -800,7 +833,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 			return E_FAIL;
 		}
 
-		// µğºñ¿¡¼­ »èÁ¦ÇÏÁö ¾Ê°í ¸Ş¸ğ¸®¿¡¼­¸¸ »èÁ¦ÇÏ°í ¹Ø¿¡¼­ ¾ÆÀÌÅÛ ¼ÒÀ¯ÀÚ º¯°æÇÑ´Ù.
+		// ë””ë¹„ì—ì„œ ì‚­ì œí•˜ì§€ ì•Šê³  ë©”ëª¨ë¦¬ì—ì„œë§Œ ì‚­ì œí•˜ê³  ë°‘ì—ì„œ ì•„ì´í…œ ì†Œìœ ì ë³€ê²½í•œë‹¤.
 		if ( false == pSeller->InvenDeleteItem( pSALEITEM->sINVENPOS.wMainID, pSALEITEM->sINVENPOS.wSubID, true, FALSE, DELETE_INVEN_ITEM_PMARKET_SELL, false ) )
 		{
 			GASSERT( 0 && "GLChar::MsgPMarketBuy() critical error InvenDeleteItem." );
@@ -808,7 +841,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 			return E_FAIL;
 		}
 
-		// µğºñ¿¡ insert ÇØ¾ß ÇÏ´Â ¾ÆÀÌÅÛÀÌ ¾Æ´Ï´Ù.  Á¤»óÀûÀÎ »óÅÂ¶ó¸é pSALEITEM->sITEMCUSTOM ÀÇ ¾ÆÀÌÅÛ »óÅÂ´Â db::DB_UPDATE ÀÌ¾î¾ß ÇÑ´Ù. 
+		// ë””ë¹„ì— insert í•´ì•¼ í•˜ëŠ” ì•„ì´í…œì´ ì•„ë‹ˆë‹¤.  ì •ìƒì ì¸ ìƒíƒœë¼ë©´ pSALEITEM->sITEMCUSTOM ì˜ ì•„ì´í…œ ìƒíƒœëŠ” db::DB_UPDATE ì´ì–´ì•¼ í•œë‹¤. 
 		BOOL bINSERT = InvenInsertItem( pSALEITEM->sITEMCUSTOM, wPosX, wPosY, true, 
 			INSERT_INVEN_ITEM_PMARKET_BUY, true, false, true );
 		if ( FALSE == bINSERT )
@@ -820,7 +853,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 	}
 	else
 	{
-		// °ãÄ§ ¾ÆÀÌÅÛÀº »èÁ¦ÇØÁÖ°í, ´Ù½Ã ³Ö¾îÁÖ´Â ¹æ½ÄÀ¸·Î ÇÑ´Ù.
+		// ê²¹ì¹¨ ì•„ì´í…œì€ ì‚­ì œí•´ì£¼ê³ , ë‹¤ì‹œ ë„£ì–´ì£¼ëŠ” ë°©ì‹ìœ¼ë¡œ í•œë‹¤.
 		bool bDELETE = pSeller->DeletePileItem( pSALEITEM->sITEMCUSTOM.GetNativeID(), static_cast< WORD >( dwNum ) );
 		if ( false == bDELETE )
 		{
@@ -829,8 +862,8 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 			return E_FAIL;
 		}
 
-		//	Note : ¾ÆÀÌÅÛÀ» ÀÎº¥¿¡ ³Ö¾îÁØ´Ù.
-		// #item ¾ÆÀÌÅÛ ·Î±×´Â ³ªÁß¿¡ ¼öÁ¤ÇÏÀÚ.
+		//	Note : ì•„ì´í…œì„ ì¸ë²¤ì— ë„£ì–´ì¤€ë‹¤.
+		// #item ì•„ì´í…œ ë¡œê·¸ëŠ” ë‚˜ì¤‘ì— ìˆ˜ì •í•˜ì.
 		std::vector< UPDATED_ITEM > vecInsertedItems;
 		bool bINSERT = InsertPileItem( pSALEITEM->sITEMCUSTOM, static_cast< WORD >( dwNum ), vecInsertedItems, true );
 		if ( false == bINSERT )
@@ -855,7 +888,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 		pSeller->SendMsgViewAround( &NetMsgBrd );
 	}
 
-	//	Note : ±¸ÀÔ, ÆÇ¸Å ¼º°ø FB.
+	//	Note : êµ¬ì…, íŒë§¤ ì„±ê³µ FB.
 	NetMsgFB.dwGaeaID = pNetMsg->dwGaeaID;
 	NetMsgFB.emFB = EMPMARKET_BUY_FB_OK;
 	NetMsgFB.sSALEPOS = pNetMsg->sSALEPOS;
@@ -863,8 +896,8 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 	SendToClient( &NetMsgFB );
 	pSeller->SendToClient( &NetMsgFB );
 
-	//	Note : µ· ÀÌÀü.
-	volatile LONGLONG lnPRICE = dwNum * pSALEITEM->llPRICE;
+	//	Note : ëˆ ì´ì „.
+	volatile LONGLONG lnPRICE = static_cast< LONGLONG >( dwNum ) * pSALEITEM->llPRICE;
 
 	CheckMoneyUpdate( GetInvenMoney(), lnPRICE, FALSE, "Buy From PC." );
 
@@ -883,16 +916,16 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 			GLGuidance* pGuid = pLand->m_pGuidance;
 			if ( pGuid && false == pGuid->m_bBattle )
 			{
-                //	Note : Å¬·´ÀÇ ¼öÀÍ ¹ß»ı.
+                //	Note : í´ëŸ½ì˜ ìˆ˜ìµ ë°œìƒ.
                 std::tr1::shared_ptr< GLClubField > pCLUB = GetClub( pLand->m_dwGuidClubID );
 				if ( pCLUB )
 				{
 					pCLUB->AddProfitMoeny( lnCommission );
 
-                    // Å¬·´ ¼öÀÔÀÌ 1¾ï ÀÌ»óÀÏ °æ¿ì ·Î±×¸¦ ³²±ä´Ù.
+                    // í´ëŸ½ ìˆ˜ì…ì´ 1ì–µ ì´ìƒì¼ ê²½ìš° ë¡œê·¸ë¥¼ ë‚¨ê¸´ë‹¤.
                     if ( lnCommission > EMCLUBINCOMEMONEY_LOG )
                     {
-                        // Åë°è ¹× ·Î±× ¼öÁ¤
+                        // í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
                         LogMoneyExchange(
                             gamelog::ID_CHAR,
                             pSeller->m_CharDbNum, 
@@ -908,7 +941,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 	}
 	else
 	{
-		// ¼ö¼ö·á°¡ ¾ø´Ù. Áï ·£µåÀÇ ¼ö¼ö·á°¡ ÀÖ´õ¶óµµ À§ÀÇ ¼³Á¤ÀÌ ¿ì¼±ÇÑ´Ù.
+		// ìˆ˜ìˆ˜ë£Œê°€ ì—†ë‹¤. ì¦‰ ëœë“œì˜ ìˆ˜ìˆ˜ë£Œê°€ ìˆë”ë¼ë„ ìœ„ì˜ ì„¤ì •ì´ ìš°ì„ í•œë‹¤.
 		lnGIVE = lnPRICE;
 	}
 
@@ -916,9 +949,9 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 
 	pSeller->AddInvenMoneyServer( lnGIVE, ADD_INVEN_MONEY_ITEM_SELL_TO_PRIVATE_MARKET_DIRECT );
 
-	// ¾ÆÀÌÅÛÀÇ ¼ÒÀ¯ ÀÌÀü °æ·Î ±â·Ï.
-	// ¿î¿µÆÀ¿¡¼­ »óÁ¡ ¾ÆÀÌÅÛ °Å·¡¿¡ ´ëÇÑ ¾ÆÀÌÅÛ Á¤º¸¿äÃ»À¸·Î ÀÎÇØ¼­ ¾ÆÀÌÅÛ °ãÄ§ »ó°ü¾øÀÌ ¹«Á¶°Ç ·Î±×¸¦ ³²±â°Ô ¼öÁ¤    
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	// ì•„ì´í…œì˜ ì†Œìœ  ì´ì „ ê²½ë¡œ ê¸°ë¡.
+	// ìš´ì˜íŒ€ì—ì„œ ìƒì  ì•„ì´í…œ ê±°ë˜ì— ëŒ€í•œ ì•„ì´í…œ ì •ë³´ìš”ì²­ìœ¼ë¡œ ì¸í•´ì„œ ì•„ì´í…œ ê²¹ì¹¨ ìƒê´€ì—†ì´ ë¬´ì¡°ê±´ ë¡œê·¸ë¥¼ ë‚¨ê¸°ê²Œ ìˆ˜ì •    
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 	LogItemExchange(
         pSALEITEM->sITEMCUSTOM,
         gamelog::ID_CHAR, pSeller->m_CharDbNum,
@@ -927,12 +960,12 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 		( pTarChar == NULL ) ? MapID( SNATIVEID( false ),SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_ITEM_PRIVATE_MARKET_BUY_ITEM,
 		false );
 
-	//	Note : µ· ±â·Ï.
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	//	Note : ëˆ ê¸°ë¡.
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 	LogMoneyExchange( gamelog::ID_CHAR, m_CharDbNum, gamelog::ID_CHAR, pSeller->m_CharDbNum, lnGIVE, ITEM_ROUTE_CHAR, ( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_MONEY_PRIVATE_MARKET_BUY_ITEM );
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 	LogMoneyExchange( gamelog::ID_CHAR, m_CharDbNum, gamelog::ID_CHAR, 0, GetInvenMoney(), MONEY_ROUTE_CHAR_INVEN_TOTAL_MONEY, ( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_MONEY_CHAR_INVEN_CURRENT );
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 	LogMoneyExchange( gamelog::ID_CHAR, pSeller->m_CharDbNum, gamelog::ID_CHAR, 0, pSeller->GetInvenMoney(), MONEY_ROUTE_CHAR_INVEN_TOTAL_MONEY, ( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap() , LOG_MONEY_CHAR_INVEN_CURRENT );
 
 	/*if ( m_bTracingUser )
@@ -957,17 +990,17 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 		SendToAgent( &TracingMsg );
 	}*/
 
-	// ±¸ÀÔÀÚ ÀÎº¥ ±İ¾× º¯È­.
-	// ±İ¾× º¯È­ Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë·ÁÁÜ.
+	// êµ¬ì…ì ì¸ë²¤ ê¸ˆì•¡ ë³€í™”.
+	// ê¸ˆì•¡ ë³€í™” í´ë¼ì´ì–¸íŠ¸ì— ì•Œë ¤ì¤Œ.
 	SendInvenMoneyUpdate();
 
-	// ÆÇ¸ÅÀÚ ÀÎº¥ ±İ¾× º¯È­.
-	// ±İ¾× º¯È­ Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë·ÁÁÜ.	
+	// íŒë§¤ì ì¸ë²¤ ê¸ˆì•¡ ë³€í™”.
+	// ê¸ˆì•¡ ë³€í™” í´ë¼ì´ì–¸íŠ¸ì— ì•Œë ¤ì¤Œ.	
 	pSeller->SendInvenMoneyUpdate();
 
 	if ( true == GLUseFeatures::GetInstance().IsUsingPrivateMarketSearchBuy() )
 	{
-		// cache ¿¡ °³ÀÎ»óÁ¡ ÆÇ¸ÅµÈ ¾ÆÀÌÅÛ »óÅÂ Àü¼Û
+		// cache ì— ê°œì¸ìƒì  íŒë§¤ëœ ì•„ì´í…œ ìƒíƒœ ì „ì†¡
 		GLMSG::SNETPC_PMARKET_ITEM_BUY_RESULT_FH NetMsgFH;
 		NetMsgFH.dwItemTurnNum = pSALEITEM->dwNUMBER;
 		NetMsgFH.sItemGUID = pSALEITEM->sGUID;
@@ -979,7 +1012,7 @@ HRESULT GLChar::MsgPMarketBuy( NET_MSG_GENERIC* nmg )
 
 int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 {
-	// ¿©±â´Â this °¡ ÆÇ¸ÅÀÚÀÌ´Ù. ÁÖÀÇ(°³ÀÎ»óÁ¡ °Ë»ö½Ã½ºÅÛÀ¸·Î ±¸¸ÅÇÏ´Â °æ¿ì ¿©±â·Î ¿Â´Ù.)
+	// ì—¬ê¸°ëŠ” this ê°€ íŒë§¤ìì´ë‹¤. ì£¼ì˜(ê°œì¸ìƒì  ê²€ìƒ‰ì‹œìŠ¤í…œìœ¼ë¡œ êµ¬ë§¤í•˜ëŠ” ê²½ìš° ì—¬ê¸°ë¡œ ì˜¨ë‹¤.)
 	GLMSG::SNETPC_PMARKET_ITEM_BUY_HF* pPacket = ( GLMSG::SNETPC_PMARKET_ITEM_BUY_HF* )nmg;
 	GLMSG::SNETPC_PMARKET_BUY_FB NetMsgFB;
 	EMPMARKET_BUY_FB emFB = EMPMARKET_BUY_FB_FAIL;
@@ -987,8 +1020,8 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 	GLChar* pTarChar = GetCharByDbNum( m_CharDbNum );
 	if ( !pTarChar ) 
 	{
-		// Åë°è ¹× ·Î±× ¼öÁ¤
-		// Ä³¸¯ÅÍ°¡ Á¸ÀçÇÏÁö ¾ÊÀ½. ¿ø·¡´Â return ÇØ¾ßÇÏÁö¸¸ ·Î±×¸¦ À§ÇØ¼­ Ãß°¡ÇÑ °ÍÀÌ¹Ç·Î ÀÏ´Ü ·Î±×¸¸ ³²±â°í Â÷ÈÄ ¹ß°ß½Ã Ã³¸®
+		// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
+		// ìºë¦­í„°ê°€ ì¡´ì¬í•˜ì§€ ì•ŠìŒ. ì›ë˜ëŠ” return í•´ì•¼í•˜ì§€ë§Œ ë¡œê·¸ë¥¼ ìœ„í•´ì„œ ì¶”ê°€í•œ ê²ƒì´ë¯€ë¡œ ì¼ë‹¨ ë¡œê·¸ë§Œ ë‚¨ê¸°ê³  ì°¨í›„ ë°œê²¬ì‹œ ì²˜ë¦¬
 		sc::writeLogError( sc::string::format( "Can not find GetCharByDbNum : %1% on MsgPrivateMarketItemBuyHF", m_CharDbNum ) );
 	}
 
@@ -996,20 +1029,20 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 	if ( pLand == NULL )
 		return emFB;
 
-	//	Note : °³ÀÎ»óÁ¡ÀÌ ¿ÀÇÂ»óÅÂÀÎÁö °Ë»ç.
+	//	Note : ê°œì¸ìƒì ì´ ì˜¤í”ˆìƒíƒœì¸ì§€ ê²€ì‚¬.
 	if ( false == m_pPrivateMarket->IsOpen() )
 	{
 		return emFB;
 	}
 
-	//	Note : ÆÇ¸ÅÁßÀÎ ¹°Ç° Á¤º¸.
+	//	Note : íŒë§¤ì¤‘ì¸ ë¬¼í’ˆ ì •ë³´.
 	SSALEITEM *pSALEITEM = m_pPrivateMarket->GetItem( pPacket->sItemGUID );
 	if ( NULL == pSALEITEM )
 	{
 		return emFB;
 	}
 
-	//	Note : ÆÇ¸ÅÁßÀÎ ¹°Ç°ÀÌ ÀÌ¹Ì ÆÇ¸Å¿Ï·á‰ç´ÂÁö °Ë»ç.
+	//	Note : íŒë§¤ì¤‘ì¸ ë¬¼í’ˆì´ ì´ë¯¸ íŒë§¤ì™„ë£Œë¬ëŠ”ì§€ ê²€ì‚¬.
 	if ( pSALEITEM->bSOLD )
 	{
 		emFB = EMPMARKET_BUY_FB_SOLD;
@@ -1022,7 +1055,7 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 		return emFB;
 	}
 
-	// ½ÃÇÑºÎ ¾ÆÀÌÅÛ
+	// ì‹œí•œë¶€ ì•„ì´í…œ
 	if ( pSALEITEM->sITEMCUSTOM.IsTimeLimit( SITEMCUSTOM::CHECKFLAGOP_NORMAL ) )
 	{
 		CTimeSpan cSPAN( pITEM->sDrugOp.tTIME_LMT );
@@ -1038,7 +1071,7 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 		}
 	}
 
-	// ÄÚ½ºÆ¬
+	// ì½”ìŠ¤íŠ¬
 	if ( SNATIVEID( false ) != pSALEITEM->sITEMCUSTOM.nidDISGUISE )
 	{
 		if ( 0 != pSALEITEM->sITEMCUSTOM.tDISGUISE )
@@ -1063,14 +1096,30 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 		dwNum = 1;
 	}
 
-	//	Note : ±¸ÀÔÇÒ ¼ö·® ¸¹Å­ ³²¾Æ ÀÖ´ÂÁö °Ë»ç.
+	if ( dwNum == 0 || dwNum > USHRT_MAX || pSALEITEM->llPRICE <= 0 ||
+		pPacket->dwItemTurnNum == 0 || pPacket->dwItemTurnNum > USHRT_MAX || pPacket->llItemPrice <= 0 )
+	{
+		emFB = EMPMARKET_BUY_FB_NUM;
+		return emFB;
+	}
+
+	if ( static_cast< LONGLONG >( dwNum ) > ( _I64_MAX / pSALEITEM->llPRICE ) ||
+		static_cast< LONGLONG >( pPacket->dwItemTurnNum ) > ( _I64_MAX / pPacket->llItemPrice ) )
+	{
+		sc::writeLogError( sc::string::format(
+			"MsgPrivateMarketItemBuyHF overflow buyer:%1% packetPrice:%2% packetTurn:%3% sellerPrice:%4% dwNum:%5%",
+			pPacket->dwBuyerChaDbNum, pPacket->llItemPrice, pPacket->dwItemTurnNum, pSALEITEM->llPRICE, dwNum ) );
+		return emFB;
+	}
+
+	//	Note : êµ¬ì…í•  ìˆ˜ëŸ‰ ë§í¼ ë‚¨ì•„ ìˆëŠ”ì§€ ê²€ì‚¬.
 	if ( pSALEITEM->dwNUMBER < dwNum )
 	{
 		emFB = EMPMARKET_BUY_FB_NUM;
 		return emFB;
 	}
 
-	//	Note : °³ÀÎ»óÁ¡¿¡ µî·ÏµÈ ¾ÆÀÌÅÛÀÌ¶û ½ÇÁ¦·Î ÀÎº¥Åä¸®¿¡ ÀÖ´Â ¾ÆÀÌÅÛÀÌ ÀÏÄ¡ÇÏ´ÂÁö °Ë»ç.
+	//	Note : ê°œì¸ìƒì ì— ë“±ë¡ëœ ì•„ì´í…œì´ë‘ ì‹¤ì œë¡œ ì¸ë²¤í† ë¦¬ì— ìˆëŠ” ì•„ì´í…œì´ ì¼ì¹˜í•˜ëŠ”ì§€ ê²€ì‚¬.
 	//
 	BOOL bVALID_ITEM( FALSE );
 	if ( pITEM->ISPILE() )
@@ -1096,7 +1145,7 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 		return emFB;
 	}
 
-	if ( LONGLONG( pPacket->llItemPrice * pPacket->dwItemTurnNum ) != LONGLONG( pSALEITEM->llPRICE * dwNum ) )
+	if ( ( static_cast< LONGLONG >( pPacket->llItemPrice ) * static_cast< LONGLONG >( pPacket->dwItemTurnNum ) ) != ( pSALEITEM->llPRICE * static_cast< LONGLONG >( dwNum ) ) )
 	{
 		sc::writeLogError( sc::string::format( 
 			"MsgPrivateMarketItemBuyHF money error buyer chanum/price/turn %1%/%2%/%3% seller chanum/price/turn %4%/%5%/%6%", 
@@ -1105,14 +1154,14 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 	}
 
 	// Add Search Item Data
-	//	Note : °³ÀÎ »óÁ¡ÀÇ Á¤º¸ °»½Å.
+	//	Note : ê°œì¸ ìƒì ì˜ ì •ë³´ ê°±ì‹ .
 	bool bSALE = m_pPrivateMarket->DoSale( pSALEITEM->sSALEPOS, static_cast< WORD >( dwNum ), TRUE );
     if ( false == bSALE )
 	{
 		return emFB;
 	}
 
-	//	Note : °Å·¡ ¼öÇà.
+	//	Note : ê±°ë˜ ìˆ˜í–‰.
 	if ( false == pITEM->ISPILE() )
 	{
 		/*if ( false == InvenDeleteItem( pSALEITEM->sINVENPOS.wMainID, pSALEITEM->sINVENPOS.wSubID, true, FALSE, 79, true ) )*/
@@ -1132,10 +1181,10 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 		}
 	}
 
-	// ¿ìÆíÀ¸·Î º¸³¾ ¾ÆÀÌÅÛ °³¼ö ¼³Á¤
+	// ìš°í¸ìœ¼ë¡œ ë³´ë‚¼ ì•„ì´í…œ ê°œìˆ˜ ì„¤ì •
 	pSALEITEM->sITEMCUSTOM.wTurnNum = static_cast< WORD >( dwNum );
 
-	// ¿ìÆíÀ¸·Î ¾ÆÀÌÅÛ³Ö¾îÁØ´Ù.
+	// ìš°í¸ìœ¼ë¡œ ì•„ì´í…œë„£ì–´ì¤€ë‹¤.
 	std::string strRecverName(pPacket->szBuyerName);
 	std::string strSellerName;
 	strSellerName = sc::string::format( "[PM]%s", GetName());
@@ -1143,14 +1192,14 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 
 	if ( pITEM->ISPILE() )
 	{
-		// °ãÄ§ °¡´ÉÇÑ ¾ÆÀÌÅÛÀÇ °æ¿ì guid ¸¦ ½Å±Ô »ı¼ºÇØÁØ´Ù. ¾Æ´Ï¸é °°Àº guid °ªÀÌ °è¼Ó ¿ìÆíÀ¸·Î °¡°Ô µÈ´Ù.
+		// ê²¹ì¹¨ ê°€ëŠ¥í•œ ì•„ì´í…œì˜ ê²½ìš° guid ë¥¼ ì‹ ê·œ ìƒì„±í•´ì¤€ë‹¤. ì•„ë‹ˆë©´ ê°™ì€ guid ê°’ì´ ê³„ì† ìš°í¸ìœ¼ë¡œ ê°€ê²Œ ëœë‹¤.
 		sc::SeqUniqueGUID::Instance()->getGUID( AttachItem.guid );
 		AttachItem.GenerateBasicStat( false );
 		AttachItem.GenerateLinkSkill();
 		AttachItem.GenerateAddOption();
 	}
 
-	// ¼­¹ö°¡ ´Ş¶óµµ ¾ÆÀÌÅÛ ±¸¸Å°¡ °¡´ÉÇØÁö¸é¼­ ¿©±â¿¡¼­ ¿ìÆí º¸³»Áö ¾Ê´Â´Ù.
+	// ì„œë²„ê°€ ë‹¬ë¼ë„ ì•„ì´í…œ êµ¬ë§¤ê°€ ê°€ëŠ¥í•´ì§€ë©´ì„œ ì—¬ê¸°ì—ì„œ ìš°í¸ ë³´ë‚´ì§€ ì•ŠëŠ”ë‹¤.
 	/*
 	BOOL bResult = m_pGaeaServer->PostSendSystemMail(
 		pPacket->dwBuyerChaDbNum, 
@@ -1186,15 +1235,15 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 		SendMsgViewAround( &NetMsgBrd );
 	}
 
-	//	Note : ±¸ÀÔ, ÆÇ¸Å ¼º°ø FB.
+	//	Note : êµ¬ì…, íŒë§¤ ì„±ê³µ FB.
 	NetMsgFB.dwGaeaID = m_dwGaeaID;
 	NetMsgFB.emFB = EMPMARKET_BUY_FB_OK;
 	NetMsgFB.sSALEPOS = pSALEITEM->sSALEPOS;
 	NetMsgFB.dwNum = dwNum;
 	SendToClient( &NetMsgFB );
 
-	//	Note : µ· ÀÌÀü.
-	volatile LONGLONG lnPRICE = dwNum * pSALEITEM->llPRICE;
+	//	Note : ëˆ ì´ì „.
+	volatile LONGLONG lnPRICE = static_cast< LONGLONG >( dwNum ) * pSALEITEM->llPRICE;
 
 	volatile float fCommissionRate = pLand->GetCommissionRate();
 	volatile float fCommissionRate_C = ( 100.0f - fCommissionRate ) * 0.01f;
@@ -1208,16 +1257,16 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 			GLGuidance* pGuid = pLand->m_pGuidance;
 			if ( pGuid && false == pGuid->m_bBattle )
 			{
-				//	Note : Å¬·´ÀÇ ¼öÀÍ ¹ß»ı.
+				//	Note : í´ëŸ½ì˜ ìˆ˜ìµ ë°œìƒ.
 				std::tr1::shared_ptr< GLClubField > pCLUB = GetClub( pLand->m_dwGuidClubID );
 				if ( pCLUB )
 				{
 					pCLUB->AddProfitMoeny( lnCommission );
 
-					// Å¬·´ ¼öÀÔÀÌ 1¾ï ÀÌ»óÀÏ °æ¿ì ·Î±×¸¦ ³²±ä´Ù.
+					// í´ëŸ½ ìˆ˜ì…ì´ 1ì–µ ì´ìƒì¼ ê²½ìš° ë¡œê·¸ë¥¼ ë‚¨ê¸´ë‹¤.
 					if ( lnCommission > EMCLUBINCOMEMONEY_LOG )
 					{
-						// Åë°è ¹× ·Î±× ¼öÁ¤
+						// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 						LogMoneyExchange(
 							gamelog::ID_CHAR,
 							m_CharDbNum, 
@@ -1234,26 +1283,27 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 	}
 	else
 	{
-		// ¼ö¼ö·á°¡ ¾ø´Ù. Áï ·£µåÀÇ ¼ö¼ö·á°¡ ÀÖ´õ¶óµµ À§ÀÇ ¼³Á¤ÀÌ ¿ì¼±ÇÑ´Ù.
+		// ìˆ˜ìˆ˜ë£Œê°€ ì—†ë‹¤. ì¦‰ ëœë“œì˜ ìˆ˜ìˆ˜ë£Œê°€ ìˆë”ë¼ë„ ìœ„ì˜ ì„¤ì •ì´ ìš°ì„ í•œë‹¤.
 		lnGIVE = lnPRICE;
 	}
 
-	if ( lnGIVE > LONGLONG( pPacket->llItemPrice * pPacket->dwItemTurnNum ) )
+	const LONGLONG llPacketTotal = static_cast< LONGLONG >( pPacket->llItemPrice ) * static_cast< LONGLONG >( pPacket->dwItemTurnNum );
+	if ( lnGIVE > llPacketTotal )
 	{
 		sc::writeLogError( sc::string::format( 
 			"MsgPrivateMarketItemBuyHF money error buyer chanum/price/turn %1%/%2%/%3% seller chanum/price/turn %4%/%5%/%6% lnGIVE %7%", 
 			pPacket->dwBuyerChaDbNum, pPacket->llItemPrice, pPacket->dwItemTurnNum, m_CharDbNum, pSALEITEM->llPRICE, dwNum, lnGIVE ) );
 
-		lnGIVE = LONGLONG( pPacket->llItemPrice * pPacket->dwItemTurnNum );
+		lnGIVE = llPacketTotal;
 	}
 
 	CheckMoneyUpdate( GetInvenMoney(), lnGIVE, TRUE, "Private market sell item." );
 
 	AddInvenMoneyServer( lnGIVE, ADD_INVEN_MONEY_ITEM_SELL_TO_PRIVATE_MARKET_SEARCH );
 
-	// ¾ÆÀÌÅÛÀÇ ¼ÒÀ¯ ÀÌÀü °æ·Î ±â·Ï.
-	// ¿î¿µÆÀ¿¡¼­ »óÁ¡ ¾ÆÀÌÅÛ °Å·¡¿¡ ´ëÇÑ ¾ÆÀÌÅÛ Á¤º¸¿äÃ»À¸·Î ÀÎÇØ¼­ ¾ÆÀÌÅÛ °ãÄ§ »ó°ü¾øÀÌ ¹«Á¶°Ç ·Î±×¸¦ ³²±â°Ô ¼öÁ¤    
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	// ì•„ì´í…œì˜ ì†Œìœ  ì´ì „ ê²½ë¡œ ê¸°ë¡.
+	// ìš´ì˜íŒ€ì—ì„œ ìƒì  ì•„ì´í…œ ê±°ë˜ì— ëŒ€í•œ ì•„ì´í…œ ì •ë³´ìš”ì²­ìœ¼ë¡œ ì¸í•´ì„œ ì•„ì´í…œ ê²¹ì¹¨ ìƒê´€ì—†ì´ ë¬´ì¡°ê±´ ë¡œê·¸ë¥¼ ë‚¨ê¸°ê²Œ ìˆ˜ì •    
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 	LogItemExchange(
         AttachItem, 
         gamelog::ID_CHAR, m_CharDbNum, 
@@ -1262,23 +1312,23 @@ int GLChar::MsgPrivateMarketItemBuyHF( NET_MSG_GENERIC* nmg )
 		( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_ITEM_PRIVATE_MARKET_BUY_ITEM,
 		false );
 
-	//	Note : µ· ±â·Ï.
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	//	Note : ëˆ ê¸°ë¡.
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 	LogMoneyExchange( gamelog::ID_CHAR, pPacket->dwBuyerChaDbNum, gamelog::ID_CHAR, m_CharDbNum, lnGIVE, ITEM_ROUTE_CHAR, ( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_MONEY_PRIVATE_MARKET_BUY_ITEM );
 	
-	// ±¸¸ÅÀÚÀÇ ÇöÀç ¸Ó´Ï´Â ¾Ë ¼ö ¾ø´Ù. - °³ÀÎ»óÁ¡ °Ë»ö ½Ã½ºÅÛÀ¸·Î ±¸¸ÅÇÑ °æ¿ì
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	// êµ¬ë§¤ìì˜ í˜„ì¬ ë¨¸ë‹ˆëŠ” ì•Œ ìˆ˜ ì—†ë‹¤. - ê°œì¸ìƒì  ê²€ìƒ‰ ì‹œìŠ¤í…œìœ¼ë¡œ êµ¬ë§¤í•œ ê²½ìš°
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 	LogMoneyExchange( gamelog::ID_CHAR, m_CharDbNum, gamelog::ID_CHAR, 0, GetInvenMoney(), MONEY_ROUTE_CHAR_INVEN_TOTAL_MONEY, ( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_MONEY_CHAR_INVEN_CURRENT );
 
-	// NET_LOG_UPDATE_TRACINGCHAR TracingMsg ÇÒ ¼ö ¾ø´Ù. - °³ÀÎ»óÁ¡ °Ë»ö ½Ã½ºÅÛÀ¸·Î ±¸¸ÅÇÑ °æ¿ì ÃßÈÄ¿¡ Ãß°¡
+	// NET_LOG_UPDATE_TRACINGCHAR TracingMsg í•  ìˆ˜ ì—†ë‹¤. - ê°œì¸ìƒì  ê²€ìƒ‰ ì‹œìŠ¤í…œìœ¼ë¡œ êµ¬ë§¤í•œ ê²½ìš° ì¶”í›„ì— ì¶”ê°€
 
-	// ÆÇ¸ÅÀÚ ÀÎº¥ ±İ¾× º¯È­.
-	// ±İ¾× º¯È­ Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë·ÁÁÜ.
+	// íŒë§¤ì ì¸ë²¤ ê¸ˆì•¡ ë³€í™”.
+	// ê¸ˆì•¡ ë³€í™” í´ë¼ì´ì–¸íŠ¸ì— ì•Œë ¤ì¤Œ.
 	SendInvenMoneyUpdate();
 	
 	emFB = EMPMARKET_BUY_FB_OK;
 
-	// cache ¿¡ °³ÀÎ»óÁ¡ ÆÇ¸ÅµÈ ¾ÆÀÌÅÛ »óÅÂ Àü¼Û
+	// cache ì— ê°œì¸ìƒì  íŒë§¤ëœ ì•„ì´í…œ ìƒíƒœ ì „ì†¡
 	GLMSG::SNETPC_PMARKET_ITEM_BUY_RESULT_FH NetMsgFH;
 	NetMsgFH.dwItemTurnNum = pSALEITEM->dwNUMBER;
 	NetMsgFH.sItemGUID = pSALEITEM->sGUID;

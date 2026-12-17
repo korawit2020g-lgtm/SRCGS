@@ -3,6 +3,8 @@
 #include "../../RanLogic/s_NetGlobal.h"
 #include "../../RanLogic/Msg/JsonMsgDefine.h"
 #include "./CacheServer.h"
+#include "./NetCacheClientMan.h"
+#include "../Util/SecurityAuditLog.h"
 
 // ----------------------------------------------------------------------------
 #include "../../SigmaCore/DebugInclude.h"
@@ -77,9 +79,29 @@ void CacheServer::MessageProcess(MSG_LIST* pMsg)
 
 void CacheServer::MsgJson(DWORD dwClient, NET_MSG_GENERIC* pMsg)
 {
+    if (!pMsg || pMsg->Size() < sizeof(NET_MSG_GENERIC) || pMsg->Size() > sizeof(NET_JSON))
+    {
+        const TCHAR* szUserId = (m_pClientManager && dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetUserID(dwClient) : NULL;
+        SecurityAudit::LogNetworkSecurity(sc::string::format(
+            "event=JSON_INVALID_SIZE server=Cache slot=%1% ip=%2% user=%3% userDbNum=%4% chaDbNum=%5% msgType=%6% size=%7% action=disconnect",
+            dwClient,
+            (m_pClientManager && dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetClientIP(dwClient) : "",
+            szUserId ? szUserId : "",
+            (m_pClientManager && dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->UserDbNum(dwClient) : -1,
+            (m_pClientManager && dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->ChaDbNum(dwClient) : -1,
+            pMsg ? pMsg->nType : 0,
+            pMsg ? pMsg->Size() : 0));
+        CloseClient(dwClient);
+        return;
+    }
     NET_JSON* pPacket = (NET_JSON*) pMsg;
     char JsonStr[NET_JSON::BUF_SIZE] = {0};
-    StringCchCopy(JsonStr, NET_JSON::BUF_SIZE, pPacket->Buffer);
+    const size_t payloadBytes = pMsg->Size() - sizeof(NET_MSG_GENERIC);
+    const size_t copyLen = (payloadBytes < NET_JSON::BUF_SIZE) ? payloadBytes : (NET_JSON::BUF_SIZE - 1);
+    if (copyLen > 0)
+        memcpy(JsonStr, pPacket->Buffer, copyLen);
+    JsonStr[copyLen] = '\0';
+    JsonStr[NET_JSON::BUF_SIZE - 1] = '\0';
     MsgJsonParser(dwClient, std::string(JsonStr));
 }
 

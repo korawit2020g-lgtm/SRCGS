@@ -20,7 +20,7 @@
 #include "../../EngineLib/DxTools/DxPostProcess.h"
 #include "../../EngineLib/DxTools/DxCubeMap.h"
 #include "../../EngineLib/DxTools/DxSkyMan.h"
-#include "../../EngineLib/DxTools/DxDynamicVB.h"	// »èÁ¦ ÇØ¾ßÇÑ´Ù.
+#include "../../EngineLib/DxTools/DxDynamicVB.h"	// ì‚­ì œ í•´ì•¼í•œë‹¤.
 #include "../../EngineLib/DxTools/DxSurfaceTex.h"
 #include "../../EngineLib/DxTools/DxBackUpRendTarget.h"
 #include "../../EngineLib/DxTools/DebugSet.h"
@@ -58,6 +58,7 @@
 #include "../WishList/WishList.h"
 //#include "../LobyCharacter/GLLobyCharClient.h"
 #include "../RanParamClient.h"
+#include "../ClientGuard/GLClientGuard.h"
 #include "./DxGameStage.h"
 #include "./DxGlobalStage.h"
 
@@ -252,7 +253,7 @@ DxGameStage::~DxGameStage(void)
 
 HRESULT DxGameStage::ReSizeWindow ( WORD wWidth, WORD wHeight )
 {
-	// ÀÎÅÍÆäÀÌ½º ÃÊ±âÈ­.    
+	// ì¸í„°í˜ì´ìŠ¤ ì´ˆê¸°í™”.    
     CUIMan::SetResolution(MAKELONG(wHeight,wWidth));
 	//GfxInterfaceBase::GetInstance()->SetResolution(MAKELONG(wHeight,wWidth));
 	m_pGaeaClient->GetInterface()->UiSetResolution(MAKELONG(wHeight,wWidth));
@@ -269,6 +270,7 @@ HRESULT DxGameStage::ReSizeWindow ( WORD wWidth, WORD wHeight )
 void DxGameStage::OnInitLogin()
 {
 	m_pCharJoin->ResetData();
+	GLClientGuard::GetInstance().Reset();
 }
 
 void DxGameStage::SetSelectChar ( SCHARINFO_LOBBY *pCharInfo )
@@ -278,8 +280,8 @@ void DxGameStage::SetSelectChar ( SCHARINFO_LOBBY *pCharInfo )
 
 void DxGameStage::ResetCharJoinData ()
 {
-	// [shhan][2015.01.16] ÇöÀç´Â GameToLobbyStage ¿¡¼­ È£ÃâÇÑ´Ù.
-	//						m_pCharJoin ÀÌ Á¤º¸¸¦ Áö¿ì±â Àü¿¡ WishList ¸¦ ÀúÀåÇÑ´Ù.
+	// [shhan][2015.01.16] í˜„ì¬ëŠ” GameToLobbyStage ì—ì„œ í˜¸ì¶œí•œë‹¤.
+	//						m_pCharJoin ì´ ì •ë³´ë¥¼ ì§€ìš°ê¸° ì „ì— WishList ë¥¼ ì €ì¥í•œë‹¤.
 	if( GLUseFeatures::GetInstance().IsUsingRenewInvenWindow() && m_pGaeaClient )
 	{
 		WishList::CClient* pWishList = m_pGaeaClient->GetWishList();
@@ -292,6 +294,7 @@ void DxGameStage::ResetCharJoinData ()
 	}
 
 	m_pCharJoin->ResetData();
+	GLClientGuard::GetInstance().Reset();
 }
 
 HRESULT DxGameStage::OneTimeSceneInit ( HWND hWnd, WORD wWidth, WORD wHeight, const char* szAppPath )
@@ -321,7 +324,7 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
 	WORD wWidth = 800;
 	WORD wHeight = 600;
 
-	//	Note : ÇöÀçÇØ»óµµ ¹Ş¾Æ¿À±â.
+	//	Note : í˜„ì¬í•´ìƒë„ ë°›ì•„ì˜¤ê¸°.
 	//
 	LPDIRECT3DSURFACEQ pBackBuffer=NULL;
 	m_pd3dDevice->GetBackBuffer ( 0, 0, D3DBACKBUFFER_TYPE_MONO, &pBackBuffer );
@@ -347,7 +350,7 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
     NSLoadingDirect::FrameMoveRender( FALSE );
     //---------------------------------------------------//
 
-	// ³ë¸»¸Ê »ç¿ë °¡´ÉÇÑÁö ¿©ºÎ Ã¼Å© // PS.2.0 ÇÏµå¿ş¾î °¡¼ÓÀÌ °¡´É ÇÑÁö Ã¼Å©
+	// ë…¸ë§ë§µ ì‚¬ìš© ê°€ëŠ¥í•œì§€ ì—¬ë¶€ ì²´í¬ // PS.2.0 í•˜ë“œì›¨ì–´ ê°€ì†ì´ ê°€ëŠ¥ í•œì§€ ì²´í¬
 	if (!DxEffectMan::GetInstance().IsEnableCharPixelShader() || DxEffectMan::GetInstance().GetUseSwShader())
 	{
 		RANPARAM::bPossibleNormalMap = FALSE;
@@ -361,8 +364,8 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
 
 	DXPARAMSET::LOADDATA();	
 
-	//  Note : GameHelp ÀÌÆåÆ® Ç¥½Ã
-	//bjju.temp ÀÌ¸§À» ÆÄÀÏ·Î »©ÀÚ
+	//  Note : GameHelp ì´í™íŠ¸ í‘œì‹œ
+	//bjju.temp ì´ë¦„ì„ íŒŒì¼ë¡œ ë¹¼ì
 
 	DxEffGameHelp::EFFECTFILENAMECAPS  sEffectFilenameCaps;
 	DxEffGameHelp::TEXTUREFILENAMECAPS sTextureFilenameCaps;
@@ -383,14 +386,14 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
 
 	DxEffGameHelp::GetInstance().SetEffectFileName( sEffectFilenameCaps, sTextureFilenameCaps );
 	
-	//  Note : ºôº¸µå ÅØ½ºÃÄ¸¦ ·ÎµåÇÑ´Ù.
+	//  Note : ë¹Œë³´ë“œ í…ìŠ¤ì³ë¥¼ ë¡œë“œí•œë‹¤.
 	DxEffBillboardChar::GetInstance().LoadBillboardTex( GLCONST_CHAR::strCharBoard );
 
     //---------------------------------------------------//
     NSLoadingDirect::FrameMoveRender( FALSE );
     //---------------------------------------------------//
 
-	// ÀÎÅÍÆäÀÌ½º ÃÊ±âÈ­.
+	// ì¸í„°í˜ì´ìŠ¤ ì´ˆê¸°í™”.
     CUIMan::SetResolution(MAKELONG(wHeight,wWidth));	
 	//GfxInterfaceBase::GetInstance()->SetResolution(MAKELONG(wHeight,wWidth));
 	m_pGaeaClient->GetInterface()->UiSetResolution(MAKELONG(wHeight,wWidth));
@@ -399,7 +402,7 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
     NSLoadingDirect::FrameMoveRender( FALSE );
     //---------------------------------------------------//
 
-	//	Note : ºäÆ÷Æ®.
+	//	Note : ë·°í¬íŠ¸.
 	//
 	DxViewPort::GetInstance().SetGameCamera ();
 	D3DXVECTOR3 vFromPt		= D3DXVECTOR3( 0.0f, 70.0f, -70.0f );
@@ -415,8 +418,8 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
     //hr = pInterface->UiInitDeviceObjects( m_pd3dDevice );
 
 
-	// [shhan][2015.06.15] ¹°¸®Àû ¸Ş¸ğ¸®¸¦ Á¤¸®ÇÑ´Ù.
-	//						DxGlobalStage::ChangeStage ¿¡¼­ DxGlobalStage::DoInterimClean ÈÄ DxGlobalStage::NSLoadingDirect::Reset(); »çÀÌ±îÁö ¸Ş¸ğ¸®¸¦ ³Ê¹« ¸¹ÀÌ ·ÎµåÇØ¼­ ÇÑ¹ø °ÉÄ¡°Ô ÇÑ´Ù.
+	// [shhan][2015.06.15] ë¬¼ë¦¬ì  ë©”ëª¨ë¦¬ë¥¼ ì •ë¦¬í•œë‹¤.
+	//						DxGlobalStage::ChangeStage ì—ì„œ DxGlobalStage::DoInterimClean í›„ DxGlobalStage::NSLoadingDirect::Reset(); ì‚¬ì´ê¹Œì§€ ë©”ëª¨ë¦¬ë¥¼ ë„ˆë¬´ ë§ì´ ë¡œë“œí•´ì„œ í•œë²ˆ ê±¸ì¹˜ê²Œ í•œë‹¤.
 	//						Lobby -> Game
 	HANDLE hProcess	= GetCurrentProcess();
 	if (hProcess)
@@ -428,7 +431,7 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
     NSLoadingDirect::FrameMoveRender( FALSE );
     //---------------------------------------------------//
 
-	//	Note : °¡ÀÌ¾ÆÅ¬¶óÀÌ¾ğÆ® ÃÊ±âÈ­.
+	//	Note : ê°€ì´ì•„í´ë¼ì´ì–¸íŠ¸ ì´ˆê¸°í™”.
 	//
 	hr = m_pGaeaClient->InitDeviceObjects ( m_pd3dDevice );
 	GASSERT(!FAILED(hr)&&"m_pGaeaClient->InitDeviceObjects");
@@ -439,7 +442,7 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
     NSLoadingDirect::FrameMoveRender( FALSE );
     //---------------------------------------------------//
 
-	//	Note : Ä³¸¯ÅÍ°¡ »ı¼ºµÉ ¸Ê »ı¼º.
+	//	Note : ìºë¦­í„°ê°€ ìƒì„±ë  ë§µ ìƒì„±.
 	//
 	const MapID& sMapID(m_pCharJoin->m_sMapID);
 
@@ -452,7 +455,7 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
     NSLoadingDirect::FrameMoveRender( FALSE );
     //---------------------------------------------------//
 
-	//	Note : Ä³¸¯ÅÍ¸¦ ¸Ê»ó¿¡ À§Ä¡½ÃÅ´.
+	//	Note : ìºë¦­í„°ë¥¼ ë§µìƒì— ìœ„ì¹˜ì‹œí‚´.
 	//	
 	m_pGaeaClient->GetActiveMap()->SetCullByObjectMap(m_pCharJoin->m_bCullByObjectMap);
 	boost::shared_ptr<NavigationMesh> spNavi = m_pGaeaClient->GetActiveMap()->GetNaviMesh();
@@ -479,7 +482,7 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
 		m_pGaeaClient->GetInterface()->SetIPBonusClass( pCharacter->m_emIPBonus );
 	}	
 
-	//	Note : Ä³¸¯ÅÍ À§Ä¡·Î Ä«¸Ş¶ó º¸³¿.
+	//	Note : ìºë¦­í„° ìœ„ì¹˜ë¡œ ì¹´ë©”ë¼ ë³´ëƒ„.
 	D3DXVECTOR3 vCamera = m_pGaeaClient->GetCharacter()->GetPosition();
 	vCamera.y += 10.0f;
 	DxViewPort::GetInstance().CameraJump ( vCamera );
@@ -512,7 +515,7 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
     DXInputString* pInputString = pDevice->GetInputString();
 	pInputString->OffInput();
 
-    //! Ä³¸¯ÅÍ Á¢¼Ó½Ã Æ®¸®°Å
+    //! ìºë¦­í„° ì ‘ì†ì‹œ íŠ¸ë¦¬ê±°
     triggermanager::GLTriggerManagerClient::GetInstance().Get_Trigger_Connect_To_Field().Do( pCharacter );
 
 	if( GLUseFeatures::GetInstance().IsUsingRenewInvenWindow() )
@@ -532,22 +535,27 @@ HRESULT DxGameStage::InitDeviceObjects ( LPDIRECT3DDEVICEQ pd3dDevice )
 
 	//GLWidgetScript::GetInstance().ResetWidgetPosition();
 	//GLWidgetSaveProp::GetInstance().LoadXML(m_pCharJoin->m_CharData2.m_szName);
-	// UI¿¡ °ÔÀÓ È­¸é ÁøÀÔ ¾Ë¸®±â
+	// UIì— ê²Œì„ í™”ë©´ ì§„ì… ì•Œë¦¬ê¸°
 	//GLWidgetScript::GetInstance().LuaCallFunc< void >( NSWIDGET_SCRIPT::g_strFunc_EnterGameStage );
 
-	// UI ÇÁ¸®·Îµå
+	// UI í”„ë¦¬ë¡œë“œ
 	//GfxInterfaceBase::GetInstance()->InitGameStage();
 	//GfxInterfaceBase::GetInstance()->PreloadWidget();
 
 	//GfxInterfaceBase::GetInstance()->SetEdgeAAMode( RANPARAM::nUIAntiAliasing );
 
-	// [shhan][2015.06.15] ¹°¸®Àû ¸Ş¸ğ¸®¸¦ Á¤¸®ÇÑ´Ù.
-	//						DxGlobalStage::DoInterimClean ÈÄ DxGlobalStage::NSLoadingDirect::Reset(); »çÀÌ±îÁö ¸Ş¸ğ¸®¸¦ ³Ê¹« ¸¹ÀÌ ·ÎµåÇØ¼­ ÇÑ¹ø °ÉÄ¡°Ô ÇÑ´Ù.
+	// [shhan][2015.06.15] ë¬¼ë¦¬ì  ë©”ëª¨ë¦¬ë¥¼ ì •ë¦¬í•œë‹¤.
+	//						DxGlobalStage::DoInterimClean í›„ DxGlobalStage::NSLoadingDirect::Reset(); ì‚¬ì´ê¹Œì§€ ë©”ëª¨ë¦¬ë¥¼ ë„ˆë¬´ ë§ì´ ë¡œë“œí•´ì„œ í•œë²ˆ ê±¸ì¹˜ê²Œ í•œë‹¤.
 	//						Lobby -> Game
 	//HANDLE hProcess	= GetCurrentProcess();
 	if (hProcess)
 	{
 		EmptyWorkingSet( hProcess );
+	}
+
+	if ( m_pGlobalStage && !m_pGlobalStage->IsEmulator() && m_pCharJoin && m_pCharJoin->m_bCharJoin )
+	{
+		GLClientGuard::GetInstance().OnEnterGame( m_pGaeaClient );
 	}
 
 	return S_OK;
@@ -565,7 +573,7 @@ HRESULT DxGameStage::RestoreDeviceObjects ()
 	pBackBuffer->GetDesc( &m_d3dsdBackBuffer );
 	pBackBuffer->Release();
 
-	//	Note : ºäÆ÷Æ®
+	//	Note : ë·°í¬íŠ¸
 	//
 	DxViewPort::GetInstance().SetProjection ( D3DX_PI/4, (float)m_d3dsdBackBuffer.Width, 
 		(float)m_d3dsdBackBuffer.Height, 5.0f, 1100.0f );
@@ -603,8 +611,8 @@ HRESULT DxGameStage::DeleteDeviceObjects ()
 	{
 		WishList::CClient* pWishList = m_pGaeaClient->GetWishList();
 
-		// [shhan][2015.01.16] GameToLobbyStage ½Ã¿¡´Â m_pCharJoin->m_CharData2.CharDbNum() °ªÀÌ Á¤»óÀÌ ¾Æ´Ï´Ù.
-		//						m_pCharJoin ÀÇ À¯È¿¼º °Ë»ç°¡ ÇÊ¿äÇÏ´Ù.
+		// [shhan][2015.01.16] GameToLobbyStage ì‹œì—ëŠ” m_pCharJoin->m_CharData2.CharDbNum() ê°’ì´ ì •ìƒì´ ì•„ë‹ˆë‹¤.
+		//						m_pCharJoin ì˜ ìœ íš¨ì„± ê²€ì‚¬ê°€ í•„ìš”í•˜ë‹¤.
 		if( pWishList && m_pCharJoin->m_bCharJoin )
 		{
 			pWishList->SaveFile(
@@ -638,6 +646,7 @@ HRESULT DxGameStage::FinalCleanup ()
         return hr;
 
 	TriggerSystem::DestroyClientTriggerSystem();
+	GLClientGuard::GetInstance().Reset();
 	
 	return S_OK;
 }
@@ -691,17 +700,17 @@ HRESULT DxGameStage::FrameMove ( float m_fTime, float m_fElapsedTime, BOOL bNotR
 	//	}
 	//}
 
-	////	Note : ³¯¾¾ º¯È­ °­Á¦ Å×½ºÆ®.
+	////	Note : ë‚ ì”¨ ë³€í™” ê°•ì œ í…ŒìŠ¤íŠ¸.
 	////
 	//if ( DxInputDevice::GetInstance().GetKeyState(DIK_F6)&DXKEY_UP )
 	//	DxWeatherMan::GetInstance()->SetCheckAuto	( !DxWeatherMan::GetInstance()->GetCheckAuto() );
 
-	////	Note : ±×¸²ÀÚ º¯È­ °­Á¦ Å×½ºÆ®.
+	////	Note : ê·¸ë¦¼ì ë³€í™” ê°•ì œ í…ŒìŠ¤íŠ¸.
 	////
 	//if ( DxInputDevice::GetInstance().GetKeyState(DIK_F5)&DXKEY_UP )
 	//	DxShadowMap::GetInstance().SetShadowDetail	( (EMSHADOWDETAIL) ((DxShadowMap::GetInstance().GetShadowDetail()+1)%5) );
 
-	// float Á¤È®µµ Ã¼Å©
+	// float ì •í™•ë„ ì²´í¬
 	CheckControlfp();
 
 	if ( DxInputDevice::GetInstance().GetKeyState(DIK_F12)&DXKEY_DOWN )
@@ -719,11 +728,15 @@ HRESULT DxGameStage::FrameMove ( float m_fTime, float m_fElapsedTime, BOOL bNotR
 	{
 		if (!pGlobalStage->GetNetClient()->IsOnline())
 		{
-			// ·Î±×ÀÎ ÇÁ·Î¼¼½º È®ÀÎÀ» À§ÇÑ ·Î±×
+			// ë¡œê·¸ì¸ í”„ë¡œì„¸ìŠ¤ í™•ì¸ì„ ìœ„í•œ ë¡œê·¸
 			if( pGlobalStage->m_bLoginProcessLog) sc::writeLogError(std::string("LOGIN ERROR. Disconnected Drop Out "));
 
 			//std::string strMsg( CGameTextMan::GetInstance().GetGameInText("PLAYINTERFACE_5") );
 			//GLWidgetScript::GetInstance().LuaCallFunc< void >( NSWIDGET_SCRIPT::g_strFunc_CloseConnection, "-n", EMDROPOUT_DISCONNECTED);
+		}
+		else if ( m_pCharJoin && m_pCharJoin->m_bCharJoin )
+		{
+			GLClientGuard::GetInstance().FrameMove( m_fElapsedTime, m_pGaeaClient );
 		}
 	}
 
@@ -735,7 +748,7 @@ HRESULT DxGameStage::FrameMove ( float m_fTime, float m_fElapsedTime, BOOL bNotR
 	if ( DxPostEffect::GetInstance().IsRadialBlurON() )
 		DxPostEffect::GetInstance().FrameMoveRadialBlur( m_fTime, m_fElapsedTime );
 
-	// Note : È­¸é È¿°ú
+	// Note : í™”ë©´ íš¨ê³¼
 	DxEffProjMan::GetInstance().FrameMove( m_fElapsedTime );
 
     //DXInputString* pInputString = DxResponseMan::GetInstance().GetInputString();
@@ -771,7 +784,7 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 {
 
 	//////////////////////////////////////////////////////////////////////////
-	//						Surface º¯È­ È®ÀÎ #1
+	//						Surface ë³€í™” í™•ì¸ #1
 	//////////////////////////////////////////////////////////////////////////
 	// HDR ON	- m_pColorSuf16F_HDR
 	// HDR OFF	- m_pColorBuffer
@@ -782,7 +795,7 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 
 	CLIPVOLUME &CV = DxViewPort::GetInstance().GetClipVolume ();
 
-	////	Note : ³¯¾¾ ¸Ş´ÏÁ®
+	////	Note : ë‚ ì”¨ ë©”ë‹ˆì ¸
 	////
 	//PROFILE_BEGIN2("Weather Render_Prev");
 	//DxWeatherMan::GetInstance()->Render_Prev ( m_pd3dDevice );
@@ -799,24 +812,24 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 		DxEnvironment::GetInstance().Render ( m_pd3dDevice, NULL, m_pGaeaClient->GetActiveMap()->GetLandMan() );
 		PROFILE_END2("Environment Render");
 
-		// Note : Post Efffect¸¦ À§ÇØ ·»´õ Å¸°ÙÀ» ¹Ù²Û´Ù.
+		// Note : Post Efffectë¥¼ ìœ„í•´ ë Œë” íƒ€ê²Ÿì„ ë°”ê¾¼ë‹¤.
 		//DxPostEffect::GetInstance().ChangeFinalTarget( m_pd3dDevice );
 	}
 
 
 
 
-	// ¼ÂÆÃµÇ¾îÁ® ÀÖ´Â °ªÀº DxSurfaceTex::GetInstance().m_pColorBuffer
-	// º¯°æµÇ¸é DxPostEffect ÂÊÀÇ Buffer ÀÌ´Ù.
+	// ì…‹íŒ…ë˜ì–´ì ¸ ìˆëŠ” ê°’ì€ DxSurfaceTex::GetInstance().m_pColorBuffer
+	// ë³€ê²½ë˜ë©´ DxPostEffect ìª½ì˜ Buffer ì´ë‹¤.
 	if ( !RENDERPARAM::g_bEnable_HDR )
 	{
-		// Note : Post Efffect¸¦ À§ÇØ ·»´õ Å¸°ÙÀ» ¹Ù²Û´Ù.
+		// Note : Post Efffectë¥¼ ìœ„í•´ ë Œë” íƒ€ê²Ÿì„ ë°”ê¾¼ë‹¤.
 		DxPostEffect::GetInstance().ChangeFinalTarget( m_pd3dDevice, TRUE );
 	}
 
 
 	//////////////////////////////////////////////////////////////////////////
-	//						Surface º¯È­ È®ÀÎ #2
+	//						Surface ë³€í™” í™•ì¸ #2
 	//////////////////////////////////////////////////////////////////////////
 	// HDR ON						- m_pColorSuf16F_HDR
 	// HDR OFF	- DxPostEffect ON	- DxPostEffect::GetInstance().m_pTexFinal
@@ -827,7 +840,7 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 	LPDIRECT3DSURFACEQ pSurfaceTarget(NULL);
 	hr = m_pd3dDevice->GetRenderTarget( 0, &pSurfaceTarget );
 	{
-		//	Note : ÁöÇü ·£´õ.
+		//	Note : ì§€í˜• ëœë”.
 		//
 		if ( m_d3dCaps.RasterCaps & D3DPRASTERCAPS_FOGVERTEX )
 			m_pd3dDevice->SetRenderState ( D3DRS_FOGENABLE, TRUE );
@@ -835,7 +848,7 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 		if ( g_bWIREFRAME_VIEW )	m_pd3dDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
 		else						m_pd3dDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_SOLID);
 
-		//	Note : ÁöÇü, Ä³¸¯ÅÍ, Ä³¸¯ÅÍ ±×¸²ÀÚ, Ä³¸¯ÅÍ ¹İ»ç.
+		//	Note : ì§€í˜•, ìºë¦­í„°, ìºë¦­í„° ê·¸ë¦¼ì, ìºë¦­í„° ë°˜ì‚¬.
 		PROFILE_BEGIN2("GLGaeaClient::Render");
 		hr = m_pGaeaClient->Render ( CV, pSurfaceTarget );
 		PROFILE_END2("GLGaeaClient::Render");
@@ -857,21 +870,21 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 
 
 
-	// ¼ÂÆÃµÇ¾îÁ® ÀÖ´Â °ªÀº DxSurfaceTex::GetInstance().m_pColorSuf16F_HDR
-	// º¯°æµÇ¸é DxPostEffect ÂÊÀÇ Buffer ÀÌ´Ù.
+	// ì…‹íŒ…ë˜ì–´ì ¸ ìˆëŠ” ê°’ì€ DxSurfaceTex::GetInstance().m_pColorSuf16F_HDR
+	// ë³€ê²½ë˜ë©´ DxPostEffect ìª½ì˜ Buffer ì´ë‹¤.
 	if ( RENDERPARAM::g_bEnable_HDR )
 	{
-		// ·Ñ¹é °ªÀ» DxSurfaceTex::GetInstance().m_pColorBuffer ·Î º¯°æÇÏ°Ô µÊ.
+		// ë¡¤ë°± ê°’ì„ DxSurfaceTex::GetInstance().m_pColorBuffer ë¡œ ë³€ê²½í•˜ê²Œ ë¨.
 		m_pd3dDevice->SetRenderTarget( 0, DxSurfaceTex::GetInstance().m_pColorBuffer );
 
-		// Note : Post Efffect¸¦ À§ÇØ ·»´õ Å¸°ÙÀ» ¹Ù²Û´Ù.
+		// Note : Post Efffectë¥¼ ìœ„í•´ ë Œë” íƒ€ê²Ÿì„ ë°”ê¾¼ë‹¤.
 		DxPostEffect::GetInstance().ChangeFinalTarget( m_pd3dDevice, FALSE );
 	}
 
 
 
 	//////////////////////////////////////////////////////////////////////////
-	//						Surface º¯È­ È®ÀÎ #3
+	//						Surface ë³€í™” í™•ì¸ #3
 	//////////////////////////////////////////////////////////////////////////
 	// HDR ON	- DxPostEffect ON	- DxPostEffect::GetInstance().m_pTexFinal
 	//			- DxPostEffect OFF	- m_pColorBuffer
@@ -882,14 +895,14 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 	// DxPostEffect ON	- DxPostEffect::GetInstance().m_pTexFinal
 	// DxPostEffect OFF	- m_pColorBuffer
 	//////////////////////////////////////////////////////////////////////////
-	// ¿©±â±îÁö ¿ÔÀ¸¸é Buffer ´Â DxSurfaceTex::GetInstance().m_pColorBuffer È¤Àº DxPostEffect ÂÊÀÇ Buffer ÀÌ´Ù.
-	// DxSurfaceTex::GetInstance().m_pColorBuffer »óÈ²Àº DxPostEffect °¡ Áö¿ø ºÒ°¡ÀÏ ¶§ÀÓ.
+	// ì—¬ê¸°ê¹Œì§€ ì™”ìœ¼ë©´ Buffer ëŠ” DxSurfaceTex::GetInstance().m_pColorBuffer í˜¹ì€ DxPostEffect ìª½ì˜ Buffer ì´ë‹¤.
+	// DxSurfaceTex::GetInstance().m_pColorBuffer ìƒí™©ì€ DxPostEffect ê°€ ì§€ì› ë¶ˆê°€ì¼ ë•Œì„.
 	//////////////////////////////////////////////////////////////////////////
 
 
 
 	//////////////////////////////////////////////////////////////////////////
-	//			HDR - Bloom Àû¿ë.
+	//			HDR - Bloom ì ìš©.
 	//m_pd3dDevice->StretchRect( DxSurfaceTex::GetInstance().m_pColorSuf16F_HDR, NULL, DxSurfaceTex::GetInstance().m_pColorBuffer, NULL, D3DTEXF_POINT );
 	NSBloomHDR::OnRender( m_pd3dDevice );
 	//m_pd3dDevice->SetRenderTarget( 0, DxSurfaceTex::GetInstance().m_pColorBuffer );
@@ -898,9 +911,9 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 
 
 	//////////////////////////////////////////////////////////////////////////
-	//						Surface º¯È­ È®ÀÎ #4
+	//						Surface ë³€í™” í™•ì¸ #4
 	//////////////////////////////////////////////////////////////////////////
-	// HDR ON	- DxPostEffect ON	- DxPostEffect::GetInstance().m_pTexFinal ¿¡ m_pColorTex16F_HDR Á¤º¸µéÀÌ µé¾î°¬´Ù.
+	// HDR ON	- DxPostEffect ON	- DxPostEffect::GetInstance().m_pTexFinal ì— m_pColorTex16F_HDR ì •ë³´ë“¤ì´ ë“¤ì–´ê°”ë‹¤.
 	//////////////////////////////////////////////////////////////////////////
 	// DxPostEffect ON	- DxPostEffect::GetInstance().m_pTexFinal
 	// DxPostEffect OFF	- m_pColorBuffer
@@ -913,7 +926,7 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 	m_pGaeaClient->RenderSingleEff( CV );
 	PROFILE_END2("GLGaeaClient::RenderSingleEff");
 
-	//	Note : È¿°ú
+	//	Note : íš¨ê³¼
 	PROFILE_BEGIN2("DxEffGroupPlayer::Render");
 	DxEffGroupPlayer::GetInstance().Render ( m_pd3dDevice );
 	PROFILE_END2("DxEffGroupPlayer::Render");
@@ -926,7 +939,7 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 	DxEffBillboardChar::GetInstance().Render ( );
 	PROFILE_END2("DxEffBillboardChar::Render");
 
-	// Note : ÃÖÀûÈ­ÇÑ Eff
+	// Note : ìµœì í™”í•œ Eff
 	OPTMManager::GetInstance().Render();
 
 	//PROFILE_BEGIN2("GLGaeaClient::RenderPickAlpha");
@@ -935,7 +948,7 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 
 
 
-	// LightShafts ÀÛ¾÷À» ÇÑ´Ù.
+	// LightShafts ì‘ì—…ì„ í•œë‹¤.
 	{
 		DxBackupTarget sBackupTarget;
 		sBackupTarget.Backup( m_pd3dDevice );
@@ -947,18 +960,18 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 	if ( m_d3dCaps.RasterCaps & D3DPRASTERCAPS_FOGVERTEX )
 		m_pd3dDevice->SetRenderState ( D3DRS_FOGENABLE, FALSE );
 
-	//	Note : ³¯¾¾ ¸Ş´ÏÁ®
+	//	Note : ë‚ ì”¨ ë©”ë‹ˆì ¸
 	//
 	PROFILE_BEGIN2("Weather Render");
 	DxWeatherMan::GetInstance()->Render ( m_pd3dDevice );
 	PROFILE_END2("Weather Render");
 
-	//	Note : Å¥ºê ÅØ½ºÃÄ ·»´õ¸µ..!!
+	//	Note : íë¸Œ í…ìŠ¤ì³ ë Œë”ë§..!!
 	//
 	//DxCubeMap::GetInstance().Render ( m_pd3dDevice );
 	NSCubeMapUtil::NSCubeMapBlend::OnRender( m_pd3dDevice, NSCubeMapCulling::GetCubeMapTexture( DxViewPort::GetInstance().GetLookatPt() ) );
 
-	//	Note : ±Û·Î¿ì Ã³¸®¸¦ ÇÏ±âÀ§ÇØ »ç¿ë ÇÑ´Ù.
+	//	Note : ê¸€ë¡œìš° ì²˜ë¦¬ë¥¼ í•˜ê¸°ìœ„í•´ ì‚¬ìš© í•œë‹¤.
 	//
 
 	//	Note : Glow 
@@ -968,7 +981,7 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 
 
 
-	// StarGlow ·»´õ¸µ
+	// StarGlow ë Œë”ë§
 	if ( DxSurfaceTex::GetInstance().m_pGlowSuf_SRC )
 	{
 		DxBackupTarget sBackupTarget;
@@ -977,16 +990,16 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 		m_pd3dDevice->SetRenderTarget ( 0, DxSurfaceTex::GetInstance().m_pGlowSuf_SRC );
 		m_pd3dDevice->Clear(0, NULL, D3DCLEAR_TARGET, D3DCOLOR_XRGB(0,0,0), 1.0f, 0L);
 
-		// StarGlow ·»´õ¸µ
+		// StarGlow ë Œë”ë§
 		m_pGaeaClient->RenderStarGlow();
 
-		// Note : Glow ÀÛ¾÷À» ÇÑ´Ù.
+		// Note : Glow ì‘ì—…ì„ í•œë‹¤.
 		NSGlow::OnRender( m_pd3dDevice, DxSurfaceTex::GetInstance().m_pColorBuffer );
 	}
 
 
 
-	// Áö±İ±îÁö ±×¸°°ÍÀ» ±¼ÀıÀ» À§ÇØ º¹»çÇØ³õ´Â´Ù.
+	// ì§€ê¸ˆê¹Œì§€ ê·¸ë¦°ê²ƒì„ êµ´ì ˆì„ ìœ„í•´ ë³µì‚¬í•´ë†“ëŠ”ë‹¤.
 	PROFILE_BEGIN2("DxEnvironment::UserToRefraction()");
 	DxEnvironment::GetInstance().UserToRefraction ( m_pd3dDevice );
 	PROFILE_END2("DxEnvironment::UserToRefraction()");
@@ -994,14 +1007,14 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 
 
 
-	// Note : Æ÷½ºÆ® ÀÌÆåÆ®.
-	//			ÀÛ¾÷µÇ¸é DxSurfaceTex::GetInstance().m_pColorBuffer °ªÀÌ µÊ.
+	// Note : í¬ìŠ¤íŠ¸ ì´í™íŠ¸.
+	//			ì‘ì—…ë˜ë©´ DxSurfaceTex::GetInstance().m_pColorBuffer ê°’ì´ ë¨.
 	DxPostEffect::GetInstance().RenderPostEffect( m_pd3dDevice ); // by luxes.
 
 
 
 	//////////////////////////////////////////////////////////////////////////
-	//						Surface º¯È­ È®ÀÎ #5
+	//						Surface ë³€í™” í™•ì¸ #5
 	//////////////////////////////////////////////////////////////////////////
 	// DxPostEffect ON	- m_pColorBuffer
 	// DxPostEffect OFF	- m_pColorBuffer
@@ -1013,7 +1026,7 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 
 
 
-	//	Note : Wave µÇ¾ß ÇÏ´Â°ÍÀ» ÀúÀåÈÄ ¸¶Áö¸·À¸·Î »Ñ¸°´Ù.
+	//	Note : Wave ë˜ì•¼ í•˜ëŠ”ê²ƒì„ ì €ì¥í›„ ë§ˆì§€ë§‰ìœ¼ë¡œ ë¿Œë¦°ë‹¤.
 	//
 	PROFILE_BEGIN2("DxEnvironment::RenderWave()");
 	DxEnvironment::GetInstance().RenderWave ( m_pd3dDevice, DxEffectMan::GetInstance().GetBumpTexture() );
@@ -1021,19 +1034,19 @@ HRESULT DxGameStage::RenderWorldCharEffect()
 
 	//if ( DxSurfaceTex::GetInstance().m_pColorSuf_1st && RENDERPARAM::g_emGroundQulity >= TnL_PS_3_0_DF && m_pGaeaClient->GetUsedMaterialSystem() )
 	//{
-	//	// Note : È­¸é È¿°ú
+	//	// Note : í™”ë©´ íš¨ê³¼
 	//	DxEffProjMan::GetInstance().Render( m_pd3dDevice );
 	//}
 	//else
 	//{
-	//	// Note : ÈÄÃ³¸®
+	//	// Note : í›„ì²˜ë¦¬
 	//	//DxPostProcess::GetInstance().Render( m_pd3dDevice );
 
-	//	// Note : È­¸é È¿°ú
+	//	// Note : í™”ë©´ íš¨ê³¼
 	//	DxEffProjMan::GetInstance().Render( m_pd3dDevice );
 	//}
 
-	// Note : È­¸é È¿°ú
+	// Note : í™”ë©´ íš¨ê³¼
 	DxEffProjMan::GetInstance().Render( m_pd3dDevice );
 
 
@@ -1051,8 +1064,8 @@ void DxGameStage::MsgProcess (NET_MSG_GENERIC* nmg)
 {
 	switch ( nmg->nType )
 	{
-	case NET_MSG_CHAT_LINK_FB :			// ¸µÅ©¿ë Ã¤ÆÃ ¸Ş½ÃÁö
-	case NET_MSG_CHAT_CTRL_FB:			// °ü¸®ÀÚ¿ë Ã¤ÆÃ¸Ş½ÃÁö
+	case NET_MSG_CHAT_LINK_FB :			// ë§í¬ìš© ì±„íŒ… ë©”ì‹œì§€
+	case NET_MSG_CHAT_CTRL_FB:			// ê´€ë¦¬ììš© ì±„íŒ…ë©”ì‹œì§€
 	case NET_MSG_CHAT_PRIVATE_FAIL :
 	case NET_MSG_CHAT_BLOCK :
 		{
@@ -1153,7 +1166,7 @@ void DxGameStage::MsgProcess (NET_MSG_GENERIC* nmg)
 			MsgGCTRLConfront(nmg);
 			break;
 		}
-			// ¸µÅ©¿ë Ã¤ÆÃ ¸Ş½ÃÁö
+			// ë§í¬ìš© ì±„íŒ… ë©”ì‹œì§€
 	case NET_MSG_GCTRL_TRADE_TAR:
 		{
 			
@@ -1161,16 +1174,16 @@ void DxGameStage::MsgProcess (NET_MSG_GENERIC* nmg)
 			break;
 		}*/
 
-			// °­Á¦ Á¾·á ¸Ş¼¼Áö;
+			// ê°•ì œ ì¢…ë£Œ ë©”ì„¸ì§€;
 	case NET_MSG_GCTRL_DROP_OUT_FORCED:
 		{
 			MsgDropOutForced(nmg);
 			break;
 		}
 	case NET_MSG_SERVER_GENERALCHAT:
-	case NET_MSG_APEX_ANSWER:			// APEX ¸Ş¼¼Áö
+	case NET_MSG_APEX_ANSWER:			// APEX ë©”ì„¸ì§€
 	case NET_MSG_GCTRL_REQ_TAKE_FB:
-	//case NET_MSG_EVENT_LOTTERY_FB:		//	º¹±Ç
+	//case NET_MSG_EVENT_LOTTERY_FB:		//	ë³µê¶Œ
 	case NET_MSG_GCTRL_WITH_VEHICLE_TAR:
 	case NET_MSG_GCTRL_TRADE_TAR:
 	case NET_MSG_GCTRL_CONFRONT_TAR:
@@ -1185,7 +1198,7 @@ void DxGameStage::MsgProcess (NET_MSG_GENERIC* nmg)
     //case NET_MSG_ACTIVITY_REWARD_BADGE_SYNC:
     //    if (m_pGlobalStage->GetActiveStage() == m_pGlobalStage->GetGameStage())
     //    {
-    //        // ¿ìÈ¸ÇØ¼­ ¸Ş¼¼Áö Ã³¸®
+    //        // ìš°íšŒí•´ì„œ ë©”ì„¸ì§€ ì²˜ë¦¬
     //        m_pGaeaClient->MsgActivitySync( nmg );
     //    }
     //    break;
@@ -1272,12 +1285,12 @@ void DxGameStage::MsgLobbyCharJoin(NET_MSG_GENERIC* nmg)
     m_pCharJoin->m_CharData2.m_emIPBonus = pCharJoin->emIPBonus;
 
 	m_pCharJoin->m_dwCountryID = pCharJoin->dwCountryID;
-    //m_pCharJoin->m_bTutorial = pCharJoin->bTutorial; // Æ©Åä¸®¾ó ÁøÇà¿©ºÎ. by luxes.
+    //m_pCharJoin->m_bTutorial = pCharJoin->bTutorial; // íŠœí† ë¦¬ì–¼ ì§„í–‰ì—¬ë¶€. by luxes.
 
     //#if defined(_RELEASED) || defined(TW_PARAM) || defined(TH_PARAM) || defined(HK_PARAM) // ***Tracing Log print
     EMSERVICE_PROVIDER sp = GLogicData::GetInstance().GetServiceProvider();
 
-	// ¸ğµç ±¹°¡¿¡¼­ Tracing ±â´ÉÀ» »ç¿ëÇÒ ¼ö ÀÖµµ·Ï º¯°æ
+	// ëª¨ë“  êµ­ê°€ì—ì„œ Tracing ê¸°ëŠ¥ì„ ì‚¬ìš©í•  ìˆ˜ ìˆë„ë¡ ë³€ê²½
     //if (sp == SP_OFFICE_TEST || sp == SP_TAIWAN || sp == SP_HONGKONG || sp == SP_THAILAND)
     //{
         //m_pCharJoin->m_CharData2.m_bTracingUser  = pCharJoin->bTracingChar;
@@ -1296,7 +1309,7 @@ void DxGameStage::MsgLobbyCharJoin(NET_MSG_GENERIC* nmg)
 	DxSkinAniControl::m_fBIGHEAD = pCharJoin->fBIGHEAD;
 	DxSkinAniControl::m_fBIGHAND = pCharJoin->fBIGHAND;
 
-	// UI¿¡ °ÔÀÓ È­¸é ÁøÀÔ ¾Ë¸®±â
+	// UIì— ê²Œì„ í™”ë©´ ì§„ì… ì•Œë¦¬ê¸°
 	//GLWidgetScript::GetInstance().LuaCallFunc< void >( NSWIDGET_SCRIPT::g_strFunc_EnterGameStage );
 }
 
@@ -1413,8 +1426,8 @@ void DxGameStage::MsgLobbyQuestEnd(NET_MSG_GENERIC* nmg)
 
 	if( pNetMsg->dwSeq != 0 && pNetMsg->bLastSeq == FALSE )
 	{
-		// ºĞÇÒ ¸Ş¼¼ÁöÁß¿¡¼­ Ã³À½À» ¹ŞÀ¸¸é ±âÁ¸ µ¥ÀÌÅÍ ÃÊ±âÈ­
-		// ¼­¹öÀÇ ¿öÄ¿ ½º·¹µå°¡ ÇÏ³ªÀÌ¹Ç·Î »ó°ü¾øÀ½. ¸¸¾à ¼ø¼­°¡ ¼¯¿©¼­ µé¾î¿Â´Ù¸é ¾Æ·¡¿¡¼­ ¿¡·¯ ·Î±× ±â·ÏÈÄ ¸®ÅÏ
+		// ë¶„í•  ë©”ì„¸ì§€ì¤‘ì—ì„œ ì²˜ìŒì„ ë°›ìœ¼ë©´ ê¸°ì¡´ ë°ì´í„° ì´ˆê¸°í™”
+		// ì„œë²„ì˜ ì›Œì»¤ ìŠ¤ë ˆë“œê°€ í•˜ë‚˜ì´ë¯€ë¡œ ìƒê´€ì—†ìŒ. ë§Œì•½ ìˆœì„œê°€ ì„ì—¬ì„œ ë“¤ì–´ì˜¨ë‹¤ë©´ ì•„ë˜ì—ì„œ ì—ëŸ¬ ë¡œê·¸ ê¸°ë¡í›„ ë¦¬í„´
 		if( pNetMsg->dwSeq == 1 )
 		{
 			m_QuestByteStreamID = 0;
@@ -1440,29 +1453,29 @@ void DxGameStage::MsgLobbyQuestEnd(NET_MSG_GENERIC* nmg)
 
 		m_sQuestByteStream.WriteBuffer ( pNetMsg->arraySTREAM, pNetMsg->dwLengthStream );
 
-		//	Note : Äù½ºÆ® »ı¼º.
+		//	Note : í€˜ìŠ¤íŠ¸ ìƒì„±.
 		//
 		sQUEST_PROG_END.GET_BYBUFFER ( m_sQuestByteStream );
 	}
 	else
 	{
-		//	Note : ¹öÆÛ »ı¼º.
+		//	Note : ë²„í¼ ìƒì„±.
 		//
 		se::ByteStream sByteStream;
 		sByteStream.WriteBuffer ( pNetMsg->arraySTREAM, pNetMsg->dwLengthStream );
 
-		//	Note : Äù½ºÆ® »ı¼º.
+		//	Note : í€˜ìŠ¤íŠ¸ ìƒì„±.
 		//
 		sQUEST_PROG_END.GET_BYBUFFER ( sByteStream );
 	}
 
-    //	Note : ¸®½ºÆ®¿¡ µî·Ï.
+    //	Note : ë¦¬ìŠ¤íŠ¸ì— ë“±ë¡.
     //
 
     GLQuestPlay::MAPQUEST& mapQUEST = m_pCharJoin->m_CharData2.m_cQuestPlay.GetQuestEnd();
     if ( m_pCharJoin->m_CharData2.m_cQuestPlay.InsertEnd ( sQUEST_PROG_END, false ) )
     {
-        // ¼º°ø ÇÒ¶§ Áõ°¡
+        // ì„±ê³µ í• ë•Œ ì¦ê°€
         ++m_pCharJoin->m_dwReceiveQuestEnd;
     }
 
@@ -1485,8 +1498,8 @@ void DxGameStage::MsgLobbyQuestProg(NET_MSG_GENERIC* nmg)
 
 	if( pNetMsg->dwSeq != 0 && pNetMsg->bLastSeq == FALSE )
 	{
-		// ºĞÇÒ ¸Ş¼¼ÁöÁß¿¡¼­ Ã³À½À» ¹ŞÀ¸¸é ±âÁ¸ µ¥ÀÌÅÍ ÃÊ±âÈ­
-		// ¼­¹öÀÇ ¿öÄ¿ ½º·¹µå°¡ ÇÏ³ªÀÌ¹Ç·Î »ó°ü¾øÀ½. ¸¸¾à ¼ø¼­°¡ ¼¯¿©¼­ µé¾î¿Â´Ù¸é ¾Æ·¡¿¡¼­ ¿¡·¯ ·Î±× ±â·ÏÈÄ ¸®ÅÏ
+		// ë¶„í•  ë©”ì„¸ì§€ì¤‘ì—ì„œ ì²˜ìŒì„ ë°›ìœ¼ë©´ ê¸°ì¡´ ë°ì´í„° ì´ˆê¸°í™”
+		// ì„œë²„ì˜ ì›Œì»¤ ìŠ¤ë ˆë“œê°€ í•˜ë‚˜ì´ë¯€ë¡œ ìƒê´€ì—†ìŒ. ë§Œì•½ ìˆœì„œê°€ ì„ì—¬ì„œ ë“¤ì–´ì˜¨ë‹¤ë©´ ì•„ë˜ì—ì„œ ì—ëŸ¬ ë¡œê·¸ ê¸°ë¡í›„ ë¦¬í„´
 		if( pNetMsg->dwSeq == 1 )
 		{
 			m_QuestByteStreamID = 0;
@@ -1512,7 +1525,7 @@ void DxGameStage::MsgLobbyQuestProg(NET_MSG_GENERIC* nmg)
 
 		m_sQuestByteStream.WriteBuffer ( pNetMsg->arraySTREAM, pNetMsg->dwLengthStream );
 
-		//	Note : Äù½ºÆ® »ı¼º.
+		//	Note : í€˜ìŠ¤íŠ¸ ìƒì„±.
 		//
 		sQUEST_PROG_NEW.GET_BYBUFFER ( m_sQuestByteStream );
 	}
@@ -1521,12 +1534,12 @@ void DxGameStage::MsgLobbyQuestProg(NET_MSG_GENERIC* nmg)
 		se::ByteStream sByteStream;
 		sByteStream.WriteBuffer ( pNetMsg->arraySTREAM, pNetMsg->dwLengthStream );
 
-		//	Note : Äù½ºÆ® »ı¼º.
+		//	Note : í€˜ìŠ¤íŠ¸ ìƒì„±.
 		//
 		sQUEST_PROG_NEW.GET_BYBUFFER ( sByteStream );
 	}
 
-    //	Note : ¸®½ºÆ®¿¡ µî·Ï.
+    //	Note : ë¦¬ìŠ¤íŠ¸ì— ë“±ë¡.
     //
 
     GLQuestPlay::MAPQUEST& mapQUEST = m_pCharJoin->m_CharData2.m_cQuestPlay.GetQuestProc();
@@ -1552,7 +1565,7 @@ void DxGameStage::MsgLobbyQuestProgItem( NET_MSG_GENERIC* nmg )
 	pPROG->m_sINVENTORY.InsertItem( pNetMsg->Data.sItemCustom, pNetMsg->Data.wPosX, pNetMsg->Data.wPosY );
 
 	//GLWidgetScript::GetInstance().LuaCallFunc< void >( NSWIDGET_SCRIPT::g_strFunc_Quest_ProgItemInsert, "-dw", pNetMsg->dwQID );
-	//	Note : ÀÎÅÍÆäÀÌ½º¿¡ °»½Å ¿äÃ».
+	//	Note : ì¸í„°í˜ì´ìŠ¤ì— ê°±ì‹  ìš”ì²­.
 	//!! SF_TODO
 	//m_pInterface->REFRESH_QUEST_WINDOW ();
 }
@@ -1657,7 +1670,7 @@ void DxGameStage::MsgLobbyClubInfo(NET_MSG_GENERIC* nmg)
     pClub->m_dwAllianceBattleLose = RecvData.dwAllianceBattleLose;
     pClub->m_dwAllianceBattleDraw = RecvData.dwAllianceBattleDraw;
 
-    // Å¬·´ ¸â¹ö¿ø ÁöÁ¤    
+    // í´ëŸ½ ë©¤ë²„ì› ì§€ì •    
     m_pCharJoin->m_dwClubMember   = RecvData.dwMEMBER_NUM;
     m_pCharJoin->m_dwClubAlliance = RecvData.dwALLIANCE_NUM;
     m_pCharJoin->m_dwClubBattle   = RecvData.dwBATTLE_NUM;
@@ -1773,7 +1786,7 @@ void DxGameStage::MsgGCTRLConfront(NET_MSG_GENERIC* nmg)
 	if( TRUE == RANPARAM::bDIS_CONFT || 
 		true == m_pGaeaClient->GetTournamentClient()->GetIsTournamentView() )
 	{
-		//	Note : ´ë·Ã °ÅÀı½Ã¿¡ ¸Ş½ÃÁö Àü¼Û.
+		//	Note : ëŒ€ë ¨ ê±°ì ˆì‹œì— ë©”ì‹œì§€ ì „ì†¡.
 		GLMSG::SNETPC_REQ_CONFRONT_ANS NetMsgAns( pNetMsg->emTYPE, pNetMsg->dwID, EMCONFRONT_REFUSE, pNetMsg->sOption );
 		m_pGaeaClient->NETSENDTOAGENT( &NetMsgAns );
 
@@ -1825,11 +1838,11 @@ void DxGameStage::MsgGCTRTradeTar(NET_MSG_GENERIC* nmg)
 
 	std::string strName(pChar->GetName());
 
-	//	Note : °Å·¡ ÀÚµ¿ °ÅºÎ.
+	//	Note : ê±°ë˜ ìë™ ê±°ë¶€.
 	//
 	bool bPMARKETOPEN = m_pGaeaClient->GetCharacter()->m_sPMarket.IsOpen();			
 
-	// Åä³Ê¸ÕÆ®Áß °Å·¡¸¦ ÇÒ¼ö°¡ ¾ø´Ù.
+	// í† ë„ˆë¨¼íŠ¸ì¤‘ ê±°ë˜ë¥¼ í• ìˆ˜ê°€ ì—†ë‹¤.
 	// TOURNAMENT_UNIQ_DISABLE
 	bool bTOURNAMENT = m_pGaeaClient->GetTournamentClient()->GetIsTournamentView();
 
@@ -1843,7 +1856,7 @@ void DxGameStage::MsgGCTRTradeTar(NET_MSG_GENERIC* nmg)
 
 	if ( RANPARAM::bDIS_TRADE || bPMARKETOPEN || bIsBlock || bTOURNAMENT )
 	{
-		//	P2P °Å·¡ °ÅÀı Ã³¸®
+		//	P2P ê±°ë˜ ê±°ì ˆ ì²˜ë¦¬
 		/*GLMSG::SNET_TRADE_TAR_ANS NetMsg;
 		NetMsg.dwChaNum = pChar->CharDbNum();
 		NetMsg.dwMasterID = pPacket->dwMasterID;
@@ -1865,7 +1878,7 @@ void DxGameStage::MsgDropOutForced(NET_MSG_GENERIC* nmg)
 {
 	GLMSG::SNET_DROP_OUT_FORCED *pNetMsg = (GLMSG::SNET_DROP_OUT_FORCED *) nmg;
 	DxGlobalStage* pGlobalStage = m_pGaeaClient->GetGlobalStage();
-	// ·Î±×ÀÎ ÇÁ·Î¼¼½º È®ÀÎÀ» À§ÇÑ ·Î±×
+	// ë¡œê·¸ì¸ í”„ë¡œì„¸ìŠ¤ í™•ì¸ì„ ìœ„í•œ ë¡œê·¸
 	if( m_pGlobalStage->m_bLoginProcessLog) sc::writeLogError(std::string("LOGIN ERROR. Forced Drop Out "));
 
 	//sc::writeLogError(std::string("overlapping login"));

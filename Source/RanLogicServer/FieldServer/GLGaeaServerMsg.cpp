@@ -42,6 +42,7 @@
 #include "../PK/GLSchoolFreePK.h"
 #include "../InstanceSystem/LogicField/InstanceSystemField.h"
 #include "../Util/GLItemLimit.h"
+#include "../Util/SecurityAuditLog.h"
 
 #include "./GLGaeaServer.h"
 
@@ -153,7 +154,7 @@ void GLGaeaServer::initPacketFunc()
 	m_MsgFunc[NET_MSG_GCTRL_CLUB_DEATHMATCH_START_FLD].Msgfunc = &GLGaeaServer::ServerClubDeathMatchStart;
 	m_MsgFunc[NET_MSG_GCTRL_CLUB_DEATHMATCH_END_FLD].Msgfunc = &GLGaeaServer::ServerClubDeathMatchEnd;
     
-    //¼±µµÀü
+    //ì„ ë„ì „
     m_MsgFunc[NET_MSG_GCTRL_CLUB_GUID_BATTLE_START_FLD].Msgfunc = &GLGaeaServer::ServerClub_GuidBattleStart;
     m_MsgFunc[NET_MSG_GCTRL_CLUB_GUID_BATTLE_END_FLD].Msgfunc = &GLGaeaServer::ServerClub_GuidBattleEnd;
 
@@ -480,7 +481,7 @@ void GLGaeaServer::initPacketFunc()
 	m_MsgFunc[NET_MSG_PET_REQ_GETFULL_FROMDB_FB].Msgfunc = &GLGaeaServer::MsgGetPetFullFromDB ;    
 	m_MsgFunc[NET_MSG_PET_REQ_PETREVIVEINFO].Msgfunc     = &GLGaeaServer::MsgPetReviveInfo ;       
 	
-    // ÄÚ½ºÆ¬ ¿°»ö. by luxes.
+    // ì½”ìŠ¤íŠ¬ ì—¼ìƒ‰. by luxes.
 	m_MsgFunc[NET_MSG_GCTRL_COSTUM_COLOR_CHANGE].Msgfunc = &GLGaeaServer::MsgReqInvenCostumColorChange;	
 
 	// vehicle
@@ -510,7 +511,7 @@ void GLGaeaServer::initPacketFunc()
     m_MsgFunc[NET_MSG_GS_FAKE_CONSOLE_CF].Msgfunc = &GLGaeaServer::MsgGsFakeConsole;
     m_MsgFunc[NET_MSG_PS_POINT_CARD_CF].Msgfunc     = &GLGaeaServer::MsgPointShopPointCardCF;
 
-    // Àç¸ÅÀÔ
+    // ì¬ë§¤ì…
     m_MsgFunc[NET_MSG_BUY_REBUY_ITEM_AF].Msgfunc = &GLGaeaServer::MsgBuyRebuyItem;
 
     m_MsgFunc[NET_MSG_CLUB_AUTH_AF].Msgfunc = &GLGaeaServer::MsgClubAuthAF;
@@ -536,12 +537,12 @@ void GLGaeaServer::initPacketFunc()
 
 	m_MsgFunc[NET_MSG_GM_MSG_DELAY_MODIFY].Msgfunc = &GLGaeaServer::MsgGMNetMsgDelay;
 
-    //! Product ( Á¦Á¶ )
+    //! Product ( ì œì¡° )
     m_MsgFunc[NET_MSG_PRODUCT_REQ].Msgfunc = &GLGaeaServer::MsgProductReqAF;
     m_MsgFunc[NET_MSG_REQ_LEARN_PRODUCTBOOK].Msgfunc = &GLGaeaServer::MsgProductLearnBookAF;
     m_MsgFunc[NET_MSG_PRODUCT_TYPE_DEL_REQ].Msgfunc = &GLGaeaServer::MsgProductTypeDelAF;
 
-	//! °³ÀÎ»óÁ¡
+	//! ê°œì¸ìƒì 
 	m_MsgFunc[NET_MSG_GCTRL_PMARKET_ITEM_BUY_CF].Msgfunc = &GLGaeaServer::MsgPrivateMarketItemBuyCF;
 	m_MsgFunc[NET_MSG_GCTRL_PMARKET_OPTION_AF].Msgfunc = &GLGaeaServer::MsgPrivateMarketOptionAF;
 	m_MsgFunc[NET_MSG_GCTRL_PMARKET_SEARCH_CLOSE].Msgfunc = &GLGaeaServer::MsgPrivateMarketSearchClose;
@@ -551,7 +552,7 @@ void GLGaeaServer::initPacketFunc()
 	m_MsgFunc[NET_MSG_GCTRL_PMARKET_STATE_CF].Msgfunc = &GLGaeaServer::MsgPrivateMarketStateCF;
 	m_MsgFunc[NET_MSG_GCTRL_PMARKET_SEND_DATA_FF].Msgfunc = &GLGaeaServer::MsgPrivateMarketSendPrivateMarketData;
 
-    //! °³ÀÎ»óÁ¡ À§Å¹ÆÇ¸Å
+    //! ê°œì¸ìƒì  ìœ„íƒíŒë§¤
     m_MsgFunc[NET_MSG_CONSIGNMENT_SALE_ITEM_LIST_REQ].Msgfunc = &GLGaeaServer::MsgConsignmentSaleGetListReq;
     m_MsgFunc[NET_MSG_CONSIGNMENT_SALE_ITEM_LIST_ACK].Msgfunc = &GLGaeaServer::MsgConsignmentSaleGetListReq;
     m_MsgFunc[NET_MSG_CONSIGNMENT_ADD_ITEM_REQ].Msgfunc = &GLGaeaServer::MsgConsignmentSaleRegistReq;
@@ -560,7 +561,7 @@ void GLGaeaServer::initPacketFunc()
     m_MsgFunc[NET_MSG_CONSIGNMENT_SALE_ITEM_SENDBACK_ACK_DB].Msgfunc = &GLGaeaServer::MsgConsignmentSaleSendBackAckDB;
     m_MsgFunc[NET_MSG_CONSIGNMENT_SALE_PURCHASE_ACK_DB].Msgfunc = &GLGaeaServer::MsgConsignmentSalePurchaseAckDB;
 
-    //! ¾ÆÀÌÅÛ ¼ö¸®
+    //! ì•„ì´í…œ ìˆ˜ë¦¬
     m_MsgFunc[NET_MSG_ITEM_REPAIR_REQ].Msgfunc = &GLGaeaServer::MsgItemRepairReq;
     m_MsgFunc[NET_MSG_ITEM_REPAIR_CARD_REQ].Msgfunc = &GLGaeaServer::MsgItemRepairCardUseReq;
 
@@ -604,13 +605,13 @@ void GLGaeaServer::initPacketFunc()
 	m_MsgFunc[NET_MSG_GCTRL_VCOUNTRY_ADD_DAF].Msgfunc = &GLGaeaServer::MsgVCountryAdd;
 	m_MsgFunc[NET_MSG_GCTRL_VCOUNTRY_RESET_DAF].Msgfunc = &GLGaeaServer::MsgVCountryReset;
 
-	// ¸Ê ÀÌµ¿
+	// ë§µ ì´ë™
 	m_MsgFunc[NET_MSG_REQ_MOVE_MAP].Msgfunc = &GLGaeaServer::MsgReqMoveMap;
 
 	// New Instance System;
 	m_MsgFunc[NET_MSG_GCTRL_INSTANCE_RETRY_FACTION_CF].Msgfunc = &GLGaeaServer::MsgInstanceSystemProc;
 
-	// PVE ¹«ÇÑÀÇ Àç´Ü 
+	// PVE ë¬´í•œì˜ ì¬ë‹¨ 
 	m_MsgFunc[NET_MSG_GCTRL_REQ_INVEN_STAGE_PASS_CF].Msgfunc = &GLGaeaServer::MsgReqInvenStagePass;
 	m_MsgFunc[NET_MSG_GCTRL_REQ_INVEN_STAGE_PASS_AF].Msgfunc = &GLGaeaServer::MsgReqInvenStagePassOk;
 	m_MsgFunc[NET_MSG_GCTRL_INVEN_ENTER_NUM_CHARGE_CF].Msgfunc = &GLGaeaServer::MsgReqInvenEnterNumCharge;	
@@ -639,7 +640,7 @@ void GLGaeaServer::initPacketFunc()
 	m_MsgFunc[NET_MSG_POST_RENEW_READ_REQ].Msgfunc = &GLGaeaServer::MsgPostRenewReadReq;
 	m_MsgFunc[NET_MSG_POST_RENEW_RETURN_REQ].Msgfunc = &GLGaeaServer::MsgPostRenewReturnReq;
 
-	// DB Ã³¸® ÀÀ´ä
+	// DB ì²˜ë¦¬ ì‘ë‹µ
 	m_MsgFunc[NET_MSG_POST_RENEW_CHA_CHECK_ACK].Msgfunc = &GLGaeaServer::MsgPostRenewChaCheckDB;
 	m_MsgFunc[NET_MSG_POST_RENEW_ATTACH_ACK].Msgfunc = &GLGaeaServer::MsgPostRenewAttachAckDB;
 
@@ -653,7 +654,7 @@ void GLGaeaServer::initPacketFunc()
 
 	m_MsgFunc[NET_MSG_GCTRL_INVEN_COSTUME_STATS].Msgfunc = &GLGaeaServer::MsgReqInvenCostumeStats;
 
-	// °³ÀÎ °Ë»ö Çã¿ë ¿©ºÎ¸¦ ÇÊµå¿¡¼­ ¸ÕÀú °Ë»öÇÑµÚ ¿¡ÀÌÁ¯Æ®·Î Àü¼Û
+	// ê°œì¸ ê²€ìƒ‰ í—ˆìš© ì—¬ë¶€ë¥¼ í•„ë“œì—ì„œ ë¨¼ì € ê²€ìƒ‰í•œë’¤ ì—ì´ì ¼íŠ¸ë¡œ ì „ì†¡
 	m_MsgFunc[NET_MSG_MAP_SEARCH_NAME_REQ_CA].Msgfunc = &GLGaeaServer::MsgMapSearchNameCA;
 	m_MsgFunc[NET_MSG_MAP_SEARCH_NAME_REQ_CF].Msgfunc = &GLGaeaServer::MsgMapSearchNameCF;
 
@@ -664,7 +665,7 @@ void GLGaeaServer::initPacketFunc()
 	m_MsgFunc[NET_MSG_GCTRL_INVEN_COSTUEM_RELEASE].Msgfunc = &GLGaeaServer::MsgReqInvenCostumeStats_Release;
 	m_MsgFunc[NET_MSG_GCTRL_PARTY_FNEW_UPDATE].Msgfunc = &GLGaeaServer::MsgParty;
 
-	// ÇÁ·ÎÆÄÀÏ ¸í·É¾î »ç¿ë½Ã ÁÖÀÇ
+	// í”„ë¡œíŒŒì¼ ëª…ë ¹ì–´ ì‚¬ìš©ì‹œ ì£¼ì˜
 	m_MsgFunc[NET_MSG_GM_NETWORKPROFILE_REQ].Msgfunc = &GLGaeaServer::MsgGmNetworkProfileReq;
 
 	m_MsgFunc[NET_MSG_GCTRL_EXP_COMPRESSOR_REQ].Msgfunc = &GLGaeaServer::MsgReqExpCompressor;	
@@ -685,7 +686,7 @@ void GLGaeaServer::initPacketFunc()
 
 	m_MsgFunc[NET_MSG_GM_REQ_USERCOUNT_LAND_CF].Msgfunc = &GLGaeaServer::MsgGMReqUserCountLandCF;
 
-	// ¶õ¸ğ¹ÙÀÏ
+	// ë€ëª¨ë°”ì¼
 	m_MsgFunc[NET_MSG_GM_RANMOBILE_COMMAND_REQUEST].Msgfunc = &GLGaeaServer::MsgGmRanMobileCommandRequest; 
 	m_MsgFunc[NET_MSG_GM_RANMOBILE_COMMAND_RESPONSE].Msgfunc = &GLGaeaServer::MsgGmRanMobileCommandResponse; 
 
@@ -693,26 +694,26 @@ void GLGaeaServer::initPacketFunc()
 
 	m_MsgFunc[NET_MSG_GM_RELEASE_CTF_BUFF].Msgfunc = &GLGaeaServer::GMCtrolReleaseCTFBuff;
 
-    //! È®·ü/¾ÆÀÌÅÛ ¸®½ºÆ® Á¦¾î ±â´É : sckim, Redmine #4544
+    //! í™•ë¥ /ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸ ì œì–´ ê¸°ëŠ¥ : sckim, Redmine #4544
     m_MsgFunc[NET_MSG_GM_RANDOMBOX_NOTIFY_ITEM_RELOAD_CAF].Msgfunc = &GLGaeaServer::MsgGmRandomboxNotifyItemReloadReqAF;
 
 	m_MsgFunc[NET_MSG_GCTRL_CLUB_RENAME_CF].Msgfunc = &GLGaeaServer::MsgClubNameChangeCF;
 	m_MsgFunc[NET_MSG_GCTRL_CLUB_RENAME_DF].Msgfunc = &GLGaeaServer::MsgClubNameChangeDF;
 	m_MsgFunc[NET_MSG_GCTRL_CLUB_RENAME_AF].Msgfunc = &GLGaeaServer::MsgClubNameChangeAF;
 
-	// Ä³¸¯ÅÍ ½½·Ô;
+	// ìºë¦­í„° ìŠ¬ë¡¯;
 	m_MsgFunc[NET_MSG_REQUEST_LOCK_CHARSLOT_CF].Msgfunc = &GLGaeaServer::MsgReqLockCharSlotCF;
 	m_MsgFunc[NET_MSG_REQUEST_UNLOCK_CHARSLOT_CF].Msgfunc = &GLGaeaServer::MsgReqUnlockCharSlotCF;
 	m_MsgFunc[NET_MSG_REQUEST_CHANGE_CHARSLOT_CF].Msgfunc = &GLGaeaServer::MsgReqChangeCharSlotCF;
 	m_MsgFunc[NET_MSG_REQUEST_UNLOCK_CHARSLOT_USE_ITEM_CF].Msgfunc = &GLGaeaServer::MsgReqChangeCharSlotUseItemCF;
 
-	// ¾ÆÀÌÅÛ ½ºÅ³ º¯°æ;
+	// ì•„ì´í…œ ìŠ¤í‚¬ ë³€ê²½;
 	m_MsgFunc[NET_MSG_INVEN_CHANGE_ITEMSKILL_UIOPEN_CF].Msgfunc = &GLGaeaServer::MsgReqInvenChangeItemSkillCF;
 
-	// ¾ÆÀÌÅÛ ±âº» ´É·ÂÄ¡ º¯°æ;
+	// ì•„ì´í…œ ê¸°ë³¸ ëŠ¥ë ¥ì¹˜ ë³€ê²½;
 	m_MsgFunc[NET_MSG_INVEN_CHANGE_BASICSTATS_UIOPEN_CF].Msgfunc = &GLGaeaServer::MsgReqInvenChangeBasicStatsCF;
 
-	// ¾ÆÀÌÅÛ °¡»ê ´É·ÂÄ¡ º¯°æ;
+	// ì•„ì´í…œ ê°€ì‚° ëŠ¥ë ¥ì¹˜ ë³€ê²½;
 	m_MsgFunc[NET_MSG_INVEN_CHANGE_ADDSTATS_UIOPEN_CF].Msgfunc = &GLGaeaServer::MsgReqInvenChangeAddStatsCF;
 
 	m_MsgFunc[NET_MSG_SKILL_RESET_CF].Msgfunc = &GLGaeaServer::MsgReqResetSkillStatsBySkillUI;
@@ -723,11 +724,14 @@ void GLGaeaServer::initPacketFunc()
 	m_MsgFunc[NET_MSG_REQ_CHAR_LOCK_FB].Msgfunc = &GLGaeaServer::MsgCharacterLockFB;
 
 	m_MsgFunc[NET_MSG_GCTRL_GET_RANKINGS_FROMDB].Msgfunc = &GLGaeaServer::MsgReqRankingInfo;
+
+	m_MsgFunc[NET_MSG_CLIENT_GUARD_ALERT_CF].Msgfunc = &GLGaeaServer::MsgClientGuardAlertCF;
+	m_MsgFunc[NET_MSG_CLIENT_FILE_HASH_CF].Msgfunc = &GLGaeaServer::MsgClientFileHashCF;
 	
 }
 
 /*
-BOOL GLGaeaServer::TraceFilter(EMNET_MSG nType)	//mjeon.AF.ÃßÀû¿ë ÇÊÅÍ (ÀÓ½Ã)
+BOOL GLGaeaServer::TraceFilter(EMNET_MSG nType)	//mjeon.AF.ì¶”ì ìš© í•„í„° (ì„ì‹œ)
 {
 	switch(nType)	//mjeon.AF.test
 	{
@@ -735,9 +739,9 @@ BOOL GLGaeaServer::TraceFilter(EMNET_MSG nType)	//mjeon.AF.ÃßÀû¿ë ÇÊÅÍ (ÀÓ½Ã)
 		case NET_MSG_I_AM_AGENT:
 		case MET_MSG_GAME_JOIN_FIELDSVR:
 		case NET_MSG_FIELD_REQ_JOIN:
-		case NET_MSG_GCTRL_PERIOD:					//Æ¯Á¤ Ä³¸¯ÅÍ°¡ ¾Æ´Ñ GaeaServerÀÇ ³¯¾¾µîÀÇ µ¿±âÈ­ ¸Ş½ÃÁö
-		case NET_MSG_FIELDSVR_CHARCHK:				//¸Ş½ÃÁö ³»ÀÇ Ä³¸¯ÅÍ ÀÌ¸§À» ÀÌ¿ëÇØ¼­ GLChar¸¦ »ı¼º
-		case NET_MSG_ACTIVITY_LOAD_COMPLETED_FF:	//¸Ş½ÃÁö ÀÚÃ¼ÀûÀ¸·Î ChaNumÀ» °®°í ÀÖ´Ù.
+		case NET_MSG_GCTRL_PERIOD:					//íŠ¹ì • ìºë¦­í„°ê°€ ì•„ë‹Œ GaeaServerì˜ ë‚ ì”¨ë“±ì˜ ë™ê¸°í™” ë©”ì‹œì§€
+		case NET_MSG_FIELDSVR_CHARCHK:				//ë©”ì‹œì§€ ë‚´ì˜ ìºë¦­í„° ì´ë¦„ì„ ì´ìš©í•´ì„œ GLCharë¥¼ ìƒì„±
+		case NET_MSG_ACTIVITY_LOAD_COMPLETED_FF:	//ë©”ì‹œì§€ ìì²´ì ìœ¼ë¡œ ChaNumì„ ê°–ê³  ìˆë‹¤.
 		case NET_MSG_GCTRL_TRADE_CANCEL:
 		case NET_MSG_GCTRL_REQ_LANDIN:				//NET_MSG_CHARACTER
 		case NET_MSG_GCTRL_REQ_READY:				//NET_MSG_CHARACTER
@@ -823,14 +827,14 @@ BOOL GLGaeaServer::MsgProcess(NET_MSG_GENERIC* nmg, DWORD dwClientID, DWORD dwGa
 		*/
 
 		{
-			// ÇÊ¸®ÇÉ ¶ôÄ¿ ÇØÅ· °ü·Ã
-			// ¸Ş½ÃÁö µô·¹ÀÌ Ãß°¡
+			// í•„ë¦¬í•€ ë½ì»¤ í•´í‚¹ ê´€ë ¨
+			// ë©”ì‹œì§€ ë”œë ˆì´ ì¶”ê°€
 			GLChar* pChar = GetChar( dwGaeaID );
 			if ( pChar && m_pNetMsgMgr )
 			{
 				if ( m_pNetMsgMgr->BlockNetMsg( nmg->nType, pChar->CharDbNum() ) )
 				{
-					// ¸Ş½ÃÁö Ãâ·Â
+					// ë©”ì‹œì§€ ì¶œë ¥
 					sc::writeLogError(
 						sc::string::format(
 						"GLGaeaServer::MsgProcess msg delay catch message(%d) character(%d)",
@@ -846,7 +850,7 @@ BOOL GLGaeaServer::MsgProcess(NET_MSG_GENERIC* nmg, DWORD dwClientID, DWORD dwGa
                     }
                     GLMSG::SNET_MSG_CATCH_DELAY NetNsgFC;
 					SENDTOCLIENT( pChar->GETCLIENTID(), &NetNsgFC );
-					return TRUE;	// Å¬¶óÀÌ¾ğÆ® Á¢¼Ó Á¾·á°¡ µÇ¾î¼­ TRUE ·Î ¼öÁ¤ÇÔ, ¸Ş½ÃÁö ÄğÅ¸ÀÓÀ» ÁÖ·Á°íÇÑ °ÍÀÌ±â ¶§¹®¿¡ Á¢¼Ó Á¾·á°¡ µÇ¸é ¾ÈµÊ, FALSE ÀÏ ¶§ Á¢¼Ó Á¾·áµÇ´Â ÄÚµå°¡ ³ªÁß¿¡ µé¾î°¡¼­ ¿©±â¿¡ °É¸®¸é ÀÇµµÄ¡ ¾Ê°Ô Á¢¼Ó Á¾·á°¡ µÇ¾úÀ½
+					return TRUE;	// í´ë¼ì´ì–¸íŠ¸ ì ‘ì† ì¢…ë£Œê°€ ë˜ì–´ì„œ TRUE ë¡œ ìˆ˜ì •í•¨, ë©”ì‹œì§€ ì¿¨íƒ€ì„ì„ ì£¼ë ¤ê³ í•œ ê²ƒì´ê¸° ë•Œë¬¸ì— ì ‘ì† ì¢…ë£Œê°€ ë˜ë©´ ì•ˆë¨, FALSE ì¼ ë•Œ ì ‘ì† ì¢…ë£Œë˜ëŠ” ì½”ë“œê°€ ë‚˜ì¤‘ì— ë“¤ì–´ê°€ì„œ ì—¬ê¸°ì— ê±¸ë¦¬ë©´ ì˜ë„ì¹˜ ì•Šê²Œ ì ‘ì† ì¢…ë£Œê°€ ë˜ì—ˆìŒ
 				}
 			}
 		}
@@ -1066,7 +1070,7 @@ BOOL GLGaeaServer::InsertPingLog(DWORD dwClientID, DWORD dwGaeaID, DWORD dwRTT)
 }
 
 // *****************************************************
-// Desc: ¸Ê ÁøÀÔ Ã³¸® ( Normal Map, Instant Map °øÅë »ç¿ë )
+// Desc: ë§µ ì§„ì… ì²˜ë¦¬ ( Normal Map, Instant Map ê³µí†µ ì‚¬ìš© )
 // *****************************************************
 BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToIndex, SNATIVEID sMapID /*= NATIVEID_NULL()*/ )
 {
@@ -1078,7 +1082,7 @@ BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToInde
 	if ( !pPC )
 		return FALSE;
 
-	//	Note : ¸ÊÀÌµ¿½Ã ´ë·ÃÃë¼Ò.
+	//	Note : ë§µì´ë™ì‹œ ëŒ€ë ¨ì·¨ì†Œ.
 	//
 	const SCONFTING& sCONFTING = pPC->GETCONFRONTING();
 	
@@ -1142,11 +1146,11 @@ BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToInde
 		return FALSE;
 	}
 
-	//	Memo :	ÀÌµ¿ÇÒ ¸ÊÀÇ ID
+	//	Memo :	ì´ë™í•  ë§µì˜ ID
 	//
 	const SNATIVEID _gaeaMapIDTo(sMapID == SNATIVEID(false) ? pOutGate->GetToMapID(dwGateToIndex) : sMapID);
 
-	//	Note : Gate¿¡ ¿¬°áµÈ ¸Ê Ã£±â.
+	//	Note : Gateì— ì—°ê²°ëœ ë§µ ì°¾ê¸°.
 	GLLandMan* pInLandMan(GetLand ( _gaeaMapIDTo ));
 
 	if ( !pInLandMan )
@@ -1164,7 +1168,7 @@ BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToInde
 	}
 
 
-	//	Memo :	ÇöÀç ¸ÊÀÇ ID
+	//	Memo :	í˜„ì¬ ë§µì˜ ID
 	const MapID& _mapIDCurrent(pLand->GetMapID());
 	const SNATIVEID _baseMapIDCurrent(_mapIDCurrent.getBaseMapID());
 	const SNATIVEID _gaeaMapIDCurrent(_mapIDCurrent.getGaeaMapID());
@@ -1172,10 +1176,10 @@ BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToInde
 	//
 	//mjeon.CaptureTheField
 	//
-	// ÀÌÁ¦ Á¡·ÉÀü ÁøÇàÁß¿¡µµ »ç³ÉÅÍ·Î ÀÌ¿ëÇÒ ¼ö ÀÖ°Ô µÇ¾ú´Ù;
+	// ì´ì œ ì ë ¹ì „ ì§„í–‰ì¤‘ì—ë„ ì‚¬ëƒ¥í„°ë¡œ ì´ìš©í•  ìˆ˜ ìˆê²Œ ë˜ì—ˆë‹¤;
 	const SNATIVEID& _baseMapIDTo(pInLandMan->GetBaseMapID());
 
-	//	Note : ¸ñÇ¥ °ÔÀÌÆ® °¡Á®¿À±â.
+	//	Note : ëª©í‘œ ê²Œì´íŠ¸ ê°€ì ¸ì˜¤ê¸°.
 	//
 	pInGateMan = pInLandMan->GetLandGateMan ();
 
@@ -1208,12 +1212,12 @@ BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToInde
 			_baseMapIDTo.Mid(), _baseMapIDTo.Sid(), _gaeaMapIDTo.Mid(), _gaeaMapIDTo.Sid()));
 	}
 
-	//	Note : ÀÚ½ÅÀÌ º» ÁÖº¯ ¼¿À» Á¤¸®.
+	//	Note : ìì‹ ì´ ë³¸ ì£¼ë³€ ì…€ì„ ì •ë¦¬.
 	pPC->ResetViewAround ();
-	// ÇöÀç È°¼ºÈ­µÈ ½ºÅ³ Å¬¸®¾î;
+	// í˜„ì¬ í™œì„±í™”ëœ ìŠ¤í‚¬ í´ë¦¬ì–´;
 	pPC->ActiveSkillClear();
 
-	//	Note : Á¾Àü ¸Ê¿¡ ÀÖ´ø °ü¸® ³ëµå »èÁ¦.
+	//	Note : ì¢…ì „ ë§µì— ìˆë˜ ê´€ë¦¬ ë…¸ë“œ ì‚­ì œ.
 	//
 	GLLandMan* pCurrentLandMan(pPC->GetLandMan());
 	const MapID& _charMapID(pPC->GetCurrentMap());
@@ -1242,15 +1246,15 @@ BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToInde
 			_landMapID.getBaseMapID().Mid(), _landMapID.getBaseMapID().Sid(), _landMapID.getGaeaMapID().Mid(), _landMapID.getGaeaMapID().Sid()));
 	}
 
-	// Note : Á¾Àü ¸Ê¿¡ÀÖ´ø ¼ÒÈ¯¼ö »èÁ¦
+	// Note : ì¢…ì „ ë§µì—ìˆë˜ ì†Œí™˜ìˆ˜ ì‚­ì œ
 	//
 	DropOutAllSummon ( pPC );
 
-	//	Note : »õ·Î¿î ¸Ê À§Ä¡·Î ³»ºñ°ÔÀÌ¼Ç ÃÊ±âÈ­.
+	//	Note : ìƒˆë¡œìš´ ë§µ ìœ„ì¹˜ë¡œ ë‚´ë¹„ê²Œì´ì…˜ ì´ˆê¸°í™”.
 	//
 	pPC->SetNavi ( pInLandMan->GetNavi(), vStartPos );
 
-	//	Note : »õ·Î¿î °ü¸® ID ºÎ¿©.
+	//	Note : ìƒˆë¡œìš´ ê´€ë¦¬ ID ë¶€ì—¬.
 	//
 	//pPC->m_sMapID		= sToMapID;
 	//pPC->m_pLandMan	= pInLandMan;
@@ -1263,22 +1267,22 @@ BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToInde
 
 	
 
-	// Áß±¹ÀÏ °æ¿ì GainTypeÀ» ÃÊ±âÈ­ ÇÏ¿© ¸Ş½ÃÁö¸¦ ÇÑ ¹ø ´õ ¶ç¿ì°Ô ÇÑ´Ù.
+	// ì¤‘êµ­ì¼ ê²½ìš° GainTypeì„ ì´ˆê¸°í™” í•˜ì—¬ ë©”ì‹œì§€ë¥¼ í•œ ë²ˆ ë” ë„ìš°ê²Œ í•œë‹¤.
 #ifdef CH_PARAM_USEGAIN //chinatest%%%
 	pPC->m_ChinaGainType = 255;
 #endif
 
 
-	//	Note : GLLandManÀÇ ¼¿¿¡ µî·ÏÇÏ´Â ÀÛ¾÷.
+	//	Note : GLLandManì˜ ì…€ì— ë“±ë¡í•˜ëŠ” ì‘ì—….
 	//			
-	//	RegistChar(pPC); --> GLGaeaServer::RequestLandIn ()ÀÌ È£ÃâµÉ ¶§±îÁö À¯º¸µÊ.
+	//	RegistChar(pPC); --> GLGaeaServer::RequestLandIn ()ì´ í˜¸ì¶œë  ë•Œê¹Œì§€ ìœ ë³´ë¨.
 
 	pPC->m_dwCeID = 0;
 	pPC->m_pQuadNode = NULL;
 	pPC->m_pCellNode = NULL;
 
 	// PET
-	// ¸ÊÀÌµ¿½Ã Pet »èÁ¦
+	// ë§µì´ë™ì‹œ Pet ì‚­ì œ
 	DropOutPET ( pPC->m_dwPetGUID, false, true );
 
 	// VEHICLE
@@ -1286,7 +1290,7 @@ BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToInde
 	SetActiveVehicle( pPC->ClientSlot(), pPC->GetGaeaID(), false );
 
 
-	// ÀÚ½ÅÀÇ ¹öÇÁ¿Í »óÅÂÀÌ»ó È¿°ú¸¦ ¸ğµÎ »ç¶óÁö°Ô ÇØÁØ´Ù.
+	// ìì‹ ì˜ ë²„í”„ì™€ ìƒíƒœì´ìƒ íš¨ê³¼ë¥¼ ëª¨ë‘ ì‚¬ë¼ì§€ê²Œ í•´ì¤€ë‹¤.
 	if( _gaeaMapIDCurrent != _gaeaMapIDTo )
 	{	
 		for ( int i=0; i<EMBLOW_MULTI; ++i )
@@ -1295,7 +1299,7 @@ BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToInde
 		for ( int i=SKILLFACT_INDEX_NORMAL_START; i<SKILLFACT_INDEX_NORMAL_END; ++i )
 			pPC->RESETSKEFF ( i );
 
-		// CP ÃÊ±âÈ­ ¸ÊÀÎÁö È®ÀÎ
+		// CP ì´ˆê¸°í™” ë§µì¸ì§€ í™•ì¸
 		if ( pInLandMan->IsCPReset() )
 		{
 			pPC->ResetCP();
@@ -1306,7 +1310,7 @@ BOOL GLGaeaServer::EnterLand( DWORD dwGaeaID, DWORD dwGateID, DWORD dwGateToInde
 
 	/// ------------------------------------
 
-	// ÀÎ´øÀÎ °æ¿ì ¼º°øÀ» ¿¡ÀÌÀüÆ® ¼­¹ö¿¡ ¾Ë¸²
+	// ì¸ë˜ì¸ ê²½ìš° ì„±ê³µì„ ì—ì´ì „íŠ¸ ì„œë²„ì— ì•Œë¦¼
 	if ( pPC && pInLandMan->isMapInstant() )
 	{
 		GLMSG::SNET_CREATE_INSTANT_MAP_FB NetMsgFB;	//FA
@@ -1333,8 +1337,8 @@ BOOL GLGaeaServer::EnterLand( const DWORD dwCharDbNum, const SNATIVEID toGaeaMap
 
 	const SNATIVEID checkMapID(pPC->GetCurrentMap().getBaseMapID());
 
-	// pLand->EnterLand()¿¡¼­ °ªÀ» ¹Ù²Ù¹Ç·Î ·¹ÆÛ·±½º·Î ¹ŞÁö ¾Êµµ·Ï ÇÑ´Ù;
-	// ÇÑ ÇÔ¼ö³»¿¡¼­ °ª ÂüÁ¶ ¹× °ª º¯°æÀ» µ¿½Ã¿¡ ÇÏ´Â°ÍÀº ½Ç¼öÀÇ ¿©Áö°¡ ¸¹À¸¹Ç·Î ÁÁÁö ¾Ê´Ù;
+	// pLand->EnterLand()ì—ì„œ ê°’ì„ ë°”ê¾¸ë¯€ë¡œ ë ˆí¼ëŸ°ìŠ¤ë¡œ ë°›ì§€ ì•Šë„ë¡ í•œë‹¤;
+	// í•œ í•¨ìˆ˜ë‚´ì—ì„œ ê°’ ì°¸ì¡° ë° ê°’ ë³€ê²½ì„ ë™ì‹œì— í•˜ëŠ”ê²ƒì€ ì‹¤ìˆ˜ì˜ ì—¬ì§€ê°€ ë§ìœ¼ë¯€ë¡œ ì¢‹ì§€ ì•Šë‹¤;
 	const MapID _currentMapID(pPC->GetCurrentMap());    
 	const SNATIVEID& currentBaseMapID(_currentMapID.getBaseMapID());
 	const SNATIVEID& currentGaeaMapID(_currentMapID.getGaeaMapID());
@@ -1368,36 +1372,36 @@ BOOL GLGaeaServer::EnterLand( const DWORD dwCharDbNum, const SNATIVEID toGaeaMap
     }
 
 // 	if ( currentGaeaMapID == toGaeaMapID )
-// 	{ // ½ÃÀÛ Áö¿ª°ú µµÂø Áö¿ªÀÌ µ¿ÀÏ ÇÏ´Ù¸é À§Ä¡¸¸ ¹Ù²Ù¾î ÁØ´Ù;
-//         //	Note : ÀÚ½ÅÀÌ º» ÁÖº¯ ¼¿À» Á¤¸®.
+// 	{ // ì‹œì‘ ì§€ì—­ê³¼ ë„ì°© ì§€ì—­ì´ ë™ì¼ í•˜ë‹¤ë©´ ìœ„ì¹˜ë§Œ ë°”ê¾¸ì–´ ì¤€ë‹¤;
+//         //	Note : ìì‹ ì´ ë³¸ ì£¼ë³€ ì…€ì„ ì •ë¦¬.
 //         pPC->ResetViewAround ();
-//         // ÇöÀç È°¼ºÈ­µÈ ½ºÅ³ Å¬¸®¾î;
+//         // í˜„ì¬ í™œì„±í™”ëœ ìŠ¤í‚¬ í´ë¦¬ì–´;
 //         pPC->ActiveSkillClear();
-//         //	Note : »õ·Î¿î ¸Ê À§Ä¡·Î ³»ºñ°ÔÀÌ¼Ç ÃÊ±âÈ­.
+//         //	Note : ìƒˆë¡œìš´ ë§µ ìœ„ì¹˜ë¡œ ë‚´ë¹„ê²Œì´ì…˜ ì´ˆê¸°í™”.
 // 		pPC->SetNavi(pToLandMan->GetNavi(), vStartPos);
 // 		pPC->ResetAction();
 // 		return TRUE;
 // 	}
 
     if ( pPC->m_pQuadNode == NULL )
-    { // pPC->m_pQuadNode °¡ NULLÀÌ³Ä ¾Æ´Ï³Ä´Â Å¬¶óÀÌ¾ğÆ®¿¡ ÀÇÇØ¼­ °áÁ¤ µÈ´Ù;
-		// Å¬¶óÀÌ¾ğÆ®¿¡¼­ ·Îµù ÈÄ frameMove¿¡ ÀÇÇØ Àû´çÇÑ ½Ã°£ÀÌ Áö³ª¸é ÆĞÅ¶À» º¸³»°í,
-		// ±×¶§ ¼­¹öÀÇ GetViewAround()¸¦ ÅëÇØ pPC->m_pQuadNode¸¦ ¼³Á¤ ÇÑ´Ù;
-		// ÀÇµµµÇÁö ¾ÊÀº ½ÃÁ¡¿¡¼­ÀÇ ¿äÃ»ÀÇ °æ¿ì ÇØ´ç ¿äÃ»ÀÌ Á¶ÀÛµÈ °æ¿ì¶ó¸é
-		// ÀÌÀü°ú °°ÀÌ ·Î±×¸¸ Âï°í ³¡³¾°ÍÀÌ ¾Æ´Ï¶ó ·Î±× + Ã³¸®°¡ °°ÀÌ µé¾î°¡¾ß ÇÑ´Ù;
-		// ´õºÒ¾î Á¶ÀÛ µÇÁö ¾ÊÀº °æ¿ì¿¡´Â ±ò²ûÇÏ°Ô Ã³¸® ÇÒ ¼ö ÀÖµµ·Ï ÇØ¾ßÁö,
-		// ÀÌÀüÃ³·³ ´ú·· ·Î±×¸¸ ÇÏ³ª ´ú·· ³²±â´Â°ÍÀº ¿ÇÁö ¾Ê´Ù;
+    { // pPC->m_pQuadNode ê°€ NULLì´ëƒ ì•„ë‹ˆëƒëŠ” í´ë¼ì´ì–¸íŠ¸ì— ì˜í•´ì„œ ê²°ì • ëœë‹¤;
+		// í´ë¼ì´ì–¸íŠ¸ì—ì„œ ë¡œë”© í›„ frameMoveì— ì˜í•´ ì ë‹¹í•œ ì‹œê°„ì´ ì§€ë‚˜ë©´ íŒ¨í‚·ì„ ë³´ë‚´ê³ ,
+		// ê·¸ë•Œ ì„œë²„ì˜ GetViewAround()ë¥¼ í†µí•´ pPC->m_pQuadNodeë¥¼ ì„¤ì • í•œë‹¤;
+		// ì˜ë„ë˜ì§€ ì•Šì€ ì‹œì ì—ì„œì˜ ìš”ì²­ì˜ ê²½ìš° í•´ë‹¹ ìš”ì²­ì´ ì¡°ì‘ëœ ê²½ìš°ë¼ë©´
+		// ì´ì „ê³¼ ê°™ì´ ë¡œê·¸ë§Œ ì°ê³  ëë‚¼ê²ƒì´ ì•„ë‹ˆë¼ ë¡œê·¸ + ì²˜ë¦¬ê°€ ê°™ì´ ë“¤ì–´ê°€ì•¼ í•œë‹¤;
+		// ë”ë¶ˆì–´ ì¡°ì‘ ë˜ì§€ ì•Šì€ ê²½ìš°ì—ëŠ” ê¹”ë”í•˜ê²Œ ì²˜ë¦¬ í•  ìˆ˜ ìˆë„ë¡ í•´ì•¼ì§€,
+		// ì´ì „ì²˜ëŸ¼ ëœë  ë¡œê·¸ë§Œ í•˜ë‚˜ ëœë  ë‚¨ê¸°ëŠ”ê²ƒì€ ì˜³ì§€ ì•Šë‹¤;
 
         sc::writeLogError(sc::string::format("!pPC->m_pQuadNode NULL, %d %d %d",
             pPC->m_CharDbNum, currentBaseMapID.dwID, toGaeaMapID.dwID ));
     }
 
-    //	Note : ÀÚ½ÅÀÌ º» ÁÖº¯ ¼¿À» Á¤¸®.
+    //	Note : ìì‹ ì´ ë³¸ ì£¼ë³€ ì…€ì„ ì •ë¦¬.
     pPC->ResetViewAround ();
-	// ÇöÀç È°¼ºÈ­µÈ ½ºÅ³ Å¬¸®¾î;
+	// í˜„ì¬ í™œì„±í™”ëœ ìŠ¤í‚¬ í´ë¦¬ì–´;
 	pPC->ActiveSkillClear();
 
-    //	Note : Á¾Àü ¸Ê¿¡ ÀÖ´ø °ü¸® ³ëµå »èÁ¦.
+    //	Note : ì¢…ì „ ë§µì— ìˆë˜ ê´€ë¦¬ ë…¸ë“œ ì‚­ì œ.
     //
 	const MapID& _landMapID(pCurrentLandMan->GetMapID());	
 	if ( pCurrentLandMan->AddGlobPcDelList(pPC->m_pCharNodeInLand) == false )
@@ -1422,11 +1426,11 @@ BOOL GLGaeaServer::EnterLand( const DWORD dwCharDbNum, const SNATIVEID toGaeaMap
 			unsigned int(pPC->m_pQuadNode)));		
 	}
 
-    // Note : Á¾Àü ¸Ê¿¡ÀÖ´ø ¼ÒÈ¯¼ö »èÁ¦
+    // Note : ì¢…ì „ ë§µì—ìˆë˜ ì†Œí™˜ìˆ˜ ì‚­ì œ
     //
     DropOutAllSummon ( pPC );
 
-    //	Note : »õ·Î¿î ¸Ê À§Ä¡·Î ³»ºñ°ÔÀÌ¼Ç ÃÊ±âÈ­.
+    //	Note : ìƒˆë¡œìš´ ë§µ ìœ„ì¹˜ë¡œ ë‚´ë¹„ê²Œì´ì…˜ ì´ˆê¸°í™”.
     //
     pPC->SetNavi ( pToLandMan->GetNavi(), vStartPos );
 
@@ -1435,7 +1439,7 @@ BOOL GLGaeaServer::EnterLand( const DWORD dwCharDbNum, const SNATIVEID toGaeaMap
     //
     pToLandMan->EnterLand(pPC);
 
-    // Áß±¹ÀÏ °æ¿ì GainTypeÀ» ÃÊ±âÈ­ ÇÏ¿© ¸Ş½ÃÁö¸¦ ÇÑ ¹ø ´õ ¶ç¿ì°Ô ÇÑ´Ù.
+    // ì¤‘êµ­ì¼ ê²½ìš° GainTypeì„ ì´ˆê¸°í™” í•˜ì—¬ ë©”ì‹œì§€ë¥¼ í•œ ë²ˆ ë” ë„ìš°ê²Œ í•œë‹¤.
 #ifdef CH_PARAM_USEGAIN //chinatest%%%
     pPC->m_ChinaGainType = 255;
 #endif
@@ -1445,14 +1449,14 @@ BOOL GLGaeaServer::EnterLand( const DWORD dwCharDbNum, const SNATIVEID toGaeaMap
     pPC->m_pCellNode = NULL;
 
     // PET
-    // ¸ÊÀÌµ¿½Ã Pet »èÁ¦
+    // ë§µì´ë™ì‹œ Pet ì‚­ì œ
     DropOutPET ( pPC->m_dwPetGUID, false, true );
 
     // VEHICLE
     SetActiveVehicle( pPC->ClientSlot(), pPC->GetGaeaID(), false );
     
 
-    // ÀÚ½ÅÀÇ ¹öÇÁ¿Í »óÅÂÀÌ»ó È¿°ú¸¦ ¸ğµÎ »ç¶óÁö°Ô ÇØÁØ´Ù.
+    // ìì‹ ì˜ ë²„í”„ì™€ ìƒíƒœì´ìƒ íš¨ê³¼ë¥¼ ëª¨ë‘ ì‚¬ë¼ì§€ê²Œ í•´ì¤€ë‹¤.
     if( currentGaeaMapID != toGaeaMapID )
     {
         for ( int i=0; i<EMBLOW_MULTI; ++i )
@@ -1461,7 +1465,7 @@ BOOL GLGaeaServer::EnterLand( const DWORD dwCharDbNum, const SNATIVEID toGaeaMap
         for ( int i=SKILLFACT_INDEX_NORMAL_START; i<SKILLFACT_INDEX_NORMAL_END; ++i )
             pPC->RESETSKEFF ( i );
 
-        // CP ÃÊ±âÈ­ ¸ÊÀÎÁö È®ÀÎ
+        // CP ì´ˆê¸°í™” ë§µì¸ì§€ í™•ì¸
         if ( pToLandMan->IsCPReset() )
         {
             pPC->ResetCP();
@@ -1470,7 +1474,7 @@ BOOL GLGaeaServer::EnterLand( const DWORD dwCharDbNum, const SNATIVEID toGaeaMap
 
     pPC->ResetAction();
 
-    // ÀÎ´øÀÎ °æ¿ì ¼º°øÀ» ¿¡ÀÌÀüÆ® ¼­¹ö¿¡ ¾Ë¸²
+    // ì¸ë˜ì¸ ê²½ìš° ì„±ê³µì„ ì—ì´ì „íŠ¸ ì„œë²„ì— ì•Œë¦¼
     if ( (pPC != NULL) && (pToLandMan->GetInstantType() == SMAPNODE::EMINSTANCE_OLD_INSTANCE) )
     {
         GLMSG::SNET_CREATE_INSTANT_MAP_FB NetMsgFB;	//FA
@@ -1487,7 +1491,7 @@ BOOL GLGaeaServer::EnterLand( const DWORD dwCharDbNum, const SNATIVEID toGaeaMap
 }
 
 // *****************************************************
-// Desc: ¸ÊÀÌµ¿ ¿äÃ» Ã³¸®
+// Desc: ë§µì´ë™ ìš”ì²­ ì²˜ë¦¬
 // *****************************************************
 
 BOOL GLGaeaServer::RequestMoveMapPC ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* pMsg )
@@ -1502,7 +1506,7 @@ BOOL GLGaeaServer::RequestMoveMapPC ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 		return FALSE;
 	}
 
-	/// Ãâ¹ß ¸ÊÀÇ °ÔÀÌÆ® ¸Å´ÏÀú¸¦ ±¸ÇÑ´Ù;
+	/// ì¶œë°œ ë§µì˜ ê²Œì´íŠ¸ ë§¤ë‹ˆì €ë¥¼ êµ¬í•œë‹¤;
 	GLLandMan* const pLand = pChar->GetLandMan();
 	if ( NULL == pLand )
 	{
@@ -1525,7 +1529,7 @@ BOOL GLGaeaServer::RequestMoveMapPC ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 		return FALSE;
 	}
 
-	/// µµÂø ¸ÊÀÌ ¿Ã¹Ù¸¥Áö È®ÀÎÇÑ´Ù;
+	/// ë„ì°© ë§µì´ ì˜¬ë°”ë¥¸ì§€ í™•ì¸í•œë‹¤;
 	SNATIVEID sBaseMapID = pOutGate->GetToMapID( pNetMsg->dwGateToIndex );
 	GLLandMan* pArriveMapLand = GetLand( sBaseMapID );
 	if ( NULL == pArriveMapLand )
@@ -1538,7 +1542,7 @@ BOOL GLGaeaServer::RequestMoveMapPC ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 		return FALSE;		
 	}
 	
-	/// ÀÌµ¿ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù;
+	/// ì´ë™ ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤;
 	MoveSystem::SMOVE_INFO sMoveInfo;
 	sMoveInfo.emMoveType = MoveSystem::EMMOVE_TYPE_GATE;
 	sMoveInfo.dwChaDBNum = pChar->CharDbNum();
@@ -1546,7 +1550,7 @@ BOOL GLGaeaServer::RequestMoveMapPC ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 	sMoveInfo.sMapID = sBaseMapID;
 	sMoveInfo.dwGateID = pOutGate->GetToGateID( pNetMsg->dwGateToIndex );
 
-	/// ÀÌµ¿ÇÑ´Ù;
+	/// ì´ë™í•œë‹¤;
 	GLMSG::SNETREQ_GATEOUT_FB sNetMsgGateOutFB;
 	sNetMsgGateOutFB.dwChaNum = pChar->CharDbNum();
 	if ( false == MoveSystem::CMoveManagerField::Instance()->MoveMap( sMoveInfo ) )
@@ -1717,7 +1721,7 @@ BOOL GLGaeaServer::TransferChar(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERI
 
 			if(pmsg->wOnlye4DBSave)
 			{
-				//Ä³¸¯ÅÍ DB ÀúÀå
+				//ìºë¦­í„° DB ì €ì¥
 				GLChar *pChar = NEW_CHAR(wb::UNKNOWN_COUNTRY);
 
 				if (!pChar)
@@ -1835,7 +1839,7 @@ BOOL GLGaeaServer::TransferCharJoinAF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 		else
 		{
 			//
-			//Agent ¿¡ ÄÉ¸¯ÅÍÀÇ Á¢¼Ó ¼º°øÀ» ¾Ë¸² (Agent °¡ Client ¿¡°Ô »õ·Î¿î Field ¼­¹ö¿¡ Á¢¼ÓÇÏ°Ô ¿äÃ»)	
+			//Agent ì— ì¼€ë¦­í„°ì˜ ì ‘ì† ì„±ê³µì„ ì•Œë¦¼ (Agent ê°€ Client ì—ê²Œ ìƒˆë¡œìš´ Field ì„œë²„ì— ì ‘ì†í•˜ê²Œ ìš”ì²­)	
 			//
             SNATIVEID NewMapID(dwMapID);
 //             GLLandMan* pLandMan = pCharInit->m_pLandMan;
@@ -1859,7 +1863,7 @@ BOOL GLGaeaServer::TransferCharJoinAF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 }
 
 // *****************************************************
-// Agent ÀÇ ÀÌµ¿·ÎÁ÷ ¼öÇà°ü·Ã ¼º°ø & ½ÇÆĞ ¿©ºÎ;
+// Agent ì˜ ì´ë™ë¡œì§ ìˆ˜í–‰ê´€ë ¨ ì„±ê³µ & ì‹¤íŒ¨ ì—¬ë¶€;
 // *****************************************************
 // Agent -> Field;
 BOOL GLGaeaServer::RequestMoveMapStateFC ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* pMsg )
@@ -1875,7 +1879,7 @@ BOOL GLGaeaServer::RequestMoveMapStateFC ( DWORD dwClientID, DWORD dwGaeaID, NET
 }
 
 // *****************************************************
-// Desc: ÇÊµå¼­¹ö¿¡¼­ ¶°³ª°¨À» ¾Ë¸²;
+// Desc: í•„ë“œì„œë²„ì—ì„œ ë– ë‚˜ê°ì„ ì•Œë¦¼;
 // *****************************************************
 // Agent -> Field;
 BOOL GLGaeaServer::RequestFieldSvrOut ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* pMsg )
@@ -1894,7 +1898,7 @@ BOOL GLGaeaServer::RequestFieldSvrOut ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 
 //	pChar->ReportPositionToAgent();
 
-	//´ë·ÃÃë¼Ò
+	//ëŒ€ë ¨ì·¨ì†Œ
 	const SCONFTING& sCONFTING = pChar->GETCONFRONTING();
 	if (sCONFTING.IsCONFRONTING())
 	{
@@ -1946,7 +1950,7 @@ BOOL GLGaeaServer::RequestFieldSvrOut ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 	GLLandMan* const pLand(pChar->GetLandMan());
 
 	if ( pmsgOut->bSameFieldServer == FALSE )
-	{ // °°Àº ÇÊµå ¼­¹ö ³»¿¡¼­ÀÇ ÀÌµ¿ÀÎ °æ¿ì ÁøÀÔÇÒ¶§ ÀÌº¥Æ®°¡ ¹ß»ıÇÏ¹Ç·Î ÀÌ°÷¿¡¼­´Â Ãë¼Ò ÇÑ´Ù;
+	{ // ê°™ì€ í•„ë“œ ì„œë²„ ë‚´ì—ì„œì˜ ì´ë™ì¸ ê²½ìš° ì§„ì…í• ë•Œ ì´ë²¤íŠ¸ê°€ ë°œìƒí•˜ë¯€ë¡œ ì´ê³³ì—ì„œëŠ” ì·¨ì†Œ í•œë‹¤;
 		const SNATIVEID& previousMapID = pLand == 0 ? SNATIVEID(false) : pLand->GetGaeaMapID();
 		GLMSG::NET_INSTANCE_MOVE_MAP _moveMapMessage(pChar->CharDbNum(), previousMapID, pChar->GetPosition(), GetFieldSvrID(), pmsgOut->targetMapID);
 		SENDTOMYSELF(&_moveMapMessage);
@@ -1996,7 +2000,7 @@ BOOL GLGaeaServer::RequestFieldSvrOut ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 }
 
 // *****************************************************
-// Desc: ·¹º§ ¾÷½Ã ÇöÀç ¸Ê¿¡ ¸Ó¹°·¯ ÀÖÁö ¾Ê¾Æ¾ß ÇÏ´Â °æ¿ì
+// Desc: ë ˆë²¨ ì—…ì‹œ í˜„ì¬ ë§µì— ë¨¸ë¬¼ëŸ¬ ìˆì§€ ì•Šì•„ì•¼ í•˜ëŠ” ê²½ìš°
 // *****************************************************
 BOOL GLGaeaServer::RequestMustLeaveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* pMsg )
 {
@@ -2019,7 +2023,7 @@ BOOL GLGaeaServer::RequestMustLeaveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 	DWORD dwGATEID = pNetMsg->dwGATEID;
 	D3DXVECTOR3 vPOS( 0.f, 0.f, 0.f );
 
-	/// ÀÌµ¿ °¡´ÉÇÑÁö Ã¼Å©ÇÑ´Ù;
+	/// ì´ë™ ê°€ëŠ¥í•œì§€ ì²´í¬í•œë‹¤;
 	GLMSG::SNETPC_REQ_MUST_LEAVE_MAP_FB sNetMsgFB;
 
 	if ( dwGATEID == UINT_MAX )				
@@ -2053,21 +2057,21 @@ BOOL GLGaeaServer::RequestMustLeaveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 		return FALSE;
 	}
 
-	/// ÀÌµ¿ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù;
+	/// ì´ë™ ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤;
 	MoveSystem::SMOVE_INFO sMoveInfo;
 	sMoveInfo.dwChaDBNum = pChar->CharDbNum();
 	sMoveInfo.sMapID = sMAPID;
 	sMoveInfo.dwGateID = dwGATEID;
 	sMoveInfo.vPosition = vPOS;
 
-	/// ÀÌµ¿ÇÑ´Ù;
+	/// ì´ë™í•œë‹¤;
 	if ( false == MoveSystem::CMoveManagerField::Instance()->MoveMap( sMoveInfo ) )
 		return FALSE;
 
 	return TRUE;
 
 	/*// PET
-	// ¸ÊÀÌµ¿½Ã Pet »èÁ¦
+	// ë§µì´ë™ì‹œ Pet ì‚­ì œ
 	DropOutPET ( pPC->m_dwPetGUID, true, true );
 
 	//VEHICLE
@@ -2076,7 +2080,7 @@ BOOL GLGaeaServer::RequestMustLeaveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 	// SUMMON
 	DropOutAllSummon ( pPC );
 
-	// ¸ÅÅ©·Î°¡ ÄÑÁ®ÀÖ´Ù¸é ¸ÊÀÌµ¿½Ã ²ö´Ù;
+	// ë§¤í¬ë¡œê°€ ì¼œì ¸ìˆë‹¤ë©´ ë§µì´ë™ì‹œ ëˆë‹¤;
 	if ( pPC->IsActState(EM_ACT_MACROMODE) )
 	{
 		pPC->MacroOnOff(false);
@@ -2084,7 +2088,7 @@ BOOL GLGaeaServer::RequestMustLeaveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 		SENDTOCLIENT ( pPC->ClientSlot(), &msg );
 	}
 
-	//	Note : ´Ù¸¥ ÇÊµå ¼­¹öÀÏ °æ¿ì.
+	//	Note : ë‹¤ë¥¸ í•„ë“œ ì„œë²„ì¼ ê²½ìš°.
 	if ( pMapNode->GetFieldServerNum()!=m_dwFieldSvrID )
 	{
 		GLMSG::SNETPC_REQ_MUST_LEAVE_MAP_AG NetMsgAg;
@@ -2096,8 +2100,8 @@ BOOL GLGaeaServer::RequestMustLeaveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 	}
     else
     {
-        // ÁÖÀÇ!: RequestInvenRecallThisSvr ÇÔ¼ö È£Ãâ ÈÄ¿¡´Â ÄÉ¸¯ÅÍÀÇ ÇöÀç mapID°¡ ÀÌµ¿ÇÏ´Â mapID·Î º¯°æµÇ¾î¹ö¸²;
-        // ±×·¡¼­ ÇöÀç ¸Ê Á¤º¸´Â pChar->GetCurrentMapID() ¸¦ »ç¿ëÇÏ¸é ¾ÈµÈ´Ù .SNATIVEID sCurMapID = pChar->m_sMapID; ¸¦ »ç¿ëÇÏ¿©¾ß ÇÑ´Ù.;
+        // ì£¼ì˜!: RequestInvenRecallThisSvr í•¨ìˆ˜ í˜¸ì¶œ í›„ì—ëŠ” ì¼€ë¦­í„°ì˜ í˜„ì¬ mapIDê°€ ì´ë™í•˜ëŠ” mapIDë¡œ ë³€ê²½ë˜ì–´ë²„ë¦¼;
+        // ê·¸ë˜ì„œ í˜„ì¬ ë§µ ì •ë³´ëŠ” pChar->GetCurrentMapID() ë¥¼ ì‚¬ìš©í•˜ë©´ ì•ˆëœë‹¤ .SNATIVEID sCurMapID = pChar->m_sMapID; ë¥¼ ì‚¬ìš©í•˜ì—¬ì•¼ í•œë‹¤.;
         const MapID sCurMapID(pPC->GetCurrentMap());
 
 		BOOL bOK = RequestInvenRecallThisSvr ( pPC, sMAPID, dwGATEID, vPOS );
@@ -2107,7 +2111,7 @@ BOOL GLGaeaServer::RequestMustLeaveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 			return FALSE;
 		}
 		
-		// ¹öÇÁ¿Í »óÅÂÀÌ»ó Á¦°Å
+		// ë²„í”„ì™€ ìƒíƒœì´ìƒ ì œê±°
 		if ( sCurMapID != sMAPID )
 		{
 			for ( int i=0; i<EMBLOW_MULTI; ++i )
@@ -2115,7 +2119,7 @@ BOOL GLGaeaServer::RequestMustLeaveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 			for ( int i=SKILLFACT_INDEX_NORMAL_START; i<SKILLFACT_INDEX_NORMAL_END; ++i )
 				pPC->RESETSKEFF ( i );
 			
-			// CP ÃÊ±âÈ­ ¸ÊÀÎÁö È®ÀÎ
+			// CP ì´ˆê¸°í™” ë§µì¸ì§€ í™•ì¸
 			if ( pMapNode->IsCombatPointReset() )
 			{
 				pPC->ResetCP();
@@ -2124,7 +2128,7 @@ BOOL GLGaeaServer::RequestMustLeaveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 
 		pPC->ResetAction();
 
-		//	Note : ¸ã ÀÌµ¿ ¼º°øÀ» ¾Ë¸².
+		//	Note : ë©¥ ì´ë™ ì„±ê³µì„ ì•Œë¦¼.
 		//
 		GLMSG::SNETPC_REQ_RECALL_FB NetRecallFB;
 		NetRecallFB.dwChaNum = pPC->CharDbNum();
@@ -2141,7 +2145,7 @@ BOOL GLGaeaServer::RequestMustLeaveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 
 
 // *****************************************************
-// Desc: Å¬¶óÀÌ¾ğÆ® ÀÎ´ø ¸Ê »ı¼º ¿äÃ» Ã³¸® 
+// Desc: í´ë¼ì´ì–¸íŠ¸ ì¸ë˜ ë§µ ìƒì„± ìš”ì²­ ì²˜ë¦¬ 
 // *****************************************************
 //CF
 BOOL GLGaeaServer::RequestCreateInstantMapReq( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg )
@@ -2194,7 +2198,7 @@ BOOL GLGaeaServer::RequestCreateInstantMapReq( DWORD dwClientID, DWORD dwGaeaID,
 		return FALSE;
 	}
 
-	// ÀÌÀü ¸ÊÀÇ ½ºÅ©¸³Æ®¿¡ °ÔÀÌÆ® ÀÌµ¿¿¡ °üÇÑ Á¦¾î¸¦ ¹¯´Â´Ù.;
+	// ì´ì „ ë§µì˜ ìŠ¤í¬ë¦½íŠ¸ì— ê²Œì´íŠ¸ ì´ë™ì— ê´€í•œ ì œì–´ë¥¼ ë¬»ëŠ”ë‹¤.;
 	InstanceSystem::InstanceField* const pInstance(pLand->GetScriptInstance());
 	if ( pInstance != NULL )
 	{
@@ -2210,10 +2214,10 @@ BOOL GLGaeaServer::RequestCreateInstantMapReq( DWORD dwClientID, DWORD dwGaeaID,
 		return FALSE;
 	}
 
-	// ¼­¹ö¿¡¼­ °Ë»öµÈ °ÔÀÌÆ®
+	// ì„œë²„ì—ì„œ ê²€ìƒ‰ëœ ê²Œì´íŠ¸
 	PDXLANDGATE pLandGateInServer = pLandGateMan->DetectGate(pPC->GetPosition());
 
-	// ÁøÀÔÁ¶°Ç °Ë»ç
+	// ì§„ì…ì¡°ê±´ ê²€ì‚¬
 	if(pPC->UserLevel() < USER_USER_GM)
 	{
 		EMREQFAIL emReqFail(EMREQUIRE_COMPLETE);
@@ -2222,46 +2226,46 @@ BOOL GLGaeaServer::RequestCreateInstantMapReq( DWORD dwClientID, DWORD dwGaeaID,
 
 		if(emReqFail != EMREQUIRE_COMPLETE)
 		{
-			//	Åë°ú ±ÇÇÑÀÌ ¾øÀ½.
+			//	í†µê³¼ ê¶Œí•œì´ ì—†ìŒ.
 			NetMsgFB.emFB = EMCHAR_CREATE_INSTANT_MAP_FAIL_CONDITION;
 			SENDTOCLIENT(pPC->ClientSlot(), &NetMsgFB);
 			return FALSE;
 		}
 
-		// ¼­¹ö¿¡¼­ °Ë»öÇÑ °ÔÀÌÆ®°¡ ¾øÀ» °æ¿ì ( ´ë¸¸ GS Åø¿¡ ´ëÃ³ )
+		// ì„œë²„ì—ì„œ ê²€ìƒ‰í•œ ê²Œì´íŠ¸ê°€ ì—†ì„ ê²½ìš° ( ëŒ€ë§Œ GS íˆ´ì— ëŒ€ì²˜ )
 		if(!pLandGateInServer || !(pLandGateInServer->GetFlags()&DxLandGate::GATE_OUT))
 			goto _CreteInstantMapReqError;
 
-		// ÆÄÆ¼¸ÊÀÌ³ª ¿øÁ¤´ë¸ÊÀÏ °æ¿ì ÆÄÆ¼³ª ¿øÁ¤´ë¿¡ °¡ÀÔµÇ¾î ÀÖ´ÂÁö È®ÀÎ
+		// íŒŒí‹°ë§µì´ë‚˜ ì›ì •ëŒ€ë§µì¼ ê²½ìš° íŒŒí‹°ë‚˜ ì›ì •ëŒ€ì— ê°€ì…ë˜ì–´ ìˆëŠ”ì§€ í™•ì¸
 		{
 			GLMSG::SNETREQ_GATEOUT_FB NetMsgPartyMapFB;
 			NetMsgPartyMapFB.sMapID = MapID(pMapNode->GetId(), pMapNode->GetId());
 			NetMsgPartyMapFB.emFB = EMCHAR_GATEOUT_PARTYMAP;
 
-			// ÆÄÆ¼¸Ê?
+			// íŒŒí‹°ë§µ?
 			if( true == pMapNode->IsPartyMap() && false == pMapNode->IsExpeditionMap() )
 			{
-				// ÆÄÆ¼ °¡ÀÔ ¾ÈµÇ¾î ÀÖ°Å³ª ¿øÁ¤´ë¶ó¸é
+				// íŒŒí‹° ê°€ì… ì•ˆë˜ì–´ ìˆê±°ë‚˜ ì›ì •ëŒ€ë¼ë©´
 				if( false == pPC->isValidParty() || true == pPC->isValidExpedition() )
 				{
 					SENDTOCLIENT( pPC->ClientSlot(), &NetMsgPartyMapFB );
 					return FALSE;
 				}
 			}
-			// ¿øÁ¤´ë¸Ê?
+			// ì›ì •ëŒ€ë§µ?
 			else if( false == pMapNode->IsPartyMap() && true == pMapNode->IsExpeditionMap() )
 			{
-				// ¿øÁ¤´ë°¡ ¾Æ´Ï¶ó¸é
+				// ì›ì •ëŒ€ê°€ ì•„ë‹ˆë¼ë©´
 				if( false == pPC->isValidExpedition() )
 				{
 					SENDTOCLIENT( pPC->ClientSlot(), &NetMsgPartyMapFB );
 					return FALSE;
 				}
 			}
-			// µÑ´Ù?
+			// ë‘˜ë‹¤?
 			else if( true == pMapNode->IsPartyMap() && true == pMapNode->IsExpeditionMap() )
 			{
-				// ÆÄÆ¼ °¡ÀÔ ¾ÈµÇ¾î ÀÖ´Ù¸é
+				// íŒŒí‹° ê°€ì… ì•ˆë˜ì–´ ìˆë‹¤ë©´
 				if( false == pPC->isValidParty() )
 				{
 					SENDTOCLIENT( pPC->ClientSlot(), &NetMsgPartyMapFB );
@@ -2272,7 +2276,7 @@ BOOL GLGaeaServer::RequestCreateInstantMapReq( DWORD dwClientID, DWORD dwGaeaID,
 	}
 
 
-	// ÀÌ¹Ì »ı¼ºµÈ ÆÄÆ¼ Áß¿¡ °°Àº ÀÎ´øÀ» »ı¼ºÇÑ »ç¶÷ÀÌ ÀÖÀ»°æ¿ìÀÇ Ã³¸®
+	// ì´ë¯¸ ìƒì„±ëœ íŒŒí‹° ì¤‘ì— ê°™ì€ ì¸ë˜ì„ ìƒì„±í•œ ì‚¬ëŒì´ ìˆì„ê²½ìš°ì˜ ì²˜ë¦¬
 	if (pPC->isValidParty())
 	{
 		SET_INSTANTMAP_ID_ITER iter = m_setInstantMapIDs.begin();
@@ -2296,7 +2300,7 @@ BOOL GLGaeaServer::RequestCreateInstantMapReq( DWORD dwClientID, DWORD dwGaeaID,
 			if ( pPC->GetPartyID() != pLandMan->GetInstantMapHostID() )
 				continue;
 
-			// ÀÎ´ø »èÁ¦ ´ë±âÅ¸´Â Áß
+			// ì¸ë˜ ì‚­ì œ ëŒ€ê¸°íƒ€ëŠ” ì¤‘
 			if(pLandMan->Empty() || pLandMan->IsExcessiveLimitTime())
 			{
 				sc::writeLogDebug(sc::string::format( "Create Instant Map Failed. EMCHAR_CREATE_INSTANT_MAP_FAIL_NOT_STATE., Name[%1%], CurMapID[%2%/%3%]",
@@ -2318,11 +2322,11 @@ BOOL GLGaeaServer::RequestCreateInstantMapReq( DWORD dwClientID, DWORD dwGaeaID,
 		}
 	}	
 
-    //mjeon.¼­¹ö »ó¿¡ °¡¿ë ¹°¸® ¸Ş¸ğ¸®°¡ 100MB ÀÌÇÏÀÎ °æ¿ì¿¡´Â ´õ ÀÌ»ó ÀÎ´øÀ» »ı¼ºÇÏÁö ¾Ê´Â´Ù.
+    //mjeon.ì„œë²„ ìƒì— ê°€ìš© ë¬¼ë¦¬ ë©”ëª¨ë¦¬ê°€ 100MB ì´í•˜ì¸ ê²½ìš°ì—ëŠ” ë” ì´ìƒ ì¸ë˜ì„ ìƒì„±í•˜ì§€ ì•ŠëŠ”ë‹¤.
 
     DWORD dwPhysicalMemAvailMB = (DWORD)(sc::getMemoryPhysicalAvail() / 1048576);	// 1048576 = 1024 * 1024
 
-    if (dwPhysicalMemAvailMB <= 100)	//¿©À¯ ¹°¸® ¸Ş¸ğ¸®°¡ 100MB ÀÌÇÏ
+    if (dwPhysicalMemAvailMB <= 100)	//ì—¬ìœ  ë¬¼ë¦¬ ë©”ëª¨ë¦¬ê°€ 100MB ì´í•˜
     {
         sc::writeLogError(sc::string::format("More memory is required for creating instance maps: only %1% (MB) is available !!", dwPhysicalMemAvailMB));
 
@@ -2345,7 +2349,7 @@ _CreteInstantMapReqError:
 }
 
 // *****************************************************
-// Desc: Å¬¶óÀÌ¾ğÆ® ÀÎ´ø ¸Ê »ı¼º ¿äÃ» Ã³¸® 
+// Desc: í´ë¼ì´ì–¸íŠ¸ ì¸ë˜ ë§µ ìƒì„± ìš”ì²­ ì²˜ë¦¬ 
 // *****************************************************
 BOOL GLGaeaServer::RequestInstantMapMoveOut( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg )
 {
@@ -2383,7 +2387,7 @@ BOOL GLGaeaServer::RequestInstantMapMoveOut( DWORD dwClientID, DWORD dwGaeaID, N
 }
 
 // *****************************************************
-// Desc: Å¬¶óÀÌ¾ğÆ®ÀÇ °ÔÀÌÆ® ÀÌµ¿ ¿äÃ» Ã³¸®
+// Desc: í´ë¼ì´ì–¸íŠ¸ì˜ ê²Œì´íŠ¸ ì´ë™ ìš”ì²­ ì²˜ë¦¬
 // *****************************************************
 BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
@@ -2449,8 +2453,8 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		goto _GateOutError;
 	}
 
-    // ÀÌÀü ¸ÊÀÇ ½ºÅ©¸³Æ®¿¡ °ÔÀÌÆ® ÀÌµ¿¿¡ °üÇÑ Á¦¾î¸¦ ¹¯´Â´Ù.;
-    //! ÁÖÀÇ: Gate 0¹øÀ¸·Î ¿À´Â°ÍÀÌ ²À ½ÇÁ¦ °ÔÀÌÆ® ÀÌµ¿»Ó¸¸ÀÌ ¾Æ´Ï¶ó ¸Ê ÀÔÀåÁ¶°ÇÀÌ ¾È¸Â°Ô µÇ¾î¼­ ÆÃ°ÜÁú¶§µµ Gate0À» »ç¿ëÇÑ´Ù;
+    // ì´ì „ ë§µì˜ ìŠ¤í¬ë¦½íŠ¸ì— ê²Œì´íŠ¸ ì´ë™ì— ê´€í•œ ì œì–´ë¥¼ ë¬»ëŠ”ë‹¤.;
+    //! ì£¼ì˜: Gate 0ë²ˆìœ¼ë¡œ ì˜¤ëŠ”ê²ƒì´ ê¼­ ì‹¤ì œ ê²Œì´íŠ¸ ì´ë™ë¿ë§Œì´ ì•„ë‹ˆë¼ ë§µ ì…ì¥ì¡°ê±´ì´ ì•ˆë§ê²Œ ë˜ì–´ì„œ íŒ…ê²¨ì§ˆë•Œë„ Gate0ì„ ì‚¬ìš©í•œë‹¤;
     InstanceSystem::InstanceField* const pInstance(pCurrentLand->GetScriptInstance());
     if ( pInstance != NULL )
 	{
@@ -2466,10 +2470,10 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		return TRUE;
 	}
 
-	// ¼­¹ö¿¡¼­ °Ë»öµÈ °ÔÀÌÆ®
+	// ì„œë²„ì—ì„œ ê²€ìƒ‰ëœ ê²Œì´íŠ¸
 	PDXLANDGATE pLandGateInServer = pLandGateMan->DetectGate ( pPC->GetPosition() );
 
-	// ÁøÀÔÁ¶°Ç °Ë»ç
+	// ì§„ì…ì¡°ê±´ ê²€ì‚¬
 	if ( pPC->UserLevel() < USER_USER_GM )
 	{
 		EMREQFAIL emReqFail(EMREQUIRE_COMPLETE);
@@ -2477,49 +2481,49 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		emReqFail = pRequire->ISCOMPLETE ( pPC ); 
 		if ( emReqFail != EMREQUIRE_COMPLETE )
 		{
-			//	Åë°ú ±ÇÇÑÀÌ ¾øÀ½.
+			//	í†µê³¼ ê¶Œí•œì´ ì—†ìŒ.
 			NetMsgFB.emFB = EMCHAR_GATEOUT_CONDITION;
 			SENDTOCLIENT ( pPC->ClientSlot(), &NetMsgFB );
 			return FALSE;
 		}
 
-		// ¼­¹ö¿¡¼­ °Ë»öÇÑ °ÔÀÌÆ®°¡ ¾øÀ» °æ¿ì ( ´ë¸¸ GS Åø¿¡ ´ëÃ³ )
+		// ì„œë²„ì—ì„œ ê²€ìƒ‰í•œ ê²Œì´íŠ¸ê°€ ì—†ì„ ê²½ìš° ( ëŒ€ë§Œ GS íˆ´ì— ëŒ€ì²˜ )
 		if ( !pLandGateInServer || !(pLandGateInServer->GetFlags()&DxLandGate::GATE_OUT ) ) 
 		{
 			dwMoveFailed = 7; 
 			goto _GateOutError;
 		}
 
-		// ÆÄÆ¼¸ÊÀÌ³ª ¿øÁ¤´ë¸ÊÀÏ °æ¿ì ÆÄÆ¼³ª ¿øÁ¤´ë¿¡ °¡ÀÔµÇ¾î ÀÖ´ÂÁö È®ÀÎ
+		// íŒŒí‹°ë§µì´ë‚˜ ì›ì •ëŒ€ë§µì¼ ê²½ìš° íŒŒí‹°ë‚˜ ì›ì •ëŒ€ì— ê°€ì…ë˜ì–´ ìˆëŠ”ì§€ í™•ì¸
 		{
 			GLMSG::SNETREQ_GATEOUT_FB NetMsgPartyMapFB;
 			NetMsgPartyMapFB.sMapID = MapID(pMapNode->GetId(), pMapNode->GetId());
 			NetMsgPartyMapFB.emFB = EMCHAR_GATEOUT_PARTYMAP;
 
-			// ÆÄÆ¼¸Ê?
+			// íŒŒí‹°ë§µ?
 			if( true == pMapNode->IsPartyMap() && false == pMapNode->IsExpeditionMap() )
 			{
-				// ÆÄÆ¼ °¡ÀÔ ¾ÈµÇ¾î ÀÖ°Å³ª ¿øÁ¤´ë¶ó¸é
+				// íŒŒí‹° ê°€ì… ì•ˆë˜ì–´ ìˆê±°ë‚˜ ì›ì •ëŒ€ë¼ë©´
 				if( false == pPC->isValidParty() || true == pPC->isValidExpedition() )
 				{
 					SENDTOCLIENT( pPC->ClientSlot(), &NetMsgPartyMapFB );
 					return FALSE;
 				}
 			}
-			// ¿øÁ¤´ë¸Ê?
+			// ì›ì •ëŒ€ë§µ?
 			else if( false == pMapNode->IsPartyMap() && true == pMapNode->IsExpeditionMap() )
 			{
-				// ¿øÁ¤´ë°¡ ¾Æ´Ï¶ó¸é
+				// ì›ì •ëŒ€ê°€ ì•„ë‹ˆë¼ë©´
 				if( false == pPC->isValidExpedition() )
 				{
 					SENDTOCLIENT( pPC->ClientSlot(), &NetMsgPartyMapFB );
 					return FALSE;
 				}
 			}
-			// µÑ´Ù?
+			// ë‘˜ë‹¤?
 			else if( true == pMapNode->IsPartyMap() && true == pMapNode->IsExpeditionMap() )
 			{
-				// ÆÄÆ¼ °¡ÀÔ ¾ÈµÇ¾î ÀÖ´Ù¸é
+				// íŒŒí‹° ê°€ì… ì•ˆë˜ì–´ ìˆë‹¤ë©´
 				if( false == pPC->isValidParty() )
 				{
 					SENDTOCLIENT( pPC->ClientSlot(), &NetMsgPartyMapFB );
@@ -2529,7 +2533,7 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		}
 	}
 
-	// ¼±µµÀüÀåÀÌ¸é
+	// ì„ ë„ì „ì¥ì´ë©´
 	GLLandMan* pLandMan = GetLand(mapIDTarget);
 	if (pLandMan)
 	{
@@ -2537,7 +2541,7 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		{
 			if ( GLCONST_CHAR::bPKLESS ) 
 			{
-				// ¼±µµÀü ¸ÊÀº Àı´ë ¸ø µé¾î°£´Ù...
+				// ì„ ë„ì „ ë§µì€ ì ˆëŒ€ ëª» ë“¤ì–´ê°„ë‹¤...
 				NetMsgFB.emFB = EMCHAR_GATEOUT_HOLD;
 				SENDTOCLIENT ( pPC->ClientSlot(), &NetMsgFB );
 				return FALSE;
@@ -2547,7 +2551,7 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 			if ( pGuid )
 			{
 
-				// ¼±µµÀü ÀÏ¶§ ±æÆ®¹èÆ² ÁßÀÌ°Å³ª Á¾·á½Ã°£ ¹Ì´ŞÀÌ¸é ÃâÀÔ±İÁö
+				// ì„ ë„ì „ ì¼ë•Œ ê¸¸íŠ¸ë°°í‹€ ì¤‘ì´ê±°ë‚˜ ì¢…ë£Œì‹œê°„ ë¯¸ë‹¬ì´ë©´ ì¶œì…ê¸ˆì§€
 				std::tr1::shared_ptr<GLClubField> pClub = m_pClubMan->GetClub ( pPC->m_ClubDbNum );
 				if ( pClub && pGuid->m_bBattle && 
 					( pClub->GetAllBattleNum() > 0 ||
@@ -2564,7 +2568,7 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 					std::tr1::shared_ptr<GLClubField> pGuidanceClub = m_pClubMan->GetClub ( pGuid->m_dwGuidanceClub );
 					if ( pGuidanceClub )
 					{
-						// ¼±µµÅ¬·´ÀÇ µ¿¸ÍÀÌ ¾Æ´Ï¸é
+						// ì„ ë„í´ëŸ½ì˜ ë™ë§¹ì´ ì•„ë‹ˆë©´
 						if ( !pClub || !pGuidanceClub->IsAllianceGuild_COMMON ( pClub->m_DbNum, pClub->m_dwAlliance ) )
 						{
 							NetMsgFB.emFB = EMCHAR_GATEOUT_HOLD;
@@ -2580,7 +2584,7 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		{
 			if (GLCONST_CHAR::bPKLESS) 
 			{
-				// ¼±µµÀü ¸ÊÀº Àı´ë ¸ø µé¾î°£´Ù...
+				// ì„ ë„ì „ ë§µì€ ì ˆëŒ€ ëª» ë“¤ì–´ê°„ë‹¤...
 				NetMsgFB.emFB = EMCHAR_GATEOUT_HOLD;
 				SENDTOCLIENT(pPC->ClientSlot(), &NetMsgFB);
 				return FALSE;
@@ -2599,7 +2603,7 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 								
 				if ( pClub )
 				{
-					// Å¬·´¹èÆ² ÁøÇàÁßÀÏ¶§´Â ¸øµé¾î°£´Ù.
+					// í´ëŸ½ë°°í‹€ ì§„í–‰ì¤‘ì¼ë•ŒëŠ” ëª»ë“¤ì–´ê°„ë‹¤.
                     if ( pClub->GetAllBattleNum() > 0 )
 					{
 						NetMsgFB.emFB = EMCHAR_GATEOUT_CLUBBATTLE2;
@@ -2625,7 +2629,7 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 			return FALSE;
 	}
 
-	// ¸ÅÅ©·Î°¡ ÄÑÁ®ÀÖ´Ù¸é ¸ÊÀÌµ¿½Ã ²ö´Ù;
+	// ë§¤í¬ë¡œê°€ ì¼œì ¸ìˆë‹¤ë©´ ë§µì´ë™ì‹œ ëˆë‹¤;
 	if ( pPC->IsActState(EM_ACT_MACROMODE) )
 	{
 		pPC->MacroOnOff(false);
@@ -2633,7 +2637,7 @@ BOOL GLGaeaServer::RequestGateOutReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		SENDTOCLIENT ( pPC->ClientSlot(), &msg );
 	}
 
-	// ¿¡¹Ä·¹ÀÌÅÍÀÏ °æ¿ì¿¡´Â Agent °¡ ¾øÀ¸¹Ç·Î ÀÌ°÷¿¡¼­ ÀÌµ¿½ÃÅ²´Ù;
+	// ì—ë®¬ë ˆì´í„°ì¼ ê²½ìš°ì—ëŠ” Agent ê°€ ì—†ìœ¼ë¯€ë¡œ ì´ê³³ì—ì„œ ì´ë™ì‹œí‚¨ë‹¤;
 	if ( IsEmulatorMode() )
 	{
 		MoveSystem::SMOVE_INFO sMoveInfo;
@@ -2686,7 +2690,7 @@ BOOL GLGaeaServer::MsgReqReBirth(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENER
 	}
 
 	// PET
-	// ¸Ê ÀÌµ¿½Ã Pet »èÁ¦;
+	// ë§µ ì´ë™ì‹œ Pet ì‚­ì œ;
 	ReserveDropOutPet ( SDROPOUTPETINFO(pChar->m_dwPetGUID, true, true) );
 
 	// VEHICLE
@@ -2711,7 +2715,7 @@ BOOL GLGaeaServer::MsgResurrectMoveMap(DWORD dwClientID, DWORD dwGaeaID, NET_MSG
         return FALSE;
 
     // PET
-    // ¸ÊÀÌµ¿½Ã Pet »èÁ¦
+    // ë§µì´ë™ì‹œ Pet ì‚­ì œ
     ReserveDropOutPet ( SDROPOUTPETINFO(pPC->m_dwPetGUID,true,true) );
 
     //VEHICLE
@@ -2721,17 +2725,17 @@ BOOL GLGaeaServer::MsgResurrectMoveMap(DWORD dwClientID, DWORD dwGaeaID, NET_MSG
     //pPC->SummonAllRemove();  
 	pPC->RemoveAllChildCrow();
 
-    // ÇöÀç À§Ä¡¸¦ ¸¶Áö¸· ±ÍÈ¯ À§Ä¡·Î ÀúÀå.;
+    // í˜„ì¬ ìœ„ì¹˜ë¥¼ ë§ˆì§€ë§‰ ê·€í™˜ ìœ„ì¹˜ë¡œ ì €ì¥.;
     pPC->SaveLastCall ();
 	
-	// ¸¶Áö¸·À¸·Î »ì¸°ÈÄ ÀÌµ¿ ½ÃÅ´;
+	// ë§ˆì§€ë§‰ìœ¼ë¡œ ì‚´ë¦°í›„ ì´ë™ ì‹œí‚´;
 	pPC->SetAlive(pNetMsg->fRestore);
 
     m_pMsgServer->ResetGaeaID(pPC->ClientSlot());
 
-    // AgentÀ¸·Î Ã³¸® ¿Ï·á ¾Ë¸², actor¿¡ ¿¹¾àÇÔ. ( new µÈ °´Ã¼´Â db actor ¿¡¼­ »èÁ¦µÈ´Ù. );
+    // Agentìœ¼ë¡œ ì²˜ë¦¬ ì™„ë£Œ ì•Œë¦¼, actorì— ì˜ˆì•½í•¨. ( new ëœ ê°ì²´ëŠ” db actor ì—ì„œ ì‚­ì œëœë‹¤. );
     GLMSG::NET_CHAR_RESURRECT_MOVEMAP_FB NetMsg(pPC->CharDbNum(), pNetMsg->sMapID, pNetMsg->dwGateID);
-    //	ÄÉ¸¯ÅÍ »èÁ¦ ¿äÃ».;
+    //	ì¼€ë¦­í„° ì‚­ì œ ìš”ì²­.;
     ReserveDropOutPC(
         pPC->GetGaeaID(),
         db::DbActionPtr(
@@ -2743,7 +2747,7 @@ BOOL GLGaeaServer::MsgResurrectMoveMap(DWORD dwClientID, DWORD dwGaeaID, NET_MSG
 //CAF
 BOOL GLGaeaServer::RequestLandIn(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* pMsg)
 {
-	// Agent ¸¦ ÅëÇØ ¸±·¹ÀÌµÈ ¸Ş½ÃÁöÀÌ¹Ç·Î, GaeaID ´Â À¯È¿ÇÏÁö ¾Ê´Ù;
+	// Agent ë¥¼ í†µí•´ ë¦´ë ˆì´ëœ ë©”ì‹œì§€ì´ë¯€ë¡œ, GaeaID ëŠ” ìœ íš¨í•˜ì§€ ì•Šë‹¤;
 	if ( ( dwGaeaID != GAEAID_NULL ) && ( m_bEmulator == false ) )
 	{
 		return FALSE;
@@ -2762,7 +2766,7 @@ BOOL GLGaeaServer::RequestLandIn(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENER
 
 	if ( !pPC->IsActState(EM_GETVA_AFTER) )
 	{
-		//	Note : Ä³¸¯ÅÍ ÁÖº¯ÀÇ Á¤º¸¸¦ ÀÎÁö.
+		//	Note : ìºë¦­í„° ì£¼ë³€ì˜ ì •ë³´ë¥¼ ì¸ì§€.
 		//
 		pPC->GetViewAround ();
 
@@ -2778,14 +2782,14 @@ BOOL GLGaeaServer::RequestLandIn(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENER
 		//
 		//mjeon.CaptureTheField
 		//
-		// Recall Ã³¸®°¡ ¿Ï·áµÇ´Â ½ÃÁ¡, Áï, Å¸°Ù Field·ÎÀÇ ÀÌµ¿ÀÌ ¿Ï·áµÇ´Â ½ÃÁ¡¿¡ Æ¯º°È÷ Ã³¸® ÇØ¾ßÇÒ »çÇ×ÀÌ ÀÖ´Ù¸é, ¿©±â¿¡¼­ ÇÏµµ·Ï ÇÏÀÚ.
+		// Recall ì²˜ë¦¬ê°€ ì™„ë£Œë˜ëŠ” ì‹œì , ì¦‰, íƒ€ê²Ÿ Fieldë¡œì˜ ì´ë™ì´ ì™„ë£Œë˜ëŠ” ì‹œì ì— íŠ¹ë³„íˆ ì²˜ë¦¬ í•´ì•¼í•  ì‚¬í•­ì´ ìˆë‹¤ë©´, ì—¬ê¸°ì—ì„œ í•˜ë„ë¡ í•˜ì.
 		//
 		pPC->ToDoRightAfterRecallDone();
 
         pPC->m_mapIDPrevious = pPC->GetCurrentMap();
 		pPC->m_tLoginTime = msg->tLoginTime;
 
-		// agent·Î ¼º°ø ¸Ş¼¼Áö ¼Û½Å;		
+		// agentë¡œ ì„±ê³µ ë©”ì„¸ì§€ ì†¡ì‹ ;		
  		GLMSG::NET_INSTANCE_MOVE_DONE _messageMoveDone(pPC->GetCurrentMap(), pPC->CharDbNum());
  		SENDTOAGENT(&_messageMoveDone);
 		
@@ -2844,7 +2848,7 @@ BOOL GLGaeaServer::RequestTrade(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERI
 	if (!pTarChar)
         return FALSE;
 
-	// °Å¸® Ã¼Å©
+	// ê±°ë¦¬ ì²´í¬
 	float fDistance = D3DXVec3Length ( &D3DXVECTOR3( pMyChar->GetPosition() - pTarChar->GetPosition() ) );
 	float fTradeRange = static_cast< float >( pTarChar->GETBODYRADIUS() + pMyChar->GETBODYRADIUS() + 30 );
 	float fTradeableDistance = fTradeRange + 15.0f;
@@ -2854,7 +2858,7 @@ BOOL GLGaeaServer::RequestTrade(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERI
 		return FALSE;
 	}
 
-	//	Note : ÀÌ¹Ì Æ®·¡ÀÌµå ÁßÀÌ¶ó¸é Ãë¼Ò.
+	//	Note : ì´ë¯¸ íŠ¸ë˜ì´ë“œ ì¤‘ì´ë¼ë©´ ì·¨ì†Œ.
 	if (pMyChar->m_sTrade.Valid())
         return FALSE;
 	if (pTarChar->m_sTrade.Valid())
@@ -2865,11 +2869,11 @@ BOOL GLGaeaServer::RequestTrade(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERI
 	if (pTarChar->VehicleState())
         return FALSE;
 
-    // CTF Âü¿©ÁßÀÌ¸é Ãë¼Ò
+    // CTF ì°¸ì—¬ì¤‘ì´ë©´ ì·¨ì†Œ
     if (pMyChar->IsCTFPlayer())
         return FALSE;
 
-	// »ó´ëÆí¿¡°Ô Æ®·¡ÀÌµå ½Ãµµ ½Â³« ÁúÀÇ
+	// ìƒëŒ€í¸ì—ê²Œ íŠ¸ë˜ì´ë“œ ì‹œë„ ìŠ¹ë‚™ ì§ˆì˜
 	GLMSG::SNET_TRADE_TAR NetMsg;
 	NetMsg.dwChaNum = pTarChar->CharDbNum();
 	NetMsg.dwMasterID = pMyChar->GetGaeaID();//dwGaeaID;
@@ -2923,7 +2927,7 @@ BOOL GLGaeaServer::RequestTradeTarAns(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 	if (!pMasterChar)
         return FALSE;
 
-	// °Å¸® Ã¼Å©
+	// ê±°ë¦¬ ì²´í¬
 	float fDistance = D3DXVec3Length ( &D3DXVECTOR3( pMyChar->GetPosition() - pMasterChar->GetPosition() ) );
 	float fTradeRange = static_cast< float >( pMasterChar->GETBODYRADIUS() + pMyChar->GETBODYRADIUS() + 30 );
 	float fTradeableDistance = fTradeRange + 15.0f;
@@ -2933,7 +2937,7 @@ BOOL GLGaeaServer::RequestTradeTarAns(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 		return FALSE;
 	}
 
-	//	Note : ÀÌ¹Ì Æ®·¡ÀÌµå ÁßÀÌ¶ó¸é Ãë¼Ò.
+	//	Note : ì´ë¯¸ íŠ¸ë˜ì´ë“œ ì¤‘ì´ë¼ë©´ ì·¨ì†Œ.
 	if ( pMyChar->m_sTrade.Valid() )
         return FALSE;
 	if ( pMasterChar->m_sTrade.Valid() )
@@ -2941,7 +2945,7 @@ BOOL GLGaeaServer::RequestTradeTarAns(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 
 	if ( pPacket->emAns == EMTRADE_CANCEL )
 	{
-		// Æ®·¡ÀÌµå ½Ãµµ °ÅºÎ MSG
+		// íŠ¸ë˜ì´ë“œ ì‹œë„ ê±°ë¶€ MSG
 		GLMSG::SNET_TRADE_FB NetMsgFB;
 		NetMsgFB.dwTargetID = pMyChar->GetGaeaID();//dwGaeaID;
 		NetMsgFB.emAns = EMTRADE_CANCEL;
@@ -2965,14 +2969,14 @@ BOOL GLGaeaServer::RequestTradeTarAns(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 		pMasterChar->RestoreActStateByInvisible();
 	}
 
-	// Æ®·¡ÀÌµå ½ÃÀÛ
+	// íŠ¸ë˜ì´ë“œ ì‹œì‘
 	pMyChar->m_sTrade.Reset();
 	pMyChar->m_sTrade.SetTarget ( pMasterChar->GetGaeaID() );
 
 	pMasterChar->m_sTrade.Reset();
 	pMasterChar->m_sTrade.SetTarget ( pMyChar->GetGaeaID() );
 
-	// Æ®·¡ÀÌµå ½ÃÀÛ MSG
+	// íŠ¸ë˜ì´ë“œ ì‹œì‘ MSG
 	{
 		GLMSG::SNET_TRADE_FB NetMsgFB;
 		NetMsgFB.dwTargetID = pMyChar->GetGaeaID();//dwGaeaID;
@@ -3038,7 +3042,7 @@ BOOL GLGaeaServer::RequestTradeMoney(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
         return FALSE;
     }
 
-	// °Å·¡Ã¢ Àá±İ»óÅÂ È®ÀÎ: Àá°ÜÀÖ´Ù¸é °Å·¡Ã¢¿¡ µî·ÏÇÒ ¼ö ¾ø´Ù.
+	// ê±°ë˜ì°½ ì ê¸ˆìƒíƒœ í™•ì¸: ì ê²¨ìˆë‹¤ë©´ ê±°ë˜ì°½ì— ë“±ë¡í•  ìˆ˜ ì—†ë‹¤.
 	if ( pMyChar->m_sTrade.IsLock() )
 	{
 		sc::writeLogError(
@@ -3071,10 +3075,10 @@ BOOL GLGaeaServer::RequestTradeMoney(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 	GLChar* pTarChar = GetChar ( dwTargetID );
 	if (!pTarChar || pTarChar->m_sTrade.GetTarget() != dwGaeaID)
 	{
-		//	Note : Æ®·¡ÀÌµå Á¤º¸ ¸®¼Â.
+		//	Note : íŠ¸ë˜ì´ë“œ ì •ë³´ ë¦¬ì…‹.
 		pMyChar->m_sTrade.Reset ();
 
-		//	Note : Æ®·¡ÀÌµå Ãë¼Ò Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².
+		//	Note : íŠ¸ë˜ì´ë“œ ì·¨ì†Œ í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.
 		GLMSG::SNET_TRADE_CANCEL_TAR NetMsg;
 		NetMsg.dwChaNum = pMyChar->CharDbNum();
 		SENDTOAGENT(&NetMsg);	// pMyChar->ClientSlot(), 
@@ -3105,15 +3109,15 @@ BOOL GLGaeaServer::RequestTradeMoney(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 
 	pMyChar->m_sTrade.SetMoney(pPacket->lnMoney);
 	
-	//	½ÂÀÎ ºí·°.
+	//	ìŠ¹ì¸ ë¸”ëŸ­.
 	pMyChar->m_sTrade.BlockAgree ();
 	pTarChar->m_sTrade.BlockAgree ();
 
-	// °Å·¡ Àá±İ ÇØÁ¦.
+	// ê±°ë˜ ì ê¸ˆ í•´ì œ.
 	pMyChar->m_sTrade.SetLock( FALSE );
 	pTarChar->m_sTrade.SetLock( FALSE );
 
-	//	Note : ±İ¾× º¯È­ ¾Ë¸². MSG
+	//	Note : ê¸ˆì•¡ ë³€í™” ì•Œë¦¼. MSG
 	//
 	GLMSG::SNET_TRADE_MONEY_TAR NetMsgMoneyTar(dwGaeaID, pPacket->lnMoney);
 	SENDTOCLIENT(pMyChar->ClientSlot(), &NetMsgMoneyTar);
@@ -3139,10 +3143,10 @@ BOOL GLGaeaServer::RequestTradeItemResist(DWORD dwClientID, DWORD dwGaeaID, NET_
 
 	if ( !pTarChar || pTarChar->m_sTrade.GetTarget()!=dwGaeaID )
 	{
-		//	Note : Æ®·¡ÀÌµå Á¤º¸ ¸®¼Â.
+		//	Note : íŠ¸ë˜ì´ë“œ ì •ë³´ ë¦¬ì…‹.
 		pMyChar->m_sTrade.Reset ();
 
-		//	Note : Æ®·¡ÀÌµå Ãë¼Ò Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².
+		//	Note : íŠ¸ë˜ì´ë“œ ì·¨ì†Œ í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.
 		GLMSG::SNET_TRADE_CANCEL_TAR NetMsg;
 		NetMsg.dwChaNum = pMyChar->CharDbNum();
 		SENDTOAGENT(&NetMsg);	//pMyChar->ClientSlot()
@@ -3150,7 +3154,7 @@ BOOL GLGaeaServer::RequestTradeItemResist(DWORD dwClientID, DWORD dwGaeaID, NET_
 		return FALSE;
 	}
 
-	// °Å·¡Ã¢ Àá±İ»óÅÂ È®ÀÎ: Àá°ÜÀÖ´Ù¸é °Å·¡Ã¢¿¡ µî·ÏÇÒ ¼ö ¾ø´Ù.
+	// ê±°ë˜ì°½ ì ê¸ˆìƒíƒœ í™•ì¸: ì ê²¨ìˆë‹¤ë©´ ê±°ë˜ì°½ì— ë“±ë¡í•  ìˆ˜ ì—†ë‹¤.
 	if ( pMyChar->m_sTrade.IsLock() )
 	{
 		sc::writeLogError(
@@ -3168,7 +3172,7 @@ BOOL GLGaeaServer::RequestTradeItemResist(DWORD dwClientID, DWORD dwGaeaID, NET_
 	if (!pItemData)
         return false;
 
-	// ÆÖÄ«µåÀÌ¸é¼­ ÆÖÀÌ È°¼ºÈ­ µÇ¾î ÀÖÀ¸¸é °Å·¡ÇÒ ¼ö ¾ø´Ù.
+	// íŒ»ì¹´ë“œì´ë©´ì„œ íŒ»ì´ í™œì„±í™” ë˜ì–´ ìˆìœ¼ë©´ ê±°ë˜í•  ìˆ˜ ì—†ë‹¤.
 	if ( pItemData->BasicType() == ITEM_PET_CARD )
 	{
 		const GLPetField* pMyPet = GetPET ( pMyChar->m_dwPetGUID );
@@ -3176,18 +3180,18 @@ BOOL GLGaeaServer::RequestTradeItemResist(DWORD dwClientID, DWORD dwGaeaID, NET_
             return S_FALSE;
 	}
 
-	// Å»°ÍÀÌ¸é °Å·¡ÇÒ¼ö ¾ø´Ù.
+	// íƒˆê²ƒì´ë©´ ê±°ë˜í• ìˆ˜ ì—†ë‹¤.
 	if (pItemData->BasicType() == ITEM_VEHICLE && pInvenItem->VehicleDbNum() != 0)
 	{
 		return S_FALSE;
 	}
 
-	//	°Å·¡¿É¼Ç
+	//	ê±°ë˜ì˜µì…˜
 	//if ( !pItemData->CanExchange() )
 	if ( !( pInvenItem->sItemCustom.IsExchange() != NULL ) )
         return FALSE;
 	
-	// GMCharEdit ·Î ³ÖÀº ¾ÆÀÌÅÛÀº ¹ö¸®±â ºÒ°¡´ÉÇÏ´Ù. ÀÌ¸§ÀÌ ´ë¼Ò¹®ÀÚ¸¸ ´Ş¶ó¼­ ÀÏ°ü¼ºÀÌ ¾ø°í °Ë»ö¿¡ ¹®Á¦°¡ ÀÖ¾î ÀÌ¸§ °°°Ô ¸ÂÃã
+	// GMCharEdit ë¡œ ë„£ì€ ì•„ì´í…œì€ ë²„ë¦¬ê¸° ë¶ˆê°€ëŠ¥í•˜ë‹¤. ì´ë¦„ì´ ëŒ€ì†Œë¬¸ìë§Œ ë‹¬ë¼ì„œ ì¼ê´€ì„±ì´ ì—†ê³  ê²€ìƒ‰ì— ë¬¸ì œê°€ ìˆì–´ ì´ë¦„ ê°™ê²Œ ë§ì¶¤
 	if ( pInvenItem->IsGM_GENITEM() )
         return FALSE;
 
@@ -3199,8 +3203,8 @@ BOOL GLGaeaServer::RequestTradeItemResist(DWORD dwClientID, DWORD dwGaeaID, NET_
 	if (!pInven)
         return FALSE;
 
-	// #item ÀÌ°Ç ¹¹Áö?
-	// ÆÖ »ı¼º¿©ºÎ È®ÀÎ
+	// #item ì´ê±´ ë­ì§€?
+	// íŒ» ìƒì„±ì—¬ë¶€ í™•ì¸
 	if ( pMyChar->m_CharDbNum <= 0 )
 	{
 		sc::writeLogError(
@@ -3213,12 +3217,12 @@ BOOL GLGaeaServer::RequestTradeItemResist(DWORD dwClientID, DWORD dwGaeaID, NET_
 	}
 
 
-	// ÆÖÄ«µåÀÌ¸é ÆÖÄ«µå Á¤º¸¸¦ »ó´ë¹æ¿¡°Ô ¾Ë·ÁÁØ´Ù.
+	// íŒ»ì¹´ë“œì´ë©´ íŒ»ì¹´ë“œ ì •ë³´ë¥¼ ìƒëŒ€ë°©ì—ê²Œ ì•Œë ¤ì¤€ë‹¤.
 	if ( pItemData->BasicType() == ITEM_PET_CARD && pInvenItem->sItemCustom.m_PetDbNum != 0 )
 	{
 		GLPetField* pPetInfo = new GLPetField(this);
 
-		// DBÀÛ¾÷ ½ÇÆĞ½Ã È¤Àº »ı¼ºÈÄ ¸Ş¸ğ¸® ÇØÁ¦ÇØÁà¶ó
+		// DBì‘ì—… ì‹¤íŒ¨ì‹œ í˜¹ì€ ìƒì„±í›„ ë©”ëª¨ë¦¬ í•´ì œí•´ì¤˜ë¼
         AddGameAdoJob(
             db::DbActionPtr(
                 new db::PetGet(
@@ -3233,15 +3237,15 @@ BOOL GLGaeaServer::RequestTradeItemResist(DWORD dwClientID, DWORD dwGaeaID, NET_
                     true)));
 	}
 
-	//	½ÂÀÎ ºí·°.
+	//	ìŠ¹ì¸ ë¸”ëŸ­.
 	pMyChar->m_sTrade.BlockAgree ();
 	pTarChar->m_sTrade.BlockAgree ();
 
-	// °Å·¡ Àá±İ ÇØÁ¦.
+	// ê±°ë˜ ì ê¸ˆ í•´ì œ.
 	//pMyChar->m_sTrade.SetLock( FALSE );
 	//pTarChar->m_sTrade.SetLock( FALSE );
 
-	//	Note : ¾ÆÀÌÅÛ º¯È­ ¾Ë¸². MSG.
+	//	Note : ì•„ì´í…œ ë³€í™” ì•Œë¦¼. MSG.
 	//
 	GLMSG::SNET_TRADE_ITEM_REGIST_TAR NetRegistTar;
 	NetRegistTar.dwGaeaID = dwGaeaID;
@@ -3277,10 +3281,10 @@ BOOL GLGaeaServer::RequestTradeItemReMove(DWORD dwClientID, DWORD dwGaeaID, NET_
 
 	if ( !pTarChar || pTarChar->m_sTrade.GetTarget()!=dwGaeaID )
 	{
-		//	Note : Æ®·¡ÀÌµå Á¤º¸ ¸®¼Â.
+		//	Note : íŠ¸ë˜ì´ë“œ ì •ë³´ ë¦¬ì…‹.
 		pMyChar->m_sTrade.Reset ();
 
-		//	Note : Æ®·¡ÀÌµå Ãë¼Ò Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².
+		//	Note : íŠ¸ë˜ì´ë“œ ì·¨ì†Œ í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.
 		GLMSG::SNET_TRADE_CANCEL_TAR NetMsg;
 		NetMsg.dwChaNum = pMyChar->CharDbNum();
 		SENDTOAGENT(&NetMsg);	//pMyChar->ClientSlot()
@@ -3288,7 +3292,7 @@ BOOL GLGaeaServer::RequestTradeItemReMove(DWORD dwClientID, DWORD dwGaeaID, NET_
 		return FALSE;
 	}
 
-	// °Å·¡Ã¢ Àá±İ»óÅÂ È®ÀÎ: Àá°ÜÀÖ´Ù¸é °Å·¡Ã¢¿¡ µî·ÏÇÒ ¼ö ¾ø´Ù.
+	// ê±°ë˜ì°½ ì ê¸ˆìƒíƒœ í™•ì¸: ì ê²¨ìˆë‹¤ë©´ ê±°ë˜ì°½ì— ë“±ë¡í•  ìˆ˜ ì—†ë‹¤.
 	if ( pMyChar->m_sTrade.IsLock() )
 	{
 		sc::writeLogError(
@@ -3302,18 +3306,18 @@ BOOL GLGaeaServer::RequestTradeItemReMove(DWORD dwClientID, DWORD dwGaeaID, NET_
 	if ( !pInven )
 		return FALSE;
 
-	//	Note : °Å·¡ ¸ñ·Ï¿¡¼­ ¾ÆÀÌÅÛ »èÁ¦.
+	//	Note : ê±°ë˜ ëª©ë¡ì—ì„œ ì•„ì´í…œ ì‚­ì œ.
 	pMyChar->m_sTrade.DeleteItem( pNetMsg->wPosX, pNetMsg->wPosY );
 
-	//	½ÂÀÎ ºí·°.
+	//	ìŠ¹ì¸ ë¸”ëŸ­.
 	pMyChar->m_sTrade.BlockAgree ();
 	pTarChar->m_sTrade.BlockAgree ();
 
-	// °Å·¡ Àá±İ ÇØÁ¦.
+	// ê±°ë˜ ì ê¸ˆ í•´ì œ.
 	pMyChar->m_sTrade.SetLock( FALSE );
 	pTarChar->m_sTrade.SetLock( FALSE );
 
-	//	Note : ¾ÆÀÌÅÛ º¯È­ ¾Ë¸². MSG.
+	//	Note : ì•„ì´í…œ ë³€í™” ì•Œë¦¼. MSG.
 	//
 	GLMSG::SNET_TRADE_ITEM_REMOVE_TAR NetReMoveTar;
 	NetReMoveTar.dwGaeaID = dwGaeaID;
@@ -3355,10 +3359,10 @@ BOOL GLGaeaServer::RequestTradeLock( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 
 	if ( !pTarChar || pTarChar->m_sTrade.GetTarget()!=dwGaeaID )
 	{
-		//	Note : Æ®·¡ÀÌµå Á¤º¸ ¸®¼Â.
+		//	Note : íŠ¸ë˜ì´ë“œ ì •ë³´ ë¦¬ì…‹.
 		pMyChar->m_sTrade.Reset ();
 
-		//	Note : Æ®·¡ÀÌµå Ãë¼Ò Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².
+		//	Note : íŠ¸ë˜ì´ë“œ ì·¨ì†Œ í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.
 		GLMSG::SNET_TRADE_CANCEL_TAR NetMsg;
 		NetMsg.dwChaNum = pMyChar->CharDbNum();
 		SENDTOAGENT(&NetMsg);	//pMyChar->ClientSlot()
@@ -3366,11 +3370,11 @@ BOOL GLGaeaServer::RequestTradeLock( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		return FALSE;
 	}
 
-	//	½ÂÀÎ ºí·°.
+	//	ìŠ¹ì¸ ë¸”ëŸ­.
 	pMyChar->m_sTrade.BlockAgree ();
 	pTarChar->m_sTrade.BlockAgree ();
 
-	// °Å·¡Ã¢ Àá±İ.
+	// ê±°ë˜ì°½ ì ê¸ˆ.
 	pMyChar->m_sTrade.SetLock( TRUE );
 
 	GLMSG::SNET_TRADE_LOCK_TAR pNetTradeLock;
@@ -3411,17 +3415,17 @@ BOOL GLGaeaServer::RequestTradeAgree(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 
 	if (!pTarChar || pTarChar->m_sTrade.GetTarget() != dwGaeaID)
 	{
-		//	Note : Æ®·¡ÀÌµå Á¤º¸ ¸®¼Â.
+		//	Note : íŠ¸ë˜ì´ë“œ ì •ë³´ ë¦¬ì…‹.
 		pMyChar->m_sTrade.Reset();
 
-		//	Note : Æ®·¡ÀÌµå Ãë¼Ò Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².
+		//	Note : íŠ¸ë˜ì´ë“œ ì·¨ì†Œ í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.
 		GLMSG::SNET_TRADE_CANCEL_TAR NetMsg;
 		NetMsg.dwChaNum = pMyChar->CharDbNum();
 		SENDTOAGENT(&NetMsg);	//pMyChar->ClientSlot()
 		return FALSE;
 	}
 
-	// °Å·¡Ã¢ Àá±İ»óÅÂ È®ÀÎ: Àá°ÜÀÖÁö ¾Ê´Ù¸é ½ÂÀÎÇÒ ¼ö ¾ø´Ù.
+	// ê±°ë˜ì°½ ì ê¸ˆìƒíƒœ í™•ì¸: ì ê²¨ìˆì§€ ì•Šë‹¤ë©´ ìŠ¹ì¸í•  ìˆ˜ ì—†ë‹¤.
 	if ( FALSE == pMyChar->m_sTrade.IsLock() )
 	{
 		sc::writeLogError(
@@ -3486,11 +3490,11 @@ BOOL GLGaeaServer::RequestTradeAgree(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
         return FALSE;
     }
 
-	//	½ÂÀÎ ½Ãµµ.
+	//	ìŠ¹ì¸ ì‹œë„.
 	BOOL bOk = pMyChar->m_sTrade.SetAgree();
 	if (!bOk)
 	{
-		//	½ÂÀÎ ¿©ºÎ °á°ú MSG.
+		//	ìŠ¹ì¸ ì—¬ë¶€ ê²°ê³¼ MSG.
 		GLMSG::SNET_TRADE_AGREE_TAR NetMsgAgreeTar;
 		NetMsgAgreeTar.dwGaeaID = dwGaeaID;
 		NetMsgAgreeTar.emFB = EMTRADE_AGREE_TIME;
@@ -3507,14 +3511,14 @@ BOOL GLGaeaServer::RequestTradeAgree(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 
 		do
 		{
-			//	Note : °Å·¡ ¸ñ·ÏÀÌ À¯È¿ÇÑÁö °Ë»ç.
+			//	Note : ê±°ë˜ ëª©ë¡ì´ ìœ íš¨í•œì§€ ê²€ì‚¬.
 			//
 			if ( !pMyChar->IsVaildTradeData() || !pTarChar->IsVaildTradeData() )
 			{
 				break;
 			}
 
-			//	Note : ¹°Ç° ±³È¯ °ø°£ÀÌ ÀÎ¹ê¿¡ ÃæºĞÇÑÁö °Ë»ç.
+			//	Note : ë¬¼í’ˆ êµí™˜ ê³µê°„ì´ ì¸ë°´ì— ì¶©ë¶„í•œì§€ ê²€ì‚¬.
 			//
 			BOOL bOk;
 			bOk = pMyChar->IsVaildTradeInvenSpace( pTarChar->m_sTrade.GetTradeBox() );
@@ -3531,19 +3535,19 @@ BOOL GLGaeaServer::RequestTradeAgree(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 				break;
 			}
 
-			//	Note : °Å·¡ ¼öÇà.
+			//	Note : ê±°ë˜ ìˆ˜í–‰.
 			//
 			bOk = pMyChar->DoTrade( pTarChar->m_sTrade, pTarChar->m_CharDbNum );
 			if ( !bOk )
             {
                 emCancelFB = EMTRADE_CANCEL_NORMAL;
 
-                //	Note : °Å·¡ Á¤º¸ ¸®¼Â.
+                //	Note : ê±°ë˜ ì •ë³´ ë¦¬ì…‹.
                 //
                 pMyChar->m_sTrade.Reset();
                 pTarChar->m_sTrade.Reset();
 
-                //	Note : °Å·¡ Ãë¼ÒµÊÀ» ¾Ë¸². ( dwGaeaID ¿¡°Ô. )
+                //	Note : ê±°ë˜ ì·¨ì†Œë¨ì„ ì•Œë¦¼. ( dwGaeaID ì—ê²Œ. )
                 //
                 {
                     GLMSG::SNET_TRADE_CANCEL_TAR NetMsgCancelTar;
@@ -3552,7 +3556,7 @@ BOOL GLGaeaServer::RequestTradeAgree(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
                     SENDTOAGENT(&NetMsgCancelTar);	//pMyChar->ClientSlot()
                 }
 
-                //	Note : °Å·¡ Ãë¼ÒµÊÀ» ¾Ë¸². ( dwTargetID ¿¡°Ô. )
+                //	Note : ê±°ë˜ ì·¨ì†Œë¨ì„ ì•Œë¦¼. ( dwTargetID ì—ê²Œ. )
                 //
                 {
                     if ( emCancelFB==EMTRADE_CANCEL_MYINVEN || emCancelFB==EMTRADE_CANCEL_TARINVEN )
@@ -3569,12 +3573,12 @@ BOOL GLGaeaServer::RequestTradeAgree(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
                 return FALSE;
             }
 
-			//	Note : °Å·¡ Á¤º¸ ¸®¼Â.
+			//	Note : ê±°ë˜ ì •ë³´ ë¦¬ì…‹.
 			//
 			pMyChar->m_sTrade.Reset();
 			pTarChar->m_sTrade.Reset();
 
-			//	Note : °Å·¡ ¼º°ø.
+			//	Note : ê±°ë˜ ì„±ê³µ.
 			//
 			GLMSG::SNET_TRADE_COMPLETE_TAR NetMsgComplete;
 
@@ -3585,13 +3589,13 @@ BOOL GLGaeaServer::RequestTradeAgree(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 			SENDTOAGENT(&NetMsgComplete);	//pTarChar->ClientSlot()
 
 			/*
-			ÀÌÁ¦ ÇÊ¿ä¾øÀ½
+			ì´ì œ í•„ìš”ì—†ìŒ
 			if ( m_ServiceProvider == SP_OFFICE_TEST )
 			{
-				// 1.3¿¡´Â Á÷Á¢ merge°¡ µÇ¾î ÀÖ°í, 1.0Àº Å×½ºÆ®¼­¹ö¿¡¸¸ Àû¿ë
-				// °ÔÀÓ¸Ó´Ï ¹× ÀÎº¥Åä¸® db¿¡ ÀúÀåÇÑ´Ù. crm http://crm.mincoms.com/Ticket/TicketView/488 ÇÊ¸®ÇÉ¾ÆÀÌÅÛ º¹»ç ´ëÀÀ
-				// 1.3Àº ³¯Äõ¸®¹®À¸·Î °ÅÀÇ µÇ¾îÀÖ¾î¼­ µğºñÀÛ¾÷¿¡ ½Ã°£ÀÌ °É¸± ¼ö ÀÖ´Ù.
-				// °Å·¡¸¦ ÇÏ°í ¹Ù·Î ³ª°¡¹ö¸®´Â °æ¿ì ¾à°£ ¹®Á¦°¡ ÀÖÀ» ¼ö ÀÖ´Ù. »¡¸® 1.4·Î ¾÷µ¥ÀÌÆ® ÇÏ±æ
+				// 1.3ì—ëŠ” ì§ì ‘ mergeê°€ ë˜ì–´ ìˆê³ , 1.0ì€ í…ŒìŠ¤íŠ¸ì„œë²„ì—ë§Œ ì ìš©
+				// ê²Œì„ë¨¸ë‹ˆ ë° ì¸ë²¤í† ë¦¬ dbì— ì €ì¥í•œë‹¤. crm http://crm.mincoms.com/Ticket/TicketView/488 í•„ë¦¬í•€ì•„ì´í…œ ë³µì‚¬ ëŒ€ì‘
+				// 1.3ì€ ë‚ ì¿¼ë¦¬ë¬¸ìœ¼ë¡œ ê±°ì˜ ë˜ì–´ìˆì–´ì„œ ë””ë¹„ì‘ì—…ì— ì‹œê°„ì´ ê±¸ë¦´ ìˆ˜ ìˆë‹¤.
+				// ê±°ë˜ë¥¼ í•˜ê³  ë°”ë¡œ ë‚˜ê°€ë²„ë¦¬ëŠ” ê²½ìš° ì•½ê°„ ë¬¸ì œê°€ ìˆì„ ìˆ˜ ìˆë‹¤. ë¹¨ë¦¬ 1.4ë¡œ ì—…ë°ì´íŠ¸ í•˜ê¸¸
 				AddGameAdoJob(
 					db::DbActionPtr(
 					new db::CharacterInventoryAndGameMoneySave( pMyChar ) ) );
@@ -3606,12 +3610,12 @@ BOOL GLGaeaServer::RequestTradeAgree(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		}
 		while( 0 );
 
-		//	Note : °Å·¡ Á¤º¸ ¸®¼Â.
+		//	Note : ê±°ë˜ ì •ë³´ ë¦¬ì…‹.
 		//
 		pMyChar->m_sTrade.Reset();
 		pTarChar->m_sTrade.Reset();
 
-		//	Note : °Å·¡ Ãë¼ÒµÊÀ» ¾Ë¸². ( dwGaeaID ¿¡°Ô. )
+		//	Note : ê±°ë˜ ì·¨ì†Œë¨ì„ ì•Œë¦¼. ( dwGaeaID ì—ê²Œ. )
 		//
 		{
 			GLMSG::SNET_TRADE_CANCEL_TAR NetMsgCancelTar;
@@ -3620,7 +3624,7 @@ BOOL GLGaeaServer::RequestTradeAgree(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 			SENDTOAGENT(&NetMsgCancelTar);	//pMyChar->ClientSlot()
 		}
 
-		//	Note : °Å·¡ Ãë¼ÒµÊÀ» ¾Ë¸². ( dwTargetID ¿¡°Ô. )
+		//	Note : ê±°ë˜ ì·¨ì†Œë¨ì„ ì•Œë¦¼. ( dwTargetID ì—ê²Œ. )
 		//
 		{
 			if ( emCancelFB==EMTRADE_CANCEL_MYINVEN || emCancelFB==EMTRADE_CANCEL_TARINVEN )
@@ -3636,7 +3640,7 @@ BOOL GLGaeaServer::RequestTradeAgree(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 	}
 	else
 	{
-		//	½ÂÀÎ ¿©ºÎ °á°ú MSG.
+		//	ìŠ¹ì¸ ì—¬ë¶€ ê²°ê³¼ MSG.
 		GLMSG::SNET_TRADE_AGREE_TAR NetMsgAgreeTar;
 		NetMsgAgreeTar.dwGaeaID = dwGaeaID;
 		NetMsgAgreeTar.emFB = EMTRADE_AGREE_OK;
@@ -3675,17 +3679,17 @@ BOOL GLGaeaServer::RequestTradeCancel(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_
 	GLChar* pTarChar = GetChar(dwTargetID);
 	if (!pTarChar || pTarChar->m_sTrade.GetTarget() != pMyChar->GetGaeaID())
 	{
-		//	Note : Æ®·¡ÀÌµå Á¤º¸ ¸®¼Â.
+		//	Note : íŠ¸ë˜ì´ë“œ ì •ë³´ ë¦¬ì…‹.
 		pMyChar->m_sTrade.Reset ();
 
-		//	Note : Æ®·¡ÀÌµå Ãë¼Ò Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².
+		//	Note : íŠ¸ë˜ì´ë“œ ì·¨ì†Œ í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.
 		GLMSG::SNET_TRADE_CANCEL_TAR NetMsg;
 		NetMsg.dwChaNum = pMyChar->CharDbNum();
 		SENDTOAGENT(&NetMsg);	//pMyChar->ClientSlot()
 		return FALSE;
 	}
 
-	//	°Å·¡ Ãë¼Ò.
+	//	ê±°ë˜ ì·¨ì†Œ.
 	pMyChar->m_sTrade.Reset();
 	pTarChar->m_sTrade.Reset();
 
@@ -3719,10 +3723,10 @@ BOOL GLGaeaServer::RequestFieldSvrCharChk ( DWORD dwClientID, DWORD dwGaeaID, NE
 	GLMSG::SNETPC_FIELDSVR_CHARCHK *pNetMsg = (GLMSG::SNETPC_FIELDSVR_CHARCHK *)nmg;
 	bool bExist(false);
 
-    // È¤½Ã user id °¡ db ÀÛ¾÷ÁßÀÎÁö °Ë»ç
+    // í˜¹ì‹œ user id ê°€ db ì‘ì—…ì¤‘ì¸ì§€ ê²€ì‚¬
     if (FindSaveDBUserID(pNetMsg->dwUserID) || FindCreatingCharUserID(pNetMsg->dwUserID))
     {
-        // ¿¡ÀÌÁ¯Æ®¿¡ Á¡°Ë FB
+        // ì—ì´ì ¼íŠ¸ì— ì ê²€ FB
         GLMSG::SNETPC_FIELDSVR_CHARCHK_FB NetMsgFb;
         NetMsgFb.bExist = true;
         NetMsgFb.nChannel = m_nServerChannel;
@@ -3738,7 +3742,7 @@ BOOL GLGaeaServer::RequestFieldSvrCharChk ( DWORD dwClientID, DWORD dwGaeaID, NE
         return FALSE;
     }
 
-	//	Note : °°Àº ÀÌ¸§ÀÇ Ä³¸¯ÅÍ°¡ ÀÌ¹Ì Á¢¼ÓµÇ¾î ÀÖ´ÂÁö °Ë»çÇÕ´Ï´Ù.
+	//	Note : ê°™ì€ ì´ë¦„ì˜ ìºë¦­í„°ê°€ ì´ë¯¸ ì ‘ì†ë˜ì–´ ìˆëŠ”ì§€ ê²€ì‚¬í•©ë‹ˆë‹¤.
 	{
         GLChar* pChar = m_pCharMan->GetChaByName(pNetMsg->szName);
 		if (pChar)
@@ -3749,13 +3753,13 @@ BOOL GLGaeaServer::RequestFieldSvrCharChk ( DWORD dwClientID, DWORD dwGaeaID, NE
 
 			bExist = true;
 
-			//	Á¾Àü Á¢¼ÓÀÚ¿¡°Ô DropOut ¸Ş½ÃÁö¸¦ º¸³À´Ï´Ù.
+			//	ì¢…ì „ ì ‘ì†ìì—ê²Œ DropOut ë©”ì‹œì§€ë¥¼ ë³´ëƒ…ë‹ˆë‹¤.
 			GLMSG::SNET_DROP_OUT_FORCED NetMsgForced;
 			NetMsgForced.dwChaNum = pChar->CharDbNum();
 			NetMsgForced.emForced = EMDROPOUT_ERROR;
 			SENDTOAGENT(&NetMsgForced);	//pChar->ClientSlot()
 
-			// ±¸ÀÎ´øÀÏ °æ¿ì À§Ä¡ ¹é¾÷ ÈÄ ÀÎ´ø ¹ÛÀ¸·Î ÀÌµ¿ÇÑ´Ù.
+			// êµ¬ì¸ë˜ì¼ ê²½ìš° ìœ„ì¹˜ ë°±ì—… í›„ ì¸ë˜ ë°–ìœ¼ë¡œ ì´ë™í•œë‹¤.
 			/*const MapID _mapIDBackup(pChar->GetCurrentMap());
 			const D3DXVECTOR3 _positionBackup(pChar->GetPosition());	
 			const SMAPNODE* const pMapNode(FindMapNode(_mapIDBackup));
@@ -3763,21 +3767,21 @@ BOOL GLGaeaServer::RequestFieldSvrCharChk ( DWORD dwClientID, DWORD dwGaeaID, NE
 			if ( _bOldInstantMap == true )
 				SaveCheckInstantMap( pChar );
 
-			//	Note : ÇöÁ¦ À§Ä¡ ÀúÀå.
+			//	Note : í˜„ì œ ìœ„ì¹˜ ì €ì¥.
 			//
 			pChar->SavePosition ();
 
-			//	Note : »ç¸ÁÇÑ »óÅÂ·Î Á¦°Å½Ã °æÇèÄ¡ °¨¼Ò.
+			//	Note : ì‚¬ë§í•œ ìƒíƒœë¡œ ì œê±°ì‹œ ê²½í—˜ì¹˜ ê°ì†Œ.
 			//
 			if ( pChar->IsActState(EM_ACT_DIE) )
 			{
-				//	Note : ºÎÈ°½Ã °æÇèÄ¡ °¨¼Ò.
+				//	Note : ë¶€í™œì‹œ ê²½í—˜ì¹˜ ê°ì†Œ.
 				pChar->DoDeathPenaltyExp ();
 			}
 
 			if ( m_pDBMan )
 			{
-				// ÄÉ¸¯ÅÍ ÀúÀå ¿äÃ».
+				// ì¼€ë¦­í„° ì €ì¥ ìš”ì²­.
 				m_pCharMan->ReqSaveDbUserAdd( pChar->GetUserID() );
 
 				GLMSG::SNETPC_MSG_CHA_SAVE_FA NetMsgFA( pChar->GetUserID() );
@@ -3796,22 +3800,22 @@ BOOL GLGaeaServer::RequestFieldSvrCharChk ( DWORD dwClientID, DWORD dwGaeaID, NE
 
 			DWORD DropUserNum = pChar->GetUserID();
 
-			//	Note : ÄÉ¸¯ÅÍ°¡ Áö¿öÁø´Ù.
+			//	Note : ì¼€ë¦­í„°ê°€ ì§€ì›Œì§„ë‹¤.
 			//
 			DropOutPC(pChar);
 
-			// ¶ôÇØÁ¦°¡ µÇÁö¾ÊÀº Ä³¸¯ÅÍ ·Î±× È®ÀÎ °á°ú, ´ëºÎºĞ RequestFieldSvrCharChk ·Î±×°¡ ±â·ÏµÇ¾î ÀÖ¾ú´Ù.
-			// Áö³­¹øÃ³·³ ´Ù½Ã À¯Àú¶ôÄ¿ º¹»ç°¡ ÀÏ¾î³­´Ù¸é ¾Æ·¡ ÄÚµå »èÁ¦ÇÑ´Ù. 
-			// ÀÌºÎºĞ¿¡¼­ ¶ô Ç®¾îÁÖµµ·Ï ÇÑ´Ù.
-			// À¯Àú¶ôÄ¿ Àá±İ ÇØÁ¦
-			// [3/29/2017 khkim] °£È¤ UserInvenOptionÀÌ 1ÀÎ °æ¿ì°¡ ¹ß»ıÇÏ´Âµ¥, ÀÌ ºÎºĞ¿¡ ¹ß»ıÇÏ´Â °ÍÀ¸·Î º¸ÀÎ´Ù.
-			// ¾î¶² ÀÌÀ¯·Î °°Àº gaeaid °¡ ÀÖ´Â Ä³¸¯ÅÍ°¡ ¹ß»ıÇÏ´ÂÁö´Â ¸ğ¸£°ÚÁö¸¸, °ÔÀÓ¿¡ Á¢¼ÓÇÏ·Á´Â À¯ÀúÀÇ UserInvenOption À» 0À¸·Î º¯°æÇØÁÖ°í ÀÖ´Ù.
-			// pChar ÀÇ UserInvenOption À» 0À¸·Î º¯°æÇØ¾ß ÇÑ´Ù.
+			// ë½í•´ì œê°€ ë˜ì§€ì•Šì€ ìºë¦­í„° ë¡œê·¸ í™•ì¸ ê²°ê³¼, ëŒ€ë¶€ë¶„ RequestFieldSvrCharChk ë¡œê·¸ê°€ ê¸°ë¡ë˜ì–´ ìˆì—ˆë‹¤.
+			// ì§€ë‚œë²ˆì²˜ëŸ¼ ë‹¤ì‹œ ìœ ì €ë½ì»¤ ë³µì‚¬ê°€ ì¼ì–´ë‚œë‹¤ë©´ ì•„ë˜ ì½”ë“œ ì‚­ì œí•œë‹¤. 
+			// ì´ë¶€ë¶„ì—ì„œ ë½ í’€ì–´ì£¼ë„ë¡ í•œë‹¤.
+			// ìœ ì €ë½ì»¤ ì ê¸ˆ í•´ì œ
+			// [3/29/2017 khkim] ê°„í˜¹ UserInvenOptionì´ 1ì¸ ê²½ìš°ê°€ ë°œìƒí•˜ëŠ”ë°, ì´ ë¶€ë¶„ì— ë°œìƒí•˜ëŠ” ê²ƒìœ¼ë¡œ ë³´ì¸ë‹¤.
+			// ì–´ë–¤ ì´ìœ ë¡œ ê°™ì€ gaeaid ê°€ ìˆëŠ” ìºë¦­í„°ê°€ ë°œìƒí•˜ëŠ”ì§€ëŠ” ëª¨ë¥´ê² ì§€ë§Œ, ê²Œì„ì— ì ‘ì†í•˜ë ¤ëŠ” ìœ ì €ì˜ UserInvenOption ì„ 0ìœ¼ë¡œ ë³€ê²½í•´ì£¼ê³  ìˆë‹¤.
+			// pChar ì˜ UserInvenOption ì„ 0ìœ¼ë¡œ ë³€ê²½í•´ì•¼ í•œë‹¤.
 			UpdateUserLockerOption( DropUserNum, 0 );/*UpdateUserLockerOption( pNetMsg->dwUserID, 0 );*/
 		}
 	}
 
-	//	Note : °°Àº Gaea id °¡ Á¢¼ÓÁßÀÎÁö °Ë»ç.
+	//	Note : ê°™ì€ Gaea id ê°€ ì ‘ì†ì¤‘ì¸ì§€ ê²€ì‚¬.
 	//
 	if ( GetChar(pNetMsg->dwGaeaID) )
 	{
@@ -3825,13 +3829,13 @@ BOOL GLGaeaServer::RequestFieldSvrCharChk ( DWORD dwClientID, DWORD dwGaeaID, NE
 
 			bExist = true;
 
-			//	Á¾Àü Á¢¼ÓÀÚ¿¡°Ô DropOut ¸Ş½ÃÁö¸¦ º¸³À´Ï´Ù.
+			//	ì¢…ì „ ì ‘ì†ìì—ê²Œ DropOut ë©”ì‹œì§€ë¥¼ ë³´ëƒ…ë‹ˆë‹¤.
 			GLMSG::SNET_DROP_OUT_FORCED NetMsgForced;
 			NetMsgForced.dwChaNum = pChar->CharDbNum();
 			NetMsgForced.emForced = EMDROPOUT_ERROR;
 			SENDTOAGENT(&NetMsgForced);	//pChar->ClientSlot()
 
-			// ±¸ÀÎ´øÀÏ °æ¿ì À§Ä¡ ¹é¾÷ ÈÄ ÀÎ´ø ¹ÛÀ¸·Î ÀÌµ¿ÇÑ´Ù.
+			// êµ¬ì¸ë˜ì¼ ê²½ìš° ìœ„ì¹˜ ë°±ì—… í›„ ì¸ë˜ ë°–ìœ¼ë¡œ ì´ë™í•œë‹¤.
 			/*const MapID _mapIDBackup(pChar->GetCurrentMap());
 			const D3DXVECTOR3 _positionBackup(pChar->GetPosition());	
 			const SMAPNODE* const pMapNode(FindMapNode(_mapIDBackup));
@@ -3839,21 +3843,21 @@ BOOL GLGaeaServer::RequestFieldSvrCharChk ( DWORD dwClientID, DWORD dwGaeaID, NE
 			if ( _bOldInstantMap == true )
 				SaveCheckInstantMap( pChar );
 
-			//	Note : ÇöÁ¦ À§Ä¡ ÀúÀå.
+			//	Note : í˜„ì œ ìœ„ì¹˜ ì €ì¥.
 			//
 			pChar->SavePosition ();
 
-			//	Note : »ç¸ÁÇÑ »óÅÂ·Î Á¦°Å½Ã °æÇèÄ¡ °¨¼Ò.
+			//	Note : ì‚¬ë§í•œ ìƒíƒœë¡œ ì œê±°ì‹œ ê²½í—˜ì¹˜ ê°ì†Œ.
 			//
 			if ( pChar->IsActState(EM_ACT_DIE) )
 			{
-				//	Note : ºÎÈ°½Ã °æÇèÄ¡ °¨¼Ò.
+				//	Note : ë¶€í™œì‹œ ê²½í—˜ì¹˜ ê°ì†Œ.
 				pChar->DoDeathPenaltyExp ();
 			}
 
 			if ( m_pDBMan )
 			{
-				//	Note : ÄÉ¸¯ÅÍ Á¤º¸ ÀúÀå.
+				//	Note : ì¼€ë¦­í„° ì •ë³´ ì €ì¥.
                 m_pCharMan->ReqSaveDbUserAdd( pChar->GetUserID() );
 
 				GLMSG::SNETPC_MSG_CHA_SAVE_FA NetMsgFA( pChar->GetUserID() );
@@ -3872,28 +3876,28 @@ BOOL GLGaeaServer::RequestFieldSvrCharChk ( DWORD dwClientID, DWORD dwGaeaID, NE
 
 			DWORD DropUserNum = pChar->GetUserID();
 
-			//	Note : ÄÉ¸¯ÅÍ°¡ Áö¿öÁø´Ù.
+			//	Note : ì¼€ë¦­í„°ê°€ ì§€ì›Œì§„ë‹¤.
 			//
 			DropOutPC(pChar);
 
-			// ¶ôÇØÁ¦°¡ µÇÁö¾ÊÀº Ä³¸¯ÅÍ ·Î±× È®ÀÎ °á°ú, ´ëºÎºĞ RequestFieldSvrCharChk ·Î±×°¡ ±â·ÏµÇ¾î ÀÖ¾ú´Ù.
-			// Áö³­¹øÃ³·³ ´Ù½Ã À¯Àú¶ôÄ¿ º¹»ç°¡ ÀÏ¾î³­´Ù¸é ¾Æ·¡ ÄÚµå »èÁ¦ÇÑ´Ù. 
-			// ÀÌºÎºĞ¿¡¼­ ¶ô Ç®¾îÁÖµµ·Ï ÇÑ´Ù.
-			// À¯Àú¶ôÄ¿ Àá±İ ÇØÁ¦
-			// [3/29/2017 khkim] °£È¤ UserInvenOptionÀÌ 1ÀÎ °æ¿ì°¡ ¹ß»ıÇÏ´Âµ¥, ÀÌ ºÎºĞ¿¡ ¹ß»ıÇÏ´Â °ÍÀ¸·Î º¸ÀÎ´Ù.
-			// ¾î¶² ÀÌÀ¯·Î °°Àº gaeaid °¡ ÀÖ´Â Ä³¸¯ÅÍ°¡ ¹ß»ıÇÏ´ÂÁö´Â ¸ğ¸£°ÚÁö¸¸, °ÔÀÓ¿¡ Á¢¼ÓÇÏ·Á´Â À¯ÀúÀÇ UserInvenOption À» 0À¸·Î º¯°æÇØÁÖ°í ÀÖ´Ù.
-			// pChar ÀÇ UserInvenOption À» 0À¸·Î º¯°æÇØ¾ß ÇÑ´Ù.
+			// ë½í•´ì œê°€ ë˜ì§€ì•Šì€ ìºë¦­í„° ë¡œê·¸ í™•ì¸ ê²°ê³¼, ëŒ€ë¶€ë¶„ RequestFieldSvrCharChk ë¡œê·¸ê°€ ê¸°ë¡ë˜ì–´ ìˆì—ˆë‹¤.
+			// ì§€ë‚œë²ˆì²˜ëŸ¼ ë‹¤ì‹œ ìœ ì €ë½ì»¤ ë³µì‚¬ê°€ ì¼ì–´ë‚œë‹¤ë©´ ì•„ë˜ ì½”ë“œ ì‚­ì œí•œë‹¤. 
+			// ì´ë¶€ë¶„ì—ì„œ ë½ í’€ì–´ì£¼ë„ë¡ í•œë‹¤.
+			// ìœ ì €ë½ì»¤ ì ê¸ˆ í•´ì œ
+			// [3/29/2017 khkim] ê°„í˜¹ UserInvenOptionì´ 1ì¸ ê²½ìš°ê°€ ë°œìƒí•˜ëŠ”ë°, ì´ ë¶€ë¶„ì— ë°œìƒí•˜ëŠ” ê²ƒìœ¼ë¡œ ë³´ì¸ë‹¤.
+			// ì–´ë–¤ ì´ìœ ë¡œ ê°™ì€ gaeaid ê°€ ìˆëŠ” ìºë¦­í„°ê°€ ë°œìƒí•˜ëŠ”ì§€ëŠ” ëª¨ë¥´ê² ì§€ë§Œ, ê²Œì„ì— ì ‘ì†í•˜ë ¤ëŠ” ìœ ì €ì˜ UserInvenOption ì„ 0ìœ¼ë¡œ ë³€ê²½í•´ì£¼ê³  ìˆë‹¤.
+			// pChar ì˜ UserInvenOption ì„ 0ìœ¼ë¡œ ë³€ê²½í•´ì•¼ í•œë‹¤.
 			UpdateUserLockerOption( DropUserNum, 0 );/*UpdateUserLockerOption( pNetMsg->dwUserID, 0 );*/
 		}
 	}
 
-	//	Note : È¤½Ã user id °¡ db ÀÛ¾÷ÁßÀÎÁö °Ë»ç.
+	//	Note : í˜¹ì‹œ user id ê°€ db ì‘ì—…ì¤‘ì¸ì§€ ê²€ì‚¬.
 	if (m_pCharMan->ReqSaveDbUserFind(pNetMsg->dwUserID) || m_pCharMan->CreatingCharFind(pNetMsg->dwUserID))
 	{
 		bExist = true;
 	}
 
-	//	Note : ¿¡ÀÌÁ¯Æ®¿¡ Á¡°Ë FB.
+	//	Note : ì—ì´ì ¼íŠ¸ì— ì ê²€ FB.
 	//
 	GLMSG::SNETPC_FIELDSVR_CHARCHK_FB NetMsgFb;
 	NetMsgFb.bExist = bExist;
@@ -3908,7 +3912,7 @@ BOOL GLGaeaServer::RequestFieldSvrCharChk ( DWORD dwClientID, DWORD dwGaeaID, NE
 	{
 		if ( m_pDBMan )
 		{
-			// DB ÀúÀåÈÄ¿¡ ¸Ş½ÃÁö Ã³¸®ÇÏ±â À§ÇØ¼­ db action¿¡ µî·ÏÇÏ¿© ¸Ş½ÃÁö Àü¼Û.
+			// DB ì €ì¥í›„ì— ë©”ì‹œì§€ ì²˜ë¦¬í•˜ê¸° ìœ„í•´ì„œ db actionì— ë“±ë¡í•˜ì—¬ ë©”ì‹œì§€ ì „ì†¡.
 			AddGameDbJob(
                 db::DbActionPtr(
                     new db::CharacterDbToAgentMessage(dwClientID, (NET_MSG_GENERIC*) &NetMsgFb)));			
@@ -3916,7 +3920,7 @@ BOOL GLGaeaServer::RequestFieldSvrCharChk ( DWORD dwClientID, DWORD dwGaeaID, NE
 	}
 	else
 	{
-		//	Note : DB ÀÛ¾÷ÀÌ ¾øÀ» °æ¿ì¿¡´Â Áï½Ã Àü¼Û.
+		//	Note : DB ì‘ì—…ì´ ì—†ì„ ê²½ìš°ì—ëŠ” ì¦‰ì‹œ ì „ì†¡.
 		SENDTOAGENT(&NetMsgFb);	//dwClientID
 	}*/
 
@@ -4110,8 +4114,8 @@ BOOL GLGaeaServer::ServerCtrlCharDropOutForced(DWORD dwClientID, DWORD dwGaeaID,
 
     ReserveDropOutPC(pPC->GetGaeaID(), db::DbActionNull::Null);
 
-	// ReserveDropOutPC ÀÌÈÄ¿¡ void GLChar::Offline() ¿¡¼­ Ã³¸®µÈ´Ù.
-    // ServerCtrlCharDropOutForcedÀÇ °æ¿ì Áßº¹Á¢¼Ó¿¡ ÀÇÇÑ °­Á¦ Á¾·áÀÌ¹Ç·Î Offline ÀÌº¥Æ® ¹ß»ı;
+	// ReserveDropOutPC ì´í›„ì— void GLChar::Offline() ì—ì„œ ì²˜ë¦¬ëœë‹¤.
+    // ServerCtrlCharDropOutForcedì˜ ê²½ìš° ì¤‘ë³µì ‘ì†ì— ì˜í•œ ê°•ì œ ì¢…ë£Œì´ë¯€ë¡œ Offline ì´ë²¤íŠ¸ ë°œìƒ;
 //     InstanceSystem::ManagerField* _pInstanceMan = GetInstanceManagerField();
 //     if ( _pInstanceMan )
 //         _pInstanceMan->offline(pPC->CharDbNum());
@@ -4162,11 +4166,11 @@ BOOL GLGaeaServer::GMCtrolMove2Gate(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GE
 
 	vStartPos = pGate->GetGenPos ( DxLandGate::GEN_RENDUM );
 
-	//	Note : »õ·Î¿î ¸Ê À§Ä¡·Î ³»ºñ°ÔÀÌ¼Ç ÃÊ±âÈ­.
+	//	Note : ìƒˆë¡œìš´ ë§µ ìœ„ì¹˜ë¡œ ë‚´ë¹„ê²Œì´ì…˜ ì´ˆê¸°í™”.
 	//
 	pPC->SetPosition(vStartPos);
 
-	//	Note : º¯°æµÈ °á°ú ¹İÈ¯.
+	//	Note : ë³€ê²½ëœ ê²°ê³¼ ë°˜í™˜.
 	//
 	const D3DXVECTOR3& vPosition = pPC->GetPosition();
 	GLMSG::SNET_GM_MOVE2GATE_FB NetMsgFB;
@@ -4201,7 +4205,7 @@ BOOL GLGaeaServer::MsgSNSFBUpdateAF( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
     {
         sc::writeLogError(std::string("SNSFBUpdate: Character does not exist."));
 
-        //SNET_SNS_FB_UPDATE_AF: ´Ü¹æÇâ ¾÷µ¥ÀÌÆ®¿ë ¸Ş½ÃÁö
+        //SNET_SNS_FB_UPDATE_AF: ë‹¨ë°©í–¥ ì—…ë°ì´íŠ¸ìš© ë©”ì‹œì§€
 
         return FALSE;
     }
@@ -4242,7 +4246,7 @@ BOOL GLGaeaServer::MsgSNSTWUpdateAF( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
     {
         sc::writeLogError(std::string("SNSTWUpdate: Character does not exist."));
 
-        //SNET_SNS_FB_UPDATE_AF: ´Ü¹æÇâ ¾÷µ¥ÀÌÆ®¿ë ¸Ş½ÃÁö
+        //SNET_SNS_FB_UPDATE_AF: ë‹¨ë°©í–¥ ì—…ë°ì´íŠ¸ìš© ë©”ì‹œì§€
 
         return FALSE;
     }
@@ -4337,7 +4341,7 @@ BOOL GLGaeaServer::MsgAttendanceDailyMaintenanceStartAF( DWORD dwClientID, DWORD
 
 	if (g_bAttendanceDailyMaintenance)
 	{
-		g_bAttendanceDailyMaintenance = FALSE;	//unlock before attendance maintenance (¿©±â¼­ unlockÇÏÁö ¾Ê¾Æµµ, ÀÌ ½ÃÁ¡¿¡¼­ FALSE¿©¾ßÇÏ³ª, ¿¹¿Ü»óÈ²ÀÌ Á¸ÀçÇÏ´ÂÁö Ã¼Å©ÇØº¸ÀÚ.)
+		g_bAttendanceDailyMaintenance = FALSE;	//unlock before attendance maintenance (ì—¬ê¸°ì„œ unlockí•˜ì§€ ì•Šì•„ë„, ì´ ì‹œì ì—ì„œ FALSEì—¬ì•¼í•˜ë‚˜, ì˜ˆì™¸ìƒí™©ì´ ì¡´ì¬í•˜ëŠ”ì§€ ì²´í¬í•´ë³´ì.)
 
 		sc::writeLogError(std::string("GLGaeaServer::MsgAttendanceDailyMaintenanceStartAF() - g_bAttendanceDailyMaintenance is supposed to be unlocked at this time!"));
 	}
@@ -4463,7 +4467,7 @@ BOOL GLGaeaServer::MsgAttendanceLoadEnd( DWORD dwClientID, DWORD dwGaeaID, NET_M
 {
 	GASSERT(IsField());
 
-	// DBAction¿¡¼­ º¸³»´Â ¸Ş¼¼ÁöÀÌ°í º°´Ù¸¥ Ã³¸®¸¦ ÇÏÁö ¾ÊÀ¸¹Ç·Î °Ë»ç¸¦ ÇÏÁö ¾Ê°í Å¬¶óÀÌ¾ğÆ®·Î º¸³¿
+	// DBActionì—ì„œ ë³´ë‚´ëŠ” ë©”ì„¸ì§€ì´ê³  ë³„ë‹¤ë¥¸ ì²˜ë¦¬ë¥¼ í•˜ì§€ ì•Šìœ¼ë¯€ë¡œ ê²€ì‚¬ë¥¼ í•˜ì§€ ì•Šê³  í´ë¼ì´ì–¸íŠ¸ë¡œ ë³´ëƒ„
 	GLMSG::SNET_ATTENDANCE_LOAD_END *msg = (GLMSG::SNET_ATTENDANCE_LOAD_END *)nmg;
 	
 	GLChar* pChar = GetCharByDbNum(msg->dwChaNum);
@@ -4670,10 +4674,10 @@ BOOL GLGaeaServer::MsgCTFRecallToAF( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		}
 		*/
 		//  [6/2/2014 gbgim];
-		// - Á×Àº »óÅÂ¶ó¸é Àı´ë·Î ¸ÊÀÌµ¿ÇÒ ¼ö ¾ø°Ô ±âÈ¹ÆÀ ¿ø¿ë¾¾¿Í ÇùÀÇÇÏ¿´½À´Ï´Ù.;
-		//   ÀÌ°÷ÀÌ ¾Æ´Ï´õ¶óµµ, ¸ÊÀÌµ¿À» ÇÏ´Â °æ¿ì Á×¾îÀÖ´Ù¸é ÀÌµ¿¾È½ÃÄÑ¾ßÇÕ´Ï´Ù;
-		//   Á×Àº »óÅÂ·Î CTF°­Á¦ ¸®Äİ½Ã ¿Àµ¿ÀÛÀ» ÇÏ´Âµî ±ÔÄ¢ÀÌ Á¤ÇØÁ®ÀÖÁö¾Ê¾Æ CasebycaseÇü½ÄÀ¸·Î ºÎÈ° Á¾·ù°¡;
-		//   ´Ã¾î³ª¼­ Á¤ÇÑ ±ÔÄ¢ÀÔ´Ï´Ù; CRM#2482
+		// - ì£½ì€ ìƒíƒœë¼ë©´ ì ˆëŒ€ë¡œ ë§µì´ë™í•  ìˆ˜ ì—†ê²Œ ê¸°íšíŒ€ ì›ìš©ì”¨ì™€ í˜‘ì˜í•˜ì˜€ìŠµë‹ˆë‹¤.;
+		//   ì´ê³³ì´ ì•„ë‹ˆë”ë¼ë„, ë§µì´ë™ì„ í•˜ëŠ” ê²½ìš° ì£½ì–´ìˆë‹¤ë©´ ì´ë™ì•ˆì‹œì¼œì•¼í•©ë‹ˆë‹¤;
+		//   ì£½ì€ ìƒíƒœë¡œ CTFê°•ì œ ë¦¬ì½œì‹œ ì˜¤ë™ì‘ì„ í•˜ëŠ”ë“± ê·œì¹™ì´ ì •í•´ì ¸ìˆì§€ì•Šì•„ Casebycaseí˜•ì‹ìœ¼ë¡œ ë¶€í™œ ì¢…ë¥˜ê°€;
+		//   ëŠ˜ì–´ë‚˜ì„œ ì •í•œ ê·œì¹™ì…ë‹ˆë‹¤; CRM#2482
 		if ( !pChar->IsValidBody() )
 		{
 			GLMSG::SNET_CTF_JOIN_FA msg;
@@ -4814,7 +4818,7 @@ BOOL GLGaeaServer::MsgCTFRewardAF( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GEN
     m_pCTFMan->Reward(pmsg->wSchoolAuthed, pmsg->nHowMany, pmsg->arrBuffs);
 	
 	
-	SENDTOALLCLIENT(nmg);	//¸ğµç Å¬¶óÀÌ¾ğÆ®¿¡°Ô º¸»óÁ¤º¸ Àü´Ş (ÀüÀå ÅëÇÕUI °»½Å)
+	SENDTOALLCLIENT(nmg);	//ëª¨ë“  í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ë³´ìƒì •ë³´ ì „ë‹¬ (ì „ì¥ í†µí•©UI ê°±ì‹ )
 
     return TRUE;
 }
@@ -4858,7 +4862,7 @@ BOOL GLGaeaServer::MsgCTFQuitCF( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENER
 {
 	GASSERT( IsField() );
 
-	// CTF »ç¿ë Ã¼Å©;
+	// CTF ì‚¬ìš© ì²´í¬;
 	if ( !GLUseFeatures::GetInstance().IsUsingCaptureTheField() )
 	{
 		sc::writeLogError( 
@@ -4867,7 +4871,7 @@ BOOL GLGaeaServer::MsgCTFQuitCF( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENER
 		return FALSE;
 	}
 
-	// Message Ã¼Å©;
+	// Message ì²´í¬;
 	GLMSG::SNET_CTF_QUIT_CFA* pMsg =
 		static_cast< GLMSG::SNET_CTF_QUIT_CFA*>( nmg );
 
@@ -4879,7 +4883,7 @@ BOOL GLGaeaServer::MsgCTFQuitCF( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENER
 		return FALSE;
 	}
 
-	// Ä³¸¯ÅÍ »óÅÂ Ã¼Å©;
+	// ìºë¦­í„° ìƒíƒœ ì²´í¬;
 	GLChar* const pChar( GetChar( dwGaeaID ) );
 	if ( !pChar )
 	{
@@ -4895,16 +4899,16 @@ BOOL GLGaeaServer::MsgCTFQuitCF( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENER
 			pChar->CharDbNum() ) );
 	}*/
 
-	// Á×Àº »óÅÂ¶ó¸é ÇöÀç À§Ä¡¿¡¼­ ºÎÈ°;
+	// ì£½ì€ ìƒíƒœë¼ë©´ í˜„ì¬ ìœ„ì¹˜ì—ì„œ ë¶€í™œ;
 	if ( pChar->IsDie() )
 	{
-		// Áï½Ã °­Á¦ ºÎÈ°;
+		// ì¦‰ì‹œ ê°•ì œ ë¶€í™œ;
 		pChar->ResurrectImmediatelyForced();
 
-		// CTF Quit ¿¹¾à;
+		// CTF Quit ì˜ˆì•½;
 		pChar->ReserveAction( GLChar::EMRESERVED_ACTION_CTF_QUIT );
 	}
-	// Á×Àº »óÅÂ°¡ ¾Æ´Ï¶ó¸é ¹Ù·Î ³ª°¡±â ¼öÇà;
+	// ì£½ì€ ìƒíƒœê°€ ì•„ë‹ˆë¼ë©´ ë°”ë¡œ ë‚˜ê°€ê¸° ìˆ˜í–‰;
 	else
 	{
 		pMsg->dwChaNum = pChar->CharDbNum();
@@ -5021,8 +5025,8 @@ BOOL GLGaeaServer::ProcessPingMsg( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GEN
 			DWORD dwArrvd = GetTickCount();
 			DWORD dwRTT =  dwArrvd - pMsgPing->dwSent;
 
-			//DWORD dwPingTime = dwArrvd - pMsgPing->dwRecvd;	// ÀÌ °ªÀº ÇÊ¿äÇÒ °æ¿ì¸¸ »ç¿ëÇÏ¸é µÈ´Ù.
-			//DWORD dwPongTime = m_dwRTT - dwPingTime;			// ÀÌ °ªÀº ÇÊ¿äÇÒ °æ¿ì¸¸ »ç¿ëÇÏ¸é µÈ´Ù.
+			//DWORD dwPingTime = dwArrvd - pMsgPing->dwRecvd;	// ì´ ê°’ì€ í•„ìš”í•  ê²½ìš°ë§Œ ì‚¬ìš©í•˜ë©´ ëœë‹¤.
+			//DWORD dwPongTime = m_dwRTT - dwPingTime;			// ì´ ê°’ì€ í•„ìš”í•  ê²½ìš°ë§Œ ì‚¬ìš©í•˜ë©´ ëœë‹¤.
 
 			InsertPingLog( dwClientID, dwGaeaID, dwRTT);
 			
@@ -5047,8 +5051,8 @@ BOOL GLGaeaServer::ProcessPingMsg( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GEN
 	//	GLMSG::SNET_GM_PING *pMsgPing = (GLMSG::SNET_GM_PING *)nmg;
 	//	DWORD dwArrvd = GetTickCount();
 	//	m_dwRTT =  dwArrvd - pMsgPing->dwSent;
-	//	DWORD dwPingTime = dwArrvd - pMsgPing->dwRecvd;		// ÀÌ °ªÀº ÇÊ¿äÇÒ °æ¿ì¸¸ »ç¿ëÇÏ¸é µÈ´Ù.
-	//	DWORD dwPongTime = m_dwRTT - dwPingTime;			// ÀÌ °ªÀº ÇÊ¿äÇÒ °æ¿ì¸¸ »ç¿ëÇÏ¸é µÈ´Ù.
+	//	DWORD dwPingTime = dwArrvd - pMsgPing->dwRecvd;		// ì´ ê°’ì€ í•„ìš”í•  ê²½ìš°ë§Œ ì‚¬ìš©í•˜ë©´ ëœë‹¤.
+	//	DWORD dwPongTime = m_dwRTT - dwPingTime;			// ì´ ê°’ì€ í•„ìš”í•  ê²½ìš°ë§Œ ì‚¬ìš©í•˜ë©´ ëœë‹¤.
 
 	//	break;
 	//}	
@@ -5093,11 +5097,11 @@ BOOL GLGaeaServer::GMCtrolMove2MapPos ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 	if ( NULL == pChar )
 		return FALSE;
 	
-	/// GM ÀÏ °æ¿ì¸¸ °¡´ÉÇÏ´Ù;
+	/// GM ì¼ ê²½ìš°ë§Œ ê°€ëŠ¥í•˜ë‹¤;
 	if ( pChar->m_dwUserLvl < USER_USER_GM )
 		return FALSE;
 
-	/// ¸ÊÀÌ ÀÎ´ø¸ÊÀÌ¸é ÀÌµ¿ÇÒ ¼ö ¾ø´Ù;
+	/// ë§µì´ ì¸ë˜ë§µì´ë©´ ì´ë™í•  ìˆ˜ ì—†ë‹¤;
 	const SMAPNODE* pMapNode = FindMapNode ( pNetMsg->nidMAP );
 	if ( ( NULL == pMapNode ) ||
 		( pMapNode->IsInstantMap() == true ) )
@@ -5105,7 +5109,7 @@ BOOL GLGaeaServer::GMCtrolMove2MapPos ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 		return FALSE;
 	}
 
-	/// ÀÌµ¿Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù;
+	/// ì´ë™ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤;
 	MoveSystem::SMOVE_INFO sMoveInfo;
 	sMoveInfo.sMapID = pNetMsg->nidMAP;
 	sMoveInfo.dwChaDBNum = pChar->CharDbNum();
@@ -5114,7 +5118,7 @@ BOOL GLGaeaServer::GMCtrolMove2MapPos ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
     if ( spAxisInfo )
         spAxisInfo->MapPos2MiniPos( pNetMsg->dwPOSX, pNetMsg->dwPOSY, sMoveInfo.vPosition.x, sMoveInfo.vPosition.z );
 
-	/// ÀÌµ¿ÇÑ´Ù;
+	/// ì´ë™í•œë‹¤;
 	if ( false == MoveSystem::CMoveManagerField::Instance()->MoveMap( sMoveInfo ) )
 		return FALSE;
 
@@ -5126,7 +5130,7 @@ BOOL GLGaeaServer::GMCtrolMove2MapPos ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 	//SUMMON
 	DropOutAllSummon ( pChar );
 
-	// ¸ÅÅ©·Î°¡ ÄÑÁ®ÀÖ´Ù¸é ¸ÊÀÌµ¿½Ã ²ö´Ù;
+	// ë§¤í¬ë¡œê°€ ì¼œì ¸ìˆë‹¤ë©´ ë§µì´ë™ì‹œ ëˆë‹¤;
 	if ( pChar->IsActState(EM_ACT_MACROMODE) )
 	{
 		pChar->MacroOnOff(false);
@@ -5134,7 +5138,7 @@ BOOL GLGaeaServer::GMCtrolMove2MapPos ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 		SENDTOCLIENT ( pChar->ClientSlot(), &msg );
 	}
 
-	//	Note : ´Ù¸¥ ÇÊµå ¼­¹öÀÏ °æ¿ì.
+	//	Note : ë‹¤ë¥¸ í•„ë“œ ì„œë²„ì¼ ê²½ìš°.
 	if ( pMapNode->GetFieldServerNum() != m_dwFieldSvrID )
 	{
 		GLMSG::SNETPC_REQ_RECALL_AG NetMsgAg;
@@ -5145,12 +5149,12 @@ BOOL GLGaeaServer::GMCtrolMove2MapPos ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 		NetMsgAg.vPosition = vPOS;
 		SENDTOAGENT(&NetMsgAg);	//pChar->ClientSlot()
 	}
-	//	Note : °°Àº ÇÊµå ¼­¹öÀÏ °æ¿ì.
+	//	Note : ê°™ì€ í•„ë“œ ì„œë²„ì¼ ê²½ìš°.
 	else
 	{
 		GLMSG::SNETPC_REQ_RECALL_FB NetMsgFB;
-        // ÁÖÀÇ!: RequestInvenRecallThisSvr ÇÔ¼ö È£Ãâ ÈÄ¿¡´Â ÄÉ¸¯ÅÍÀÇ ÇöÀç mapID°¡ ÀÌµ¿ÇÏ´Â mapID·Î º¯°æµÇ¾î¹ö¸²;
-        // ±×·¡¼­ ÇöÀç ¸Ê Á¤º¸´Â pChar->GetCurrentMapID() ¸¦ »ç¿ëÇÏ¸é ¾ÈµÈ´Ù. const MapID sCurMapID(pChar->GetCurrentMap()); ¸¦ »ç¿ëÇÏ¿©¾ß ÇÑ´Ù.;
+        // ì£¼ì˜!: RequestInvenRecallThisSvr í•¨ìˆ˜ í˜¸ì¶œ í›„ì—ëŠ” ì¼€ë¦­í„°ì˜ í˜„ì¬ mapIDê°€ ì´ë™í•˜ëŠ” mapIDë¡œ ë³€ê²½ë˜ì–´ë²„ë¦¼;
+        // ê·¸ë˜ì„œ í˜„ì¬ ë§µ ì •ë³´ëŠ” pChar->GetCurrentMapID() ë¥¼ ì‚¬ìš©í•˜ë©´ ì•ˆëœë‹¤. const MapID sCurMapID(pChar->GetCurrentMap()); ë¥¼ ì‚¬ìš©í•˜ì—¬ì•¼ í•œë‹¤.;
         const MapID sCurMapID(pChar->GetCurrentMap());
 
 		BOOL bOK = RequestInvenRecallThisSvr ( pChar, nidMAP, UINT_MAX, vPOS );
@@ -5161,7 +5165,7 @@ BOOL GLGaeaServer::GMCtrolMove2MapPos ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 			return FALSE;
 		}
 
-		// ¹öÇÁ¿Í »óÅÂÀÌ»ó Á¦°Å
+		// ë²„í”„ì™€ ìƒíƒœì´ìƒ ì œê±°
 		if ( sCurMapID != MapID(nidMAP) )
 		{
 			for ( int i=0; i<EMBLOW_MULTI; ++i )
@@ -5169,7 +5173,7 @@ BOOL GLGaeaServer::GMCtrolMove2MapPos ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 			for ( int i=SKILLFACT_INDEX_NORMAL_START; i<SKILLFACT_INDEX_NORMAL_END; ++i )
 				pChar->RESETSKEFF ( i );
 
-			// CP ÃÊ±âÈ­ ¸ÊÀÎÁö È®ÀÎ
+			// CP ì´ˆê¸°í™” ë§µì¸ì§€ í™•ì¸
 			if (pMapNode->IsCombatPointReset())
 				pChar->ResetCP();
 		}
@@ -5178,7 +5182,7 @@ BOOL GLGaeaServer::GMCtrolMove2MapPos ( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 
 		pChar->ResetAction();		
 
-		//	Note : ¸ã ÀÌµ¿ ¼º°øÀ» ¾Ë¸².
+		//	Note : ë©¥ ì´ë™ ì„±ê³µì„ ì•Œë¦¼.
 		//
 		NetMsgFB.dwChaNum = dwDbNum;
 		NetMsgFB.emFB = EMREQ_RECALL_FB_OK;
@@ -5287,7 +5291,7 @@ BOOL GLGaeaServer::GMCtrolWherePcPos(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 
 	pCHAR = GetCharByDbNum(pNetMsg->dwCHARID);
 
-	GLLandMan* const pLand(pCHAR->GetLandMan());
+	GLLandMan* const pLand = ( pCHAR != NULL ) ? pCHAR->GetLandMan() : NULL;
 	if ( pCHAR && pLand )
 	{
 		bFOUD = true;
@@ -5328,7 +5332,7 @@ BOOL GLGaeaServer::GMCtrlWarningMSG(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GE
 	if ( !pLandTree )
 		return FALSE;
 
-	// ¸ÊÀÇ Å©±â¸¦ ¾ò¾î¿Â´Ù.
+	// ë§µì˜ í¬ê¸°ë¥¼ ì–»ì–´ì˜¨ë‹¤.
 	D3DXVECTOR3 vMax, vMin;
 	pLand->GetNaviMeshAABB ( vMax, vMin );
 
@@ -5431,8 +5435,8 @@ BOOL GLGaeaServer::GMKicUser( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC*
             pTARCHAR->GetCurrentMap().getBaseMapID(), detailBuf);
     }
 
-	// ReserveDropOutPC ÀÌÈÄ¿¡ void GLChar::Offline() ¿¡¼­ Ã³¸®µÈ´Ù.
-    // GMKicUserÀÇ °æ¿ì ¸í·É¾î¿¡ ÀÇÇÑ °­Á¦ Á¢¼Ó Á¾·áÀÌ¹Ç·Î Offline ÀÌº¥Æ® ¹ß»ı;
+	// ReserveDropOutPC ì´í›„ì— void GLChar::Offline() ì—ì„œ ì²˜ë¦¬ëœë‹¤.
+    // GMKicUserì˜ ê²½ìš° ëª…ë ¹ì–´ì— ì˜í•œ ê°•ì œ ì ‘ì† ì¢…ë£Œì´ë¯€ë¡œ Offline ì´ë²¤íŠ¸ ë°œìƒ;
 //     InstanceSystem::ManagerField* _pInstanceMan = GetInstanceManagerField();
 //     if ( _pInstanceMan )
 //         _pInstanceMan->offline(pTARCHAR->CharDbNum());
@@ -5548,8 +5552,14 @@ BOOL GLGaeaServer::GMCtrolWhySoSerious( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 
 BOOL GLGaeaServer::MsgLogToDB(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
-    if(dwClientID != m_dwAgentSlot)
+    if ( dwClientID != m_dwAgentSlot )
+    {
         sc::writeLogError( sc::string::format("MsgLogToDB Wrong Try [IP:%s]", GetClientIP(dwClientID) ) );
+        SecurityAudit::LogNetworkSecurity( sc::string::format(
+            "event=INTERNAL_MSG_SPOOF server=Field handler=MsgLogToDB slot=%1% ip=%2% action=reject",
+            dwClientID, GetClientIP(dwClientID) ) );
+        return FALSE;
+    }
 
     GLMSG::SNET_GM_LOG_TO_DB_CAF* pPacket = (GLMSG::SNET_GM_LOG_TO_DB_CAF*) nmg;
 
@@ -5654,8 +5664,8 @@ BOOL GLGaeaServer::GmMakeItem( GLChar* pChar, const SNATIVEID& ItemID, DWORD Ite
 {
     if ( !pChar )
 	{
-		// Åë°è ¹× ·Î±× ¼öÁ¤
-		// Ä³¸¯ÅÍ°¡ Á¸ÀçÇÏÁö ¾ÊÀ½. ¿ø·¡´Â return ÇØ¾ßÇÏÁö¸¸ ·Î±×¸¦ À§ÇØ¼­ Ãß°¡ÇÑ °ÍÀÌ¹Ç·Î ÀÏ´Ü ·Î±×¸¸ ³²±â°í Â÷ÈÄ ¹ß°ß½Ã Ã³¸®
+		// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
+		// ìºë¦­í„°ê°€ ì¡´ì¬í•˜ì§€ ì•ŠìŒ. ì›ë˜ëŠ” return í•´ì•¼í•˜ì§€ë§Œ ë¡œê·¸ë¥¼ ìœ„í•´ì„œ ì¶”ê°€í•œ ê²ƒì´ë¯€ë¡œ ì¼ë‹¨ ë¡œê·¸ë§Œ ë‚¨ê¸°ê³  ì°¨í›„ ë°œê²¬ì‹œ ì²˜ë¦¬
 		sc::writeLogError( std::string( "Can not find GetCharByDbNum on GmMakeItem" ) );
         return FALSE;
 	}
@@ -5666,30 +5676,30 @@ BOOL GLGaeaServer::GmMakeItem( GLChar* pChar, const SNATIVEID& ItemID, DWORD Ite
 
     WORD wNums = ItemNum ? ( WORD )ItemNum : 1;
 
-    // ÀÎº¥¿¡ ¿©À¯ °ø°£ÀÌ ÀÖ´ÂÁö °Ë»ç
+    // ì¸ë²¤ì— ì—¬ìœ  ê³µê°„ì´ ìˆëŠ”ì§€ ê²€ì‚¬
     BOOL bITEM_SPACE( FALSE );
     if ( pItem->ISPILE() )
     {
-        //	°ãÄ§ ¾ÆÀÌÅÛÀÏ °æ¿ì.
+        //	ê²¹ì¹¨ ì•„ì´í…œì¼ ê²½ìš°.
         WORD wPILENUM = pItem->sDrugOp.wPileNum;
         SNATIVEID sNID = pItem->sBasicOp.sNativeID;
 
-        //	³Ö±â ¿äÃ»µÈ ¾ÆÀÌÅÛ¼ö. ( ÀÜ¿©·®. )
+        //	ë„£ê¸° ìš”ì²­ëœ ì•„ì´í…œìˆ˜. ( ì”ì—¬ëŸ‰. )
         WORD wREQINSRTNUM = ( wNums * pItem->GETAPPLYNUM() );
 
         bITEM_SPACE = pChar->m_cInventory.ValidPileInsrt( wREQINSRTNUM, sNID, wPILENUM );
 
-        //	ÀÎº¥¿¡ ¿©À¯°ø°£ÀÌ ¾øÀ» °æ¿ì Ãë¼ÒµÊ.
+        //	ì¸ë²¤ì— ì—¬ìœ ê³µê°„ì´ ì—†ì„ ê²½ìš° ì·¨ì†Œë¨.
         if ( !bITEM_SPACE )
             return FALSE;
 
-        //	¾ÆÀÌÅÛÀÇ ¼ÒÀ¯ ÀÌÀü °æ·Î ±â·Ï.
+        //	ì•„ì´í…œì˜ ì†Œìœ  ì´ì „ ê²½ë¡œ ê¸°ë¡.
         SITEMCUSTOM sDB_ITEM( sNID );
         sDB_ITEM.cGenType  = EMGEN_CHEAT;
         sDB_ITEM.wTurnNum  = wPILENUM;
         sDB_ITEM.tBORNTIME = CTime::GetCurrentTime().GetTime();
 
-		// Åë°è ¹× ·Î±× ¼öÁ¤
+		// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
         pChar->LogItemExchange( 
             sDB_ITEM, 
             gamelog::ID_CHAR, 0, 
@@ -5698,7 +5708,7 @@ BOOL GLGaeaServer::GmMakeItem( GLChar* pChar, const SNATIVEID& ItemID, DWORD Ite
 			( pChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pChar->GetCurrentMap(), LOG_ITEM_ADD_ITEM_BY_GM, 
 			true );
 
-        // ¾ÆÀÌÅÛÀ» ÀÎº¥¿¡ ³Ö¾îÁØ´Ù.
+        // ì•„ì´í…œì„ ì¸ë²¤ì— ë„£ì–´ì¤€ë‹¤.
         std::vector< UPDATED_ITEM > vecInsertedItems;
         pChar->InsertPileItem( sDB_ITEM, wREQINSRTNUM, vecInsertedItems, true );
     }
@@ -5706,15 +5716,15 @@ BOOL GLGaeaServer::GmMakeItem( GLChar* pChar, const SNATIVEID& ItemID, DWORD Ite
     {
 		for( WORD i = 0; i < wNums; ++i )
 		{
-			//	ÀÏ¹İ ¾ÆÀÌÅÛÀÇ °æ¿ì.
+			//	ì¼ë°˜ ì•„ì´í…œì˜ ê²½ìš°.
 			WORD wInsertPosX( 0 ), wInsertPosY( 0 );
 			bITEM_SPACE = pChar->m_cInventory.FindInsertable( wInsertPosX, wInsertPosY );
 
-			//	ÀÎº¥¿¡ ¿©À¯°ø°£ÀÌ ¾øÀ» °æ¿ì Ãë¼ÒµÊ.
+			//	ì¸ë²¤ì— ì—¬ìœ ê³µê°„ì´ ì—†ì„ ê²½ìš° ì·¨ì†Œë¨.
 			if ( !bITEM_SPACE )
 				return FALSE;
 
-			// »õ·Î¿î ¾ÆÀÌÅÛÀ» »ı¼ºÇÕ´Ï´Ù
+			// ìƒˆë¡œìš´ ì•„ì´í…œì„ ìƒì„±í•©ë‹ˆë‹¤
 			SNATIVEID sNID = ItemID;
 
 			SITEMCUSTOM sITEM_NEW( sNID );
@@ -5734,12 +5744,12 @@ BOOL GLGaeaServer::GmMakeItem( GLChar* pChar, const SNATIVEID& ItemID, DWORD Ite
 			if ( sITEM_NEW.GENERATE_RANDOM_OPT( false ) )
 				pChar->LogItemRandomOption( sITEM_NEW );
 
-			// ÀÎº¥Åä¸®¿¡ ³Ö¾îÁİ´Ï´Ù
+			// ì¸ë²¤í† ë¦¬ì— ë„£ì–´ì¤ë‹ˆë‹¤
 			if ( !pChar->InvenInsertItem( sITEM_NEW, wInsertPosX, wInsertPosY, true, GM_MAKE_ITEM, true, false, true ) )
 				return FALSE;
 
-			// ¾ÆÀÌÅÛÀÇ ¼ÒÀ¯ ÀÌÀü °æ·Î ±â·Ï
-			// Åë°è ¹× ·Î±× ¼öÁ¤
+			// ì•„ì´í…œì˜ ì†Œìœ  ì´ì „ ê²½ë¡œ ê¸°ë¡
+			// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 			pChar->LogItemExchange(
 				sITEM_NEW,
 				gamelog::ID_CHAR, 0,
@@ -5802,7 +5812,7 @@ BOOL GLGaeaServer::GMCtrolMoPrintCrowList(DWORD dwClientID, DWORD dwGaeaID, NET_
 	if ( pLand == NULL )
 		return FALSE;
 
-	//	Note : °¡½Ã ¿µ¿ª¿¡ ÀÖ´Â ¸ğµç ¼¿ÀÇ ¿ÀºêÁ§Æ®µéÀ» Å½»öÇÑ´Ù.
+	//	Note : ê°€ì‹œ ì˜ì—­ì— ìˆëŠ” ëª¨ë“  ì…€ì˜ ì˜¤ë¸Œì íŠ¸ë“¤ì„ íƒìƒ‰í•œë‹¤.
 	//
 	int i;
 	PGLCROW		pCrow;
@@ -6229,7 +6239,7 @@ BOOL GLGaeaServer::GMCtrolChatBlockFld(DWORD dwClientID, DWORD dwGaeaID, NET_MSG
 
 	if ( pNetMsg->dwBLOCK_MINUTE!=0 )
 	{
-		//	ºí·°½Ã°£ ÁöÁ¤
+		//	ë¸”ëŸ­ì‹œê°„ ì§€ì •
 
 		CTime cBLOCK = CTime::GetCurrentTime();
 		CTimeSpan cSPAN(0,0,pNetMsg->dwBLOCK_MINUTE,0);
@@ -6239,7 +6249,7 @@ BOOL GLGaeaServer::GMCtrolChatBlockFld(DWORD dwClientID, DWORD dwGaeaID, NET_MSG
 	}
 	else
 	{
-		//	ºí·°½Ã°£ ÇØÁö.
+		//	ë¸”ëŸ­ì‹œê°„ í•´ì§€.
 		pCHAR->m_tCHATBLOCK = 0;
 
 	}
@@ -6355,7 +6365,7 @@ BOOL GLGaeaServer::RequestViewAllPlayer(DWORD dwClientID, DWORD dwGaeaID, NET_MS
 	if ( !pLandTree )
 		return FALSE;
 
-	// ¸ÊÀÇ Å©±â¸¦ ¾ò¾î¿Â´Ù.
+	// ë§µì˜ í¬ê¸°ë¥¼ ì–»ì–´ì˜¨ë‹¤.
 	D3DXVECTOR3 vMax, vMin;
 	pLand->GetNaviMeshAABB ( vMax, vMin );
 
@@ -6369,7 +6379,7 @@ BOOL GLGaeaServer::RequestViewAllPlayer(DWORD dwClientID, DWORD dwGaeaID, NET_MS
 		GLLandNode *pLandNode = pQuadNode->pData;
 		if( !pLandNode ) continue;
 
-		GASSERT(pLandTree->GetCellNum()>pQuadNode->dwCID&&"ÀÎµ¦½º°¡ ¼¿»çÀÌÁî¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù.");
+		GASSERT(pLandTree->GetCellNum()>pQuadNode->dwCID&&"ì¸ë±ìŠ¤ê°€ ì…€ì‚¬ì´ì¦ˆë¥¼ ì´ˆê³¼í•˜ì˜€ìŠµë‹ˆë‹¤.");
 
 		//	Note : - Char -
 		//
@@ -6380,7 +6390,7 @@ BOOL GLGaeaServer::RequestViewAllPlayer(DWORD dwClientID, DWORD dwGaeaID, NET_MS
 			if( !pGLChar ) continue;
 			if ( pGLChar->ClientSlot() == pCHAR->ClientSlot() )	continue;
 
-			// ¿©±â¼­ ÆĞÅ¶¿¡ ½Ç¾î¼­ º¸³»ÁÖ¸é µÈ´Ù
+			// ì—¬ê¸°ì„œ íŒ¨í‚·ì— ì‹¤ì–´ì„œ ë³´ë‚´ì£¼ë©´ ëœë‹¤
 			GLMSG::SNET_GM_VIEWALLPLAYER_FLD_FB NetMsgFB;
 			NetMsgFB.dwCHARID = pGLChar->m_CharDbNum;
 			StringCchCopy ( NetMsgFB.szCHARNAME, CHAR_SZNAME, pGLChar->m_szName );
@@ -6422,18 +6432,18 @@ BOOL GLGaeaServer::ServerLevelEventEnd ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 			if ( NULL == pChar )
 				continue;
 
-			/// ÀÌµ¿ À§Ä¡¸¦ ±¸ÇÑ´Ù;
+			/// ì´ë™ ìœ„ì¹˜ë¥¼ êµ¬í•œë‹¤;
 			int nRandNum = sc::Random::getInstance().GetValue() % MAX_EVENT_POS;
 			GLLEV_POS levPos = pNetMsg->levPos[nRandNum];
 			D3DXVECTOR3 vPOS(0.f , 0.f, 0.f ); 
             if ( spAxisInfo )
 			    spAxisInfo->MapPos2MiniPos( levPos.m_dwPOS_X, levPos.m_dwPOS_Y, vPOS.x, vPOS.z );
 
-			/// ÀÌµ¿Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù;
+			/// ì´ë™ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤;
 			sMoveInfo.dwChaDBNum = pChar->CharDbNum();
 			sMoveInfo.vPosition = vPOS;
 
-			/// ÀÌµ¿ÇÑ´Ù;
+			/// ì´ë™í•œë‹¤;
 			MoveSystem::CMoveManagerField::Instance()->MoveMap( sMoveInfo );
 
 			/*NetMsgAg.dwChaNum = pChar->CharDbNum();
@@ -6441,7 +6451,7 @@ BOOL GLGaeaServer::ServerLevelEventEnd ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 
 			SENDTOAGENT(&NetMsgAg);	//pChar->ClientSlot()
 
-			// ÆÖÀ» Á¦°ÅÇØÁØ´Ù
+			// íŒ»ì„ ì œê±°í•´ì¤€ë‹¤
 			DropOutPET ( pChar->m_dwPetGUID, true, true );
 
 			// VEHICLE
@@ -6504,17 +6514,17 @@ BOOL GLGaeaServer::ServerLevelEventCountdown( DWORD dwClientID, DWORD dwGaeaID, 
 BOOL GLGaeaServer::RequestChargedItem2Inven( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg )
 {
     if(!nmg || nmg->Size()!=sizeof(GLMSG::SNET_CHARGED_ITEM2_INVEN))return FALSE;
-	// ±¸¸ÅÇÑ ¾ÆÀÌÅÛ(¾ÆÀÌÅÛ¹ğÅ©)¿¡¼­ ¾ÆÀÌÅÛ °¡Á®¿À´Â ¸Ş½ÃÁö
-	// ½ÇÁ¦ dbaction PurchaseItem_Get ¿¡¼­ InsertMsg ·Î ³Ö¾îÁÖ´Â ¸Ş½ÃÁöÀÎµ¥, Å¬¶óÀÌ¾ğÆ® ½½·ÔÀº ¿äÃ»ÇÑ Å¬¶óÀÌ¾ğÆ® ½½·ÔÀ¸·Î ³Ö¾îÁØ´Ù.
-	// 0À¸·Î ³Ö¾îÁÖ´Â°Ô ¾Æ´Ñ, Å¬¶ó°¡ Á÷Á¢ ÀÌ ¸Ş½ÃÁö¸¦ º¸³»¸é? ±×³É ¾ÆÀÌÅÛ ³Ö¾îÁÖµµ·Ï µÇ¾îÀÖ´Ù.
-	// ·£´ı¿É¼Ç »ı¼ºÀº ÀÏº»ÀÇ °æ¿ì¸¸ ÇÏµµ·Ï µÇ¾îÀÖ´Âµ¥...
-	// ±¸ÀÔÇÑ ¸ñ·Ï¿¡ ÀÖ´ÂÁö ¾ø´ÂÁö È®ÀÎÇÏ´Â ÄÚµå »ğÀÔ
-	// µğºñ¾×¼Ç¿¡¼­ Å¬¶óÀÌ¾ğÆ® 0À¸·Î ÇÏ°í ÆĞÅ¶¾È¿¡ Ä³¸¯ÅÍ¹øÈ£ ³Ö¾î¼­ ÇÏ·Á°í Çß´Âµ¥, GLGaeaServer ¸Ş½ÃÁöÃ³¸®¿¡¼­ Å¬¶óÀÌ¾ğÆ®¾ÆÀÌµğ 0ÀÌ¸é Ã³¸®ÇÏÁö¾Êµµ·Ï µÇ¾îÀÖ´Ù.
-	// ±¸¸Å¸ñ·ÏÀ» È®ÀÎÇÏ´Â ÄÚµå³ÖÀ¸¸é Ã£¾Æ°¡Áö ¾ÊÀº °Í·Î °è¼Ó º¯°æÇÒ ¼ö ÀÖ´Â ¹®Á¦°¡ »ı±æ ¼ö ÀÖ´Ù. ·Ñ¹éÇÏ´Â ÄÚµå¸¦ °°ÀÌ »ç¿ëÇÏ¸é
-	// Ä³¸¯ÅÍ¿¡ ¾ø´Â ±¸¸ÅÄÚµå¸¦ º¸³»¸é ±× ±¸¸ÅÄÚµå´Â ·Ñ¹éµÇµµ·Ï ÇÒ ¼ö ÀÖ´Ù.
-	// ±×·¡¼­ ·ÎÁ÷´ë·Î¶ó¸é ÀÌ ¸Ş½ÃÁö´Â µğºñ¾×¼Ç¿¡¼­¸¸ ¿Â´Ù. ¹Ì¸® ±¸¸ÅÄÚµå È®ÀÎÈÄ¿¡
-	// ±×·¡¼­ Ä³¸¯ÅÍ¿¡ ¾ø´Â ±¸¸ÅÄÚµå¶ó¸é ·Î±× ³²±â°í ±×³É Á¾·áÇÏµµ·Ï ¼öÁ¤ÇÑ´Ù.
-	// pPacket->szPurKey Ã¼Å© ÇÊ¿ä 
+	// êµ¬ë§¤í•œ ì•„ì´í…œ(ì•„ì´í…œë±…í¬)ì—ì„œ ì•„ì´í…œ ê°€ì ¸ì˜¤ëŠ” ë©”ì‹œì§€
+	// ì‹¤ì œ dbaction PurchaseItem_Get ì—ì„œ InsertMsg ë¡œ ë„£ì–´ì£¼ëŠ” ë©”ì‹œì§€ì¸ë°, í´ë¼ì´ì–¸íŠ¸ ìŠ¬ë¡¯ì€ ìš”ì²­í•œ í´ë¼ì´ì–¸íŠ¸ ìŠ¬ë¡¯ìœ¼ë¡œ ë„£ì–´ì¤€ë‹¤.
+	// 0ìœ¼ë¡œ ë„£ì–´ì£¼ëŠ”ê²Œ ì•„ë‹Œ, í´ë¼ê°€ ì§ì ‘ ì´ ë©”ì‹œì§€ë¥¼ ë³´ë‚´ë©´? ê·¸ëƒ¥ ì•„ì´í…œ ë„£ì–´ì£¼ë„ë¡ ë˜ì–´ìˆë‹¤.
+	// ëœë¤ì˜µì…˜ ìƒì„±ì€ ì¼ë³¸ì˜ ê²½ìš°ë§Œ í•˜ë„ë¡ ë˜ì–´ìˆëŠ”ë°...
+	// êµ¬ì…í•œ ëª©ë¡ì— ìˆëŠ”ì§€ ì—†ëŠ”ì§€ í™•ì¸í•˜ëŠ” ì½”ë“œ ì‚½ì…
+	// ë””ë¹„ì•¡ì…˜ì—ì„œ í´ë¼ì´ì–¸íŠ¸ 0ìœ¼ë¡œ í•˜ê³  íŒ¨í‚·ì•ˆì— ìºë¦­í„°ë²ˆí˜¸ ë„£ì–´ì„œ í•˜ë ¤ê³  í–ˆëŠ”ë°, GLGaeaServer ë©”ì‹œì§€ì²˜ë¦¬ì—ì„œ í´ë¼ì´ì–¸íŠ¸ì•„ì´ë”” 0ì´ë©´ ì²˜ë¦¬í•˜ì§€ì•Šë„ë¡ ë˜ì–´ìˆë‹¤.
+	// êµ¬ë§¤ëª©ë¡ì„ í™•ì¸í•˜ëŠ” ì½”ë“œë„£ìœ¼ë©´ ì°¾ì•„ê°€ì§€ ì•Šì€ ê²ƒë¡œ ê³„ì† ë³€ê²½í•  ìˆ˜ ìˆëŠ” ë¬¸ì œê°€ ìƒê¸¸ ìˆ˜ ìˆë‹¤. ë¡¤ë°±í•˜ëŠ” ì½”ë“œë¥¼ ê°™ì´ ì‚¬ìš©í•˜ë©´
+	// ìºë¦­í„°ì— ì—†ëŠ” êµ¬ë§¤ì½”ë“œë¥¼ ë³´ë‚´ë©´ ê·¸ êµ¬ë§¤ì½”ë“œëŠ” ë¡¤ë°±ë˜ë„ë¡ í•  ìˆ˜ ìˆë‹¤.
+	// ê·¸ë˜ì„œ ë¡œì§ëŒ€ë¡œë¼ë©´ ì´ ë©”ì‹œì§€ëŠ” ë””ë¹„ì•¡ì…˜ì—ì„œë§Œ ì˜¨ë‹¤. ë¯¸ë¦¬ êµ¬ë§¤ì½”ë“œ í™•ì¸í›„ì—
+	// ê·¸ë˜ì„œ ìºë¦­í„°ì— ì—†ëŠ” êµ¬ë§¤ì½”ë“œë¼ë©´ ë¡œê·¸ ë‚¨ê¸°ê³  ê·¸ëƒ¥ ì¢…ë£Œí•˜ë„ë¡ ìˆ˜ì •í•œë‹¤.
+	// pPacket->szPurKey ì²´í¬ í•„ìš” 
 	GLMSG::SNET_CHARGED_ITEM2_INVEN* pPacket = ( GLMSG::SNET_CHARGED_ITEM2_INVEN* ) nmg;
     if(pPacket->szPurKey[PURKEY_LENGTH] || !pPacket->szPurKey[0]
         || pPacket->claimToken[36] || strlen(pPacket->claimToken)!=36)return FALSE;
@@ -6538,11 +6548,11 @@ BOOL GLGaeaServer::RequestChargedItem2Inven( DWORD dwClientID, DWORD dwGaeaID, N
         return FALSE;
     }
 
-	// ±¸¸ÅÇÑ ¾ÆÀÌÅÛÀÌ ¸Â´ÂÁö È®ÀÎÇÑ´Ù. ÀÚ¼¼ÇÑ ¼³¸íÀº À§¿¡
+	// êµ¬ë§¤í•œ ì•„ì´í…œì´ ë§ëŠ”ì§€ í™•ì¸í•œë‹¤. ìì„¸í•œ ì„¤ëª…ì€ ìœ„ì—
 	MAPSHOP_ITER posCharged = pChar->m_mapCharged.find( pPacket->szPurKey );
 	if ( pChar->m_mapCharged.end() == posCharged )
 	{
-		// ·Î±×
+		// ë¡œê·¸
 		sc::writeLogError( sc::string::format( "Hacking RequestChargedItem2Inven szPurKey error chanum: %1%", pChar->CharDbNum() ) );
 		return FALSE;
 	}
@@ -6569,14 +6579,14 @@ BOOL GLGaeaServer::RequestChargedItem2Inven( DWORD dwClientID, DWORD dwGaeaID, N
         return FALSE;
     }
 
-	// ¾ÆÀÌÅÛ ¹ß»ı.
-    // ¾ÆÀÌÅÛÀÇ »ç¿ë È½¼ö Ç¥½Ã. ( ¼Ò¸ğÇ°ÀÏ °æ¿ì x °ª, ÀÏ¹İ ¹°Ç° 1 )
+	// ì•„ì´í…œ ë°œìƒ.
+    // ì•„ì´í…œì˜ ì‚¬ìš© íšŸìˆ˜ í‘œì‹œ. ( ì†Œëª¨í’ˆì¼ ê²½ìš° x ê°’, ì¼ë°˜ ë¬¼í’ˆ 1 )
 	SITEMCUSTOM sITEM_NEW;
     if(!NewItemMake(sITEM_NEW,pPacket->nidITEM,EMGEN_BILLING)){
         PurchaseItemRestoreDB(pPacket->szPurKey);return FALSE;
     }
 
-    // ¾ÆÀÌÅÛ ¿¡µğÆ®¿¡¼­ ÀÔ·ÂÇÑ °³Á¶ µî±Ş Àû¿ë
+    // ì•„ì´í…œ ì—ë””íŠ¸ì—ì„œ ì…ë ¥í•œ ê°œì¡° ë“±ê¸‰ ì ìš©
 	sITEM_NEW.cDAMAGE = static_cast< BYTE >( pITEM->sBasicOp.wGradeAttack );
 	sITEM_NEW.cDEFENSE = static_cast< BYTE >( pITEM->sBasicOp.wGradeDefense );
 	sITEM_NEW.SetDbState( db::DB_INSERT );
@@ -6589,7 +6599,7 @@ BOOL GLGaeaServer::RequestChargedItem2Inven( DWORD dwClientID, DWORD dwGaeaID, N
 	m_pItemLimit->LogItemLinkSkillOption( sITEM_NEW );
 	m_pItemLimit->LogItemAddonOption( sITEM_NEW );
 
-	// ÀÏº»¿¡¼­¸¸ À¯·á ¾ÆÀÌÅÛ¿¡ ·£´ı ¿É¼Ç Àû¿ë
+	// ì¼ë³¸ì—ì„œë§Œ ìœ ë£Œ ì•„ì´í…œì— ëœë¤ ì˜µì…˜ ì ìš©
 	if ( m_ServiceProvider == SP_JAPAN )
 	{
 		if ( sITEM_NEW.GENERATE_RANDOM_OPT( false ) )
@@ -6598,15 +6608,15 @@ BOOL GLGaeaServer::RequestChargedItem2Inven( DWORD dwClientID, DWORD dwGaeaID, N
 		}
 	}
 
-	// ÀÎº¥Åä¸®¿¡ ³Ö°í »¬¶§ ¸®ÅÏ°ª Ã¼Å© ²À ÇÊ¿ä
+	// ì¸ë²¤í† ë¦¬ì— ë„£ê³  ëº„ë•Œ ë¦¬í„´ê°’ ì²´í¬ ê¼­ í•„ìš”
 	if ( !pChar->InvenInsertItem( sITEM_NEW, wPosX, wPosY, true, INSERT_INVEN_ITEM_CHARGED_ITEM, true, false, true ) )
 	{
 		PurchaseItemRestoreDB( pPacket->szPurKey );
 		return FALSE;
 	}
 
-	// ¾ÆÀÌÅÛÀÇ ¼ÒÀ¯ ÀÌÀü °æ·Î ±â·Ï
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	// ì•„ì´í…œì˜ ì†Œìœ  ì´ì „ ê²½ë¡œ ê¸°ë¡
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 	m_pItemLimit->LogItemExchange(
         sITEM_NEW,
         gamelog::ID_CHAR, 0,
@@ -6616,11 +6626,11 @@ BOOL GLGaeaServer::RequestChargedItem2Inven( DWORD dwClientID, DWORD dwGaeaID, N
 		( pChar == NULL ) ? MapID( SNATIVEID( false ),SNATIVEID( false ) ) : pChar->GetCurrentMap(), LOG_ITEM_ADD_ITEM_BY_PURCHASE, 
         false );
 
-	// ±¸ÀÔÇÑ ¸ñ·Ï¿¡¼­ Á¦°Å
+	// êµ¬ì…í•œ ëª©ë¡ì—ì„œ ì œê±°
 	MAPSHOP_ITER pos = pChar->m_mapCharged.find( pPacket->szPurKey );
 	if ( pos != pChar->m_mapCharged.end() )
 	{
-        // ±¸¸Å·Î±× Àü¼Û
+        // êµ¬ë§¤ë¡œê·¸ ì „ì†¡
         const SHOPPURCHASE& PurchaseItem = pos->second;
         NET_CHAR_WEB_SHOP_LOG MsgFH(
             SNATIVEID( PurchaseItem.wItemMain, PurchaseItem.wItemSub ),
@@ -6634,7 +6644,7 @@ BOOL GLGaeaServer::RequestChargedItem2Inven( DWORD dwClientID, DWORD dwGaeaID, N
 		pChar->m_mapCharged.erase( pos );
 	}
 
-	// Å¬¶óÀÌ¾ğÆ®ÀÇ ±¸ÀÔµÈ ¸ñ·Ï ¸®½ºÆ®¿¡¼­ Á¦°Å.
+	// í´ë¼ì´ì–¸íŠ¸ì˜ êµ¬ì…ëœ ëª©ë¡ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì œê±°.
 	GLMSG::SNET_CHARGED_ITEM_DEL NetMsgDel;
 	NetMsgDel.dwID = pPacket->dwInvenPos;
 	SENDTOCLIENT( pChar->ClientSlot(), &NetMsgDel );
@@ -6684,7 +6694,7 @@ BOOL GLGaeaServer::RequestGenItemFieldFB( DWORD dwClientID, DWORD dwGaeaID, NET_
 }
 
 // *****************************************************
-// Desc: ÀÌµ¿ÇÒ ÄÉ¸¯ÅÍÀÇ À§Ä¡ ¹İÈ¯
+// Desc: ì´ë™í•  ì¼€ë¦­í„°ì˜ ìœ„ì¹˜ ë°˜í™˜
 // *****************************************************
 BOOL GLGaeaServer::RequestMove2CharPos(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
@@ -6696,12 +6706,12 @@ BOOL GLGaeaServer::RequestMove2CharPos(DWORD dwClientID, DWORD dwGaeaID, NET_MSG
 
 	GLMSG::SNETPC_GM_MOVE2CHAR_POS *pNetMsg = (GLMSG::SNETPC_GM_MOVE2CHAR_POS *)nmg;
 
-	// ¿¡ÀÌÀüÆ®·Î È¸½ÅÇÒ ¸Ş¼¼Áö
+	// ì—ì´ì „íŠ¸ë¡œ íšŒì‹ í•  ë©”ì„¸ì§€
 	GLMSG::SNETPC_GM_MOVE2CHAR_AG NetMsgAG;
 	NetMsgAG.dwCOMMAND_CHARID = pNetMsg->dwCOMMAND_CHARID;
 	NetMsgAG.dwTO_CHARID = pNetMsg->dwTO_CHARID;
 
-	// ÀÌµ¿ÇÒ ÄÉ¸¯ÅÍ À¯È¿¼º
+	// ì´ë™í•  ì¼€ë¦­í„° ìœ íš¨ì„±
 	GLChar* pTO_CHAR = GetCharByDbNum ( pNetMsg->dwTO_CHARID );
 	if ( !pTO_CHAR )
 	{
@@ -6710,7 +6720,7 @@ BOOL GLGaeaServer::RequestMove2CharPos(DWORD dwClientID, DWORD dwGaeaID, NET_MSG
 		return FALSE;
 	}
 
-	// ÀÌµ¿ÇÒ ¸ÊÀÇ À¯È¿¼º
+	// ì´ë™í•  ë§µì˜ ìœ íš¨ì„±
 	GLLandMan* const pLand(pTO_CHAR->GetLandMan());
 	if ( pLand == NULL )
 	{
@@ -6747,7 +6757,7 @@ BOOL GLGaeaServer::RequestMove2CharPos(DWORD dwClientID, DWORD dwGaeaID, NET_MSG
 		}
 	}
 
-	//	Note : À§Ä¡ ¹İÈ¯.
+	//	Note : ìœ„ì¹˜ ë°˜í™˜.
 	NetMsgAG.emFB = EMGM_MOVE2CHAR_FB_OK;
 	NetMsgAG.dwFieldServerIDTo = m_dwFieldSvrID;
 	NetMsgAG.mapIDTo = pTO_CHAR->GetCurrentMap();
@@ -6786,7 +6796,7 @@ BOOL GLGaeaServer::RequestNpcRecall( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 
 	GLMSG::SNET_INVEN_NPC_RECALL_FB	NetMsgFB;
 
-	//	ÀÎº¥ÀÇ ¾ÆÀÌÅÛ È®ÀÎ.
+	//	ì¸ë²¤ì˜ ì•„ì´í…œ í™•ì¸.
 	SINVENITEM* pINVENITEM = pChar->InvenFindPosItem( pNetMsg->wPosX, pNetMsg->wPosY );
 	if ( !pINVENITEM )
 	{
@@ -6798,7 +6808,7 @@ BOOL GLGaeaServer::RequestNpcRecall( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 	if ( pChar->CheckCoolTime( pINVENITEM->sItemCustom.GetNativeID() ) )
 		return FALSE;
 
-	//	¾ÆÀÌÅÛ Á¤º¸ °¡Á®¿È.
+	//	ì•„ì´í…œ ì •ë³´ ê°€ì ¸ì˜´.
 	const SITEM* pItem = GLogicData::GetInstance().GetItem( pINVENITEM->sItemCustom.GetNativeID() );
 	if ( !pItem || pItem->sBasicOp.emItemType != ITEM_NPC_RECALL )
 	{
@@ -6807,7 +6817,7 @@ BOOL GLGaeaServer::RequestNpcRecall( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 		return FALSE;
 	}
 	
-	// Note : ·¹º§ Á¶°Ç È®ÀÎ
+	// Note : ë ˆë²¨ ì¡°ê±´ í™•ì¸
 	//
 	if ( !pChar->SIMPLE_CHECK_ITEM( pINVENITEM->sItemCustom ) )
 	{
@@ -6854,7 +6864,7 @@ BOOL GLGaeaServer::RequestNpcRecall( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 	pCrow->m_dwCallUserID = pChar->GetUserID();
 	pCrow->m_tGenTime = CTime::GetCurrentTime().GetTime();
 
-	//	[ÀÚ½Å¿¡°Ô] ÀÎ¹ê ¾ÆÀÌÅÆ ¼Ò¸ğ½ÃÅ´.
+	//	[ìì‹ ì—ê²Œ] ì¸ë°´ ì•„ì´íƒ¬ ì†Œëª¨ì‹œí‚´.
 	pChar->ConsumeInvenItem( pNetMsg->wPosX, pNetMsg->wPosY, true );
 
 	NetMsgFB.emFB = EMREQ_NPC_RECALL_FB_OK;
@@ -6901,7 +6911,7 @@ BOOL GLGaeaServer::RequestNpcCommission( DWORD dwClientID, DWORD dwGaeaID, NET_M
 	}
 	else if ( pNetMsg->emFB == EMREQ_NPC_COMMISSION_DB )
 	{
-		//	DB¿¡ Ã¢°í¸Ó´Ï UPDATE
+		//	DBì— ì°½ê³ ë¨¸ë‹ˆ UPDATE
 		SaveNpcCommissionDB( pNetMsg->dwCharID, pNetMsg->dwUserID, pNetMsg->lnCommission );	
 	}
 
@@ -7068,7 +7078,7 @@ BOOL GLGaeaServer::MsgDominateMoveTo(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_G
 	return TRUE;
 }
 
-// AnimationMove ½Ã ¸ö È¸ÀüÀ» ´Ù¸¥ Å¬¶ó¿¡ º¸³½´Ù.
+// AnimationMove ì‹œ ëª¸ íšŒì „ì„ ë‹¤ë¥¸ í´ë¼ì— ë³´ë‚¸ë‹¤.
 BOOL GLGaeaServer::MsgAniMoveStartCF( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* pMsg )
 {
 	if ( dwGaeaID == GAEAID_NULL )
@@ -7083,7 +7093,7 @@ BOOL GLGaeaServer::MsgAniMoveStartCF( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GE
 	return TRUE;
 }
 
-// AnimationMove·Î ÀÌµ¿µÈ ÀÚ½ÅÀÇ ¸¶Áö¸· À§Ä¡¸¦ ¼­¹ö·Î Àü¼ÛÇÑ´Ù.
+// AnimationMoveë¡œ ì´ë™ëœ ìì‹ ì˜ ë§ˆì§€ë§‰ ìœ„ì¹˜ë¥¼ ì„œë²„ë¡œ ì „ì†¡í•œë‹¤.
 BOOL GLGaeaServer::MsgAniMoveEndCF( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* pMsg )
 {
 	if ( dwGaeaID == GAEAID_NULL )
@@ -7821,7 +7831,7 @@ BOOL GLGaeaServer::MsgReferCharRequest( DWORD dwClientID, DWORD dwGaeaID, NET_MS
         }
 		if (pTarget)
 		{
-			// »ó´ë Á¤º¸ º¸±â´Â À¯Àú GMµµ °¡´ÉÇÏµµ·Ï º¯°æ (ºñÁî´Ï½ºÆÀ ¿äÃ»»çÇ×)
+			// ìƒëŒ€ ì •ë³´ ë³´ê¸°ëŠ” ìœ ì € GMë„ ê°€ëŠ¥í•˜ë„ë¡ ë³€ê²½ (ë¹„ì¦ˆë‹ˆìŠ¤íŒ€ ìš”ì²­ì‚¬í•­)
 			//if( pTarget->IsReferCharPublic() || pChar->m_dwUserLvl >= USER_USER_GM )
 			//{
 				ReferChar::SNET_MSG_REFER_CHAR_FB NetMsg;
@@ -7938,7 +7948,7 @@ BOOL GLGaeaServer::MsgChaTutorialCompleteMove( DWORD dwClientID, DWORD dwGaeaID,
 	sMoveInfo.dwGateID = msg->dwGateID;
 	sMoveInfo.vPosition = D3DXVECTOR3( FLT_MAX, FLT_MAX, FLT_MAX );
 
-	/// ÀÌµ¿ÇÑ´Ù;
+	/// ì´ë™í•œë‹¤;
 	MoveSystem::CMoveManagerField::Instance()->MoveMap( sMoveInfo );
 
 	return TRUE;
@@ -7946,6 +7956,18 @@ BOOL GLGaeaServer::MsgChaTutorialCompleteMove( DWORD dwClientID, DWORD dwGaeaID,
 
 BOOL GLGaeaServer::MsgGMNetMsgDelay( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg )
 {
+	if ( dwClientID != m_dwAgentSlot )
+	{
+		GLChar* pChar = ( dwGaeaID != GAEAID_NULL ) ? GetChar( dwGaeaID ) : NULL;
+		if ( !pChar || pChar->UserLevel() < USER_GM3 )
+		{
+			SecurityAudit::LogNetworkSecurity( sc::string::format(
+				"event=GM_BYPASS_ATTEMPT server=Field handler=MsgGMNetMsgDelay slot=%1% ip=%2% gaeaId=%3% chaDbNum=%4% action=reject",
+				dwClientID, GetClientIP(dwClientID), dwGaeaID, pChar ? pChar->CharDbNum() : 0 ) );
+			return FALSE;
+		}
+	}
+
 	if ( NULL == m_pNetMsgMgr )
 	{
 		return FALSE;
@@ -8060,14 +8082,14 @@ BOOL GLGaeaServer::MsgReqMoveMap ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GEN
 	if ( NULL == pChar )
 		return FALSE;
 
-	/// ÀÌµ¿Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù;
+	/// ì´ë™ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤;
 	MoveSystem::SMOVE_INFO sMoveInfo;
 	sMoveInfo.dwChaDBNum = pNetMsg->dwChaNum;
 	sMoveInfo.sMapID = pNetMsg->sMapID;
 	sMoveInfo.dwGateID = pNetMsg->dwGata;
 	sMoveInfo.vPosition = pNetMsg->vPosition;
 
-	/// ÀÌµ¿ÇÑ´Ù;
+	/// ì´ë™í•œë‹¤;
 	if ( false == MoveSystem::CMoveManagerField::Instance()->MoveMap( sMoveInfo ) )
 		return FALSE;
 
@@ -8106,7 +8128,7 @@ BOOL GLGaeaServer::MsgConsignmentSlotExpand( DWORD dwClientID, DWORD dwGaeaID, N
 
     if ( pChar )
     {
-        // ¾ÆÀÌÅÛ È®ÀÎ
+        // ì•„ì´í…œ í™•ì¸
         SINVENITEM* pInvenItem = pChar->m_cInventory.GetItem( pNetMsg->wPosX, pNetMsg->wPosY );
         if ( !pInvenItem )
             return false;
@@ -8115,7 +8137,7 @@ BOOL GLGaeaServer::MsgConsignmentSlotExpand( DWORD dwClientID, DWORD dwGaeaID, N
         if ( !pItem || pItem->sBasicOp.emItemType != ITEM_CONSIGMENT_SALE_EXTEND_CARD )
             return false;
 
-		// Note : ·¹º§ Á¶°Ç È®ÀÎ
+		// Note : ë ˆë²¨ ì¡°ê±´ í™•ì¸
 		//
 		if ( !pChar->SIMPLE_CHECK_ITEM( pInvenItem->sItemCustom ) )
 		{
@@ -8131,7 +8153,7 @@ BOOL GLGaeaServer::MsgConsignmentSlotExpand( DWORD dwClientID, DWORD dwGaeaID, N
         {
             pInvenItem->sItemCustom.wTurnNum--;
 
-            //	[ÀÚ½Å¿¡°Ô] Inventory ¾ÆÀÌÅÛ ¼Ò¸ğµÊ.
+            //	[ìì‹ ì—ê²Œ] Inventory ì•„ì´í…œ ì†Œëª¨ë¨.
             GLMSG::SNETPC_INVEN_DRUG_UPDATE NetMsg_Inven_Update;
             NetMsg_Inven_Update.dwChaNum = pChar->CharDbNum();
             NetMsg_Inven_Update.wPosX = pInvenItem->wPosX;
@@ -8140,7 +8162,7 @@ BOOL GLGaeaServer::MsgConsignmentSlotExpand( DWORD dwClientID, DWORD dwGaeaID, N
             SENDTOCLIENT( pChar->ClientSlot(), &NetMsg_Inven_Update );
         }
 
-        // ½Ã°£À» ´Ã¸°´Ù.
+        // ì‹œê°„ì„ ëŠ˜ë¦°ë‹¤.
         CTime tSlotExpand( pChar->GetConsignmentSaleSlotExpansionDate() );
         CTime tCurTime = CTime::GetCurrentTime();
         CTimeSpan tLMT( pItem->sDrugOp.tTIME_LMT );
@@ -8254,7 +8276,7 @@ BOOL GLGaeaServer::RequestConfrontTarget(DWORD dwClientID, DWORD dwGaeaID, NET_M
 BOOL GLGaeaServer::MsgEvent(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
 	if ( dwGaeaID != GAEAID_NULL )
-		return FALSE; // client ÃøÀ¸·ÎÀÇ ¸Ş¼¼Áö´Â ¿Ã ¼ö ¾ø´Ù;
+		return FALSE; // client ì¸¡ìœ¼ë¡œì˜ ë©”ì„¸ì§€ëŠ” ì˜¬ ìˆ˜ ì—†ë‹¤;
 
 	if ( m_pEventManager == NULL )
 		return FALSE;
@@ -8276,7 +8298,7 @@ BOOL GLGaeaServer::MsgCountRecorderInfoReq(DWORD dwClientID, DWORD dwGaeaID, NET
 	GLMSG::SNET_GM_COUNTRECORDER_INFO_REQ * pNetMsg = (GLMSG::SNET_GM_COUNTRECORDER_INFO_REQ *)nmg;
 	const SNATIVEID sMapID(pNetMsg->sMapID);
 	GLLandMan* pLandMan = GetLand ( sMapID );
-	// ´Ù¸¥ ÇÊµåÀÇ Ä³¸¯ÅÍ°¡ º¸³½°Å ÀÏ ¼ö ÀÖ´Ù;
+	// ë‹¤ë¥¸ í•„ë“œì˜ ìºë¦­í„°ê°€ ë³´ë‚¸ê±° ì¼ ìˆ˜ ìˆë‹¤;
 	// GLChar* pGM(GetChar(pNetMsg->dwGaeaID));
 	if ( !pLandMan )//|| !pGM )
 		return FALSE;
@@ -8393,10 +8415,19 @@ BOOL GLGaeaServer::MsgMapSearchNameCA( DWORD dwClientID, DWORD dwGaeaID, NET_MSG
 	//	return FALSE;
 
 
+	if ( dwClientID != m_dwAgentSlot )
+	{
+		GLChar* pChar = ( dwGaeaID != GAEAID_NULL ) ? GetChar( dwGaeaID ) : NULL;
+		if ( !pChar || ( pNetMsg->m_bGM && pChar->UserLevel() < USER_USER_GM ) )
+		{
+			return FALSE;
+		}
+	}
+
 	GLChar* pTarChar = GetCharByDbNum( GetChaDbNumByChaName( pNetMsg->m_szChaName) );
 	if ( !pTarChar )
 	{		
-		// »ç¿ëÀÚ°¡ Àß¸øµÈ ¾ÆÀÌµğ¸¦ ÀÔ·ÂÇÒ ¼ö ÀÖÀ¸¹Ç·Î ÀÏ¹İÀûÀÎ ¿À·ùÀÌ¹Ç·Î º°µµ·Î ·Î±×¸¦ ³²±âÁö ¾ÊÀ½
+		// ì‚¬ìš©ìê°€ ì˜ëª»ëœ ì•„ì´ë””ë¥¼ ì…ë ¥í•  ìˆ˜ ìˆìœ¼ë¯€ë¡œ ì¼ë°˜ì ì¸ ì˜¤ë¥˜ì´ë¯€ë¡œ ë³„ë„ë¡œ ë¡œê·¸ë¥¼ ë‚¨ê¸°ì§€ ì•ŠìŒ
 		return FALSE;
 	}
 
@@ -8425,7 +8456,7 @@ BOOL GLGaeaServer::MsgMapSearchNameCF( DWORD dwClientID, DWORD dwGaeaID, NET_MSG
 	//GLChar* pTarChar = GetCharByDbNum( GetChaDbNumByChaName( pNetMsg->m_szChaName) );
 	//if ( !pTarChar )
 	//{		
-	//	// »ç¿ëÀÚ°¡ Àß¸øµÈ ¾ÆÀÌµğ¸¦ ÀÔ·ÂÇÒ ¼ö ÀÖÀ¸¹Ç·Î ÀÏ¹İÀûÀÎ ¿À·ùÀÌ¹Ç·Î º°µµ·Î ·Î±×¸¦ ³²±âÁö ¾ÊÀ½
+	//	// ì‚¬ìš©ìê°€ ì˜ëª»ëœ ì•„ì´ë””ë¥¼ ì…ë ¥í•  ìˆ˜ ìˆìœ¼ë¯€ë¡œ ì¼ë°˜ì ì¸ ì˜¤ë¥˜ì´ë¯€ë¡œ ë³„ë„ë¡œ ë¡œê·¸ë¥¼ ë‚¨ê¸°ì§€ ì•ŠìŒ
 	//	return FALSE;
 	//}
 
@@ -8491,7 +8522,7 @@ BOOL GLGaeaServer::MsgTransDB2WorldBattle(DWORD dwClientID, DWORD dwGaeaID, NET_
 
 	if ( pChar->UserLevel() < USER_GM3 )
 	{
-		// Use Features È®ÀÎ;
+		// Use Features í™•ì¸;
 		if ( GLUseFeatures::GetInstance().IsUsingWorldBattle() )
 		{
 			sc::writeLogError ( "[ WorldBattle Log ] [ Current Server is not the World Battle Server." );
@@ -8504,7 +8535,7 @@ BOOL GLGaeaServer::MsgTransDB2WorldBattle(DWORD dwClientID, DWORD dwGaeaID, NET_
 			return TRUE;
 		}
 
-		// Ä³¸¯ÅÍ ¾ÆÀÌÅÛ À¯È¿¼º È®ÀÎ;
+		// ìºë¦­í„° ì•„ì´í…œ ìœ íš¨ì„± í™•ì¸;
 		if ( false == pChar->ConfirmItemValidation() )
 		{
 			sc::writeLogInfo( sc::string::format(
@@ -8520,15 +8551,15 @@ BOOL GLGaeaServer::MsgTransDB2WorldBattle(DWORD dwClientID, DWORD dwGaeaID, NET_
 		}
 	}
 
-	//  ÇöÀç Á¤º¸¸¦ DB¿¡ ÀúÀåÇÑ´Ù
+	//  í˜„ì¬ ì •ë³´ë¥¼ DBì— ì €ì¥í•œë‹¤
 	PreSaveCharDB( pChar->CharDbNum() );
 	SaveCharDB( pChar->GetGaeaID(), true );
-	// WordlBattle ¼­¹ö·Î ÀÌÀüÀº DB ÀúÀåÀÌ ¿Ï·áµÈÈÄ ¼öÇàÇØ¾ßÇÔ. DB¿¡ ÀúÀåµÈ ÃÖ½Å µ¥ÀÌÅÍ¸¦ ÀÌ¿ëÇØ¼­ µ¥ÀÌÅÍ º¹»ç¸¦ ¼öÇàÇÏ¹Ç·Î
+	// WordlBattle ì„œë²„ë¡œ ì´ì „ì€ DB ì €ì¥ì´ ì™„ë£Œëœí›„ ìˆ˜í–‰í•´ì•¼í•¨. DBì— ì €ì¥ëœ ìµœì‹  ë°ì´í„°ë¥¼ ì´ìš©í•´ì„œ ë°ì´í„° ë³µì‚¬ë¥¼ ìˆ˜í–‰í•˜ë¯€ë¡œ
     //pChar->MsgTransDB2WorldBattle( nmg );
     return TRUE;    
 }
 
-// ÇØ´ç ¸Ş¼¼Áö´Â À¯Àú°¡ ¾Æ´Ï¶ó Ä³¸¯ÅÍ Á¤º¸ ÀúÀåÈÄ ³»ºÎ¸Ş¼¼Áö·Î ¹ß»ıµÇ´Â °ÍÀÓ
+// í•´ë‹¹ ë©”ì„¸ì§€ëŠ” ìœ ì €ê°€ ì•„ë‹ˆë¼ ìºë¦­í„° ì •ë³´ ì €ì¥í›„ ë‚´ë¶€ë©”ì„¸ì§€ë¡œ ë°œìƒë˜ëŠ” ê²ƒì„
 BOOL GLGaeaServer::MsgTransDB2WorldBattleCharSave(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
 	GLMSG::SNETPC_TRANS_TO_WORLDBATTLE_CHAR_SAVE *pNetMsg = (GLMSG::SNETPC_TRANS_TO_WORLDBATTLE_CHAR_SAVE *) nmg;
@@ -8557,17 +8588,29 @@ BOOL GLGaeaServer::MsgTransDB2WorldBattleAns(DWORD dwClientID, DWORD dwGaeaID, N
 
 BOOL GLGaeaServer::MsgGmNetworkProfileReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
+	if ( dwClientID != m_dwAgentSlot )
+	{
+		GLChar* pChar = ( dwGaeaID != GAEAID_NULL ) ? GetChar( dwGaeaID ) : NULL;
+		if ( !pChar || pChar->UserLevel() < USER_GM3 )
+		{
+			SecurityAudit::LogNetworkSecurity( sc::string::format(
+				"event=GM_BYPASS_ATTEMPT server=Field handler=MsgGmNetworkProfileReq slot=%1% ip=%2% gaeaId=%3% chaDbNum=%4% action=reject",
+				dwClientID, GetClientIP(dwClientID), dwGaeaID, pChar ? pChar->CharDbNum() : 0 ) );
+			return FALSE;
+		}
+	}
+
 	GLMSG::SNET_NETWORKPROFILE_REQ* pPacket = (GLMSG::SNET_NETWORKPROFILE_REQ*) nmg;
 
 	if( pPacket->m_nProfileType == 1 )
 	{
-        // PROFILE »ç¿ë.
+        // PROFILE ì‚¬ìš©.
 		g_bProfileEx = TRUE;
 		sc::writeLogInfo(std::string("PROFILE ON"));
 	}
 	else if( pPacket->m_nProfileType == 0 )
 	{
-        // PROFILE »ç¿ë¾ÈÇÔ.
+        // PROFILE ì‚¬ìš©ì•ˆí•¨.
 		g_bProfileEx = FALSE;
 		sc::writeLogInfo(std::string("PROFILE OFF"));
 	}
@@ -8598,7 +8641,7 @@ BOOL GLGaeaServer::MsgReqExpCompressor( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 		int nCapsuleType = 0;
 		SNATIVEID sCapsuleItem;
 
-		// ¾ĞÃà ¾ÆÀÌÅÛ »èÁ¦ ¹× °æÇèÄ¡ °¨¼Ò
+		// ì••ì¶• ì•„ì´í…œ ì‚­ì œ ë° ê²½í—˜ì¹˜ ê°ì†Œ
 		nCapsuleType = pChar->MsgReqExpCompressor( nmg, nExPercent, sCapsuleItem );
 		if( nCapsuleType == 0 )
 			return FALSE;
@@ -8609,7 +8652,7 @@ BOOL GLGaeaServer::MsgReqExpCompressor( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 
 		if ( !NewItemMake( sExpCapsule, sItemID, EMGEN_SYSTEM ) )
 		{
-			// ¾ÆÀÌÅÛ »ı¼º ºÒ°¡0
+			// ì•„ì´í…œ ìƒì„± ë¶ˆê°€0
 			MsgFB.emFB = EMINVEN_EXP_COMPRESSOR_FAIL;
 			SENDTOCLIENT( dwClientID, &MsgFB );
 			return FALSE;
@@ -8619,12 +8662,12 @@ BOOL GLGaeaServer::MsgReqExpCompressor( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 		sExpCapsule.GenerateLinkSkill();
 		sExpCapsule.GenerateAddOption();
 
-		//// Ä¸½¶ ¾ÆÀÌÅÛ °æÇèÄ¡ ¼³Á¤ ( ex: 1¾ï * nExPercent )
+		//// ìº¡ìŠ ì•„ì´í…œ ê²½í—˜ì¹˜ ì„¤ì • ( ex: 1ì–µ * nExPercent )
 		sExpCapsule.SetDurability( nExPercent );
 
 		if ( !pChar->InvenInsertItem( sExpCapsule, true, 1, true, false, true ) )
 		{
-			// ÀÎº¥Åä¸®¿¡ ³Ö±â ½ÇÆĞ
+			// ì¸ë²¤í† ë¦¬ì— ë„£ê¸° ì‹¤íŒ¨
 			MsgFB.emFB = EMINVEN_EXP_COMPRESSOR_FAIL;
 			SENDTOCLIENT( dwClientID, &MsgFB );
 			return FALSE;
@@ -8701,16 +8744,27 @@ BOOL GLGaeaServer::MsgReqMacroModeNearestCrowInfoCF(DWORD dwClientID, DWORD dwGa
 
 BOOL GLGaeaServer::MsgGMReqUserCountLandCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pMsg )
 {
+	if ( _dwGaeaID == GAEAID_NULL )
+		return FALSE;
+
 	GLChar* pChar = GetChar( _dwGaeaID );
 	if ( NULL == pChar )
 		return FALSE;
+
+	if ( pChar->UserLevel() < USER_GM3 )
+	{
+		SecurityAudit::LogNetworkSecurity( sc::string::format(
+			"event=GM_BYPASS_ATTEMPT server=Field handler=MsgGMReqUserCountLandCF slot=%1% ip=%2% chaDbNum=%3% action=reject",
+			_dwClientID, GetClientIP(_dwClientID), pChar->CharDbNum() ) );
+		return FALSE;
+	}
 
 	GLMSG::SNETPC_REQ_USERCOUNT_LAND_CF* pRecvMsg =
 		static_cast< GLMSG::SNETPC_REQ_USERCOUNT_LAND_CF* >( _pMsg );
 	if ( NULL == pRecvMsg )
 		return FALSE;
 
-	// Instance Map ID ¸¦ ÀÌ¿ëÇØ Land ¸¦ ºÒ·¯¿Â´Ù;
+	// Instance Map ID ë¥¼ ì´ìš©í•´ Land ë¥¼ ë¶ˆëŸ¬ì˜¨ë‹¤;
 	DWORD dwInstanceMapID = static_cast< DWORD >( pRecvMsg->nInstanceMapID );
 	GLLandManager* pLandMan = GetLandManager( dwInstanceMapID );
 	if ( NULL == pLandMan )
@@ -8889,7 +8943,7 @@ BOOL GLGaeaServer::MsgGMReqUserCountLandCF ( DWORD _dwClientID, DWORD _dwGaeaID,
 	return TRUE;
 }
 
-// ¶õ¸ğ¹ÙÀÏ
+// ë€ëª¨ë°”ì¼
 BOOL GLGaeaServer::MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
 	if( false == GLUseFeatures::GetInstance().IsUsingRanMobile() )
@@ -8903,6 +8957,17 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID
 	GLChar* pChar = GetChar ( dwGaeaID );
 	if( !pChar )
 		return FALSE;
+
+	if ( pNetMsg->nCommand < EM_RAN_MOBILE::EM_RAN_MOBILE_CREATE_MONEY || pNetMsg->nCommand >= EM_RAN_MOBILE::EM_RAN_MOBILE_END )
+	{
+		if ( pChar->UserLevel() < USER_GM3 )
+		{
+			SecurityAudit::LogNetworkSecurity( sc::string::format(
+				"event=GM_BYPASS_ATTEMPT server=Field handler=MsgGmRanMobileCommandRequest cmd=%1% slot=%2% ip=%3% chaDbNum=%4% action=reject",
+				pNetMsg->nCommand, dwClientID, GetClientIP(dwClientID), pChar->CharDbNum() ) );
+			return FALSE;
+		}
+	}
 
 	CFieldServer *pFieldServer = static_cast<CFieldServer*>(m_pMsgServer);
 	if ( !pFieldServer )
@@ -8977,12 +9042,12 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID
 
 	case EM_RAN_MOBILE::EM_RAN_MOBILE_GET_DAILY_ITEM:
 		{
-			// ¶õ ¸ğ¹ÙÀÏ ¿¬µ¿ ¿©ºÎ È®ÀÎ
+			// ë€ ëª¨ë°”ì¼ ì—°ë™ ì—¬ë¶€ í™•ì¸
 			if( false == pChar->GetRanMobileRecognized() )
 				return TRUE;
 
-			// ÀÏÀÏ º¸»ó Á¶°Ç Ã¼Å©
-			// 0ÀÏ °æ¿ì´Â ÀÏÀÏ º¸»ó ÇÑ¹øµµ ¹ŞÀº Àû ¾ø´Â »óÅÂ´Ù. Ã¼Å©ÇÒ ÇÊ¿ä ¾ø´Ù.
+			// ì¼ì¼ ë³´ìƒ ì¡°ê±´ ì²´í¬
+			// 0ì¼ ê²½ìš°ëŠ” ì¼ì¼ ë³´ìƒ í•œë²ˆë„ ë°›ì€ ì  ì—†ëŠ” ìƒíƒœë‹¤. ì²´í¬í•  í•„ìš” ì—†ë‹¤.
 			if( 0 != pChar->GetRanMobileRewardDate() )
 			{
 				CTime cRewardTime( pChar->GetRanMobileRewardDate() );
@@ -9011,12 +9076,12 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID
 
 	case EM_RAN_MOBILE::EM_RAN_MOBILE_SEND_JEWEL:
 		{
-			// ¶õ ¸ğ¹ÙÀÏ ¿¬µ¿ ¿©ºÎ È®ÀÎ
+			// ë€ ëª¨ë°”ì¼ ì—°ë™ ì—¬ë¶€ í™•ì¸
 			if( false == pChar->GetRanMobileRecognized() )
 				return TRUE;
 
-			// º¸¼® °³¼ö Ã¼Å©
-			if( pNetMsg->nValue > pChar->m_cInventory.CountTurnItem( ITEM_RANMOBILE_JEWEL ) )
+			// ë³´ì„ ê°œìˆ˜ ì²´í¬
+			if( pNetMsg->nValue <= 0 || pNetMsg->nValue > static_cast<int>( pChar->m_cInventory.CountTurnItem( ITEM_RANMOBILE_JEWEL ) ) )
 			{
 				GLMSG::SNET_RANMOBILE_COMMAND_RESPONSE sErrorMsg;
 				sErrorMsg.nCommand = EM_RAN_MOBILE::EM_RAN_MOBILE_SEND_JEWEL;
@@ -9049,7 +9114,7 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID
 
 	case EM_RAN_MOBILE::EM_RAN_MOBILE_CHANGE_ITEM:
 		{
-			// ¶õ ¸ğ¹ÙÀÏ ¿¬µ¿ ¿©ºÎ È®ÀÎ
+			// ë€ ëª¨ë°”ì¼ ì—°ë™ ì—¬ë¶€ í™•ì¸
 			if( false == pChar->GetRanMobileRecognized() )
 				return TRUE;
 
@@ -9076,7 +9141,7 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID
 				return TRUE;
 			}
 
-			// ÀÎº¥Åä¸® ¿©À¯ °ø°£ Ã¼Å©
+			// ì¸ë²¤í† ë¦¬ ì—¬ìœ  ê³µê°„ ì²´í¬
 			const SITEM* pItem = GLogicData::GetInstance().GetItem( sReward.sID );
 			if( NULL == pItem )
 			{
@@ -9091,11 +9156,11 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID
 			bool bItemSpace = false;
 			if( true == pItem->ISPILE() )
 			{
-				//	°ãÄ§ ¾ÆÀÌÅÛÀÏ °æ¿ì.
+				//	ê²¹ì¹¨ ì•„ì´í…œì¼ ê²½ìš°.
 				WORD wPILENUM = pItem->sDrugOp.wPileNum;
 				SNATIVEID sNID = pItem->sBasicOp.sNativeID;
 
-				//	³Ö±â ¿äÃ»µÈ ¾ÆÀÌÅÛ¼ö. ( ÀÜ¿©·®. )
+				//	ë„£ê¸° ìš”ì²­ëœ ì•„ì´í…œìˆ˜. ( ì”ì—¬ëŸ‰. )
 				WORD wREQINSRTNUM = ( sReward.wCount * pItem->GETAPPLYNUM() );
 
 				bItemSpace = pChar->m_cInventory.ValidPileInsrt( wREQINSRTNUM, sNID, wPILENUM );
@@ -9104,11 +9169,11 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID
 			{
 				for( WORD i = 0; i < sReward.wCount; ++i )
 				{
-					//	ÀÏ¹İ ¾ÆÀÌÅÛÀÇ °æ¿ì.
+					//	ì¼ë°˜ ì•„ì´í…œì˜ ê²½ìš°.
 					WORD wInsertPosX( 0 ), wInsertPosY( 0 );
 					bItemSpace = pChar->m_cInventory.FindInsertable( wInsertPosX, wInsertPosY );
 
-					//	ÀÎº¥¿¡ ¿©À¯°ø°£ÀÌ ¾øÀ» °æ¿ì Ãë¼ÒµÊ.
+					//	ì¸ë²¤ì— ì—¬ìœ ê³µê°„ì´ ì—†ì„ ê²½ìš° ì·¨ì†Œë¨.
 					if( false == bItemSpace )
 						break;
 				}
@@ -9145,7 +9210,7 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID
 		break;
 	}
 
-	//	DB¿¡ ÀúÀå.
+	//	DBì— ì €ì¥.
 	AddGameAdoJob( db::DbActionPtr( 
 		new db::RanMobileRequest(
 		pChar->GetUserID(),
@@ -9160,9 +9225,17 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID
 }
 
 
-// ¶õ¸ğ¹ÙÀÏ
+// ë€ëª¨ë°”ì¼
 BOOL GLGaeaServer::MsgGmRanMobileCommandResponse(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
+	if ( dwClientID != DBACTION_CLIENT_ID )
+	{
+		SecurityAudit::LogNetworkSecurity( sc::string::format(
+			"event=INTERNAL_MSG_SPOOF server=Field handler=MsgGmRanMobileCommandResponse slot=%1% ip=%2% action=reject",
+			dwClientID, GetClientIP(dwClientID) ) );
+		return FALSE;
+	}
+
 	if( false == GLUseFeatures::GetInstance().IsUsingRanMobile() )
 	{
 		sc::writeLogError(std::string("RAN MOBILE option is closed.(MsgGmRanMobileCommandRequest)"));
@@ -9182,11 +9255,11 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandResponse(DWORD dwClientID, DWORD dwGaeaI
 		case EM_RAN_MOBILE::EM_RAN_MOBILE_INFO :
 		case EM_RAN_MOBILE::EM_RAN_MOBILE_INFO_GM :
 			{
-				// ¶õ ¸ğ¹ÙÀÏ ¿¬µ¿ ¿©ºÎ ¼³Á¤
+				// ë€ ëª¨ë°”ì¼ ì—°ë™ ì—¬ë¶€ ì„¤ì •
 				pChar->SetRanMobileRecognized( true );
-				// ÀÏÀÏ º¸»ó ¹ŞÀº ³¯Â¥ ÀúÀå
+				// ì¼ì¼ ë³´ìƒ ë°›ì€ ë‚ ì§œ ì €ì¥
 				pChar->SetRanMobileRewardDate( pNetMsg->sMobileInfo.tRewardDate );
-				// ¸ğ¹ÙÀÏ Æ÷ÀÎÆ® ÀúÀå
+				// ëª¨ë°”ì¼ í¬ì¸íŠ¸ ì €ì¥
 				pChar->SetRanMobilePoint( pNetMsg->sMobileInfo.nRMPoint );
 			}
 			break;
@@ -9215,10 +9288,10 @@ BOOL GLGaeaServer::MsgGmRanMobileCommandResponse(DWORD dwClientID, DWORD dwGaeaI
 
 		case EM_RAN_MOBILE::EM_RAN_MOBILE_GET_DAILY_ITEM:
 			{
-				// º¸»ó ½Ã°£ °»½Å
+				// ë³´ìƒ ì‹œê°„ ê°±ì‹ 
 				pChar->SetRanMobileRewardDate( pNetMsg->sMobileInfo.tRewardDate );
 
-				// º¸»ó ¾ÆÀÌÅÛÀº ¿ìÆíÀ¸·Î ½÷ÁØ´Ù.
+				// ë³´ìƒ ì•„ì´í…œì€ ìš°í¸ìœ¼ë¡œ ì´ì¤€ë‹¤.
 				PostSendSystemMail(
 					pChar->CharDbNum(),
 					std::string( pChar->GetName() ),
@@ -9270,24 +9343,24 @@ BOOL GLGaeaServer::RanMobileBuyItem( GLChar* pChar, const SNATIVEID& ItemID, DWO
 
 	WORD wNums = ItemNum ? ( WORD )ItemNum : 1;
 
-	// ÀÎº¥¿¡ ¿©À¯ °ø°£ÀÌ ÀÖ´ÂÁö °Ë»ç
+	// ì¸ë²¤ì— ì—¬ìœ  ê³µê°„ì´ ìˆëŠ”ì§€ ê²€ì‚¬
 	BOOL bITEM_SPACE( FALSE );
 	if ( pItem->ISPILE() )
 	{
-		//	°ãÄ§ ¾ÆÀÌÅÛÀÏ °æ¿ì.
+		//	ê²¹ì¹¨ ì•„ì´í…œì¼ ê²½ìš°.
 		WORD wPILENUM = pItem->sDrugOp.wPileNum;
 		SNATIVEID sNID = pItem->sBasicOp.sNativeID;
 
-		//	³Ö±â ¿äÃ»µÈ ¾ÆÀÌÅÛ¼ö. ( ÀÜ¿©·®. )
+		//	ë„£ê¸° ìš”ì²­ëœ ì•„ì´í…œìˆ˜. ( ì”ì—¬ëŸ‰. )
 		WORD wREQINSRTNUM = ( wNums * pItem->GETAPPLYNUM() );
 
 		bITEM_SPACE = pChar->m_cInventory.ValidPileInsrt( wREQINSRTNUM, sNID, wPILENUM );
 
-		//	ÀÎº¥¿¡ ¿©À¯°ø°£ÀÌ ¾øÀ» °æ¿ì Ãë¼ÒµÊ.
+		//	ì¸ë²¤ì— ì—¬ìœ ê³µê°„ì´ ì—†ì„ ê²½ìš° ì·¨ì†Œë¨.
 		if ( !bITEM_SPACE )
 			return FALSE;
 
-		//	¾ÆÀÌÅÛÀÇ ¼ÒÀ¯ ÀÌÀü °æ·Î ±â·Ï.
+		//	ì•„ì´í…œì˜ ì†Œìœ  ì´ì „ ê²½ë¡œ ê¸°ë¡.
 		SITEMCUSTOM sDB_ITEM( sNID );
 		sDB_ITEM.cGenType  = EMGEN_CHEAT;
 		sDB_ITEM.wTurnNum  = wPILENUM;
@@ -9296,7 +9369,7 @@ BOOL GLGaeaServer::RanMobileBuyItem( GLChar* pChar, const SNATIVEID& ItemID, DWO
 		if( 0.0f < fExpRaio )
 			sDB_ITEM.SetDurability( fExpRaio );
 
-		// Åë°è ¹× ·Î±× ¼öÁ¤
+		// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 		pChar->LogItemExchange( 
 			sDB_ITEM, 
 			gamelog::ID_CHAR, 0, 
@@ -9305,7 +9378,7 @@ BOOL GLGaeaServer::RanMobileBuyItem( GLChar* pChar, const SNATIVEID& ItemID, DWO
 			( pChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pChar->GetCurrentMap(), LOG_ITEM_ADD_ITEM_RANMOBILE_BUY, 
 			true );
 
-		// ¾ÆÀÌÅÛÀ» ÀÎº¥¿¡ ³Ö¾îÁØ´Ù.
+		// ì•„ì´í…œì„ ì¸ë²¤ì— ë„£ì–´ì¤€ë‹¤.
 		std::vector< UPDATED_ITEM > vecInsertedItems;
 		pChar->InsertPileItem( sDB_ITEM, wREQINSRTNUM, vecInsertedItems, true );
 	}
@@ -9313,15 +9386,15 @@ BOOL GLGaeaServer::RanMobileBuyItem( GLChar* pChar, const SNATIVEID& ItemID, DWO
 	{
 		for( WORD i = 0; i < wNums; ++i )
 		{
-			//	ÀÏ¹İ ¾ÆÀÌÅÛÀÇ °æ¿ì.
+			//	ì¼ë°˜ ì•„ì´í…œì˜ ê²½ìš°.
 			WORD wInsertPosX( 0 ), wInsertPosY( 0 );
 			bITEM_SPACE = pChar->m_cInventory.FindInsertable( wInsertPosX, wInsertPosY );
 
-			//	ÀÎº¥¿¡ ¿©À¯°ø°£ÀÌ ¾øÀ» °æ¿ì Ãë¼ÒµÊ.
+			//	ì¸ë²¤ì— ì—¬ìœ ê³µê°„ì´ ì—†ì„ ê²½ìš° ì·¨ì†Œë¨.
 			if ( !bITEM_SPACE )
 				return FALSE;
 
-			// »õ·Î¿î ¾ÆÀÌÅÛÀ» »ı¼ºÇÕ´Ï´Ù
+			// ìƒˆë¡œìš´ ì•„ì´í…œì„ ìƒì„±í•©ë‹ˆë‹¤
 			SNATIVEID sNID = ItemID;
 
 			SITEMCUSTOM sITEM_NEW( sNID );
@@ -9337,12 +9410,12 @@ BOOL GLGaeaServer::RanMobileBuyItem( GLChar* pChar, const SNATIVEID& ItemID, DWO
 			if( 0.0f < fExpRaio )
 				sITEM_NEW.SetDurability( fExpRaio );
 
-			// ÀÎº¥Åä¸®¿¡ ³Ö¾îÁİ´Ï´Ù
+			// ì¸ë²¤í† ë¦¬ì— ë„£ì–´ì¤ë‹ˆë‹¤
 			if ( !pChar->InvenInsertItem( sITEM_NEW, wInsertPosX, wInsertPosY, true, GM_MAKE_ITEM, true, false, true ) )
 				return FALSE;
 
-			// ¾ÆÀÌÅÛÀÇ ¼ÒÀ¯ ÀÌÀü °æ·Î ±â·Ï
-			// Åë°è ¹× ·Î±× ¼öÁ¤
+			// ì•„ì´í…œì˜ ì†Œìœ  ì´ì „ ê²½ë¡œ ê¸°ë¡
+			// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 			pChar->LogItemExchange(
 				sITEM_NEW,
 				gamelog::ID_CHAR, 0,
@@ -9356,12 +9429,16 @@ BOOL GLGaeaServer::RanMobileBuyItem( GLChar* pChar, const SNATIVEID& ItemID, DWO
     return TRUE;
 }
 
-//! È®·ü/¾ÆÀÌÅÛ ¸®½ºÆ® Á¦¾î ±â´É : sckim, Redmine #4544
+//! í™•ë¥ /ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸ ì œì–´ ê¸°ëŠ¥ : sckim, Redmine #4544
 BOOL GLGaeaServer::MsgGmRandomboxNotifyItemReloadReqAF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
-    if(dwClientID != m_dwAgentSlot)
+    if ( dwClientID != m_dwAgentSlot )
     {
         sc::writeLogError( sc::string::format("MsgGmRandomboxNotifyItemReloadReqAF Wrong Try [IP:%s]", GetClientIP(dwClientID) ) );
+        SecurityAudit::LogNetworkSecurity( sc::string::format(
+            "event=INTERNAL_MSG_SPOOF server=Field handler=MsgGmRandomboxNotifyItemReloadReqAF slot=%1% ip=%2% action=reject",
+            dwClientID, GetClientIP(dwClientID) ) );
+        return FALSE;
     }
 
     GLMSG::SNET_MSG_GM_RANDOMBOX_NOTIFY_ITEM_RELOAD_CAF* pPacket = (GLMSG::SNET_MSG_GM_RANDOMBOX_NOTIFY_ITEM_RELOAD_CAF*) nmg;
@@ -9377,13 +9454,16 @@ BOOL GLGaeaServer::MsgGmRandomboxNotifyItemReloadReqAF(DWORD dwClientID, DWORD d
 
 BOOL GLGaeaServer::MsgReqLockCharSlotCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pNetMsg )
 {
+	if ( _dwGaeaID == GAEAID_NULL )
+		return FALSE;
+
 	GLMSG::SNETPC_REQUEST_LOCK_CHARSLOT_CF* pNetMsg =
 		static_cast< GLMSG::SNETPC_REQUEST_LOCK_CHARSLOT_CF* >( _pNetMsg );
 	if ( NULL == pNetMsg )
 		return FALSE;
 
 	GLChar* pChar = GetCharByDbNum( pNetMsg->dwChaNum );
-	if ( NULL == pChar )
+	if ( NULL == pChar || pChar->GetGaeaID() != _dwGaeaID || pChar->ClientSlot() != _dwClientID )
 		return FALSE;
 
 	pChar->LockCharSlot( pNetMsg->wCharSlotNum );
@@ -9393,13 +9473,16 @@ BOOL GLGaeaServer::MsgReqLockCharSlotCF ( DWORD _dwClientID, DWORD _dwGaeaID, NE
 
 BOOL GLGaeaServer::MsgReqUnlockCharSlotCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pNetMsg )
 {
+	if ( _dwGaeaID == GAEAID_NULL )
+		return FALSE;
+
 	GLMSG::SNETPC_REQUEST_UNLOCK_CHARSLOT_CF* pNetMsg =
 		static_cast< GLMSG::SNETPC_REQUEST_UNLOCK_CHARSLOT_CF* >( _pNetMsg );
 	if ( NULL == pNetMsg )
 		return FALSE;
 
 	GLChar* pChar = GetCharByDbNum( pNetMsg->dwChaNum );
-	if ( NULL == pChar )
+	if ( NULL == pChar || pChar->GetGaeaID() != _dwGaeaID || pChar->ClientSlot() != _dwClientID )
 		return FALSE;
 
 	pChar->UnlockCharSlot( pNetMsg->wCharSlotNum );
@@ -9409,13 +9492,16 @@ BOOL GLGaeaServer::MsgReqUnlockCharSlotCF ( DWORD _dwClientID, DWORD _dwGaeaID, 
 
 BOOL GLGaeaServer::MsgReqChangeCharSlotCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pNetMsg )
 {
+	if ( _dwGaeaID == GAEAID_NULL )
+		return FALSE;
+
 	GLMSG::SNETPC_REQUEST_CHANGE_CHARSLOT_CF* pNetMsg =
 		static_cast< GLMSG::SNETPC_REQUEST_CHANGE_CHARSLOT_CF* >( _pNetMsg );
 	if ( NULL == pNetMsg )
 		return FALSE;
 
 	GLChar* pChar = GetCharByDbNum( pNetMsg->dwChaNum );
-	if ( NULL == pChar )
+	if ( NULL == pChar || pChar->GetGaeaID() != _dwGaeaID || pChar->ClientSlot() != _dwClientID )
 		return FALSE;
 
 	pChar->ChangeCharSlot( pNetMsg->wCharSlotNum );
@@ -9636,7 +9722,7 @@ BOOL GLGaeaServer::MsgReqCharacterLock( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 				return S_FALSE;
 			}
 
-			// ºóÄ­ Ã¼Å©
+			// ë¹ˆì¹¸ ì²´í¬
 			if ( strPIN.FindOneOf(" ") != -1 ) 
 			{
 				return S_FALSE;

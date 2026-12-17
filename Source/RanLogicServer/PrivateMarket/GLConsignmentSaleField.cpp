@@ -22,7 +22,7 @@
 
 namespace
 {
-	//const char* MARKET_RANPOINT_SERVER_TEXT_0 = "¸¶°¨ %d½Ã°£ ÀÌ³»";
+	//const char* MARKET_RANPOINT_SERVER_TEXT_0 = "ë§ˆê° %dì‹œê°„ ì´ë‚´";
 }
 
 bool GLConsignmentSaleField::ReqGetList( NET_MSG_GENERIC* nmg, GLChar* pChar )
@@ -35,7 +35,7 @@ bool GLConsignmentSaleField::ReqGetList( NET_MSG_GENERIC* nmg, GLChar* pChar )
     if (!msgpack::BufferToObject(pPacket->DataBuffer(), pPacket->DataSize(), RecvData))
         return false;
 
-    //¹İº¹ ¿äÃ»À» ¸·´Â´Ù.
+    //ë°˜ë³µ ìš”ì²­ì„ ë§‰ëŠ”ë‹¤.
     if( m_mapUserSlotCount[RecvData.m_dwChaDbNum] < 0 )
         return false;
 
@@ -66,16 +66,19 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
         return false;
 	}
 
+	if ( pChar->m_sTrade.Valid() || pChar->IsPrivateMarketOpen() )
+		return false;
+
     NET_MSG_PACK* pPacket = ( NET_MSG_PACK* )nmg;
     GLMSG::NET_CONSIGNMENT_ADD_ITEM_REQ RecvData;
     if ( !msgpack::BufferToObject( pPacket->DataBuffer(), pPacket->DataSize(), RecvData ) )
         return false;
 
-	// ¾ÆÀÌÅÛ ¼ö·®ÀÌ 0 ÀÎ°ÍÀº µî·ÏÇÒ ¼ö ¾ø´Ù. ÇØ´ç ¾ÆÀÌÅÛÀÌ µî·ÏµÈ´Ù¸é ¹İÈ¯µî¿¡¼­ ¿À·ù°¡ ¹ß»ıµÊ ( ¸ŞÀÏ¿¡ Ã·ºÎ¾ÆÀÌÅÛÀÌ ¾ø¾îÁü )
+	// ì•„ì´í…œ ìˆ˜ëŸ‰ì´ 0 ì¸ê²ƒì€ ë“±ë¡í•  ìˆ˜ ì—†ë‹¤. í•´ë‹¹ ì•„ì´í…œì´ ë“±ë¡ëœë‹¤ë©´ ë°˜í™˜ë“±ì—ì„œ ì˜¤ë¥˜ê°€ ë°œìƒë¨ ( ë©”ì¼ì— ì²¨ë¶€ì•„ì´í…œì´ ì—†ì–´ì§ )
 	if ( RecvData.m_wTurnNum == 0 )
 		return false;
 
-    // Á¸ÀçÇÏ´Â ¾ÆÀÌÅÛÀÎÁö È®ÀÎ
+    // ì¡´ì¬í•˜ëŠ” ì•„ì´í…œì¸ì§€ í™•ì¸
     const SITEM* pITEM = GLogicData::GetInstance().GetItem( RecvData.m_NativeID );
     if ( !pITEM )
         return false;
@@ -85,20 +88,20 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
 		W_LIMITED_POINT_TRADE_COUNT < RecvData.m_wTurnNum )
 		return false;
 
-    // ÃÖ¼Ò ÀÌÇÏ·Î ±İ¾×À» ³»¸± ¼ö ¾øÀ¸¸ç ¸®¹ÌÆ® ÀÌ»ó ±İ¾×À¸·Î ¿Ã¸± ¼ö ¾ø´Ù;
+    // ìµœì†Œ ì´í•˜ë¡œ ê¸ˆì•¡ì„ ë‚´ë¦´ ìˆ˜ ì—†ìœ¼ë©° ë¦¬ë¯¸íŠ¸ ì´ìƒ ê¸ˆì•¡ìœ¼ë¡œ ì˜¬ë¦´ ìˆ˜ ì—†ë‹¤;
 	if ( RecvData.m_llPrice < private_market::GLPrivateMarketDefine::Instance()->RanPointSaleMinPrice() ||
 		LL_LIMITED_A_UNIT_PRICE < RecvData.m_llPrice )
 		return false;
 
     SITEMCUSTOM sItemCustom( RecvData.m_NativeID );
 
-    // °ÔÀÓ¸Ó´Ï °Å·¡ÀÎ°¡?
+    // ê²Œì„ë¨¸ë‹ˆ ê±°ë˜ì¸ê°€?
     std::vector< private_market::GameMoneyItemFee > vecMoneyPeriodFee 
         = private_market::GLPrivateMarketDefine::Instance()->GetMoneySellPeriod();
 
     bool bIsGameMoney = false;
 
-	// GetMoneySellPeriod, °Ë»öÇÏ´Â °Å ¼öÁ¤ÇÏÀÚ.
+	// GetMoneySellPeriod, ê²€ìƒ‰í•˜ëŠ” ê±° ìˆ˜ì •í•˜ì.
     for( unsigned int i = 0; i < vecMoneyPeriodFee.size(); i++ )
     {
         const private_market::GameMoneyItemFee& value = vecMoneyPeriodFee[i];
@@ -112,11 +115,11 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
 
     DWORD dwFee = private_market::GLPrivateMarketDefine::Instance()->CalcFee( RecvData.m_wPeriodIndex, sItemCustom );
 	
-	// ±âÁ¸ ±âÈ¹¼­¿¡´Â ¼ö¼ö·á°¡ ¾ø´Â°æ¿ì °Å·¡ ºÒ°¡ÀÌÁö¸¸ GS¿¡ Àû¿ëÇÒ¶§ µ¿ÀÏÇÑ ±â´ÉÀ» °¡Áø Æ÷ÀåÁö°¡ Ãß°¡µÇ¾î ÀÖ¾î¼­ ¼ö¼ö·á¸¦ 0ÀÌ °¡´ÉÇÏµµ·Ï º¯°æµÊ //if( dwFee <= 0 )
+	// ê¸°ì¡´ ê¸°íšì„œì—ëŠ” ìˆ˜ìˆ˜ë£Œê°€ ì—†ëŠ”ê²½ìš° ê±°ë˜ ë¶ˆê°€ì´ì§€ë§Œ GSì— ì ìš©í• ë•Œ ë™ì¼í•œ ê¸°ëŠ¥ì„ ê°€ì§„ í¬ì¥ì§€ê°€ ì¶”ê°€ë˜ì–´ ìˆì–´ì„œ ìˆ˜ìˆ˜ë£Œë¥¼ 0ì´ ê°€ëŠ¥í•˜ë„ë¡ ë³€ê²½ë¨ //if( dwFee <= 0 )
     if ( dwFee < 0 )
         return false;
 
-    // È®Àå ½½·Ô ½Ã°£ °è»ê
+    // í™•ì¥ ìŠ¬ë¡¯ ì‹œê°„ ê³„ì‚°
     WORD wCurrentSlotNum = private_market::GLPrivateMarketDefine::Instance()->SellResgisterBasicNum();
 
     const __time64_t& tExpansionDate = pChar->GetConsignmentSaleSlotExpansionDate();    
@@ -127,52 +130,58 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
 
     if ( wCurrentSlotNum <= m_mapUserSlotCount[RecvData.m_dwChaDbNum] )
     {
-        // ´õ ÀÌ»ó µî·Ï ÇÒ ¼ö ¾ø½À´Ï´Ù.
+        // ë” ì´ìƒ ë“±ë¡ í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.
         return false;
     }
 
-    // ½ÇÆĞÇÒ°æ¿ì ½ÇÆĞ ¸Ş½ÃÁö
+    // ì‹¤íŒ¨í• ê²½ìš° ì‹¤íŒ¨ ë©”ì‹œì§€
     GLMSG::NET_CONSIGNMENT_ADD_ITEM_ACK SendData;
     SendData.bAddSucess = false;
     msgpack::sbuffer PackBuffer;
     msgpack::pack( PackBuffer, SendData );
 
-    // ¾ÆÀÌÅÛ ¼ö¼ö·á¸¦ È®ÀÎÇÑ´Ù.
+    // ì•„ì´í…œ ìˆ˜ìˆ˜ë£Œë¥¼ í™•ì¸í•œë‹¤.
     if ( pChar->PointShopPoint() <  dwFee )
         return false;
 
-	// °ñµå°Å·¡ µî·ÏÀÌ ²¨ÀúÀÖÀ¸¸é µî·ÏÇÒ¼ö ¾ø´Ù.
-	if ( private_market::GLPrivateMarketDefine::Instance()->GoldTrade() == false && RecvData.m_bySellType == (private_market::eSellType_ConsignmentSale_Gold || private_market::eSellType_ConsignmentSale_GoldBet)  ) 
+	// ê³¨ë“œê±°ë˜ ë“±ë¡ì´ êº¼ì €ìˆìœ¼ë©´ ë“±ë¡í• ìˆ˜ ì—†ë‹¤.
+	if ( private_market::GLPrivateMarketDefine::Instance()->GoldTrade() == false &&
+		( RecvData.m_bySellType == private_market::eSellType_ConsignmentSale_Gold || RecvData.m_bySellType == private_market::eSellType_ConsignmentSale_GoldBet ) )
 		return false;
 
-    // ¾ÆÀÌÅÛ ÆÇ¸Å Å¸ÀÔÀ» È®ÀÎ
+    // ì•„ì´í…œ íŒë§¤ íƒ€ì…ì„ í™•ì¸
     if ( RecvData.m_bySellType <= private_market::eSellType_PrivateMarket
-        && private_market::eSellType_ConsignmentSale_END <= RecvData.m_bySellType )
+        || private_market::eSellType_ConsignmentSale_END <= RecvData.m_bySellType )
     {
         m_pGaeaServer->SENDTOCLIENT( pChar->GETCLIENTID(), NET_MSG_CONSIGNMENT_ADD_ITEM_ACK, PackBuffer );
         return false;
     }
 
-	// À§Å¹ÆÇ¸Å °íÀ¯Å° »ı¼º
-	// °ÔÀÓ¸Ó´Ï ÆÇ¸ÅÀÇ °æ¿ì ¾ÆÀÌÅÛ guid µµ ÀÌ °ªÀ¸·Î ¼¼ÆÃµÇ¸ç, ÀÌ °ªÀº À§Å¹ÆÇ¸Å °íÀ¯Å°°¡ µÈ´Ù.
+	// ìœ„íƒíŒë§¤ ê³ ìœ í‚¤ ìƒì„±
+	// ê²Œì„ë¨¸ë‹ˆ íŒë§¤ì˜ ê²½ìš° ì•„ì´í…œ guid ë„ ì´ ê°’ìœ¼ë¡œ ì„¸íŒ…ë˜ë©°, ì´ ê°’ì€ ìœ„íƒíŒë§¤ ê³ ìœ í‚¤ê°€ ëœë‹¤.
 	sc::MGUID guid;
 	sc::SeqUniqueGUID::Instance()->getGUID( guid );
 
     if ( bIsGameMoney )
     {
-        LONGLONG llGameMoney = pITEM->sBasicOp.dwSellPrice * RecvData.m_wTurnNum;
+        const LONGLONG llSellPrice = static_cast<LONGLONG>( pITEM->sBasicOp.dwSellPrice );
+        const LONGLONG llTurnNum = static_cast<LONGLONG>( RecvData.m_wTurnNum );
+        if ( llTurnNum <= 0 || ( llSellPrice > 0 && llTurnNum > ( _I64_MAX / llSellPrice ) ) )
+            return false;
 
-        // ¼ÒÁö °ñµå ºÎÁ·. ¹°Ç° µî·Ï ºÒ°¡.
+        LONGLONG llGameMoney = llSellPrice * llTurnNum;
+
+        // ì†Œì§€ ê³¨ë“œ ë¶€ì¡±. ë¬¼í’ˆ ë“±ë¡ ë¶ˆê°€.
         if ( pChar->GetInvenMoney() < llGameMoney )
             return false;
         
         pChar->SubtractInvenMoneyAndUpdate( llGameMoney, SUBTRACT_INVEN_MONEY_CONSIGMENT_SALE_REGISTRATION );
 
-		// Å¬¶óÀÌ¾ğÆ®¿¡¼­´Â 1°³·Î °íÁ¤ÇØ¼­ º¸³»Áö¸¸, ½ÇÁ¦ ¾ÆÀÌÅÛ °³¼ö¸¦ 2ÀÌ»ó µî·ÏÀ» ÇØµµ Á¤»óÀûÀ¸·Î µ¿ÀÛÇÏµµ·Ï °³¼ö Á¶Á¤ÇÑ´Ù.
+		// í´ë¼ì´ì–¸íŠ¸ì—ì„œëŠ” 1ê°œë¡œ ê³ ì •í•´ì„œ ë³´ë‚´ì§€ë§Œ, ì‹¤ì œ ì•„ì´í…œ ê°œìˆ˜ë¥¼ 2ì´ìƒ ë“±ë¡ì„ í•´ë„ ì •ìƒì ìœ¼ë¡œ ë™ì‘í•˜ë„ë¡ ê°œìˆ˜ ì¡°ì •í•œë‹¤.
 		sItemCustom.wTurnNum = RecvData.m_wTurnNum;
 		sItemCustom.SetGuid( guid );
 
-		// Åë°è ¹× ·Î±× ¼öÁ¤
+		// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 		pChar->LogMoneyExchangeWithItemGuid( 
 			gamelog::ID_CHAR, pChar->m_CharDbNum, gamelog::ID_CHAR, pChar->m_CharDbNum, 
 			-llGameMoney, 
@@ -191,7 +200,7 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
     }
     else
     {     
-        // ÀÎº¥ ¾ÆÀÌÅÛÀ» °®°í ¿Â´Ù.
+        // ì¸ë²¤ ì•„ì´í…œì„ ê°–ê³  ì˜¨ë‹¤.
         SINVENITEM* pInvenItem = pChar->m_cInventory.GetItem( RecvData.m_nInvenPosX, RecvData.m_nInvenPosY );
         if ( !pInvenItem )
         {
@@ -208,37 +217,37 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
 
 		sItemCustom = pInvenItem->sItemCustom;
 
-        // ÆÇ¸ÅÇÏ·Á´Â ¾ÆÀÌÅÛÁ¤º¸¿Í ½ÇÁ¦ ¾ÆÀÌÅÛ ID¸¦ ºñ±³ÇÑ´Ù.
+        // íŒë§¤í•˜ë ¤ëŠ” ì•„ì´í…œì •ë³´ì™€ ì‹¤ì œ ì•„ì´í…œ IDë¥¼ ë¹„êµí•œë‹¤.
         if ( pInvenItem->GetNativeID() != RecvData.m_NativeID )
         {
             m_pGaeaServer->SENDTOCLIENT( pChar->GETCLIENTID(), NET_MSG_CONSIGNMENT_ADD_ITEM_ACK, PackBuffer );
             return false;
         }
 
-        // °Å·¡ºÒ°¡´ÉÇÏ¸é
+        // ê±°ë˜ë¶ˆê°€ëŠ¥í•˜ë©´
 		if ( sItemCustom.nidDISGUISE != NATIVEID_NULL() )
 		{
-			// ÄÚ½ºÆ¬ÀÌ ºÙ¾î ÀÖ´Ù¸é °Å·¡ ºÒ°¡
+			// ì½”ìŠ¤íŠ¬ì´ ë¶™ì–´ ìˆë‹¤ë©´ ê±°ë˜ ë¶ˆê°€
 			return false;
 		}
 		else if ( sItemCustom.IsTimeLimit() == true )
 		{
-			// ½ÃÈ¿¼º ¾ÆÀÌÅÛ °Å·¡ ºÒ°¡
+			// ì‹œíš¨ì„± ì•„ì´í…œ ê±°ë˜ ë¶ˆê°€
 			return false;
 		}
 		else if ( sItemCustom.IsGM_GENITEM() )
 		{
-			// #3989 GmCharEdit ¿¡¼­ °Å·¡ºÒ°¡·Î ³Ö¾îÁØ ¾ÆÀÌÅÛÀ» Å¬·´Ã¢°í¿¡ ³ÖÀ» ¼ö ÀÖ´Â ¹®Á¦ ¼öÁ¤, Áö¿¥¿¡µğÆ® Ã¼Å©ÇÏÁö ¾Ê´ø
-			// ¾ÆÀÌÅÛ±³È¯, Æ÷ÀÎÆ®°Å·¡¿¡µµ °Ë»çÇÏµµ·Ï Ãß°¡
+			// #3989 GmCharEdit ì—ì„œ ê±°ë˜ë¶ˆê°€ë¡œ ë„£ì–´ì¤€ ì•„ì´í…œì„ í´ëŸ½ì°½ê³ ì— ë„£ì„ ìˆ˜ ìˆëŠ” ë¬¸ì œ ìˆ˜ì •, ì§€ì— ì—ë””íŠ¸ ì²´í¬í•˜ì§€ ì•Šë˜
+			// ì•„ì´í…œêµí™˜, í¬ì¸íŠ¸ê±°ë˜ì—ë„ ê²€ì‚¬í•˜ë„ë¡ ì¶”ê°€
 			return false;
 		}
 		else if ( ( sItemCustom.IsExchange() != NULL ) == false )
         {
-            // ¶õ Æ÷ÀÎÆ® °Å·¡¸¸ °Å·¡ °¡´É
+            // ë€ í¬ì¸íŠ¸ ê±°ë˜ë§Œ ê±°ë˜ ê°€ëŠ¥
             if ( RecvData.m_bySellType != private_market::eSellType_ConsignmentSale_RanPoint )
                 return false;
 
-            // °Å·¡ °¡´ÉÈ½¼ö¸¦ ÃÊ°úÇÏ´ÂÁö °Ë»ç
+            // ê±°ë˜ ê°€ëŠ¥íšŸìˆ˜ë¥¼ ì´ˆê³¼í•˜ëŠ”ì§€ ê²€ì‚¬
             if ( pITEM->sBasicOp.RanPointTradeCount() <= pInvenItem->sItemCustom.wRanPointTradeCount )
 			{
                 m_pGaeaServer->SENDTOCLIENT( pChar->GETCLIENTID(), NET_MSG_CONSIGNMENT_ADD_ITEM_ACK, PackBuffer );
@@ -246,20 +255,20 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
             }
         }
 
-        // ¾ÆÀÌÅÛÀÇ °ãÄ§ °¹¼ö¸¦ ÃÊ°úÇÒ ¼ö ¾ø´Ù.
+        // ì•„ì´í…œì˜ ê²¹ì¹¨ ê°¯ìˆ˜ë¥¼ ì´ˆê³¼í•  ìˆ˜ ì—†ë‹¤.
         if( pInvenItem->TurnNum() < RecvData.m_wTurnNum )
         {
             m_pGaeaServer->SENDTOCLIENT( pChar->GETCLIENTID(), NET_MSG_CONSIGNMENT_ADD_ITEM_ACK, PackBuffer );
             return false;
         }
 
-        // ¸ğµç ¾ÆÀÌÅÛÀ» µî·ÏÇÑ´Ù¸é »èÁ¦½ÃÅ°°í
-        // ¾Æ´Ñ°æ¿ì¿¡´Â ¼ö¸¸ °¨¼Ò½ÃÅ²´Ù.
+        // ëª¨ë“  ì•„ì´í…œì„ ë“±ë¡í•œë‹¤ë©´ ì‚­ì œì‹œí‚¤ê³ 
+        // ì•„ë‹Œê²½ìš°ì—ëŠ” ìˆ˜ë§Œ ê°ì†Œì‹œí‚¨ë‹¤.
         if ( pInvenItem->TurnNum() == RecvData.m_wTurnNum )
         {
 			// #item
-			// ¿ì¼± µ¿ÀÛÇÏµµ·Ï ¸¸µé¾îµÎ°í, ¿ìÆí, °³ÀÎ»óÁ¡, À§Å¹ÆÇ¸Å °³¼±ÇÏÀÚ.
-			// ¼­¹ö°£ ¾ÆÀÌÅÛ ÀÌµ¿ °¡´ÉÇÏ°í, ¾ÆÀÌÅÛ guid ¸¦ ±×´ë·Î À¯ÁöÇÏ±â À§ÇØ¼­ µğºñ¿¡¼­ »èÁ¦ÇÏ´Â ¹æ½ÄÀÇ ÇÔ¼ö È£Ãâ
+			// ìš°ì„  ë™ì‘í•˜ë„ë¡ ë§Œë“¤ì–´ë‘ê³ , ìš°í¸, ê°œì¸ìƒì , ìœ„íƒíŒë§¤ ê°œì„ í•˜ì.
+			// ì„œë²„ê°„ ì•„ì´í…œ ì´ë™ ê°€ëŠ¥í•˜ê³ , ì•„ì´í…œ guid ë¥¼ ê·¸ëŒ€ë¡œ ìœ ì§€í•˜ê¸° ìœ„í•´ì„œ ë””ë¹„ì—ì„œ ì‚­ì œí•˜ëŠ” ë°©ì‹ì˜ í•¨ìˆ˜ í˜¸ì¶œ
 			if ( pChar->InvenCompletelyDeleteItem( pInvenItem->wPosX, pInvenItem->wPosY, true, FALSE, 90345 ) == false )
                 return false;
         }
@@ -267,7 +276,7 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
         {
             pInvenItem->sItemCustom.wTurnNum -= RecvData.m_wTurnNum;
 
-            //	[ÀÚ½Å¿¡°Ô] Inventory ¾ÆÀÌÅÛ ¼Ò¸ğµÊ.
+            //	[ìì‹ ì—ê²Œ] Inventory ì•„ì´í…œ ì†Œëª¨ë¨.
             GLMSG::SNETPC_INVEN_DRUG_UPDATE NetMsg_Inven_Update;
             NetMsg_Inven_Update.dwChaNum = pChar->CharDbNum();
             NetMsg_Inven_Update.wPosX = pInvenItem->wPosX;
@@ -278,10 +287,10 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
         }
     }
 
-    // ¼ö¼ö·á¸¦ »«´Ù.
+    // ìˆ˜ìˆ˜ë£Œë¥¼ ëº€ë‹¤.
     pChar->PointShopPointSub( dwFee, pointshop::CONSIGNMENT_SALE, pointshop::POINT_SUB_TYPE_CONSIGNMENT_ADD );
 
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 	pChar->LogMoneyExchangeWithItemGuid( 
 		gamelog::ID_CHAR, pChar->m_CharDbNum, gamelog::ID_CHAR, 0, 
 		RecvData.m_llPrice, 
@@ -298,7 +307,7 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
 		LOG_RANPOINT_MINUS_FEE_BY_CONSIGEMENT, 
 		sItemCustom.guid );
 
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
     pChar->LogItemExchange( 
         sItemCustom, 
         gamelog::ID_CHAR, pChar->CharDbNum(),
@@ -310,11 +319,11 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
 
     PackBuffer.clear();
 
-    // NET_CONSIGNMENT_ADD_ITEM_ACK SendData Á¤º¸ Ã¤¿ì±â
+    // NET_CONSIGNMENT_ADD_ITEM_ACK SendData ì •ë³´ ì±„ìš°ê¸°
 	WORD wPeriod=0;
     private_market::ConsignmentSaleItem& saleItem = SendData.SaleItem;
     {
-        // °Å·¡ ±â°£¿¡ µû¶ó ±âº» ¼ö¼ö·á¸¦ ºÎ°¡ÇÑ´Ù.
+        // ê±°ë˜ ê¸°ê°„ì— ë”°ë¼ ê¸°ë³¸ ìˆ˜ìˆ˜ë£Œë¥¼ ë¶€ê°€í•œë‹¤.
         std::vector< private_market::PeriodFee > vecPeriodFee = private_market::GLPrivateMarketDefine::Instance()->GetSellPeriod();
         if ( 0 <= RecvData.m_wPeriodIndex && RecvData.m_wPeriodIndex < static_cast< int >( vecPeriodFee.size() ) )
              wPeriod = vecPeriodFee[RecvData.m_wPeriodIndex].wPeriod;
@@ -323,23 +332,23 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
         saleItem.strChaName = pChar->GetName();
 
 		/*
-		Æ÷ÀÎÆ®°Å·¡·Î ±¸¸ÅÇÑ ¾ÆÀÌÅÛÀ» °ğ¹Ù·Î ´Ù½Ã Æ÷ÀÎÆ®°Å·¡ µî·ÏÇÏ¸é ¾ÆÀÌÅÛÀÌ »èÁ¦µÇ´Â ¹®Á¦ Ã³¸®
-		Æ÷ÀÎÆ®°Å·¡ µğºñ Å×ÀÌºí¿¡ °°Àº Å°°ªÀ¸·Î »ğÀÔÀÌ µÇÁö¾Ê±â ¶§¹®¿¡ ¹ß»ıÇÏ¸ç(¼­¹ö ·ÎÁ÷¿¡¼­ ¾ÆÀÌÅÛÀ» ¸ÕÀú »èÁ¦ÈÄ µğºñ¿¡ Ã³¸® ¿äÃ»ÇÏ´Â ÇüÅÂ)
-		¾ÆÀÌÅÛ ±¸Á¶ º¯°æÀÌÀü¿¡´Â ¹ß»ıÇÏÁö ¾Ê¾Ò´Ù. ¿Ö³Ä¸é ¾ÆÀÌÅÛ ±¸Á¶ º¯°æÀü¿¡´Â Æ÷ÀÎÆ®°Å·¡ µî·ÏÇÒ ¶§¸¶´Ù »õ·Î¿î Å°°ªÀ» ¹ß±ŞÇØ¼­ »ç¿ëÇÏ¿´±â ¶§¹®
-		¾ÆÀÌÅÛ ±¸Á¶°¡ º¯°æµÇ¸é¼­ Æ÷ÀÎÆ®°Å·¡ Å°°ªÀº µî·Ï ¾ÆÀÌÅÛÀÇ Å°°ªÀ» »ç¿ëÇÏµµ·Ï º¯°æµÇ¾ú´Ù.
-		±×·¡¼­ ÆÇ¸ÅÀÚ°¡ °³ÀÎ»óÁ¡°Ë»öÃ¢À» ¿­°í ÆÇ¸ÅµÈ ¾ÆÀÌÅÛ °á°ú¸¦ Ã³¸®ÇØ¾ß ½ÇÁ¦ Æ÷ÀÎÆ®°Å·¡ µğºñ Å×ÀÌºí¿¡¼­ ±× ¾ÆÀÌÅÛÀÌ ÃÖÁ¾ »èÁ¦Ã³¸®µÇ´Âµ¥
-		»èÁ¦Àü¿¡ ±¸¸ÅÀÚ°¡ ±× ¾ÆÀÌÅÛÀ» ¹Ù·Î Æ÷ÀÎÆ®°Å·¡ µî·ÏÀ» ÇÏ·Á°í ÇÏ´Ï, µğºñ Å×ÀÌºí °íÀ¯°ª À§¹İÀ¸·Î »ğÀÔÀÌ µÇÁö¾Ê´Â °ÍÀÌ´Ù.
-		±×·¡¼­ Ã³À½¿¡ Æ÷ÀÎÆ® °Å·¡ µî·ÏÇÒ ¶§ Å°°ªÀ» ½Å±Ô·Î »ı¼ºÇØ¼­ µî·ÏÇÏµµ·Ï ÇÑ´Ù.
-		Å°°ª ±×´ë·Î »ç¿ëÇÏ´Â ¹æ¹ıÀ¸·Î Ã³¸®ÇÏ·Á¸é Æ÷ÀÎÆ®°Å·¡ µî·ÏÇÒ ¶§ ¾ÆÀÌÅÛÀÌ ÀÖ´ÂÁö È®ÀÎÇÏ´Â °úÁ¤ÀÌ ÇÊ¿äÇÏ°í, ±×·± °úÁ¤ÀÌ ÀÖ´Ù°íÇØµµ
-		³»°¡ ÀÌ¹Ì ¾ÆÀÌÅÛÀ» ±¸¸ÅÇß´Âµ¥, ÀÌÀü ÆÇ¸ÅÀÚ°¡ µÚÃ³¸®¸¦ ÇØÁà¾ß ³»°¡ ÆÈ ¼ö ÀÖ´Ù´Â °ÍÀÌ ¿ô±â°Ô µÈ´Ù.
-		±×·¡¼­ ½Å±Ô Å°°ªÀ¸·Î Æ÷ÀÎÆ® °Å·¡ µî·ÏÇÏ´Â ¹æ½ÄÀ¸·Î º¯°æÇÑ´Ù.
+		í¬ì¸íŠ¸ê±°ë˜ë¡œ êµ¬ë§¤í•œ ì•„ì´í…œì„ ê³§ë°”ë¡œ ë‹¤ì‹œ í¬ì¸íŠ¸ê±°ë˜ ë“±ë¡í•˜ë©´ ì•„ì´í…œì´ ì‚­ì œë˜ëŠ” ë¬¸ì œ ì²˜ë¦¬
+		í¬ì¸íŠ¸ê±°ë˜ ë””ë¹„ í…Œì´ë¸”ì— ê°™ì€ í‚¤ê°’ìœ¼ë¡œ ì‚½ì…ì´ ë˜ì§€ì•Šê¸° ë•Œë¬¸ì— ë°œìƒí•˜ë©°(ì„œë²„ ë¡œì§ì—ì„œ ì•„ì´í…œì„ ë¨¼ì € ì‚­ì œí›„ ë””ë¹„ì— ì²˜ë¦¬ ìš”ì²­í•˜ëŠ” í˜•íƒœ)
+		ì•„ì´í…œ êµ¬ì¡° ë³€ê²½ì´ì „ì—ëŠ” ë°œìƒí•˜ì§€ ì•Šì•˜ë‹¤. ì™œëƒë©´ ì•„ì´í…œ êµ¬ì¡° ë³€ê²½ì „ì—ëŠ” í¬ì¸íŠ¸ê±°ë˜ ë“±ë¡í•  ë•Œë§ˆë‹¤ ìƒˆë¡œìš´ í‚¤ê°’ì„ ë°œê¸‰í•´ì„œ ì‚¬ìš©í•˜ì˜€ê¸° ë•Œë¬¸
+		ì•„ì´í…œ êµ¬ì¡°ê°€ ë³€ê²½ë˜ë©´ì„œ í¬ì¸íŠ¸ê±°ë˜ í‚¤ê°’ì€ ë“±ë¡ ì•„ì´í…œì˜ í‚¤ê°’ì„ ì‚¬ìš©í•˜ë„ë¡ ë³€ê²½ë˜ì—ˆë‹¤.
+		ê·¸ë˜ì„œ íŒë§¤ìê°€ ê°œì¸ìƒì ê²€ìƒ‰ì°½ì„ ì—´ê³  íŒë§¤ëœ ì•„ì´í…œ ê²°ê³¼ë¥¼ ì²˜ë¦¬í•´ì•¼ ì‹¤ì œ í¬ì¸íŠ¸ê±°ë˜ ë””ë¹„ í…Œì´ë¸”ì—ì„œ ê·¸ ì•„ì´í…œì´ ìµœì¢… ì‚­ì œì²˜ë¦¬ë˜ëŠ”ë°
+		ì‚­ì œì „ì— êµ¬ë§¤ìê°€ ê·¸ ì•„ì´í…œì„ ë°”ë¡œ í¬ì¸íŠ¸ê±°ë˜ ë“±ë¡ì„ í•˜ë ¤ê³  í•˜ë‹ˆ, ë””ë¹„ í…Œì´ë¸” ê³ ìœ ê°’ ìœ„ë°˜ìœ¼ë¡œ ì‚½ì…ì´ ë˜ì§€ì•ŠëŠ” ê²ƒì´ë‹¤.
+		ê·¸ë˜ì„œ ì²˜ìŒì— í¬ì¸íŠ¸ ê±°ë˜ ë“±ë¡í•  ë•Œ í‚¤ê°’ì„ ì‹ ê·œë¡œ ìƒì„±í•´ì„œ ë“±ë¡í•˜ë„ë¡ í•œë‹¤.
+		í‚¤ê°’ ê·¸ëŒ€ë¡œ ì‚¬ìš©í•˜ëŠ” ë°©ë²•ìœ¼ë¡œ ì²˜ë¦¬í•˜ë ¤ë©´ í¬ì¸íŠ¸ê±°ë˜ ë“±ë¡í•  ë•Œ ì•„ì´í…œì´ ìˆëŠ”ì§€ í™•ì¸í•˜ëŠ” ê³¼ì •ì´ í•„ìš”í•˜ê³ , ê·¸ëŸ° ê³¼ì •ì´ ìˆë‹¤ê³ í•´ë„
+		ë‚´ê°€ ì´ë¯¸ ì•„ì´í…œì„ êµ¬ë§¤í–ˆëŠ”ë°, ì´ì „ íŒë§¤ìê°€ ë’¤ì²˜ë¦¬ë¥¼ í•´ì¤˜ì•¼ ë‚´ê°€ íŒ” ìˆ˜ ìˆë‹¤ëŠ” ê²ƒì´ ì›ƒê¸°ê²Œ ëœë‹¤.
+		ê·¸ë˜ì„œ ì‹ ê·œ í‚¤ê°’ìœ¼ë¡œ í¬ì¸íŠ¸ ê±°ë˜ ë“±ë¡í•˜ëŠ” ë°©ì‹ìœ¼ë¡œ ë³€ê²½í•œë‹¤.
 
 		20160826 khkim
-		ConsignmentSale Å×ÀÌºí¿¡ Ä®·³À» Ãß°¡ÇÏ°í(¿ìÆí¿¡ ¾ÆÀÌÅÛ º¯È¯ °ü·Ã Ä®·³ Ãß°¡ÇÑ °ÍÃ³·³) ±âº»°ªÀº 0 º¯È¯ÀÌ ÇÊ¿äÇÑ °ÍÀº 1ÀÌ·¸°Ô ÇØ¼­
-		1ÀÎ °ÍµéÀÇ ¾ÆÀÌÅÛÀº ¿¹Àü ¾ÆÀÌÅÛÀÌ±â ¶§¹®¿¡ ±× Å×ÀÌºíÀÇ ItemGuid ¸¦ ¾ÆÀÌÅÛ Å°°ªÀ¸·Î ³Ö¾îÁÖ°í, ¾ÆÀÌÅÛ »óÅÂµµ insert ·Î ÇØ¾ß ÇÒµí
-		Æ÷ÀÎÆ®°Å·¡ µî·ÏÇÒ¶§´Â ¾ÆÀÌÅÛ Å°°ªÀ¸·Î µî·ÏÇÏÁö ¸»°í - ±¸¸Å ÈÄ ¹Ù·Î µî·Ï ¾ÈµÇ´Â ¹®Á¦·Î - ½Å±Ô Å°°ªÀ¸·Î µî·Ï
-		¾ÆÀÌÅÛ ±¸¸ÅÇßÀ» ¶§ ¿¹Àü¿¡´Â Å°°ªÀ» Æ÷ÀÎÆ®°Å·¡ Å°°ªÀ¸·Î ¾ÆÀÌÅÛ¿¡´Ù°¡ ³Ö¾îÁá´Âµ¥, ÀÌ·¸°Ô ÇÏ´Ï ¾÷µ¥ÀÌÆ® ¿¡·¯³ª¸é¼­ ¾ÆÀÌÅÛÀÌ »ç¶óÁü
-		¾ÆÀÌÅÛÀº ÆÇ¸ÅÀÚ°¡ ¿Ã¸± ¶§ ¾ÆÀÌÅÛÀÌ´Ï±î ¾ÆÀÌÅÛ »óÅÂ´Â ¾÷µ¥ÀÌÆ®ÀÏÅ×°í, °Å±â¿¡ Å°°ª¸¸ º¯°æÇØ¼­ ³Ö¾îÁÖ´Ï ´ç¿¬È÷ ¾ÆÀÌÅÛÀÌ ¾øÀ¸´Ï ¾÷µ¥ÀÌÆ®°¡ ¾ÈµÊ
+		ConsignmentSale í…Œì´ë¸”ì— ì¹¼ëŸ¼ì„ ì¶”ê°€í•˜ê³ (ìš°í¸ì— ì•„ì´í…œ ë³€í™˜ ê´€ë ¨ ì¹¼ëŸ¼ ì¶”ê°€í•œ ê²ƒì²˜ëŸ¼) ê¸°ë³¸ê°’ì€ 0 ë³€í™˜ì´ í•„ìš”í•œ ê²ƒì€ 1ì´ë ‡ê²Œ í•´ì„œ
+		1ì¸ ê²ƒë“¤ì˜ ì•„ì´í…œì€ ì˜ˆì „ ì•„ì´í…œì´ê¸° ë•Œë¬¸ì— ê·¸ í…Œì´ë¸”ì˜ ItemGuid ë¥¼ ì•„ì´í…œ í‚¤ê°’ìœ¼ë¡œ ë„£ì–´ì£¼ê³ , ì•„ì´í…œ ìƒíƒœë„ insert ë¡œ í•´ì•¼ í• ë“¯
+		í¬ì¸íŠ¸ê±°ë˜ ë“±ë¡í• ë•ŒëŠ” ì•„ì´í…œ í‚¤ê°’ìœ¼ë¡œ ë“±ë¡í•˜ì§€ ë§ê³  - êµ¬ë§¤ í›„ ë°”ë¡œ ë“±ë¡ ì•ˆë˜ëŠ” ë¬¸ì œë¡œ - ì‹ ê·œ í‚¤ê°’ìœ¼ë¡œ ë“±ë¡
+		ì•„ì´í…œ êµ¬ë§¤í–ˆì„ ë•Œ ì˜ˆì „ì—ëŠ” í‚¤ê°’ì„ í¬ì¸íŠ¸ê±°ë˜ í‚¤ê°’ìœ¼ë¡œ ì•„ì´í…œì—ë‹¤ê°€ ë„£ì–´ì¤¬ëŠ”ë°, ì´ë ‡ê²Œ í•˜ë‹ˆ ì—…ë°ì´íŠ¸ ì—ëŸ¬ë‚˜ë©´ì„œ ì•„ì´í…œì´ ì‚¬ë¼ì§
+		ì•„ì´í…œì€ íŒë§¤ìê°€ ì˜¬ë¦´ ë•Œ ì•„ì´í…œì´ë‹ˆê¹Œ ì•„ì´í…œ ìƒíƒœëŠ” ì—…ë°ì´íŠ¸ì¼í…Œê³ , ê±°ê¸°ì— í‚¤ê°’ë§Œ ë³€ê²½í•´ì„œ ë„£ì–´ì£¼ë‹ˆ ë‹¹ì—°íˆ ì•„ì´í…œì´ ì—†ìœ¼ë‹ˆ ì—…ë°ì´íŠ¸ê°€ ì•ˆë¨
 		*/
         saleItem.SetGUID( guid );
 
@@ -359,7 +368,7 @@ bool GLConsignmentSaleField::ReqItemAdd( NET_MSG_GENERIC* nmg, GLChar* pChar )
     m_pGaeaServer->AddGameAdoJob( 
         db::DbActionPtr( new db::ConsignmentSaleCheck( saleItem, private_market::GLPrivateMarketDefine::Instance()->SalesCompletionFee(), dwFee ) ) );
 
-    // NET_CONSIGNMENT_ADD_ITEM_ACK SendData ¸Ş½ÃÁö ÆÑ
+    // NET_CONSIGNMENT_ADD_ITEM_ACK SendData ë©”ì‹œì§€ íŒ©
     SendData.bAddSucess = true;
     msgpack::pack( PackBuffer, SendData );
 
@@ -378,7 +387,7 @@ bool GLConsignmentSaleField::ReqItemSendBack( NET_MSG_GENERIC* nmg, GLChar* pCha
     if ( !msgpack::BufferToObject( pPacket->DataBuffer(), pPacket->DataSize(), RecvData ) )
         return false;
 
-    // Á¶ÀÛÆĞÅ¶ÀÎ°¡?
+    // ì¡°ì‘íŒ¨í‚·ì¸ê°€?
     if ( pChar->CharDbNum() !=  RecvData.dwChaDbNum )
         return false;
 
@@ -407,10 +416,10 @@ bool GLConsignmentSaleField::AckItemSendBack( NET_MSG_GENERIC* nmg )
 	sc::string::stringToUUID(szGuid, Guid);
 
 
-	// ½ÇÆĞ(eNotExistSaleItem) Çß´Ù¸é ¾ÆÀÌÅÛÀÌ ¸ğµÎ ÆÈ¸°°ÍÀÌ°í
-	// ¼º°ø(eSuccess) Çß´Ù¸é ¾ÆÀÌÅÛÀÌ Ä³½¬¿¡¼­ Á¤»óÃ³¸® µÈ°ÍÀÌ´Ù.
+	// ì‹¤íŒ¨(eNotExistSaleItem) í–ˆë‹¤ë©´ ì•„ì´í…œì´ ëª¨ë‘ íŒ”ë¦°ê²ƒì´ê³ 
+	// ì„±ê³µ(eSuccess) í–ˆë‹¤ë©´ ì•„ì´í…œì´ ìºì‰¬ì—ì„œ ì •ìƒì²˜ë¦¬ ëœê²ƒì´ë‹¤.
 	
-	// ±× ÀÌ¿Ü¿¡´Â ¿¡·¯´Ù.
+	// ê·¸ ì´ì™¸ì—ëŠ” ì—ëŸ¬ë‹¤.
 	if ( RecvData.nResult==private_market::eNotExistSaleItem 
 		|| RecvData.nResult==private_market::eSuccess )
 	{
@@ -434,7 +443,7 @@ bool GLConsignmentSaleField::AckItemSendBackDB( NET_MSG_GENERIC* nmg )
     private_market::ConsignmentSaleItem& SaleItem = RecvData.SaleItem;
     if( pChar == NULL )
     {
-        // ¾øÀ¸¸é ¾ÈµÈ´Ù. ÀÌÀü ÇÁ·¹ÀÓ¿¡ °Ë»ç Çß±â¶§¹®¿¡ ÀÌ·±°æ¿ì ¼öµ¿À¸·Î Ä³¸¯ÅÍ¸¦ º¹±¸ÇØÁà¾ßÇÑ´Ù.
+        // ì—†ìœ¼ë©´ ì•ˆëœë‹¤. ì´ì „ í”„ë ˆì„ì— ê²€ì‚¬ í–ˆê¸°ë•Œë¬¸ì— ì´ëŸ°ê²½ìš° ìˆ˜ë™ìœ¼ë¡œ ìºë¦­í„°ë¥¼ ë³µêµ¬í•´ì¤˜ì•¼í•œë‹¤.
         std::string strTemp = sc::string::format("Critical Error!!! AckItemSendBackDB() ChrNum:%1% ItemGenNum%2% ItemID:%3%_%4% TurnNum:%5%/%6% Price:%7%"
             , SaleItem.dwChaDbNum
             , 0//SaleItem.sItemcustom.GenNum()
@@ -451,23 +460,23 @@ bool GLConsignmentSaleField::AckItemSendBackDB( NET_MSG_GENERIC* nmg )
     SPOSTINFO PostInfo;
     GetPostInfo( RecvData.SaleItem.dwChaDbNum, SaleItem.dwChaDbNum, PostInfo );
     //////////////////////////////////////////////////////////////////////////
-    // ACK ¹Ş¾Æ¼­ ¼­¹ö¿¡¼­ Ã³¸® ÇØ¾ßÇÑ´Ù.
-    // µ·À» ¹Ş´Â´Ù.    
+    // ACK ë°›ì•„ì„œ ì„œë²„ì—ì„œ ì²˜ë¦¬ í•´ì•¼í•œë‹¤.
+    // ëˆì„ ë°›ëŠ”ë‹¤.    
     WORD wSaleTurnCount = SaleItem.wTotalTurnNum - SaleItem.sItemcustom.wTurnNum;
 
-	LONGLONG llFeeTemp = 0;	// ·Î±× ±â·Ï¿¡ ¾´´Ù.
+	LONGLONG llFeeTemp = 0;	// ë¡œê·¸ ê¸°ë¡ì— ì“´ë‹¤.
     if( 0 < wSaleTurnCount )
     {
         __int64 llNowPoint = pChar->PointShopPoint();
 
-        // ÆÇ¸Å ±İ¾× = ÆÇ¸ÅÇÑ ¼ıÀÚ * ÆÇ¸Å°¡°İ
+        // íŒë§¤ ê¸ˆì•¡ = íŒë§¤í•œ ìˆ«ì * íŒë§¤ê°€ê²©
         __int64 nTotalPrice = wSaleTurnCount * SaleItem.llPrice;
         
-        // ÆÇ¸Å ±İ¾× - ¼ö¼ö·á
+        // íŒë§¤ ê¸ˆì•¡ - ìˆ˜ìˆ˜ë£Œ
         double dFee = private_market::GLPrivateMarketDefine::Instance()->SalesCompletionFee();
         
 
-        // °è»êÀ» À§ÇØ¼­ 10000À» °öÇÑ´Ù.
+        // ê³„ì‚°ì„ ìœ„í•´ì„œ 10000ì„ ê³±í•œë‹¤.
         static const unsigned int n10000 = 10000;
 
         __int64 nFee = static_cast<int>( dFee*n10000 ); // 1000
@@ -480,18 +489,18 @@ bool GLConsignmentSaleField::AckItemSendBackDB( NET_MSG_GENERIC* nmg )
 		case private_market::eSellType_ConsignmentSale_RanPoint:
 		case private_market::eSellType_ConsignmentSale_RanPointBet:
             {
-                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 3 ) ÆÇ¸Å °¡°İ
-                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 4 ) ¼ö¼ö·á
-                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 1 ) ÀÌÀü ¶õ Æ÷ÀÎÆ®
-                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 3 ) ÇöÀç ¶õ Æ÷ÀÎÆ®
+                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 3 ) íŒë§¤ ê°€ê²©
+                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 4 ) ìˆ˜ìˆ˜ë£Œ
+                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 1 ) ì´ì „ ë€ í¬ì¸íŠ¸
+                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 3 ) í˜„ì¬ ë€ í¬ì¸íŠ¸
                 std::string strTemp;
-                //strTemp += "À§Å¹ ÆÇ¸Å ³»¿ª\r\n\r\n"; //sc::string::format( "Æ÷ÀÎÆ®¼¥ °Å·¡¿Ï·á\r\n\r\n" );
+                //strTemp += "ìœ„íƒ íŒë§¤ ë‚´ì—­\r\n\r\n"; //sc::string::format( "í¬ì¸íŠ¸ìƒµ ê±°ë˜ì™„ë£Œ\r\n\r\n" );
                 strTemp += sc::string::format( "%s : %s\r\n", ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 3 ), NS_UITEXTCONTROL::MAKE_MONEY_FORMAT( nTotalPrice, 3, "," ) );
                 strTemp += sc::string::format( "%s : %s\r\n\r\n", ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 4 ), NS_UITEXTCONTROL::MAKE_MONEY_FORMAT( llFeeTemp, 3, "," ) );
                 strTemp += sc::string::format( "%s : %s\r\n", ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 1 ), NS_UITEXTCONTROL::MAKE_MONEY_FORMAT( llNowPoint, 3, "," ) );
                 strTemp += sc::string::format( "%s : %s\r\n", ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 2 ), NS_UITEXTCONTROL::MAKE_MONEY_FORMAT( llNowPoint+llAddPoint, 3, "," ) );
                 
-                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 0 ) À§Å¹ÆÇ¸Å ½Ã½ºÅÛ
+                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 0 ) ìœ„íƒíŒë§¤ ì‹œìŠ¤í…œ
                 GetPostInfo( 
                     ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 0 ),
                     strTemp,
@@ -513,7 +522,7 @@ bool GLConsignmentSaleField::AckItemSendBackDB( NET_MSG_GENERIC* nmg )
                 strTemp += sc::string::format( "%s : %s\r\n", ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 3 ), NS_UITEXTCONTROL::MAKE_MONEY_FORMAT( nTotalPrice, 3, "," ) );
                 strTemp += sc::string::format( "%s : %s\r\n\r\n", ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 4 ), NS_UITEXTCONTROL::MAKE_MONEY_FORMAT( llFeeTemp, 3, "," ) );
 
-                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 0 ) À§Å¹ÆÇ¸Å ½Ã½ºÅÛ
+                // ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 0 ) ìœ„íƒíŒë§¤ ì‹œìŠ¤í…œ
                 GetPostInfo( 
                     ID2SERVERTEXT( "PRIVATE_MARKET_POINTSHOP_TRADE", 0 ),
                     strTemp,
@@ -525,7 +534,7 @@ bool GLConsignmentSaleField::AckItemSendBackDB( NET_MSG_GENERIC* nmg )
                     0,
                     PostInfo );
 
-                PostInfo.byPostType       = EMPOST_MONEY;   // ÆíÁö Å¸ÀÔ
+                PostInfo.byPostType       = EMPOST_MONEY;   // í¸ì§€ íƒ€ì…
                 PostInfo.llAttachMoney    = llAddPoint;    
             }
             break;
@@ -534,10 +543,10 @@ bool GLConsignmentSaleField::AckItemSendBackDB( NET_MSG_GENERIC* nmg )
         
     }
 
-    // ¾ÆÀÌÅÛÀÌ ´Ù ÆÈ¸®Áö ¾Ê°í ³²¾Æ ÀÖ´Ù¸é ¾ÆÀÌÅÛ°ú ÇÔ²² Àü¼ÛÇÑ´Ù.
+    // ì•„ì´í…œì´ ë‹¤ íŒ”ë¦¬ì§€ ì•Šê³  ë‚¨ì•„ ìˆë‹¤ë©´ ì•„ì´í…œê³¼ í•¨ê»˜ ì „ì†¡í•œë‹¤.
     if( 0 < SaleItem.sItemcustom.wTurnNum )
     {
-        // °ÔÀÓ¸Ó´Ï °Å·¡ÀÎ°¡?
+        // ê²Œì„ë¨¸ë‹ˆ ê±°ë˜ì¸ê°€?
         bool bIsGameMoney = false;
 
         std::vector<private_market::GameMoneyItemFee> vecMoneyPeriodFee;
@@ -555,36 +564,36 @@ bool GLConsignmentSaleField::AckItemSendBackDB( NET_MSG_GENERIC* nmg )
 
         if( bIsGameMoney )
         {
-            // Á¸ÀçÇÏ´Â ¾ÆÀÌÅÛÀÎÁö È®ÀÎ
+            // ì¡´ì¬í•˜ëŠ” ì•„ì´í…œì¸ì§€ í™•ì¸
             const SITEM* pITEM = GLogicData::GetInstance().GetItem( SaleItem.sItemcustom.GetNativeID() );
             if ( !pITEM )
                 return false;
 
-            LONGLONG llGameMoney = pITEM->sBasicOp.dwSellPrice * SaleItem.sItemcustom.wTurnNum;
+            LONGLONG llGameMoney = static_cast<LONGLONG>( pITEM->sBasicOp.dwSellPrice ) * static_cast<LONGLONG>( SaleItem.sItemcustom.wTurnNum );
 
             PostInfo.bAttach01        = false;
-            PostInfo.byPostType       = EMPOST_MONEY;   // ÆíÁö Å¸ÀÔ
+            PostInfo.byPostType       = EMPOST_MONEY;   // í¸ì§€ íƒ€ì…
             PostInfo.llAttachMoney    = llGameMoney;      
 
 
-			// Åë°è ¹× ·Î±× ¼öÁ¤
+			// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 			//pChar->LogMoneyExchange( gamelog::ID_CHAR, 0, gamelog::ID_CHAR, pChar->m_CharDbNum, llGameMoney, ITEM_ROUTE_CONSIGMENT_SENDBACK, ( pChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pChar->GetCurrentMap() );
 			//pChar->LogMoneyExchange( gamelog::ID_CHAR, 0, gamelog::ID_CHAR, pChar->m_CharDbNum, pChar->GetInvenMoney(), ITEM_ROUTE_CONSIGMENT_SENDBACK, ( pChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pChar->GetCurrentMap() );
         }
         else
         {
-            // °ñµå·Î °Å·¡ Çß´Ù¸é µ·À» ´ã´Â´Ù.
-            if (SaleItem.SellType==(private_market::eSellType_ConsignmentSale_Gold||private_market::eSellType_ConsignmentSale_GoldBet))
-                PostInfo.byPostType       = EMPOST_MONEYITEM;   // ÆíÁö Å¸ÀÔ
+            // ê³¨ë“œë¡œ ê±°ë˜ í–ˆë‹¤ë©´ ëˆì„ ë‹´ëŠ”ë‹¤.
+            if ( SaleItem.SellType == private_market::eSellType_ConsignmentSale_Gold || SaleItem.SellType == private_market::eSellType_ConsignmentSale_GoldBet )
+                PostInfo.byPostType       = EMPOST_MONEYITEM;   // í¸ì§€ íƒ€ì…
 
-            // ¾ÆÀÌÅÛÀ» ´ã´Â´Ù.
+            // ì•„ì´í…œì„ ë‹´ëŠ”ë‹¤.
             PostInfo.bAttach01 = true;
         }
 
 
 		PostInfo.dwUserNum = 0;
 
-        // »èÁ¦(¼öÁ¤) ¼º°øÇÏ°í ¾ÆÀÌÅÛÀ» ¿ìÆíÀ¸·Î º¸³½´Ù.
+        // ì‚­ì œ(ìˆ˜ì •) ì„±ê³µí•˜ê³  ì•„ì´í…œì„ ìš°í¸ìœ¼ë¡œ ë³´ë‚¸ë‹¤.
         m_pGaeaServer->AddGameAdoJob(
             db::DbActionPtr(
             new CPostSendSystemMail( PostInfo, SaleItem.sItemcustom )));
@@ -593,7 +602,7 @@ bool GLConsignmentSaleField::AckItemSendBackDB( NET_MSG_GENERIC* nmg )
     {
 		PostInfo.dwUserNum = 0;
 
-        // »èÁ¦(¼öÁ¤) ¼º°øÇÏ°í ¾ÆÀÌÅÛÀ» ¿ìÆíÀ¸·Î º¸³½´Ù.
+        // ì‚­ì œ(ìˆ˜ì •) ì„±ê³µí•˜ê³  ì•„ì´í…œì„ ìš°í¸ìœ¼ë¡œ ë³´ë‚¸ë‹¤.
         m_pGaeaServer->AddGameAdoJob(
             db::DbActionPtr(
             new CPostSendSystemMail( PostInfo, SITEMCUSTOM() )));
@@ -601,7 +610,7 @@ bool GLConsignmentSaleField::AckItemSendBackDB( NET_MSG_GENERIC* nmg )
 
 	if( pChar )
 	{
-		// Åë°è ¹× ·Î±× ¼öÁ¤
+		// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 		pChar->LogItemExchange(
 			SaleItem.sItemcustom, 
 			gamelog::ID_CHAR, pChar->CharDbNum(),
@@ -631,9 +640,9 @@ bool GLConsignmentSaleField::AckItemSendBackDB( NET_MSG_GENERIC* nmg )
     return true;
 }
 
-// Æ÷ÀÎÆ®°Å·¡ ¾ÆÀÌÅÛ ±¸¸Å
-// ±¸¸ÅÀÚ°¡ ÀÖ´Â ÇÊµå¼­¹ö·Î ¿Í¼­ ±¸¸Å Ã³¸®ÇÑ´Ù.
-// ÀÏ´Ü, °ÔÀÓ¸Ó´Ï È¤Àº Æ÷ÀÎÆ®¸¦ Â÷°¨ÇÏ°í, ÇÊ¿äÇÑ µ¥ÀÌÅÍ¸¦ µğºñ¾×¼ÇÀ¸·Î Àü´ŞÇØ¼­ Ã³¸®ÇÑ´Ù.
+// í¬ì¸íŠ¸ê±°ë˜ ì•„ì´í…œ êµ¬ë§¤
+// êµ¬ë§¤ìê°€ ìˆëŠ” í•„ë“œì„œë²„ë¡œ ì™€ì„œ êµ¬ë§¤ ì²˜ë¦¬í•œë‹¤.
+// ì¼ë‹¨, ê²Œì„ë¨¸ë‹ˆ í˜¹ì€ í¬ì¸íŠ¸ë¥¼ ì°¨ê°í•˜ê³ , í•„ìš”í•œ ë°ì´í„°ë¥¼ ë””ë¹„ì•¡ì…˜ìœ¼ë¡œ ì „ë‹¬í•´ì„œ ì²˜ë¦¬í•œë‹¤.
 bool GLConsignmentSaleField::ReqItemPurchase( NET_MSG_GENERIC* nmg )
 {
     NET_MSG_PACK* pPacket = ( NET_MSG_PACK* )nmg;
@@ -641,12 +650,12 @@ bool GLConsignmentSaleField::ReqItemPurchase( NET_MSG_GENERIC* nmg )
     if ( !msgpack::BufferToObject( pPacket->DataBuffer(), pPacket->DataSize(), RecvData ) )
         return false;
 
-    // ±¸¸ÅÀÚ °Ë»ö
+    // êµ¬ë§¤ì ê²€ìƒ‰
     GLChar* pChar = m_pGaeaServer->GetCharByDbNum( RecvData.dwBuyerDbNum );
-    if ( pChar == NULL )
+    if ( pChar == NULL || RecvData.llItemPriceTotal <= 0 || RecvData.nPurchaseCount <= 0 )
     {
-        // Ä³¸¯ÅÍ°¡ ¾ø´Ù.
-		// ÅëÇÕÄ³½Ã¼­¹ö¿¡ °á°ú Àü¼ÛÇØ¼­ È¦µå Ãë¼Ò½ÃÅ²´Ù.
+        // ìºë¦­í„°ê°€ ì—†ë‹¤.
+		// í†µí•©ìºì‹œì„œë²„ì— ê²°ê³¼ ì „ì†¡í•´ì„œ í™€ë“œ ì·¨ì†Œì‹œí‚¨ë‹¤.
 		GLMSG::NET_CONSIGNMENT_SALE_PURCHASE_ACK SendData;
 		SendData.strGUID = RecvData.strGUID;
 
@@ -663,7 +672,7 @@ bool GLConsignmentSaleField::ReqItemPurchase( NET_MSG_GENERIC* nmg )
     case private_market::eSellType_ConsignmentSale_RanPointBet:
         if ( pChar->PointShopPoint() < RecvData.llItemPriceTotal )
         {
-			// Ä³½¬ ¼­¹ö¿¡°Ô Áß´ÜµÊÀ» ¾Ë¸²
+			// ìºì‰¬ ì„œë²„ì—ê²Œ ì¤‘ë‹¨ë¨ì„ ì•Œë¦¼
 			GLMSG::NET_CONSIGNMENT_SALE_PURCHASE_ACK SendData;
 			SendData.strGUID = RecvData.strGUID;
 			
@@ -674,18 +683,18 @@ bool GLConsignmentSaleField::ReqItemPurchase( NET_MSG_GENERIC* nmg )
             return false;
         }
 
-        // Æ÷ÀÎÆ® Â÷°¨
+        // í¬ì¸íŠ¸ ì°¨ê°
 		pChar->PointShopPointSub( RecvData.llItemPriceTotal, pointshop::CONSIGNMENT_SALE,  pointshop::POINT_SUB_TYPE_CINSIGNMENT_BUY );
 
-		// ·Î±×´Â ConsignmentSalePurchase ¾È¿¡¼­ Ã³¸®µÈ´Ù. ÆÇ¸ÅÀÚ/±¸¸ÅÀÚ ¼­¹ö±×·ì È®ÀÎÀÌ ConsignmentSalePurchase ¾È¿¡¼­ °¡´ÉÇÏ±â ¶§¹®
+		// ë¡œê·¸ëŠ” ConsignmentSalePurchase ì•ˆì—ì„œ ì²˜ë¦¬ëœë‹¤. íŒë§¤ì/êµ¬ë§¤ì ì„œë²„ê·¸ë£¹ í™•ì¸ì´ ConsignmentSalePurchase ì•ˆì—ì„œ ê°€ëŠ¥í•˜ê¸° ë•Œë¬¸
 
         break;
 	case private_market::eSellType_ConsignmentSale_Gold:
 	case private_market::eSellType_ConsignmentSale_GoldBet:
         if ( pChar->GetInvenMoney() < RecvData.llItemPriceTotal )
         {
-            // µ· ºÎÁ·
-			// Ä³½¬ ¼­¹ö¿¡°Ô Áß´ÜµÊÀ» ¾Ë¸²
+            // ëˆ ë¶€ì¡±
+			// ìºì‰¬ ì„œë²„ì—ê²Œ ì¤‘ë‹¨ë¨ì„ ì•Œë¦¼
 			GLMSG::NET_CONSIGNMENT_SALE_PURCHASE_ACK SendData;
 			SendData.strGUID = RecvData.strGUID;
 
@@ -698,19 +707,19 @@ bool GLConsignmentSaleField::ReqItemPurchase( NET_MSG_GENERIC* nmg )
 
         pChar->SubtractInvenMoneyAndUpdate( RecvData.llItemPriceTotal, SUBTRACT_INVEN_MONEY_CONSIGMENT_SALE_ITEM_BUY );
         
-		// ·Î±×´Â ConsignmentSalePurchase ¾È¿¡¼­ Ã³¸®µÈ´Ù. ÆÇ¸ÅÀÚ/±¸¸ÅÀÚ ¼­¹ö±×·ì È®ÀÎÀÌ ConsignmentSalePurchase ¾È¿¡¼­ °¡´ÉÇÏ±â ¶§¹®
+		// ë¡œê·¸ëŠ” ConsignmentSalePurchase ì•ˆì—ì„œ ì²˜ë¦¬ëœë‹¤. íŒë§¤ì/êµ¬ë§¤ì ì„œë²„ê·¸ë£¹ í™•ì¸ì´ ConsignmentSalePurchase ì•ˆì—ì„œ ê°€ëŠ¥í•˜ê¸° ë•Œë¬¸
         
 		break;
     }
 
-    // DB Ã³¸®ÈÄ¿¡ ·Î±×¸¦ ³²±â°í °á°ú¸¦ Ä³½¬·Î Àü¼ÛÇÑ´Ù.
-    // Action¿¡ ¸ğµÎ Æ÷ÇÔµÇ¾îÀÖ´Ù.
+    // DB ì²˜ë¦¬í›„ì— ë¡œê·¸ë¥¼ ë‚¨ê¸°ê³  ê²°ê³¼ë¥¼ ìºì‰¬ë¡œ ì „ì†¡í•œë‹¤.
+    // Actionì— ëª¨ë‘ í¬í•¨ë˜ì–´ìˆë‹¤.
     sc::MGUID Guid;
     char szGuid[sc::string::UUID_LENGTH_BRACES] = {0};
     StringCchCopy( szGuid, sc::string::UUID_LENGTH_BRACES, RecvData.strGUID.c_str() );
     sc::string::stringToUUID( szGuid, Guid );
 
-    // ¿ìÆí ¹ß¼Û¿¡ ÇÊ¿äÇÑ ÃÖ¼Ò Á¤º¸
+    // ìš°í¸ ë°œì†¡ì— í•„ìš”í•œ ìµœì†Œ ì •ë³´
     SPOSTINFO PostInfo;
     GetPostInfo( RecvData.dwSellerDbNum, RecvData.dwBuyerDbNum, PostInfo );
 
@@ -734,19 +743,19 @@ bool GLConsignmentSaleField::ReqItemPurchase( NET_MSG_GENERIC* nmg )
 bool GLConsignmentSaleField::ReqItemPayMoney( NET_MSG_GENERIC* nmg )
 {
 	/*
-	// ±¸¸ÅÀÚ°¡ ÀÖ´Â ÇÊµå¼­¹öÀÌ´Ù.
+	// êµ¬ë§¤ìê°€ ìˆëŠ” í•„ë“œì„œë²„ì´ë‹¤.
 	NET_MSG_PACK* pPacket = ( NET_MSG_PACK* )nmg;
 	GLMSG::NET_CONSIGNMENT_SALE_PAY_MONEY RecvData;
 	if ( !msgpack::BufferToObject( pPacket->DataBuffer(), pPacket->DataSize(), RecvData ) )
 		return false;
 
-	// ±¸¸ÅÀÚ °Ë»ö
+	// êµ¬ë§¤ì ê²€ìƒ‰
 	GLChar* pChar = m_pGaeaServer->GetCharByDbNum( RecvData.dwBuyerDbNum );
 	if ( pChar == NULL )
 	{
-		// ±¸¸ÅÁß Ãë¼Ò
-		// È¦µå Ãë¼Ò
-		// Ä³½¬ ¼­¹ö¿¡°Ô Áß´ÜµÊÀ» ¾Ë¸²
+		// êµ¬ë§¤ì¤‘ ì·¨ì†Œ
+		// í™€ë“œ ì·¨ì†Œ
+		// ìºì‰¬ ì„œë²„ì—ê²Œ ì¤‘ë‹¨ë¨ì„ ì•Œë¦¼
 		GLMSG::NET_CONSIGNMENT_SALE_PURCHASE_ACK SendData;
 		SendData.strGUID = RecvData.strGUID;
 
@@ -756,13 +765,13 @@ bool GLConsignmentSaleField::ReqItemPayMoney( NET_MSG_GENERIC* nmg )
 		return false;
 	}
 
-	// Ä³½¬¿¡¼­ ¿À´ÂÆĞÅ¶ÀÌ´Ù
+	// ìºì‰¬ì—ì„œ ì˜¤ëŠ”íŒ¨í‚·ì´ë‹¤
 	switch( RecvData.nSellType )
 	{
 	case private_market::eSellType_ConsignmentSale_RanPoint:
 		if ( pChar->PointShopPoint() < RecvData.llItemPriceTotal )
 		{
-			// Ä³½¬ ¼­¹ö¿¡°Ô Áß´ÜµÊÀ» ¾Ë¸²
+			// ìºì‰¬ ì„œë²„ì—ê²Œ ì¤‘ë‹¨ë¨ì„ ì•Œë¦¼
 			GLMSG::NET_CONSIGNMENT_SALE_PURCHASE_ACK SendData;
 			SendData.strGUID = RecvData.strGUID;
 
@@ -773,15 +782,15 @@ bool GLConsignmentSaleField::ReqItemPayMoney( NET_MSG_GENERIC* nmg )
 			return FALSE;
 		}
 
-		//Æ÷ÀÎÆ® Â÷°¨
+		//í¬ì¸íŠ¸ ì°¨ê°
 		pChar->PointShopPointSub( RecvData.llItemPriceTotal, pointshop::CONSIGNMENT_SALE,  pointshop::POINT_SUB_TYPE_CINSIGNMENT_BUY );
 
 		break;
 	case private_market::eSellType_ConsignmentSale_Gold:
 		if ( pChar->GetInvenMoney() < RecvData.llItemPriceTotal )
 		{
-			// µ· ºÎÁ·
-			// Ä³½¬ ¼­¹ö¿¡°Ô Áß´ÜµÊÀ» ¾Ë¸²
+			// ëˆ ë¶€ì¡±
+			// ìºì‰¬ ì„œë²„ì—ê²Œ ì¤‘ë‹¨ë¨ì„ ì•Œë¦¼
 			GLMSG::NET_CONSIGNMENT_SALE_PURCHASE_ACK SendData;
 			SendData.strGUID = RecvData.strGUID;
 
@@ -794,13 +803,13 @@ bool GLConsignmentSaleField::ReqItemPayMoney( NET_MSG_GENERIC* nmg )
 
 		pChar->SubtractInvenMoneyAndUpdate( RecvData.llItemPriceTotal, SUBTRACT_INVEN_MONEY_CONSIGMENT_SALE_ITEM_BUY );
 
-		//	Note : µ· ±â·Ï.
-		// LogMoneyExchange ÇØ¾ßÇÔ
+		//	Note : ëˆ ê¸°ë¡.
+		// LogMoneyExchange í•´ì•¼í•¨
 
 		break;
 	}
 
-	// Ä³½Ã¿¡ °á°ú Àü¼Û
+	// ìºì‹œì— ê²°ê³¼ ì „ì†¡
 	GLMSG::NET_CONSIGNMENT_SALE_PAY_MONEY_ACK SendData;
 
 	SendData.strGUID = RecvData.strGUID;
@@ -824,20 +833,20 @@ bool GLConsignmentSaleField::ReqItemPayMoney( NET_MSG_GENERIC* nmg )
 bool GLConsignmentSaleField::ReqSendPostAndLog( NET_MSG_GENERIC* nmg )
 {
 	/*
-	// ±¸¸ÅÀÚ°¡ ÀÖ´Â ÇÊµå¼­¹öÀÌ´Ù.
+	// êµ¬ë§¤ìê°€ ìˆëŠ” í•„ë“œì„œë²„ì´ë‹¤.
 	NET_MSG_PACK* pPacket = ( NET_MSG_PACK* )nmg;
 	GLMSG::NET_CONSIGNMENT_SALE_SEND_POST_REQ RecvData;
 	if ( !msgpack::BufferToObject( pPacket->DataBuffer(), pPacket->DataSize(), RecvData ) )
 		return false;
 
-	// DB Ã³¸®ÈÄ¿¡ ·Î±×¸¦ ³²±â°í °á°ú¸¦ Ä³½¬·Î Àü¼ÛÇÑ´Ù.
-	// Action¿¡ ¸ğµÎ Æ÷ÇÔµÇ¾îÀÖ´Ù.
+	// DB ì²˜ë¦¬í›„ì— ë¡œê·¸ë¥¼ ë‚¨ê¸°ê³  ê²°ê³¼ë¥¼ ìºì‰¬ë¡œ ì „ì†¡í•œë‹¤.
+	// Actionì— ëª¨ë‘ í¬í•¨ë˜ì–´ìˆë‹¤.
 	sc::MGUID Guid;
 	char szGuid[sc::string::UUID_LENGTH_BRACES] = {0};
 	StringCchCopy( szGuid, sc::string::UUID_LENGTH_BRACES, RecvData.strGUID.c_str() );
 	sc::string::stringToUUID( szGuid, Guid );
 
-	// ¿ìÆí ¹ß¼Û¿¡ ÇÊ¿äÇÑ ÃÖ¼Ò Á¤º¸
+	// ìš°í¸ ë°œì†¡ì— í•„ìš”í•œ ìµœì†Œ ì •ë³´
 	SPOSTINFO PostInfo;
 	GetPostInfo( RecvData.dwSellerDbNum, RecvData.dwBuyerDbNum, PostInfo );
 
@@ -850,15 +859,15 @@ bool GLConsignmentSaleField::ReqSendPostAndLog( NET_MSG_GENERIC* nmg )
 
 bool GLConsignmentSaleField::AckItemPurchaseDB( NET_MSG_GENERIC* nmg )
 {
-	// ¾ÆÀÌÅÛ ±¸¸Å Ã³¸® µµÁß ¿¡·¯°¡ ¹ß»ıÇÑ °æ¿ì
-	// Ä³¸¯ÅÍ°¡ ÀÖÀ¸¸é ±¸¸Å´ë±İ µ¹·ÁÁÖ°í, Ä³½Ã¿¡´Â ±¸¸Å Ãë¼Ò Ã³¸®
-	// Ä³¸¯ÅÍ°¡ ¾ø´Ù¸é ¿ìÆíÀ¸·Î µ¹·ÁÁÖ°í, Ä³½Ã¿¡´Â ±¸¸Å Ãë¼Ò Ã³¸®
+	// ì•„ì´í…œ êµ¬ë§¤ ì²˜ë¦¬ ë„ì¤‘ ì—ëŸ¬ê°€ ë°œìƒí•œ ê²½ìš°
+	// ìºë¦­í„°ê°€ ìˆìœ¼ë©´ êµ¬ë§¤ëŒ€ê¸ˆ ëŒë ¤ì£¼ê³ , ìºì‹œì—ëŠ” êµ¬ë§¤ ì·¨ì†Œ ì²˜ë¦¬
+	// ìºë¦­í„°ê°€ ì—†ë‹¤ë©´ ìš°í¸ìœ¼ë¡œ ëŒë ¤ì£¼ê³ , ìºì‹œì—ëŠ” êµ¬ë§¤ ì·¨ì†Œ ì²˜ë¦¬
 	NET_MSG_PACK* pPacket = ( NET_MSG_PACK* )nmg;
 	GLMSG::NET_CONSIGNMENT_SALE_PURCHASE_FB RecvData;
 	if ( !msgpack::BufferToObject( pPacket->DataBuffer(), pPacket->DataSize(), RecvData ) )
 		return false;
 
-	// ±¸¸ÅÀÚ °Ë»ö
+	// êµ¬ë§¤ì ê²€ìƒ‰
 	GLChar* pChar = m_pGaeaServer->GetCharByDbNum( RecvData.dwBuyerDbNum );
 	if ( pChar )
 	{
@@ -874,8 +883,8 @@ bool GLConsignmentSaleField::AckItemPurchaseDB( NET_MSG_GENERIC* nmg )
 	}
 	else
 	{
-		// ¿ìÆí Àü¼Û ÄÚµå Ãß°¡
-		// ¿ì¼± ·Î±×¸¸ ³²±ä´Ù.
+		// ìš°í¸ ì „ì†¡ ì½”ë“œ ì¶”ê°€
+		// ìš°ì„  ë¡œê·¸ë§Œ ë‚¨ê¸´ë‹¤.
 		switch( RecvData.nSellType )
 		{
 		case private_market::eSellType_ConsignmentSale_RanPoint:
@@ -934,11 +943,11 @@ void GLConsignmentSaleField::GetPostInfo( DWORD dwSender, DWORD dwRecver, SPOSTI
 
 	strSender =  ID2SERVERTEXT( "PRIVATEMARKET_ROLLBACK_POST_SENDERNAME" );
 
-	// ±¸¸ÅÀÚ´Â ¹«Á¶°Ç ÀÖ¾î¾ß ÇÑ´Ù.
+	// êµ¬ë§¤ìëŠ” ë¬´ì¡°ê±´ ìˆì–´ì•¼ í•œë‹¤.
     if ( pCharRecver )
     {
         strRecver = pCharRecver->GetName();
-        dwRecvUserNum = 0;	// ¿ìÆí¿¡ ¹®Á¦°¡ ÀÖ¾ú´Ù. À¯Àú³ÑÀ» ³ÖÀ¸¸é ¾ÈµÈ´Ù.
+        dwRecvUserNum = 0;	// ìš°í¸ì— ë¬¸ì œê°€ ìˆì—ˆë‹¤. ìœ ì €ë„˜ì„ ë„£ìœ¼ë©´ ì•ˆëœë‹¤.
     }
     else
     {
@@ -965,23 +974,23 @@ void GLConsignmentSaleField::GetPostInfo(
     DWORD           RecvUserNum,
     SPOSTINFO&      PostInfo OUT )
 {
-    // ¿ìÆí ¹ß¼Û¿¡ ÇÊ¿äÇÑ ÃÖ¼Ò Á¤º¸
+    // ìš°í¸ ë°œì†¡ì— í•„ìš”í•œ ìµœì†Œ ì •ë³´
     ZeroMemory( &PostInfo, sizeof( SPOSTINFO ) );
     {		
-        PostInfo.iDesign        = ATTENDANCE_REWARD_POST_DESIGN;    // ÆíÁöÁö µğÀÚÀÎ
+        PostInfo.iDesign        = ATTENDANCE_REWARD_POST_DESIGN;    // í¸ì§€ì§€ ë””ìì¸
 
         PostInfo.byPostClass    = EMPOST_SYSTEM;
-        PostInfo.byPostState    = EMPOST_UNREAD;                    // ÆíÁö »óÅÂ
-        PostInfo.byPostType 	= EMPOST_ITEM;                      // ÆíÁö Å¸ÀÔ
+        PostInfo.byPostState    = EMPOST_UNREAD;                    // í¸ì§€ ìƒíƒœ
+        PostInfo.byPostType 	= EMPOST_ITEM;                      // í¸ì§€ íƒ€ì…
 
         StringCchCopy( PostInfo.Title, sizeof( PostInfo.Title ), PostTitle.c_str() );
         StringCchCopy( PostInfo.Content, sizeof( PostInfo.Content ), PostContent.c_str() );
 
-        PostInfo.llAttachMoney  = 0;                                // Ã·ºÎ °ñµå
-        PostInfo.llCharge       = 0;                                // Ã»±¸ °ñµå
+        PostInfo.llAttachMoney  = 0;                                // ì²¨ë¶€ ê³¨ë“œ
+        PostInfo.llCharge       = 0;                                // ì²­êµ¬ ê³¨ë“œ
 
-        PostInfo.iSender        = SendChaNum;                       // º¸³½ »ç¶÷
-        PostInfo.iRecver        = RecvChaNUm;                       // ¹Ş´Â »ç¶÷
+        PostInfo.iSender        = SendChaNum;                       // ë³´ë‚¸ ì‚¬ëŒ
+        PostInfo.iRecver        = RecvChaNUm;                       // ë°›ëŠ” ì‚¬ëŒ
 
         PostInfo.dwUserNum      = SendUserNum;
         PostInfo.nUserNumRecver = RecvUserNum;

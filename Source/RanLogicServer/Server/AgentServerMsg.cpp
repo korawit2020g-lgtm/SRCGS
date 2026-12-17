@@ -33,6 +33,7 @@
 #include "./AgentServer.h"
 #include "../Party/GLPartyAgent.h"
 #include "../Move/MoveManagerServer.h"
+#include "../Util/SecurityAuditLog.h"
 
 // ----------------------------------------------------------------------------
 #include "../../SigmaCore/DebugInclude.h"
@@ -55,6 +56,107 @@ namespace
 
     typedef std::map<DWORD, SPEED_GUARD_STATE> SPEED_GUARD_STATES;
     SPEED_GUARD_STATES g_SpeedGuardStates;
+
+    void LogAgentSecEvent(
+        NetAgentClientMan* pClientMan,
+        const char* szEvent,
+        DWORD dwClient,
+        int nMsgType,
+        DWORD dwSize,
+        const char* szAction)
+    {
+        if (pClientMan && dwClient < (DWORD)pClientMan->GetMaxClient())
+        {
+            const TCHAR* szUserId = pClientMan->GetUserID(dwClient);
+            SecurityAudit::LogNetworkSecurity(sc::string::format(
+                "event=%1% server=Agent slot=%2% ip=%3% user=%4% userDbNum=%5% chaDbNum=%6% msgType=%7% size=%8% action=%9%",
+                szEvent ? szEvent : "UNKNOWN",
+                dwClient,
+                pClientMan->GetClientIP(dwClient),
+                szUserId ? szUserId : "",
+                pClientMan->UserDbNum(dwClient),
+                pClientMan->ChaDbNum(dwClient),
+                nMsgType,
+                dwSize,
+                szAction ? szAction : "reject"));
+        }
+        else
+        {
+            SecurityAudit::LogNetworkSecurity(sc::string::format(
+                "event=%1% server=Agent slot=%2% ip= user= userDbNum=-1 chaDbNum=-1 msgType=%3% size=%4% action=%5%",
+                szEvent ? szEvent : "UNKNOWN",
+                dwClient,
+                nMsgType,
+                dwSize,
+                szAction ? szAction : "reject"));
+        }
+    }
+
+    bool IsAgentClientPreAuthAllowed(EMNET_MSG emType)
+    {
+        switch (emType)
+        {
+        case NET_MSG_JSON:
+        case NET_MSG_HEARTBEAT_CLIENT_ANS:
+        case NET_MSG_REQ_RAND_KEY:
+        case NET_MSG_LOGIN_2:
+        case IDN_NET_MSG_LOGIN:
+        case CHINA_NET_MSG_LOGIN:
+        case NET_MSG_REGISTER:
+        case NET_MSG_GS_CHANGE_PASSWORD_CA:
+        case THAI_NET_MSG_LOGIN:
+        case DAUM_NET_MSG_LOGIN:
+        case TERRA_NET_MSG_LOGIN:
+        case GSP_NET_MSG_LOGIN:
+        case EXCITE_NET_MSG_LOGIN:
+        case JAPAN_NET_MSG_LOGIN:
+        case GS_NET_MSG_LOGIN:
+        case GS_NET_MSG_WB_LOGIN:
+        case GM_NET_MSG_LOGIN:
+        case US_NET_MSG_LOGIN:
+        case NET_MSG_LOGIN_WB_CA:
+        case DAUM_NET_MSG_PASSCHECK:
+        case TERRA_NET_MSG_PASSCHECK:
+        case EXCITE_NET_MSG_PASSCHECK:
+        case NET_MSG_APEX_DATA:
+        case NET_MSG_APEX_RETURN:
+        case NET_MSG_GAMEGUARD_ANSWER:
+        case NET_MSG_GAMEGUARD_ANSWER_1:
+        case NET_MSG_GAMEGUARD_ANSWER_2:
+        case NET_MSG_PROTOCOL_INFO_CA:
+            return true;
+        default:
+            return false;
+        }
+    }
+
+    bool IsAgentServerOnlyPacket(EMNET_MSG emType)
+    {
+        switch (emType)
+        {
+        case GS_NET_MSG_WB_LOGIN_AW:
+        case GS_NET_MSG_WB_LOGIN_WA:
+        case NET_MSG_AGENT_REQ_JOIN:
+        case NET_MSG_CLOSE_CLIENT:
+        case NET_MSG_LOG_UPDATE_TRACING_CHARACTER:
+        case MET_MSG_GAME_JOIN_FIELDSVR_FB:
+        case MET_MSG_JOIN_INSTANCESVR_INFO:
+        case NET_MSG_POST_NOTIFY:
+        case NET_MSG_FIELDSVR_OUT_FB:
+        case NET_MSG_RESURRECT_MOVEMAP_FB:
+        case NET_MSG_GCTRL_NOTICE_MOVEMAP_RESULT_AFB:
+        case NET_MSG_GCTRL_REQ_TELEPORT_FB:
+        case NET_MSG_GCTRL_INVEN_PREMIUMSET_FB:
+        case NET_MSG_GCTRL_CLUB_NEW_2AGT:
+        case NET_MSG_GCTRL_INITIALIZE_COUNTRY_FA:
+        case NET_MSG_GCTRL_COUNTRY_CHANGE_DA:
+        case NET_MSG_GM_RANMOBILE_COMMAND_RESPONSE:
+        case NET_MSG_GS_SPEED_ALERT_FA:
+            return true;
+        default:
+            return false;
+        }
+    }
 }
 
 void CAgentServer::initPacketFunc()
@@ -227,7 +329,7 @@ void CAgentServer::MsgProcess(MSG_LIST* pMsg)
 	if (!nmg)
 		return;
 
-	if (nmg->Size() > NET_DATA_BUFSIZE)
+	if (nmg->Size() < sizeof(NET_MSG_GENERIC) || nmg->Size() > NET_DATA_BUFSIZE)
 		return;
 		   
 	DWORD dwClient = pMsg->dwClient;
@@ -305,7 +407,7 @@ void CAgentServer::MsgProcess(MSG_LIST* pMsg)
 		// nProtect 메세지가 전송될때 가이아아이디가 없을수도 있으므로 계속 진행
 		if (nmg->Type() > NET_MSG_GCTRL && dwGaeaID == GAEAID_NULL && 
 			nmg->Type() != NET_MSG_GS_CHANGE_PASSWORD_CA && nmg->Type() != NET_MSG_APEX_DATA && nmg->Type() != NET_MSG_GAMEGUARD_ANSWER &&
-			nmg->Type() != NET_MSG_GM_RANMOBILE_COMMAND_REQUEST && nmg->Type() != NET_MSG_GM_RANMOBILE_COMMAND_RESPONSE )
+			nmg->Type() != NET_MSG_GM_RANMOBILE_COMMAND_REQUEST )
 		{
 			//sc::writeLogError(sc::string::format("Couldn't get a GaeaID from ClientSlot(%1%) for Message(%2%)", dwClient, nmg->Type()));
 			return;
@@ -334,6 +436,7 @@ void CAgentServer::MsgProcess(MSG_LIST* pMsg)
 				if (!IsReserveCloseClient(dwClient))
 				{
 					m_pClientManager->WritePacketLog(dwClient);
+					LogAgentSecEvent(m_pClientManager, "PACKET_COUNT_EXCEEDED", dwClient, nmg->nType, nmg->Size(), "disconnect");
 					ReserveCloseClient(dwClient);
 				}
 			}
@@ -344,12 +447,35 @@ void CAgentServer::MsgProcess(MSG_LIST* pMsg)
 	if (emType < 0 || emType >= NET_MSG_GCTRL_MAX)
 	{
 		sc::writeLogError(sc::string::format("MsgProcess Out of range or illegal message:%1%", emType));
+		LogAgentSecEvent(m_pClientManager, "ILLEGAL_MSG_TYPE", dwClient, emType, nmg->Size(), "disconnect");
 		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
 	}
 	else
 	{
+		if (dwClient != DBACTION_CLIENT_ID && m_pClientManager->IsClientSlot(dwClient))
+		{
+			if (IsAgentServerOnlyPacket(emType))
+			{
+				LogAgentSecEvent(m_pClientManager, "SPOOFED_INTERNAL_MSG", dwClient, emType, nmg->Size(), "disconnect");
+				CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+				return;
+			}
+			if (!m_pClientManager->IsAccountPass(dwClient) && !IsAgentClientPreAuthAllowed(emType))
+			{
+				LogAgentSecEvent(m_pClientManager, "PREAUTH_BLOCKED_MSG", dwClient, emType, nmg->Size(), "disconnect");
+				CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+				return;
+			}
+		}
+
 		if (NULL == m_MsgFunc[emType].Msgfunc)
 		{
+			if (m_pClientManager->IsClientSlot(dwClient) && !m_pClientManager->IsAccountPass(dwClient))
+			{
+				LogAgentSecEvent(m_pClientManager, "PREAUTH_CHINA_ACCOUNT_MSG", dwClient, emType, nmg->Size(), "disconnect");
+				CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+				return;
+			}
 			switch ( nmg->nType )
 			{
 			case CHINA_NET_MSG_PIN:					MsgChangePin ( pMsg );						break;
@@ -1702,6 +1828,14 @@ void CAgentServer::MsgSndLoginInfoToField(DWORD dwClient)
 //FA
 void CAgentServer::MsgFieldSvrOutFb ( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* nmg )
 {	
+	if (dwClient != DBACTION_CLIENT_ID && m_pClientManager->IsClientSlot(dwClient))
+	{
+		LogAgentSecEvent(m_pClientManager, "SPOOFED_FIELDSVR_OUT_FB", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!nmg || nmg->Size() != sizeof(GLMSG::SNETPC_FIELDSVR_OUT_FB))
+		return;
 	GLMSG::SNETPC_FIELDSVR_OUT_FB *msg = (GLMSG::SNETPC_FIELDSVR_OUT_FB *)nmg;
 
 	if (msg == NULL)
@@ -1785,6 +1919,12 @@ void CAgentServer::MsgFieldSvrOutFb ( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GE
 //FA
 void CAgentServer::MsgResurrectMoveMapFb(DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
+    if (dwClient != DBACTION_CLIENT_ID && m_pClientManager->IsClientSlot(dwClient))
+    {
+        LogAgentSecEvent(m_pClientManager, "SPOOFED_RESURRECT_MOVEMAP_FB", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+        CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+        return;
+    }
     /*if ( dwGaeaID != GAEAID_NULL )
         return;
 
@@ -1815,6 +1955,14 @@ void CAgentServer::MsgReCallFb ( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC
 {
 	//DWORD dwAgentClient = dwClient - m_pClientManager->GetMaxClient();
 
+	if (dwClient != DBACTION_CLIENT_ID && m_pClientManager->IsClientSlot(dwClient))
+	{
+		LogAgentSecEvent(m_pClientManager, "SPOOFED_RECALL_FB", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!nmg || nmg->Size() != sizeof(GLMSG::SNETPC_NOTICE_MOVEMAP_RESULT_AFB))
+		return;
 	MoveSystem::CMoveManagerServer::Instance()->OnMoveMap_SameServer(
 		static_cast< GLMSG::SNETPC_NOTICE_MOVEMAP_RESULT_AFB* >( nmg ) );
 
@@ -1832,6 +1980,12 @@ void CAgentServer::MsgReCallFb ( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC
 
 void CAgentServer::MsgTeleportFb ( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* nmg )
 {
+	if (dwClient != DBACTION_CLIENT_ID && m_pClientManager->IsClientSlot(dwClient))
+	{
+		LogAgentSecEvent(m_pClientManager, "SPOOFED_TELEPORT_FB", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
 	/*GLMSG::SNETPC_REQ_TELEPORT_FB *pNetMsg = (GLMSG::SNETPC_REQ_TELEPORT_FB *) nmg;
 
 	//GLCharAG* pChar = m_pGLAgentServer->GetChar ( dwGaeaID );
@@ -1848,6 +2002,14 @@ void CAgentServer::MsgPremiumSetFb ( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GEN
 {
 	//DWORD dwAgentClient = dwClient - m_pClientManager->GetMaxClient();
 
+	if (dwClient != DBACTION_CLIENT_ID && m_pClientManager->IsClientSlot(dwClient))
+	{
+		LogAgentSecEvent(m_pClientManager, "SPOOFED_PREMIUMSET_FB", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!nmg || nmg->Size() != sizeof(GLMSG::SNET_INVEN_PREMIUMSET_FB))
+		return;
 	GLMSG::SNET_INVEN_PREMIUMSET_FB *pNetMsg = (GLMSG::SNET_INVEN_PREMIUMSET_FB *)nmg;
 
 	//GLCharAG* pChar = m_pGLAgentServer->GetChar ( dwGaeaID );
@@ -1965,17 +2127,28 @@ void CAgentServer::MsgTracingLogPrint( DWORD dwClient, DWORD dwGaeaID, NET_MSG_G
 void CAgentServer::MsgHeartbeatClientAns( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* nmg )
 {
 	m_pClientManager->TraceNetwork(dwClient,"HEARTBEAT_RESPONSE_RECEIVED",-1,0);
+	if (!nmg || nmg->Size() != sizeof(NET_HEARTBEAT_CLIENT_ANS))
+	{
+		LogAgentSecEvent(m_pClientManager, "HEARTBEAT_INVALID_SIZE", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
 	NET_HEARTBEAT_CLIENT_ANS* nmg2 = ( NET_HEARTBEAT_CLIENT_ANS* ) nmg;
 	TCHAR* szEncKey = m_pClientManager->GetEncKey( dwClient );
-	if ( _tcslen( szEncKey ) > 0  )
+	nmg2->szEnCrypt[ENCRYPT_KEY] = _T('\0');
+	if ( szEncKey && _tcslen( szEncKey ) > 0  )
 	{				
-		TCHAR szEncryptKey[ENCRYPT_KEY+1];
-		memcpy( szEncryptKey, nmg2->szEnCrypt, sizeof(TCHAR) * ENCRYPT_KEY+1 );
+		TCHAR szEncryptKey[ENCRYPT_KEY+1] = {0};
+		memcpy( szEncryptKey, nmg2->szEnCrypt, sizeof(TCHAR) * (ENCRYPT_KEY + 1) );
+		szEncryptKey[ENCRYPT_KEY] = _T('\0');
 
 		m_Tea.decrypt (szEncryptKey, ENCRYPT_KEY+1);
+		szEncryptKey[ENCRYPT_KEY] = _T('\0');
 		if ( _tcscmp( szEncryptKey, szEncKey ) )
 		{
 			            m_pClientManager->TraceNetwork(dwClient,"HEARTBEAT_RESPONSE_REJECTED",-1,0);
+			LogAgentSecEvent(m_pClientManager, "HEARTBEAT_ENCRYPT_MISMATCH", dwClient, nmg->nType, nmg->Size(), "disconnect");
+			CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
 return;
 		}
 	}
@@ -1987,11 +2160,24 @@ return;
 
 void CAgentServer::MsgServerLoginMaintenanceAGT(DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
+	if (!nmg || nmg->Size() != sizeof(GLMSG::SNET_SERVER_LOGINMAINTENANCE_AGT))
+	{
+		if (m_pClientManager->IsClientSlot(dwClient))
+		{
+			LogAgentSecEvent(m_pClientManager, "INVALID_SIZE_LOGINMAINTENANCE", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+			CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
 	GLCharAG* pChar = m_pGLAgentServer->GetChar(dwGaeaID);
 	if (!pChar)
         return;
 	if (pChar->m_dwUserLvl < USER_GM3)
+	{
+		LogAgentSecEvent(m_pClientManager, "GM_BYPASS_LOGINMAINTENANCE", dwClient, nmg->nType, nmg->Size(), "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
         return;
+	}
 
 	GLMSG::SNET_SERVER_LOGINMAINTENANCE_AGT* pNetMsg = ( GLMSG::SNET_SERVER_LOGINMAINTENANCE_AGT* ) nmg;
 
@@ -2247,9 +2433,23 @@ void CAgentServer::MsgGmDbUnlockUser(DWORD ClientSlot, DWORD GaeaID, NET_MSG_GEN
 
 void CAgentServer::MsgJson(DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
+    if (!nmg || nmg->Size() < sizeof(NET_MSG_GENERIC) || nmg->Size() > sizeof(NET_JSON))
+    {
+        if (m_pClientManager->IsClientSlot(dwClient))
+        {
+            LogAgentSecEvent(m_pClientManager, "JSON_INVALID_SIZE", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+            CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+        }
+        return;
+    }
     NET_JSON* pPacket = (NET_JSON*) nmg;
     char JsonStr[NET_JSON::BUF_SIZE] = {0};
-    StringCchCopy(JsonStr, NET_JSON::BUF_SIZE, pPacket->Buffer);
+    const size_t payloadBytes = nmg->Size() - sizeof(NET_MSG_GENERIC);
+    const size_t copyLen = (payloadBytes < NET_JSON::BUF_SIZE) ? payloadBytes : (NET_JSON::BUF_SIZE - 1);
+    if (copyLen > 0)
+        memcpy(JsonStr, pPacket->Buffer, copyLen);
+    JsonStr[copyLen] = '\0';
+    JsonStr[NET_JSON::BUF_SIZE - 1] = '\0';
     MsgJsonParser(dwClient, dwGaeaID, std::string(JsonStr));
 }
 
@@ -2495,6 +2695,12 @@ void CAgentServer::MsgGmCommandLogCA( DWORD ClientSlot, DWORD GaeaID, const json
 	std::string strCommand( "" );
 	std::string strParam( "-" );
 	bool bHaveParam = false;
+	if ( pChar->m_dwUserLvl < USER_USER_GM )
+	{
+		LogAgentSecEvent( m_pClientManager, "UNAUTHORIZED_GM_COMMAND_LOG", ClientSlot, NET_MSG_JSON, 0, "disconnect" );
+		CloseClient( ClientSlot, net::KICKOUT_ILLEGAL_MSG );
+		return;
+	}
 	sc::Json::find_value( Obj, "COMMAND", strCommand );
 	sc::Json::find_value( Obj, "HAVEPARAM", bHaveParam );
 	if ( bHaveParam )
@@ -2509,6 +2715,14 @@ void CAgentServer::MsgUpdateUserCountryFA ( DWORD dwClient, DWORD dwGaeaID, NET_
 {
 	sc::writeLogInfo ( "[ Country Log ] [ Change User Country ( Begin DB ) ]" );
 
+	if (dwClient != DBACTION_CLIENT_ID && m_pClientManager->IsClientSlot(dwClient))
+	{
+		LogAgentSecEvent(m_pClientManager, "SPOOFED_INITIALIZE_COUNTRY_FA", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!nmg || nmg->Size() != sizeof(GLMSG::NET_USE_ITEM_INITIALIZE_COUNTRY_FA))
+		return;
 	GLMSG::NET_USE_ITEM_INITIALIZE_COUNTRY_FA* pCountryMsg =
 		static_cast< GLMSG::NET_USE_ITEM_INITIALIZE_COUNTRY_FA* >( nmg );
 
@@ -2549,6 +2763,14 @@ void CAgentServer::MsgUpdateUserCountryDA ( DWORD dwClient, DWORD dwGaeaID, NET_
 {
 	sc::writeLogInfo ( "[ Country Log ] [ Change User Country ( Begin Server ) ]" );
 
+	if (dwClient != DBACTION_CLIENT_ID && m_pClientManager->IsClientSlot(dwClient))
+	{
+		LogAgentSecEvent(m_pClientManager, "SPOOFED_COUNTRY_CHANGE_DA", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!nmg || nmg->Size() != sizeof(GLMSG::NET_COUNTRY_CHANGE_DA))
+		return;
 	GLMSG::NET_COUNTRY_CHANGE_DA* pCountryMsg =
 		static_cast< GLMSG::NET_COUNTRY_CHANGE_DA* >( nmg );
 
@@ -2648,7 +2870,27 @@ void CAgentServer::MsgDisconnectCharacterFA( NET_MSG_GENERIC* nmg )
 
 void CAgentServer::MsgRanMobileCommandRequest( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* nmg )
 {
+	if ( !GLUseFeatures::GetInstance().IsUsingRanMobile() )
+		return;
+	if ( !nmg || nmg->Size() != sizeof(GLMSG::SNET_RANMOBILE_COMMAND_REQUEST) )
+	{
+		if ( m_pClientManager->IsClientSlot(dwClient) )
+		{
+			LogAgentSecEvent(m_pClientManager, "INVALID_SIZE_RANMOBILE_REQ", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+			CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
 	GLMSG::SNET_RANMOBILE_COMMAND_REQUEST* pNetMsg = (GLMSG::SNET_RANMOBILE_COMMAND_REQUEST*) nmg;
+	if ( pNetMsg->nCommand < EM_RAN_MOBILE::EM_RAN_MOBILE_CREATE_MONEY || pNetMsg->nCommand >= EM_RAN_MOBILE::EM_RAN_MOBILE_END || pNetMsg->nValue < 0 )
+	{
+		if ( m_pClientManager->GetUserType(dwClient) < USER_GM3 )
+		{
+			LogAgentSecEvent(m_pClientManager, "GM_BYPASS_RANMOBILE_REQ", dwClient, nmg->nType, nmg->Size(), "disconnect");
+			CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+			return;
+		}
+	}
 
 	m_pAdoManager->AddGameJob( db::DbActionPtr( new db::RanMobileRequest(
 		m_pClientManager->UserDbNum( dwClient ),
@@ -2658,6 +2900,15 @@ void CAgentServer::MsgRanMobileCommandRequest( DWORD dwClient, DWORD dwGaeaID, N
 
 void CAgentServer::MsgRanMobileCommandResponse( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* nmg )
 {
+	if ( dwClient != DBACTION_CLIENT_ID && !m_pClientManager->IsAgentFieldSlot(dwClient) )
+	{
+		LogAgentSecEvent(m_pClientManager, "SPOOFED_RANMOBILE_RESPONSE", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		if ( m_pClientManager->IsClientSlot(dwClient) )
+			CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if ( !nmg || nmg->Size() != sizeof(GLMSG::SNET_RANMOBILE_COMMAND_RESPONSE) )
+		return;
 	GLMSG::SNET_RANMOBILE_COMMAND_RESPONSE* pNetMsg = (GLMSG::SNET_RANMOBILE_COMMAND_RESPONSE*) nmg;
 	SendClient( m_pClientManager->GetClientByUserNum( pNetMsg->dwUserDbNum ), pNetMsg );
 }
@@ -2673,6 +2924,20 @@ void CAgentServer::MsgOnlineCountReqCA(DWORD dwClient, DWORD dwGaeaID, NET_MSG_G
 
 void CAgentServer::MsgSpeedAlertFA(DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* nmg)
 {
+    if (!nmg || nmg->Size() != sizeof(GLMSG::SNET_GS_SPEED_ALERT_FA))
+        return;
+    if (dwClient != DBACTION_CLIENT_ID && m_pClientManager->IsClientSlot(dwClient))
+    {
+        LogAgentSecEvent(m_pClientManager, "SPOOFED_SPEED_ALERT", dwClient, nmg->nType, nmg->Size(), "disconnect");
+        CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+        return;
+    }
+    if (dwClient != DBACTION_CLIENT_ID &&
+        !m_pClientManager->IsAgentFieldSlot(dwClient) &&
+        !m_pClientManager->IsMatchSlot(dwClient) &&
+        !m_pClientManager->IsAgentAgentSlot(dwClient))
+        return;
+
     GLMSG::SNET_GS_SPEED_ALERT_FA* pPacket =
         static_cast<GLMSG::SNET_GS_SPEED_ALERT_FA*>(nmg);
     if (!pPacket || pPacket->m_ChaDbNum == 0)
@@ -2693,6 +2958,30 @@ void CAgentServer::MsgSpeedAlertFA(DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENER
 
     if (state.Strikes < SPEED_GUARD_REQUIRED_STRIKES)
         return;
+
+    state.Strikes = 0;
+    state.WindowStart = now;
+
+    GLCharAG* pChar = m_pGLAgentServer->GetCharByDbNum(pPacket->m_ChaDbNum);
+    const DWORD dwTargetSlot = pChar ? pChar->ClientSlot() : 0;
+    const DWORD dwUserLvl = pChar ? pChar->m_dwUserLvl : 0;
+    const bool bShouldKick = (pChar != NULL && pChar->m_dwUserLvl < USER_GM3);
+    SecurityAudit::LogAntiCheat(sc::string::format(
+        "event=GS_SPEED_GUARD_KICK server=Agent slot=%1% ip=%2% user=%3% userDbNum=%4% chaDbNum=%5% chaName=%6% distance=%7% userLvl=%8% action=%9%",
+        dwTargetSlot,
+        (pChar && dwTargetSlot < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetClientIP(dwTargetSlot) : "",
+        pChar ? pChar->m_szUserName : "",
+        pChar ? static_cast<int>(pChar->m_UserDbNum) : -1,
+        pPacket->m_ChaDbNum,
+        pPacket->m_ChaName,
+        pPacket->m_Distance,
+        dwUserLvl,
+        bShouldKick ? "disconnect" : "exempt_gm"));
+
+    if (bShouldKick)
+    {
+        CloseClient(dwTargetSlot, net::KICKOUT_ILLEGAL_MSG);
+    }
 
     if (state.LastNotice != 0 && (now - state.LastNotice) < SPEED_GUARD_NOTICE_COOLDOWN_MS)
         return;

@@ -43,7 +43,7 @@ namespace gsfake { class Manager; struct Request; struct Reply; }
 #include "../CaptureTheField/CaptureTheFieldManager.h"
 #include "../ServerActor.h"
 
-//! È®·ü/¾ÆÀÌÅÛ ¸®½ºÆ® Á¦¾î ±â´É : sckim, Redmine #4544
+//! í™•ë¥ /ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸ ì œì–´ ê¸°ëŠ¥ : sckim, Redmine #4544
 #include "../RandomChance/RandomChanceCtrl.h"
 
 //
@@ -57,10 +57,10 @@ namespace gsfake { class Manager; struct Request; struct Reply; }
 
 #endif
 
-// ÀÎ´øÀ» »ı¼ºÇÏ±â À§ÇÑ ½Ã½ºÅÛ ¸Ş¸ğ¸® Çã¿ë ÃÖ´ë·®
-// ÇâÈÄ ÀÌ °ªÀ» ´Ã¸®¸é ¸Ş¸ğ¸® Çã¿ë³»¿¡¼­ ÀÎ´ø »ı¼ºÀ» ´Ã¸± ¼ö ÀÖ´Ù.
-// 2±â°¡¿¡¼­ 3±â°¡·Î ¸Ş¸ğ¸® »ç¿ëÀ» ´Ã¸° ÈÄ 1900 -> 2800 À¸·Î »óÇâ Çß´Ù.
-// 3500 À¸·Î »óÇâ 20140925 khkim, ÀÌ±îÁö ¸Ş¸ğ¸® »ç¿ë·®ÀÌ ´Ã¸é ÀÚµ¿ Àç½ÃÀÛÇÏµµ·Ï ÇÑ´Ù, ÇÊµå¼­¹ö
+// ì¸ë˜ì„ ìƒì„±í•˜ê¸° ìœ„í•œ ì‹œìŠ¤í…œ ë©”ëª¨ë¦¬ í—ˆìš© ìµœëŒ€ëŸ‰
+// í–¥í›„ ì´ ê°’ì„ ëŠ˜ë¦¬ë©´ ë©”ëª¨ë¦¬ í—ˆìš©ë‚´ì—ì„œ ì¸ë˜ ìƒì„±ì„ ëŠ˜ë¦´ ìˆ˜ ìˆë‹¤.
+// 2ê¸°ê°€ì—ì„œ 3ê¸°ê°€ë¡œ ë©”ëª¨ë¦¬ ì‚¬ìš©ì„ ëŠ˜ë¦° í›„ 1900 -> 2800 ìœ¼ë¡œ ìƒí–¥ í–ˆë‹¤.
+// 3500 ìœ¼ë¡œ ìƒí–¥ 20140925 khkim, ì´ê¹Œì§€ ë©”ëª¨ë¦¬ ì‚¬ìš©ëŸ‰ì´ ëŠ˜ë©´ ìë™ ì¬ì‹œì‘í•˜ë„ë¡ í•œë‹¤, í•„ë“œì„œë²„
 #define MAX_ALLOW_MEMORY_CREATE_INSTANTMAP 3500
 
 #ifndef GLARoundSlot
@@ -448,7 +448,7 @@ class TransferManager
 {
 public:
 
-	//TRUE: data Á¶ÇÕ ¿Ï·á
+	//TRUE: data ì¡°í•© ì™„ë£Œ
 	BOOL Assemble(const DWORD64& dw64UniqueID, BYTE *pData, DWORD dwDataSize, WORD wSeq, WORD wLastSeq)
 	{
 		BYTE *pBuffer = NULL;
@@ -562,15 +562,15 @@ public:
 	struct ARData
 	{
 		INT nSuccess;
-		INT nTryCount;	// ½Ãµµ È½¼ö;
+		INT nTryCount;	// ì‹œë„ íšŸìˆ˜;
 		ARData(void) : nSuccess(0), nTryCount(0) {}
 		ARData(INT success, INT tryCount): nSuccess(success), nTryCount(tryCount) {}
 	};
 
-	// DBNum, ARCounter; <¹æ¾îÀÚ, ÀÚ·á>;
+	// DBNum, ARCounter; <ë°©ì–´ì, ìë£Œ>;
 	typedef std::map<DWORD, ARData>	MAP_ARDATA;
 	typedef MAP_ARDATA::iterator	MAP_ARDATA_ITR;
-	// DBNum, MAP_ARCOUNT; <°ø°İÀÚ, MAP_ARCOUNT>;
+	// DBNum, MAP_ARCOUNT; <ê³µê²©ì, MAP_ARCOUNT>;
 	typedef std::map<DWORD, MAP_ARDATA>	MAP_ARCOUNT;
 	typedef MAP_ARCOUNT::iterator		MAP_ARCOUNT_ITR;
 	typedef MAP_ARCOUNT::value_type		MAP_ARCOUNT_VT;
@@ -748,7 +748,7 @@ protected:
 	//
 	CaptureTheFieldManFld*	m_pCTFMan;
 	
-    //! È®·ü/¾ÆÀÌÅÛ ¸®½ºÆ® Á¦¾î ±â´É : sckim, Redmine #4544
+    //! í™•ë¥ /ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸ ì œì–´ ê¸°ëŠ¥ : sckim, Redmine #4544
     randomchance::RandomChanceCtrl* m_pRandomChanceCtrl;
 
     BOOL RandomChanceLoadScript() const;
@@ -827,23 +827,23 @@ protected:
 
 	BOOL					m_bUpdate;
 	bool					m_bEmulator;
-	bool					m_bReservedStop;		// ¼­¹ö Á¤Áö ¿¹¾à
+	bool					m_bReservedStop;		// ì„œë²„ ì •ì§€ ì˜ˆì•½
 
 	bool					m_bGenItemHold;
-	bool					m_bClubDMStarted;		// Å¬·´µ¥½º¸ÅÄ¡ ½ÃÀÛ¿©ºÎ
+	bool					m_bClubDMStarted;		// í´ëŸ½ë°ìŠ¤ë§¤ì¹˜ ì‹œì‘ì—¬ë¶€
 
-	//float					m_fMaxDelayMsgProc;		//	¸Ş½ÃÁö Ã³¸®ÀÇ ÃÖ´ë Áö¿¬ ½Ã°£. ( ¼­¹ö Flip Time )
+	//float					m_fMaxDelayMsgProc;		//	ë©”ì‹œì§€ ì²˜ë¦¬ì˜ ìµœëŒ€ ì§€ì—° ì‹œê°„. ( ì„œë²„ Flip Time )
 
 	DWORD					m_dwMaxClient;
 	
-	//PGLCHAR*				m_PCArray;				//! Character ¹è¿­
+	//PGLCHAR*				m_PCArray;				//! Character ë°°ì—´
 
 	UMAP_GLCHAR				m_mapCharacters;		//Characters
 	
 	GLCHARLIST				m_GaeaPCList;			//! Character
 	//GLCHAR_MAP			m_PCNameMap;			//! Character Name/Pointer
 	//CLIENTMAP				m_PCClientIDMAP;		//! Client slot/Gaea ID
-	//CLIENTMAP				m_mapCHARID;			//! Character DB ¹øÈ£/Gaea ID
+	//CLIENTMAP				m_mapCHARID;			//! Character DB ë²ˆí˜¸/Gaea ID
 
     // PET
     typedef std::map<DWORD, GLPetField*>  PET_FIELD_MAP;
@@ -854,7 +854,7 @@ protected:
     PET_FIELD_MAP m_PetFieldMap;
 	//PGLPETFIELD* m_PETArray;    
 	sc::BOOST_OBJECT_POOL_CHECKER<GLPetField> m_poolPET;
-	sc::CMList<DWORD> m_FreePETGIDs; // ¹Ì»ç¿ëµÈ PET GlobID µé.
+	sc::CMList<DWORD> m_FreePETGIDs; // ë¯¸ì‚¬ìš©ëœ PET GlobID ë“¤.
 
 #ifdef _USE_TBB
 	CVECPETDROPOUTINFO		m_reqDropOutPet;
@@ -862,23 +862,23 @@ protected:
 	VPETID					m_reqDropOutPet;		//  DropOutPet PET GUID
 #endif
 	
-//	VECLANDMAN				m_vecInstantMapSrcLandMan;			// ÀÎ´ø ¿øº» LandManµé
+//	VECLANDMAN				m_vecInstantMapSrcLandMan;			// ì¸ë˜ ì›ë³¸ LandManë“¤
 
-	QUEUE_INSTANT_INFO          m_queInstantMapToCreate;		// mjeon.»ı¼ºÇÒ ÀÎ´øÁ¤º¸(±¸¹öÀü)
-	PVE_QUEUE_INSTANT_INFO      m_quePVEInstantMapToCreate;		// PVE ÀÎ´ø »ı¼º Á¤º¸
-	InstanceMapInformationQueue m_queInstanceMapToCreate;		// »ı¼ºÇÒ ÀÎ´ø Á¤º¸(½Å¹öÀü);
-	DestroyInstanceMapQueue     m_queDestroyInstanceMapID;		// »èÁ¦ÇÒ ÀÎ´ø Á¤º¸;, ÀÌ °´Ã¼´Â tbb parallel_for ¾È¿¡¼­ µ·´Ù.(push)
+	QUEUE_INSTANT_INFO          m_queInstantMapToCreate;		// mjeon.ìƒì„±í•  ì¸ë˜ì •ë³´(êµ¬ë²„ì „)
+	PVE_QUEUE_INSTANT_INFO      m_quePVEInstantMapToCreate;		// PVE ì¸ë˜ ìƒì„± ì •ë³´
+	InstanceMapInformationQueue m_queInstanceMapToCreate;		// ìƒì„±í•  ì¸ë˜ ì •ë³´(ì‹ ë²„ì „);
+	DestroyInstanceMapQueue     m_queDestroyInstanceMapID;		// ì‚­ì œí•  ì¸ë˜ ì •ë³´;, ì´ ê°ì²´ëŠ” tbb parallel_for ì•ˆì—ì„œ ëˆë‹¤.(push)
 
-    //CRITICAL_SECTION            m_CS_queDestroyInstanceMapID;   // »èÁ¦ÇÒ ÀÎ´ø Á¤º¸ Å¥¸¦ À§ÇÑ ¼½¼Ç;
+    //CRITICAL_SECTION            m_CS_queDestroyInstanceMapID;   // ì‚­ì œí•  ì¸ë˜ ì •ë³´ íë¥¼ ìœ„í•œ ì„¹ì…˜;
 	
 	//mjeon
-	// vector¸¦ setÀ¸·Î ±³Ã¼
-	SET_INSTANTMAP_ID		m_setInstantMapIDs;					// »ı¼ºµÈ InstantMapÀÇ IDµé
+	// vectorë¥¼ setìœ¼ë¡œ êµì²´
+	SET_INSTANTMAP_ID		m_setInstantMapIDs;					// ìƒì„±ëœ InstantMapì˜ IDë“¤
 	
 	//
 	//mjeon.instance
-	//  ÀÌÁ¦ ÀÌ ¹è¿­Àº ÀÏ¹İ ÇÊµå ¸Ê°ú ±âÁ¸(old)ÀÇ Instant°ü·Ã ÄÚµå·Î »ı¼ºµÇ´Â ¸Êµé¸¸À» °ü¸®ÇÑ´Ù.
-	//  »õ·Î¿î instance´Â m_mapInstanceLand°¡ °ü¸®
+	//  ì´ì œ ì´ ë°°ì—´ì€ ì¼ë°˜ í•„ë“œ ë§µê³¼ ê¸°ì¡´(old)ì˜ Instantê´€ë ¨ ì½”ë“œë¡œ ìƒì„±ë˜ëŠ” ë§µë“¤ë§Œì„ ê´€ë¦¬í•œë‹¤.
+	//  ìƒˆë¡œìš´ instanceëŠ” m_mapInstanceLandê°€ ê´€ë¦¬
 	//
     GLLandManager*			m_pLandManager[MAX_LAND_MID];
 		
@@ -903,7 +903,7 @@ protected:
 	TransferManager			m_TransferMan;
 
 	//
-	//InstanceServer¿¡¼­´Â mapÀ¸·Î Key¿Í LandManÀ» °ü¸®ÇÑ´Ù. m_pLandMan ¹è¿­Àº »ç¿ëÇÏÁö ¾Ê´Â´Ù.
+	//InstanceServerì—ì„œëŠ” mapìœ¼ë¡œ Keyì™€ LandManì„ ê´€ë¦¬í•œë‹¤. m_pLandMan ë°°ì—´ì€ ì‚¬ìš©í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	//	
 	MAP_INSTANCE_LAND		m_mapInstanceLand;	//KEY <-> Instance LandMan
 
@@ -924,20 +924,20 @@ protected:
 	CTime					m_ctLowerLimit;		//1970.01.01 00:00:00
 	CTime					m_ctUpperLimit;		//3000.12.31 23:59:59
 
-	InstanceSystem::ManagerField* m_pInstanceManager; //! ÀÎ½ºÅÏ½º ´øÀü °ü¸®;
-	MiniGame::GLManagerField*	m_pMiniGameManager; //! È¦Â¦ °ÔÀÓ °ü¸®;
-	Ping::ManagerField*				m_pPingManager; //! ping °¨Ã»;
-	GLPartyManagerField*			m_pPartyFieldMan; //! ÆÄÆ¼°ü¸®	
-	GLPartyTenderManagerField*	m_pPartyTenderManager; //! ÁÖ»çÀ§ ÀÔÂû ¾ÆÀÌÅÛ °ü¸®;
-	GLEvent::ManagerField*		m_pEventManager; //! ÀÌº¥Æ® ¸Å´ÏÀú;
+	InstanceSystem::ManagerField* m_pInstanceManager; //! ì¸ìŠ¤í„´ìŠ¤ ë˜ì „ ê´€ë¦¬;
+	MiniGame::GLManagerField*	m_pMiniGameManager; //! í™€ì§ ê²Œì„ ê´€ë¦¬;
+	Ping::ManagerField*				m_pPingManager; //! ping ê°ì²­;
+	GLPartyManagerField*			m_pPartyFieldMan; //! íŒŒí‹°ê´€ë¦¬	
+	GLPartyTenderManagerField*	m_pPartyTenderManager; //! ì£¼ì‚¬ìœ„ ì…ì°° ì•„ì´í…œ ê´€ë¦¬;
+	GLEvent::ManagerField*		m_pEventManager; //! ì´ë²¤íŠ¸ ë§¤ë‹ˆì €;
 
-	GLClubManField*		m_pClubMan; //! Å¬·´°ü¸®
-	VPCID					m_reqDropOutChar;		//	dropout ¿äÃ».
+	GLClubManField*		m_pClubMan; //! í´ëŸ½ê´€ë¦¬
+	VPCID					m_reqDropOutChar;		//	dropout ìš”ì²­.
 
 	Money::CMoneyManagerField*		m_pMoneyMan;
 	
-	//PCID					m_reqSaveDBUserID;		//	ÀúÀå¿äÃ»ÇÑ userid.
-	//std::set<DWORD>		m_setCreatingChar;		// Ä³¸¯ÅÍ¸¦ »ı¼ºÁßÀÎ UserID ¸ñ·Ï - Ä³¸¯ÅÍ »ı¼ºÀ» Ã³¸®ÁßÀÏ ‹š, Á¢¼ÓÀ» Á¾·ùÇÏ°í ´Ù¸¥ Ä³¸¯ÅÍ·Î Á¢¼ÓÇÏ´Â °ÍÀ» ¹æÁö(ÀÎµµ³×½Ã¾Æ ¶ôÄ¿ ÇØÅ·)
+	//PCID					m_reqSaveDBUserID;		//	ì €ì¥ìš”ì²­í•œ userid.
+	//std::set<DWORD>		m_setCreatingChar;		// ìºë¦­í„°ë¥¼ ìƒì„±ì¤‘ì¸ UserID ëª©ë¡ - ìºë¦­í„° ìƒì„±ì„ ì²˜ë¦¬ì¤‘ì¼ ë–„, ì ‘ì†ì„ ì¢…ë¥˜í•˜ê³  ë‹¤ë¥¸ ìºë¦­í„°ë¡œ ì ‘ì†í•˜ëŠ” ê²ƒì„ ë°©ì§€(ì¸ë„ë„¤ì‹œì•„ ë½ì»¤ í•´í‚¹)
 
 	float					m_fTIMER_CLUB;
 
@@ -947,7 +947,7 @@ protected:
 	CRITICAL_SECTION		m_CS_ClubBattle;
 
 
-	//mjeon.memory poolÀ» À§ÇÑ lock
+	//mjeon.memory poolì„ ìœ„í•œ lock
 	CRITICAL_SECTION		m_CS_Char;
 	CRITICAL_SECTION		m_CS_MobSchedule;
 	CRITICAL_SECTION		m_CS_Crow;
@@ -961,10 +961,10 @@ protected:
 
 	SCLASSEVENTDATA			m_ClassEventData;
 
-    //! Private Market/°³ÀÎ»óÁ¡/°³ÀÎ »óÁ¡
+    //! Private Market/ê°œì¸ìƒì /ê°œì¸ ìƒì 
 	LISTSEARCHSHOP			m_listSearchShop;
     PrivateMarketMan*       m_pPrivateMarketMan;
-    GLConsignmentSaleField* m_pConsignmentSaleField;   // À§Å¹ÆÇ¸Å
+    GLConsignmentSaleField* m_pConsignmentSaleField;   // ìœ„íƒíŒë§¤
 
 	RESERVEMSGLIST			m_listReserveMsg;
 	
@@ -1150,9 +1150,9 @@ public:
 		//GASSERT(dwGaeaId != GAEAID_NULL);
 		if (dwGaeaId == GAEAID_NULL)
 			return NULL;
-		//GASSERT(GaeaId < m_dwMaxClient);	//Char°¡ ¾Æ´Ñ °ÍµéÀÇ GaeaID°¡ ³Ñ¾î¿À±âµµ ÇÑ´Ù. ÀÌ ¶§, NullÀÏ °æ¿ì Char°¡ ¾Æ´Ñ °ÍÀ¸·Î °£ÁÖÇÏ¹Ç·Î ÀÌ ¹üÀ§ÀÇ °ªµé¿¡ ´ëÇØ¼­ GASSERT ÇØÁ¦.	
+		//GASSERT(GaeaId < m_dwMaxClient);	//Charê°€ ì•„ë‹Œ ê²ƒë“¤ì˜ GaeaIDê°€ ë„˜ì–´ì˜¤ê¸°ë„ í•œë‹¤. ì´ ë•Œ, Nullì¼ ê²½ìš° Charê°€ ì•„ë‹Œ ê²ƒìœ¼ë¡œ ê°„ì£¼í•˜ë¯€ë¡œ ì´ ë²”ìœ„ì˜ ê°’ë“¤ì— ëŒ€í•´ì„œ GASSERT í•´ì œ.	
 
-		// ÀÏ¹İÀûÀÎ CharÀÇ GaeaID´Â 0ÀÏ¼ö°¡ ¾øÀ½(¿¡¹Ä·¹ÀÌÅÍ ¸ğµå¿¡¼­¸¸ 0);
+		// ì¼ë°˜ì ì¸ Charì˜ GaeaIDëŠ” 0ì¼ìˆ˜ê°€ ì—†ìŒ(ì—ë®¬ë ˆì´í„° ëª¨ë“œì—ì„œë§Œ 0);
         if (dwGaeaId == 0 && (IsEmulatorMode() == false) ) 
             return NULL;
 
@@ -1212,8 +1212,8 @@ public:
 	//mjeon.instance	
 	GLChar* GetChar64(DWORD dwChaNum, DWORD dwSvrGroupNum = MAXDWORD);
 
-	//¹İµå½Ã ¾Æ·¡ÀÇ GetChar64()¸¦ ÅëÇØ¼­ Char*¸¦ È¹µæÇÏ¶ó.
-public://protected:	<-- GetCharByDbNumÀ» ¸ğµÎ GetChar64·Î ´ëÃ¼ÇÏ°Å³ª ´ëÃ¼¸¦ ¿Ï·áÇßÀ»¶§ protected·Î ±³Ã¼ÇÏÀÚ.
+	//ë°˜ë“œì‹œ ì•„ë˜ì˜ GetChar64()ë¥¼ í†µí•´ì„œ Char*ë¥¼ íšë“í•˜ë¼.
+public://protected:	<-- GetCharByDbNumì„ ëª¨ë‘ GetChar64ë¡œ ëŒ€ì²´í•˜ê±°ë‚˜ ëŒ€ì²´ë¥¼ ì™„ë£Œí–ˆì„ë•Œ protectedë¡œ êµì²´í•˜ì.
 	GLChar* GetCharByDbNum(DWORD ChaDbNum);
 	GLChar* GetCharByUniqueID(UNIQUEID &dw64UniqueID);
 
@@ -1231,7 +1231,7 @@ public://protected:	<-- GetCharByDbNumÀ» ¸ğµÎ GetChar64·Î ´ëÃ¼ÇÏ°Å³ª ´ëÃ¼¸¦ ¿Ï·á
 	{
         const GLChar* gsChar=GetChar(dwGaeaId);
         if (gsChar && gsChar->IsGsFake()) return TRUE;
-		if (m_pMsgServer->GetServerType() == net::SERVER_INSTANCE)	//InstanceServer¿¡´Â ¸ğµç ¼­¹ö±ºÀÇ GaeaIDµéÀÌ µé¾î¿Â´Ù.
+		if (m_pMsgServer->GetServerType() == net::SERVER_INSTANCE)	//InstanceServerì—ëŠ” ëª¨ë“  ì„œë²„êµ°ì˜ GaeaIDë“¤ì´ ë“¤ì–´ì˜¨ë‹¤.
 		{
 			if (dwGaeaId == GAEAID_NULL)
 				return FALSE;
@@ -1255,7 +1255,7 @@ public:
 	//! mjeon.character full DB save
     BOOL SaveCharacterIntoDB( GLChar* pChar, db::DbActionPtr spAfterJob, bool bSaveToSqlite = false );
 
-	// ¼­¹ö°¡ °­Á¦ Á¾·áµÇ¸é¼­ sqlite ¿¡ ÀúÀåÇÑ´Ù.
+	// ì„œë²„ê°€ ê°•ì œ ì¢…ë£Œë˜ë©´ì„œ sqlite ì— ì €ì¥í•œë‹¤.
 	BOOL SaveCharacterIntoSqlite( GLChar* pChar );
 	
 	const bool PreSaveCharDB ( DWORD _dwChaDBNum );
@@ -1267,7 +1267,7 @@ public:
 public:
 	BOOL ReserveServerStop(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 
-	// Á¾·á½Ã ¸ğµç Å¬·´ ¹èÆ² ÁøÇà»óÈ²À» ÀúÀåÇÑ´Ù.
+	// ì¢…ë£Œì‹œ ëª¨ë“  í´ëŸ½ ë°°í‹€ ì§„í–‰ìƒí™©ì„ ì €ì¥í•œë‹¤.
 public:
 	BOOL SaveClubBattle();
 	void DelPlayHostileClubBattle( DWORD dwClub_P, DWORD dwClub_S );
@@ -1300,7 +1300,7 @@ public:
         DWORD dwChaNum, //DWORD dwClientID,
         DWORD dwGaeaID,	
 		GLPartyID PartyID,
-        wb::EM_COUNTRY Country,	// »ç¿ëÇÏÁö ¾Ê´Â´Ù;
+        wb::EM_COUNTRY Country,	// ì‚¬ìš©í•˜ì§€ ì•ŠëŠ”ë‹¤;
 		DWORD dwCountryID,
         BOOL bNEW=FALSE,
 		MapID _StartMap = MapID(),
@@ -1493,23 +1493,23 @@ public:
 	BOOL		WithVehicle(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 	BOOL		WithVehicleTarAns(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 
-	// ¼ÒÈ¯¼ö
+	// ì†Œí™˜ìˆ˜
 	BOOL		RequestSummon   (DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 	BOOL		DropOutAllSummon( DWORD dwGaeaID );
 	BOOL        DropOutAllSummon( PGLCHAR pChar  );
 
-	//	¿¹¾à ¸Ş½ÃÁö Ã³¸®
+	//	ì˜ˆì•½ ë©”ì‹œì§€ ì²˜ë¦¬
 	void		ReserveMessage( DWORD dwClientID, DWORD dwGaeaID, CTime time, LPVOID nmg );
 	void		ReserveMessage( DWORD dwClientID, DWORD dwGaeaID, DWORD dwLatterSec, LPVOID nmg );
 	void		ReserveMessageProcess();
 	
-    // QBox On/Off ¿É¼Ç
+    // QBox On/Off ì˜µì…˜
 	BOOL		ReqQBoxEnable(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 
-	//	Å¬·´µ¥½º¸ÅÄ¡ ·©Å· ¿äÃ»
+	//	í´ëŸ½ë°ìŠ¤ë§¤ì¹˜ ë­í‚¹ ìš”ì²­
 	BOOL	ReqClubDeathMatchRanking(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 
-	// ¶õ¸ğ¹ÙÀÏ
+	// ë€ëª¨ë°”ì¼
 	BOOL RanMobileBuyItem( GLChar* pChar, const SNATIVEID& ItemID, DWORD ItemNum, float fExpRaio = 0.0f );
 public:
 	struct GLFieldPacketFunc
@@ -1652,7 +1652,7 @@ public:
 
 	//
 	// Called directly by server-side (NOT a message handler)
-	// parameter bAttachMoneyLimit °³ÀÎ»óÁ¡ ½Ã½ºÅÛ ¿ìÆíÀÏ °æ¿ì ±İ¾× Á¦ÇÑ »ç¿ëÇÏÁö ¾Êµµ·Ï ÇÏ±â À§ÇØ¼­
+	// parameter bAttachMoneyLimit ê°œì¸ìƒì  ì‹œìŠ¤í…œ ìš°í¸ì¼ ê²½ìš° ê¸ˆì•¡ ì œí•œ ì‚¬ìš©í•˜ì§€ ì•Šë„ë¡ í•˜ê¸° ìœ„í•´ì„œ
 	BOOL PostSendSystemMail( UINT nRecver, std::string &strRecverName, DWORD dwAttachedItemID, LONGLONG llAttachedMoney, UINT iDesign, UINT nSenderSystem, std::string &strSenderName, std::string &strTitle, std::string &strContent, bool bAttachMoneyLimit = true);
 	BOOL PostSendSystemMail( DWORD dwRecverDbNum, std::string& strRecverName, CItemDrop* pItemDrop, LONGLONG llAttachedMoney, UINT iDesign, UINT nSenderSystem, std::string &strSenderName, std::string &strTitle, std::string &strContent, bool bAttachMoneyLimit = true);
 	BOOL PostSendSystemMail( DWORD dwRecverDbNum, std::string& strRecverName, SITEMCUSTOM& sItem, LONGLONG llAttachedMoney, UINT iDesign, UINT nSenderSystem, std::string &strSenderName, std::string &strTitle, std::string &strContent, bool bAttachMoneyLimit = true );
@@ -1759,7 +1759,7 @@ public:
 	BOOL GMFlyCameraSetViewSight(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 	BOOL GMFlyCameraControlMoveCF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 
-	// GMÀÌ ÀÖ´Â ¸ÊÀÇ ¸ğµç Ä³¸¯ÅÍµéÀÇ Á¡·ÉÀü ¹öÇÁ¸¦ »èÁ¦ÇÑ´Ù.
+	// GMì´ ìˆëŠ” ë§µì˜ ëª¨ë“  ìºë¦­í„°ë“¤ì˜ ì ë ¹ì „ ë²„í”„ë¥¼ ì‚­ì œí•œë‹¤.
 	BOOL GMCtrolReleaseCTFBuff( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 
 	BOOL RequestViewAllPlayer(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
@@ -1913,8 +1913,8 @@ public:
 	BOOL MsgReqInvenChargedItem(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);	
 	BOOL MsgReqInvenRandomBoxOpen(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
     /*
-     * redmine : #1161 Randombox È®·üÁ¦¾î ½Ã½ºÅÛ Ã³¸®
-     * created : sckim, 2015.12.16, Randombox Open½Ã È®·üÁ¦¾î Àû¿ë ¿©ºÎ ¿äÃ» ÀÀ´ä
+     * redmine : #1161 Randombox í™•ë¥ ì œì–´ ì‹œìŠ¤í…œ ì²˜ë¦¬
+     * created : sckim, 2015.12.16, Randombox Openì‹œ í™•ë¥ ì œì–´ ì ìš© ì—¬ë¶€ ìš”ì²­ ì‘ë‹µ
      * modified : 
      */
 	BOOL MsgReqInvenRandomBoxOpenFB(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
@@ -2049,13 +2049,13 @@ public:
     //! PointShop -------------------------------------------------------------
     BOOL MsgPointShopGmCharPointAddCF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* pMsg);
     
-    //! Client->Field:PointShop ¾ÆÀÌÅÛ ±¸¸Å ¿äÃ»
+    //! Client->Field:PointShop ì•„ì´í…œ êµ¬ë§¤ ìš”ì²­
     BOOL MsgPointShopBuyItemCF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* pMsg);
     
-    //! Client->Feild:PointShop Ä«µå ÃæÀü
+    //! Client->Feild:PointShop ì¹´ë“œ ì¶©ì „
     BOOL MsgPointShopPointCardCF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* pMsg);
 
-    //! Àç¸ÅÀÔ.
+    //! ì¬ë§¤ì….
     BOOL MsgBuyRebuyItem(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 
 	//! ReferChar
@@ -2092,7 +2092,7 @@ public:
 
 	BOOL MsgGmNetworkProfileReq(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 
-	// °æÇèÄ¡ ¾ĞÃà / Ä¸½¶
+	// ê²½í—˜ì¹˜ ì••ì¶• / ìº¡ìŠ
 	BOOL MsgReqExpCompressor(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);				
 	BOOL MsgReqExpCapsule(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);		
 
@@ -2105,29 +2105,29 @@ public:
 
 	BOOL MsgGMReqUserCountLandCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pMsg );
 
-	// ¶õ¸ğ¹ÙÀÏ
+	// ë€ëª¨ë°”ì¼
 	BOOL MsgGmRanMobileCommandRequest(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 	BOOL MsgGmRanMobileCommandResponse(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 
-    //! È®·ü/¾ÆÀÌÅÛ ¸®½ºÆ® Á¦¾î ±â´É : sckim, Redmine #4544
+    //! í™•ë¥ /ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸ ì œì–´ ê¸°ëŠ¥ : sckim, Redmine #4544
     BOOL MsgGmRandomboxNotifyItemReloadReqAF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 
-	// Ä³¸¯ÅÍ ½½·Ô;
+	// ìºë¦­í„° ìŠ¬ë¡¯;
 	BOOL MsgReqLockCharSlotCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pNetMsg );
 	BOOL MsgReqUnlockCharSlotCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pNetMsg );
 	BOOL MsgReqChangeCharSlotCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pNetMsg );
 	BOOL MsgReqChangeCharSlotUseItemCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pNetMsg );
 
-	// ¾ÆÀÌÅÛ ½ºÅ³ º¯°æ;
+	// ì•„ì´í…œ ìŠ¤í‚¬ ë³€ê²½;
 	BOOL MsgReqInvenChangeItemSkillCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pNetMsg );
 
-	// ¾ÆÀÌÅÛ ±âº» ´É·ÂÄ¡ º¯°æ;
+	// ì•„ì´í…œ ê¸°ë³¸ ëŠ¥ë ¥ì¹˜ ë³€ê²½;
 	BOOL MsgReqInvenChangeBasicStatsCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pNetMsg );
 
-	// ¾ÆÀÌÅÛ °¡»ê ´É·ÂÄ¡ º¯°æ;
+	// ì•„ì´í…œ ê°€ì‚° ëŠ¥ë ¥ì¹˜ ë³€ê²½;
 	BOOL MsgReqInvenChangeAddStatsCF ( DWORD _dwClientID, DWORD _dwGaeaID, NET_MSG_GENERIC* _pNetMsg );
 
-	// ½ºÅ³UI¿¡¼­ ½ºÅ³,½ºÅİ ÃÊ±âÈ­ ¿äÃ»(°ÔÀÓ¸Ó´Ï µ¹·ÁÁÖÁö ¾Ê°í, ÀüÃ¼ ½ºÅ³, ½ºÅİ ÃÊ±âÈ­¸¸ ÁøÇàµÊ)
+	// ìŠ¤í‚¬UIì—ì„œ ìŠ¤í‚¬,ìŠ¤í…Ÿ ì´ˆê¸°í™” ìš”ì²­(ê²Œì„ë¨¸ë‹ˆ ëŒë ¤ì£¼ì§€ ì•Šê³ , ì „ì²´ ìŠ¤í‚¬, ìŠ¤í…Ÿ ì´ˆê¸°í™”ë§Œ ì§„í–‰ë¨)
 	BOOL MsgReqResetSkillStatsBySkillUI( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 	BOOL MsgReqAddStats ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 private:
@@ -2170,8 +2170,8 @@ public:
     void	CreateAndEnterInstantMaps();	
 
 private:
-	// ±âÁ¸ÀÇ µ¿ÀÏÇÑ mapID¸¦ ¿©·¯ ÀÎ´ø¿¡¼­ È°¿ëÀÌ ¾ÈµÇ´Â Á¡,
-	// ÇÊµå ¼­¹ö¿¡ °íÁ¤ÀÌ ¾Æ´Ñ µ¿ÀûÀ¸·Î »ı¼º ºÒ°¡µîÀÇ ÀÌÀ¯·Î ´Ù¸¥ »ı¼º ¹æ½ÄÀ» °®´Â´Ù;	
+	// ê¸°ì¡´ì˜ ë™ì¼í•œ mapIDë¥¼ ì—¬ëŸ¬ ì¸ë˜ì—ì„œ í™œìš©ì´ ì•ˆë˜ëŠ” ì ,
+	// í•„ë“œ ì„œë²„ì— ê³ ì •ì´ ì•„ë‹Œ ë™ì ìœ¼ë¡œ ìƒì„± ë¶ˆê°€ë“±ì˜ ì´ìœ ë¡œ ë‹¤ë¥¸ ìƒì„± ë°©ì‹ì„ ê°–ëŠ”ë‹¤;	
     void	CreateOldInstanceMaps();
     void	CreatePVEInstanceMaps(double dTimer);
     void	CreateNewInstanceMaps(void);
@@ -2250,7 +2250,7 @@ protected:
 	BOOL ChatMsgLinkAFProc(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
 
 public:
-	//BOOL TraceFilter(EMNET_MSG nType);	//mjeon.AF.ÃßÀû¿ë ÇÊÅÍ (ÀÓ½Ã)
+	//BOOL TraceFilter(EMNET_MSG nType);	//mjeon.AF.ì¶”ì ìš© í•„í„° (ì„ì‹œ)
 	BOOL MsgProcess( NET_MSG_GENERIC* nmg, DWORD dwClientID, DWORD dwGaeaID );
 
 public:
@@ -2290,7 +2290,7 @@ public:
 	void SENDTOCLUBCLIENT_ONMAP(DWORD dwMapID, DWORD dwClubID, NET_MSG_GENERIC* nmg);
     void SENDTOCLUBCLIENT_ONMAP(DWORD dwMapID, DWORD dwClubID, EMNET_MSG MsgType, const msgpack::sbuffer& Buffer, bool UseCrc=false);
 
-    //! °°Àº ÀÎ´ø¿¡ ÀÖ´Â ¸ğµç À¯Àú¿¡°Ô ¹ß¼Û
+    //! ê°™ì€ ì¸ë˜ì— ìˆëŠ” ëª¨ë“  ìœ ì €ì—ê²Œ ë°œì†¡
 	void SENDTOCLIENT_ONMAP_INSTANT(DWORD dwMapID, NET_MSG_GENERIC* nmg);
     void SENDTOCLIENT_ONMAP_INSTANT(DWORD dwMapID, EMNET_MSG MsgType, const msgpack::sbuffer& Buffer, bool UseCrc=false);
 
@@ -2312,9 +2312,9 @@ public:
     void SetCharPointShopPoint(DWORD ChaDbNum, const CHARACTER_POINT& Point);
 
 public:
-    //! Club member °è±Ş º¯°æ
+    //! Club member ê³„ê¸‰ ë³€ê²½
     void ClubMemberGradeChange(DWORD ClubDbNum, DWORD MemberDbNum, size_t Grade);
-    //! Club °è±Ş ÀÌ¸§ º¯°æ
+    //! Club ê³„ê¸‰ ì´ë¦„ ë³€ê²½
     void ClubGradeNameChange(DWORD ClubDbNum, size_t GradeIndex, const std::string& GradeName);
     BOOL MsgClubGradeFlagChangeAF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
     BOOL MsgClubPublicFlagChangeAF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
@@ -2327,8 +2327,8 @@ public:
 	BOOL MsgClubNameChangeAF( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 
 public:    
-    //! Ä³¸¯ÅÍ Action Log
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+    //! ìºë¦­í„° Action Log
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
     void LogCharAction(
         DWORD dwCI, gamelog::EMACTION emACT, 
         gamelog::EMIDTYPE emTAR, DWORD dwTAR, 
@@ -2348,7 +2348,7 @@ public:
         const DWORD dwWeatherFlag,
         const DWORD dwDivCount);
 
-    //! °ø°İ·Â º¯È­À² ¹İ¿µ
+    //! ê³µê²©ë ¥ ë³€í™”ìœ¨ ë°˜ì˜
     void AdjuctDamage(
         EMCROW CrowType,
         int& nDamageLow,
@@ -2360,16 +2360,16 @@ public:
 
     int CalcCriticalDamage(bool bCritical, bool bCrushingBlow, int Damage);
 
-    //! Critical ¹ß»ı ¿©ºÎ ÆÇ´Ü
+    //! Critical ë°œìƒ ì—¬ë¶€ íŒë‹¨
     bool CalcCritical(EMCROW CrowType, DWORD NowHp, DWORD MaxHp, int ndxLvl, int IncCritical = 0);
 
-    //! Damage ÃÖ´ë ÃÖ¼Ò°ª »çÀÌÀÇ ·£´ı Damage °áÁ¤
+    //! Damage ìµœëŒ€ ìµœì†Œê°’ ì‚¬ì´ì˜ ëœë¤ Damage ê²°ì •
     int CalcRandomDamage(const int& nDamageLow, const int& nDamageHigh, int ExtForce);
 
-    //! ÃÖÀú ¼ö¿ë Damage »êÃâ
+    //! ìµœì € ìˆ˜ìš© Damage ì‚°ì¶œ
     int CalcLowDamage(EMCROW CrowType, int DamageOld, int Defense, float StateDamage);
 
-    //! ¹æ¾î±¸ Damage Èí¼öÀ² ¹İ¿µ
+    //! ë°©ì–´êµ¬ Damage í¡ìˆ˜ìœ¨ ë°˜ì˜
     int CalcDefenseRate(EMCROW CrowType, int DefaultDefense, int ItemDefense, int Damage, WORD Level);
 
     //! GLMapListServer
@@ -2390,20 +2390,20 @@ public:
     BOOL GmDbUnlockUserAF(DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg);
     std::tr1::shared_ptr<GLMapAxisInfo> GetAxisInfo(const std::string& FileName);
 
-    //! Ä³¸¯ÅÍ ÀÌ¸§/Ä³¸¯ÅÍ DB ¹øÈ£, Ä³¸¯ÅÍ DB ¹øÈ£/Ä³¸¯ÅÍ ÀÌ¸§
+    //! ìºë¦­í„° ì´ë¦„/ìºë¦­í„° DB ë²ˆí˜¸, ìºë¦­í„° DB ë²ˆí˜¸/ìºë¦­í„° ì´ë¦„
     void ChaNameDbNumAdd(const std::string& ChaName, DWORD ChaDbNum, DWORD UserDbNum, EMUSERTYPE UserType);
 	void ChaNameDbNumAdd(const std::string& ChaName, DWORD ChaDbNum, DWORD UserDbNum, EMUSERTYPE UserType, int iClass, int iLv);
 
-    //! Ä³¸¯ÅÍ ÀÌ¸§/Ä³¸¯ÅÍ DB ¹øÈ£
+    //! ìºë¦­í„° ì´ë¦„/ìºë¦­í„° DB ë²ˆí˜¸
     DWORD GetChaDbNumByChaName(const std::string& ChaName);
 
-	    //! Ä³¸¯ÅÍ DB ¹øÈ£/Ä³¸¯ÅÍ ÀÌ¸§
+	    //! ìºë¦­í„° DB ë²ˆí˜¸/ìºë¦­í„° ì´ë¦„
     std::string GetChaNameByDbNum(DWORD ChaDbNum);
 
     std::tr1::shared_ptr<CHAR_BASE_CACHE_DATA> GetCharCacheData(const std::string& ChaName);
     std::tr1::shared_ptr<CHAR_BASE_CACHE_DATA> GetCharCacheData(DWORD ChaDbNum);
 
-    //! Private Market/°³ÀÎ»óÁ¡/°³ÀÎ »óÁ¡
+    //! Private Market/ê°œì¸ìƒì /ê°œì¸ ìƒì 
     void PrivateMarketOpen(DWORD ChaDbNum);
     void PrivateMarketClose(DWORD ChaDbNum);
     void PrivateMarketAddItem(DWORD ChaDbNum, const SSEARCHITEMDATA& Data);
@@ -2442,7 +2442,7 @@ public:
 
 	BOOL MsgGMNetMsgDelay( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 
-    // À§Å¹ÆÇ¸Å
+    // ìœ„íƒíŒë§¤
     BOOL MsgConsignmentSaleGetListReq( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
     BOOL MsgConsignmentSaleRegistReq( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
     BOOL MsgConsignmentSaleSendBackReq( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
@@ -2491,11 +2491,11 @@ protected:
 	BOOL MsgMsgTournamentAgent( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 
 protected:
-    //! À§Å¹ÆÇ¸Å ConsignmentSale, 
+    //! ìœ„íƒíŒë§¤ ConsignmentSale, 
     BOOL MsgConsignmentSlotExpand( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 
 public:
-	// ¿ìÆí
+	// ìš°í¸
 	BOOL MsgPostRenewListReq( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 	BOOL MsgPostRenewListAck( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 	BOOL MsgPostRenewSendReq( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
@@ -2534,24 +2534,24 @@ public:
 	BOOL SendServerStopMsg( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 
 public:
-	// ¾ÆÀÌÅÛ °ü·Ã Ã³¸® µµÁß ¿¡·¯°¡ ¹ß»ıÇØ¼­ ·Ñ¹é±îÁö ÇßÀ¸³ª Á¦´ë·Î µÇÁö ¾ÊÀ» °æ¿ì
-	// ¾ÆÀÌÅÛ guid ¿Í ¿øÀÎÀ» parameter ·Î ³Ñ°ÜÁØ´Ù.
-	// ³»ºÎ µ¿ÀÛÀº µğºñ¿¡ Æ¯Á¤ Å×ÀÌºí¿¡ ¾ÆÀÌÅÛ guid, ¿øÀÎ, ¹ß»ı ½Ã°£ ÀÌ·¸°Ô ÀúÀåÀÌ µÈ´Ù.
-	// ¿¹¿Ü°¡ ¹ß»ıÇÑ ¾ÆÀÌÅÛÀº °á±¹ µğºñ¿¡ ÀÖ±â ¶§¹®¿¡ ·Î±× È®ÀÎ ¹× ¾ÆÀÌÅÛ Å×ÀÌºí°ú
-	// °¡Äª ¿¡·¯ ¾ÆÀÌÅÛ Å×ÀÌºí¿¡¼­ guid ·Î ¾ÆÀÌÅÛÀ» Ã£À» ¼ö ÀÖ°í ÈÄ Ã³¸®°¡ °¡´ÉÇÒ °Í ÀÌ´Ù.
-	// °¡Äª ¿¡·¯ ¾ÆÀÌÅÛ Å×ÀÌºí¿¡ guid ´Â Áßº¹ÇØ¼­ µé¾î°¥ ¼ö ÀÖµµ·Ï Å×ÀÌºí ¼³°è
+	// ì•„ì´í…œ ê´€ë ¨ ì²˜ë¦¬ ë„ì¤‘ ì—ëŸ¬ê°€ ë°œìƒí•´ì„œ ë¡¤ë°±ê¹Œì§€ í–ˆìœ¼ë‚˜ ì œëŒ€ë¡œ ë˜ì§€ ì•Šì„ ê²½ìš°
+	// ì•„ì´í…œ guid ì™€ ì›ì¸ì„ parameter ë¡œ ë„˜ê²¨ì¤€ë‹¤.
+	// ë‚´ë¶€ ë™ì‘ì€ ë””ë¹„ì— íŠ¹ì • í…Œì´ë¸”ì— ì•„ì´í…œ guid, ì›ì¸, ë°œìƒ ì‹œê°„ ì´ë ‡ê²Œ ì €ì¥ì´ ëœë‹¤.
+	// ì˜ˆì™¸ê°€ ë°œìƒí•œ ì•„ì´í…œì€ ê²°êµ­ ë””ë¹„ì— ìˆê¸° ë•Œë¬¸ì— ë¡œê·¸ í™•ì¸ ë° ì•„ì´í…œ í…Œì´ë¸”ê³¼
+	// ê°€ì¹­ ì—ëŸ¬ ì•„ì´í…œ í…Œì´ë¸”ì—ì„œ guid ë¡œ ì•„ì´í…œì„ ì°¾ì„ ìˆ˜ ìˆê³  í›„ ì²˜ë¦¬ê°€ ê°€ëŠ¥í•  ê²ƒ ì´ë‹¤.
+	// ê°€ì¹­ ì—ëŸ¬ ì•„ì´í…œ í…Œì´ë¸”ì— guid ëŠ” ì¤‘ë³µí•´ì„œ ë“¤ì–´ê°ˆ ìˆ˜ ìˆë„ë¡ í…Œì´ë¸” ì„¤ê³„
 	void InsertErrorItem( sc::MGUID& guid, int CallType );
 
-	// db action Á¦ÀÛ ÇÊ¿ä Á¦ÀÛÇß´Ù. µğºñ ÇÔ¼ö Á¦ÀÛ ¹× ÇÁ·Î½ÃÀú ³²¾ÒÀ½
-	// guid, º¯°æµÉ ÀÎº¥Å¸ÀÔ, ÁÂÇ¥ ÇÊ¿äÇÏ´Ù.
-	// sItemCustom ÀÇ ÀÎº¥Å¸ÀÔenum INVEN_TYPE ÂüÁ¶
-	// ¾ÆÀÌÅÛ ¼¼ºÎ Á¤º¸ º¯°æ¾øÀÌ, ´ÜÁö À§Ä¡¸¸ º¯°æµÇ´Â °æ¿ì¿¡ »ç¿ëµÈ´Ù. ¿¹¸¦ µé¾î Ã¢°í¿¡ ÀÖ´ø ¾ÆÀÌÅÛÀÌ ÀÎº¥Åä¸®·Î ÀÌµ¿ÇÑ °æ¿ì
-	// ÀåÂøÃ¢¿¡¼­ ÀÎº¥Åä¸®·Î ÀÌµ¿ÇÑ °æ¿ì, ÀÎº¥Åä¸®¿¡¼­ ÀÎº¥Åä¸®·Î ÀÌµ¿ÇÑ °æ¿ìµî
-	// µğºñ¿¡¼­ ÀúÀå À§Ä¡¿Í, ÁÂÇ¥°ª¸¸ º¯°æÇÑ´Ù. ¾ÆÀÌÅÛ ¼¼ºÎÇ×¸ñ ÀüÃ¼ ¾÷µ¥ÀÌÆ® ºñ¿ëÀ» ÁÙÀÌ±â À§ÇÑ ¿ëµµÀÌ´Ù.
+	// db action ì œì‘ í•„ìš” ì œì‘í–ˆë‹¤. ë””ë¹„ í•¨ìˆ˜ ì œì‘ ë° í”„ë¡œì‹œì € ë‚¨ì•˜ìŒ
+	// guid, ë³€ê²½ë  ì¸ë²¤íƒ€ì…, ì¢Œí‘œ í•„ìš”í•˜ë‹¤.
+	// sItemCustom ì˜ ì¸ë²¤íƒ€ì…enum INVEN_TYPE ì°¸ì¡°
+	// ì•„ì´í…œ ì„¸ë¶€ ì •ë³´ ë³€ê²½ì—†ì´, ë‹¨ì§€ ìœ„ì¹˜ë§Œ ë³€ê²½ë˜ëŠ” ê²½ìš°ì— ì‚¬ìš©ëœë‹¤. ì˜ˆë¥¼ ë“¤ì–´ ì°½ê³ ì— ìˆë˜ ì•„ì´í…œì´ ì¸ë²¤í† ë¦¬ë¡œ ì´ë™í•œ ê²½ìš°
+	// ì¥ì°©ì°½ì—ì„œ ì¸ë²¤í† ë¦¬ë¡œ ì´ë™í•œ ê²½ìš°, ì¸ë²¤í† ë¦¬ì—ì„œ ì¸ë²¤í† ë¦¬ë¡œ ì´ë™í•œ ê²½ìš°ë“±
+	// ë””ë¹„ì—ì„œ ì €ì¥ ìœ„ì¹˜ì™€, ì¢Œí‘œê°’ë§Œ ë³€ê²½í•œë‹¤. ì•„ì´í…œ ì„¸ë¶€í•­ëª© ì „ì²´ ì—…ë°ì´íŠ¸ ë¹„ìš©ì„ ì¤„ì´ê¸° ìœ„í•œ ìš©ë„ì´ë‹¤.
 	void UpdateItemInvenType( DWORD Owner, const SITEMCUSTOM& sItemCustom, INVEN_TYPE InvenType, WORD PosX, WORD PosY, DWORD Channel = 0 );
 
 public:
-	// ÅëÇÕ Ä³½Ã¼­¹ö¿ÍÀÇ ¿¬°áÀÌ ²÷¾îÁ³´Ù°¡ ´Ù½Ã ¿¬°áµÉ ¶§ ÇÊµå¼­¹ö°¡ °¡Áö°í ÀÖ´Â °³ÀÎ»óÁ¡ Á¤º¸¸¦ Àü¼ÛÇÑ´Ù.
+	// í†µí•© ìºì‹œì„œë²„ì™€ì˜ ì—°ê²°ì´ ëŠì–´ì¡Œë‹¤ê°€ ë‹¤ì‹œ ì—°ê²°ë  ë•Œ í•„ë“œì„œë²„ê°€ ê°€ì§€ê³  ìˆëŠ” ê°œì¸ìƒì  ì •ë³´ë¥¼ ì „ì†¡í•œë‹¤.
 	BOOL MsgPrivateMarketSendPrivateMarketData( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 
 	BOOL MsgJackpotPush( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
@@ -2562,6 +2562,8 @@ public:
 	BOOL MsgReqCharacterLock( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 	BOOL MsgCharacterLockFB( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 	BOOL MsgReqRankingInfo ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
+	BOOL MsgClientGuardAlertCF ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
+	BOOL MsgClientFileHashCF ( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC* nmg );
 };
 
 #endif // _GL_GAEA_SERVER_H_

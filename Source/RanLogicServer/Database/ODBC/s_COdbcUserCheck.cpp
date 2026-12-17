@@ -9,11 +9,99 @@
 
 // ----------------------------------------------------------------------------
 #include "../../../SigmaCore/DebugInclude.h"
+
+namespace OdbcUserCheckDetail
+{
+	std::string SanitizeSafeIp(const TCHAR* szIp)
+	{
+		std::string strOut;
+		if (!szIp)
+			return strOut;
+
+		for (size_t i = 0; szIp[i] != '\0' && strOut.size() < 45; ++i)
+		{
+			const unsigned char c = static_cast<unsigned char>(szIp[i]);
+			if ((c >= '0' && c <= '9') ||
+				(c >= 'a' && c <= 'f') ||
+				(c >= 'A' && c <= 'F') ||
+				c == '.' || c == ':')
+			{
+				strOut.push_back(static_cast<char>(c));
+			}
+		}
+		return strOut;
+	}
+
+	std::string SanitizePcidToken(const TCHAR* szToken)
+	{
+		std::string strOut;
+		if (!szToken)
+			return strOut;
+
+		for (size_t i = 0; szToken[i] != '\0' && strOut.size() < 128; ++i)
+		{
+			const unsigned char c = static_cast<unsigned char>(szToken[i]);
+			if ((c >= '0' && c <= '9') ||
+				(c >= 'a' && c <= 'z') ||
+				(c >= 'A' && c <= 'Z') ||
+				c == '_' || c == '-')
+			{
+				strOut.push_back(static_cast<char>(c));
+			}
+		}
+		return strOut;
+	}
+
+	std::string SanitizeBoundedUserId(const TCHAR* szUserId)
+	{
+		if (!szUserId)
+			return std::string();
+
+		std::string strOut(szUserId);
+		sc::string::trim(strOut);
+		if (strOut.size() > 50)
+			strOut.resize(50);
+		return strOut;
+	}
+
+	std::string EscapeSqlString(const TCHAR* szStr)
+	{
+		std::string strOut(szStr ? szStr : "");
+		sc::string::replaceForDb(strOut);
+		return strOut;
+	}
+
+	class CScopedStmtReset
+	{
+	public:
+		explicit CScopedStmtReset(SQLHSTMT hStmt)
+			: m_hStmt(hStmt)
+			, m_ulPrevTimeout(0)
+		{
+			if (m_hStmt)
+				::SQLGetStmtAttr(m_hStmt, SQL_ATTR_QUERY_TIMEOUT, &m_ulPrevTimeout, 0, NULL);
+		}
+
+		~CScopedStmtReset()
+		{
+			if (m_hStmt)
+			{
+				::SQLFreeStmt(m_hStmt, SQL_CLOSE);
+				::SQLFreeStmt(m_hStmt, SQL_RESET_PARAMS);
+				::SQLSetStmtAttr(m_hStmt, SQL_ATTR_QUERY_TIMEOUT, reinterpret_cast<SQLPOINTER>(m_ulPrevTimeout), 0);
+			}
+		}
+
+	private:
+		SQLHSTMT m_hStmt;
+		SQLULEN  m_ulPrevTimeout;
+	};
+}
 // ----------------------------------------------------------------------------
 
 int COdbcManager::DaumUserCheck(TCHAR* szDaumGID, const TCHAR* szUUID, const TCHAR* szUserIP, int nSvrGrp, int nSvrNum, int& Age)
 {
-    // #1 UUID¸¦ ÀÌ¿ëÇØ¼­ UserTemp ¿¡¼­ UserID, UserIP, LoginDate ¸¦ °¡Á®¿Â´Ù.
+    // #1 UUIDë¥¼ ì´ìš©í•´ì„œ UserTemp ì—ì„œ UserID, UserIP, LoginDate ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	SQLRETURN sReturn=0;
     std::tr1::shared_ptr<db::ODBC_STMT> spConn = m_pKorDB->GetConnection();
 	if (!spConn || !szUUID || !szDaumGID)
@@ -36,7 +124,7 @@ int COdbcManager::DaumUserCheck(TCHAR* szDaumGID, const TCHAR* szUUID, const TCH
 
 	SQLCHAR szKorUserID[KOR_MAX_GID_LENGTH+1] = {0}; SQLLEN cbKorUserID = SQL_NTS;
 	TIMESTAMP_STRUCT sLoginDate; SQLLEN cbLoginDate = SQL_NTS;
-    // ÁÖ¹Îµî·Ï¹øÈ£ ¾ÕÀÚ¸®
+    // ì£¼ë¯¼ë“±ë¡ë²ˆí˜¸ ì•ìë¦¬
     SQLCHAR szKorSsnHead[KOR_SSN_HEAD_LENGTH] = {0}; SQLLEN cbKorSsnHead = SQL_NTS;
 
 	int nRowCount = 0;
@@ -79,10 +167,10 @@ int COdbcManager::DaumUserCheck(TCHAR* szDaumGID, const TCHAR* szUUID, const TCH
                 Age = 15;
             }
 
-			// ÇÁ¸®¹Ì¾ö ¸¸·á±â°£
+			// í”„ë¦¬ë¯¸ì—„ ë§Œë£Œê¸°ê°„
 			// 1970-02-01 : Default
-			// ÅÂ±¹¿¡¼­ TimeZone ¼¼ÆÃÀÌ Æ²·Á¼­ ¿À·ù°¡ ¹ß»ı
-			// ÀÌ ÄÚµå¸¦ Ãß°¡·Î »ğÀÔÇÑ´Ù.
+			// íƒœêµ­ì—ì„œ TimeZone ì„¸íŒ…ì´ í‹€ë ¤ì„œ ì˜¤ë¥˜ê°€ ë°œìƒ
+			// ì´ ì½”ë“œë¥¼ ì¶”ê°€ë¡œ ì‚½ì…í•œë‹¤.
 			if ((sLoginDate.year <= 1970) || (sLoginDate.year >= 2999))
 			{
 				sLoginDate.year = 1970;
@@ -100,9 +188,9 @@ int COdbcManager::DaumUserCheck(TCHAR* szDaumGID, const TCHAR* szUUID, const TCH
 	}
 	//m_pKorDB->FreeConnection( spConn );
 	//spConn = NULL;
-	//strTemp.freeze( false );	// Note : std::strstreamÀÇ freeze. ¾È ÇÏ¸é Leak ¹ß»ı.
+	//strTemp.freeze( false );	// Note : std::strstreamì˜ freeze. ì•ˆ í•˜ë©´ Leak ë°œìƒ.
 
-	// Row Count °¡ 1 ÀÌ ¾Æ´Ï¸é ¿¡·¯ÀÌ´Ù.
+	// Row Count ê°€ 1 ì´ ì•„ë‹ˆë©´ ì—ëŸ¬ì´ë‹¤.
 	if (nRowCount == 1)	
 	{
 		nRowCount = 0;
@@ -118,7 +206,7 @@ int COdbcManager::DaumUserCheck(TCHAR* szDaumGID, const TCHAR* szUUID, const TCH
 		return KOR_ROWCOUNT_ERROR;
 	}
 
-	// WEB ·Î±×ÀÎ½Ã°£ ¼¼ÆÃ
+	// WEB ë¡œê·¸ì¸ì‹œê°„ ì„¸íŒ…
     CTime webLoginTime(
 			sLoginDate.year,
 			sLoginDate.month,
@@ -127,14 +215,14 @@ int COdbcManager::DaumUserCheck(TCHAR* szDaumGID, const TCHAR* szUUID, const TCH
 			sLoginDate.minute,
 			sLoginDate.second );	
 	
-	// UTC ÇöÀç ½Ã°£À» °¡Á®¿Â´Ù.
+	// UTC í˜„ì¬ ì‹œê°„ì„ ê°€ì ¸ì˜¨ë‹¤.
 	CTime currentTime = CTime::GetCurrentTime(); 
 	
-	// (ÇöÀç½Ã°£ - WEB ¿¡¼­ ·Î±×ÀÎÇÑ ½Ã°£) À» °è»êÇÑ´Ù.
+	// (í˜„ì¬ì‹œê°„ - WEB ì—ì„œ ë¡œê·¸ì¸í•œ ì‹œê°„) ì„ ê³„ì‚°í•œë‹¤.
 	__time64_t diffTime = currentTime.GetTime() - webLoginTime.GetTime();
-	// (ÇöÀç½Ã°£ - WEB ¿¡¼­ ·Î±×ÀÎÇÑ ½Ã°£) ÀÌ ÀÏÁ¤ÇÑ ¹üÀ§³»¿¡ ÀÖ¾î¾ß ·Î±×ÀÎÀ» ÁøÇàÇÑ´Ù.
-	// PC ¹æ µî¿¡¼­ ·Î±×¾Æ¿ô ÇÏÁö ¾Ê°í ÀÚ¸®¸¦ ¶°³­ À¯ÀúµîÀÇ °æ¿ì...
-	// µŞ »ç¶÷ÀÌ ¾Õ¿¡ ÇÃ·¹ÀÌ ÇÑ Á¤º¸¸¦ °¡Áö°í ±×´ë·Î µé¾î¿Ã °¡´É¼ºÀÌ ÀÖ´Ù.
+	// (í˜„ì¬ì‹œê°„ - WEB ì—ì„œ ë¡œê·¸ì¸í•œ ì‹œê°„) ì´ ì¼ì •í•œ ë²”ìœ„ë‚´ì— ìˆì–´ì•¼ ë¡œê·¸ì¸ì„ ì§„í–‰í•œë‹¤.
+	// PC ë°© ë“±ì—ì„œ ë¡œê·¸ì•„ì›ƒ í•˜ì§€ ì•Šê³  ìë¦¬ë¥¼ ë– ë‚œ ìœ ì €ë“±ì˜ ê²½ìš°...
+	// ë’· ì‚¬ëŒì´ ì•ì— í”Œë ˆì´ í•œ ì •ë³´ë¥¼ ê°€ì§€ê³  ê·¸ëŒ€ë¡œ ë“¤ì–´ì˜¬ ê°€ëŠ¥ì„±ì´ ìˆë‹¤.
 
 	/*
 	if ( (diffTime >= KOR_ALLOW_TIME_DIFF_MINUS) &&
@@ -147,7 +235,7 @@ int COdbcManager::DaumUserCheck(TCHAR* szDaumGID, const TCHAR* szUUID, const TCH
         sc::string::replaceForDb(KorUserId);
         std::string Query(
             sc::string::format(
-                "{call daum_user_verify_new('%1%','%2%',%3%,%4%,?)}", KorUserId, szUserIP, nSvrGrp, nSvrNum));
+                "{call daum_user_verify_new('%1%','%2%',%3%,%4%,?)}", KorUserId, OdbcUserCheckDetail::SanitizeSafeIp(szUserIP), nSvrGrp, nSvrNum));
 
 		int nReturn = m_pUserDB->ExecuteSpInt(Query);
 		
@@ -191,7 +279,7 @@ int COdbcManager::DaumUserCheck(TCHAR* szDaumGID, const TCHAR* szUUID, const TCH
 			}
 		}
 
-		// ¿µ¿õÀÇ ±ÍÈ¯ÀÌº¥Æ® ¶§¹®¿¡ °á°ú°ªÀÌ º¯°æµÇ¹Ç·Î ´Ù½Ã ¼öÁ¤ÇÔ.
+		// ì˜ì›…ì˜ ê·€í™˜ì´ë²¤íŠ¸ ë•Œë¬¸ì— ê²°ê³¼ê°’ì´ ë³€ê²½ë˜ë¯€ë¡œ ë‹¤ì‹œ ìˆ˜ì •í•¨.
 		if ( nReturn == 40 || nReturn == 41 )
 		{
 			nReturn -= 10;
@@ -210,45 +298,45 @@ int COdbcManager::DaumUserCheck(TCHAR* szDaumGID, const TCHAR* szUUID, const TCH
 
 /**
 * Excite (Japan)
-* \param szUserID »ç¿ëÀÚID
+* \param szUserID ì‚¬ìš©ìID
 * \param szUsrIP IP
-* \param nSvrGrp ¼­¹ö±×·ì
-* \param nSvrNum ¼­¹ö¹øÈ£
+* \param nSvrGrp ì„œë²„ê·¸ë£¹
+* \param nSvrNum ì„œë²„ë²ˆí˜¸
 * \return 
 */
 int COdbcManager::ExciteUserCheck(const TCHAR* szUserID, const TCHAR* szUserIP, int nSvrGrp, int nSvrNum)
 {
     std::string Query(
         sc::string::format(
-            "{call excite_user_verify('%s','%s',%d,%d,?)}", szUserID, szUserIP, nSvrGrp, nSvrNum));
+            "{call excite_user_verify('%s','%s',%d,%d,?)}", OdbcUserCheckDetail::EscapeSqlString(szUserID).c_str(), OdbcUserCheckDetail::SanitizeSafeIp(szUserIP).c_str(), nSvrGrp, nSvrNum));
 	return m_pUserDB->ExecuteSpInt(Query);
 }
 
 /**
 * Gonzo (Japan)
-* \param szUserID »ç¿ëÀÚID
+* \param szUserID ì‚¬ìš©ìID
 * \param szUsrIP IP
-* \param nSvrGrp ¼­¹ö±×·ì
-* \param nSvrNum ¼­¹ö¹øÈ£
+* \param nSvrGrp ì„œë²„ê·¸ë£¹
+* \param nSvrNum ì„œë²„ë²ˆí˜¸
 * \return 
 */
 int COdbcManager::JapanUserCheck(const TCHAR* szUserID, const TCHAR* szUserIP,  int nSvrGrp, int nSvrNum, int nUserNum)
 {
     std::string Query(
         sc::string::format(
-            "{call Japan_user_verify('%s','%s',%d,%d,%d,?)}", szUserID, szUserIP, nSvrGrp, nSvrNum, nUserNum));
+            "{call Japan_user_verify('%s','%s',%d,%d,%d,?)}", OdbcUserCheckDetail::EscapeSqlString(szUserID).c_str(), OdbcUserCheckDetail::SanitizeSafeIp(szUserIP).c_str(), nSvrGrp, nSvrNum, nUserNum));
 	return m_pUserDB->ExecuteSpInt(Query);
 }
 
 /**
  * Taiwan / HongKong 
- * ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.	
- * \param szUsrID »ç¿ëÀÚ ID
- * \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
- * \param szUsrIP »ç¿ëÀÚÀÇ IP Address
- * \param nSvrGrp ¼­¹ö±×·ì
- * \param nSvrNum ¼­¹ö¹øÈ£
- * \return DB ÀÎÁõÈÄ °á°ú°ª
+ * ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.	
+ * \param szUsrID ì‚¬ìš©ì ID
+ * \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
+ * \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+ * \param nSvrGrp ì„œë²„ê·¸ë£¹
+ * \param nSvrNum ì„œë²„ë²ˆí˜¸
+ * \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
  */
 int COdbcManager::UserCheck(
 	const TCHAR* szUsrID, 
@@ -259,10 +347,10 @@ int COdbcManager::UserCheck(
 	int nSvrGrp,
 	int nSvrNum)
 {
-	/// SQL ¹®¿¡¼­ ' ´Â ¹®ÀÚ¿­ÀÇ ³¡À» ³ªÅ¸³»±â ¶§¹®¿¡
-	/// ' ¸¦ '' ·Î Ä¡È¯ÇØ¾ß ÇÑ´Ù.
-	/// DB:{?=call user_verify('ÿ?,'±±?ó³ó¿ÿÿÿ?,'61.57.175.205',1,0, ?)}
-	/// À§¿Í°°ÀÌ ¹®ÀÚ¿­ Áß°£¿¡ ' °¡ »ğÀÔµÇ¾î ÀÖÀ»°æ¿ì ¿¡·¯°¡ ¹ß»ıÇÏ°Ô µÈ´Ù.
+	/// SQL ë¬¸ì—ì„œ ' ëŠ” ë¬¸ìì—´ì˜ ëì„ ë‚˜íƒ€ë‚´ê¸° ë•Œë¬¸ì—
+	/// ' ë¥¼ '' ë¡œ ì¹˜í™˜í•´ì•¼ í•œë‹¤.
+	/// DB:{?=call user_verify('??,'êµ‡?è»Šç’¨????,'61.57.175.205',1,0, ?)}
+	/// ìœ„ì™€ê°™ì´ ë¬¸ìì—´ ì¤‘ê°„ì— ' ê°€ ì‚½ì…ë˜ì–´ ìˆì„ê²½ìš° ì—ëŸ¬ê°€ ë°œìƒí•˜ê²Œ ëœë‹¤.
     std::string strUserID(szUsrID);
     sc::string::trim(strUserID);
     sc::string::replaceForDb(strUserID);
@@ -340,7 +428,7 @@ int COdbcManager::UserCheck(
         "{call user_verify('%s','%s','%s',%d,%d,'%s','%s',?)}", 
 		strUserID.c_str(),
 		strPasswd.c_str(),
-		szUsrIP,
+		OdbcUserCheckDetail::SanitizeSafeIp(szUsrIP).c_str(),
 		nSvrGrp,
 		nSvrNum,
 		strRandomPasswd.c_str(),
@@ -360,10 +448,10 @@ int COdbcManager::UserRegister(
 	const TCHAR* szPasswd,
 	const TCHAR* szPasswd2 )
 {
-	/// SQL ¹®¿¡¼­ ' ´Â ¹®ÀÚ¿­ÀÇ ³¡À» ³ªÅ¸³»±â ¶§¹®¿¡
-	/// ' ¸¦ '' ·Î Ä¡È¯ÇØ¾ß ÇÑ´Ù.
-	/// DB:{?=call user_verify('ÿ?,'±±?ó³ó¿ÿÿÿ?,'61.57.175.205',1,0, ?)}
-	/// À§¿Í°°ÀÌ ¹®ÀÚ¿­ Áß°£¿¡ ' °¡ »ğÀÔµÇ¾î ÀÖÀ»°æ¿ì ¿¡·¯°¡ ¹ß»ıÇÏ°Ô µÈ´Ù.
+	/// SQL ë¬¸ì—ì„œ ' ëŠ” ë¬¸ìì—´ì˜ ëì„ ë‚˜íƒ€ë‚´ê¸° ë•Œë¬¸ì—
+	/// ' ë¥¼ '' ë¡œ ì¹˜í™˜í•´ì•¼ í•œë‹¤.
+	/// DB:{?=call user_verify('??,'êµ‡?è»Šç’¨????,'61.57.175.205',1,0, ?)}
+	/// ìœ„ì™€ê°™ì´ ë¬¸ìì—´ ì¤‘ê°„ì— ' ê°€ ì‚½ì…ë˜ì–´ ìˆì„ê²½ìš° ì—ëŸ¬ê°€ ë°œìƒí•˜ê²Œ ëœë‹¤.
     std::string strUserID(szUsrID);
     sc::string::trim(strUserID);
     sc::string::replaceForDb(strUserID);
@@ -404,14 +492,14 @@ int COdbcManager::IdnUserCheck(int nUserNum, const std::string &strId, const std
 	std::string strId4DB(strId);
 
 	//
-	// DB ¹®ÀÚ¿­À» À§ÇØ ' -> ''
+	// DB ë¬¸ìì—´ì„ ìœ„í•´ ' -> ''
 	//
     sc::string::trim(strId4DB);
     sc::string::replaceForDb(strId4DB);
 
     CString csQuery;
 	csQuery.Format(_T("{call idn_user_verify(%d, '%s','%s',%d, %d,?)}"), 
-					nUserNum, strId4DB.c_str(), strIP.c_str(), nSvrGrp, nSvrNum);
+					nUserNum, strId4DB.c_str(), OdbcUserCheckDetail::SanitizeSafeIp(strIP.c_str()).c_str(), nSvrGrp, nSvrNum);
 
 	int nReturn = m_pUserDB->ExecuteSpInt(csQuery.GetString());
 
@@ -422,13 +510,13 @@ int COdbcManager::IdnUserCheck(int nUserNum, const std::string &strId, const std
 
 /**
 * Thailand
-* ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.	
-* \param szUsrID »ç¿ëÀÚ ID
-* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
-* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-* \param nSvrGrp ¼­¹ö±×·ì
-* \param nSvrNum ¼­¹ö¹øÈ£
-* \return DB ÀÎÁõÈÄ °á°ú°ª
+* ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.	
+* \param szUsrID ì‚¬ìš©ì ID
+* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
+* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+* \param nSvrGrp ì„œë²„ê·¸ë£¹
+* \param nSvrNum ì„œë²„ë²ˆí˜¸
+* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 */
 int	COdbcManager::ThaiUserCheck(
 	const TCHAR* szUsrID,
@@ -437,10 +525,10 @@ int	COdbcManager::ThaiUserCheck(
 	int nSvrGrp,
 	int nSvrNum )
 {
-	/// SQL ¹®¿¡¼­ ' ´Â ¹®ÀÚ¿­ÀÇ ³¡À» ³ªÅ¸³»±â ¶§¹®¿¡
-	/// ' ¸¦ '' ·Î Ä¡È¯ÇØ¾ß ÇÑ´Ù.
-	/// DB:{?=call user_verify('ÿ?,'±±?ó³ó¿ÿÿÿ?,'61.57.175.205',1,0, ?)}
-	/// À§¿Í°°ÀÌ ¹®ÀÚ¿­ Áß°£¿¡ ' °¡ »ğÀÔµÇ¾î ÀÖÀ»°æ¿ì ¿¡·¯°¡ ¹ß»ıÇÏ°Ô µÈ´Ù.
+	/// SQL ë¬¸ì—ì„œ ' ëŠ” ë¬¸ìì—´ì˜ ëì„ ë‚˜íƒ€ë‚´ê¸° ë•Œë¬¸ì—
+	/// ' ë¥¼ '' ë¡œ ì¹˜í™˜í•´ì•¼ í•œë‹¤.
+	/// DB:{?=call user_verify('??,'êµ‡?è»Šç’¨????,'61.57.175.205',1,0, ?)}
+	/// ìœ„ì™€ê°™ì´ ë¬¸ìì—´ ì¤‘ê°„ì— ' ê°€ ì‚½ì…ë˜ì–´ ìˆì„ê²½ìš° ì—ëŸ¬ê°€ ë°œìƒí•˜ê²Œ ëœë‹¤.
     std::string strUserID(szUsrID);
     sc::string::replaceForDb(strUserID);
 
@@ -452,7 +540,7 @@ int	COdbcManager::ThaiUserCheck(
 	        "{call thai_user_verify('%s','%s','%s',%d,%d,?)}",
             strUserID.c_str(),
             strPasswd.c_str(),
-            szUsrIP,
+            OdbcUserCheckDetail::SanitizeSafeIp(szUsrIP).c_str(),
             nSvrGrp,
             nSvrNum));
 	return m_pUserDB->ExecuteSpInt(Query);
@@ -462,17 +550,17 @@ int	COdbcManager::ThaiUserCheck(
 
 /**
 * GSP
-* \n ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.
+* \n ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.
 * \param 
 * \param 
-* \param szUsrIP ·Î±×ÀÎÇÏ·Á´Â IP Address
-* \param nSvrGrp ¼­¹ö±×·ì
-* \param nSvrNum ¼­¹ö¹øÈ£
+* \param szUsrIP ë¡œê·¸ì¸í•˜ë ¤ëŠ” IP Address
+* \param nSvrGrp ì„œë²„ê·¸ë£¹
+* \param nSvrNum ì„œë²„ë²ˆí˜¸
 * \return 
 */
 int COdbcManager::GspUserCheck(TCHAR* szGspUserID, const TCHAR* szUUID, const TCHAR* szUserIP, int nSvrGrp, int nSvrNum)
 {
-	// #1 UUID¸¦ ÀÌ¿ëÇØ¼­ UserTemp ¿¡¼­ UserID, UserIP, LoginDate ¸¦ °¡Á®¿Â´Ù.
+	// #1 UUIDë¥¼ ì´ìš©í•´ì„œ UserTemp ì—ì„œ UserID, UserIP, LoginDate ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	SQLRETURN sReturn=0;
     std::tr1::shared_ptr<db::ODBC_STMT> spConn = m_pGspDB->GetConnection();
 	if (!spConn || !szUUID)
@@ -527,10 +615,10 @@ int COdbcManager::GspUserCheck(TCHAR* szGspUserID, const TCHAR* szUUID, const TC
 				nRowCount++;
 			}
 
-			// ÇÁ¸®¹Ì¾ö ¸¸·á±â°£
+			// í”„ë¦¬ë¯¸ì—„ ë§Œë£Œê¸°ê°„
 			// 1970-02-01 : Default
-			// ÅÂ±¹¿¡¼­ TimeZone ¼¼ÆÃÀÌ Æ²·Á¼­ ¿À·ù°¡ ¹ß»ı
-			// ÀÌ ÄÚµå¸¦ Ãß°¡·Î »ğÀÔÇÑ´Ù.
+			// íƒœêµ­ì—ì„œ TimeZone ì„¸íŒ…ì´ í‹€ë ¤ì„œ ì˜¤ë¥˜ê°€ ë°œìƒ
+			// ì´ ì½”ë“œë¥¼ ì¶”ê°€ë¡œ ì‚½ì…í•œë‹¤.
 			if ( (sLoginDate.year <= 1970) || (sLoginDate.year >= 2999) )
 			{
 				sLoginDate.year = 1970;
@@ -549,7 +637,7 @@ int COdbcManager::GspUserCheck(TCHAR* szGspUserID, const TCHAR* szUUID, const TC
 	//m_pGspDB->FreeConnection( spConn );
 	//spConn = NULL;
 	
-	// Row Count °¡ 1 ÀÌ ¾Æ´Ï¸é ¿¡·¯ÀÌ´Ù.
+	// Row Count ê°€ 1 ì´ ì•„ë‹ˆë©´ ì—ëŸ¬ì´ë‹¤.
 	if (nRowCount == 1)	
 	{
 		nRowCount = 0;
@@ -562,7 +650,7 @@ int COdbcManager::GspUserCheck(TCHAR* szGspUserID, const TCHAR* szUUID, const TC
 		return sc::db::DB_ERROR;
 	}
 
-	// WEB ·Î±×ÀÎ½Ã°£ ¼¼ÆÃ
+	// WEB ë¡œê·¸ì¸ì‹œê°„ ì„¸íŒ…
     CTime webLoginTime(
 			sLoginDate.year,
 			sLoginDate.month,
@@ -571,14 +659,14 @@ int COdbcManager::GspUserCheck(TCHAR* szGspUserID, const TCHAR* szUUID, const TC
 			sLoginDate.minute,
 			sLoginDate.second );	
 	
-	// UTC ÇöÀç ½Ã°£À» °¡Á®¿Â´Ù.
+	// UTC í˜„ì¬ ì‹œê°„ì„ ê°€ì ¸ì˜¨ë‹¤.
 	CTime currentTime = CTime::GetCurrentTime(); 
 	
-	// (ÇöÀç½Ã°£ - WEB ¿¡¼­ ·Î±×ÀÎÇÑ ½Ã°£) À» °è»êÇÑ´Ù.
+	// (í˜„ì¬ì‹œê°„ - WEB ì—ì„œ ë¡œê·¸ì¸í•œ ì‹œê°„) ì„ ê³„ì‚°í•œë‹¤.
 	__time64_t diffTime = currentTime.GetTime() - webLoginTime.GetTime();
-	// (ÇöÀç½Ã°£ - WEB ¿¡¼­ ·Î±×ÀÎÇÑ ½Ã°£) ÀÌ ÀÏÁ¤ÇÑ ¹üÀ§³»¿¡ ÀÖ¾î¾ß ·Î±×ÀÎÀ» ÁøÇàÇÑ´Ù.
-	// PC ¹æ µî¿¡¼­ ·Î±×¾Æ¿ô ÇÏÁö ¾Ê°í ÀÚ¸®¸¦ ¶°³­ À¯ÀúµîÀÇ °æ¿ì...
-	// µŞ »ç¶÷ÀÌ ¾Õ¿¡ ÇÃ·¹ÀÌ ÇÑ Á¤º¸¸¦ °¡Áö°í ±×´ë·Î µé¾î¿Ã °¡´É¼ºÀÌ ÀÖ´Ù.
+	// (í˜„ì¬ì‹œê°„ - WEB ì—ì„œ ë¡œê·¸ì¸í•œ ì‹œê°„) ì´ ì¼ì •í•œ ë²”ìœ„ë‚´ì— ìˆì–´ì•¼ ë¡œê·¸ì¸ì„ ì§„í–‰í•œë‹¤.
+	// PC ë°© ë“±ì—ì„œ ë¡œê·¸ì•„ì›ƒ í•˜ì§€ ì•Šê³  ìë¦¬ë¥¼ ë– ë‚œ ìœ ì €ë“±ì˜ ê²½ìš°...
+	// ë’· ì‚¬ëŒì´ ì•ì— í”Œë ˆì´ í•œ ì •ë³´ë¥¼ ê°€ì§€ê³  ê·¸ëŒ€ë¡œ ë“¤ì–´ì˜¬ ê°€ëŠ¥ì„±ì´ ìˆë‹¤.
 	if ( (diffTime >= GSP_ALLOW_TIME_DIFF_MINUS) &&
 		 (diffTime <= GSP_ALLOW_TIME_DIFF_PLUS) )
 	{
@@ -587,7 +675,7 @@ int COdbcManager::GspUserCheck(TCHAR* szGspUserID, const TCHAR* szUUID, const TC
             sc::string::format(
                 "{call gsp_user_verify('%s','%s',%d,%d,?)}",
                 szGspUserID2,
-                szUserIP,
+                OdbcUserCheckDetail::SanitizeSafeIp(szUserIP).c_str(),
                 nSvrGrp,
                 nSvrNum));
 		return m_pUserDB->ExecuteSpInt(Query);
@@ -601,7 +689,7 @@ int COdbcManager::GspUserCheck(TCHAR* szGspUserID, const TCHAR* szUUID, const TC
 
 /**
  * Terra
- * ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.
+ * ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.
  * \param szTerraLoginName 
  * \param szTerraDecodedTID 
  * \param szUsrIP 
@@ -616,7 +704,7 @@ int COdbcManager::TerraUserCheck(
 	int nSvrGrp,
     int nSvrNum )
 {
-	// #1 Decoded TID ¸¦ ÀÌ¿ëÇØ¼­ TempUser ¿¡¼­ TLoginName À» °¡Á®¿Â´Ù.
+	// #1 Decoded TID ë¥¼ ì´ìš©í•´ì„œ TempUser ì—ì„œ TLoginName ì„ ê°€ì ¸ì˜¨ë‹¤.
 	SQLRETURN sReturn=0;
     std::tr1::shared_ptr<db::ODBC_STMT> spConn = m_pTerraDB->GetConnection();
 	if (!spConn)
@@ -624,7 +712,7 @@ int COdbcManager::TerraUserCheck(
 
 	std::string Query;
 
-	// ¸ÕÀú µğÄÚµùµÈ TID ¸¦ ÀÌ¿ëÇØ¼­ TLoginName À» °¡Á®¿Â´Ù.
+	// ë¨¼ì € ë””ì½”ë”©ëœ TID ë¥¼ ì´ìš©í•´ì„œ TLoginName ì„ ê°€ì ¸ì˜¨ë‹¤.
 //#if defined ( PH_PARAM ) || defined ( VN_PARAM )
 	if (m_ServiceProvider == SP_PHILIPPINES || m_ServiceProvider == SP_VIETNAM)
 	{
@@ -633,7 +721,7 @@ int COdbcManager::TerraUserCheck(
 	else
 	{
 //#else
-	// ¸»·¹ÀÌÁö¾Æ ·Î±×ÀÎ ¹æ½Ä º¯°æÀ¸·Î Äõ¸® º¯°æ
+	// ë§ë ˆì´ì§€ì•„ ë¡œê·¸ì¸ ë°©ì‹ ë³€ê²½ìœ¼ë¡œ ì¿¼ë¦¬ ë³€ê²½
 		Query = sc::string::format("SELECT LoginID FROM dbo.TempUser WHERE TKeyUser = '%1%'", szTerraDecodedTID);
 	}
 //#endif
@@ -682,9 +770,9 @@ int COdbcManager::TerraUserCheck(
 	}
 	//m_pTerraDB->FreeConnection(spConn);
 	//spConn = NULL;
-	//strTemp.freeze( false );	// Note : std::strstreamÀÇ freeze. ¾È ÇÏ¸é Leak ¹ß»ı.
+	//strTemp.freeze( false );	// Note : std::strstreamì˜ freeze. ì•ˆ í•˜ë©´ Leak ë°œìƒ.
 
-	// Row Count °¡ 1 ÀÌ ¾Æ´Ï¸é ¿¡·¯ÀÌ´Ù.
+	// Row Count ê°€ 1 ì´ ì•„ë‹ˆë©´ ì—ëŸ¬ì´ë‹¤.
 	if (nRowCount == 1)	
 	{
 		nRowCount = 0;
@@ -696,27 +784,27 @@ int COdbcManager::TerraUserCheck(
 		return sc::db::DB_ERROR;
 	}
 	
-	// TLoginName ÀÌ "" ·Î ³ªÅ¸³ª´Â »ç¿ëÀÚ ¿À·ù°¡ ÀÖ¾î ¿¡·¯Ã³¸®ÇÑ´Ù.
+	// TLoginName ì´ "" ë¡œ ë‚˜íƒ€ë‚˜ëŠ” ì‚¬ìš©ì ì˜¤ë¥˜ê°€ ìˆì–´ ì—ëŸ¬ì²˜ë¦¬í•œë‹¤.
 	if (strlen(szTerraLoginName) < 2)
         return sc::db::DB_ERROR;
     
     std::string Query2(
         sc::string::format(
-	        "{call terra_user_verify('%s','X','X','X','%s',%d,%d,?)}", szTerraLoginName, szUsrIP, nSvrGrp, nSvrNum));
+	        "{call terra_user_verify('%s','X','X','X','%s',%d,%d,?)}", OdbcUserCheckDetail::EscapeSqlString(szTerraLoginName).c_str(), OdbcUserCheckDetail::SanitizeSafeIp(szUsrIP).c_str(), nSvrGrp, nSvrNum));
 
 	return m_pUserDB->ExecuteSpInt(Query2);
 }
 
 
 /**
-* ±Û·Î¹ú ¼­ºñ½º
-* ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.	
-* \param szUsrID »ç¿ëÀÚ ID
-* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
-* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-* \param nSvrGrp ¼­¹ö±×·ì
-* \param nSvrNum ¼­¹ö¹øÈ£
-* \return DB ÀÎÁõÈÄ °á°ú°ª
+* ê¸€ë¡œë²Œ ì„œë¹„ìŠ¤
+* ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.	
+* \param szUsrID ì‚¬ìš©ì ID
+* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
+* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+* \param nSvrGrp ì„œë²„ê·¸ë£¹
+* \param nSvrNum ì„œë²„ë²ˆí˜¸
+* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 */
 int	COdbcManager::GsUserCheck(
 	const TCHAR* szUsrID,
@@ -726,10 +814,10 @@ int	COdbcManager::GsUserCheck(
 	int nSvrNum)
 {
 	
-	/// SQL ¹®¿¡¼­ ' ´Â ¹®ÀÚ¿­ÀÇ ³¡À» ³ªÅ¸³»±â ¶§¹®¿¡
-	/// ' ¸¦ '' ·Î Ä¡È¯ÇØ¾ß ÇÑ´Ù.
-	/// DB:{?=call user_verify('ÿ?,'±±?ó³ó¿ÿÿÿ?,'61.57.175.205',1,0, ?)}
-	/// À§¿Í°°ÀÌ ¹®ÀÚ¿­ Áß°£¿¡ ' °¡ »ğÀÔµÇ¾î ÀÖÀ»°æ¿ì ¿¡·¯°¡ ¹ß»ıÇÏ°Ô µÈ´Ù.
+	/// SQL ë¬¸ì—ì„œ ' ëŠ” ë¬¸ìì—´ì˜ ëì„ ë‚˜íƒ€ë‚´ê¸° ë•Œë¬¸ì—
+	/// ' ë¥¼ '' ë¡œ ì¹˜í™˜í•´ì•¼ í•œë‹¤.
+	/// DB:{?=call user_verify('??,'êµ‡?è»Šç’¨????,'61.57.175.205',1,0, ?)}
+	/// ìœ„ì™€ê°™ì´ ë¬¸ìì—´ ì¤‘ê°„ì— ' ê°€ ì‚½ì…ë˜ì–´ ìˆì„ê²½ìš° ì—ëŸ¬ê°€ ë°œìƒí•˜ê²Œ ëœë‹¤.
     std::string strUserID(szUsrID);
     sc::string::trim(strUserID);
     sc::string::replaceForDb(strUserID);
@@ -743,7 +831,7 @@ int	COdbcManager::GsUserCheck(
             "{call gs_user_verify('%s','%s','%s',%d,%d,?)}", 
             strUserID.c_str(),
             strPasswd.c_str(),
-            szUsrIP,
+            OdbcUserCheckDetail::SanitizeSafeIp(szUsrIP).c_str(),
             nSvrGrp,
             nSvrNum));
 
@@ -751,14 +839,14 @@ int	COdbcManager::GsUserCheck(
 }
 
 /**
-* EU ¼­ºñ½º
-* ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.	
-* \param szUsrID »ç¿ëÀÚ ID
-* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
-* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-* \param nSvrGrp ¼­¹ö±×·ì
-* \param nSvrNum ¼­¹ö¹øÈ£
-* \return DB ÀÎÁõÈÄ °á°ú°ª
+* EU ì„œë¹„ìŠ¤
+* ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.	
+* \param szUsrID ì‚¬ìš©ì ID
+* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
+* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+* \param nSvrGrp ì„œë²„ê·¸ë£¹
+* \param nSvrNum ì„œë²„ë²ˆí˜¸
+* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 */
 int	COdbcManager::GmUserCheck(
 							  const TCHAR* szUsrID,
@@ -768,10 +856,10 @@ int	COdbcManager::GmUserCheck(
 							  int nSvrNum )
 {
 
-	/// SQL ¹®¿¡¼­ ' ´Â ¹®ÀÚ¿­ÀÇ ³¡À» ³ªÅ¸³»±â ¶§¹®¿¡
-	/// ' ¸¦ '' ·Î Ä¡È¯ÇØ¾ß ÇÑ´Ù.
-	/// DB:{?=call user_verify('ÿ?,'±±?ó³ó¿ÿÿÿ?,'61.57.175.205',1,0, ?)}
-	/// À§¿Í°°ÀÌ ¹®ÀÚ¿­ Áß°£¿¡ ' °¡ »ğÀÔµÇ¾î ÀÖÀ»°æ¿ì ¿¡·¯°¡ ¹ß»ıÇÏ°Ô µÈ´Ù.
+	/// SQL ë¬¸ì—ì„œ ' ëŠ” ë¬¸ìì—´ì˜ ëì„ ë‚˜íƒ€ë‚´ê¸° ë•Œë¬¸ì—
+	/// ' ë¥¼ '' ë¡œ ì¹˜í™˜í•´ì•¼ í•œë‹¤.
+	/// DB:{?=call user_verify('??,'êµ‡?è»Šç’¨????,'61.57.175.205',1,0, ?)}
+	/// ìœ„ì™€ê°™ì´ ë¬¸ìì—´ ì¤‘ê°„ì— ' ê°€ ì‚½ì…ë˜ì–´ ìˆì„ê²½ìš° ì—ëŸ¬ê°€ ë°œìƒí•˜ê²Œ ëœë‹¤.
 	std::string strUserID( szUsrID );
 	sc::string::trim( strUserID );
 	sc::string::replaceForDb( strUserID );
@@ -785,7 +873,7 @@ int	COdbcManager::GmUserCheck(
 		"{call gm_user_verify('%s','%s','%s',%d,%d,?)}", 
 		strUserID.c_str(),
 		strPasswd.c_str(),
-		szUsrIP,
+		OdbcUserCheckDetail::SanitizeSafeIp(szUsrIP).c_str(),
 		nSvrGrp,
 		nSvrNum ) );
 
@@ -793,14 +881,14 @@ int	COdbcManager::GmUserCheck(
 }
 
 /**
-* US ¼­ºñ½º
-* ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.	
-* \param szUsrID »ç¿ëÀÚ ID
-* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
-* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-* \param nSvrGrp ¼­¹ö±×·ì
-* \param nSvrNum ¼­¹ö¹øÈ£
-* \return DB ÀÎÁõÈÄ °á°ú°ª
+* US ì„œë¹„ìŠ¤
+* ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.	
+* \param szUsrID ì‚¬ìš©ì ID
+* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
+* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+* \param nSvrGrp ì„œë²„ê·¸ë£¹
+* \param nSvrNum ì„œë²„ë²ˆí˜¸
+* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 */
 int	COdbcManager::UsUserCheck(
 							  const TCHAR* szUsrID,
@@ -810,10 +898,10 @@ int	COdbcManager::UsUserCheck(
 							  int nSvrNum )
 {
 
-	/// SQL ¹®¿¡¼­ ' ´Â ¹®ÀÚ¿­ÀÇ ³¡À» ³ªÅ¸³»±â ¶§¹®¿¡
-	/// ' ¸¦ '' ·Î Ä¡È¯ÇØ¾ß ÇÑ´Ù.
-	/// DB:{?=call user_verify('ÿ?,'±±?ó³ó¿ÿÿÿ?,'61.57.175.205',1,0, ?)}
-	/// À§¿Í°°ÀÌ ¹®ÀÚ¿­ Áß°£¿¡ ' °¡ »ğÀÔµÇ¾î ÀÖÀ»°æ¿ì ¿¡·¯°¡ ¹ß»ıÇÏ°Ô µÈ´Ù.
+	/// SQL ë¬¸ì—ì„œ ' ëŠ” ë¬¸ìì—´ì˜ ëì„ ë‚˜íƒ€ë‚´ê¸° ë•Œë¬¸ì—
+	/// ' ë¥¼ '' ë¡œ ì¹˜í™˜í•´ì•¼ í•œë‹¤.
+	/// DB:{?=call user_verify('??,'êµ‡?è»Šç’¨????,'61.57.175.205',1,0, ?)}
+	/// ìœ„ì™€ê°™ì´ ë¬¸ìì—´ ì¤‘ê°„ì— ' ê°€ ì‚½ì…ë˜ì–´ ìˆì„ê²½ìš° ì—ëŸ¬ê°€ ë°œìƒí•˜ê²Œ ëœë‹¤.
 	std::string strUserID( szUsrID );
 	sc::string::trim( strUserID );
 	sc::string::replaceForDb( strUserID );
@@ -827,7 +915,7 @@ int	COdbcManager::UsUserCheck(
 		"{call us_user_verify('%s','%s','%s',%d,%d,?)}", 
 		strUserID.c_str(),
 		strPasswd.c_str(),
-		szUsrIP,
+		OdbcUserCheckDetail::SanitizeSafeIp(szUsrIP).c_str(),
 		nSvrGrp,
 		nSvrNum ) );
 
@@ -836,9 +924,9 @@ int	COdbcManager::UsUserCheck(
 
 /**
 * Daum
-* À¯ÀúÀÇ ÆĞ½º¿öµå¸¦ ³Ö°Å³ª Ã¼Å©ÇÑ´Ù.
+* ìœ ì €ì˜ íŒ¨ìŠ¤ì›Œë“œë¥¼ ë„£ê±°ë‚˜ ì²´í¬í•œë‹¤.
 * \param szDaumGID Daum UserGID
-* \param szDaumPass »ç¿ëÀÚ ÆĞ½º¿öµå
+* \param szDaumPass ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
 * \return 
 */
 int COdbcManager::DaumUserPassCheck(const TCHAR* szDaumGID, const TCHAR* szDaumPasswd, int nCheckFlag)
@@ -851,9 +939,9 @@ int COdbcManager::DaumUserPassCheck(const TCHAR* szDaumGID, const TCHAR* szDaumP
 
 /**
 * Terra
-* À¯ÀúÀÇ ÆĞ½º¿öµå¸¦ ³Ö°Å³ª Ã¼Å©ÇÑ´Ù.
+* ìœ ì €ì˜ íŒ¨ìŠ¤ì›Œë“œë¥¼ ë„£ê±°ë‚˜ ì²´í¬í•œë‹¤.
 * \param szTID Terra UserID
-* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
+* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
 * \return 
 */
 int COdbcManager::TerraUserPassCheck(const TCHAR* szTID, const TCHAR* szPasswd, int	nCheckFlag)
@@ -867,9 +955,9 @@ int COdbcManager::TerraUserPassCheck(const TCHAR* szTID, const TCHAR* szPasswd, 
 
 /**
 * Excite
-* À¯ÀúÀÇ ÆĞ½º¿öµå¸¦ ³Ö°Å³ª Ã¼Å©ÇÑ´Ù.
+* ìœ ì €ì˜ íŒ¨ìŠ¤ì›Œë“œë¥¼ ë„£ê±°ë‚˜ ì²´í¬í•œë‹¤.
 * \param szUID Excite UserID
-* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
+* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
 * \return 
 */
 int COdbcManager::ExciteUserPassCheck(const TCHAR* szUID, const TCHAR* szUserID, const TCHAR* szPasswd, int	nCheckFlag)
@@ -881,9 +969,9 @@ int COdbcManager::ExciteUserPassCheck(const TCHAR* szUID, const TCHAR* szUserID,
 }
 
 //! Thailand
-//! »ç¿ëÀÚÀÇ PC¹æ Å¬·¡½º¸¦ Ã¼Å©ÇÑ´Ù.	
-//! \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-//! \return DB ÀÎÁõÈÄ °á°ú°ª
+//! ì‚¬ìš©ìì˜ PCë°© í´ë˜ìŠ¤ë¥¼ ì²´í¬í•œë‹¤.	
+//! \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+//! \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 int	COdbcManager::ThaiUserClassCheck(const TCHAR* szUsrIP)
 {
 	SQLRETURN	sReturn = 0;
@@ -893,7 +981,7 @@ int	COdbcManager::ThaiUserClassCheck(const TCHAR* szUsrIP)
 	char		temp1[2] = "B";
 	char		temp2[2] = "C";
 
-	// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+	// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
     std::tr1::shared_ptr<db::ODBC_STMT> spConn = m_pThaiDB->GetConnection();
 //	ODBC_STMT* pConn = m_pUserDB->GetConnection();
 	if (!spConn)
@@ -903,14 +991,14 @@ int	COdbcManager::ThaiUserClassCheck(const TCHAR* szUsrIP)
 	
     std::string Query(
         sc::string::format(
-            "SELECT CC_CLASS FROM dbo.TB_CC_IP WHERE CC_IP='%s'", szUsrIP));
+            "SELECT CC_CLASS FROM dbo.TB_CC_IP WHERE CC_IP='%s'", OdbcUserCheckDetail::SanitizeSafeIp(szUsrIP).c_str()));
 
 	sReturn = ::SQLExecDirect(spConn->hStmt, (SQLCHAR*) Query.c_str(), SQL_NTS);
 	if ((sReturn != SQL_SUCCESS) && (sReturn != SQL_SUCCESS_WITH_INFO)) 
 	{
         Print(Query);
 		Print(GetErrorString(spConn->hStmt));
-		// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+		// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
 		//m_pThaiDB->FreeConnection(spConn);
 //		m_pUserDB->FreeConnection(pConn);
 		return sc::db::DB_ERROR;
@@ -924,11 +1012,11 @@ int	COdbcManager::ThaiUserClassCheck(const TCHAR* szUsrIP)
 			{
                 Print(Query);
 		        Print(GetErrorString(spConn->hStmt));
-				// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+				// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
 				//m_pThaiDB->FreeConnection(spConn);
 				//m_pUserDB->FreeConnection(pConn);
 
-				//strTemp.freeze( false );	// Note : std::strstreamÀÇ freeze. ¾È ÇÏ¸é Leak ¹ß»ı.
+				//strTemp.freeze( false );	// Note : std::strstreamì˜ freeze. ì•ˆ í•˜ë©´ Leak ë°œìƒ.
 				return sc::db::DB_ERROR;
 			}
  			if (sReturn == SQL_SUCCESS || sReturn == SQL_SUCCESS_WITH_INFO)
@@ -959,7 +1047,7 @@ int	COdbcManager::ThaiUserClassCheck(const TCHAR* szUsrIP)
 		}
 	}
 
-	// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+	// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
 	//m_pThaiDB->FreeConnection(spConn);
 //	m_pUserDB->FreeConnection(pConn);
 
@@ -968,9 +1056,9 @@ int	COdbcManager::ThaiUserClassCheck(const TCHAR* szUsrIP)
 
 /**
 * Malaysia
-* »ç¿ëÀÚÀÇ PC¹æ Å¬·¡½º¸¦ Ã¼Å©ÇÑ´Ù.
-* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-* \return DB ÀÎÁõÈÄ °á°ú°ª
+* ì‚¬ìš©ìì˜ PCë°© í´ë˜ìŠ¤ë¥¼ ì²´í¬í•œë‹¤.
+* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 */
 int	COdbcManager::MyUserClassCheck(
 			const TCHAR* szUsrIP)
@@ -983,7 +1071,7 @@ int	COdbcManager::MyUserClassCheck(
 	char		temp2[2] = "C";
 	char		temp3[2] = "D";
 
-	// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+	// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
 
     std::tr1::shared_ptr<db::ODBC_STMT> spConn = m_pMalaysiaDB->GetConnection();
 //	ODBC_STMT* pConn = m_pUserDB->GetConnection();
@@ -993,14 +1081,14 @@ int	COdbcManager::MyUserClassCheck(
 	
     std::string Query(
         sc::string::format(
-            "SELECT CC_CLASS FROM dbo.TB_CC_IP WHERE CC_IP='%s'", szUsrIP));
+            "SELECT CC_CLASS FROM dbo.TB_CC_IP WHERE CC_IP='%s'", OdbcUserCheckDetail::SanitizeSafeIp(szUsrIP).c_str()));
 
 	sReturn = ::SQLExecDirect(spConn->hStmt, (SQLCHAR*) Query.c_str(), SQL_NTS);
 	if ((sReturn != SQL_SUCCESS) && (sReturn != SQL_SUCCESS_WITH_INFO)) 
 	{
         Print(Query);
 		Print(GetErrorString(spConn->hStmt));
-		// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+		// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
 		//m_pMalaysiaDB->FreeConnection(spConn);
 		// m_pUserDB->FreeConnection(pConn);
 		return sc::db::DB_ERROR;
@@ -1014,7 +1102,7 @@ int	COdbcManager::MyUserClassCheck(
 			{
                 Print(Query);
 		        Print(GetErrorString(spConn->hStmt));
-				// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+				// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
 				//m_pMalaysiaDB->FreeConnection(spConn);
 				// m_pUserDB->FreeConnection(pConn);
 
@@ -1052,7 +1140,7 @@ int	COdbcManager::MyUserClassCheck(
 		}
 	}
 
-	// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+	// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
 	//m_pMalaysiaDB->FreeConnection(spConn);
 //	m_pUserDB->FreeConnection(pConn);
 
@@ -1061,10 +1149,10 @@ int	COdbcManager::MyUserClassCheck(
 
 
 /**
-* ÇÊ¸®ÇÉ
-* »ç¿ëÀÚÀÇ PC¹æ Å¬·¡½º¸¦ Ã¼Å©ÇÑ´Ù.
-* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-* \return DB ÀÎÁõÈÄ °á°ú°ª
+* í•„ë¦¬í•€
+* ì‚¬ìš©ìì˜ PCë°© í´ë˜ìŠ¤ë¥¼ ì²´í¬í•œë‹¤.
+* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 */
 int	COdbcManager::PhUserClassCheck(const TCHAR* szUsrIP)
 {
@@ -1076,8 +1164,8 @@ int	COdbcManager::PhUserClassCheck(const TCHAR* szUsrIP)
 	char		temp2[2] = "C";
 	char		temp3[2] = "D";
 
-	// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
-	//	IPº¸³Ê½º
+	// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
+	//	IPë³´ë„ˆìŠ¤
 	std::tr1::shared_ptr<db::ODBC_STMT> spConn = m_pUserDB->GetConnection();
 //	ODBC_STMT* pConn = m_pUserDB->GetConnection();
 	if (!spConn)
@@ -1102,7 +1190,7 @@ int	COdbcManager::PhUserClassCheck(const TCHAR* szUsrIP)
 	{
         Print(Query);
 		Print(GetErrorString(spConn->hStmt));
-		// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+		// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
 		//m_pTerraDB->FreeConnection(spConn);
 //		m_pUserDB->FreeConnection(pConn);
 		return sc::db::DB_ERROR;
@@ -1116,7 +1204,7 @@ int	COdbcManager::PhUserClassCheck(const TCHAR* szUsrIP)
 			{
                 Print(Query);
 		        Print(GetErrorString(spConn->hStmt));
-				// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+				// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
 				//m_pTerraDB->FreeConnection(spConn);
 //				m_pUserDB->FreeConnection(pConn);
 				return sc::db::DB_ERROR;
@@ -1153,7 +1241,7 @@ int	COdbcManager::PhUserClassCheck(const TCHAR* szUsrIP)
 		}
 	}
 
-	// ³»ºÎ Å×½ºÆ®¸¦ À§ÇØ¼­ UserDB OpenÀ¸·Î Å×½ºÆ®¸¦ À§ÇØ¼­ ¼öÁ¤
+	// ë‚´ë¶€ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ UserDB Openìœ¼ë¡œ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ ìˆ˜ì •
 	//m_pTerraDB->FreeConnection(spConn);
 //	m_pUserDB->FreeConnection(pConn);
 
@@ -1502,4 +1590,128 @@ int COdbcManager::GSChangePassword(const char* id, const char* oldPassword,
     }
     bool complete=(status==SQL_NO_DATA && outputLength!=SQL_NULL_DATA);
     return complete && result>=gspassword::OK && result<=gspassword::SERVICE_ERROR ? result : gspassword::SERVICE_ERROR;
+}
+
+int COdbcManager::CheckPCID(
+	const TCHAR* szUsrID,
+	const TCHAR* szUsrIP,
+	const TCHAR* szHWID,
+	const TCHAR* szMAC)
+{
+	if (!m_pUserDB)
+		return 0;
+
+	std::tr1::shared_ptr<db::ODBC_STMT> spConn = m_pUserDB->GetConnection();
+	if (!spConn || !spConn->hStmt)
+	{
+		sc::writeLogError(std::string("[PCID] CheckPCID failed to acquire UserDB ODBC connection; failing open."));
+		return 0;
+	}
+
+	SQLHSTMT hStmt = spConn->hStmt;
+	OdbcUserCheckDetail::CScopedStmtReset stmtReset(hStmt);
+
+	::SQLFreeStmt(hStmt, SQL_CLOSE);
+	::SQLFreeStmt(hStmt, SQL_RESET_PARAMS);
+	::SQLSetStmtAttr(hStmt, SQL_ATTR_QUERY_TIMEOUT, reinterpret_cast<SQLPOINTER>(5), 0);
+
+	// Step 1: Verify dbo.sp_GSCheckPCID exists before binding parameters.
+	SQLRETURN sCheck = ::SQLExecDirect(
+		hStmt,
+		reinterpret_cast<SQLCHAR*>(const_cast<char*>("SELECT OBJECT_ID(N'dbo.sp_GSCheckPCID', N'P')")),
+		SQL_NTS);
+	if (sCheck != SQL_SUCCESS && sCheck != SQL_SUCCESS_WITH_INFO)
+	{
+		static volatile LONG s_bWarnedCheckFail = 0;
+		if (::InterlockedCompareExchange(&s_bWarnedCheckFail, 1, 0) == 0)
+		{
+			sc::writeLogWarn(std::string("[PCID] Failed to probe dbo.sp_GSCheckPCID on RanUser; failing open."));
+		}
+		return 0;
+	}
+
+	bool bSpExists = false;
+	SQLINTEGER nObjectId = 0;
+	SQLLEN cbObjectId = SQL_NULL_DATA;
+	SQLRETURN sFetch = ::SQLFetch(hStmt);
+	if (sFetch == SQL_SUCCESS || sFetch == SQL_SUCCESS_WITH_INFO)
+	{
+		SQLRETURN sGet = ::SQLGetData(hStmt, 1, SQL_C_SLONG, &nObjectId, sizeof(nObjectId), &cbObjectId);
+		if (SQL_SUCCEEDED(sGet) && cbObjectId != SQL_NULL_DATA && nObjectId != 0)
+			bSpExists = true;
+	}
+
+	::SQLFreeStmt(hStmt, SQL_CLOSE);
+	::SQLFreeStmt(hStmt, SQL_RESET_PARAMS);
+
+	if (!bSpExists)
+	{
+		static volatile LONG s_bWarnedMissingSp = 0;
+		if (::InterlockedCompareExchange(&s_bWarnedMissingSp, 1, 0) == 0)
+		{
+			sc::writeLogWarn(std::string("[PCID] sp_GSCheckPCID not installed on RanUser; failing open."));
+		}
+		return 0;
+	}
+
+	// Step 2: Parameterized call to dbo.sp_GSCheckPCID(?, ?, ?, ?, ?)
+	const std::string strUserID = OdbcUserCheckDetail::SanitizeBoundedUserId(szUsrID);
+	const std::string strUserIP = OdbcUserCheckDetail::SanitizeSafeIp(szUsrIP);
+	const std::string strHWID   = OdbcUserCheckDetail::SanitizePcidToken(szHWID);
+	const std::string strMAC    = OdbcUserCheckDetail::SanitizePcidToken(szMAC);
+
+	char szParamUser[51] = { 0 };
+	char szParamIP[46]   = { 0 };
+	char szParamHWID[129] = { 0 };
+	char szParamMAC[129]  = { 0 };
+
+	::StringCchCopyA(szParamUser, sizeof(szParamUser), strUserID.c_str());
+	::StringCchCopyA(szParamIP, sizeof(szParamIP), strUserIP.c_str());
+	::StringCchCopyA(szParamHWID, sizeof(szParamHWID), strHWID.c_str());
+	::StringCchCopyA(szParamMAC, sizeof(szParamMAC), strMAC.c_str());
+
+	SQLLEN cbUser = SQL_NTS;
+	SQLLEN cbIP   = SQL_NTS;
+	SQLLEN cbHWID = SQL_NTS;
+	SQLLEN cbMAC  = SQL_NTS;
+	SQLINTEGER nReturn = 0;
+	SQLLEN cbReturn = 0;
+
+	if (!SQL_SUCCEEDED(::SQLBindParameter(hStmt, 1, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR, 50, 0, szParamUser, sizeof(szParamUser), &cbUser)) ||
+		!SQL_SUCCEEDED(::SQLBindParameter(hStmt, 2, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR, 45, 0, szParamIP, sizeof(szParamIP), &cbIP)) ||
+		!SQL_SUCCEEDED(::SQLBindParameter(hStmt, 3, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR, 128, 0, szParamHWID, sizeof(szParamHWID), &cbHWID)) ||
+		!SQL_SUCCEEDED(::SQLBindParameter(hStmt, 4, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR, 128, 0, szParamMAC, sizeof(szParamMAC), &cbMAC)) ||
+		!SQL_SUCCEEDED(::SQLBindParameter(hStmt, 5, SQL_PARAM_OUTPUT, SQL_C_SLONG, SQL_INTEGER, 0, 0, &nReturn, sizeof(nReturn), &cbReturn)))
+	{
+		sc::writeLogError(std::string("[PCID] SQLBindParameter failed for dbo.sp_GSCheckPCID; failing open."));
+		return 0;
+	}
+
+	SQLRETURN sExec = ::SQLExecDirect(
+		hStmt,
+		reinterpret_cast<SQLCHAR*>(const_cast<char*>("{call dbo.sp_GSCheckPCID(?, ?, ?, ?, ?)}")),
+		SQL_NTS);
+
+	if (SQL_SUCCEEDED(sExec))
+	{
+		SQLRETURN sMore = SQL_SUCCESS;
+		do
+		{
+			sMore = ::SQLMoreResults(hStmt);
+		} while (SQL_SUCCEEDED(sMore));
+
+		if (sMore == SQL_NO_DATA && cbReturn != SQL_NULL_DATA)
+		{
+			if (nReturn == 1 || nReturn == 2)
+				return static_cast<int>(nReturn);
+			return 0;
+		}
+	}
+	else
+	{
+		Print(GetErrorString(hStmt));
+		sc::writeLogError(std::string("[PCID] SQLExecDirect failed for dbo.sp_GSCheckPCID; failing open."));
+	}
+
+	return 0;
 }

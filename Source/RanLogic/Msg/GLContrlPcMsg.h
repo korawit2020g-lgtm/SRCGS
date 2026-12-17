@@ -22,102 +22,102 @@ enum EMSNS_RESULT
 
 enum EMBUS_TAKE
 {
-	EMBUS_TAKE_FAIL			= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMBUS_TAKE_OK			= 1,	//	Å¾½Â ¼º°ø.
-	EMBUS_TAKE_TICKET		= 2,	//	Æ¼ÄÏ ºÎÁ·.
-	EMBUS_TAKE_CONDITION	= 3,	//	Å¾½Â ¿©°ÇÀÌ ¾ÈµÊ.
-	EMBUS_TAKE_PK_LEVEL		= 4,	//	pk ¼ºÇâÀÌ ³·¾Æ¼­ Å¾½Â ºÒ°¡´É.
+	EMBUS_TAKE_FAIL			= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMBUS_TAKE_OK			= 1,	//	íƒ‘ìŠ¹ ì„±ê³µ.
+	EMBUS_TAKE_TICKET		= 2,	//	í‹°ì¼“ ë¶€ì¡±.
+	EMBUS_TAKE_CONDITION	= 3,	//	íƒ‘ìŠ¹ ì—¬ê±´ì´ ì•ˆë¨.
+	EMBUS_TAKE_PK_LEVEL		= 4,	//	pk ì„±í–¥ì´ ë‚®ì•„ì„œ íƒ‘ìŠ¹ ë¶ˆê°€ëŠ¥.
 };
 
 enum EMTAXI_TAKE
 {
-	EMTAXI_TAKE_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMTAXI_TAKE_OK			= 1,	//	Å¾½Â ¼º°ø.
-	EMTAXI_TAKE_TICKET		= 2,	//	Æ¼ÄÏ ºÎÁ·.
-	EMTAXI_TAKE_MONEY		= 3,	//	±Ý¾× ºÎÁ·.
-	EMTAXI_TAKE_CONDITION	= 4,	//	Å¾½Â ¿©°ÇÀÌ ¾ÈµÊ.
-	EMTAXI_TAKE_MAPFAIL		= 5,	//  ¸Ê ¿À·ù
-	EMTAXI_TAKE_STATIONFAIL	= 6,	//  Á¤·ùÀå ¿À·ù
-	EMTAXI_TAKE_NPCFAIL		= 7,	//	NPC ¼³Á¤ ¿À·ù
+	EMTAXI_TAKE_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMTAXI_TAKE_OK			= 1,	//	íƒ‘ìŠ¹ ì„±ê³µ.
+	EMTAXI_TAKE_TICKET		= 2,	//	í‹°ì¼“ ë¶€ì¡±.
+	EMTAXI_TAKE_MONEY		= 3,	//	ê¸ˆì•¡ ë¶€ì¡±.
+	EMTAXI_TAKE_CONDITION	= 4,	//	íƒ‘ìŠ¹ ì—¬ê±´ì´ ì•ˆë¨.
+	EMTAXI_TAKE_MAPFAIL		= 5,	//  ë§µ ì˜¤ë¥˜
+	EMTAXI_TAKE_STATIONFAIL	= 6,	//  ì •ë¥˜ìž¥ ì˜¤ë¥˜
+	EMTAXI_TAKE_NPCFAIL		= 7,	//	NPC ì„¤ì • ì˜¤ë¥˜
 };
 
 enum EMREQ_FIRECRACKER_FB
 {
-	EMREQ_FIRECRACKER_FB_FAIL	= 0,	//	ÀÏ¹Ý ¿À·ù.
-	EMREQ_FIRECRACKER_FB_OK		= 1,	//	»ç¿ë ¼º°ø.
-	EMREQ_FIRECRACKER_FB_NOITEM	= 2,	//	¾ÆÀÌÅÛ ¿À·ù.
+	EMREQ_FIRECRACKER_FB_FAIL	= 0,	//	ì¼ë°˜ ì˜¤ë¥˜.
+	EMREQ_FIRECRACKER_FB_OK		= 1,	//	ì‚¬ìš© ì„±ê³µ.
+	EMREQ_FIRECRACKER_FB_NOITEM	= 2,	//	ì•„ì´í…œ ì˜¤ë¥˜.
 };
 
-//---------- ÄÉ¸¯ÅÍ ºÎÈ° resurrection -----------;
+//---------- ì¼€ë¦­í„° ë¶€í™œ resurrection -----------;
 enum EMRESURRECTION_TYPE
 {
-    EM_RESURRECTION_NOMAL               = 0x0001,  // ÀÏ¹ÝÀûÀÎ ºÎÈ° ( ½ÃÀÛ Àå¼Ò¿¡¼­ ºÎÈ° );
-    EM_RESURRECTION_SPECIAL             = 0x0002,  // Æ¯¼ö ºÎÈ° ( °æÇèÄ¡ ºÎÈ° : °æÇèÄ¡¸¦ ¼Ò¸ðÇÏ¿© ÇöÀç Àå¼Ò¿¡¼­ ºÎÈ° );
-    EM_RESURRECTION_SPECIAL_ITEM        = 0x0004,  // Æ¯¼ö ºÎÈ° + ¾ÆÀÌÅÛ ( ±ÍÈ¯ÁÖ ºÎÈ° : ±ÍÈ¥ÁÖ ¾ÆÀÌÅÛÀ» ÀÌ¿ë °æÇèÄ¡ ¼Ò¸ð¾øÀÌ ÇöÀç Àå¼Ò¿¡¼­ ºÎÈ° );
-    EM_RESURRECTION_SKILL               = 0x0008,  // ½ºÅ³ ºÎÈ° ( ½ºÅ³ÀÌ³ª È¿°ú¿¡ ÀÇÇØ¼­ ÇöÀç Àå¼Ò¿¡¼­ ºÎÈ° );
+    EM_RESURRECTION_NOMAL               = 0x0001,  // ì¼ë°˜ì ì¸ ë¶€í™œ ( ì‹œìž‘ ìž¥ì†Œì—ì„œ ë¶€í™œ );
+    EM_RESURRECTION_SPECIAL             = 0x0002,  // íŠ¹ìˆ˜ ë¶€í™œ ( ê²½í—˜ì¹˜ ë¶€í™œ : ê²½í—˜ì¹˜ë¥¼ ì†Œëª¨í•˜ì—¬ í˜„ìž¬ ìž¥ì†Œì—ì„œ ë¶€í™œ );
+    EM_RESURRECTION_SPECIAL_ITEM        = 0x0004,  // íŠ¹ìˆ˜ ë¶€í™œ + ì•„ì´í…œ ( ê·€í™˜ì£¼ ë¶€í™œ : ê·€í˜¼ì£¼ ì•„ì´í…œì„ ì´ìš© ê²½í—˜ì¹˜ ì†Œëª¨ì—†ì´ í˜„ìž¬ ìž¥ì†Œì—ì„œ ë¶€í™œ );
+    EM_RESURRECTION_SKILL               = 0x0008,  // ìŠ¤í‚¬ ë¶€í™œ ( ìŠ¤í‚¬ì´ë‚˜ íš¨ê³¼ì— ì˜í•´ì„œ í˜„ìž¬ ìž¥ì†Œì—ì„œ ë¶€í™œ );
 
-    EM_RESURRECTION_FORCED              = 0x0010,  // °­Á¦ ºÎÈ° ( Æ¯¼ö ÄÁÅÙÃ÷¿¡ ÀÇÇØ¼­ °­Á¦ÀûÀ¸·Î ºÎÈ° );
+    EM_RESURRECTION_FORCED              = 0x0010,  // ê°•ì œ ë¶€í™œ ( íŠ¹ìˆ˜ ì»¨í…ì¸ ì— ì˜í•´ì„œ ê°•ì œì ìœ¼ë¡œ ë¶€í™œ );
 
-    EM_RESURRECTION_ALL                 = 0x00ff,  // ¸ðµç ºÎÈ°;
+    EM_RESURRECTION_ALL                 = 0x00ff,  // ëª¨ë“  ë¶€í™œ;
 
-    EM_RESURRECTION_DISABLE_SKILL       = 0x0800,  // ½ºÅ³ ºÎÈ° ºÒ°¡´É ÇÃ·¡±×;
+    EM_RESURRECTION_DISABLE_SKILL       = 0x0800,  // ìŠ¤í‚¬ ë¶€í™œ ë¶ˆê°€ëŠ¥ í”Œëž˜ê·¸;
 
-    EM_RESURRECTION_TYPE_NOT_SET        = 0x1000,  // ºÎÈ° Å¸ÀÔ ¹Ì¼³Á¤ Áß;
+    EM_RESURRECTION_TYPE_NOT_SET        = 0x1000,  // ë¶€í™œ íƒ€ìž… ë¯¸ì„¤ì • ì¤‘;
 };
 
 enum EMREQ_RESURRECT_NOMAL_FB
 {
-    EMREQ_RESURRECT_NOMAL_FB_ENTRY_FAIL    = 0,    // ºÎÈ°¿¡ ÀÇÇÑ ¸ÊÀÌµ¿ ¶§ ¸Ê ÁøÀÔ Á¶°Ç ½ÇÆÐ;
-    EMREQ_RESURRECT_NOMAL_FB_OK            = 1,    // ºÎÈ° ¼º°ø;
+    EMREQ_RESURRECT_NOMAL_FB_ENTRY_FAIL    = 0,    // ë¶€í™œì— ì˜í•œ ë§µì´ë™ ë•Œ ë§µ ì§„ìž… ì¡°ê±´ ì‹¤íŒ¨;
+    EMREQ_RESURRECT_NOMAL_FB_OK            = 1,    // ë¶€í™œ ì„±ê³µ;
 };
 
 enum EMREQ_RESURRECT_SPECIAL_ITEM_FB
 {
-    EMREQ_RESURRECT_SPECIAL_ITEM_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-    EMREQ_RESURRECT_SPECIAL_ITEM_FB_OK			= 1,	//	»ç¿ë¼º°ø.
-    EMREQ_RESURRECT_SPECIAL_ITEM_FB_NOITEM		= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-    EMREQ_RESURRECT_SPECIAL_ITEM_FB_NOTUSE		= 3,	//	»ç¿ë ºÒ°¡´ÉÇÑ Áö¿ª.
-    EMREQ_RESURRECT_SPECIAL_ITEM_FB_COOLTIME	= 4,	//	¾ÆÀÌÅÛ ÄðÅ¸ÀÓ
+    EMREQ_RESURRECT_SPECIAL_ITEM_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+    EMREQ_RESURRECT_SPECIAL_ITEM_FB_OK			= 1,	//	ì‚¬ìš©ì„±ê³µ.
+    EMREQ_RESURRECT_SPECIAL_ITEM_FB_NOITEM		= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+    EMREQ_RESURRECT_SPECIAL_ITEM_FB_NOTUSE		= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥í•œ ì§€ì—­.
+    EMREQ_RESURRECT_SPECIAL_ITEM_FB_COOLTIME	= 4,	//	ì•„ì´í…œ ì¿¨íƒ€ìž„
 };
 
 enum EMREQ_RESURRECT_SPECIAL_FB
 {
-    EMREQ_RESURRECT_SPECIAL_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-    EMREQ_RESURRECT_SPECIAL_FB_OK		= 1,	//	»ç¿ë¼º°ø.
-    EMREQ_RESURRECT_SPECIAL_FB_NOMONEY	= 2,	//	µ·ÀÌ ºÎÁ·
-    EMREQ_RESURRECT_SPECIAL_FB_NOEXP	= 3,	//	È¸º¹ÇÒ °æÇèÄ¡°¡ ¾øÀ½
-    EMREQ_RESURRECT_SPECIAL_FB_NOTUSE	= 4,	//	»ç¿ë ºÒ°¡´ÉÇÑ Áö¿ª.
+    EMREQ_RESURRECT_SPECIAL_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+    EMREQ_RESURRECT_SPECIAL_FB_OK		= 1,	//	ì‚¬ìš©ì„±ê³µ.
+    EMREQ_RESURRECT_SPECIAL_FB_NOMONEY	= 2,	//	ëˆì´ ë¶€ì¡±
+    EMREQ_RESURRECT_SPECIAL_FB_NOEXP	= 3,	//	íšŒë³µí•  ê²½í—˜ì¹˜ê°€ ì—†ìŒ
+    EMREQ_RESURRECT_SPECIAL_FB_NOTUSE	= 4,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥í•œ ì§€ì—­.
 };
 //----------------------------------------------;
 
 enum EMREQ_RECOVERY_NPC_FB
 {
-	EMREQ_RECOVERY_NPC_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMREQ_RECOVERY_NPC_FB_OK		= 1,	//	»ç¿ë¼º°ø.
-	EMREQ_RECOVERY_NPC_FB_NOMONEY	= 2,	//	µ·ÀÌ ºÎÁ·
-	EMREQ_RECOVERY_NPC_FB_NOREEXP	= 3,	//	È¸º¹ÇÒ °æÇèÄ¡°¡ ¾øÀ½
-	EMREQ_RECOVERY_NPC_FB_NOTUSE	= 4,	//	»ç¿ë ºÒ°¡´ÉÇÑ Áö¿ª.
+	EMREQ_RECOVERY_NPC_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMREQ_RECOVERY_NPC_FB_OK		= 1,	//	ì‚¬ìš©ì„±ê³µ.
+	EMREQ_RECOVERY_NPC_FB_NOMONEY	= 2,	//	ëˆì´ ë¶€ì¡±
+	EMREQ_RECOVERY_NPC_FB_NOREEXP	= 3,	//	íšŒë³µí•  ê²½í—˜ì¹˜ê°€ ì—†ìŒ
+	EMREQ_RECOVERY_NPC_FB_NOTUSE	= 4,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥í•œ ì§€ì—­.
 };
 
 enum EMINVEN_HAIR_CHANGE_FB
 {
-	EMINVEN_HAIR_CHANGE_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_HAIR_CHANGE_FB_OK		= 1,	//	¼º°ø.
-	EMINVEN_HAIR_CHANGE_FB_NOITEM	= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_HAIR_CHANGE_FB_BADITEM	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_HAIR_CHANGE_FB_BADCLASS	= 4,	//	ÄÉ¸¯ÅÍ Á÷¾÷ÀÌ Æ²·Á¼­ »ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_HAIR_CHANGE_FB_COOLTIME = 5,	//	ÄðÅ¸ÀÓ ½ÇÆÐ~
+	EMINVEN_HAIR_CHANGE_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_HAIR_CHANGE_FB_OK		= 1,	//	ì„±ê³µ.
+	EMINVEN_HAIR_CHANGE_FB_NOITEM	= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_HAIR_CHANGE_FB_BADITEM	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_HAIR_CHANGE_FB_BADCLASS	= 4,	//	ì¼€ë¦­í„° ì§ì—…ì´ í‹€ë ¤ì„œ ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_HAIR_CHANGE_FB_COOLTIME = 5,	//	ì¿¨íƒ€ìž„ ì‹¤íŒ¨~
 };
 
-enum EMINVEN_COSTUM_COLOR_CHANGE_FB // ÄÚ½ºÆ¬ ¿°»ö °ü·Ã. by luxes.
+enum EMINVEN_COSTUM_COLOR_CHANGE_FB // ì½”ìŠ¤íŠ¬ ì—¼ìƒ‰ ê´€ë ¨. by luxes.
 {
-	EMINVEN_COSTUM_COLOR_CHANGE_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_COSTUM_COLOR_CHANGE_FB_OK		= 1,	//	¼º°ø.
-	EMINVEN_COSTUM_COLOR_CHANGE_FB_NOITEM	= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_COSTUM_COLOR_CHANGE_FB_BADITEM	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_COSTUM_COLOR_CHANGE_FB_BADCLASS	= 4,	//	ÄÉ¸¯ÅÍ Á÷¾÷ÀÌ Æ²·Á¼­ »ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_COSTUM_COLOR_CHANGE_FB_COOLTIME = 5,	//	ÄðÅ¸ÀÓ ½ÇÆÐ~
-	EMINVEN_COSTUM_COLOR_CHANGE_FB_RESTRICT = 6,	//	±â´É Á¦ÇÑÀÇ ÇÑ°è¸¦ ³Ñ¾î¼± ¿À·ù.
+	EMINVEN_COSTUM_COLOR_CHANGE_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_COSTUM_COLOR_CHANGE_FB_OK		= 1,	//	ì„±ê³µ.
+	EMINVEN_COSTUM_COLOR_CHANGE_FB_NOITEM	= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_COSTUM_COLOR_CHANGE_FB_BADITEM	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_COSTUM_COLOR_CHANGE_FB_BADCLASS	= 4,	//	ì¼€ë¦­í„° ì§ì—…ì´ í‹€ë ¤ì„œ ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_COSTUM_COLOR_CHANGE_FB_COOLTIME = 5,	//	ì¿¨íƒ€ìž„ ì‹¤íŒ¨~
+	EMINVEN_COSTUM_COLOR_CHANGE_FB_RESTRICT = 6,	//	ê¸°ëŠ¥ ì œí•œì˜ í•œê³„ë¥¼ ë„˜ì–´ì„  ì˜¤ë¥˜.
 };
 
 enum EMCOSTUM_COLOR_RESTRICT
@@ -128,46 +128,46 @@ enum EMCOSTUM_COLOR_RESTRICT
 
 enum EMINVEN_USE_ITEM
 {
-	EMINVEN_USE_ITEM_FAIL = 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_USE_ITEM_OK,		//	¼º°ø.
-	EMINVEN_USE_ITEM_NOITEM,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_USE_ITEM_BADITEM,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_USE_ITEM_BADCLASS,	//	ÄÉ¸¯ÅÍ Á÷¾÷ÀÌ Æ²·Á¼­ »ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_USE_ITEM_BADLEVEL,	//  ·¹º§ÀÌ ³·¾Æ¼­ »ç¿ëºÒ°¡
-	EMINVEN_USE_ITEM_COSTUMEBADLEVEL, // ÄÚ½º Æ¬ ·¹º§ÀÌ ¸ÂÁö¾Ê¾Æ¼­ »ç¿ëºÒ°¡;
+	EMINVEN_USE_ITEM_FAIL = 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_USE_ITEM_OK,		//	ì„±ê³µ.
+	EMINVEN_USE_ITEM_NOITEM,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_USE_ITEM_BADITEM,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_USE_ITEM_BADCLASS,	//	ì¼€ë¦­í„° ì§ì—…ì´ í‹€ë ¤ì„œ ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_USE_ITEM_BADLEVEL,	//  ë ˆë²¨ì´ ë‚®ì•„ì„œ ì‚¬ìš©ë¶ˆê°€
+	EMINVEN_USE_ITEM_COSTUMEBADLEVEL, // ì½”ìŠ¤ íŠ¬ ë ˆë²¨ì´ ë§žì§€ì•Šì•„ì„œ ì‚¬ìš©ë¶ˆê°€;
 };
 
 enum EMINVEN_VEHICLE_CHANGE_FB
 {
-	EMINVEN_VEHICLE_CHANGE_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_VEHICLE_CHANGE_FB_OK		= 1,	//	¼º°ø.
-	EMINVEN_VEHICLE_CHANGE_FB_NOITEM	= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_VEHICLE_CHANGE_FB_BADITEM	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_VEHICLE_CHANGE_FB_BADCLASS	= 4,	//	ÄÉ¸¯ÅÍ Á÷¾÷ÀÌ Æ²·Á¼­ »ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_VEHICLE_CHANGE_FB_COOLTIME = 5,	//	ÄðÅ¸ÀÓ ½ÇÆÐ~
+	EMINVEN_VEHICLE_CHANGE_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_VEHICLE_CHANGE_FB_OK		= 1,	//	ì„±ê³µ.
+	EMINVEN_VEHICLE_CHANGE_FB_NOITEM	= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_VEHICLE_CHANGE_FB_BADITEM	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_VEHICLE_CHANGE_FB_BADCLASS	= 4,	//	ì¼€ë¦­í„° ì§ì—…ì´ í‹€ë ¤ì„œ ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_VEHICLE_CHANGE_FB_COOLTIME = 5,	//	ì¿¨íƒ€ìž„ ì‹¤íŒ¨~
 };
 
 enum EMINVEN_LEARN_BIKE_BOOST_FB
 {
-	EMINVEN_LEARN_BIKE_BOOST_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_LEARN_BIKE_BOOST_FB_OK		= 1,	//	¼º°ø.
-	EMINVEN_LEARN_BIKE_BOOST_FB_NOITEM	= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_LEARN_BIKE_BOOST_FB_BADITEM	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_LEARN_BIKE_BOOST_FB_BADCLASS	= 4,	//	ÄÉ¸¯ÅÍ Á÷¾÷ÀÌ Æ²·Á¼­ »ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_LEARN_BIKE_BOOST_FB_COOLTIME = 5,	//	ÄðÅ¸ÀÓ ½ÇÆÐ~
+	EMINVEN_LEARN_BIKE_BOOST_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_LEARN_BIKE_BOOST_FB_OK		= 1,	//	ì„±ê³µ.
+	EMINVEN_LEARN_BIKE_BOOST_FB_NOITEM	= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_LEARN_BIKE_BOOST_FB_BADITEM	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_LEARN_BIKE_BOOST_FB_BADCLASS	= 4,	//	ì¼€ë¦­í„° ì§ì—…ì´ í‹€ë ¤ì„œ ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_LEARN_BIKE_BOOST_FB_COOLTIME = 5,	//	ì¿¨íƒ€ìž„ ì‹¤íŒ¨~
 };
 
 enum EMINVEN_USE_BIKE_BOOST_FB
 {
-	EMINVEN_USE_BIKE_BOOST_FB_FAIL			= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_USE_BIKE_BOOST_FB_OK			= 1,	//	¼º°ø.
-	EMINVEN_USE_BIKE_BOOST_FB_NOITEM		= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_USE_BIKE_BOOST_FB_NOBIKE		= 3,	//	¹ÙÀÌÅ©°¡¾Æ´Ô
-	EMINVEN_USE_BIKE_BOOST_FB_NODRIVER		= 4,	//  ¿îÀüÀÚ»óÅÂ ¾Æ´Ô
-	EMINVEN_USE_BIKE_BOOST_FB_NOT_BOOSTERID	= 5,	//  ºÎ½ºÅÍ¹è¿ìÁö¾ÊÀ½
-	EMINVEN_USE_BIKE_BOOST_FB_DELAY			= 6,	//  µô·¹ÀÌ°É¸²
-	EMINVEN_USE_BIKE_BOOST_FB_USING			= 7,	//  ºÎ½ºÅÍ»ç¿ëÁß
-	EMINVEN_USE_BIKE_BOOST_FB_NOTFULL		= 8,	//	±â¸§ ¾øÀ½
+	EMINVEN_USE_BIKE_BOOST_FB_FAIL			= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_USE_BIKE_BOOST_FB_OK			= 1,	//	ì„±ê³µ.
+	EMINVEN_USE_BIKE_BOOST_FB_NOITEM		= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_USE_BIKE_BOOST_FB_NOBIKE		= 3,	//	ë°”ì´í¬ê°€ì•„ë‹˜
+	EMINVEN_USE_BIKE_BOOST_FB_NODRIVER		= 4,	//  ìš´ì „ìžìƒíƒœ ì•„ë‹˜
+	EMINVEN_USE_BIKE_BOOST_FB_NOT_BOOSTERID	= 5,	//  ë¶€ìŠ¤í„°ë°°ìš°ì§€ì•ŠìŒ
+	EMINVEN_USE_BIKE_BOOST_FB_DELAY			= 6,	//  ë”œë ˆì´ê±¸ë¦¼
+	EMINVEN_USE_BIKE_BOOST_FB_USING			= 7,	//  ë¶€ìŠ¤í„°ì‚¬ìš©ì¤‘
+	EMINVEN_USE_BIKE_BOOST_FB_NOTFULL		= 8,	//	ê¸°ë¦„ ì—†ìŒ
 };
 
 enum EMINVEN_USE_BIKE_BOOST_CANCEL_FB
@@ -179,161 +179,161 @@ enum EMINVEN_USE_BIKE_BOOST_CANCEL_FB
 
 enum EMINVEN_FACE_CHANGE_FB
 {
-	EMINVEN_FACE_CHANGE_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_FACE_CHANGE_FB_OK		= 1,	//	¼º°ø.
-	EMINVEN_FACE_CHANGE_FB_NOITEM	= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_FACE_CHANGE_FB_BADITEM	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_FACE_CHANGE_FB_BADCLASS	= 4,	//	ÄÉ¸¯ÅÍ Á÷¾÷ÀÌ Æ²·Á¼­ »ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_FACE_CHANGE_FB_COOLTIME	= 5,	//	ÄðÅ¸ÀÓ ½ÇÆÐ
+	EMINVEN_FACE_CHANGE_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_FACE_CHANGE_FB_OK		= 1,	//	ì„±ê³µ.
+	EMINVEN_FACE_CHANGE_FB_NOITEM	= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_FACE_CHANGE_FB_BADITEM	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_FACE_CHANGE_FB_BADCLASS	= 4,	//	ì¼€ë¦­í„° ì§ì—…ì´ í‹€ë ¤ì„œ ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_FACE_CHANGE_FB_COOLTIME	= 5,	//	ì¿¨íƒ€ìž„ ì‹¤íŒ¨
 };
 
 enum EMINVEN_GENDER_CHANGE_FB
 {
-	EMINVEN_GENDER_CHANGE_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_GENDER_CHANGE_FB_OK			= 1,	//	¼º°ø.
-	EMINVEN_GENDER_CHANGE_FB_NOITEM		= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_GENDER_CHANGE_FB_ITEMTYPE	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_GENDER_CHANGE_FB_BADCLASS	= 4,	//	ÄÉ¸¯ÅÍ Á÷¾÷ÀÌ Æ²·Á¼­ »ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_GENDER_CHANGE_FB_NOTVALUE	= 5,	//  Àß¸øµÈ µ¥ÀÌÅÍ 
+	EMINVEN_GENDER_CHANGE_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_GENDER_CHANGE_FB_OK			= 1,	//	ì„±ê³µ.
+	EMINVEN_GENDER_CHANGE_FB_NOITEM		= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_GENDER_CHANGE_FB_ITEMTYPE	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_GENDER_CHANGE_FB_BADCLASS	= 4,	//	ì¼€ë¦­í„° ì§ì—…ì´ í‹€ë ¤ì„œ ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_GENDER_CHANGE_FB_NOTVALUE	= 5,	//  ìž˜ëª»ëœ ë°ì´í„° 
 };
 
 enum EMINVEN_SCHOOL_CHANGE_FB
 {
-	EMINVEN_SCHOOL_CHANGE_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_SCHOOL_CHANGE_FB_OK			= 1,	//	¼º°ø.
-	EMINVEN_SCHOOL_CHANGE_FB_NOITEM		= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_SCHOOL_CHANGE_FB_ITEMTYPE	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_SCHOOL_CHANGE_FB_MAP_ERROR	= 4,	//  »ç¿ë ºÒ°¡´ÉÇÑ ¸Ê
-	EMINVEN_SCHOOL_CHANGE_FB_NOTVALUE	= 5,	//  Àß¸øµÈ µ¥ÀÌÅÍ 
-	EMINVEN_SCHOOL_CHANGE_FB_SCHOOL_ERROR = 6,	// µ¿ÀÏ ÇÐ¿ø º¯°æ
-	EMINVEN_SCHOOL_CHANGE_FB_CLUB_ERROR = 7, // Å¬·´ °¡ÀÔ»óÅÂ¿¡¼­´Â ¸øÇÔ
+	EMINVEN_SCHOOL_CHANGE_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_SCHOOL_CHANGE_FB_OK			= 1,	//	ì„±ê³µ.
+	EMINVEN_SCHOOL_CHANGE_FB_NOITEM		= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_SCHOOL_CHANGE_FB_ITEMTYPE	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_SCHOOL_CHANGE_FB_MAP_ERROR	= 4,	//  ì‚¬ìš© ë¶ˆê°€ëŠ¥í•œ ë§µ
+	EMINVEN_SCHOOL_CHANGE_FB_NOTVALUE	= 5,	//  ìž˜ëª»ëœ ë°ì´í„° 
+	EMINVEN_SCHOOL_CHANGE_FB_SCHOOL_ERROR = 6,	// ë™ì¼ í•™ì› ë³€ê²½
+	EMINVEN_SCHOOL_CHANGE_FB_CLUB_ERROR = 7, // í´ëŸ½ ê°€ìž…ìƒíƒœì—ì„œëŠ” ëª»í•¨
 };
 
 enum EMINVEN_EXP_COMPRESSOR_FB
 {
-	EMINVEN_EXP_COMPRESSOR_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_EXP_COMPRESSOR_OK			= 1,	//	¼º°ø.
-	EMINVEN_EXP_COMPRESSOR_NOTEXIST	= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_EXP_COMPRESSOR_ITEMTYPE	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
+	EMINVEN_EXP_COMPRESSOR_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_EXP_COMPRESSOR_OK			= 1,	//	ì„±ê³µ.
+	EMINVEN_EXP_COMPRESSOR_NOTEXIST	= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_EXP_COMPRESSOR_ITEMTYPE	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
 	EMINVEN_EXP_COMPRESSOR_NOTENOUGH = 4,
-	EMINVEN_EXP_COMPRESSOR_NOTVALUE	= 5,	//  Àß¸øµÈ µ¥ÀÌÅÍ 	
+	EMINVEN_EXP_COMPRESSOR_NOTVALUE	= 5,	//  ìž˜ëª»ëœ ë°ì´í„° 	
 };
 
 enum EMINVEN_EXP_CAPSULE_FB
 {
-	EMINVEN_EXP_CAPSULE_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_EXP_CAPSULE_OK			= 1,	//	¼º°ø.
-	EMINVEN_EXP_CAPSULE_NOTEXIST	= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_EXP_CAPSULE_ITEMTYPE	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_EXP_CAPSULE_NOTVALUE	= 4,	//  Àß¸øµÈ µ¥ÀÌÅÍ 	
+	EMINVEN_EXP_CAPSULE_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_EXP_CAPSULE_OK			= 1,	//	ì„±ê³µ.
+	EMINVEN_EXP_CAPSULE_NOTEXIST	= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_EXP_CAPSULE_ITEMTYPE	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_EXP_CAPSULE_NOTVALUE	= 4,	//  ìž˜ëª»ëœ ë°ì´í„° 	
 };
 
 enum EMINVEN_EXP_CARD_FB
 {
-	EMINVEN_EXP_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_EXPE_FB_OK		= 1,	//	¼º°ø.
-	EMINVEN_EXP_FB_NOITEM	= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_EXP_FB_ITEMTYPE	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_EXP_FB_NOTVALUE	= 4,	//  Àß¸øµÈ µ¥ÀÌÅÍ 	
+	EMINVEN_EXP_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_EXPE_FB_OK		= 1,	//	ì„±ê³µ.
+	EMINVEN_EXP_FB_NOITEM	= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_EXP_FB_ITEMTYPE	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_EXP_FB_NOTVALUE	= 4,	//  ìž˜ëª»ëœ ë°ì´í„° 	
 };
 
 enum EMINVEN_RENAME_FB
 {
-	EMINVEN_RENAME_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMINVEN_RENAME_FB_OK		= 1,	//	¼º°ø.
-	EMINVEN_RENAME_FB_NOITEM	= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMINVEN_RENAME_FB_BADITEM	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMINVEN_RENAME_FB_LENGTH	= 4,	//	ÀÌ¸§ÀÇ ±æÀÌ°¡ 4ÀÚ ¹Ì¸¸
-	EMINVEN_RENAME_FROM_DB_OK	= 5,	//	¼º°ø.
-	EMINVEN_RENAME_FROM_DB_FAIL	= 6,	//	½ÇÆÐ.(ÀÌ¸§ Áßº¹)
-	EMINVEN_RENAME_FROM_DB_BAD	= 7,	//	½ÇÆÐ.(ÀÌ¸§ ºÒ°¡)
-	EMINVEN_RENAME_FB_THAICHAR_ERROR = 8,	// ÅÂ±¹¾î ¹®ÀÚ Á¶ÇÕ ¿¡·¯
-	EMINVEN_RENAME_FB_VNCHAR_ERROR = 9,  // º£Æ®³² ¹®ÀÚ Á¶ÇÕ ¿¡·¯
+	EMINVEN_RENAME_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMINVEN_RENAME_FB_OK		= 1,	//	ì„±ê³µ.
+	EMINVEN_RENAME_FB_NOITEM	= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMINVEN_RENAME_FB_BADITEM	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMINVEN_RENAME_FB_LENGTH	= 4,	//	ì´ë¦„ì˜ ê¸¸ì´ê°€ 4ìž ë¯¸ë§Œ
+	EMINVEN_RENAME_FROM_DB_OK	= 5,	//	ì„±ê³µ.
+	EMINVEN_RENAME_FROM_DB_FAIL	= 6,	//	ì‹¤íŒ¨.(ì´ë¦„ ì¤‘ë³µ)
+	EMINVEN_RENAME_FROM_DB_BAD	= 7,	//	ì‹¤íŒ¨.(ì´ë¦„ ë¶ˆê°€)
+	EMINVEN_RENAME_FB_THAICHAR_ERROR = 8,	// íƒœêµ­ì–´ ë¬¸ìž ì¡°í•© ì—ëŸ¬
+	EMINVEN_RENAME_FB_VNCHAR_ERROR = 9,  // ë² íŠ¸ë‚¨ ë¬¸ìž ì¡°í•© ì—ëŸ¬
 };
 
 enum EMSMS_PHONE_NUMBER_FB
 {
-	EMSMS_PHONE_NUMBER_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMSMS_PHONE_NUMBER_FB_OK		= 1,	//	¼º°ø.
-	EMSMS_PHONE_NUMBER_FROM_DB_OK	= 2,	//	¼º°ø.
-	EMSMS_PHONE_NUMBER_FROM_DB_FAIL	= 3,	//	½ÇÆÐ.(ÀÌ¸§ Áßº¹)
+	EMSMS_PHONE_NUMBER_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMSMS_PHONE_NUMBER_FB_OK		= 1,	//	ì„±ê³µ.
+	EMSMS_PHONE_NUMBER_FROM_DB_OK	= 2,	//	ì„±ê³µ.
+	EMSMS_PHONE_NUMBER_FROM_DB_FAIL	= 3,	//	ì‹¤íŒ¨.(ì´ë¦„ ì¤‘ë³µ)
 };
 
 enum EMSMS_SEND_FB
 {
-	EMSMS_SEND_FB_FAIL		= 0,	//	ÀÏ¹Ý¿À·ù.
-	EMSMS_SEND_FB_OK		= 1,	//	¼º°ø.
-	EMSMS_SEND_FB_NOITEM	= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EMSMS_SEND_FB_BADITEM	= 3,	//	»ç¿ë ºÒ°¡´É ¾ÆÀÌÅÛ.
-	EMSMS_SEND_FROM_DB_OK	= 4,	//	¼º°ø.
-	EMSMS_SEND_FROM_DB_FAIL	= 5,	//	½ÇÆÐ.
+	EMSMS_SEND_FB_FAIL		= 0,	//	ì¼ë°˜ì˜¤ë¥˜.
+	EMSMS_SEND_FB_OK		= 1,	//	ì„±ê³µ.
+	EMSMS_SEND_FB_NOITEM	= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EMSMS_SEND_FB_BADITEM	= 3,	//	ì‚¬ìš© ë¶ˆê°€ëŠ¥ ì•„ì´í…œ.
+	EMSMS_SEND_FROM_DB_OK	= 4,	//	ì„±ê³µ.
+	EMSMS_SEND_FROM_DB_FAIL	= 5,	//	ì‹¤íŒ¨.
 };
 
 enum EMMGAME_ODDEVEN
 {
-	EMMGAME_ODDEVEN_OK			= 0,	// ¹èÆÃ È®ÀÎ
-	EMMGAME_ODDEVEN_CANCEL		= 1,	// Ãë¼Ò
-	EMMGAME_ODDEVEN_SELECT		= 2,	// È¦,Â¦
-	EMMGAME_ODDEVEN_AGAIN_OK	= 3,	// ¹Ýº¹ È®ÀÎ
+	EMMGAME_ODDEVEN_OK			= 0,	// ë°°íŒ… í™•ì¸
+	EMMGAME_ODDEVEN_CANCEL		= 1,	// ì·¨ì†Œ
+	EMMGAME_ODDEVEN_SELECT		= 2,	// í™€,ì§
+	EMMGAME_ODDEVEN_AGAIN_OK	= 3,	// ë°˜ë³µ í™•ì¸
 	EMMGAME_ODDEVEN_SHUFFLE		= 4,
 	EMMGAME_ODDEVEN_FINISH		= 5,
 };
 
 enum EMMGAME_ODDEVEN_FB
 {
-	EMMGAME_ODDEVEN_FB_OK			= 0,	// ¹èÆÃ ¿Ï·á °ÔÀÓ ½ÃÀÛ
-	EMMGAME_ODDEVEN_FB_FAIL			= 1,	// °ÔÀÓ Ãë¼Ò
-	EMMGAME_ODDEVEN_FB_MONEY_FAIL	= 2,	// ¼ÒÀ¯±Ý¾× ºÎÁ·
-	EMMGAME_ODDEVEN_FB_MAXBATTING	= 3,	// ÃÖ´ë ¹èÆÃ°¡´É ±Ý¾× ÃÊ°ú
-	EMMGAME_ODDEVEN_FB_MAXROUND		= 4,	// ÃÖ´ë ¹Ýº¹ È½¼ö µµ´Þ
+	EMMGAME_ODDEVEN_FB_OK			= 0,	// ë°°íŒ… ì™„ë£Œ ê²Œìž„ ì‹œìž‘
+	EMMGAME_ODDEVEN_FB_FAIL			= 1,	// ê²Œìž„ ì·¨ì†Œ
+	EMMGAME_ODDEVEN_FB_MONEY_FAIL	= 2,	// ì†Œìœ ê¸ˆì•¡ ë¶€ì¡±
+	EMMGAME_ODDEVEN_FB_MAXBATTING	= 3,	// ìµœëŒ€ ë°°íŒ…ê°€ëŠ¥ ê¸ˆì•¡ ì´ˆê³¼
+	EMMGAME_ODDEVEN_FB_MAXROUND		= 4,	// ìµœëŒ€ ë°˜ë³µ íšŸìˆ˜ ë„ë‹¬
 	EMMGAME_ODDEVEN_FB_WIN			= 5,	// 
 	EMMGAME_ODDEVEN_FB_LOSE			= 6,	// 
-	EMMGAME_ODDEVEN_FB_AGAIN_OK		= 7,	// ¹Ýº¹ Çã¶ô
+	EMMGAME_ODDEVEN_FB_AGAIN_OK		= 7,	// ë°˜ë³µ í—ˆë½
 	EMMGAME_ODDEVEN_FB_FINISH_OK	= 8,
 };
 
 enum EMMGAME_ODDEVEN_CASE
 {
-	EMMGAME_ODDEVEN_EVEN			= 0,	// Â¦
-	EMMGAME_ODDEVEN_ODD				= 1,	// È¦
+	EMMGAME_ODDEVEN_EVEN			= 0,	// ì§
+	EMMGAME_ODDEVEN_ODD				= 1,	// í™€
 };
 
 enum EM2FRIEND_FB
 {
-	EM2FRIEND_FB_FAIL				= 0,	//	ÀÏ¹Ý ¿À·ù.
-	EM2FRIEND_FB_OK					= 1,	//	¼º°ø.
-	EM2FRIEND_FB_NO_ITEM			= 2,	//	¾ÆÀÌÅÛÀÌ ¾øÀ½.
-	EM2FRIEND_FB_FRIEND_CONDITION	= 3,	//	Ä£±¸ÀÇ »óÅÂ ÀÌ»ó.
-	EM2FRIEND_FB_MY_CONDITION		= 4,	//	ÀÚ½ÅÀÇ »óÅÂ ÀÌ»ó.
-	EM2FRIEND_FB_PK_CONDITION		= 5,	//	ÀÚ½ÅÀÇ »óÅÂ ÀÌ»ó.
-	EM2FRIEND_FB_MAP_CONDITION		= 6,	//	¸Ê ÁøÀÔ Á¶°Ç.
-	EM2FRIEND_FB_FRIEND_CHANNEL		= 7,	//	Ä£±¸¿Í Ã¤³ÎÀÌ Æ²¸².
-	EM2FRIEND_FB_IMMOVABLE			= 8,	//  ÁøÀÔºÒ°¡ ( ÀÌº¥Æ® Áö¿ª )
-	EM2FRIEND_FB_FRIEND_BLOCK		= 9,	//	Ä£±¸°¡ ³ª¸¦ Â÷´Ü.
-	EM2FRIEND_FB_FRIEND_OFF			= 10,	//	Ä£±¸°¡ ³ª¸¦ »èÁ¦.
-	EM2FRIEND_FB_FRIEND_INSTANTMAP	= 11,	//	Ä£±¸°¡ ÀÎ½ºÅÏÆ® ¸Ê¿¡ ÀÖÀ½
+	EM2FRIEND_FB_FAIL				= 0,	//	ì¼ë°˜ ì˜¤ë¥˜.
+	EM2FRIEND_FB_OK					= 1,	//	ì„±ê³µ.
+	EM2FRIEND_FB_NO_ITEM			= 2,	//	ì•„ì´í…œì´ ì—†ìŒ.
+	EM2FRIEND_FB_FRIEND_CONDITION	= 3,	//	ì¹œêµ¬ì˜ ìƒíƒœ ì´ìƒ.
+	EM2FRIEND_FB_MY_CONDITION		= 4,	//	ìžì‹ ì˜ ìƒíƒœ ì´ìƒ.
+	EM2FRIEND_FB_PK_CONDITION		= 5,	//	ìžì‹ ì˜ ìƒíƒœ ì´ìƒ.
+	EM2FRIEND_FB_MAP_CONDITION		= 6,	//	ë§µ ì§„ìž… ì¡°ê±´.
+	EM2FRIEND_FB_FRIEND_CHANNEL		= 7,	//	ì¹œêµ¬ì™€ ì±„ë„ì´ í‹€ë¦¼.
+	EM2FRIEND_FB_IMMOVABLE			= 8,	//  ì§„ìž…ë¶ˆê°€ ( ì´ë²¤íŠ¸ ì§€ì—­ )
+	EM2FRIEND_FB_FRIEND_BLOCK		= 9,	//	ì¹œêµ¬ê°€ ë‚˜ë¥¼ ì°¨ë‹¨.
+	EM2FRIEND_FB_FRIEND_OFF			= 10,	//	ì¹œêµ¬ê°€ ë‚˜ë¥¼ ì‚­ì œ.
+	EM2FRIEND_FB_FRIEND_INSTANTMAP	= 11,	//	ì¹œêµ¬ê°€ ì¸ìŠ¤í„´íŠ¸ ë§µì— ìžˆìŒ
 };
 
 enum EMGM_MOVE2CHAR_FB
 {
-	EMGM_MOVE2CHAR_FB_FAIL				= 0,	//	ÀÏ¹Ý ¿À·ù.
-	EMGM_MOVE2CHAR_FB_OK				= 1,	//	¼º°ø.
-	EMGM_MOVE2CHAR_FB_TO_CONDITION		= 2,	//	»ó´ëÀÇ »óÅÂ ÀÌ»ó.
-	EMGM_MOVE2CHAR_FB_MY_CONDITION		= 3,	//	ÀÚ½ÅÀÇ »óÅÂ ÀÌ»ó.
-	EMGM_MOVE2CHAR_FB_CHANNEL			= 4,	//	Ã¤³ÎÀÌ Æ²¸².
-	EMGM_MOVE2CHAR_FB_TO_INSTANTMAP		= 5,	//	»ó´ë°¡ ÀÎ´ø ¸Ê¾È¿¡ ÀÖÀ½
+	EMGM_MOVE2CHAR_FB_FAIL				= 0,	//	ì¼ë°˜ ì˜¤ë¥˜.
+	EMGM_MOVE2CHAR_FB_OK				= 1,	//	ì„±ê³µ.
+	EMGM_MOVE2CHAR_FB_TO_CONDITION		= 2,	//	ìƒëŒ€ì˜ ìƒíƒœ ì´ìƒ.
+	EMGM_MOVE2CHAR_FB_MY_CONDITION		= 3,	//	ìžì‹ ì˜ ìƒíƒœ ì´ìƒ.
+	EMGM_MOVE2CHAR_FB_CHANNEL			= 4,	//	ì±„ë„ì´ í‹€ë¦¼.
+	EMGM_MOVE2CHAR_FB_TO_INSTANTMAP		= 5,	//	ìƒëŒ€ê°€ ì¸ë˜ ë§µì•ˆì— ìžˆìŒ
 };
 
 enum EMVEHICLE_SET_FB
 {
 
-	EMVEHICLE_SET_FB_FAIL			= 0,	// ÀÏ¹Ý¿À·ù
-	EMVEHICLE_SET_FB_OK				= 1,	// ¼º°ø
-	EMVEHICLE_SET_FB_NOTENOUGH_OIL	= 2,	// ±â¸§¾øÀ½
-	EMVEHICLE_SET_FB_MAP_FAIL		= 3,	// ºñÈ°¼ºÈ­ ¸Ê
-	EMVEHICLE_SET_FB_NO_ITEM		= 4,	// Å»°Í ¾ÆÀÌÅÛ Ã£À»¼ö ¾øÀ½
-	EMVEHICLE_SET_FB_RESET			= 5,	// ÀÌ¹Ì Å¸°Å³ª ³»·ÈÀ»¶§...
-	EMVEHICLE_SET_FB_BATTLING		= 6,	// ÀüÅõÁß..
+	EMVEHICLE_SET_FB_FAIL			= 0,	// ì¼ë°˜ì˜¤ë¥˜
+	EMVEHICLE_SET_FB_OK				= 1,	// ì„±ê³µ
+	EMVEHICLE_SET_FB_NOTENOUGH_OIL	= 2,	// ê¸°ë¦„ì—†ìŒ
+	EMVEHICLE_SET_FB_MAP_FAIL		= 3,	// ë¹„í™œì„±í™” ë§µ
+	EMVEHICLE_SET_FB_NO_ITEM		= 4,	// íƒˆê²ƒ ì•„ì´í…œ ì°¾ì„ìˆ˜ ì—†ìŒ
+	EMVEHICLE_SET_FB_RESET			= 5,	// ì´ë¯¸ íƒ€ê±°ë‚˜ ë‚´ë ¸ì„ë•Œ...
+	EMVEHICLE_SET_FB_BATTLING		= 6,	// ì „íˆ¬ì¤‘..
 };
 
 enum EMVEHICLE_BROAD
@@ -344,32 +344,32 @@ enum EMVEHICLE_BROAD
 
 enum EMVEHICLE_GET_FB
 {
-	EMVEHICLE_GET_FB_OK			   = 0,		// ¼º°ø
-	EMVEHICLE_GET_FB_FAIL		   = 1,		// ÀÏ¹ÝÀûÀÎ ¿À·ù
-	EMVEHICLE_GET_FB_INVALIDITEM   = 2,		// ¾ÆÀÌÅÛÀÌ Á¤º¸°¡ ´Ù¸§
-	EMVEHICLE_GET_FB_NOITEM		   = 3,		// ¾ÆÀÌÅÛÀÌ ¾øÀ½
-	EMVEHICLE_GET_FB_NODATA		   = 4,		// DB¿¡ Á¤º¸ ¾øÀ½
+	EMVEHICLE_GET_FB_OK			   = 0,		// ì„±ê³µ
+	EMVEHICLE_GET_FB_FAIL		   = 1,		// ì¼ë°˜ì ì¸ ì˜¤ë¥˜
+	EMVEHICLE_GET_FB_INVALIDITEM   = 2,		// ì•„ì´í…œì´ ì •ë³´ê°€ ë‹¤ë¦„
+	EMVEHICLE_GET_FB_NOITEM		   = 3,		// ì•„ì´í…œì´ ì—†ìŒ
+	EMVEHICLE_GET_FB_NODATA		   = 4,		// DBì— ì •ë³´ ì—†ìŒ
 	EMVEHICLE_GET_FB_ITEM_INFO     = 5,
 };
 
 enum EMVEHICLE_REQ_SLOT_EX_HOLD_FB
 {
-	EMVEHICLE_REQ_SLOT_EX_HOLD_FB_FAIL		  = 0,		// ÀÏ¹Ý¿À·ù.
-	EMVEHICLE_REQ_SLOT_EX_HOLD_FB_OK		  = 1,		// ¾ÆÀÌÅÛ ±³Ã¼ ¼º°ø
-	EMVEHICLE_REQ_SLOT_EX_HOLD_FB_NOMATCH	  = 2,		// Å¸ÀÔÀÌ ¸ÂÁö ¾Ê´Â ¾ÆÀÌÅÛ
-	EMVEHICLE_REQ_SLOT_EX_HOLD_FB_INVALIDITEM = 3,		// Å»°Í¿ëÀÌ ¾Æ´Ï´Ù.
+	EMVEHICLE_REQ_SLOT_EX_HOLD_FB_FAIL		  = 0,		// ì¼ë°˜ì˜¤ë¥˜.
+	EMVEHICLE_REQ_SLOT_EX_HOLD_FB_OK		  = 1,		// ì•„ì´í…œ êµì²´ ì„±ê³µ
+	EMVEHICLE_REQ_SLOT_EX_HOLD_FB_NOMATCH	  = 2,		// íƒ€ìž…ì´ ë§žì§€ ì•ŠëŠ” ì•„ì´í…œ
+	EMVEHICLE_REQ_SLOT_EX_HOLD_FB_INVALIDITEM = 3,		// íƒˆê²ƒìš©ì´ ì•„ë‹ˆë‹¤.
 };
 
 
 enum EMVEHICLE_REQ_GIVE_BATTERY_FB
 {
-	EMVEHICLE_REQ_GIVE_BATTERY_FB_OK				= 0,	// ¼º°ø
-	EMVEHICLE_REQ_GIVE_BATTERY_FB_FAIL				= 1,	// ÀÏ¹Ý¿À·ù
-	EMVEHICLE_REQ_GIVE_BATTERY_FB_INVALIDBATTERY	= 2,	// ¹èÅÍ¸® ¾Æ´Ô
-	EMVEHICLE_REQ_GIVE_BATTERY_FB_INVALIDITEM		= 3,	// Å»°Í ¾Æ´Ô
-	EMVEHICLE_REQ_GET_BATTERY_FROMDB_OK				= 4,	// µðºñ¿¡¼­ ÀúÀå
-	EMVEHICLE_REQ_GET_BATTERY_FROMDB_FAIL			= 5,	// ½ÇÆÐ
-	EMVEHICLE_REQ_GIVE_BATTERY_FB_DIFFERENT			= 6,	// ¹èÅÍ¸® Á¾·ù ´Ù¸§
+	EMVEHICLE_REQ_GIVE_BATTERY_FB_OK				= 0,	// ì„±ê³µ
+	EMVEHICLE_REQ_GIVE_BATTERY_FB_FAIL				= 1,	// ì¼ë°˜ì˜¤ë¥˜
+	EMVEHICLE_REQ_GIVE_BATTERY_FB_INVALIDBATTERY	= 2,	// ë°°í„°ë¦¬ ì•„ë‹˜
+	EMVEHICLE_REQ_GIVE_BATTERY_FB_INVALIDITEM		= 3,	// íƒˆê²ƒ ì•„ë‹˜
+	EMVEHICLE_REQ_GET_BATTERY_FROMDB_OK				= 4,	// ë””ë¹„ì—ì„œ ì €ìž¥
+	EMVEHICLE_REQ_GET_BATTERY_FROMDB_FAIL			= 5,	// ì‹¤íŒ¨
+	EMVEHICLE_REQ_GIVE_BATTERY_FB_DIFFERENT			= 6,	// ë°°í„°ë¦¬ ì¢…ë¥˜ ë‹¤ë¦„
 };
 
 enum EMWITH_VEHICLE_ANS
@@ -387,56 +387,56 @@ enum EMWITH_VEHICLE_ANS
 
 enum EMWITH_VEHICLE_CANCEL_TAR
 {
-	EMWITH_VEHICLE_CANCEL_NORMAL	= 0,	//	ÀÏ¹ÝÀûÀÎ Ãë¼Ò.
-	EMWITH_VEHICLE_CANCEL_OWNER		= 1,	//	´ëÀåÀÌ Á¾·á
+	EMWITH_VEHICLE_CANCEL_NORMAL	= 0,	//	ì¼ë°˜ì ì¸ ì·¨ì†Œ.
+	EMWITH_VEHICLE_CANCEL_OWNER		= 1,	//	ëŒ€ìž¥ì´ ì¢…ë£Œ
 };
 
 enum EMREQ_ATTEND_FB
 {
-	EMREQ_ATTEND_FB_OK			= 0, // ¼º°ø
-	EMREQ_ATTEND_FB_FAIL		= 1, // ½ÇÆÐ
-	EMREQ_ATTEND_FB_ALREADY		= 2, // ½ÇÆÐ( ÀÌ¹Ì ÇßÀ½ ) 
-	EMREQ_ATTEND_FB_ATTENTIME	= 3, //	Á¢¼Ó½Ã°£ Ã¼Å©
-	EMREQ_ATTEND_FB_NOTUSE		= 4, //	ÀÌº¥Æ® ÁßÀÌ ¾Æ´Ô
+	EMREQ_ATTEND_FB_OK			= 0, // ì„±ê³µ
+	EMREQ_ATTEND_FB_FAIL		= 1, // ì‹¤íŒ¨
+	EMREQ_ATTEND_FB_ALREADY		= 2, // ì‹¤íŒ¨( ì´ë¯¸ í–ˆìŒ ) 
+	EMREQ_ATTEND_FB_ATTENTIME	= 3, //	ì ‘ì†ì‹œê°„ ì²´í¬
+	EMREQ_ATTEND_FB_NOTUSE		= 4, //	ì´ë²¤íŠ¸ ì¤‘ì´ ì•„ë‹˜
 };
 
 enum EMREQ_GATHER_FB
 {
-	EMREQ_GATHER_FB_OK			= 0,	//	Ã¤Áý¿äÃ» ¼º°ø
-	EMREQ_GATHER_FB_FAIL		= 1,	//	Ã¤Áý¿äÃ» ½ÇÆÐ
-	EMREQ_GATHER_FB_DISTANCE	= 2,	//	Ã¤Áý °Å¸® 
+	EMREQ_GATHER_FB_OK			= 0,	//	ì±„ì§‘ìš”ì²­ ì„±ê³µ
+	EMREQ_GATHER_FB_FAIL		= 1,	//	ì±„ì§‘ìš”ì²­ ì‹¤íŒ¨
+	EMREQ_GATHER_FB_DISTANCE	= 2,	//	ì±„ì§‘ ê±°ë¦¬ 
 	EMREQ_GATHER_FB_NOTTYPE		= 3,	//	Crow Type
-	EMREQ_GATHER_FB_NOCROW		= 4,	//	Crow ¾øÀ½
-	EMREQ_GATHER_FB_USE			= 5,	//	´Ù¸¥»ç¶÷ÀÌ »ç¿ëÁß
-	EMREQ_GATHER_FB_GATHERING	= 6,	//	ÀÌ¹Ì Ã¤ÁýÁßÀÓ
+	EMREQ_GATHER_FB_NOCROW		= 4,	//	Crow ì—†ìŒ
+	EMREQ_GATHER_FB_USE			= 5,	//	ë‹¤ë¥¸ì‚¬ëžŒì´ ì‚¬ìš©ì¤‘
+	EMREQ_GATHER_FB_GATHERING	= 6,	//	ì´ë¯¸ ì±„ì§‘ì¤‘ìž„
 };
 
 enum EMREQ_GATHER_RESULT
 {
-	EMREQ_GATHER_RESULT_SUCCESS		= 0,	// Ã¤Áý ¼º°ø
-	EMREQ_GATHER_RESULT_SUCCESS_EX	= 1,	// ¼º°øÀÌ³ª ¾ÆÀÌÅÛ ·çÆÃ ½ÇÆÐ
-	EMREQ_GATHER_RESULT_FAIL		= 2,	// Ã¤Áý ½ÇÆÐ
-	EMREQ_GATHER_RESULT_ITEMFAIL	= 3,	// ¾ÆÀÌÅÛ È¹µæ ½ÇÆÐ
+	EMREQ_GATHER_RESULT_SUCCESS		= 0,	// ì±„ì§‘ ì„±ê³µ
+	EMREQ_GATHER_RESULT_SUCCESS_EX	= 1,	// ì„±ê³µì´ë‚˜ ì•„ì´í…œ ë£¨íŒ… ì‹¤íŒ¨
+	EMREQ_GATHER_RESULT_FAIL		= 2,	// ì±„ì§‘ ì‹¤íŒ¨
+	EMREQ_GATHER_RESULT_ITEMFAIL	= 3,	// ì•„ì´í…œ íšë“ ì‹¤íŒ¨
 };
 
 enum EMREQ_NPCTALK_FB
 {
-	EMREQ_NPCTALK_FB_FAIL		= 0,	// ½ÇÆÐ
-	EMREQ_NPCTALK_FB_OK		= 1,	// ¼º°ø
-	EMREQ_NPCTALK_FB_NPC		= 2,	// NPC¾øÀ½
-	EMREQ_NPCTALK_FB_TALK		= 3,	// ÇØ´ç ´ëÈ­¹® ¾øÀ½
-	EMREQ_NPCTALK_FB_TYPE		= 4,	// ÇØ´ç ±â´É ¾øÀ½
-	EMREQ_NPCTALK_FB_DISTANCE	= 5,	// °Å¸®°¡ ¸Ø
+	EMREQ_NPCTALK_FB_FAIL		= 0,	// ì‹¤íŒ¨
+	EMREQ_NPCTALK_FB_OK		= 1,	// ì„±ê³µ
+	EMREQ_NPCTALK_FB_NPC		= 2,	// NPCì—†ìŒ
+	EMREQ_NPCTALK_FB_TALK		= 3,	// í•´ë‹¹ ëŒ€í™”ë¬¸ ì—†ìŒ
+	EMREQ_NPCTALK_FB_TYPE		= 4,	// í•´ë‹¹ ê¸°ëŠ¥ ì—†ìŒ
+	EMREQ_NPCTALK_FB_DISTANCE	= 5,	// ê±°ë¦¬ê°€ ë©ˆ
 };
 
 enum EMDOMINATE_MOVETO_FB
 {
-	EMDOMINATE_MOVETO_FB_FAIL			= 0, // ½ÇÆÐ
-	EMDOMINATE_MOVETO_FB_NA_TARGET = 1, // Å¸°Ù »ç¶óÁü
-	EMDOMINATE_MOVETO_FB_OUT_OF_DISTANCE = 2, // Á¦ÇÑ °Å¸® ÃÊ°ú;
-	EMDOMINATE_MOVETO_FB_NOT_DOMINATED = 3, // ¿ÜºÎÀûÀÎ ¿äÀÎÀ¸·Î Áö¹è Ç®¸²;
-	EMDOMINATE_MOVETO_FB_SUCCESS	= 4,	// ¼º°ø;
-	EMDOMINATE_MOVETO_FB_CANCEL		= 5,	// ÇÇÁö¹èÀÚ°¡ ¹Þ´Â ½ÇÆÐ ¸Þ¼¼Áö;
+	EMDOMINATE_MOVETO_FB_FAIL			= 0, // ì‹¤íŒ¨
+	EMDOMINATE_MOVETO_FB_NA_TARGET = 1, // íƒ€ê²Ÿ ì‚¬ë¼ì§
+	EMDOMINATE_MOVETO_FB_OUT_OF_DISTANCE = 2, // ì œí•œ ê±°ë¦¬ ì´ˆê³¼;
+	EMDOMINATE_MOVETO_FB_NOT_DOMINATED = 3, // ì™¸ë¶€ì ì¸ ìš”ì¸ìœ¼ë¡œ ì§€ë°° í’€ë¦¼;
+	EMDOMINATE_MOVETO_FB_SUCCESS	= 4,	// ì„±ê³µ;
+	EMDOMINATE_MOVETO_FB_CANCEL		= 5,	// í”¼ì§€ë°°ìžê°€ ë°›ëŠ” ì‹¤íŒ¨ ë©”ì„¸ì§€;
 };
 
 enum EMVEHICLE_CREATE_FROMDB_FB
@@ -533,9 +533,9 @@ enum EMCHARLOCK_REASON
 
 enum EMREQ_RANKING_FROMDB_FB
 {
-	EMREQ_RANKING_FROMDB_FB_END		       = 0,	//! ¸¶Áö¸·¾ÆÀÌÅÛ
-	EMREQ_RANKING_FROMDB_FB_OK		       = 1,	//! ¼º°ø
-	EMREQ_RANKING_FROMDB_FB_RESET		   = 2, //! ¸¶Áö¸·¾ÆÀÌÅÛ, ÃÖÃÊ Á¤º¸ UI ¿­Áö ¾ÊÀ½
+	EMREQ_RANKING_FROMDB_FB_END		       = 0,	//! ë§ˆì§€ë§‰ì•„ì´í…œ
+	EMREQ_RANKING_FROMDB_FB_OK		       = 1,	//! ì„±ê³µ
+	EMREQ_RANKING_FROMDB_FB_RESET		   = 2, //! ë§ˆì§€ë§‰ì•„ì´í…œ, ìµœì´ˆ ì •ë³´ UI ì—´ì§€ ì•ŠìŒ
 };
 enum
 {
@@ -671,7 +671,7 @@ namespace GLMSG
 	//---------------------------------------------------------------------------NET
 	struct SNETPC_ANIMOVE_START_CF : public NET_MSG_GENERIC
 	{
-		float		m_fAngleY;		// YÃàÀÇ È¸Àü °ª < ¹Ù¶óº¸´Â ¹æÇâ >
+		float		m_fAngleY;		// Yì¶•ì˜ íšŒì „ ê°’ < ë°”ë¼ë³´ëŠ” ë°©í–¥ >
 
 		SNETPC_ANIMOVE_START_CF()
 			: m_fAngleY(0.f)
@@ -684,7 +684,7 @@ namespace GLMSG
 
 	struct SNETPC_ANIMOVE_END_CF : public NET_MSG_GENERIC
 	{
-		D3DXVECTOR3	m_vCurPos;		// AnimationMove·Î ÀÌµ¿µÈ ÀÚ½ÅÀÇ ¸¶Áö¸· À§Ä¡¸¦ ¼­¹ö·Î Àü¼ÛÇÑ´Ù.
+		D3DXVECTOR3	m_vCurPos;		// AnimationMoveë¡œ ì´ë™ëœ ìžì‹ ì˜ ë§ˆì§€ë§‰ ìœ„ì¹˜ë¥¼ ì„œë²„ë¡œ ì „ì†¡í•œë‹¤.
 
 		SNETPC_ANIMOVE_END_CF()
 			: m_vCurPos(0,0,0)
@@ -697,7 +697,7 @@ namespace GLMSG
 
 	struct SNETPC_ANIMOVE_START_BRD : public SNETPC_BROAD
 	{
-		float		m_fAngleY;		// YÃàÀÇ È¸Àü °ª < ¹Ù¶óº¸´Â ¹æÇâ >
+		float		m_fAngleY;		// Yì¶•ì˜ íšŒì „ ê°’ < ë°”ë¼ë³´ëŠ” ë°©í–¥ >
 
 		SNETPC_ANIMOVE_START_BRD()
 			: m_fAngleY(0.f)
@@ -994,8 +994,8 @@ namespace GLMSG
 	//---------------------------------------------------------------------------NET
 	struct SNET_ACTION_BRD : public SNETCROW_BROAD
 	{
-        EMCROW		        emCrowAssault;  // ³ª¸¦ Á×ÀÎ Å¸ÀÔ
-        DWORD		        dwGaeaIdAssault;       // ³ª¸¦ Á×ÀÎ ´ë»ó ID
+        EMCROW		        emCrowAssault;  // ë‚˜ë¥¼ ì£½ì¸ íƒ€ìž…
+        DWORD		        dwGaeaIdAssault;       // ë‚˜ë¥¼ ì£½ì¸ ëŒ€ìƒ ID
 
 		EMACTIONTYPE		emAction;
 		DWORD				dwFLAG;
@@ -1103,7 +1103,7 @@ namespace GLMSG
 		}
 	};
 
-	//! °ÔÀÓ¸Ó´Ï º¯È­ Field->Client
+	//! ê²Œìž„ë¨¸ë‹ˆ ë³€í™” Field->Client
 	struct NET_CHAR_UPDATE_MONEY_FC : public NET_MSG_GENERIC
 	{		
 		LONGLONG lnMoney;
@@ -2288,7 +2288,7 @@ namespace GLMSG
 		}
 	};
 
-    //! Ä³¸¯ÅÍ ÀÌ¸§ º¯°æ
+    //! ìºë¦­í„° ì´ë¦„ ë³€ê²½
 	struct SNETPC_INVEN_RENAME : public NET_MSG_GENERIC
 	{
 		char					szName[CHAR_SZNAME];
@@ -2928,8 +2928,8 @@ namespace GLMSG
 	{
 		
 		
-		SNATIVEID			sLastCallMapID;		//	Á÷Àü±ÍÈ¯ ¸Ê.
-		D3DXVECTOR3			vLastCallPos;		//	Á÷Àü±ÍÈ¯ À§Ä¡.
+		SNATIVEID			sLastCallMapID;		//	ì§ì „ê·€í™˜ ë§µ.
+		D3DXVECTOR3			vLastCallPos;		//	ì§ì „ê·€í™˜ ìœ„ì¹˜.
 
 		SNETPC_UPDATE_LASTCALL () :
 			vLastCallPos(0,0,0)
@@ -2942,9 +2942,9 @@ namespace GLMSG
 
 	struct SNETPC_UPDATE_STARTCALL : public NET_MSG_CHARACTER//NET_MSG_GENERIC
 	{	
-		SNATIVEID			sStartMapID;		// Á÷Àü±ÍÈ¯ ¸Ê
-		DWORD				dwStartGateID;		// Á÷Àü±ÍÈ¯ °ÔÀÌÆ®
-		D3DXVECTOR3			vStartPos;			// Á÷Àü±ÍÈ¯ À§Ä¡
+		SNATIVEID			sStartMapID;		// ì§ì „ê·€í™˜ ë§µ
+		DWORD				dwStartGateID;		// ì§ì „ê·€í™˜ ê²Œì´íŠ¸
+		D3DXVECTOR3			vStartPos;			// ì§ì „ê·€í™˜ ìœ„ì¹˜
 
 
 		SNETPC_UPDATE_STARTCALL () :
@@ -2957,16 +2957,16 @@ namespace GLMSG
 		}
 	};	
 
-    //! È¦Â¦°ÔÀÓ °á°ú ·Î±× Field->Cache
+    //! í™€ì§ê²Œìž„ ê²°ê³¼ ë¡œê·¸ Field->Cache
     struct NET_ODD_EVEN_LOG_FH : public NET_MSG_GENERIC
     {
         DWORD m_UserDbNum;
         DWORD m_CharDbNum;        
-        __int64 m_BattingMoney; //! ¹èÆÃ±Ý¾×
-        __int64 m_DividendMoney; //! ¹è´ç±Ý¾×
-        __int64 m_ChaMoney; //! ÃÖÁ¾ Ä³¸¯ÅÍ ¼ÒÁö±Ý¾×
-        BYTE  m_CurrentRound; //! ÇöÀç ¶ó¿îµå
-        BYTE  m_WinLost; //! ½Â¸® ÆÐ¹è
+        __int64 m_BattingMoney; //! ë°°íŒ…ê¸ˆì•¡
+        __int64 m_DividendMoney; //! ë°°ë‹¹ê¸ˆì•¡
+        __int64 m_ChaMoney; //! ìµœì¢… ìºë¦­í„° ì†Œì§€ê¸ˆì•¡
+        BYTE  m_CurrentRound; //! í˜„ìž¬ ë¼ìš´ë“œ
+        BYTE  m_WinLost; //! ìŠ¹ë¦¬ íŒ¨ë°°
 
         NET_ODD_EVEN_LOG_FH(
             DWORD UserDbNum,
@@ -3180,8 +3180,8 @@ namespace GLMSG
 	struct SNETPC_VIETNAM_TIME_REQ_FB : public NET_MSG_GENERIC
 	{
 				
-		LONGLONG			gameTime;  //	ÀúÀåµÈ ´©Àû ½Ã°£
-		__time64_t			loginTime; //	·Î±×ÀÎ ½Ã°£
+		LONGLONG			gameTime;  //	ì €ìž¥ëœ ëˆ„ì  ì‹œê°„
+		__time64_t			loginTime; //	ë¡œê·¸ì¸ ì‹œê°„
 
 
 
@@ -3198,7 +3198,7 @@ namespace GLMSG
 	struct SNETPC_VIETNAM_GAIN_EXP : public NET_MSG_GENERIC
 	{
 				
-		LONGLONG			gainExp;   //	ÀúÀåµÈ ´©Àû °æÇèÄ¡
+		LONGLONG			gainExp;   //	ì €ìž¥ëœ ëˆ„ì  ê²½í—˜ì¹˜
 
 		SNETPC_VIETNAM_GAIN_EXP () :
 							gainExp(0)
@@ -3212,7 +3212,7 @@ namespace GLMSG
 	struct SNETPC_VIETNAM_GAIN_MONEY : public NET_MSG_GENERIC
 	{
 				
-		LONGLONG			gainMoney;   //	ÀúÀåµÈ ´©Àû µ·
+		LONGLONG			gainMoney;   //	ì €ìž¥ëœ ëˆ„ì  ëˆ
 
 		SNETPC_VIETNAM_GAIN_MONEY () :
 							gainMoney(0)
@@ -3319,7 +3319,7 @@ namespace GLMSG
 		}
 	};
 
-    //! Client->Field Å»°Í Å¾½Â/ÇÏÂ÷ ¿äÃ»
+    //! Client->Field íƒˆê²ƒ íƒ‘ìŠ¹/í•˜ì°¨ ìš”ì²­
 	struct NET_CHAR_ACTIVE_VEHICLE_CF : public NET_MSG_GENERIC
 	{
 		bool bActive;
@@ -3407,9 +3407,9 @@ namespace GLMSG
 	struct SNETPC_GET_VEHICLE_FB : public NET_MSG_GENERIC
 	{		
 		VEHICLE_TYPE		emTYPE;
-		DWORD				m_DbNum;		// Å»°ÍÀÇ GUID (DB ¹øÈ£)
-		DWORD				m_OwnerDbNum;	// ÁÖÀÎ Char (DB ¹øÈ£)
-		SNATIVEID			sVehicleID;		// ¼ÒÈ¯À» ¿äÃ»ÇÑ Å»°Í ¾ÆÀÌÅÛÀÇ Mid/Sid
+		DWORD				m_DbNum;		// íƒˆê²ƒì˜ GUID (DB ë²ˆí˜¸)
+		DWORD				m_OwnerDbNum;	// ì£¼ì¸ Char (DB ë²ˆí˜¸)
+		SNATIVEID			sVehicleID;		// ì†Œí™˜ì„ ìš”ì²­í•œ íƒˆê²ƒ ì•„ì´í…œì˜ Mid/Sid
 		int					nFull;
 		DWORD				dwBoosterID;
 		SITEMCUSTOM			PutOnItems[ACCE_TYPE_SIZE];
@@ -3434,9 +3434,9 @@ namespace GLMSG
 
 	struct SNETPC_GET_VEHICLE_BRD : public SNETPC_BROAD
 	{
-		DWORD				m_VehicleDbNum; //! Å»°ÍÀÇ GUID (DB ¹øÈ£)
+		DWORD				m_VehicleDbNum; //! íƒˆê²ƒì˜ GUID (DB ë²ˆí˜¸)
 		VEHICLE_TYPE		emTYPE;
-		SNATIVEID			sVehicleID;				// ¼ÒÈ¯À» ¿äÃ»ÇÑ Å»°Í ¾ÆÀÌÅÛÀÇ Mid/Sid
+		SNATIVEID			sVehicleID;				// ì†Œí™˜ì„ ìš”ì²­í•œ íƒˆê²ƒ ì•„ì´í…œì˜ Mid/Sid
 
 		SITEMCUSTOM			PutOnItems[ACCE_TYPE_SIZE];
 		SVEHICLE_COLOR		sVehicleColor[ACCE_TYPE_SIZE];
@@ -3454,13 +3454,13 @@ namespace GLMSG
 
 	struct SNETPC_GET_VEHICLE_FB : public NET_MSG_GENERIC
 	{
-		// PutOnItems, sVeghicleColor Àº ACCE_TYPE_SIZE ¸¸Å­ º¸³½´Ù.
+		// PutOnItems, sVeghicleColor ì€ ACCE_TYPE_SIZE ë§Œí¼ ë³´ë‚¸ë‹¤.
 		struct sinfo
 		{
 			VEHICLE_TYPE		emTYPE;
-			DWORD				m_DbNum;		// Å»°ÍÀÇ GUID (DB ¹øÈ£)
-			DWORD				m_OwnerDbNum;	// ÁÖÀÎ Char (DB ¹øÈ£)
-			SNATIVEID			sVehicleID;		// ¼ÒÈ¯À» ¿äÃ»ÇÑ Å»°Í ¾ÆÀÌÅÛÀÇ Mid/Sid
+			DWORD				m_DbNum;		// íƒˆê²ƒì˜ GUID (DB ë²ˆí˜¸)
+			DWORD				m_OwnerDbNum;	// ì£¼ì¸ Char (DB ë²ˆí˜¸)
+			SNATIVEID			sVehicleID;		// ì†Œí™˜ì„ ìš”ì²­í•œ íƒˆê²ƒ ì•„ì´í…œì˜ Mid/Sid
 			int					nFull;
 			DWORD				dwBoosterID;
 
@@ -3486,12 +3486,12 @@ namespace GLMSG
 
 	struct SNETPC_GET_VEHICLE_BRD : public SNETPC_BROAD
 	{
-		// PutOnItems, sVeghicleColor Àº ACCE_TYPE_SIZE ¸¸Å­ º¸³½´Ù.
+		// PutOnItems, sVeghicleColor ì€ ACCE_TYPE_SIZE ë§Œí¼ ë³´ë‚¸ë‹¤.
 		struct sInfo
 		{
-			DWORD				m_VehicleDbNum; //! Å»°ÍÀÇ GUID (DB ¹øÈ£)
+			DWORD				m_VehicleDbNum; //! íƒˆê²ƒì˜ GUID (DB ë²ˆí˜¸)
 			VEHICLE_TYPE		emTYPE;
-			SNATIVEID			sVehicleID;				// ¼ÒÈ¯À» ¿äÃ»ÇÑ Å»°Í ¾ÆÀÌÅÛÀÇ Mid/Sid
+			SNATIVEID			sVehicleID;				// ì†Œí™˜ì„ ìš”ì²­í•œ íƒˆê²ƒ ì•„ì´í…œì˜ Mid/Sid
 
 			sInfo() : m_VehicleDbNum ( 0 ), emTYPE ( VEHICLE_TYPE_NONE ), sVehicleID ( NATIVEID_NULL() ) {}
 		};
@@ -3518,9 +3518,9 @@ namespace GLMSG
 	{
 		EMVEHICLE_CREATE_FROMDB_FB emFB;
 		VEHICLE_TYPE emTYPE;
-		SNATIVEID	 sVehicleID;	 // Á¤º¸ ¿äÃ»ÇÑ ITEM ID
-		DWORD		 m_VehicleDbNum; // Å»°ÍÀÇ °íÀ¯ID
-        DWORD        m_ChaDbNum; // Ä³¸¯ÅÍ DB ¹øÈ£
+		SNATIVEID	 sVehicleID;	 // ì •ë³´ ìš”ì²­í•œ ITEM ID
+		DWORD		 m_VehicleDbNum; // íƒˆê²ƒì˜ ê³ ìœ ID
+        DWORD        m_ChaDbNum; // ìºë¦­í„° DB ë²ˆí˜¸
 
 		enum 
         { 
@@ -3544,7 +3544,7 @@ namespace GLMSG
 	struct SNET_VEHICLE_GET_FROMDB_FB : public NET_MSG_GENERIC
 	{
 		GLVEHICLE* pVehicle;
-		DWORD	   m_VehicleDbNum;			// ¼ÒÈ¯ ¿äÃ»ÀÇ Å»°ÍÀÇ °íÀ¯ ID
+		DWORD	   m_VehicleDbNum;			// ì†Œí™˜ ìš”ì²­ì˜ íƒˆê²ƒì˜ ê³ ìœ  ID
 		bool	   bLMTItemCheck;
 		bool	   bCardInfo;
 		bool	   bTrade;
@@ -3596,7 +3596,7 @@ namespace GLMSG
 		
 		
 		VEHICLE_ACCESSORYTYPE	accetype;
-		DWORD					m_VehicleDbNum; //! ¼ÒÈ¯ ¿äÃ»ÀÇ Å»°ÍÀÇ °íÀ¯ ID (DB ¹øÈ£)
+		DWORD					m_VehicleDbNum; //! ì†Œí™˜ ìš”ì²­ì˜ íƒˆê²ƒì˜ ê³ ìœ  ID (DB ë²ˆí˜¸)
 
 		SNET_VEHICLE_ACCESSORY_DELETE () :
 		accetype ( ACCE_TYPE_SIZE ),
@@ -4626,10 +4626,10 @@ namespace GLMSG
 	{
 		enum TRANS_TO_WORLDBATTLE_FLAG
 		{
-			EM_TRANS_TO_WORLDBATTLE_FAILED,		// ½ÇÆÐ;
-			EM_WORLDBATTLE_SERVER_OFFLINE,		// ÀüÀå¼­¹ö ¿ÀÇÁ¶óÀÎ»óÅÂ;
-			EM_INVALID_CHARACTER_ITEM,			// Ä³¸¯ÅÍ ¾ÆÀÌÅÛ À¯È¿ÇÏÁö ¾ÊÀ½;
-			EM_INVALID_POSITION,				// ÀÌµ¿ÇÒ ¼ö ¾ø´Â À§Ä¡¿¡ ÀÖÀ½;
+			EM_TRANS_TO_WORLDBATTLE_FAILED,		// ì‹¤íŒ¨;
+			EM_WORLDBATTLE_SERVER_OFFLINE,		// ì „ìž¥ì„œë²„ ì˜¤í”„ë¼ì¸ìƒíƒœ;
+			EM_INVALID_CHARACTER_ITEM,			// ìºë¦­í„° ì•„ì´í…œ ìœ íš¨í•˜ì§€ ì•ŠìŒ;
+			EM_INVALID_POSITION,				// ì´ë™í•  ìˆ˜ ì—†ëŠ” ìœ„ì¹˜ì— ìžˆìŒ;
 		};
 
 		TRANS_TO_WORLDBATTLE_FLAG emFlag;
@@ -5223,6 +5223,61 @@ namespace GLMSG
 			dwSize = sizeof ( SNET_GET_RANKINGS_FROMDB_FB );
 			nType  = NET_MSG_GCTRL_GET_RANKINGS_FROMDB_FB;
 			GASSERT(dwSize<=NET_DATA_BUFSIZE);
+		}
+	};
+
+	//---------------------------------------------------------------------------------
+	// Client anti-cheat guard & file hash verification
+	//---------------------------------------------------------------------------------
+	enum EMCLIENT_GUARD_REASON
+	{
+		EMGUARD_NONE            = 0,
+		EMGUARD_PROCESS         = 1,
+		EMGUARD_WINDOW          = 2,
+		EMGUARD_DEBUGGER        = 3,
+		EMGUARD_SPEEDHACK_DRIFT = 4,
+		EMGUARD_FILE_TAMPER     = 5,
+	};
+
+	struct SNETPC_CLIENT_GUARD_ALERT_CF : public NET_MSG_GENERIC
+	{
+		BYTE	byReason;
+		float	fDriftRatio;
+		DWORD	dwExtra;
+		CHAR	szDetail[64];
+
+		SNETPC_CLIENT_GUARD_ALERT_CF()
+			: byReason(EMGUARD_NONE)
+			, fDriftRatio(0.0f)
+			, dwExtra(0)
+		{
+			dwSize = sizeof(*this);
+			nType = NET_MSG_CLIENT_GUARD_ALERT_CF;
+			SecureZeroMemory(szDetail, sizeof(szDetail));
+			MIN_STATIC_ASSERT(sizeof(SNETPC_CLIENT_GUARD_ALERT_CF) <= NET_DATA_BUFSIZE);
+		}
+	};
+
+	struct SNETPC_CLIENT_FILE_HASH_CF : public NET_MSG_GENERIC
+	{
+		CHAR	szSkillHash[65];
+		CHAR	szItemHash[65];
+		CHAR	szGlogicRccHash[65];
+		DWORD	dwSkillCrc;
+		DWORD	dwItemCrc;
+		DWORD	dwGlogicRccCrc;
+
+		SNETPC_CLIENT_FILE_HASH_CF()
+			: dwSkillCrc(0)
+			, dwItemCrc(0)
+			, dwGlogicRccCrc(0)
+		{
+			dwSize = sizeof(*this);
+			nType = NET_MSG_CLIENT_FILE_HASH_CF;
+			SecureZeroMemory(szSkillHash, sizeof(szSkillHash));
+			SecureZeroMemory(szItemHash, sizeof(szItemHash));
+			SecureZeroMemory(szGlogicRccHash, sizeof(szGlogicRccHash));
+			MIN_STATIC_ASSERT(sizeof(SNETPC_CLIENT_FILE_HASH_CF) <= NET_DATA_BUFSIZE);
 		}
 	};
 

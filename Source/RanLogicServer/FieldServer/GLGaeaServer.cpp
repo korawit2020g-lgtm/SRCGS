@@ -4636,6 +4636,11 @@ void GLGaeaServer::ReserveMessage( DWORD dwClientID, DWORD dwGaeaID, CTime time,
 		return;
 
 	DWORD dwSize = pNmg->Size();
+	if ( dwSize < sizeof(NET_MSG_GENERIC) || dwSize > NET_DATA_BUFSIZE )
+	{
+		sc::writeLogError( sc::string::format( "GLGaeaServer::ReserveMessage invalid dwSize=%1% dwGaeaID=%2%", dwSize, dwGaeaID ) );
+		return;
+	}
 
 	SReserveMSG reserveMsg;
 	reserveMsg.sendTime   = time;
@@ -4653,6 +4658,11 @@ void GLGaeaServer::ReserveMessage( DWORD dwClientID, DWORD dwGaeaID, DWORD dwLat
 	if( !pChar ) return;
 
 	DWORD dwSize = pNmg->Size();
+	if ( dwSize < sizeof(NET_MSG_GENERIC) || dwSize > NET_DATA_BUFSIZE )
+	{
+		sc::writeLogError( sc::string::format( "GLGaeaServer::ReserveMessage invalid dwSize=%1% dwGaeaID=%2%", dwSize, dwGaeaID ) );
+		return;
+	}
 
 	SReserveMSG reserveMsg;
 	CTime curTime = CTime::GetCurrentTime();

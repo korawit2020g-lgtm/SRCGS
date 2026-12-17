@@ -17,6 +17,7 @@
 #include "../Util/IpAddressChecker.h"
 #include "./LoginServerConfigXml.h"
 #include "./LoginServer.h"
+#include "../Util/SecurityAuditLog.h"
 
 // ----------------------------------------------------------------------------
 #include "../../SigmaCore/DebugInclude.h"
@@ -884,21 +885,71 @@ int CLoginServer::WorkProc()
 		// 읽기 완료 통보일때...
 		case NET_RECV_POSTED:			
 			{
-                m_pClientManager->addRcvMsg( dwClient, pPerIoData->Buffer, dwByteTrans );				
+                if ( m_pClientManager->addRcvMsg( dwClient, pPerIoData->Buffer, dwByteTrans ) != NET_OK )
+                {
+                    m_pClientManager->ReleaseOperationData( pPerIoData );
+                    const TCHAR* szUserId = ( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->GetUserID( dwClient ) : NULL;
+                    SecurityAudit::LogNetworkSecurity( sc::string::format(
+                        "event=RCV_ADD_MSG_FAILED server=Login slot=%1% ip=%2% user=%3% userDbNum=%4% chaDbNum=%5% msgType=0 size=%6% action=disconnect",
+                        dwClient,
+                        ( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->GetClientIP( dwClient ) : "",
+                        szUserId ? szUserId : "",
+                        ( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->UserDbNum( dwClient ) : -1,
+                        ( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->ChaDbNum( dwClient ) : -1,
+                        dwByteTrans ) );
+                    CloseClient( dwClient );
+                    break;
+                }
+                bool bCloseOnRecvError = false;
 				// Get one Message
 				while ( true )
                 {
 					pNmg = ( NET_MSG_GENERIC* ) m_pClientManager->getRcvMsg( dwClient );
 					if ( !pNmg )
                     {
+						const int nRcvErr = m_pClientManager->GetReceiveError( dwClient );
+						if ( nRcvErr != 0 )
+						{
+							const TCHAR* szUserId = ( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->GetUserID( dwClient ) : NULL;
+							SecurityAudit::LogNetworkSecurity( sc::string::format(
+								"event=RCV_PARSE_ERROR server=Login slot=%1% ip=%2% user=%3% userDbNum=%4% chaDbNum=%5% msgType=0 size=%6% err=%7% action=disconnect",
+								dwClient,
+								( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->GetClientIP( dwClient ) : "",
+								szUserId ? szUserId : "",
+								( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->UserDbNum( dwClient ) : -1,
+								( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->ChaDbNum( dwClient ) : -1,
+								dwByteTrans,
+								nRcvErr ) );
+							bCloseOnRecvError = true;
+						}
 						break;
 					}
 					else
                     {
-						m_pRecvMsgManager->MsgQueueInsert( dwClient, pNmg, pNmg->Size() );
+						if ( !m_pRecvMsgManager->TryMsgQueueInsert( dwClient, pNmg, pNmg->Size() ) )
+						{
+							const TCHAR* szUserId = ( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->GetUserID( dwClient ) : NULL;
+							SecurityAudit::LogNetworkSecurity( sc::string::format(
+								"event=RCV_QUEUE_OVERFLOW server=Login slot=%1% ip=%2% user=%3% userDbNum=%4% chaDbNum=%5% msgType=%6% size=%7% action=disconnect",
+								dwClient,
+								( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->GetClientIP( dwClient ) : "",
+								szUserId ? szUserId : "",
+								( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->UserDbNum( dwClient ) : -1,
+								( dwClient < (DWORD)m_pClientManager->GetMaxClient() ) ? m_pClientManager->ChaDbNum( dwClient ) : -1,
+								pNmg->nType,
+								pNmg->Size() ) );
+							bCloseOnRecvError = true;
+							break;
+						}
 					}
 				}
 				
+				if ( bCloseOnRecvError )
+				{
+					m_pClientManager->ReleaseOperationData( pPerIoData );
+					CloseClient( dwClient );
+					break;
+				}
                 m_pClientManager->ReleaseOperationData( pPerIoData );
 				
 				dwRcvBytes = sizeof( NET_MSG_GENERIC );

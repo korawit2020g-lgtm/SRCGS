@@ -111,12 +111,12 @@ protected:
 	COdbcSupervisor* m_pKorDB; //! Korea, Web User Database
     
     ODBC_CONNECTION_INFO m_MalaysiaDbInfo;
-	COdbcSupervisor* m_pMalaysiaDB; //! ¸»·¹ÀÌ½Ã¾Æ PC¹æ ÀÌº¥Æ®
+	COdbcSupervisor* m_pMalaysiaDB; //! ë§ë ˆì´ì‹œì•„ PCë°© ì´ë²¤íŠ¸
 
 public:
     virtual bool IsAlive() override;
-    virtual bool Reconnect() override; //! ÀçÁ¢¼Ó Ã¼Å©
-    virtual bool CheckHdd() override; //! Hard disk ¿ë·® Ã¼Å©
+    virtual bool Reconnect() override; //! ì¬ì ‘ì† ì²´í¬
+    virtual bool CheckHdd() override; //! Hard disk ìš©ëŸ‰ ì²´í¬
     virtual bool IsAllDbJobCompleted() override;
     virtual void WaitAllDbJobCompleted(DWORD WaitLimitTime) override;
 
@@ -129,7 +129,7 @@ public:
     virtual int	OdbcOpenGspDB  (const TCHAR* szOdbcName, const TCHAR* szUsrID, const TCHAR* szUsrPasswd, const TCHAR* szDbName, bool UseCustomPool, int nPoolSize = sc::db::DB_POOL_SIZE, int nDBTimeOut = sc::db::DB_RESPONSE_TIME) override;
     virtual int	OdbcOpenThaiDB (const TCHAR* szOdbcName, const TCHAR* szUsrID, const TCHAR* szUsrPasswd, const TCHAR* szDbName, bool UseCustomPool, int nPoolSize = sc::db::DB_POOL_SIZE, int nDBTimeOut = sc::db::DB_RESPONSE_TIME) override;
     virtual int	OdbcOpenKorDB  (const TCHAR* szOdbcName, const TCHAR* szUsrID, const TCHAR* szUsrPasswd, const TCHAR* szDbName, bool UseCustomPool, int nPoolSize = sc::db::DB_POOL_SIZE, int nDBTimeOut = sc::db::DB_RESPONSE_TIME) override;
-    //! ¸»·¹ÀÌ½Ã¾Æ PC¹æ ÀÌº¥Æ®
+    //! ë§ë ˆì´ì‹œì•„ PCë°© ì´ë²¤íŠ¸
     virtual int	OdbcOpenMyDB(const TCHAR* szOdbcName, const TCHAR* szUsrID, const TCHAR* szUsrPasswd, const TCHAR* szDbName, bool UseCustomPool, int nPoolSize = sc::db::DB_POOL_SIZE, int nDBTimeOut = sc::db::DB_RESPONSE_TIME) override;
 
     //! Ado
@@ -154,16 +154,16 @@ public:
 	/**************************************************************************
 	* Game Database
     */
-	//! »ç¿ëÀÚ ÀÎº¥Åä¸®¿¡¼­ µ¥ÀÌÅ¸¸¦ ÀĞ¾î¿Â´Ù.
+	//! ì‚¬ìš©ì ì¸ë²¤í† ë¦¬ì—ì„œ ë°ì´íƒ€ë¥¼ ì½ì–´ì˜¨ë‹¤.
 	int	ReadUserInven(
 			int SGNum,
 			DWORD dwUserNum,
 			se::ByteStream &ByteStream );
 
-	//! À¯ÀúÀÎº¥Åä¸®°¡ ÀÖ´ÂÁö Ã¼Å©ÇÑ´Ù.
+	//! ìœ ì €ì¸ë²¤í† ë¦¬ê°€ ìˆëŠ”ì§€ ì²´í¬í•œë‹¤.
 	bool CheckInven( int SGNum, DWORD dwUserNum );
 	int	MakeUserInven( int SGNum, DWORD dwUserNum );
-	//! »ç¿ëÀÚ ÀÎº¥Åä¸®¿¡ µ¥ÀÌÅ¸¸¦ ÀúÀåÇÑ´Ù.
+	//! ì‚¬ìš©ì ì¸ë²¤í† ë¦¬ì— ë°ì´íƒ€ë¥¼ ì €ì¥í•œë‹¤.
 	int	WriteUserInven( 
 			int SGNum, 
 			LONGLONG llMoney /* LONGLONG __int64 */,
@@ -171,7 +171,7 @@ public:
 			BYTE* pData,
 			int nSize);
 	
-	// »õ·Î¿î Ä³¸¯ÅÍ¸¦ »ı¼ºÇÑ´Ù.
+	// ìƒˆë¡œìš´ ìºë¦­í„°ë¥¼ ìƒì„±í•œë‹¤.
 	virtual int	CreateNewCharacter( SCHARDATA2* pCharData2 ) override;
 	//mjeon.ado
 	virtual int CreateNewCharacterExtraWithAdo(SCHARDATA2* pCharData2) {return 0;}
@@ -180,8 +180,8 @@ public:
     virtual int CharacterInfoBackup(SCHARDATA2* pCharData2) override;
 
 
-	// ´ë¸¸,È«Äá
-	// Ä³¸¯ÅÍ »ı¼º½Ã Temp Table¿¡ Ä³¸¯ÅÍ ·¹º§°ú ±İ¾× Á¤º¸¸¦ ¾ÏÈ£È­ ÇØ¼­ ÀúÀåÇØ µĞ´Ù.
+	// ëŒ€ë§Œ,í™ì½©
+	// ìºë¦­í„° ìƒì„±ì‹œ Temp Tableì— ìºë¦­í„° ë ˆë²¨ê³¼ ê¸ˆì•¡ ì •ë³´ë¥¼ ì•”í˜¸í™” í•´ì„œ ì €ì¥í•´ ë‘”ë‹¤.
 	int	InsertCharInfoTemp(int nChaNum);
 
 	virtual int ReadUserInven(SCHARDATA2* pChaData2);
@@ -189,7 +189,7 @@ public:
 
 	virtual int UpdateUserLockerOption( DWORD UserNum, int Option ) override { return 0; }
 
-	//! Ä³¸¯ÅÍ¸¦ ÀúÀåÇÑ´Ù
+	//! ìºë¦­í„°ë¥¼ ì €ì¥í•œë‹¤
 	virtual int	SaveCharacter( LPVOID _pbuffer, bool bAutoSave = false );
 	//mjeon.ado
 	virtual int SaveCharacterExtraWithAdo(LPVOID _pbuffer);
@@ -217,10 +217,10 @@ public:
 	virtual int RenameCharacter(DWORD dwChaNum, TCHAR* szCharName) override;
 
 	/**
-	* Ä³¸¯ÅÍ Á¤º¸¸¦ °¡Á®¿Â´Ù (¹ÙÀÌ³Ê¸® Á¦°Å µ¥ÀÌÅ¸)
-	* \param nUserNum »ç¿ëÀÚ¹øÈ£
-	* \param nChaNum Ä³¸¯ÅÍ¹øÈ£
-	* \return Ä³¸¯ÅÍÁ¤º¸
+	* ìºë¦­í„° ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤ (ë°”ì´ë„ˆë¦¬ ì œê±° ë°ì´íƒ€)
+	* \param nUserNum ì‚¬ìš©ìë²ˆí˜¸
+	* \param nChaNum ìºë¦­í„°ë²ˆí˜¸
+	* \return ìºë¦­í„°ì •ë³´
 	*/
 	/*
 	SCHARDATA2*	GetCharacter(
@@ -244,10 +244,10 @@ public:
 
 	virtual int GetCharacterOption( int ChaNum ) override { return 0; };
 
-	virtual int	Certification2ndPassword(int nUserNumber, int nChaNum, const char* sz2ndPass) override; // 2Â÷ºñ¹ø
-	virtual int	Update2ndPassword(int nUserNumber, int nChaNum, const char* sz2ndPass) override; // 2Â÷ºñ¹ø
+	virtual int	Certification2ndPassword(int nUserNumber, int nChaNum, const char* sz2ndPass) override; // 2ì°¨ë¹„ë²ˆ
+	virtual int	Update2ndPassword(int nUserNumber, int nChaNum, const char* sz2ndPass) override; // 2ì°¨ë¹„ë²ˆ
 	
-	//! ÇØ´ç »ç¿ëÀÚÀÇ Ä³¸¯ÅÍ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	//! í•´ë‹¹ ì‚¬ìš©ìì˜ ìºë¦­í„° ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	int	GetChaAllInfo( int nUsrNum );
 	//int GetChaBAInfo(int nUsrNum, int nSvrGrp, NET_CHA_BBA_INFO_DH* ncbi);
     virtual int GetChaBAInfo(int UserNum, int SvrGrp, std::vector<int>& vChaNum) override;
@@ -399,20 +399,20 @@ public:
 	virtual int JapanDelCharacter(int nUsrNum, int nChaNum) override;
 	virtual int GsDelCharacter(int nUsrNum, int nChaNum, const char* szPass2) override;
 
-	// ½ÇÁ¦ Ä³¸¯ÅÍ »èÁ¦ ÇÔ¼ö
+	// ì‹¤ì œ ìºë¦­í„° ì‚­ì œ í•¨ìˆ˜
 	int	DeleteCharacter( int nUsrNum, int nChaNum );
 
 
-	// º£Æ®³² Å½Á÷¹æÁö ½Ã½ºÅÛÀÇ Ãß°¡ Á¤º¸ ºÒ·¯¿À´Â ºÎºĞ Ãß°¡
+	// ë² íŠ¸ë‚¨ íƒì§ë°©ì§€ ì‹œìŠ¤í…œì˜ ì¶”ê°€ ì •ë³´ ë¶ˆëŸ¬ì˜¤ëŠ” ë¶€ë¶„ ì¶”ê°€
 	int COdbcManager::GetVTCharInfo( int nChaNum, SCHARDATA2* pChaData2 );
-	// ´ë¸¸ ÇØÅ· ¹®Á¦ °ü·ÃÇØ¼­ ÃÖ±Ù ·Î±×¾Æ¿ô ÇßÀ»¶§ÀÇ Á¤º¸¸¦ DB¿¡¼­ ÀĞ¾î¿È.
+	// ëŒ€ë§Œ í•´í‚¹ ë¬¸ì œ ê´€ë ¨í•´ì„œ ìµœê·¼ ë¡œê·¸ì•„ì›ƒ í–ˆì„ë•Œì˜ ì •ë³´ë¥¼ DBì—ì„œ ì½ì–´ì˜´.
 	int COdbcManager::GetLastCharInfo( int nUserNum, int nChaNum,SCHARDATA2* pChaData2 );
 
-	// ¸»·¹ÀÌ½Ã¾Æ/ÅÂ±¹ÀÇ »ı¼ºÇÑ À¯Àú ¼ö¸¦ Ã¼Å© ÇÑ´Ù.
+	// ë§ë ˆì´ì‹œì•„/íƒœêµ­ì˜ ìƒì„±í•œ ìœ ì € ìˆ˜ë¥¼ ì²´í¬ í•œë‹¤.
 	int	GetUserTempInfo( int nUserNum );
 	int SetUserTempInfo( int nUserNum, int nCreateChar );
 
-    // Á¦Á¶
+    // ì œì¡°
     virtual int AddProductType(const DWORD dwChaNum, const WORD nProductType) override;
     virtual int GetProductType(const DWORD dwChaNum, std::vector<WORD>& vecProductType OUT) override;
     virtual int DelProductType(const DWORD dwChaNum, const WORD nProductType) override;
@@ -428,14 +428,14 @@ public:
 	virtual int CharProductLog( const CHAR_PRODUCT_LOG& productLog ) override;
 	virtual int ProductExchangeLog( const PRODUCT_EXCHANGE_LOG& productLog ) override;
 
-	//! Ä³¸¯ÅÍÀÇ Ä£±¸Á¤º¸¸¦ °¡Á®¿Â´Ù
+	//! ìºë¦­í„°ì˜ ì¹œêµ¬ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤
 	virtual int GetChaFriend(int nChaNum, std::vector<CHA_FRIEND>& vFriend) override;
 	virtual int	DelChaFriend(int nChaP, int nChaS) override;
 	virtual int AddChaFriend(int nChaP, int nChaS) override;
 	virtual int SetChaFriend(int nChaP, int nChaS, int nFlag) override;
     virtual int ChaFriendFlagSelect(int ChaP, int ChaS, int& Flag) override;
 
-	//! ÇĞ±³vsÇĞ±³ ÆÄÆ¼´ë·Ã°á°úÀúÀå
+	//! í•™êµvsí•™êµ íŒŒí‹°ëŒ€ë ¨ê²°ê³¼ì €ì¥
     virtual int	LogPartyMatch(int nSGNum, int nSvrNum, WORD wWin, WORD wLost) override;
     
     virtual int SetChaExp(int nChaNum, LONGLONG llExp) override;
@@ -451,27 +451,27 @@ public:
     virtual int DeleteClub(DWORD dwClub, DWORD dwChaNum) override;
 
 	/**
-	* Å¬·´·©Å·À» ¼¼ÆÃÇÑ´Ù.
-	* \param dwClub Å¬·´¹øÈ£
-	* \param dwRank ·©Å·
+	* í´ëŸ½ë­í‚¹ì„ ì„¸íŒ…í•œë‹¤.
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param dwRank ë­í‚¹
 	* \return 
 	*/
     int SetClubRank(DWORD dwClub, DWORD dwRank);    
 
 	/**
-	* Å¬·´¸¶Å© ÀÌ¹ÌÁö¸¦ °¡Á®¿Â´Ù.
-	* \param dwClub Å¬·´¹øÈ£
-	* \param &ByteStream ¹öÆÛ
+	* í´ëŸ½ë§ˆí¬ ì´ë¯¸ì§€ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param &ByteStream ë²„í¼
 	* \return 
 	*/
     int ReadClubMarkImage(DWORD dwClub, se::ByteStream &ByteStream);    
 
 	/**
-	* Å¬·´¸¶Å© ÀÌ¹ÌÁö¸¦ ÀúÀåÇÑ´Ù.
-	* \param dwClub Å¬·´¹øÈ£
-	* \param dwMarkVer Å¬·´¸¶Å©¹öÀü
-	* \param pData Å¬·´ÀÌ¹ÌÁö ÁÖ¼Ò
-	* \param nSize Å¬·´ÀÌ¹ÌÁö »çÀÌÁî
+	* í´ëŸ½ë§ˆí¬ ì´ë¯¸ì§€ë¥¼ ì €ì¥í•œë‹¤.
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param dwMarkVer í´ëŸ½ë§ˆí¬ë²„ì „
+	* \param pData í´ëŸ½ì´ë¯¸ì§€ ì£¼ì†Œ
+	* \param nSize í´ëŸ½ì´ë¯¸ì§€ ì‚¬ì´ì¦ˆ
 	* \return 
 	*/
     int	WriteClubMarkImage(
@@ -481,147 +481,147 @@ public:
 			int nSize );
 	
 	/**
-	* ÇØ´çÅ¬·´ÀÇ º¸À¯±İ¾×À» ¼¼ÆÃÇÑ´Ù. (Storage)
-	* \param dwClub Å¬·´¹øÈ£
-	* \param llMoney º¸À¯±İ¾× (±İ¾×Àº >= 0)
+	* í•´ë‹¹í´ëŸ½ì˜ ë³´ìœ ê¸ˆì•¡ì„ ì„¸íŒ…í•œë‹¤. (Storage)
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param llMoney ë³´ìœ ê¸ˆì•¡ (ê¸ˆì•¡ì€ >= 0)
 	* \return 
 	*/
     int	SetClubMoney(DWORD dwClub, LONGLONG llMoney);    
 
 	/**
-	* ÇØ´çÅ¬·´ÀÇ º¸À¯±İ¾×À» °¡Á®¿Â´Ù. (Storage)
-	* \param dwClub Å¬·´¹øÈ£
-	* \return ¸®ÅÏ°ªÀº >= 0, 0 º¸´Ù ÀÛÀ¸¸é ERROR
+	* í•´ë‹¹í´ëŸ½ì˜ ë³´ìœ ê¸ˆì•¡ì„ ê°€ì ¸ì˜¨ë‹¤. (Storage)
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \return ë¦¬í„´ê°’ì€ >= 0, 0 ë³´ë‹¤ ì‘ìœ¼ë©´ ERROR
 	*/
     LONGLONG GetClubMoney(DWORD dwClub);
 
 	/**
-	* ÇØ´çÅ¬·´ÀÇ ¼öÀÔ±İ¾×À» ¼¼ÆÃÇÑ´Ù. (Income money)
-	* \param dwClub Å¬·´¹øÈ£
-	* \param llMoney ¼öÀÔ±İ¾× (±İ¾×Àº >= 0)
+	* í•´ë‹¹í´ëŸ½ì˜ ìˆ˜ì…ê¸ˆì•¡ì„ ì„¸íŒ…í•œë‹¤. (Income money)
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param llMoney ìˆ˜ì…ê¸ˆì•¡ (ê¸ˆì•¡ì€ >= 0)
 	* \return 
 	*/
     int SetClubIncomeMoney(DWORD dwClub, LONGLONG llMoney);    
     
 	/**
-	* ÇØ´çÅ¬·´ÀÇ ¼öÀÔ±İ¾×À» °¡Á®¿Â´Ù. (Income money)
-	* \param dwClub Å¬·´¹øÈ£
-	* \return >= 0, 0 º¸´Ù ÀÛÀ¸¸é ERROR
+	* í•´ë‹¹í´ëŸ½ì˜ ìˆ˜ì…ê¸ˆì•¡ì„ ê°€ì ¸ì˜¨ë‹¤. (Income money)
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \return >= 0, 0 ë³´ë‹¤ ì‘ìœ¼ë©´ ERROR
 	*/
     LONGLONG GetClubIncomeMoney(DWORD dwClub);    
 
 	/**
-	* ÇØ´çÅ¬·´ÀÇ Å¬·´Ã¢°í¸¦ ÀĞ¾î¿Â´Ù.
-	* \param dwClub Å¬·´¹øÈ£
-	* \param &ByteStream ¹öÆÛ
+	* í•´ë‹¹í´ëŸ½ì˜ í´ëŸ½ì°½ê³ ë¥¼ ì½ì–´ì˜¨ë‹¤.
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param &ByteStream ë²„í¼
 	* \return 
 	*/
     int ReadClubStorage(DWORD dwClub, se::ByteStream &ByteStream);    
 	int GetGuildMigrationState( DWORD dwClub );
 
 	/**
-	* ÇØ´çÅ¬·´ÀÇ Å¬·´Ã¢°í¸¦ ÀúÀåÇÑ´Ù.
-	* \param dwClub Å¬·´¹øÈ£
-	* \param pData Ã¢°íÀ§Ä¡
-	* \param nSize ¹öÆÛ ÀüÃ¼Å©±â
+	* í•´ë‹¹í´ëŸ½ì˜ í´ëŸ½ì°½ê³ ë¥¼ ì €ì¥í•œë‹¤.
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param pData ì°½ê³ ìœ„ì¹˜
+	* \param nSize ë²„í¼ ì „ì²´í¬ê¸°
 	* \return 
 	*/
     int	WriteClubStorage(DWORD dwClub, BYTE* pData, int nSize);
 
 	/**
-	* Å¬·´ ÇØÃ¼½Ã°£À» ¼³Á¤ÇÑ´Ù.
-	* \param dwClub Å¬·´¹øÈ£
-	* \param tDiss ÇØÃ¼½Ã°£
+	* í´ëŸ½ í•´ì²´ì‹œê°„ì„ ì„¤ì •í•œë‹¤.
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param tDiss í•´ì²´ì‹œê°„
 	* \return 
 	*/
     int SetClubDissolutionTime(DWORD dwClub, __time64_t tDiss);
 
 	/**
-	* Å¬·´ÀÇ µ¿¸ÍÅ»Åğ È¤Àº Á¦¸í½Ã°£À» Á¤ÇÑ´Ù.
-	* \param dwClub Å¬·´¹øÈ£
-	* \param tSec ½Ã°£
+	* í´ëŸ½ì˜ ë™ë§¹íƒˆí‡´ í˜¹ì€ ì œëª…ì‹œê°„ì„ ì •í•œë‹¤.
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param tSec ì‹œê°„
 	* \return 
 	*/
 	int SetClubAllianceSec(DWORD dwClub, __time64_t tSec);
 
 	/**
-	* Å¬·´ÀÇ µ¿¸ÍÇØ»ê ½Ã°£À» Á¤ÇÑ´Ù.
-	* \param dwClub Å¬·´¹øÈ£
-	* \param tDis ÇØ»ê½Ã°£
+	* í´ëŸ½ì˜ ë™ë§¹í•´ì‚° ì‹œê°„ì„ ì •í•œë‹¤.
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param tDis í•´ì‚°ì‹œê°„
 	* \return 
 	*/
 	int SetClubAllianceDis(DWORD dwClub, __time64_t tDis);
 
 	/**
-	* Å¬·´ÀÇ ¸¶½ºÅÍÀ§ÀÓ ½Ã°£À» Á¤ÇÑ´Ù.
-	* \param dwClub Å¬·´¹øÈ£
-	* \param tDis ¸¶½ºÅÍ À§ÀÓ½Ã°£
+	* í´ëŸ½ì˜ ë§ˆìŠ¤í„°ìœ„ì„ ì‹œê°„ì„ ì •í•œë‹¤.
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param tDis ë§ˆìŠ¤í„° ìœ„ì„ì‹œê°„
 	* \return 
 	*/
 	int SetClubAuthorityTime(DWORD dwClub, __time64_t tAuthority);
 
-	//! ¼­¹öÀÇ ¸ğµç Å¬·´Á¤º¸¸¦ °¡Á®¿Â´Ù.
-	//! \param &vClub Å¬·´Á¤º¸	
+	//! ì„œë²„ì˜ ëª¨ë“  í´ëŸ½ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
+	//! \param &vClub í´ëŸ½ì •ë³´	
     virtual int GetClubInfo(std::vector<std::tr1::shared_ptr<GLClub> > &vClub) override;
     
-    //! Ä³¸¯ÅÍÀÇ ÀÌ¸§°ú ·¹º§À» °¡Á®¿Â´Ù.
+    //! ìºë¦­í„°ì˜ ì´ë¦„ê³¼ ë ˆë²¨ì„ ê°€ì ¸ì˜¨ë‹¤.
     int GetChaNameLevel(DWORD ChaDbNum, std::string& ChaName, int& ChaLevel);
 	
-	//! Å¬·´ÀÇ °øÁö»çÇ×À» ¼¼ÆÃÇÑ´Ù.
-	//! \param dwClub Å¬·´¹øÈ£
-	//! \param szClubNotice °øÁö»çÇ×
+	//! í´ëŸ½ì˜ ê³µì§€ì‚¬í•­ì„ ì„¸íŒ…í•œë‹¤.
+	//! \param dwClub í´ëŸ½ë²ˆí˜¸
+	//! \param szClubNotice ê³µì§€ì‚¬í•­
 	virtual int SetClubNotice(const std::string& ChaName, DWORD dwClub, const std::string& ClubNotice) override;
 
-	//! Å¬·´ÀÇ ¼±µµÅ¬·´ ÀÎÁõ ´ë¸®ÀÚ¸¦ ¼¼ÆÃÇÑ´Ù.
-	//! \param dwClub Å¬·´¹øÈ£
-	//! \param dwDeputy ´ë¸®ÀÎÁõÀÚ Ä³¸¯ÅÍ¹øÈ£
+	//! í´ëŸ½ì˜ ì„ ë„í´ëŸ½ ì¸ì¦ ëŒ€ë¦¬ìë¥¼ ì„¸íŒ…í•œë‹¤.
+	//! \param dwClub í´ëŸ½ë²ˆí˜¸
+	//! \param dwDeputy ëŒ€ë¦¬ì¸ì¦ì ìºë¦­í„°ë²ˆí˜¸
 	virtual int SetClubDeputy(DWORD dwClub, DWORD dwDeputy) override;
 
-	//! Å¬·´ÀÇ ¸¶½ºÅÍ ±ÇÇÑÀ» À§ÀÓÇÑ´Ù.
-	//! \param dwClub Å¬·´¹øÈ£
-	//! \param dwMasterID ¸¶½ºÅÍ ±ÇÇÑ À§ÀÓÇÒ ÄÉ¸¯ÅÍ
+	//! í´ëŸ½ì˜ ë§ˆìŠ¤í„° ê¶Œí•œì„ ìœ„ì„í•œë‹¤.
+	//! \param dwClub í´ëŸ½ë²ˆí˜¸
+	//! \param dwMasterID ë§ˆìŠ¤í„° ê¶Œí•œ ìœ„ì„í•  ì¼€ë¦­í„°
 	virtual int SetClubAuthority (DWORD dwClub, DWORD dwMasterID) override;
     virtual int InsertClubAuth(DWORD ClubDbNum, size_t AuthIndex, DWORD AuthFlag, const std::string& AuthName) override;
     virtual int UpdateClubAuth(DWORD ClubDbNum, size_t AuthIndex, DWORD AuthFlag, const std::string& AuthName) override;
     virtual int ChangeClubAuthIndex(DWORD ClubDbNum, size_t AuthIndexA, size_t AuthIndexB) override;
     virtual int ChangeClubMemberGrade(DWORD ChaDbNum, int Grade) override;
 
-	//! ÇØ´ç Å¬·´ÀÇ ¸â¹ö¸¦ °¡Á®¿Â´Ù
-	//! \param dwClub Å¬·´¹øÈ£
-	//! \param &vMember Å¬·´¸â¹ö
+	//! í•´ë‹¹ í´ëŸ½ì˜ ë©¤ë²„ë¥¼ ê°€ì ¸ì˜¨ë‹¤
+	//! \param dwClub í´ëŸ½ë²ˆí˜¸
+	//! \param &vMember í´ëŸ½ë©¤ë²„
     virtual int GetClubMember(DWORD dwClub, std::vector<GLCLUBMEMBER> &vMember) override;
 
     virtual int GetClubAuth(DWORD ClubDbNum, std::vector<club::AUTH_GRADE_DB>& vAuth) override;    
     virtual int ResetClubPosition(DWORD ClubDbNum) override;
     
-	//! »õ·Î¿î Ä³¸¯ÅÍ¸¦ Å¬·´¿¡ °¡ÀÔ½ÃÅ²´Ù
-	//! \param dwClub Å¬·´¹øÈ£
-	//! \param dwChaNum °¡ÀÔ½ÃÅ°·Á´Â Ä³¸¯ÅÍ¹øÈ£
+	//! ìƒˆë¡œìš´ ìºë¦­í„°ë¥¼ í´ëŸ½ì— ê°€ì…ì‹œí‚¨ë‹¤
+	//! \param dwClub í´ëŸ½ë²ˆí˜¸
+	//! \param dwChaNum ê°€ì…ì‹œí‚¤ë ¤ëŠ” ìºë¦­í„°ë²ˆí˜¸
     virtual int AddClubMember(DWORD dwClub, DWORD dwChaNum) override;
 
-	//! °¡ÀÔµÇ¾î ÀÖ´Â Ä³¸¯ÅÍ¸¦ Å¬·´¿¡¼­ Å»Åğ½ÃÅ²´Ù
-	//! \param dwChaNum Ä³¸¯ÅÍ¹øÈ£
+	//! ê°€ì…ë˜ì–´ ìˆëŠ” ìºë¦­í„°ë¥¼ í´ëŸ½ì—ì„œ íƒˆí‡´ì‹œí‚¨ë‹¤
+	//! \param dwChaNum ìºë¦­í„°ë²ˆí˜¸
     virtual int DeleteClubMember(DWORD dwChaNum) override;
 
 	virtual int DeleteClubMemberWithNoPenalty( DWORD dwChaNum ) override { return 0; }
 
-	//! Ä³¸¯ÅÍÀÇ Å¬·´¹øÈ£¸¦ °¡Á®¿Â´Ù.
-	//! \param dwChaNum Ä³¸¯ÅÍ¹øÈ£
+	//! ìºë¦­í„°ì˜ í´ëŸ½ë²ˆí˜¸ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
+	//! \param dwChaNum ìºë¦­í„°ë²ˆí˜¸
     virtual int GetChaGuildNum(DWORD dwChaNum) override;
 
     virtual int SetClubRegion(DWORD dwRegionID, DWORD dwClub=0, float fTax=0) override;
     virtual int DelClubRegion(DWORD dwRegionID, DWORD dwClub=0) override;
     
-	//! ÇöÀç ¸ğµçÁö¿ªÀÇ ¼±µµ Å¬·´µ¥ÀÌÅÍ¸¦ °¡Á®¿Â´Ù.
-	//! \n ÁÖÀÇ:ÃÖÃÊ¿¡´Â °¡Á®¿Ã °ªÀÌ ¾ø´Ù.
+	//! í˜„ì¬ ëª¨ë“ ì§€ì—­ì˜ ì„ ë„ í´ëŸ½ë°ì´í„°ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
+	//! \n ì£¼ì˜:ìµœì´ˆì—ëŠ” ê°€ì ¸ì˜¬ ê°’ì´ ì—†ë‹¤.
 	//! \param &vGUID_DB 
     virtual int GetClubRegion(std::vector<GLGUID_DB> &vGUID_DB) override;
 
 	/**
-	* ºÎ Å¬·´ÀåÀ» ¼¼ÆÃÇÑ´Ù
-	* \param dwClub Å¬·´¹øÈ£
-	* \param dwChaNum Ä³¸¯ÅÍ¹øÈ£
-	* \param dwSubMasterFlags ÇÃ·¡±× (0 À¸·Î ³ÖÀ¸¸é ÀÏ¹İ±æµå¿øÀÌ µÈ´Ù)
+	* ë¶€ í´ëŸ½ì¥ì„ ì„¸íŒ…í•œë‹¤
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param dwChaNum ìºë¦­í„°ë²ˆí˜¸
+	* \param dwSubMasterFlags í”Œë˜ê·¸ (0 ìœ¼ë¡œ ë„£ìœ¼ë©´ ì¼ë°˜ê¸¸ë“œì›ì´ ëœë‹¤)
 	* \return 
 	*/
 	int	SetClubMasterFlags(DWORD dwClub, DWORD dwChaNum, DWORD dwSubMasterFlags);
@@ -629,71 +629,71 @@ public:
 	virtual int SetClubAlliance(DWORD dwClubP, DWORD dwClubS) override;
 
 	/**
-	* µ¿¸Í Å¬·´À» ÇØÃ¼ÇÑ´Ù.
-	* \param dwClubP ÁÖ Å¬·´¹øÈ£ (µ¿¸Í Å¬·´ÀÇ ÁÖ)
-	* \param dwClubS º¸Á¶ Å¬·´¹øÈ£ (ÁÖ Å¬·´ ¹ØÀ¸·Î µé¾î°¡´Â ÇÏÀ§ Å¬·´)
+	* ë™ë§¹ í´ëŸ½ì„ í•´ì²´í•œë‹¤.
+	* \param dwClubP ì£¼ í´ëŸ½ë²ˆí˜¸ (ë™ë§¹ í´ëŸ½ì˜ ì£¼)
+	* \param dwClubS ë³´ì¡° í´ëŸ½ë²ˆí˜¸ (ì£¼ í´ëŸ½ ë°‘ìœ¼ë¡œ ë“¤ì–´ê°€ëŠ” í•˜ìœ„ í´ëŸ½)
 	* \return 
 	*/
 	int	DelClubAlliance(DWORD dwClubP, DWORD dwClubS);
 
 	/**
-	* µ¿¸Í Å¬·´Á¤º¸¸¦ °¡Á®¿Â´Ù.
-	* \n ¾ÆÁ÷ °ÔÀÓ LogicÂÊ¿¡¼­ ±¸ÇöÀÌ ¾ÈµÈ°ü°è·Î ±¸ÇöµÇ¾î ÀÖÁö ¾Ê´Ù.
+	* ë™ë§¹ í´ëŸ½ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
+	* \n ì•„ì§ ê²Œì„ Logicìª½ì—ì„œ êµ¬í˜„ì´ ì•ˆëœê´€ê³„ë¡œ êµ¬í˜„ë˜ì–´ ìˆì§€ ì•Šë‹¤.
 	* \return 
 	*/
 	int	GetClubAlliance ( std::vector< std::pair<DWORD,DWORD> > &vecAlliance );
 	
 	/**
-	* Å¬·´ ¹èÆ²À» ½ÅÃ»ÇÑ´Ù.
-	* \param dwClubP ÁÖÅ¬·´¹øÈ£( Å¬·´ ¹èÆ²ÀÇ ½ÅÃ»À» ¹ŞÀº ÁÖ )
-	* \param dwClubS º¸Á¶ Å¬·´¹øÈ£( Å¬·´ ¹èÆ²ÀÇ ½ÅÃ»À» ÇÑ Å¬·´ )
+	* í´ëŸ½ ë°°í‹€ì„ ì‹ ì²­í•œë‹¤.
+	* \param dwClubP ì£¼í´ëŸ½ë²ˆí˜¸( í´ëŸ½ ë°°í‹€ì˜ ì‹ ì²­ì„ ë°›ì€ ì£¼ )
+	* \param dwClubS ë³´ì¡° í´ëŸ½ë²ˆí˜¸( í´ëŸ½ ë°°í‹€ì˜ ì‹ ì²­ì„ í•œ í´ëŸ½ )
 	* \return
 	*/
 	int SetClubBattle( DWORD dwClubP, DWORD dwClubS, DWORD dwEndTime, int nAlliance );
 
 	/**
-	* Å¬·´ ¹èÆ²À» Á¾·áÇÑ´Ù.
-	* \param dwClubP ÁÖÅ¬·´ ¹øÈ£( Å¬·´ ¹èÆ²ÀÇ ½ÅÃ»À» ¹ŞÀº ÁÖ )
-	* \param dwClubS º¸Á¶ Å¬·´ ¹øÈ£( Å¬·´ ¹èÆ²ÀÇ ½ÅÃ»À» ÇÑ Å¬·´ )
-	* \param nGuFlag ½ÂÆĞ¿©ºÎ
-	* \param nGuKillNum Å¬·´ ¹èÆ² Å³¼ö
+	* í´ëŸ½ ë°°í‹€ì„ ì¢…ë£Œí•œë‹¤.
+	* \param dwClubP ì£¼í´ëŸ½ ë²ˆí˜¸( í´ëŸ½ ë°°í‹€ì˜ ì‹ ì²­ì„ ë°›ì€ ì£¼ )
+	* \param dwClubS ë³´ì¡° í´ëŸ½ ë²ˆí˜¸( í´ëŸ½ ë°°í‹€ì˜ ì‹ ì²­ì„ í•œ í´ëŸ½ )
+	* \param nGuFlag ìŠ¹íŒ¨ì—¬ë¶€
+	* \param nGuKillNum í´ëŸ½ ë°°í‹€ í‚¬ìˆ˜
 	* \return
 	*/
 	int EndClubBattle( DWORD dwClubP, DWORD dwClubS, int nGuFlag, int nGuKillNum, int nGuDeathNum, bool bAlliance );
 
 	/**
-	* Å¬·´ ¹èÆ²Á¤º¸¸¦ ÀúÀåÇÑ´Ù,( Å¬·´ ¹èÆ²ÀÌ Á¾·áµÇ±âÀü ¼­¹öÀç½ÃÀÛÀÌ ÇÊ¿äÇÑ°æ¿ì ¹èÆ² Á¤º¸ÀÇ ÀúÀåÀÌ ÇÊ¿äÇÔ )
-	* \param dwClubP ÁÖÅ¬·´ ¹øÈ£( Å¬·´ ¹èÆ²ÀÇ ½ÅÃ»À» ¹ŞÀº ÁÖ)
-	* \param dwClubS º¸Á¶ Å¬·´ ¹øÈ£( Å¬·´ ¹èÆ²ÀÇ ½ÅÃ»À» ÇÑ Å¬·´ )
-	* \param nGuKillNum Å¬·´ ¹èÆ² Å³¼ö
+	* í´ëŸ½ ë°°í‹€ì •ë³´ë¥¼ ì €ì¥í•œë‹¤,( í´ëŸ½ ë°°í‹€ì´ ì¢…ë£Œë˜ê¸°ì „ ì„œë²„ì¬ì‹œì‘ì´ í•„ìš”í•œê²½ìš° ë°°í‹€ ì •ë³´ì˜ ì €ì¥ì´ í•„ìš”í•¨ )
+	* \param dwClubP ì£¼í´ëŸ½ ë²ˆí˜¸( í´ëŸ½ ë°°í‹€ì˜ ì‹ ì²­ì„ ë°›ì€ ì£¼)
+	* \param dwClubS ë³´ì¡° í´ëŸ½ ë²ˆí˜¸( í´ëŸ½ ë°°í‹€ì˜ ì‹ ì²­ì„ í•œ í´ëŸ½ )
+	* \param nGuKillNum í´ëŸ½ ë°°í‹€ í‚¬ìˆ˜
 	* \return
 	*/
 	int SaveClubBattle( DWORD dwClubP, DWORD dwClubS, int nGuKillNum, int nGuDeathNum );
 
 	/**
-	* µ¿¸Í¹èÆ² ÀüÀûÀ» ÃÊ±âÈ­ ½ÃÅ°±ä´Ù.
-	* \param dwClub Å¬·´ ¹øÈ£
+	* ë™ë§¹ë°°í‹€ ì „ì ì„ ì´ˆê¸°í™” ì‹œí‚¤ê¸´ë‹¤.
+	* \param dwClub í´ëŸ½ ë²ˆí˜¸
 	* \return
 	*/
 	int ReSetAllianceBattle( DWORD dwClub );
 
 	/**
-	* ÇØ´ç Å¬·´ÀÇ ¹èÆ²ÁßÀÎ Å¬·´ Á¤º¸¸¦ °¡Á®¿Â´Ù.
-	* \param dwClub Å¬·´¹øÈ£
-	* \param &vMember Å¬·´¹èÆ² Á¤º¸
+	* í•´ë‹¹ í´ëŸ½ì˜ ë°°í‹€ì¤‘ì¸ í´ëŸ½ ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
+	* \param dwClub í´ëŸ½ë²ˆí˜¸
+	* \param &vMember í´ëŸ½ë°°í‹€ ì •ë³´
 	* \return 
 	*/
     int GetClubBattleInfo( DWORD dwClub, std::vector<GLCLUBBATTLE> &vBattleInfo );
 	
 	virtual int UpdateClubName( DWORD dwClub, const std::string& ClubName ) override { return 0; }
 
-	//! DB ¿¡¼­ Ä³¸¯ÅÍ¸¦ ¿Â¶óÀÎ »óÅÂ·Î ¸¸µç´Ù.
-	//! \param nChaNum Ä³¸¯ÅÍ¹øÈ£
+	//! DB ì—ì„œ ìºë¦­í„°ë¥¼ ì˜¨ë¼ì¸ ìƒíƒœë¡œ ë§Œë“ ë‹¤.
+	//! \param nChaNum ìºë¦­í„°ë²ˆí˜¸
 	//! \return 
 	virtual int SetCharacterOnline(int nChaNum) override;
 
-	//! Ä³¸¯ÅÍ¸¦ ¿ÀÇÁ¶óÀÎ »óÅÂ·Î ¸¸µç´Ù.
-	//! \param nChaNum Ä³¸¯ÅÍ¹øÈ£
+	//! ìºë¦­í„°ë¥¼ ì˜¤í”„ë¼ì¸ ìƒíƒœë¡œ ë§Œë“ ë‹¤.
+	//! \param nChaNum ìºë¦­í„°ë²ˆí˜¸
 	virtual int SetCharacterOffline(int nChaNum) override;
 
 	virtual int SetAllCharacterOffline() override;
@@ -702,13 +702,13 @@ public:
 
 	virtual int SetChaHairStyle(DWORD dwChaNum, int nHairStyle) override;
 
-	//! Ä³¸¯ÅÍÀÇ ¾ó±¼½ºÅ¸ÀÏÀ» º¯°æÇÑ´Ù.
+	//! ìºë¦­í„°ì˜ ì–¼êµ´ìŠ¤íƒ€ì¼ì„ ë³€ê²½í•œë‹¤.
 	virtual int SetChaFaceStyle(DWORD dwChaNum, int nFaceStyle) override;
 
-	//! Ä³¸¯ÅÍÀÇ ¼ºº°À» º¯°æÇÑ´Ù
+	//! ìºë¦­í„°ì˜ ì„±ë³„ì„ ë³€ê²½í•œë‹¤
 	virtual int SetChaGenderChange(DWORD dwChaNum, int nClass, int nSex, int nFace, int nHair, int nHairColor) override;
 
-	// Ä³¸¯ÅÍ ÇĞ¿øÀ» º¯°æÇÑ´Ù
+	// ìºë¦­í„° í•™ì›ì„ ë³€ê²½í•œë‹¤
 	virtual int SetChaSchoolChange(DWORD dwChaNum, int nSchool) override;
 
 	//----------------------------------------------------------------------------
@@ -718,17 +718,17 @@ public:
 	// typedef std::pair < DWORD, PETSKILL> PETSKILL_PAIR;
 
 	/**
-	* »õ·Î¿î ÆÖÀ» »ı¼ºÇÑ´Ù.
-	* \param nChaNum  ÆÖ ¼ÒÀ¯ÀÚ Ä³¸¯ÅÍ ¹øÈ£
-	* \param szPetName ÆÖÀÌ¸§
-	* \param nPetType ÆÖÀÇ Å¸ÀÔ
-	* \param nPetMID ÆÖ MID
-	* \param nPetSid ÆÖ SID
-	* \param nPetStyle ÆÖÀÇ ½ºÅ¸ÀÏ
-	* \param nPetColor ÆÖÀÇ ÄÃ·¯
-	* \param m_nPetCardMID ÆÖ Ä«µåÀÇ MID
-	* \param m_nPetCardSID ÆÖ Ä«µåÀÇ SID
-	* \return sc::db::DB_ERROR ¶Ç´Â ¼º°øÇßÀ»¶§´Â Pet ÀÇ °íÀ¯¹øÈ£
+	* ìƒˆë¡œìš´ íŒ»ì„ ìƒì„±í•œë‹¤.
+	* \param nChaNum  íŒ» ì†Œìœ ì ìºë¦­í„° ë²ˆí˜¸
+	* \param szPetName íŒ»ì´ë¦„
+	* \param nPetType íŒ»ì˜ íƒ€ì…
+	* \param nPetMID íŒ» MID
+	* \param nPetSid íŒ» SID
+	* \param nPetStyle íŒ»ì˜ ìŠ¤íƒ€ì¼
+	* \param nPetColor íŒ»ì˜ ì»¬ëŸ¬
+	* \param m_nPetCardMID íŒ» ì¹´ë“œì˜ MID
+	* \param m_nPetCardSID íŒ» ì¹´ë“œì˜ SID
+	* \return sc::db::DB_ERROR ë˜ëŠ” ì„±ê³µí–ˆì„ë•ŒëŠ” Pet ì˜ ê³ ìœ ë²ˆí˜¸
 	*/
 	int CreatePet(
 		int nChaNum,
@@ -743,44 +743,44 @@ public:
 		);
 
 	/**
-	* »õ·Î¿î ÆÖÀ» »ı¼ºÇÑ´Ù.
-	* \param nPetNum ÆÖÀÇ °íÀ¯¹øÈ£
-	* \param szPetName ÆÖÀÌ¸§
+	* ìƒˆë¡œìš´ íŒ»ì„ ìƒì„±í•œë‹¤.
+	* \param nPetNum íŒ»ì˜ ê³ ìœ ë²ˆí˜¸
+	* \param szPetName íŒ»ì´ë¦„
 	* \return sc::db::DB_ERROR, sc::db::DB_OK
 	*/
 	int RenamePet(int nChaNum, int nPetNum, const TCHAR* szPetName);
 
 	/**
-	* ÆÖÀÇ ¼ÒÀ¯±ÇÀ» ÀÌÀüÇÑ´Ù.
-	* \param nChaNum ÆÖÀÇ »õ·Î¿î ¼ÒÀ¯ÀÚ
-	* \param nPetNum ¼ÒÀ¯±ÇÀ» ÀÌÀüÇÒ ÆÖ ¹øÈ£
+	* íŒ»ì˜ ì†Œìœ ê¶Œì„ ì´ì „í•œë‹¤.
+	* \param nChaNum íŒ»ì˜ ìƒˆë¡œìš´ ì†Œìœ ì
+	* \param nPetNum ì†Œìœ ê¶Œì„ ì´ì „í•  íŒ» ë²ˆí˜¸
 	*/
 	int ExchangePet(int nChaNum, int nPetNum);
 
 	/**
-	* ÆÖÀÇ ÄÃ·¯¸¦ º¯°æÇÑ´Ù.
-	* \param nPetNum ÄÃ·¯¸¦ º¯°æÇÏ·Á´Â ÆÖÀÇ ¹øÈ£
-	* \param nPetColor ÆÖÀÇ ÄÃ·¯
+	* íŒ»ì˜ ì»¬ëŸ¬ë¥¼ ë³€ê²½í•œë‹¤.
+	* \param nPetNum ì»¬ëŸ¬ë¥¼ ë³€ê²½í•˜ë ¤ëŠ” íŒ»ì˜ ë²ˆí˜¸
+	* \param nPetColor íŒ»ì˜ ì»¬ëŸ¬
 	*/
 	int SetPetColor(int nChaNum, int nPetNum, int nPetColor);
 
 	/**
-	* ÆÖÀÇ ½ºÅ¸ÀÏÀ» º¯°æÇÑ´Ù.
-	* \param nPetNum ½ºÅ¸ÀÏÀ» º¯°æÇÏ·Á´Â ÆÖÀÇ ¹øÈ£
-	* \param nPetStyle ÆÖÀÇ ½ºÅ¸ÀÏ
+	* íŒ»ì˜ ìŠ¤íƒ€ì¼ì„ ë³€ê²½í•œë‹¤.
+	* \param nPetNum ìŠ¤íƒ€ì¼ì„ ë³€ê²½í•˜ë ¤ëŠ” íŒ»ì˜ ë²ˆí˜¸
+	* \param nPetStyle íŒ»ì˜ ìŠ¤íƒ€ì¼
 	*
 	*/
 	int SetPetStyle(int nChaNum, int nPetNum, int nPetStyle);
 
 	/**
-	* ÆÖÀÇ Æ÷¸¸µµ¸¦ ¼³Á¤ÇÑ´Ù. Æ÷¸¸µµ´Â 0-100 »çÀÌ
-	* \param nPetNum Æ÷¸¸µµ¸¦ ¼³Á¤ÇÒ ÆÖÀÇ ¹øÈ£
-	* \param nPetFull Æ÷¸¸µµ
+	* íŒ»ì˜ í¬ë§Œë„ë¥¼ ì„¤ì •í•œë‹¤. í¬ë§Œë„ëŠ” 0-100 ì‚¬ì´
+	* \param nPetNum í¬ë§Œë„ë¥¼ ì„¤ì •í•  íŒ»ì˜ ë²ˆí˜¸
+	* \param nPetFull í¬ë§Œë„
 	*/
 	int SetPetFull( int nChaNum, int nPetNum, int nPetFull );
 
 	/**
-	* ÆÖÀÇ ÀÎº¥Åä¸® ¾÷µ¥ÀÌÆ®
+	* íŒ»ì˜ ì¸ë²¤í† ë¦¬ ì—…ë°ì´íŠ¸
 	*/
 	int SetPetSkill(
 		int nChaNum,
@@ -793,7 +793,7 @@ public:
 		int nPetInvenAvailable);
 
 	/**
-	* ÆÖÀÇ ÀÎº¥Åä¸® ¾÷µ¥ÀÌÆ®
+	* íŒ»ì˜ ì¸ë²¤í† ë¦¬ ì—…ë°ì´íŠ¸
 	*/
 	int SetPetInven(
 		int nPetChaNum,
@@ -804,7 +804,7 @@ public:
 	virtual int SetVehicleMigrationState( int ChaNum, int VehicleNum, int MigrationState ) override { return 0; }
 
 	/**
-	* ÆÖÀÇ ½ºÅ³ ½½·Ô °¹¼ö ¾÷µ¥ÀÌÆ®
+	* íŒ»ì˜ ìŠ¤í‚¬ ìŠ¬ë¡¯ ê°¯ìˆ˜ ì—…ë°ì´íŠ¸
 	*/
 	int SetPetSkillSlotNum(
 		int nChaNum,
@@ -812,47 +812,47 @@ public:
 		WORD wSkillSlotNum );
 
 	/**
-	* ÆÖÀ» »èÁ¦ÇÑ´Ù.
-	* \param nPetNum »èÁ¦ÇÒ ÆÖÀÇ ¹øÈ£
+	* íŒ»ì„ ì‚­ì œí•œë‹¤.
+	* \param nPetNum ì‚­ì œí•  íŒ»ì˜ ë²ˆí˜¸
 	*/
 	int	DeletePet(int nChaNum, int nPetNum);
 	
 	virtual int GetPetSkill(int nChaNum, GLPET* pPet, DWORD dwPetNum) override;
 
 	/**
-	* ÆÖÀÇ ÀÎº¥Åä¸® Á¤º¸¸¦ °¡Á®¿Â´Ù
+	* íŒ»ì˜ ì¸ë²¤í† ë¦¬ ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤
 	*/
 	int GetPetInven( int nChaNum, GLPET* pPet, DWORD dwPetNum );
 
 	/**
-	* ÆÖÀÇ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	* íŒ»ì˜ ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	*/
 	virtual int GetPet(GLPetField* pPet, DWORD dwPetNum, DWORD dwClientID) override;
 
 	/**
-	* ÆÖÀÇ Æ÷¸¸°¨À» °¡Á®¿Â´Ù
-	* \param dwPetNum ÆÖ ¹øÈ£
-	* \return ÆÖÀÇ Æ÷¸¸°¨ or sc::db::DB_ERROR
+	* íŒ»ì˜ í¬ë§Œê°ì„ ê°€ì ¸ì˜¨ë‹¤
+	* \param dwPetNum íŒ» ë²ˆí˜¸
+	* \return íŒ»ì˜ í¬ë§Œê° or sc::db::DB_ERROR
 	*/
 	int GetPetFull( int nChaNum, DWORD dwPetNum );
 	
 	virtual int GetRestorePetList(int nChaNum, std::vector<PET_RELIST> &vecPetReList) override;
 
 	/**
-	* ÆÖÀ» ºÎÈ°½ÃÅ²´Ù.
-	* \param nPetNum ºÎÈ°ÇÒ ÆÖ ¹øÈ£
-	* \param nChaNum ºÎÈ°À» ¿ä±¸ÇÑ Ä³¸¯ÅÍ ¹øÈ£
+	* íŒ»ì„ ë¶€í™œì‹œí‚¨ë‹¤.
+	* \param nPetNum ë¶€í™œí•  íŒ» ë²ˆí˜¸
+	* \param nChaNum ë¶€í™œì„ ìš”êµ¬í•œ ìºë¦­í„° ë²ˆí˜¸
 	*/
 	int RestorePet( DWORD dwPetNum, int nChaNum );
 
 	/**
-	* ÆÖÀÇ ½ºÅ²ÆÑÀ» ¾÷µ¥ÀÌÆ® ÇÑ´Ù.
-	* \param nChaNum		ÆÖ¼ÒÀ¯ Ä³¸¯ÅÍ ¹øÈ£
-	* \param dwPetNum		Æê ¹øÈ£
-	* \param nPetSkinMID	Æê ½ºÅ² MID
-	* \param nPetSkinSID	Æê ½ºÅ² SID
-	* \param nPetSkinScale	Æê ½ºÅ² Scale
-	* \param nPetSkinTime	Æê ½ºÅ² Àû¿ë½Ã°£
+	* íŒ»ì˜ ìŠ¤í‚¨íŒ©ì„ ì—…ë°ì´íŠ¸ í•œë‹¤.
+	* \param nChaNum		íŒ»ì†Œìœ  ìºë¦­í„° ë²ˆí˜¸
+	* \param dwPetNum		í« ë²ˆí˜¸
+	* \param nPetSkinMID	í« ìŠ¤í‚¨ MID
+	* \param nPetSkinSID	í« ìŠ¤í‚¨ SID
+	* \param nPetSkinScale	í« ìŠ¤í‚¨ Scale
+	* \param nPetSkinTime	í« ìŠ¤í‚¨ ì ìš©ì‹œê°„
 	*/
 	int UpdatePetSkin( int nChaNum,
 					   DWORD dwPetNum,
@@ -867,13 +867,13 @@ public:
 
 	/**
 	* Taiwan / HongKong 
-	* ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.	
-	* \param szUsrID »ç¿ëÀÚ ID
-	* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
-	* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
-	* \return DB ÀÎÁõÈÄ °á°ú°ª
+	* ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.	
+	* \param szUsrID ì‚¬ìš©ì ID
+	* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
+	* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
+	* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 	*/
 	int	UserCheck(
 		const TCHAR* szUsrID,
@@ -956,13 +956,13 @@ public:
 
 	/**
 	* Thailand
-	* ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.	
-	* \param szUsrID »ç¿ëÀÚ ID
-	* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
-	* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
-	* \return DB ÀÎÁõÈÄ °á°ú°ª
+	* ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.	
+	* \param szUsrID ì‚¬ìš©ì ID
+	* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
+	* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
+	* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 	*/
 	int	ThaiUserCheck(
 			const TCHAR* szUsrID,
@@ -975,9 +975,9 @@ public:
 	* Daum Game (Korea)	
 	* \param 
 	* \param 
-	* \param szUsrIP ·Î±×ÀÎÇÏ·Á´Â IP Address
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
+	* \param szUsrIP ë¡œê·¸ì¸í•˜ë ¤ëŠ” IP Address
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
 	* \return
 	*/
 	virtual int DaumUserCheck(
@@ -990,12 +990,12 @@ public:
 
 	/**
 	* GSP
-	* \n ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.
+	* \n ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.
 	* \param 
 	* \param 
-	* \param szUsrIP ·Î±×ÀÎÇÏ·Á´Â IP Address
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
+	* \param szUsrIP ë¡œê·¸ì¸í•˜ë ¤ëŠ” IP Address
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
 	* \return 
 	*/
 	int GspUserCheck(
@@ -1006,12 +1006,12 @@ public:
 			int nSvrNum );
 	/**
 	* Terra (Malaysia)
-	* \n ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.
+	* \n ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.
 	* \param szTerraLoginName Terra TLoginName varchar(15)
-	* \param szTerraTID Web ¿¡¼­ ³Ñ¾î¿Â ¹®ÀÚ¿­ (ENCODING ¹®ÀÚ¿­)
-	* \param szUsrIP ·Î±×ÀÎÇÏ·Á´Â IP Address
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
+	* \param szTerraTID Web ì—ì„œ ë„˜ì–´ì˜¨ ë¬¸ìì—´ (ENCODING ë¬¸ìì—´)
+	* \param szUsrIP ë¡œê·¸ì¸í•˜ë ¤ëŠ” IP Address
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
 	* \return 
 	*/
 	int TerraUserCheck(
@@ -1022,10 +1022,10 @@ public:
 			int nSvrNum );
 	/**
 	* Excite (Japan)
-	* \param szUserID »ç¿ëÀÚID
+	* \param szUserID ì‚¬ìš©ìID
 	* \param szUsrIP IP
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
 	* \return 
 	*/
 	int ExciteUserCheck(
@@ -1036,10 +1036,10 @@ public:
 
 	/**
 	* Gonzo (Japan)
-	* \param szUserID »ç¿ëÀÚID
+	* \param szUserID ì‚¬ìš©ìID
 	* \param szUsrIP IP
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
 	* \return 
 	*/
 	int JapanUserCheck(
@@ -1051,14 +1051,14 @@ public:
 
 
 	/**
-	* ±Û·Î¹ú ¼­ºñ½º
-	* ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.	
-	* \param szUsrID »ç¿ëÀÚ ID
-	* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
-	* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
-	* \return DB ÀÎÁõÈÄ °á°ú°ª
+	* ê¸€ë¡œë²Œ ì„œë¹„ìŠ¤
+	* ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.	
+	* \param szUsrID ì‚¬ìš©ì ID
+	* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
+	* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
+	* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 	*/
 	int	GsUserCheck(
 		const TCHAR* szUsrID,
@@ -1066,16 +1066,21 @@ public:
 		const TCHAR* szUsrIP,
 		int nSvrGrp,
 		int nSvrNum);
+	virtual int CheckPCID(
+		const TCHAR* szUsrID,
+		const TCHAR* szUsrIP,
+		const TCHAR* szHWID,
+		const TCHAR* szMAC) override;
 
 	/**
-	* EU ¼­ºñ½º
-	* ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.	
-	* \param szUsrID »ç¿ëÀÚ ID
-	* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
-	* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
-	* \return DB ÀÎÁõÈÄ °á°ú°ª
+	* EU ì„œë¹„ìŠ¤
+	* ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.	
+	* \param szUsrID ì‚¬ìš©ì ID
+	* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
+	* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
+	* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 	*/
 	int	GmUserCheck(
 		const TCHAR* szUsrID,
@@ -1085,14 +1090,14 @@ public:
 		int nSvrNum );
 
 	/**
-	* US ¼­ºñ½º
-	* ·Î±×ÀÎÇÏ·Á´Â »ç¿ëÀÚ¸¦ Ã¼Å©ÇÑ´Ù.	
-	* \param szUsrID »ç¿ëÀÚ ID
-	* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
-	* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
-	* \return DB ÀÎÁõÈÄ °á°ú°ª
+	* US ì„œë¹„ìŠ¤
+	* ë¡œê·¸ì¸í•˜ë ¤ëŠ” ì‚¬ìš©ìë¥¼ ì²´í¬í•œë‹¤.	
+	* \param szUsrID ì‚¬ìš©ì ID
+	* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
+	* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
+	* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 	*/
 	int	UsUserCheck(
 		const TCHAR* szUsrID,
@@ -1103,13 +1108,13 @@ public:
 
 
 	/**
-	* ÇØ´ç»ç¿ëÀÚ¸¦ Logout ÇÑ´Ù
-	* \param szUsrID »ç¿ëÀÚ ID
-	* \param nUsrNum »ç¿ëÀÚ¹øÈ£
-	* \param nGameTime °ÔÀÓÇÃ·¹ÀÌ½Ã°£ 
-	* \param nChaNum Ä³¸¯ÅÍ¹øÈ£
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
+	* í•´ë‹¹ì‚¬ìš©ìë¥¼ Logout í•œë‹¤
+	* \param szUsrID ì‚¬ìš©ì ID
+	* \param nUsrNum ì‚¬ìš©ìë²ˆí˜¸
+	* \param nGameTime ê²Œì„í”Œë ˆì´ì‹œê°„ 
+	* \param nChaNum ìºë¦­í„°ë²ˆí˜¸
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
 	* \return 
 	*/
 	int	UserLogout(
@@ -1125,13 +1130,13 @@ public:
 
 	/**
 	* Terra (Malaysia)
-	* ÇØ´ç»ç¿ëÀÚ¸¦ Logout ÇÑ´Ù
+	* í•´ë‹¹ì‚¬ìš©ìë¥¼ Logout í•œë‹¤
 	* \param szTID Terra User ID
-	* \param nUsrNum »ç¿ëÀÚ¹øÈ£
-	* \param nGameTime °ÔÀÓÇÃ·¹ÀÌ½Ã°£
-	* \param nChaNum Ä³¸¯ÅÍ¹øÈ£
-	* \param nSvrGrp ¼­¹ö±×·ì
-	* \param nSvrNum ¼­¹ö¹øÈ£
+	* \param nUsrNum ì‚¬ìš©ìë²ˆí˜¸
+	* \param nGameTime ê²Œì„í”Œë ˆì´ì‹œê°„
+	* \param nChaNum ìºë¦­í„°ë²ˆí˜¸
+	* \param nSvrGrp ì„œë²„ê·¸ë£¹
+	* \param nSvrNum ì„œë²„ë²ˆí˜¸
 	* \return 
 	*/
 	int	TerraUserLogout(
@@ -1144,46 +1149,46 @@ public:
 
 	/**
 	* Maya (Taiwan/Hongkong)
-	* \n »ç¿ëÀÚ¸¦ ·Î±×¾Æ¿ô ½ÃÅ²´Ù
-	* \param szUsrID »ç¿ëÀÚ ID
+	* \n ì‚¬ìš©ìë¥¼ ë¡œê·¸ì•„ì›ƒ ì‹œí‚¨ë‹¤
+	* \param szUsrID ì‚¬ìš©ì ID
 	* \return 
 	*/
 	int	UserLogoutSimple( const TCHAR* szUsrID );
 
 	/**
 	* Maya (Taiwan/Hongkong)
-	* \n »ç¿ëÀÚ¸¦ ·Î±×¾Æ¿ô ½ÃÅ²´Ù.
-	* \param nUserNum »ç¿ëÀÚ¹øÈ£
+	* \n ì‚¬ìš©ìë¥¼ ë¡œê·¸ì•„ì›ƒ ì‹œí‚¨ë‹¤.
+	* \param nUserNum ì‚¬ìš©ìë²ˆí˜¸
 	* \return 
 	*/
 	int UserLogoutSimple2( int nUserNum );
 
-	//! ÇØ´ç¼­¹öÀÇ »ç¿ëÀÚ°¡ ÀÖÀ»¶§¸¸ ·Î±×¾Æ¿ô ½ÃÅ²´Ù
-	//! \param szUsrID »ç¿ëÀÚ ID
-	//! \param nSvrGrp ¼­¹ö ±×·ì
+	//! í•´ë‹¹ì„œë²„ì˜ ì‚¬ìš©ìê°€ ìˆì„ë•Œë§Œ ë¡œê·¸ì•„ì›ƒ ì‹œí‚¨ë‹¤
+	//! \param szUsrID ì‚¬ìš©ì ID
+	//! \param nSvrGrp ì„œë²„ ê·¸ë£¹
 	virtual int UserLogoutSimple3(const TCHAR* szUsrID, int nSvrGrp) override;
 
     virtual int UserDbLogItemDataInsertUpdate(int ItemMid, int ItemSid, const std::string& ItemName) override;
 	
 	//! Feya (Taiwan/Hongkong)
-	//! ÇØ´ç °ÔÀÓ¼­¹öÀÇ ÀüÃ¼ À¯Àú¸¦ ·Î±×¾Æ¿ô ½ÃÅ²´Ù.
-	//! \param nSvrGrp ¼­¹ö±×·ì
-	//! \param nSvrNum ¼­¹ö¹øÈ£
+	//! í•´ë‹¹ ê²Œì„ì„œë²„ì˜ ì „ì²´ ìœ ì €ë¥¼ ë¡œê·¸ì•„ì›ƒ ì‹œí‚¨ë‹¤.
+	//! \param nSvrGrp ì„œë²„ê·¸ë£¹
+	//! \param nSvrNum ì„œë²„ë²ˆí˜¸
 	virtual int UserLogoutSvr(int nSvrGrp, int nSvrNum) override;
 	
 	/**
 	* Feya (Taiwan/Hongkong)
-	* \n DB »ç¿ëÀÚ Á¤º¸ÀÇ ¸¶Áö¸· ÇÃ·¹ÀÌÇÑ Ä³¸¯ÅÍ ÀÌ¸§À» ¼¼ÆÃÇÑ´Ù.
-	* \param nUsrNum »ç¿ëÀÚ¹øÈ£
-	* \param szChaName Ä³¸¯ÅÍÀÌ¸§
+	* \n DB ì‚¬ìš©ì ì •ë³´ì˜ ë§ˆì§€ë§‰ í”Œë ˆì´í•œ ìºë¦­í„° ì´ë¦„ì„ ì„¸íŒ…í•œë‹¤.
+	* \param nUsrNum ì‚¬ìš©ìë²ˆí˜¸
+	* \param szChaName ìºë¦­í„°ì´ë¦„
 	* \return 
 	*/
 	int	UserUpdateCha(int nUsrNum, const TCHAR* szChaName);		
 	
 	/**	
-	* ÇØ´ç »ç¿ëÀÚÀÇ »ç¿ëÀÚ ¹øÈ£¸¦ °¡Á®¿Â´Ù.
-	* \param szUsrId »ç¿ëÀÚ ID
-	* \return »ç¿ëÀÚ¹øÈ£
+	* í•´ë‹¹ ì‚¬ìš©ìì˜ ì‚¬ìš©ì ë²ˆí˜¸ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
+	* \param szUsrId ì‚¬ìš©ì ID
+	* \return ì‚¬ìš©ìë²ˆí˜¸
 	*/
 	int	GetUserNum(const TCHAR* szUsrId);
 
@@ -1191,17 +1196,17 @@ public:
 	int	GetUserChaTestRemain(int nUserNum);
 	int	UserChaNumDecrease(int nUserNum);
 	/*
-	* TEST ¼­¹ö Ä³¸¯ÅÍ »ı¼º°¹¼ö °¨¼Ò
+	* TEST ì„œë²„ ìºë¦­í„° ìƒì„±ê°¯ìˆ˜ ê°ì†Œ
 	*/
 	int	UserTestChaNumDecrease(int nUserNum);
 
 	/**
-	* Ä³¸¯ÅÍ »èÁ¦, Ä³¸¯ÅÍ»ı¼º °¹¼ö Áõ°¡
+	* ìºë¦­í„° ì‚­ì œ, ìºë¦­í„°ìƒì„± ê°¯ìˆ˜ ì¦ê°€
 	*/
 	int UserChaNumIncrease(int nUserNum);
 
 	/**
-	* TEST ¼­¹ö Ä³¸¯ÅÍ »èÁ¦, °¹¼ö Áõ°¡
+	* TEST ì„œë²„ ìºë¦­í„° ì‚­ì œ, ê°¯ìˆ˜ ì¦ê°€
 	*/
 	int UserTestChaNumIncrease(int nUserNum);
 	
@@ -1209,37 +1214,37 @@ public:
 	virtual int GetUserCountryInfo ( IN int nUserNum, OUT Country::SCOUNTRY_INFO& sCountryInfo ) override;
 
 	/**	
-	* ÇØ´ç »ç¿ëÀÚÀÇ ÇÁ¸®¹Ì¾ö ±â°£À» °¡Á®¿Â´Ù.
-	* \param nUserNum »ç¿ëÀÚ¹øÈ£
-	* \return ÇÁ¸®¹Ì¾ö±â°£(Á¾·áÀÏ)
+	* í•´ë‹¹ ì‚¬ìš©ìì˜ í”„ë¦¬ë¯¸ì—„ ê¸°ê°„ì„ ê°€ì ¸ì˜¨ë‹¤.
+	* \param nUserNum ì‚¬ìš©ìë²ˆí˜¸
+	* \return í”„ë¦¬ë¯¸ì—„ê¸°ê°„(ì¢…ë£Œì¼)
 	*/
     __time64_t GetPremiumTime(int nUserNum);	
 
 	/**	
-	* ÇØ´ç »ç¿ëÀÚÀÇ °èÁ¤ »ı¼º ³¯Â¥¸¦ °¡Á®¿Â´Ù.
-	* \param nUserNum »ç¿ëÀÚ¹øÈ£
-	* \return °èÁ¤ »ı¼º ½Ã°£(»ı¼ºÀÏ)
+	* í•´ë‹¹ ì‚¬ìš©ìì˜ ê³„ì • ìƒì„± ë‚ ì§œë¥¼ ê°€ì ¸ì˜¨ë‹¤.
+	* \param nUserNum ì‚¬ìš©ìë²ˆí˜¸
+	* \return ê³„ì • ìƒì„± ì‹œê°„(ìƒì„±ì¼)
 	*/
 	__time64_t GetCreateDate(const int nUserNum);	
     
 	/**	
-	* ÇØ´ç »ç¿ëÀÚÀÇ ÇÁ¸®¹Ì¾ö ±â°£À» ¼¼ÆÃÇÑ´Ù.
-	* \param nUserNum »ç¿ëÀÚ¹øÈ£
-	* \param tPremiumTime ÇÁ¸®¹Ì¾ö Á¾·á½Ã°£
+	* í•´ë‹¹ ì‚¬ìš©ìì˜ í”„ë¦¬ë¯¸ì—„ ê¸°ê°„ì„ ì„¸íŒ…í•œë‹¤.
+	* \param nUserNum ì‚¬ìš©ìë²ˆí˜¸
+	* \param tPremiumTime í”„ë¦¬ë¯¸ì—„ ì¢…ë£Œì‹œê°„
 	* \return 
 	*/
     int SetPremiumTime(int nUserNum, __time64_t tPremiumTime);	
 
 	/**
-	* ÇØ´ç »ç¿ëÀÚÀÇ Ã¤ÆÃ ºí·Ï½Ã°£À» °¡Á®¿Â´Ù
-	* \param nUserNum »ç¿ëÀÚ¹øÈ£
-	* \return Ã¤ÆÃºí·Ï ¸¸·á½Ã°£
+	* í•´ë‹¹ ì‚¬ìš©ìì˜ ì±„íŒ… ë¸”ë¡ì‹œê°„ì„ ê°€ì ¸ì˜¨ë‹¤
+	* \param nUserNum ì‚¬ìš©ìë²ˆí˜¸
+	* \return ì±„íŒ…ë¸”ë¡ ë§Œë£Œì‹œê°„
 	*/
 	__time64_t GetChatBlockTime(int nUserNum);
 
-	//! ÇØ´ç »ç¿ëÀÚÀÇ Ã¤ÆÃ ºí·Ï½Ã°£À» ¼³Á¤ÇÑ´Ù
-	//! \param nUserNum »ç¿ëÀÚ¹øÈ£
-	//! \param tBlockTime Ã¤ÆÃºí·Ï ¸¸·á½Ã°£
+	//! í•´ë‹¹ ì‚¬ìš©ìì˜ ì±„íŒ… ë¸”ë¡ì‹œê°„ì„ ì„¤ì •í•œë‹¤
+	//! \param nUserNum ì‚¬ìš©ìë²ˆí˜¸
+	//! \param tBlockTime ì±„íŒ…ë¸”ë¡ ë§Œë£Œì‹œê°„
 	int SetChatBlockTime(int nUserNum, __time64_t tBlockTime);
 
 	//int AddBlockIPList( TCHAR* szIP, TCHAR* szReason );
@@ -1271,7 +1276,7 @@ public:
 	int DaumGetUserInfo( const TCHAR* szGID, DAUM_NET_LOGIN_FEEDBACK_DATA2* pMsg );
 	
 	/**
-	* »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù
+	* ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤
 	* Taiwan / HongKong
 	* \param szUserID 
 	* \param pMsg 
@@ -1287,7 +1292,7 @@ public:
 
 
 	/**
-	* »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù
+	* ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤
 	* Thailand
 	* \param szUserID 
 	* \param pMsg 
@@ -1296,7 +1301,7 @@ public:
 	int ThaiGetUserInfo( const TCHAR* szUserID, NET_LOGIN_FEEDBACK_DATA2* pMsg );
 
 	/**
-	* Terra »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	* Terra ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	* \param szTLoginName TLoginName varchar(15)
 	* \param pMsg
 	* \return 
@@ -1304,19 +1309,19 @@ public:
 	int TerraGetUserInfo( const TCHAR* szTLoginName, TERRA_NET_LOGIN_FEEDBACK_DATA2* pMsg );
 
 	/**
-	* GSP »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	* GSP ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	* \param szUserID UserID varchar(50)
 	* \param pMsg
 	* \return 
 	*/
 	int GspGetUserInfo( const TCHAR* szUserID, GSP_NET_LOGIN_FEEDBACK_DATA2* pMsg );
 	
-	//! Excite »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	//! Excite ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	//! \param szUserID UserID varchar(20)
 	//! \param pMsg
 	virtual int ExciteGetUserInfo(const TCHAR* szUserID, EXCITE_NET_LOGIN_FEEDBACK_DATA2* pMsg) override;
 
-	//! Japan(Gonzo) »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	//! Japan(Gonzo) ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	//! \param szUserID UserID varchar(16)
 	//! \param pMsg
 	virtual int JapanGetUserInfo(const TCHAR* szUserID, JAPAN_NET_LOGIN_FEEDBACK_DATA2* pMsg) override;
@@ -1328,55 +1333,55 @@ public:
 		int ServerNumber) override;
     virtual int WorldBattleGetUserInfo(const std::string& UserId, NET_LOGIN_FEEDBACK_DATA2& Msg) override;
 
-	//! ±Û·Î¹ú¼­ºñ½º »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	//! ê¸€ë¡œë²Œì„œë¹„ìŠ¤ ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	//! \param szUserID UserID varchar(16)
 	//! \param pMsg	
 	virtual int GsGetUserInfo(const TCHAR* szUserID, GS_NET_LOGIN_FEEDBACK_DATA2* pMsg) override;
 
-	//! EU »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	//! EU ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	//! \param szUserID UserID varchar(16)
 	//! \param pMsg	
 	virtual int GmGetUserInfo( const TCHAR* szUserID, GM_NET_LOGIN_FEEDBACK_DATA2* pMsg ) override;
 
-	//! US »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	//! US ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 	//! \param szUserID UserID varchar(16)
 	//! \param pMsg	
 	virtual int UsGetUserInfo( const TCHAR* szUserID, US_NET_LOGIN_FEEDBACK_DATA2* pMsg ) override;
 	
 	/**
-	* ÇØ´ç»ç¿ëÀÚ¸¦ ºí·Ï½ÃÅ²´Ù.
-	* \param nUserNum »ç¿ëÀÚ¹øÈ£
-	* \param nDay ºí·°ÀÏ¼ö 1 - 15 ±îÁö
+	* í•´ë‹¹ì‚¬ìš©ìë¥¼ ë¸”ë¡ì‹œí‚¨ë‹¤.
+	* \param nUserNum ì‚¬ìš©ìë²ˆí˜¸
+	* \param nDay ë¸”ëŸ­ì¼ìˆ˜ 1 - 15 ê¹Œì§€
 	* \return 
 	*/
     int UserBlock( int nUserNum, int nDay );
 
 	/**
-	* ÇØ´ç»ç¿ëÀÚ¸¦ ºí·Ï½ÃÅ²´Ù.
-	* \param nUserNum »ç¿ëÀÚ¹øÈ£
-	* \param nHour ½Ã°£
+	* í•´ë‹¹ì‚¬ìš©ìë¥¼ ë¸”ë¡ì‹œí‚¨ë‹¤.
+	* \param nUserNum ì‚¬ìš©ìë²ˆí˜¸
+	* \param nHour ì‹œê°„
 	* \return 
 	*/
     int UserBlockDate( int nUserNum, __time64_t tBlockTime );
 	
 	/**
-	* ÇØ´ç °ÔÀÓ¼­¹öÀÇ ÀüÃ¼ À¯Àú¸¦ ·Î±×¾Æ¿ô ½ÃÅ²´Ù.
+	* í•´ë‹¹ ê²Œì„ì„œë²„ì˜ ì „ì²´ ìœ ì €ë¥¼ ë¡œê·¸ì•„ì›ƒ ì‹œí‚¨ë‹¤.
 	* \param nSvrGrp 
 	* \return 
 	*/
 	int AllServerUserLogout(int nSvrGrp);
 
 	/**
-	* ÀüÃ¼ À¯Àú¸¦ ·Î±×¾Æ¿ô ½ÃÅ²´Ù.
+	* ì „ì²´ ìœ ì €ë¥¼ ë¡œê·¸ì•„ì›ƒ ì‹œí‚¨ë‹¤.
 	* \return 
 	*/
 	int	AllUserLogout();
 
 	/**
 	* TERRA
-	* À¯ÀúÀÇ ÆĞ½º¿öµå¸¦ ³Ö°Å³ª Ã¼Å©ÇÑ´Ù.
+	* ìœ ì €ì˜ íŒ¨ìŠ¤ì›Œë“œë¥¼ ë„£ê±°ë‚˜ ì²´í¬í•œë‹¤.
 	* \param szTID Terra UserID
-	* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
+	* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
 	* \return 
 	*/
 	int TerraUserPassCheck(
@@ -1386,9 +1391,9 @@ public:
 
 	/**
 	* Daum
-	* À¯ÀúÀÇ ÆĞ½º¿öµå¸¦ ³Ö°Å³ª Ã¼Å©ÇÑ´Ù.
+	* ìœ ì €ì˜ íŒ¨ìŠ¤ì›Œë“œë¥¼ ë„£ê±°ë‚˜ ì²´í¬í•œë‹¤.
 	* \param szDaumGID Daum UserGID
-	* \param szDaumPass »ç¿ëÀÚ ÆĞ½º¿öµå
+	* \param szDaumPass ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
 	* \return 
 	*/
 	int DaumUserPassCheck(
@@ -1399,10 +1404,10 @@ public:
 
 	/**
 	* Excite
-	* À¯ÀúÀÇ ÆĞ½º¿öµå¸¦ ³Ö°Å³ª Ã¼Å©ÇÑ´Ù.
+	* ìœ ì €ì˜ íŒ¨ìŠ¤ì›Œë“œë¥¼ ë„£ê±°ë‚˜ ì²´í¬í•œë‹¤.
 	* \param szUID Excite UserID
-	* \param szUserID Excite 2Â÷ UserID
-	* \param szPasswd »ç¿ëÀÚ ÆĞ½º¿öµå
+	* \param szUserID Excite 2ì°¨ UserID
+	* \param szPasswd ì‚¬ìš©ì íŒ¨ìŠ¤ì›Œë“œ
 	* \return 
 	*/
 	int ExciteUserPassCheck(
@@ -1415,24 +1420,24 @@ public:
 
 	/**
 	* Malaysia
-	* »ç¿ëÀÚÀÇ PC¹æ Å¬·¡½º¸¦ Ã¼Å©ÇÑ´Ù.	
-	* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-	* \return DB ÀÎÁõÈÄ °á°ú°ª
+	* ì‚¬ìš©ìì˜ PCë°© í´ë˜ìŠ¤ë¥¼ ì²´í¬í•œë‹¤.	
+	* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+	* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 	*/
 	int	MyUserClassCheck(
 			const TCHAR* szUsrIP );
 
 	/**
-	* ÇÊ¸®ÇÉ
-	* »ç¿ëÀÚÀÇ PC¹æ Å¬·¡½º¸¦ Ã¼Å©ÇÑ´Ù.	
-	* \param szUsrIP »ç¿ëÀÚÀÇ IP Address
-	* \return DB ÀÎÁõÈÄ °á°ú°ª
+	* í•„ë¦¬í•€
+	* ì‚¬ìš©ìì˜ PCë°© í´ë˜ìŠ¤ë¥¼ ì²´í¬í•œë‹¤.	
+	* \param szUsrIP ì‚¬ìš©ìì˜ IP Address
+	* \return DB ì¸ì¦í›„ ê²°ê³¼ê°’
 	*/
 	int	PhUserClassCheck(
 			const TCHAR* szUsrIP );
 	
 	/**
-	* ÇØ´ç »ç¿ëÀÚÀÇ ¿À´Ã °ÔÀÓÇÃ·¹ÀÌ ½Ã°£(ºĞ)À» °¡Á®¿Â´Ù.
+	* í•´ë‹¹ ì‚¬ìš©ìì˜ ì˜¤ëŠ˜ ê²Œì„í”Œë ˆì´ ì‹œê°„(ë¶„)ì„ ê°€ì ¸ì˜¨ë‹¤.
 	* Thailand
 	* \param nUserNum 
 	* \return 
@@ -1475,8 +1480,8 @@ public:
 
 
 	/**
-	* ¾ÆÀÌÅÛÀÇ ·£´ı¿É¼Ç ·Î±×¸¦ ³²±ä´Ù.
-	* \param _sLOG ·£´ı¿É¼Ç ±¸Á¶Ã¼
+	* ì•„ì´í…œì˜ ëœë¤ì˜µì…˜ ë¡œê·¸ë¥¼ ë‚¨ê¸´ë‹¤.
+	* \param _sLOG ëœë¤ì˜µì…˜ êµ¬ì¡°ì²´
 	*/
 	int LogRandomItem( const LOG_RANDOM_OPTION &_sLOG );
 	int LogItemCostumeStat(const LOG_COSTUME_STATS &_sLOG);
@@ -1486,12 +1491,12 @@ public:
 	virtual int LogBasicStatItem( const LOG_BASICSTAT_OPTION &_sLOG ) override { return 0; }
 
 	/**
-	* ÆêÀÇ ¾×¼Ç·Î±×¸¦ ³²±ä´Ù.
-	* \param _sLOG Æê¾×¼Ç·Î±× ±¸Á¶Ã¼
+	* í«ì˜ ì•¡ì…˜ë¡œê·¸ë¥¼ ë‚¨ê¸´ë‹¤.
+	* \param _sLOG í«ì•¡ì…˜ë¡œê·¸ êµ¬ì¡°ì²´
 	*/
 	int LogPetAction( const LOG_PET_ACTION &_sLOG );
 
-	//! ¿©¸§¹æÇĞ PC ¹æ ÇÁ·Î¸ğ¼Ç º¹±Ç°ü·Ã'¼±¹°ÆãÆã!!' ÀÌº¥Æ®
+	//! ì—¬ë¦„ë°©í•™ PC ë°© í”„ë¡œëª¨ì…˜ ë³µê¶Œê´€ë ¨'ì„ ë¬¼í‘í‘!!' ì´ë²¤íŠ¸
     /*
 	int	LogLottery(
 			CString strLottery, 
@@ -1500,13 +1505,13 @@ public:
 			int nUserNum );
     */
 
-	// ¿©¸§¹æÇĞ PC ÇÁ·Î¸ğ¼Ç ¾ÆÀÌÅÛ 'ÆãÆã' ÀÌº¥Æ®
+	// ì—¬ë¦„ë°©í•™ PC í”„ë¡œëª¨ì…˜ ì•„ì´í…œ 'í‘í‘' ì´ë²¤íŠ¸
     /*
 	int LogPungPungCheck(
 			CString strIP, 
 		    int nUserNum );
     */    
-	// ¿©¸§¹æÇĞ PC ÇÁ·Î¸ğ¼Ç ¾ÆÀÌÅÛ 'ÆãÆã' ÀÌº¥Æ®
+	// ì—¬ë¦„ë°©í•™ PC í”„ë¡œëª¨ì…˜ ì•„ì´í…œ 'í‘í‘' ì´ë²¤íŠ¸
     /*
 	int LogPungPungWrite(
 			CString strIP, 
@@ -1522,10 +1527,10 @@ public:
 	
     virtual int GetLogItem(std::vector<DWORD>& LogItemData) override;
 
-	//! °ÔÀÓ³»¿¡¼­ ÁøÁ¤ÀÌ³ª ½Å°í·Î ½Å°íÇÑ ³»¿ëÀ» DB¿¡ ±â·ÏÇÑ´Ù.
-	//! \param nSGNum ¼­¹ö±×·ì
-	//! \param nChaNum ½Å°íÇÑ Ä³¸¯ÅÍ¹øÈ£
-	//! \param strMsg ½Å°í³»¿ë (ÃÖ´ëÅ©±â´Â CHAT_MSG_SIZE)
+	//! ê²Œì„ë‚´ì—ì„œ ì§„ì •ì´ë‚˜ ì‹ ê³ ë¡œ ì‹ ê³ í•œ ë‚´ìš©ì„ DBì— ê¸°ë¡í•œë‹¤.
+	//! \param nSGNum ì„œë²„ê·¸ë£¹
+	//! \param nChaNum ì‹ ê³ í•œ ìºë¦­í„°ë²ˆí˜¸
+	//! \param strMsg ì‹ ê³ ë‚´ìš© (ìµœëŒ€í¬ê¸°ëŠ” CHAT_MSG_SIZE)
     virtual int LogAppeal(int nSGNum, int nChaNum, CString strMsg) override;
 
 	virtual int LogHackProgram(
@@ -1545,9 +1550,9 @@ public:
 	virtual int SetChaPhoneNumber(int nChaNum, const TCHAR* szPhoneNumber) override;
 
 	/**
-	* Ä³¸¯ÅÍÀÇ Ä£±¸Á¤º¸¸¦ °¡Á®¿Â´Ù.
-	* \param nChaNum Ä£±¸Á¤º¸¸¦ °¡Á®¿Ã Ä³¸¯ÅÍ ¹øÈ£
-	* \param vFriend Ä£±¸Á¤º¸¸¦ ´ãÀ» vector
+	* ìºë¦­í„°ì˜ ì¹œêµ¬ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
+	* \param nChaNum ì¹œêµ¬ì •ë³´ë¥¼ ê°€ì ¸ì˜¬ ìºë¦­í„° ë²ˆí˜¸
+	* \param vFriend ì¹œêµ¬ì •ë³´ë¥¼ ë‹´ì„ vector
 	*/
 	int	GetChaFriendSMS(
 			int nChaNum,
@@ -1557,11 +1562,11 @@ public:
 	* Shop Database
     */
     
-    //! Item Shop ¿¡¼­ ±¸ÀÔÇÑ ¾ÆÀÌÅÛÀ» °¡Á®¿Â´Ù
-    //! Shop ¿¡¼­ ±¸ÀÔÇÑ ¾ÆÀÌÅÛÀ» °¡Á®¿Â´Ù.
-    //! °¡Á®¿Â ¾ÆÀÌÅÛÀº ½ÇÁ¦·Î °¡Á® °¥ ¼ö ÀÖ´Â ¾ÆÀÌÅÛÀÌ ¾Æ´Ï´Ù.
-    //! ¾ÆÀÌÅÛÀ» °¡Á®°¥¶§´Â ½ÇÁ¦·Î °¡Á®°¥ ¼ö ÀÖ´ÂÁö ´Ù½Ã È®ÀÎÇØ¾ß ÇÑ´Ù. (SetPurchaseItem)
-    //! À¥À» ÅëÇÑ ±¸¸Å¿Í Ãë¼Ò ¹× °ÔÀÓ³» Ä³¸¯ÅÍÀÇ µ¿±âÈ­ ¹®Á¦.	
+    //! Item Shop ì—ì„œ êµ¬ì…í•œ ì•„ì´í…œì„ ê°€ì ¸ì˜¨ë‹¤
+    //! Shop ì—ì„œ êµ¬ì…í•œ ì•„ì´í…œì„ ê°€ì ¸ì˜¨ë‹¤.
+    //! ê°€ì ¸ì˜¨ ì•„ì´í…œì€ ì‹¤ì œë¡œ ê°€ì ¸ ê°ˆ ìˆ˜ ìˆëŠ” ì•„ì´í…œì´ ì•„ë‹ˆë‹¤.
+    //! ì•„ì´í…œì„ ê°€ì ¸ê°ˆë•ŒëŠ” ì‹¤ì œë¡œ ê°€ì ¸ê°ˆ ìˆ˜ ìˆëŠ”ì§€ ë‹¤ì‹œ í™•ì¸í•´ì•¼ í•œë‹¤. (SetPurchaseItem)
+    //! ì›¹ì„ í†µí•œ êµ¬ë§¤ì™€ ì·¨ì†Œ ë° ê²Œì„ë‚´ ìºë¦­í„°ì˜ ë™ê¸°í™” ë¬¸ì œ.	
 	virtual int GetPurchaseItem(const CString& strUID, std::vector<SHOPPURCHASE>& v) override;
 	virtual int GetRankings( std::vector<RANKING> &v , bool bPK = false , bool bLevel = false , bool bRich = false ) override; 
     
@@ -1677,9 +1682,9 @@ public:
     virtual int NotifyDelete(sc::MGUID& Guid) override;
 
     //////////////////////////////////////////////////////////////////////////
-    // ÀÎ´ø·Î±× InstantDungeon Log
+    // ì¸ë˜ë¡œê·¸ InstantDungeon Log
 
-    // ·Î±× Å¸ÀÔÀ» Á¤ÀÇ
+    // ë¡œê·¸ íƒ€ì…ì„ ì •ì˜
     virtual int InstantDungeonLogTypeInsert( 
         const db::EM_INSTANT_LOG_TYPE& nLogType,
         const char* strParamName1=0,  const char* strParamName2=0,  const char* strParamName3=0,  const char* strParamName4=0,  const char* strParamName5=0,
@@ -1687,7 +1692,7 @@ public:
         const char* strParamName11=0, const char* strParamName12=0, const char* strParamName13=0, const char* strParamName14=0, const char* strParamName15=0,
         const char* strParamName16=0, const char* strParamName17=0, const char* strParamName18=0, const char* strParamName19=0, const char* strParamName20=0 ) override;
 
-    // ½ÇÁ¦ ·Î±× ÀÔ·Â
+    // ì‹¤ì œ ë¡œê·¸ ì…ë ¥
     virtual int InstantDungeonLogInsert( 
         const db::EM_INSTANT_LOG_TYPE& nLogType,
         const char* strParam1=0,  const char* strParam2=0,  const char* strParam3=0,  const char* strParam4=0,  const char* strParam5=0,
@@ -1696,9 +1701,9 @@ public:
         const char* strParam16=0, const char* strParam17=0, const char* strParam18=0, const char* strParam19=0, const char* strParam20=0 ) override;
 
     /////////////////////////////////////////////////////////////////////////
-    // ÀüÀå Á¡¼ö CompetitionRating
+    // ì „ì¥ ì ìˆ˜ CompetitionRating
 
-    // ÀüÀå Á¡¼ö ¾ò¾î¿È;
+    // ì „ì¥ ì ìˆ˜ ì–»ì–´ì˜´;
     virtual int CompetitionRatingGetInfo(
         const std::string& strContentType,
         const DWORD charDbNum,
@@ -1708,7 +1713,7 @@ public:
         __time64_t& LastPlayDate
         ) override { return sc::db::DB_ERROR; };
 
-    // ÀüÀå Á¡¼ö ÀúÀå;
+    // ì „ì¥ ì ìˆ˜ ì €ì¥;
     virtual int CompetitionRatingUpdate(
         const std::string& strContentType,
         const DWORD charDbNum,
@@ -1718,21 +1723,21 @@ public:
         const __time64_t tLastPlayDate
         ) override { return sc::db::DB_ERROR; };
 
-    // ÀüÀå ½ÃÁğ ¾÷µ¥ÀÌÆ®;
+    // ì „ì¥ ì‹œì¦Œ ì—…ë°ì´íŠ¸;
     virtual int CompetitionSeasonUpdate(
         const std::string& strContentType,
         const int seasonNum,
         const int baseRating
         ) override { return sc::db::DB_ERROR; };
 
-    // ÀüÀå ·Î±× CompetitionLog
+    // ì „ì¥ ë¡œê·¸ CompetitionLog
 
 
-	// ÀÎÁõ ¼­¹ö ·Î±× ±â·Ï
+	// ì¸ì¦ ì„œë²„ ë¡œê·¸ ê¸°ë¡
 	virtual int AddAuthServerState( int nCounrty, int nServerType, const TCHAR* szIP, int nPort, int nCurUser, int nMaxUser, const __time64_t& LogDate ) override;
-	// ÀÎÁõ ÀıÂ÷ ¼öÇà
+	// ì¸ì¦ ì ˆì°¨ ìˆ˜í–‰
 	virtual int ProcessCertificationForAuth( int isSessionSvr, int nCounrty, int nServerType, const TCHAR* szIP, int nPort, std::string strUniqKey, int &certification, std::string &strNewUniqKey, int &nSessionSvrID ) override;
-	// ÀÌº¥Æ® Á¤º¸ ±â·Ï
+	// ì´ë²¤íŠ¸ ì •ë³´ ê¸°ë¡
 	virtual int AddAuthEventInfo( G_AUTH_EVENT_INFO *eventInfo ) override;
 
 	virtual int AddAuthServerConnectionState( int nSessionSvrID, int nCounrty, int nServerType, const TCHAR* szIP, int nPort ) override;
@@ -1748,11 +1753,11 @@ public:
 	virtual int	TexasHoldemAuthKeyInsert( DWORD dwChaDbNum, const std::string& strGUID ) override { return 0; }
 	virtual int	TexasHoldemGameTimeInsert( DWORD dwChaDbNum, DWORD dwUserNum, int nSecond ) override { return 0; }
 
-    //! ITEM ID¸¦ ÅëÇØ ¾ÆÀÌÅÛÀ» °¡Áö°í ¿Â´Ù. ( bDateCheck => ³¯Â¥(Date)°Ë»ç ¿©ºÎ )
+    //! ITEM IDë¥¼ í†µí•´ ì•„ì´í…œì„ ê°€ì§€ê³  ì˜¨ë‹¤. ( bDateCheck => ë‚ ì§œ(Date)ê²€ì‚¬ ì—¬ë¶€ )
     virtual int ConsignmentsSaleGet( sc::MGUID& Guid, private_market::ConsignmentSaleItem& SaleItem, bool bDateCheck = false  ) override;
-    //! ChaNumÀ» ÅëÇØ µî·ÏÇÑ ¹°Ç°À» °¡Áö°í ¿Â´Ù. 
+    //! ChaNumì„ í†µí•´ ë“±ë¡í•œ ë¬¼í’ˆì„ ê°€ì§€ê³  ì˜¨ë‹¤. 
     virtual int ConsignmentsSaleSelect( private_market::SALE_ITEMS_VECTOR& vecItem, const DWORD& dwChaNum = 0, const int& ServerGroup = 0 ) override;
-    //! ³²Àº °¹¼ö¸¦ ¹Ù²Û´Ù.
+    //! ë‚¨ì€ ê°¯ìˆ˜ë¥¼ ë°”ê¾¼ë‹¤.
     virtual int ConsignmentsUpdateTurnNum( sc::MGUID& Guid, int nTurnNum ) override;
     virtual int ConsignmentsSaleInsert( private_market::ConsignmentSaleItem& SaleItem ) override;
     virtual int ConsignmentsSaleDelete( sc::MGUID& Guid ) override;
@@ -1795,7 +1800,7 @@ public:
 
 	virtual int	GetChaResetInfo( DWORD dwChaDbNum ) override { return 0; }
 
-	// ÇÊ¸®ÇÉ À¯ÀúÀÌÀü
+	// í•„ë¦¬í•€ ìœ ì €ì´ì „
 	virtual int	IsMigrationTarget( DWORD dwChaDbNum ) override { return 0; }
 	virtual int GetCharacterInfoForMigration( int nUserNumber, int nChaNum, SCHARDATA2* pChaData2 ) override { return 0; }
 	virtual int SetMigrationTarget( DWORD dwChaDbNum ) override { return 0; }
@@ -1870,17 +1875,17 @@ public:
 	virtual int MatchingJoinCountReset ( ) override;
 	virtual int MatchingJoinCountUpdate ( const DWORD _dwCharDBNum, const MatchingSystem::SJOIN_COUNT _sJoinCount ) override;
 
-    // GM LOG ( GM ¾ÆÀÌÅÛ ³Ö¾îÁÖ±â )
+    // GM LOG ( GM ì•„ì´í…œ ë„£ì–´ì£¼ê¸° )
     virtual int WriteGMLog(int nGmNum, std::string& strCmd, std::string& strUserIP) override { return 0; };
 
-	// ¶õ¸ğ¹ÙÀÏ
+	// ë€ëª¨ë°”ì¼
 	virtual int RanMobileRequest(DWORD dwUserDBNum, DWORD dwChaDBNum, int nServerNum, int nCommand, int nValue, const std::string& strChaName, int nChaClass ) override;
 
 	// Log Money;
 	virtual int MoneyLogInsert ( const int _nMainType, const int _nSubType, const LONGLONG _llMoney ) { return sc::db::DB_ERROR; }
 
 	//////////////////////////////////////////////////////////////////////////
-	// ±â°£Á¦ ¾ÆÀÌÅÛ ½Ã°£ ¿¬Àå
+	// ê¸°ê°„ì œ ì•„ì´í…œ ì‹œê°„ ì—°ì¥
 	virtual int InspectionRewardPolicySelect() override { return 0; }
 	virtual int InspectionRewardPolicyInsert( const __time64_t tStart, const __time64_t tEnd, const int nRewordMinute ) override { return 0; };
 	virtual int InspectionRewardGetMinute( SCHARDATA2* pChaData2 ) override { return 0; };
@@ -1916,17 +1921,17 @@ public:
 	virtual int GetCharacterItemTransferTarget( int UserNum, std::vector< DWORD >& vecChaNum ) override { return 0; }
 
     /*
-     * redmine : #1161 Randombox È®·üÁ¦¾î ½Ã½ºÅÛ Ã³¸®
-     * created : sckim, 2015.12.17, Randombox È®·üÁ¦¾î Ç×¸ñ ¿Ï·á·Î±× ÀúÀå
+     * redmine : #1161 Randombox í™•ë¥ ì œì–´ ì‹œìŠ¤í…œ ì²˜ë¦¬
+     * created : sckim, 2015.12.17, Randombox í™•ë¥ ì œì–´ í•­ëª© ì™„ë£Œë¡œê·¸ ì €ì¥
      * modified : 
      */
     virtual int LogRandomboxChanceComplete(const SNATIVEID& BoxId,  /* RandomBox ID */
-                                           const SNATIVEID& ItemId, /* ´çÃ· Item ID */
-                                           INT32 ReqCount,          /* ¸ñÇ¥ ¿ÀÇÂ ¼ö·® */
-                                           DWORD ChaNum,            /* ¸ñÇ¥ Ä³¸¯ÅÍ ¹øÈ£ */
-                                           DWORD GMNum,             /* µî·Ï GM Number */
-                                           INT32 OpenCount,         /* ½ÇÁ¦ ¿ÀÇÂ ¼ö·® */
-                                           DWORD Winner             /* ´çÃ·ÀÚ */
+                                           const SNATIVEID& ItemId, /* ë‹¹ì²¨ Item ID */
+                                           INT32 ReqCount,          /* ëª©í‘œ ì˜¤í”ˆ ìˆ˜ëŸ‰ */
+                                           DWORD ChaNum,            /* ëª©í‘œ ìºë¦­í„° ë²ˆí˜¸ */
+                                           DWORD GMNum,             /* ë“±ë¡ GM Number */
+                                           INT32 OpenCount,         /* ì‹¤ì œ ì˜¤í”ˆ ìˆ˜ëŸ‰ */
+                                           DWORD Winner             /* ë‹¹ì²¨ì */
                                           ) override;
 
 	// item

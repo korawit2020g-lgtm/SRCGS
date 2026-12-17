@@ -88,7 +88,7 @@ void minTea::encrypt(char* szData, acCArray<char>& encryptedText, int nMaxLength
 
 void minTea::decrypt(char* szData, acCArray<char>& decryptedText, int nMaxLength)
 {
-	// strlenÀ¸·Î´Â ¹®ÀÚ¿­ ±æÀÌ °è»êÀ» Á¤È®ÇÏ°Ô ÇÒ ¼ö ¾ø¾î¼­ ¼öÁ¤
+	// strlenìœ¼ë¡œëŠ” ë¬¸ìì—´ ê¸¸ì´ ê³„ì‚°ì„ ì •í™•í•˜ê²Œ í•  ìˆ˜ ì—†ì–´ì„œ ìˆ˜ì •
 	/*
 	// Get the encryption key from the text box
 	UINT keyLen = (UINT) strlen (szData);
@@ -99,7 +99,7 @@ void minTea::decrypt(char* szData, acCArray<char>& decryptedText, int nMaxLength
 	memcpy (decryptedText.AddressOf(), szData, strlen(szData));
 	*/
 
-	// szData¸¦ 0À¸·Î ÃÊ±âÈ­ÇÏ°í »ç¿ëÇß´Ù´Â °¡Á¤ÇÏ¿¡ ±æÀÌ °è»ê
+	// szDataë¥¼ 0ìœ¼ë¡œ ì´ˆê¸°í™”í•˜ê³  ì‚¬ìš©í–ˆë‹¤ëŠ” ê°€ì •í•˜ì— ê¸¸ì´ ê³„ì‚°
 	int keyLen = nMaxLength;
 	while( keyLen > 0 )
 	{
@@ -108,14 +108,19 @@ void minTea::decrypt(char* szData, acCArray<char>& decryptedText, int nMaxLength
 		--keyLen;
 	}
 
-	// encodeÇÒ¶§¿Í °°Àº ±æÀÌ¸¦ ¾ò±â À§ÇØ¼­ keyLen¸¦ 4ÀÇ ¹è¼ö·Î ¸ÂÃã
+	// encodeí• ë•Œì™€ ê°™ì€ ê¸¸ì´ë¥¼ ì–»ê¸° ìœ„í•´ì„œ keyLenë¥¼ 4ì˜ ë°°ìˆ˜ë¡œ ë§ì¶¤
 	while( keyLen & 3 )
 		++keyLen;
 
-	// Retrieve the encrypted text for decryption
+	// Retrieve the encrypted text for decryption (bound-checked to prevent OOB read when keyLen rounds past nMaxLength)
 	decryptedText.SetLength (keyLen);
-
-	memcpy (decryptedText.AddressOf(), szData, keyLen);
+	if (keyLen > 0)
+	{
+		memset(decryptedText.AddressOf(), 0, keyLen);
+		const int nCopyLen = (keyLen <= nMaxLength) ? keyLen : nMaxLength;
+		if (nCopyLen > 0)
+			memcpy(decryptedText.AddressOf(), szData, nCopyLen);
+	}
 
 	// Decrypt the message
 	decrypt ((UINT*) decryptedText.AddressOf(),

@@ -1303,6 +1303,9 @@ HRESULT GLChar::MsgReqInvenToHold(NET_MSG_GENERIC* nmg)
 
 HRESULT GLChar::MsgReqInvenExInven( NET_MSG_GENERIC* nmg )
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return S_FALSE;
+
 	GLMSG::SNETPC_REQ_INVEN_EX_INVEN* pNetMsg = reinterpret_cast< GLMSG::SNETPC_REQ_INVEN_EX_INVEN* >( nmg );
 
     if ( pNetMsg->wPosX == pNetMsg->wHoldPosX &&
@@ -1581,6 +1584,9 @@ HRESULT GLChar::MsgReqInvenExInven( NET_MSG_GENERIC* nmg )
 // 유저락커의 아이템을 들어서 인벤토리 아이템과 교환
 HRESULT GLChar::MsgReqStorageExInven( NET_MSG_GENERIC* nmg )
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return S_FALSE;
+
 	GLLandMan* const pLand( GetLandMan() );
 	if ( pLand == NULL )
 		return E_FAIL;
@@ -1941,6 +1947,9 @@ HRESULT GLChar::MsgReqStorageExInven( NET_MSG_GENERIC* nmg )
 
 HRESULT GLChar::MsgReqInvenToSlot( NET_MSG_GENERIC* nmg )
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return S_FALSE;
+
 	GLMSG::SNETPC_REQ_INVEN_TO_SLOT* pNetMsg = reinterpret_cast< GLMSG::SNETPC_REQ_INVEN_TO_SLOT* >( nmg );
 	if ( pNetMsg->emToSlot >= SLOT_TSIZE )
         return S_FALSE;
@@ -2349,6 +2358,9 @@ HRESULT GLChar::MsgReqInvenToSlot( NET_MSG_GENERIC* nmg )
 
 HRESULT GLChar::MsgReqSlotToInven( NET_MSG_GENERIC* nmg )
 {
+    if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+        return S_FALSE;
+
     GLMSG::SNETPC_REQ_SLOT_TO_INVEN* pNetMsg = reinterpret_cast< GLMSG::SNETPC_REQ_SLOT_TO_INVEN* >( nmg );
 
     if ( pNetMsg->emFromSlot < 0 )
@@ -3224,6 +3236,9 @@ HRESULT GLChar::MsgActivityDoneItemTake( NET_MSG_GENERIC* nmg )
 
 HRESULT GLChar::MsgReqInvenSplit( NET_MSG_GENERIC* nmg )
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return E_FAIL;
+
 	GLMSG::SNETPC_REQ_INVEN_SPLIT* pNetMsg = ( GLMSG::SNETPC_REQ_INVEN_SPLIT* )nmg;
 	
 	BOOL bOk( FALSE );
@@ -3346,6 +3361,9 @@ HRESULT GLChar::MsgReqHoldToInven( NET_MSG_GENERIC* nmg )
 
 HRESULT GLChar::MsgReqInvenToInven( NET_MSG_GENERIC* nmg )
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return S_FALSE;
+
 	GLMSG::SNETPC_REQ_INVEN_TO_INVEN* pNetMsg = reinterpret_cast< GLMSG::SNETPC_REQ_INVEN_TO_INVEN* >( nmg );
 
 	if ( m_ServiceProvider == SP_VIETNAM )
@@ -3445,6 +3463,9 @@ HRESULT GLChar::MsgReqInvenToInven( NET_MSG_GENERIC* nmg )
 // #item
 HRESULT GLChar::MsgReqStorageToInven( NET_MSG_GENERIC* nmg )
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return S_FALSE;
+
 	GLMSG::SNETPC_REQ_STORAGE_TO_INVEN* pNetMsg = reinterpret_cast< GLMSG::SNETPC_REQ_STORAGE_TO_INVEN* >( nmg );
     GLMSG::SNETPC_REQ_HOLD_FB NetMsg_fb( NET_MSG_GCTRL_REQ_INVEN_TO_STORAGE_FB,EMHOLD_FB_OFF );
 
@@ -3626,11 +3647,18 @@ HRESULT GLChar::MsgReqInvenToField( NET_MSG_GENERIC* nmg )
 	const SITEMCUSTOM& sITEMCUSTOM = pHoldInvenItem->CustomItem();
 
 	const SNATIVEID& itemID( sITEMCUSTOM.GetRealNativeID() );
+	if ( m_sTrade.Valid() )
+	{
+		sc::writeLogError( sc::string::format( "While trading, it's not possible to drop items. ChaDBNum:%1%", m_CharDbNum ) );
+		return S_FALSE;
+	}
+
 	if ( m_pPrivateMarket->IsOpen() == true )
 	{
 		sc::writeLogError( "While opening Personal Store, it's not possible to drop items. there is a high possibility of being hacked or packet abusing case." );
-		sc::writeLogError( sc::string::format( "If you find any case that this message is repeatedly left within a log, please report us it right away(%1%/%2%).", itemID.Mid(), itemID.Sid() ) );		
-	}	
+		sc::writeLogError( sc::string::format( "If you find any case that this message is repeatedly left within a log, please report us it right away(%1%/%2%).", itemID.Mid(), itemID.Sid() ) );
+		return S_FALSE;
+	}
 
 	// 임시로 확인을 위해서 추가
 	if ( pNetMsg->sItem != sITEMCUSTOM )
@@ -4191,12 +4219,21 @@ bool GLChar::DeletePileItem( SNATIVEID sNID, WORD wREQDELNUM )
 //! NPC 로부터 아이템 구입
 HRESULT GLChar::MsgReqBuyFromNpc( NET_MSG_GENERIC* nmg )
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return E_FAIL;
+
 	GLMSG::SNETPC_REQ_BUY_FROM_NPC* pPacket = ( GLMSG::SNETPC_REQ_BUY_FROM_NPC* ) nmg;
     if ( pPacket->Crc32 != sc::string::getCrc32( pPacket, sizeof( GLMSG::SNETPC_REQ_BUY_FROM_NPC )-sizeof( unsigned int ) ) )
     {
         sc::writeLogError( sc::string::format( "MsgReqBuyFromNpc CRC ChaDbNum %1%", m_CharDbNum ) );
         return E_FAIL;
     }
+
+	if ( pPacket->wBuyNum == 0 )
+	{
+		sc::writeLogError( sc::string::format( "MsgReqBuyFromNpc wBuyNum == 0 ChaDbNum %1%", m_CharDbNum ) );
+		return E_FAIL;
+	}
 
 	SCROWDATA* pCrowData = GLCrowDataMan::GetInstance().GetCrowData( pPacket->sNID );
     if ( !pCrowData || !pCrowData->IsBasicTalk( SNpcTalk::EM_MARKET ) )
@@ -4340,8 +4377,17 @@ HRESULT GLChar::MsgReqBuyFromNpc( NET_MSG_GENERIC* nmg )
 	}
 
 	// 구매가격=물품가격 X 개수
-	volatile LONGLONG llPRICE3 = static_cast< LONGLONG >( llPRICE2*pPacket->wBuyNum );
-	if ( GetInvenMoney() < llPRICE3 )
+	if ( llPRICE2 < 0 )
+		return E_FAIL;
+
+	if ( llPRICE2 > 0 && static_cast<LONGLONG>( pPacket->wBuyNum ) > ( _I64_MAX / llPRICE2 ) )
+	{
+		sc::writeLogError( sc::string::format( "MsgReqBuyFromNpc overflow ChaDbNum %1% price %2% num %3%", m_CharDbNum, llPRICE2, pPacket->wBuyNum ) );
+		return E_FAIL;
+	}
+
+	volatile LONGLONG llPRICE3 = llPRICE2 * static_cast< LONGLONG >( pPacket->wBuyNum );
+	if ( llPRICE3 < 0 || GetInvenMoney() < llPRICE3 )
 	{
 		//	돈이 부족합니다.
 		return E_FAIL;
@@ -4382,7 +4428,13 @@ HRESULT GLChar::MsgReqBuyFromNpc( NET_MSG_GENERIC* nmg )
 		SNATIVEID sNID = pItem->sBasicOp.sNativeID;
 
 		//	넣기 요청된 아이템수. ( 잔여량. )
-		WORD wREQINSRTNUM = ( pPacket->wBuyNum * pItem->GETAPPLYNUM() );
+		const DWORD dwReqInsert = static_cast< DWORD >( pPacket->wBuyNum ) * static_cast< DWORD >( pItem->GETAPPLYNUM() );
+		if ( dwReqInsert == 0 || dwReqInsert > USHRT_MAX )
+		{
+			sc::writeLogError( sc::string::format( "MsgReqBuyFromNpc pile overflow ChaDbNum %1% num %2% apply %3%", m_CharDbNum, pPacket->wBuyNum, pItem->GETAPPLYNUM() ) );
+			return E_FAIL;
+		}
+		WORD wREQINSRTNUM = static_cast< WORD >( dwReqInsert );
 
 		bITEM_SPACE = m_cInventory.ValidPileInsrt( wREQINSRTNUM, sNID, wPILENUM );
 		
@@ -4470,6 +4522,9 @@ HRESULT GLChar::MsgReqBuyFromNpc( NET_MSG_GENERIC* nmg )
 		}
 
 		// 돈을 지불합니다.
+		if ( llPRICE2 < 0 || GetInvenMoney() < llPRICE2 )
+			return E_FAIL;
+
 		CheckMoneyUpdate( GetInvenMoney(), llPRICE2, FALSE, "Buy From Npc." );
 		SubtractInvenMoneyServer( llPRICE2, SUBTRACT_INVEN_MONEY_ITEM_BUY_NPC );
 
@@ -4513,7 +4568,8 @@ HRESULT GLChar::MsgReqBuyFromNpc( NET_MSG_GENERIC* nmg )
 	}
 
     volatile LONGLONG llPRICE1 = dwPrice * static_cast< LONGLONG >( fSHOP_RATE ) / 100;
-    volatile LONGLONG llCommission = ( llPRICE2 - llPRICE1 ) * static_cast< LONGLONG >( pPacket->wBuyNum );
+    const WORD wActualBuyNum = pItem->ISPILE() ? pPacket->wBuyNum : 1;
+    volatile LONGLONG llCommission = ( llPRICE2 - llPRICE1 ) * static_cast< LONGLONG >( wActualBuyNum );
 
 	BOOL bRecall = FALSE;
 
@@ -4569,6 +4625,9 @@ HRESULT GLChar::MsgReqBuyFromNpc( NET_MSG_GENERIC* nmg )
 
 HRESULT GLChar::MsgReqExchangeBuyFromNpc( NET_MSG_GENERIC* nmg )
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return E_FAIL;
+
 	GLMSG::SNETPC_REQ_EXCHANGE_BUY_FROM_NPC* pPacket = ( GLMSG::SNETPC_REQ_EXCHANGE_BUY_FROM_NPC * ) nmg;
 
 	if ( pPacket->Crc32 != sc::string::getCrc32( pPacket, sizeof( GLMSG::SNETPC_REQ_EXCHANGE_BUY_FROM_NPC ) - sizeof( unsigned int ) ) )
@@ -4712,6 +4771,16 @@ HRESULT GLChar::MsgReqExchangeBuyFromNpc( NET_MSG_GENERIC* nmg )
 		
 		if ( pExItem == NULL || etype == EX_NONE )
 			continue;
+
+		if ( pPacket->itemlist[i].wBuyNum == 0 )
+			continue;
+
+		if ( pExItem->ISPILE() )
+		{
+			const DWORD dwReqInsertCheck = static_cast< DWORD >( pPacket->itemlist[i].wBuyNum ) * static_cast< DWORD >( pExItem->GETAPPLYNUM() );
+			if ( dwReqInsertCheck == 0 || dwReqInsertCheck > USHRT_MAX )
+				continue;
+		}
 
 		BOOL bNeed = pInven->GetIsNeedConditionHave( vListExChange, &m_cInventory, pSaleItem->GetNativeID(), pPacket->itemlist[i].wPosX, pPacket->itemlist[i].wPosY, PointShopPoint(), m_nLiving, pPacket->itemlist[i].wBuyNum );
 		// 필요재료 체크
@@ -5241,6 +5310,9 @@ HRESULT GLChar::MsgBuyRebuyItem( const SITEMCUSTOM& sItemCustom, LONGLONG Price 
 // *****************************************************
 HRESULT GLChar::MsgReqSaleToNpc( NET_MSG_GENERIC* nmg )
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return E_FAIL;
+
 	// 현재 아이템 먼저 삭제하고 돈을 넣어주는게 아닌 돈을 먼저 넣어주고 아이템을 삭제하고 있다.
 	GLLandMan* const pLand( GetLandMan() );
 	if ( pLand == NULL )
@@ -6521,6 +6593,7 @@ HRESULT GLChar::MsgReqInvenBoxInfo( NET_MSG_GENERIC* nmg )
 HRESULT GLChar::MsgReqInvenBoxOpen( NET_MSG_GENERIC* nmg )
 {
 	if ( !IsValidBody() )	return E_FAIL;
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )	return E_FAIL;
 
 	GLMSG::SNET_INVEN_BOXOPEN* pNetMsg = ( GLMSG::SNET_INVEN_BOXOPEN* ) nmg;
 
@@ -6748,6 +6821,8 @@ HRESULT GLChar::MsgReqInvenBoxOpen( NET_MSG_GENERIC* nmg )
 HRESULT GLChar::MsgReqInvenRandomBoxOpen( DWORD dwGaeaID, NET_MSG_GENERIC* nmg )
 {
 	if ( !IsValidBody() )
+		return E_FAIL;
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
 		return E_FAIL;
 
 	GLMSG::SNET_INVEN_RANDOMBOXOPEN* pNetMsg = ( GLMSG::SNET_INVEN_RANDOMBOXOPEN* ) nmg;
@@ -11481,6 +11556,9 @@ HRESULT GLChar::MsgChatPartyRecruitFB(EMCHAT_PARTY_RECRUIT emFB, float fPartyRec
 
 HRESULT GLChar::MsgReqRebuildResult( NET_MSG_GENERIC* nmg )	// ITEMREBUILD_MARK
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return E_FAIL;
+
 	GLLandMan* const pLand( GetLandMan() );
 	if ( pLand == NULL )
 		return E_FAIL;
@@ -11735,6 +11813,9 @@ HRESULT GLChar::MsgReqRebuildResult( NET_MSG_GENERIC* nmg )	// ITEMREBUILD_MARK
 
 HRESULT GLChar::MsgReqGarbageResult( NET_MSG_GENERIC* nmg )	// ITEMREBUILD_MARK
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return E_FAIL;
+
 	GLMSG::SNET_GARBAGE_RESULT* pNetMsg = ( GLMSG::SNET_GARBAGE_RESULT* )nmg;
 
 	GLLandMan* const pLand( GetLandMan() );
@@ -12273,6 +12354,9 @@ void GLChar::CallbackProduct()
 //hsshin 제작숙련도 추가로 인한 메시지 처리부분 수정 (서버로직쪽 작업자가 보시고 다시 구현 해주세요)
 HRESULT GLChar::MsgReqItemMix( NET_MSG_GENERIC* nmg )
 {
+	if ( m_sTrade.Valid() || m_pPrivateMarket->IsOpen() )
+		return E_FAIL;
+
 	GLMSG::SNET_INVEN_ITEM_MIX* pPacket = ( GLMSG::SNET_INVEN_ITEM_MIX* ) nmg;
 	GLMSG::NET_INVEN_ITEM_MIX_FC NetMsgFB;
 

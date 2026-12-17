@@ -23,3 +23,5 @@
 #include "InterfaceBase.cpp"
 #include "OutInterfaceBase.cpp"
 #include "RanParamClient.cpp"
+#include "./ClientGuard/GLClientGuard.cpp"
+#include "./PCID/GLPCID.cpp"

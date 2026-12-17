@@ -203,7 +203,7 @@ GLChar::GLChar(DWORD MaxClient, GLGaeaServer* pGaeaServer, wb::EM_COUNTRY Countr
 
 	//m_cInventory.SetActivityCallback(&GLChar::ActivityCheckItemTake);
 
-	// ÃÖÃÊ¿¡´Â ¿¹¾à¾×¼ÇÀÌ Á¸ÀçÇÏÁö ¾Ê´Â´Ù;
+	// ìµœì´ˆì—ëŠ” ì˜ˆì•½ì•¡ì…˜ì´ ì¡´ì¬í•˜ì§€ ì•ŠëŠ”ë‹¤;
 	for ( int i=0; i<EMRESERVED_SIZE; ++i )
 		m_bReservedActionFlags[ i ] = false;
 }
@@ -220,17 +220,17 @@ GLChar::~GLChar ()
 
 void GLChar::LoadExtraInfo()
 {
-	//±â¿©µµ ·Îµå
+	//ê¸°ì—¬ë„ ë¡œë“œ
 	LoadContributionPoint();
 
-	// Cache ¼­¹ö·Î PointShop point Àü¼Û¿äÃ»
+	// Cache ì„œë²„ë¡œ PointShop point ì „ì†¡ìš”ì²­
     cp::NET_CHAR_REQ_POINT_FH MsgFH(CharDbNum());
     SendToCache(&MsgFH);
 }
 
 void GLChar::SaveExtraInfo()
 {
-	//±â¿©µµ ÀúÀå
+	//ê¸°ì—¬ë„ ì €ì¥
 	SaveContributionPoint();
 }
 
@@ -258,7 +258,7 @@ void GLChar::SaveContributionPoint()
 	{
 			GLMSG::SNET_SET_CHA_EXTRA_INFO_FH msg;
 			msg.dwChaNum			= m_CharDbNum;	
-			msg.nContributionPoint	= m_nRewardContribution;		//´©Àû ±â¿©µµ°¡ ¾Æ´Ï¶ó, CTF º¸»óÀ» ¹ŞÀ» ¶§ ¸¶´Ù È¹µæÇÑ ±â¿©µµ¸¦ DB¿¡ ¹Ù·Î ÀúÀåÇÏµµ·Ï ¼öÁ¤.
+			msg.nContributionPoint	= m_nRewardContribution;		//ëˆ„ì  ê¸°ì—¬ë„ê°€ ì•„ë‹ˆë¼, CTF ë³´ìƒì„ ë°›ì„ ë•Œ ë§ˆë‹¤ íšë“í•œ ê¸°ì—¬ë„ë¥¼ DBì— ë°”ë¡œ ì €ì¥í•˜ë„ë¡ ìˆ˜ì •.
 
 			//
 			//mjeon.capturethefield.tracing
@@ -267,7 +267,7 @@ void GLChar::SaveContributionPoint()
 
 			SendToCache(&msg);
 
-			m_nRewardContribution = 0;	//ÀúÀå ÈÄ¿¡´Â 0À¸·Î ¸®¼Â
+			m_nRewardContribution = 0;	//ì €ì¥ í›„ì—ëŠ” 0ìœ¼ë¡œ ë¦¬ì…‹
 	}
 }
 
@@ -288,7 +288,7 @@ BOOL GLChar::ToggleVehicle(bool bActive)
         return FALSE;
     }
 
-    // ¸Ê¼ÒÈ¯°¡´É¿©ºÎ Ã¼Å©
+    // ë§µì†Œí™˜ê°€ëŠ¥ì—¬ë¶€ ì²´í¬
     const GLLandMan* const pLandMan(GetLandMan());
     if ( pLandMan == NULL )
         return FALSE;
@@ -306,7 +306,7 @@ BOOL GLChar::ToggleVehicle(bool bActive)
 		}	
     }
 
-    //Å»°Í ¾ÆÀÌÅÛÀ» Ã£À» ¼ö°¡ ¾øÀ» ¶§;
+    //íƒˆê²ƒ ì•„ì´í…œì„ ì°¾ì„ ìˆ˜ê°€ ì—†ì„ ë•Œ;
     const SITEMCUSTOM& sItemCostom = m_PutOnItems[SLOT_VEHICLE];
     if (sItemCostom.GetNativeID() == NATIVEID_NULL())
     {
@@ -315,10 +315,10 @@ BOOL GLChar::ToggleVehicle(bool bActive)
         return FALSE;
     }
 
-    //Å»°ÍÀ» Å» ¶§;
+    //íƒˆê²ƒì„ íƒˆ ë•Œ;
     if ( bActive )
     {
-        //Å»°Í ±İÁö ¸Ê¿¡¼­´Â Å» ¼ö ¾ø´Ù.;
+        //íƒˆê²ƒ ê¸ˆì§€ ë§µì—ì„œëŠ” íƒˆ ìˆ˜ ì—†ë‹¤.;
         if ( !pLandMan->IsVehicleActivity() )
         {
             NetMsgFB.emFB = EMVEHICLE_SET_FB_MAP_FAIL;		
@@ -326,7 +326,7 @@ BOOL GLChar::ToggleVehicle(bool bActive)
             return FALSE;
         }
         
-        //¿¬·á°¡ ´Ù ¶³¾îÁö¸é Å» ¼ö ¾ø´Ù.;
+        //ì—°ë£Œê°€ ë‹¤ ë–¨ì–´ì§€ë©´ íƒˆ ìˆ˜ ì—†ë‹¤.;
         if (VehicleIsNotEnoughFull())
         {
             NetMsgFB.emFB = EMVEHICLE_SET_FB_NOTENOUGH_OIL;
@@ -334,7 +334,7 @@ BOOL GLChar::ToggleVehicle(bool bActive)
             return FALSE;	
         }
 
-        //ÀüÅõ»óÈ²ÀÌ¸é Å» ¼ö ¾ø´Ù.;
+        //ì „íˆ¬ìƒí™©ì´ë©´ íƒˆ ìˆ˜ ì—†ë‹¤.;
         if( IsCheckedSkillFlagSpecial( EMSPECA_TURN_STATE_BATTLE ) )
         {
             NetMsgFB.emFB = EMVEHICLE_SET_FB_BATTLING;
@@ -342,7 +342,7 @@ BOOL GLChar::ToggleVehicle(bool bActive)
             return FALSE;	
         }
 
-        //´ë·ÃÁß¿¡´Â Å» ¼ö ¾ø´Ù.;
+        //ëŒ€ë ¨ì¤‘ì—ëŠ” íƒˆ ìˆ˜ ì—†ë‹¤.;
         if ( m_sCONFTING.IsCONFRONTING() )
         {
             NetMsgFB.emFB = EMVEHICLE_SET_FB_FAIL;
@@ -350,10 +350,10 @@ BOOL GLChar::ToggleVehicle(bool bActive)
             return FALSE;
         }
     }
-    //Å»°ÍÀ» ³»¸±¶§;
+    //íƒˆê²ƒì„ ë‚´ë¦´ë•Œ;
     else
     {
-        // µÚ¿¡Å¾½ÂÇÑ Ä³¸¯ÅÍµéµµ ³»¸®°Ô ÇÑ´Ù.;
+        // ë’¤ì—íƒ‘ìŠ¹í•œ ìºë¦­í„°ë“¤ë„ ë‚´ë¦¬ê²Œ í•œë‹¤.;
         if (!bActive &&  VehicleState() == EMVEHICLE_PASSENGER)
         {
             for (INT i=0; i<MAX_PASSENGER_COUNT; ++i)
@@ -480,7 +480,7 @@ void GLChar::SendToIntegrationCache( EMNET_MSG MsgType, const std::vector< std::
 		m_pGaeaServer->SENDTOINTEGRATIONCACHE( MsgType, vecSpBuffer, UseCrc );
 }
 
-//! ³ªÀÇ Party ¿¡°Ô Àü´Ş
+//! ë‚˜ì˜ Party ì—ê²Œ ì „ë‹¬
 void GLChar::SendToParty(NET_MSG_GENERIC* pMsg)
 {
     if (IsGsFake()) return;
@@ -488,7 +488,7 @@ void GLChar::SendToParty(NET_MSG_GENERIC* pMsg)
         m_pGaeaServer->SENDTOPARTYCLIENT(m_PartyID, ServerActor::GetCurrentMap(), pMsg);
 }
 
-//! ´Ù¸¥ Party ¿¡°Ô Àü´Ş
+//! ë‹¤ë¥¸ Party ì—ê²Œ ì „ë‹¬
 void GLChar::SendToParty(const GLPartyID& PartyID, NET_MSG_GENERIC* pMsg)
 {
     if (IsGsFake()) return;
@@ -496,7 +496,7 @@ void GLChar::SendToParty(const GLPartyID& PartyID, NET_MSG_GENERIC* pMsg)
         m_pGaeaServer->SENDTOPARTYCLIENT(PartyID, ServerActor::GetCurrentMap(), pMsg);
 }
 
-//! ³ªÀÇ Club ¿¡°Ô Àü´Ş
+//! ë‚˜ì˜ Club ì—ê²Œ ì „ë‹¬
 void GLChar::SendToClub(NET_MSG_GENERIC* pMsg)
 {
     if (IsGsFake()) return;
@@ -504,7 +504,7 @@ void GLChar::SendToClub(NET_MSG_GENERIC* pMsg)
         m_pGaeaServer->SENDTOCLUBCLIENT(m_ClubDbNum, pMsg);
 }
 
-//! ´Ù¸¥ Club¿¡°Ô Àü´Ş
+//! ë‹¤ë¥¸ Clubì—ê²Œ ì „ë‹¬
 void GLChar::SendToClub(DWORD ClubDbNum, NET_MSG_GENERIC* pMsg)
 {
     if (IsGsFake()) return;
@@ -590,7 +590,7 @@ HRESULT GLChar::CreateChar(GLLandMan* pLandMan, D3DXVECTOR3 &vPos, PCHARDATA2 pC
 	m_bEventApply = FALSE;
 	if (m_pGaeaServer->m_sEventState.bEventStart == TRUE)
 	{
-		// ÀÌº¥Æ®°¡ »õ·Î ½ÃÀÛ µÊ
+		// ì´ë²¤íŠ¸ê°€ ìƒˆë¡œ ì‹œì‘ ë¨
 		CTime	  crtTime     = CTime::GetCurrentTime();
 		CTimeSpan crtGameSpan;
 		CTime	  loginTime			 = m_sEventTime.loginTime;
@@ -616,7 +616,7 @@ HRESULT GLChar::CreateChar(GLLandMan* pLandMan, D3DXVECTOR3 &vPos, PCHARDATA2 pC
 
 	m_bEntryFailed = FALSE;
 
-	// ÁøÀÔÁ¶°Ç °Ë»ç
+	// ì§„ì…ì¡°ê±´ ê²€ì‚¬
 	if (m_dwUserLvl < USER_USER_GM)
 	{
 		if (pLandMan->GetBaseMapID() != NATIVEID_NULL())
@@ -666,7 +666,7 @@ HRESULT GLChar::CreateChar(GLLandMan* pLandMan, D3DXVECTOR3 &vPos, PCHARDATA2 pC
 	m_fMoveDelay = GLCONST_CHAR::fPK_SAFE_TIME;
 	CTime cTIME_CUR = CTime::GetCurrentTime();
 
-	// Ã¢°íÀÇ À¯È¿¼º °Ë»ç
+	// ì°½ê³ ì˜ ìœ íš¨ì„± ê²€ì‚¬
 	for(WORD i=0; i<EMSTORAGE_CHANNEL_SPAN_SIZE; ++i)
 	{
 		CTime cSTORAGE(m_tSTORAGE[i]);
@@ -678,7 +678,7 @@ HRESULT GLChar::CreateChar(GLLandMan* pLandMan, D3DXVECTOR3 &vPos, PCHARDATA2 pC
 		m_bSTORAGE[i] = bVALID;
 	}
 
-	// ÇÁ¸®¹Ì¾ö ¿©ºÎ °Ë»ç
+	// í”„ë¦¬ë¯¸ì—„ ì—¬ë¶€ ê²€ì‚¬
 	bool bPREMIUM(true);
 	CTime tPREMIUM(m_tPREMIUM);
 	if ( m_tPREMIUM==0 || tPREMIUM<cTIME_CUR )
@@ -687,13 +687,13 @@ HRESULT GLChar::CreateChar(GLLandMan* pLandMan, D3DXVECTOR3 &vPos, PCHARDATA2 pC
 
 	m_cInventory.SetAddLine(GetOnINVENLINE(), true);
 	
-	// º£Æ®³² ÀÎº¥Åä¸®´Â ¼¼·Î°¡ 10Ä­ÀÌ¹Ç·Î 6Ä­À» ´õ Ãß°¡ÇÑ´Ù
+	// ë² íŠ¸ë‚¨ ì¸ë²¤í† ë¦¬ëŠ” ì„¸ë¡œê°€ 10ì¹¸ì´ë¯€ë¡œ 6ì¹¸ì„ ë” ì¶”ê°€í•œë‹¤
 	if (m_ServiceProvider == SP_VIETNAM)
 	{
 		m_cVietnamInventory.SetAddLine( 6, true );
 	}
 
-	// Note : SkillFact Àû¿ë
+	// Note : SkillFact ì ìš©
 	for (int i=0; i<SKILLFACT_SIZE; ++i)
 	{
 		SCHARSAVESKILLFACT &sSAVESKILLFACT = m_sSAVESKILLFACT[i];
@@ -739,7 +739,7 @@ BOOL GLChar::InitSerializedChar(GLLandMan* pLandMan, BOOL bNEW)
 {
 	HRESULT hr;
 	
-	// ÁøÀÔÁ¶°Ç °Ë»ç
+	// ì§„ì…ì¡°ê±´ ê²€ì‚¬
 	if (m_dwUserLvl < USER_USER_GM)
 	{
 		if (pLandMan->GetBaseMapID() != NATIVEID_NULL())
@@ -792,7 +792,7 @@ BOOL GLChar::InitSerializedChar(GLLandMan* pLandMan, BOOL bNEW)
 	m_fMoveDelay = GLCONST_CHAR::fPK_SAFE_TIME;
 	CTime cTIME_CUR = CTime::GetCurrentTime();
 
-	// Ã¢°íÀÇ À¯È¿¼º °Ë»ç
+	// ì°½ê³ ì˜ ìœ íš¨ì„± ê²€ì‚¬
 	for ( WORD i=0; i<EMSTORAGE_CHANNEL_SPAN_SIZE; ++i )
 	{
 		CTime cSTORAGE(m_tSTORAGE[i]);
@@ -804,7 +804,7 @@ BOOL GLChar::InitSerializedChar(GLLandMan* pLandMan, BOOL bNEW)
 		m_bSTORAGE[i] = bVALID;
 	}
 
-	// ÇÁ¸®¹Ì¾ö ¿©ºÎ °Ë»ç
+	// í”„ë¦¬ë¯¸ì—„ ì—¬ë¶€ ê²€ì‚¬
 	bool bPREMIUM(true);
 	CTime tPREMIUM(m_tPREMIUM);
 	if ( m_tPREMIUM==0 || tPREMIUM<cTIME_CUR )
@@ -814,13 +814,13 @@ BOOL GLChar::InitSerializedChar(GLLandMan* pLandMan, BOOL bNEW)
 
 	m_cInventory.SetAddLine( GetOnINVENLINE(), true );
 	
-	// º£Æ®³² ÀÎº¥Åä¸®´Â ¼¼·Î°¡ 10Ä­ÀÌ¹Ç·Î 6Ä­À» ´õ Ãß°¡ÇÑ´Ù
+	// ë² íŠ¸ë‚¨ ì¸ë²¤í† ë¦¬ëŠ” ì„¸ë¡œê°€ 10ì¹¸ì´ë¯€ë¡œ 6ì¹¸ì„ ë” ì¶”ê°€í•œë‹¤
 	if (m_ServiceProvider == SP_VIETNAM)
 	{
 		m_cVietnamInventory.SetAddLine( 6, true );
 	}
 
-	// Note : SkillFact Àû¿ë
+	// Note : SkillFact ì ìš©
 	for (int i=0; i<SKILLFACT_SIZE; ++i)
 	{
 		SCHARSAVESKILLFACT &sSAVESKILLFACT = m_sSAVESKILLFACT[i];
@@ -867,7 +867,7 @@ HRESULT GLChar::SetData ( PCHARDATA2 pCharData, BOOL bNEW )
 {
 	SCHARDATA2::Assign ( *pCharData );
 
-	// À¯È¿ÇÑ ½ºÅ³ °Ë»ç;
+	// ìœ íš¨í•œ ìŠ¤í‚¬ ê²€ì‚¬;
 	SET_VALIDATION_EXPSKILL_MAP();
 	
 	if ( !GLCHARLOGIC::INIT_DATA(bNEW,TRUE) )
@@ -891,13 +891,13 @@ HRESULT GLChar::SavePosition ()
         return S_OK;
     }
 
-	// Á×Àº»óÅÂÀÏ ¶§´Â ÇöÀç Æ÷Áö¼ÇÀ» ÀúÀåÇÏÁö ¾Ê´Â´Ù.
+	// ì£½ì€ìƒíƒœì¼ ë•ŒëŠ” í˜„ì¬ í¬ì§€ì…˜ì„ ì €ì¥í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	//
 	if ( IsDie() )
 	{
 		m_sSaveMapID = NATIVEID_NULL();
 	}
-	// ÇöÀç À§Ä¡ ÀúÀå.
+	// í˜„ì¬ ìœ„ì¹˜ ì €ì¥.
 	//
 	else
 	{
@@ -908,7 +908,7 @@ HRESULT GLChar::SavePosition ()
 	return S_OK;
 }
 
-// Á÷Àü À§Ä¡¸¦ ÀúÀå.
+// ì§ì „ ìœ„ì¹˜ë¥¼ ì €ì¥.
 //
 HRESULT GLChar::SaveLastCall ()
 {
@@ -917,8 +917,8 @@ HRESULT GLChar::SaveLastCall ()
 	if ( pLand == NULL )
 		return S_FALSE;
 
-	// ¸¸¾à ¼±µµ Å¬·´Àü¿ë ¸ãÀÏ °æ¿ì Á÷Àü À§Ä¡¸¦ ÀúÀåÇÏÁö ¾ÊÀ½.
-	// ÀÎ½ºÅÏÆ® ¸ÊÀÎ °æ¿ìµµ ÀúÀåÇÏÁö ¾ÊÀ½
+	// ë§Œì•½ ì„ ë„ í´ëŸ½ì „ìš© ë©¥ì¼ ê²½ìš° ì§ì „ ìœ„ì¹˜ë¥¼ ì €ì¥í•˜ì§€ ì•ŠìŒ.
+	// ì¸ìŠ¤í„´íŠ¸ ë§µì¸ ê²½ìš°ë„ ì €ì¥í•˜ì§€ ì•ŠìŒ
 	if ( !pLand->m_bGuidBattleMap && !pLand->m_bClubDeathMatchMap && !pLand->isMapInstant() )
 	{
 		m_sLastCallMapID = pLand->GetGaeaMapID();
@@ -938,16 +938,16 @@ HRESULT GLChar::SaveLastCall ()
 HRESULT GLChar::SaveSkillFact ()
 {
     if (IsGsFake()) return S_FALSE;
-	// Note : ÃÊ±âÈ­
+	// Note : ì´ˆê¸°í™”
 	for ( int i=0; i<SKILLFACT_SIZE; ++i )
 	{
 		m_sSAVESKILLFACT[i] = SCHARSAVESKILLFACT();
 	}
 
-	// Note : ÇöÀç LunchBox¿Í System¸¸ ÀúÀåÇÑ´Ù
+	// Note : í˜„ì¬ LunchBoxì™€ Systemë§Œ ì €ì¥í•œë‹¤
     int nSaveIndex = 0;
 
-	// ÀÏ¹İ, ¹öÇÁ ½ºÅ³ÀÇ °æ¿ì À¯Áö½ÃÅ²´Ù;
+	// ì¼ë°˜, ë²„í”„ ìŠ¤í‚¬ì˜ ê²½ìš° ìœ ì§€ì‹œí‚¨ë‹¤;
 	for ( WORD i=0; i<SKILLFACT_SIZE_NORMAL; ++i )
 	{
 		WORD nFactSlot = i + SKILLFACT_INDEX_NORMAL_START;
@@ -964,7 +964,7 @@ HRESULT GLChar::SaveSkillFact ()
 		}
 	}
 
-	// µµ½Ã¶ôÀÇ °æ¿ì À¯Áö½ÃÅ²´Ù;
+	// ë„ì‹œë½ì˜ ê²½ìš° ìœ ì§€ì‹œí‚¨ë‹¤;
 	for (WORD i=0; i<SKILLFACT_SIZE_LUNCHBOX + SKILLFACT_SIZE_EXP_LUNCHBOX; ++i)
 	{
 		WORD nFactSlot = i + SKILLFACT_INDEX_LUNCHBOX_START;    
@@ -979,7 +979,7 @@ HRESULT GLChar::SaveSkillFact ()
 		}
 	}
 
-	// ½Ã½ºÅÛ ¹öÇÁÀÇ °æ¿ì À¯Áö½ÃÅ²´Ù;
+	// ì‹œìŠ¤í…œ ë²„í”„ì˜ ê²½ìš° ìœ ì§€ì‹œí‚¨ë‹¤;
     for (WORD i=0; i<SKILLFACT_SIZE_SYSTEM; ++i)
     {
         WORD nFactSlot = i + SKILLFACT_INDEX_SYSTEM_START;
@@ -1039,7 +1039,7 @@ const BOOL GLChar::IsFeignDieDetect() const
 
 BOOL GLChar::IsVaildTradeData ()
 {
-	//	±İ¾× À¯È¿¼º °Ë»ç.
+	//	ê¸ˆì•¡ ìœ íš¨ì„± ê²€ì‚¬.
 	if ( GetInvenMoney() < m_sTrade.GetMoney() )
 		return FALSE;
 
@@ -1071,7 +1071,7 @@ BOOL GLChar::IsVaildTradeInvenSpace ( GLInventory &sTradeBoxTar )
 	GLInventory sInvenTemp;
 	sInvenTemp.Assign( m_cInventory );
 
-	// ÀÚ½ÅÀÇ ±³È¯ ¸ñ·Ï¿¡ ¿Ã¶ó°£ ¾ÆÀÌÅÛÀ» ÀÎ¹ê¿¡¼­ Á¦¿Ü.
+	// ìì‹ ì˜ êµí™˜ ëª©ë¡ì— ì˜¬ë¼ê°„ ì•„ì´í…œì„ ì¸ë°´ì—ì„œ ì œì™¸.
 	//
 	GLInventory &sTradeBoxMy = m_sTrade.GetTradeBox();
 	const GLInventory::CELL_MAP* pItemListMy = sTradeBoxMy.GetItemList();
@@ -1087,7 +1087,7 @@ BOOL GLChar::IsVaildTradeInvenSpace ( GLInventory &sTradeBoxTar )
 			return FALSE;
 	}
 
-	// »ó´ë¹æÀÇ ±³È¯ ¹°Ç°ÀÌ µé¾î °¥¼ö ÀÖ´ÂÁö °Ë»ç.
+	// ìƒëŒ€ë°©ì˜ êµí™˜ ë¬¼í’ˆì´ ë“¤ì–´ ê°ˆìˆ˜ ìˆëŠ”ì§€ ê²€ì‚¬.
 	//
 	const GLInventory::CELL_MAP* pItemListTar = sTradeBoxTar.GetItemList();
 
@@ -1114,12 +1114,12 @@ BOOL GLChar::IsVaildTradeInvenSpace ( GLInventory &sTradeBoxTar )
 	return TRUE;
 	*/
 
-	// ºÒÇÊ¿äÇÑ Assign »èÁ¦
+	// ë¶ˆí•„ìš”í•œ Assign ì‚­ì œ
 	DWORD MyTradeBoxSize = m_sTrade.GetTradeBox().GetNumItems();
 	DWORD TarTradeBoxSize = sTradeBoxTar.GetNumItems();
 	DWORD InvenEmptyCount = m_cInventory.GetAmountEmpty( false );
 
-	// ÃÖ´ë ³ÖÀ» ¼ö ÀÖ´Â °ø°£ °³¼ö
+	// ìµœëŒ€ ë„£ì„ ìˆ˜ ìˆëŠ” ê³µê°„ ê°œìˆ˜
 	DWORD InvenEmptyTotalCount = InvenEmptyCount + MyTradeBoxSize;
 
 	if ( TarTradeBoxSize > InvenEmptyTotalCount )
@@ -1136,13 +1136,13 @@ BOOL GLChar::DoTrade( GLTrade& sTarTrade, DWORD TarCharDbNum )
 {
 	GASSERT( m_pGaeaServer->IsField() );
 
-	// ÁÙ ±İ¾×.
+	// ì¤„ ê¸ˆì•¡.
 	LONGLONG lnMyMoney = m_sTrade.GetMoney();
 	if ( GetInvenMoney() < lnMyMoney )
         return FALSE;
 	CheckMoneyUpdate( GetInvenMoney(), lnMyMoney, FALSE, "Do Trade Out Money." );
 
-	// ¹ŞÀ» ±İ¾×.
+	// ë°›ì„ ê¸ˆì•¡.
     GLChar* pTarChar = GetCharByDbNum( TarCharDbNum );
     if ( !pTarChar )
     {
@@ -1192,7 +1192,7 @@ BOOL GLChar::DoTrade( GLTrade& sTarTrade, DWORD TarCharDbNum )
 		SendToAgent( &TracingMsg );
 	}*/
 
-    // ¾ÆÀÌÅÛ °Å·¡ ÇÒ ¼ö ÀÖ´ÂÁö temp inventory¸¦ ¸¸µé¾î È®ÀÎÇØº»´Ù.
+    // ì•„ì´í…œ ê±°ë˜ í•  ìˆ˜ ìˆëŠ”ì§€ temp inventoryë¥¼ ë§Œë“¤ì–´ í™•ì¸í•´ë³¸ë‹¤.
     std::vector< GLMSG::SNETPC_INVEN_DELETE > vecMyInvenDelete;
     std::vector< GLMSG::SNETPC_INVEN_DELETE > vecTarInvenDelete;
     std::vector< SINVENITEM > vecMyInvenInsert;
@@ -1204,8 +1204,8 @@ BOOL GLChar::DoTrade( GLTrade& sTarTrade, DWORD TarCharDbNum )
     GLInventory TarTempInventory;
     TarTempInventory.Assign( pTarChar->m_cInventory );
 
-	// ÀÎº¥Åä¸® º¹»çÇØ¼­ È®ÀÎÇÏ´Â ºÎºĞ ¼öÁ¤ÇÏ·ÁÇßÀ¸³ª
-	// ¿¹¿ÜÃ³¸® ÇÒ ºÎºĞÀÌ ³Ê¹« ¸¹¾ÆÁ®¼­ ±×³É ¿ø·¡´ë·Î ÇÑ´Ù.
+	// ì¸ë²¤í† ë¦¬ ë³µì‚¬í•´ì„œ í™•ì¸í•˜ëŠ” ë¶€ë¶„ ìˆ˜ì •í•˜ë ¤í–ˆìœ¼ë‚˜
+	// ì˜ˆì™¸ì²˜ë¦¬ í•  ë¶€ë¶„ì´ ë„ˆë¬´ ë§ì•„ì ¸ì„œ ê·¸ëƒ¥ ì›ë˜ëŒ€ë¡œ í•œë‹¤.
     {
         // my temp inventory.
 
@@ -1337,25 +1337,25 @@ BOOL GLChar::DoTrade( GLTrade& sTarTrade, DWORD TarCharDbNum )
 
     // trade money.
     {
-		// µ· »©ÁÜ.
+		// ëˆ ë¹¼ì¤Œ.
 		SubtractInvenMoneyServer( lnMyMoney, SUBTRACT_INVEN_MONEY_TRADE );
 		pTarChar->SubtractInvenMoneyServer( lnTarMoney, SUBTRACT_INVEN_MONEY_TRADE );
 
 		AddInvenMoneyServer( lnTarMoney, ADD_INVEN_MONEY_TRADE );
 		pTarChar->AddInvenMoneyServer( lnMyMoney, ADD_INVEN_MONEY_TRADE );
 
-        // ±İ¾× ·Î±×.
+        // ê¸ˆì•¡ ë¡œê·¸.
         //
         LONGLONG lnMoneyDx = ( lnTarMoney - lnMyMoney );
         if ( lnMoneyDx != 0 )
         {   
-			// Åë°è ¹× ·Î±× ¼öÁ¤
+			// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
             LogMoneyExchange(
                 gamelog::ID_CHAR, TarCharDbNum,
                 gamelog::ID_CHAR, m_CharDbNum,
                 lnMoneyDx, ITEM_ROUTE_CHAR, ( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_MONEY_TRADE );
 
-			// Åë°è ¹× ·Î±× ¼öÁ¤
+			// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
             LogMoneyExchange(
                 gamelog::ID_CHAR, m_CharDbNum,
                 gamelog::ID_CHAR, 0,
@@ -1365,20 +1365,20 @@ BOOL GLChar::DoTrade( GLTrade& sTarTrade, DWORD TarCharDbNum )
         lnMoneyDx = ( lnMyMoney - lnTarMoney );
         if (lnMoneyDx != 0)
         {   
-			// Åë°è ¹× ·Î±× ¼öÁ¤
+			// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
             LogMoneyExchange(
                 gamelog::ID_CHAR, m_CharDbNum,
                 gamelog::ID_CHAR, TarCharDbNum,
                 lnMoneyDx, ITEM_ROUTE_CHAR, ( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_MONEY_TRADE );
 
-			// Åë°è ¹× ·Î±× ¼öÁ¤
+			// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
             LogMoneyExchange(
                 gamelog::ID_CHAR, TarCharDbNum,
                 gamelog::ID_CHAR, 0,
                 pTarChar->GetInvenMoney(), MONEY_ROUTE_CHAR_INVEN_TOTAL_MONEY, ( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_MONEY_CHAR_INVEN_CURRENT );
         }
 
-        // ±İ¾× º¯È­ Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².
+        // ê¸ˆì•¡ ë³€í™” í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.
         //
         SendInvenMoneyUpdate();
         pTarChar->SendInvenMoneyUpdate();
@@ -1415,8 +1415,8 @@ BOOL GLChar::DoTrade( GLTrade& sTarTrade, DWORD TarCharDbNum )
 
 			InvenUpdateItem( pInvenItem, true );
 
-            // ¾ÆÀÌÅÛÀÇ ¼ÒÀ¯ ÀÌÀü °æ·Î ±â·Ï
-			// Åë°è ¹× ·Î±× ¼öÁ¤
+            // ì•„ì´í…œì˜ ì†Œìœ  ì´ì „ ê²½ë¡œ ê¸°ë¡
+			// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
             LogItemExchange( 
                 pInvenItem->sItemCustom,
                 gamelog::ID_CHAR, TarCharDbNum,
@@ -1425,7 +1425,7 @@ BOOL GLChar::DoTrade( GLTrade& sTarTrade, DWORD TarCharDbNum )
 				( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_ITEM_TRADE,
 				false );
 
-            // ¾ÆÀÌÅÛ º¯È­¸¦ Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².
+            // ì•„ì´í…œ ë³€í™”ë¥¼ í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.
             InvenInsertSend( pInvenItem, FALSE, false, true );
         }
 
@@ -1441,8 +1441,8 @@ BOOL GLChar::DoTrade( GLTrade& sTarTrade, DWORD TarCharDbNum )
 
 			pTarChar->InvenUpdateItem( pInvenItem, true );
 
-            // ¾ÆÀÌÅÛÀÇ ¼ÒÀ¯ ÀÌÀü °æ·Î ±â·Ï
-			// Åë°è ¹× ·Î±× ¼öÁ¤
+            // ì•„ì´í…œì˜ ì†Œìœ  ì´ì „ ê²½ë¡œ ê¸°ë¡
+			// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
             LogItemExchange(
                 pInvenItem->sItemCustom,
                 gamelog::ID_CHAR, m_CharDbNum,
@@ -1451,7 +1451,7 @@ BOOL GLChar::DoTrade( GLTrade& sTarTrade, DWORD TarCharDbNum )
 				( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_ITEM_TRADE,
 				false );
 
-            // ¾ÆÀÌÅÛ º¯È­¸¦ Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².
+            // ì•„ì´í…œ ë³€í™”ë¥¼ í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.
             pTarChar->InvenInsertSend( pInvenItem, FALSE, false, true );
         }
     }
@@ -1460,7 +1460,7 @@ BOOL GLChar::DoTrade( GLTrade& sTarTrade, DWORD TarCharDbNum )
 }
 
 // *****************************************************
-// Desc: ½Ã°£Á¦ÇÑ ¾ÆÀÌÅÛ ¾÷µ¥ÀÌÆ®
+// Desc: ì‹œê°„ì œí•œ ì•„ì´í…œ ì—…ë°ì´íŠ¸
 // *****************************************************
 void GLChar::RESET_TIMELMT_ITEM()
 {
@@ -1475,12 +1475,12 @@ void GLChar::RESET_TIMELMT_ITEM()
 
 	BOOL bValidTime = FALSE;
 
-	// ÆÖ ¾ÆÀÌÅÛ ½½·Ô
+	// íŒ» ì•„ì´í…œ ìŠ¬ë¡¯
 	PGLPETFIELD pMyPet = GetMyPet();
 	if ( pMyPet && pMyPet->IsValid() )
         pMyPet->UpdateTimeLmtItem( this );
 
-	// Å»°Í ¾ÆÀÌÅÛ ½½·Ô 
+	// íƒˆê²ƒ ì•„ì´í…œ ìŠ¬ë¡¯ 
 	if ( m_pVehicle->IsActiveValue() )
     {
         GLVEHICLE_FIELD::UpdateTimeLmtItem( m_pGaeaServer, this, m_pVehicle );
@@ -1488,7 +1488,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 
 	GLItemMan& glItemMan = GLItemMan::GetInstance();
 	
-	// ÀÎº¥Åä¸® ¾ÆÀÌÅÛ
+	// ì¸ë²¤í† ë¦¬ ì•„ì´í…œ
 	const GLInventory::CELL_MAP* pMapItem = m_cInventory.GetItemList();
 	GLInventory::CELL_MAP_CITER iter = pMapItem->begin();
 	GLInventory::CELL_MAP_CITER iter_end = pMapItem->end();
@@ -1501,7 +1501,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 
 		bool bDELETE( false );
 
-		// ½ÃÇÑºÎ ¾ÆÀÌÅÛ
+		// ì‹œí•œë¶€ ì•„ì´í…œ
 		if ( pInvenItem->sItemCustom.IsTimeLimit( SITEMCUSTOM::CHECKFLAGOP_NORMAL ) )
 		{
 			CTimeSpan cSPAN( pITEM->sDrugOp.tTIME_LMT );
@@ -1515,7 +1515,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 
 				if ( pITEM->sBasicOp.emItemType == ITEM_VEHICLE && pInvenItem->sItemCustom.m_VehicleDbNum != 0 )
 				{
-					// ¾Ç¼¼»ç¸®¸¦ Ã¼Å©ÈÄ Å»°ÍÀ» DB¿¡¼­ »èÁ¦ÇØÁØ´Ù.
+					// ì•…ì„¸ì‚¬ë¦¬ë¥¼ ì²´í¬í›„ íƒˆê²ƒì„ DBì—ì„œ ì‚­ì œí•´ì¤€ë‹¤.
 					GLVEHICLE* pNewVehicle = new GLVEHICLE;
 					AddGameAdoJob( 
                         db::DbActionPtr( 
@@ -1527,18 +1527,18 @@ void GLChar::RESET_TIMELMT_ITEM()
 					            true ) ) );					
 				}
 
-				// ÆÖÄ«µåÀÏ °æ¿ì
+				// íŒ»ì¹´ë“œì¼ ê²½ìš°
 				if ( pITEM->sBasicOp.emItemType == ITEM_PET_CARD && pInvenItem->sItemCustom.PetDbNum() != 0 )
 				{
-					// È°µ¿ÁßÀÌ¸é »ç¶óÁö°Ô ÇØÁØ´Ù.
+					// í™œë™ì¤‘ì´ë©´ ì‚¬ë¼ì§€ê²Œ í•´ì¤€ë‹¤.
 					if ( pMyPet && pInvenItem->sItemCustom.PetDbNum() == pMyPet->DbNum() ) 
 					{
 						m_pGaeaServer->ReserveDropOutPet ( SDROPOUTPETINFO( pMyPet->m_dwGUID, true, false ) );
 
-						// ÆÖÀÇ ¾Ç¼¼»ç¸®¸¦ °Ë»çÇÑ´Ù. 
+						// íŒ»ì˜ ì•…ì„¸ì‚¬ë¦¬ë¥¼ ê²€ì‚¬í•œë‹¤. 
 						pMyPet->UpdateTimeLmtItem ( this );
 
-						// ³Ö¾îÁÙ²¨ ³Ö¾îÁØ´Ù.
+						// ë„£ì–´ì¤„êº¼ ë„£ì–´ì¤€ë‹¤.
 						for ( WORD i = 0; i < ACCETYPESIZE; ++i )
 						{
 							if ( pMyPet->m_PutOnItems[i].GetNativeID() == NATIVEID_NULL() )
@@ -1554,11 +1554,11 @@ void GLChar::RESET_TIMELMT_ITEM()
 							}
 							else
 							{
-								// ¹Ù´Ú¿¡ ¶³¾î¶ß¸°´Ù.
-								// ¾ÆÀÌÅÛ »óÅÂ°¡ ÃÊ±â»óÅÂÀÌ°Å³ª µğºñ»ğÀÔÇØ¾ßÇÏ´Â »óÅÂ¶ó¸é »èÁ¦µÈ ¾ÆÀÌÅÛÅ¸ÀÔÀ¸·Î µğºñ¿¡ ¿ì¼± »ğÀÔÇÑ´Ù.
-								// ±×¿Ü µğºñ¾÷µ¥ÀÌÆ® »óÅÂ¶ó¸é µğºñ ÀÎº¥Å¸ÀÔ¸¸ º¯°æÇÑ´Ù.
-								// ³ªÁß¿¡ ·£µå¿¡¼­ »ç¶óÁö°Ô µÈ´Ù¸é(¾Æ¹«µµ ÁİÁö ¾Ê°í) ¿ÏÀü »èÁ¦ Å¸ÀÔÀ¸·Î ¾÷µ¥ÀÌÆ® µÇ°í(·£µå¿¡ ÀÛ¾÷ ÇÊ¿ä)
-								// ´©±º°¡ Áİ´Â´Ù¸é ÀÚ±â ¾ÆÀÌÅÛÀ¸·Î ¾÷µ¥ÀÌÆ®µÈ´Ù.
+								// ë°”ë‹¥ì— ë–¨ì–´ëœ¨ë¦°ë‹¤.
+								// ì•„ì´í…œ ìƒíƒœê°€ ì´ˆê¸°ìƒíƒœì´ê±°ë‚˜ ë””ë¹„ì‚½ì…í•´ì•¼í•˜ëŠ” ìƒíƒœë¼ë©´ ì‚­ì œëœ ì•„ì´í…œíƒ€ì…ìœ¼ë¡œ ë””ë¹„ì— ìš°ì„  ì‚½ì…í•œë‹¤.
+								// ê·¸ì™¸ ë””ë¹„ì—…ë°ì´íŠ¸ ìƒíƒœë¼ë©´ ë””ë¹„ ì¸ë²¤íƒ€ì…ë§Œ ë³€ê²½í•œë‹¤.
+								// ë‚˜ì¤‘ì— ëœë“œì—ì„œ ì‚¬ë¼ì§€ê²Œ ëœë‹¤ë©´(ì•„ë¬´ë„ ì¤ì§€ ì•Šê³ ) ì™„ì „ ì‚­ì œ íƒ€ì…ìœ¼ë¡œ ì—…ë°ì´íŠ¸ ë˜ê³ (ëœë“œì— ì‘ì—… í•„ìš”)
+								// ëˆ„êµ°ê°€ ì¤ëŠ”ë‹¤ë©´ ìê¸° ì•„ì´í…œìœ¼ë¡œ ì—…ë°ì´íŠ¸ëœë‹¤.
 								DropItem( cDropItem.sItemCustom, m_vPosition );
 							}
 						}
@@ -1567,14 +1567,14 @@ void GLChar::RESET_TIMELMT_ITEM()
                             db::DbActionPtr(
                                 new db::PetDelete( m_CharDbNum, pInvenItem->sItemCustom.PetDbNum() ) ) );
 						
-						// ÆÖÀÌ »èÁ¦µÇ¸é ºÎÈ°Á¤º¸¸¦ Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë·ÁÁÜ.						
+						// íŒ»ì´ ì‚­ì œë˜ë©´ ë¶€í™œì •ë³´ë¥¼ í´ë¼ì´ì–¸íŠ¸ì— ì•Œë ¤ì¤Œ.						
 						AddGameAdoJob(
                             db::DbActionPtr(
                                 new db::PetListRestoreGet( m_CharDbNum, m_ClientSlot ) ) );
 					}
 					else
 					{
-						// ¾Ç¼¼»ç¸®¸¦ Ã¼Å©ÈÄ ÆÖÀ» DB¿¡¼­ »èÁ¦ÇØÁØ´Ù.
+						// ì•…ì„¸ì‚¬ë¦¬ë¥¼ ì²´í¬í›„ íŒ»ì„ DBì—ì„œ ì‚­ì œí•´ì¤€ë‹¤.
 						GLPetField* pNewPet = new GLPetField( m_pGaeaServer );
 						AddGameAdoJob( 
                             db::DbActionPtr( 
@@ -1591,7 +1591,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 			}
 		}
 
-		// ÄÚ½ºÆ¬ ´É·ÂÄ¡°¡ Àû¿ë µÇ¾î ÀÖ´Â ¾ÆÀÌÅÛ ¸¸·áÃ¼Å©
+		// ì½”ìŠ¤íŠ¬ ëŠ¥ë ¥ì¹˜ê°€ ì ìš© ë˜ì–´ ìˆëŠ” ì•„ì´í…œ ë§Œë£Œì²´í¬
 		if ( !bDELETE && pInvenItem->sItemCustom.IsCSApplied() )
 		{
 			CTime cTimeLimit( pInvenItem->sItemCustom.costumeUser.getEndTime() );
@@ -1602,14 +1602,14 @@ void GLChar::RESET_TIMELMT_ITEM()
 			{
 				if ( cTIME_CUR > cTimeLimit )
 				{
-					// ´É·ÂÄ¡ ÃÊ±âÈ­ ¾Ë¸²
+					// ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™” ì•Œë¦¼
 					GLMSG::SNET_INVEN_COSTUME_STATS_FB netMsgFb;
 
 					netMsgFb.emFB    = ENREQ_CS_FB_NOTICE1;
 					netMsgFb.sItemID = pInvenItem->sItemCustom.GetNativeID();
 					SendToClient( &netMsgFb );
 
-					// ÄÚ½ºÆ¬¿¡ ´É·ÂÄ¡ ÃÊ±âÈ­
+					// ì½”ìŠ¤íŠ¬ì— ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™”
 					pInvenItem->sItemCustom.costumeUser.ResetInvest();
 
 					NetItemUpdate.wPosX       = pInvenItem->wPosX;
@@ -1617,7 +1617,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 					NetItemUpdate.sItemCustom = pInvenItem->sItemCustom;
 					SendToClient( &NetItemUpdate );
 
-					// ·Î±×
+					// ë¡œê·¸
 					LogItemExchange( pInvenItem->sItemCustom, gamelog::ID_CHAR, 0, gamelog::ID_CHAR, m_CharDbNum, ITEM_ROUTE_COSTUME_STATE_ERASE, 1, GetCurrentMap(), LOG_ITEM_COSTUME_STATE_DEL_BY_TIMEOUT, true );
 				}
 			}
@@ -1639,7 +1639,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 					netMsgFb.fireItemID = pInvenItem->sItemCustom.GetNativeID();
 					SendToClient( &netMsgFb );
 
-					// °­È­º¹±¸
+					// ê°•í™”ë³µêµ¬
 					pInvenItem->sItemCustom.TempEnchantRecovery();
 
 					NetItemUpdate.wPosX       = pInvenItem->wPosX;
@@ -1647,13 +1647,13 @@ void GLChar::RESET_TIMELMT_ITEM()
 					NetItemUpdate.sItemCustom = pInvenItem->sItemCustom;
 					SendToClient( &NetItemUpdate );
 
-					// ·Î±×
+					// ë¡œê·¸
 					LogItemExchange( pInvenItem->sItemCustom, gamelog::ID_CHAR, 0, gamelog::ID_CHAR, m_CharDbNum, ITEM_ROUTE_TEMP_ENCHANT, 1, GetCurrentMap(), LOG_ITEM_TEMP_ENCHANT_ERASE, true );
 				}
 			}
 		}
 
-		// ÄÚ½ºÆ¬
+		// ì½”ìŠ¤íŠ¬
 		if ( !bDELETE && pInvenItem->sItemCustom.nidDISGUISE != SNATIVEID( false ) )
 		{
 			if ( pInvenItem->sItemCustom.tDISGUISE != 0 )
@@ -1666,29 +1666,29 @@ void GLChar::RESET_TIMELMT_ITEM()
 				{
 					if ( cTIME_CUR > cTIME_LMT )
 					{
-						//	½Ã°£ Á¦ÇÑÀ¸·Î ¾ÆÀÌÅÛ »èÁ¦ ¾Ë¸².						
+						//	ì‹œê°„ ì œí•œìœ¼ë¡œ ì•„ì´í…œ ì‚­ì œ ì•Œë¦¼.						
 						NetMsgInvenDelTimeLmt.nidITEM = pInvenItem->sItemCustom.nidDISGUISE;
 						SendToClient( &NetMsgInvenDelTimeLmt );
 
-						// ÄÚ½ºÅù Á¤º¸ ¸®¼Â.
+						// ì½”ìŠ¤íˆ¼ ì •ë³´ ë¦¬ì…‹.
 						pInvenItem->sItemCustom.tDISGUISE = 0;
 						pInvenItem->sItemCustom.nidDISGUISE = SNATIVEID( false );
 
-						// ÄÚ½ºÆ¬ ¿°»ö°ª Áö¿ò. by luxes.
+						// ì½”ìŠ¤íŠ¬ ì—¼ìƒ‰ê°’ ì§€ì›€. by luxes.
 						//
 						pInvenItem->sItemCustom.dwMainColor = 0;
 						pInvenItem->sItemCustom.dwSubColor = 0;
 
-						// ÄÚ½ºÆ¬¿¡ ´É·ÂÄ¡ ÃÊ±âÈ­
+						// ì½”ìŠ¤íŠ¬ì— ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™”
 						pInvenItem->sItemCustom.costumeUser.ResetInvest();
 
-						// Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².						
+						// í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.						
 						NetItemUpdate.wPosX = pInvenItem->wPosX;
 						NetItemUpdate.wPosY = pInvenItem->wPosY;
 						NetItemUpdate.sItemCustom = pInvenItem->sItemCustom;
 						SendToClient( &NetItemUpdate );
 
-						// ·Î±× ÀúÀå                        
+						// ë¡œê·¸ ì €ì¥                        
 						LogItemConversion( pInvenItem->sItemCustom, gamelog::ID_CHAR, m_CharDbNum, ITEM_ROUTE_SYSTEM, LOG_ITEM_COSTUME_DEL_BY_TIMEOUT );
 					}
 				}
@@ -1704,8 +1704,8 @@ void GLChar::RESET_TIMELMT_ITEM()
 	GLChar* pTarChar = GetCharByDbNum( m_CharDbNum );
 	if ( !pTarChar )
 	{		
-		// Åë°è ¹× ·Î±× ¼öÁ¤
-		// Ä³¸¯ÅÍ°¡ Á¸ÀçÇÏÁö ¾ÊÀ½. ¿ø·¡´Â return ÇØ¾ßÇÏÁö¸¸ ·Î±×¸¦ À§ÇØ¼­ Ãß°¡ÇÑ °ÍÀÌ¹Ç·Î ÀÏ´Ü ·Î±×¸¸ ³²±â°í Â÷ÈÄ ¹ß°ß½Ã Ã³¸®
+		// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
+		// ìºë¦­í„°ê°€ ì¡´ì¬í•˜ì§€ ì•ŠìŒ. ì›ë˜ëŠ” return í•´ì•¼í•˜ì§€ë§Œ ë¡œê·¸ë¥¼ ìœ„í•´ì„œ ì¶”ê°€í•œ ê²ƒì´ë¯€ë¡œ ì¼ë‹¨ ë¡œê·¸ë§Œ ë‚¨ê¸°ê³  ì°¨í›„ ë°œê²¬ì‹œ ì²˜ë¦¬
 		sc::writeLogError( sc::string::format( "Can not find GetCharByDbNum : %1% on RESET_TIMELMT_ITEM", m_CharDbNum ) );
 	}
 
@@ -1719,8 +1719,8 @@ void GLChar::RESET_TIMELMT_ITEM()
 
 			SNATIVEID nidITEM = sINVENITEM.sItemCustom.GetNativeID();
 
-			// ½Ã°£ Á¦ÇÑÀ¸·Î ¾ÆÀÌÅÛ »èÁ¦ ·Î±× ³²±è.
-			// Åë°è ¹× ·Î±× ¼öÁ¤
+			// ì‹œê°„ ì œí•œìœ¼ë¡œ ì•„ì´í…œ ì‚­ì œ ë¡œê·¸ ë‚¨ê¹€.
+			// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 			LogItemExchange(
                 sINVENITEM.sItemCustom,
                 gamelog::ID_CHAR, m_CharDbNum,
@@ -1729,22 +1729,22 @@ void GLChar::RESET_TIMELMT_ITEM()
 				( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_ITEM_DEL_ITEM_BY_TIMEOUT,
 				false);
 			
-			// ¾ÆÀÌÅÛ »èÁ¦
+			// ì•„ì´í…œ ì‚­ì œ
             InvenDeleteItem( cKEY.first, cKEY.second, true, FALSE, DELETE_INVEN_ITEM_RESET_TIMELMT_ITEM, true );
 
-			//	½Ã°£ Á¦ÇÑÀ¸·Î ¾ÆÀÌÅÛ »èÁ¦ ¾Ë¸².
+			//	ì‹œê°„ ì œí•œìœ¼ë¡œ ì•„ì´í…œ ì‚­ì œ ì•Œë¦¼.
 			GLMSG::SNET_INVEN_DEL_ITEM_TIMELMT NetMsgInvenDelTimeLmt;
 			NetMsgInvenDelTimeLmt.nidITEM = nidITEM;
 			SendToClient( &NetMsgInvenDelTimeLmt );
 
-			// ÄÚ½ºÅù º¹±¸.
+			// ì½”ìŠ¤íˆ¼ ë³µêµ¬.
 			if ( sINVENITEM.sItemCustom.nidDISGUISE != SNATIVEID( false ) )
 			{
 				SITEM* pONE = glItemMan.GetItem( sINVENITEM.sItemCustom.nidDISGUISE );
 				if ( !pONE )
 					continue;
 
-				//	ÀÎº¥ À§Ä¡.
+				//	ì¸ë²¤ ìœ„ì¹˜.
 				WORD wInsertPosX = cKEY.first, wInsertPosY = cKEY.second;
 
 				SITEMCUSTOM sITEM_NEW( sINVENITEM.sItemCustom.nidDISGUISE );
@@ -1756,7 +1756,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 					cTIME -= tLMT;
 				}
 
-				// ÄÚ½ºÆ¬ ¿°»ö°ª ¿Å±è. by luxes.
+				// ì½”ìŠ¤íŠ¬ ì—¼ìƒ‰ê°’ ì˜®ê¹€. by luxes.
 				//
 				sITEM_NEW.dwMainColor = sINVENITEM.sItemCustom.dwMainColor;
 				sITEM_NEW.dwSubColor = sINVENITEM.sItemCustom.dwSubColor;
@@ -1766,13 +1766,13 @@ void GLChar::RESET_TIMELMT_ITEM()
 				sITEM_NEW.ResetPeriodExDisguise();
 				
 
-				// ´É·ÂÄ¡ ¿Å±è
+				// ëŠ¥ë ¥ì¹˜ ì˜®ê¹€
 				sITEM_NEW.costumeUser = sINVENITEM.sItemCustom.costumeUser;
 
 				pINVENTIEM->sItemCustom.dwMainColor = 0;
 				pINVENTIEM->sItemCustom.dwSubColor = 0;
 
-				// ¾ÆÀÌÅÛ »ı¼º.
+				// ì•„ì´í…œ ìƒì„±.
 				//
 				sITEM_NEW.tBORNTIME = cTIME.GetTime();
 				sITEM_NEW.wTurnNum = 1;
@@ -1787,8 +1787,8 @@ void GLChar::RESET_TIMELMT_ITEM()
                     const SINVENITEM* pInertItem = m_cInventory.GetItem( wInsertPosX, wInsertPosY );
 					if ( pInertItem )
 					{
-						// ºĞ¸®µÈ ÄÚ½ºÅù ·Î±×.
-						// Åë°è ¹× ·Î±× ¼öÁ¤
+						// ë¶„ë¦¬ëœ ì½”ìŠ¤íˆ¼ ë¡œê·¸.
+						// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 						LogItemExchange( 
 							pInertItem->CustomItem(), 
 							gamelog::ID_CHAR, 0, 
@@ -1803,7 +1803,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 		}
 	}
 
-	// ¾ÆÀÌÅÛ ½½·Ô Á¤º¸ °»½Å
+	// ì•„ì´í…œ ìŠ¬ë¡¯ ì •ë³´ ê°±ì‹ 
 	for ( int i = 0; i < SLOT_TSIZE; ++i )
 	{
 		EMSLOT emSLOT = static_cast< EMSLOT >( i );
@@ -1826,8 +1826,8 @@ void GLChar::RESET_TIMELMT_ITEM()
 
 			if ( cTIME_CUR > cTIME_LMT )
 			{
-				//	½Ã°£ Á¦ÇÑÀ¸·Î ¾ÆÀÌÅÛ »èÁ¦ ·Î±× ³²±è.
-				// Åë°è ¹× ·Î±× ¼öÁ¤
+				//	ì‹œê°„ ì œí•œìœ¼ë¡œ ì•„ì´í…œ ì‚­ì œ ë¡œê·¸ ë‚¨ê¹€.
+				// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 				LogItemExchange(
                     sCUSTOM,
                     gamelog::ID_CHAR, m_CharDbNum,
@@ -1836,7 +1836,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 					( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_ITEM_DEL_ITEM_BY_TIMEOUT,
 					false );
 
-				//	½Ã°£ Á¦ÇÑÀ¸·Î ¾ÆÀÌÅÛ »èÁ¦ ¾Ë¸².
+				//	ì‹œê°„ ì œí•œìœ¼ë¡œ ì•„ì´í…œ ì‚­ì œ ì•Œë¦¼.
 				GLMSG::SNET_INVEN_DEL_ITEM_TIMELMT NetMsgInvenDelTimeLmt;
 				NetMsgInvenDelTimeLmt.nidITEM = sCUSTOM.GetNativeID();
 				SendToClient( &NetMsgInvenDelTimeLmt );
@@ -1845,7 +1845,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 				{
 					m_pGaeaServer->SaveVehicle( m_ClientSlot, m_dwGaeaID, false );
 
-                	// ¾Ç¼¼»ç¸®¸¦ Ã¼Å©ÈÄ Å»°ÍÀ» DB¿¡¼­ »èÁ¦ÇØÁØ´Ù.
+                	// ì•…ì„¸ì‚¬ë¦¬ë¥¼ ì²´í¬í›„ íƒˆê²ƒì„ DBì—ì„œ ì‚­ì œí•´ì¤€ë‹¤.
 					GLVEHICLE* pNewVehicle = new GLVEHICLE;
 					AddGameAdoJob(
                         db::DbActionPtr( 
@@ -1857,16 +1857,16 @@ void GLChar::RESET_TIMELMT_ITEM()
                                 true ) ) );
 				}
 
-				//	¾ÆÀÌÅÛ Á¦°Å.
-				// ½Ã°£ÀÌ ´ÙµÈ Å»°ÍÀº Âø¿ëÃ¢¿¡¼­ ¹Ù·Î ¾ÆÀÌÅÛ »èÁ¦ÇØ¹ö¸°´Ù. 
-				// Å»°Í¾È¿¡ ÀÖ´Â ±âÅ¸ ¾ÆÀÌÅÛµéÀº CGetVehicle µ¹¾Æ¿À¸é¼­ Ã³¸®µÈ´Ù.
+				//	ì•„ì´í…œ ì œê±°.
+				// ì‹œê°„ì´ ë‹¤ëœ íƒˆê²ƒì€ ì°©ìš©ì°½ì—ì„œ ë°”ë¡œ ì•„ì´í…œ ì‚­ì œí•´ë²„ë¦°ë‹¤. 
+				// íƒˆê²ƒì•ˆì— ìˆëŠ” ê¸°íƒ€ ì•„ì´í…œë“¤ì€ CGetVehicle ëŒì•„ì˜¤ë©´ì„œ ì²˜ë¦¬ëœë‹¤.
 				RELEASE_SLOT_ITEM_SERVER( emSLOT, true );
 
-				//	[ÀÚ½Å¿¡°Ô]  ¾ÆÀÌÅÆ Á¦°Å.
+				//	[ìì‹ ì—ê²Œ]  ì•„ì´íƒ¬ ì œê±°.
 				GLMSG::SNETPC_PUTON_RELEASE NetMsg_Release( emSLOT );
 				SendToClient( &NetMsg_Release );
 
-				// ÁÖº¯ »ç¶÷µé¿¡°Ô ¾ÆÀÌÅÆ Á¦°Å.
+				// ì£¼ë³€ ì‚¬ëŒë“¤ì—ê²Œ ì•„ì´íƒ¬ ì œê±°.
 				GLMSG::SNETPC_PUTON_RELEASE_BRD NetMsgReleaseBrd;
 				NetMsgReleaseBrd.dwGaeaID = m_dwGaeaID;
 				NetMsgReleaseBrd.emSlot = emSLOT;
@@ -1874,7 +1874,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 
 				bDELETE = true;
 
-				// ÄÚ½ºÅù º¹±¸.
+				// ì½”ìŠ¤íˆ¼ ë³µêµ¬.
 				if ( sCUSTOM.nidDISGUISE != SNATIVEID( false ) )
 				{
 					SITEM* pONE = glItemMan.GetItem( sCUSTOM.nidDISGUISE );
@@ -1890,23 +1890,23 @@ void GLChar::RESET_TIMELMT_ITEM()
 						cTIME -= tLMT;
 					}
 
-					// ¿¬Àå ±â´É ÀüÀÌ;
+					// ì—°ì¥ ê¸°ëŠ¥ ì „ì´;
 					sITEM_NEW.cPeriodExtensionCount = sCUSTOM.cCostumePeriodExtensionCount;
 					sITEM_NEW.SetPeriodExBasic(sCUSTOM.GetPeriodExDisguise());
 					sITEM_NEW.ResetPeriodExDisguise();
 
-					// ÄÚ½ºÆ¬ ¿°»ö°ª ¿Å±è. by luxes.
+					// ì½”ìŠ¤íŠ¬ ì—¼ìƒ‰ê°’ ì˜®ê¹€. by luxes.
 					//
 					sITEM_NEW.dwMainColor = sCUSTOM.dwMainColor;
 					sITEM_NEW.dwSubColor = sCUSTOM.dwSubColor;
 
-					// ´É·ÂÄ¡ ¿Å±è
+					// ëŠ¥ë ¥ì¹˜ ì˜®ê¹€
 					sITEM_NEW.costumeUser = sCUSTOM.costumeUser;
 
 					m_PutOnItems[emSLOT].dwMainColor = 0;
 					m_PutOnItems[emSLOT].dwSubColor = 0;
 
-					// ¾ÆÀÌÅÛ »ı¼º.
+					// ì•„ì´í…œ ìƒì„±.
 					//
 					sITEM_NEW.tBORNTIME = cTIME.GetTime();
 					sITEM_NEW.wTurnNum = 1;
@@ -1916,10 +1916,10 @@ void GLChar::RESET_TIMELMT_ITEM()
 					sITEM_NEW.GenerateLinkSkill();
 					sITEM_NEW.GenerateAddOption();
 
-					// º¹Àå Âø¿ë.
+					// ë³µì¥ ì°©ìš©.
 					SLOT_ITEM_SERVER( sITEM_NEW, emSLOT, true );
 
-					// ÀÚ½Å¿¡°Ô Âø¿ë¾ÆÀÌÅÛ º¯°æ.
+					// ìì‹ ì—ê²Œ ì°©ìš©ì•„ì´í…œ ë³€ê²½.
 					GLMSG::SNETPC_PUTON_UPDATE NetMsgUpdate;
 					NetMsgUpdate.m_Slot = emSLOT;
 					NetMsgUpdate.m_Item = sITEM_NEW;
@@ -1927,7 +1927,7 @@ void GLChar::RESET_TIMELMT_ITEM()
                     msgpack::pack( SendBufferA, NetMsgUpdate );
 					SendToClient( NET_MSG_GCTRL_PUTON_UPDATE, SendBufferA );
 
-					// ÁÖº¯ »ç¶÷µé¿¡°Ô Âø¿ë¾ÆÀÌÅÛ º¯°æ.
+					// ì£¼ë³€ ì‚¬ëŒë“¤ì—ê²Œ ì°©ìš©ì•„ì´í…œ ë³€ê²½.
 					GLMSG::SNETPC_PUTON_UPDATE_BRD NetMsgUpdateBrd;
 					NetMsgUpdateBrd.m_GaeaID = m_dwGaeaID;
 					NetMsgUpdateBrd.m_Slot   = emSLOT;
@@ -1936,8 +1936,8 @@ void GLChar::RESET_TIMELMT_ITEM()
                     msgpack::pack( SendBufferB, NetMsgUpdateBrd );
 					SendMsgViewAround( NET_MSG_GCTRL_PUTON_UPDATE_BRD, SendBufferB );
 
-					// ºĞ¸®µÈ ÄÚ½ºÅù ·Î±×.
-					// Åë°è ¹× ·Î±× ¼öÁ¤
+					// ë¶„ë¦¬ëœ ì½”ìŠ¤íˆ¼ ë¡œê·¸.
+					// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 					LogItemExchange(
                         sITEM_NEW, gamelog::ID_CHAR, 0,
                         gamelog::ID_CHAR, m_CharDbNum,
@@ -1948,7 +1948,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 			}
 		}
 
-		// ÄÚ½ºÆ¬ ´É·ÂÄ¡°¡ Àû¿ë µÇ¾î ÀÖ´Â ¾ÆÀÌÅÛ ¸¸·áÃ¼Å©
+		// ì½”ìŠ¤íŠ¬ ëŠ¥ë ¥ì¹˜ê°€ ì ìš© ë˜ì–´ ìˆëŠ” ì•„ì´í…œ ë§Œë£Œì²´í¬
 		if ( !bDELETE && VALID_SLOT_ITEM_ALLWEAPON( emSLOT ) && sCUSTOM.IsCSApplied() )
 		{
 			CTime cTimeLimit( sCUSTOM.costumeUser.getEndTime() );
@@ -1959,19 +1959,19 @@ void GLChar::RESET_TIMELMT_ITEM()
 			{
 				if ( cTIME_CUR > cTimeLimit )
 				{
-					// ´É·ÂÄ¡ ÃÊ±âÈ­ ¾Ë¸²
+					// ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™” ì•Œë¦¼
 					GLMSG::SNET_INVEN_COSTUME_STATS_FB netMsgFb;
 
 					netMsgFb.emFB    = ENREQ_CS_FB_NOTICE1;
 					netMsgFb.sItemID = sCUSTOM.GetNativeID();
 					SendToClient( &netMsgFb );
 
-					// ÄÚ½ºÆ¬¿¡ ´É·ÂÄ¡ ÃÊ±âÈ­
+					// ì½”ìŠ¤íŠ¬ì— ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™”
 					sCUSTOM.costumeUser.ResetInvest();
 
-					SLOT_ITEM_SERVER( sCUSTOM, emSLOT );			//	½ÇÁ¦·Î Àû¿ë.
+					SLOT_ITEM_SERVER( sCUSTOM, emSLOT );			//	ì‹¤ì œë¡œ ì ìš©.
 
-					// ÀÚ½Å¿¡°Ô Âø¿ë¾ÆÀÌÅÛ º¯°æ.
+					// ìì‹ ì—ê²Œ ì°©ìš©ì•„ì´í…œ ë³€ê²½.
 					GLMSG::SNETPC_PUTON_UPDATE NetMsgUpdate;
 					NetMsgUpdate.m_Slot = emSLOT;
 					NetMsgUpdate.m_Item = sCUSTOM;
@@ -1979,7 +1979,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 					msgpack::pack( SendBufferA, NetMsgUpdate );
 					SendToClient( NET_MSG_GCTRL_PUTON_UPDATE, SendBufferA );
 
-					// ·Î±×
+					// ë¡œê·¸
 					LogItemExchange( sCUSTOM, gamelog::ID_CHAR, 0, gamelog::ID_CHAR, m_CharDbNum, ITEM_ROUTE_COSTUME_STATE_ERASE, 1, GetCurrentMap(), LOG_ITEM_COSTUME_STATE_DEL_BY_TIMEOUT, true );
 				}
 			}
@@ -1995,19 +1995,19 @@ void GLChar::RESET_TIMELMT_ITEM()
 			{
 				if ( cTIME_CUR > cTimeLimit )
 				{
-					// ÀÏ½Ã°­È­ ÇØÁ¦ ¾Ë¸²
+					// ì¼ì‹œê°•í™” í•´ì œ ì•Œë¦¼
 					GLMSG::SNET_INVEN_TL_GRINDING netMsgFb;
 
 					netMsgFb.eResult    = EMREQ_TEMP_ENCHANT_FIRETIME;
 					netMsgFb.fireItemID = sCUSTOM.GetNativeID();
 					SendToClient( &netMsgFb );
 
-					// °­È­º¹±¸
+					// ê°•í™”ë³µêµ¬
 					sCUSTOM.TempEnchantRecovery();
 
-					SLOT_ITEM_SERVER( sCUSTOM, emSLOT );			//	½ÇÁ¦·Î Àû¿ë.
+					SLOT_ITEM_SERVER( sCUSTOM, emSLOT );			//	ì‹¤ì œë¡œ ì ìš©.
 
-					// ÀÚ½Å¿¡°Ô Âø¿ë¾ÆÀÌÅÛ º¯°æ.
+					// ìì‹ ì—ê²Œ ì°©ìš©ì•„ì´í…œ ë³€ê²½.
 					GLMSG::SNETPC_PUTON_UPDATE NetMsgUpdate;
 					NetMsgUpdate.m_Slot = emSLOT;
 					NetMsgUpdate.m_Item = sCUSTOM;
@@ -2015,14 +2015,14 @@ void GLChar::RESET_TIMELMT_ITEM()
 					msgpack::pack( SendBufferA, NetMsgUpdate );
 					SendToClient( NET_MSG_GCTRL_PUTON_UPDATE, SendBufferA );
 
-					// ·Î±×
+					// ë¡œê·¸
 					LogItemExchange( sCUSTOM, gamelog::ID_CHAR, 0, gamelog::ID_CHAR, m_CharDbNum, ITEM_ROUTE_TEMP_ENCHANT, 1, GetCurrentMap(), LOG_ITEM_COSTUME_STATE_DEL_BY_TIMEOUT, true );
 				}
 			}
 		}
 		
-		// À§¿¡¼­ Ã³¸®ÇÑ °Í °°Àºµ¥, À§¿¡´Â ½Ã°£Á¦ÇÑ ¾ÆÀÌÅÛÀ» Ã³¸®ÇÏ¸é¼­ °Å±â¿¡ ºÙ¾î ÀÖ´Â ÄÚ½ºÆ¬À» »õ·Î ¸¸µé¾îÁØ°Å°í
-		// ÀÌ°Ç ÀÏ¹İ¾ÆÀÌÅÛ¿¡(½Ã°£Á¦ÇÑÀÌ°Å³ª, ¾ÆÁ÷ ½Ã°£ÀÌ ³²¾ÆÀÖ´Â) ºÙ¾îÀÖ´Â ÄÚ½ºÆ¬ ½Ã°£ Á¦ÇÑ Ã¼Å©
+		// ìœ„ì—ì„œ ì²˜ë¦¬í•œ ê²ƒ ê°™ì€ë°, ìœ„ì—ëŠ” ì‹œê°„ì œí•œ ì•„ì´í…œì„ ì²˜ë¦¬í•˜ë©´ì„œ ê±°ê¸°ì— ë¶™ì–´ ìˆëŠ” ì½”ìŠ¤íŠ¬ì„ ìƒˆë¡œ ë§Œë“¤ì–´ì¤€ê±°ê³ 
+		// ì´ê±´ ì¼ë°˜ì•„ì´í…œì—(ì‹œê°„ì œí•œì´ê±°ë‚˜, ì•„ì§ ì‹œê°„ì´ ë‚¨ì•„ìˆëŠ”) ë¶™ì–´ìˆëŠ” ì½”ìŠ¤íŠ¬ ì‹œê°„ ì œí•œ ì²´í¬
 		if ( !bDELETE && VALID_SLOT_ITEM_ALLWEAPON( emSLOT ) && sCUSTOM.nidDISGUISE != SNATIVEID( false ) )
 		{
 			if ( sCUSTOM.tDISGUISE != 0 )
@@ -2032,26 +2032,26 @@ void GLChar::RESET_TIMELMT_ITEM()
 				{
 					if ( cTIME_CUR > cTIME_LMT )
 					{
-						//	½Ã°£ Á¦ÇÑÀ¸·Î ¾ÆÀÌÅÛ »èÁ¦ ¾Ë¸².
+						//	ì‹œê°„ ì œí•œìœ¼ë¡œ ì•„ì´í…œ ì‚­ì œ ì•Œë¦¼.
 						GLMSG::SNET_INVEN_DEL_ITEM_TIMELMT NetMsgInvenDelTimeLmt;
 						NetMsgInvenDelTimeLmt.nidITEM = sCUSTOM.nidDISGUISE;
 						SendToClient( &NetMsgInvenDelTimeLmt );
 
-						// ÄÚ½ºÅù Á¤º¸ ¸®¼Â.
+						// ì½”ìŠ¤íˆ¼ ì •ë³´ ë¦¬ì…‹.
 						sCUSTOM.tDISGUISE = 0;
 						sCUSTOM.nidDISGUISE = SNATIVEID( false );
 						sCUSTOM.ResetPeriodExDisguise();
 
-						// ÄÚ½ºÆ¬ ¿°»ö°ª Áö¿ò. by luxes.
+						// ì½”ìŠ¤íŠ¬ ì—¼ìƒ‰ê°’ ì§€ì›€. by luxes.
 						sCUSTOM.dwMainColor = 0;
 						sCUSTOM.dwSubColor = 0;
 
-						// ÄÚ½ºÆ¬ ´É·ÂÄ¡ ÃÊ±âÈ­
+						// ì½”ìŠ¤íŠ¬ ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™”
 						sCUSTOM.ResetInvest();
 
-						SLOT_ITEM_SERVER( sCUSTOM, emSLOT );			//	½ÇÁ¦·Î Àû¿ë.
+						SLOT_ITEM_SERVER( sCUSTOM, emSLOT );			//	ì‹¤ì œë¡œ ì ìš©.
 
-						// ÀÚ½Å¿¡°Ô Âø¿ë¾ÆÀÌÅÛ º¯°æ.
+						// ìì‹ ì—ê²Œ ì°©ìš©ì•„ì´í…œ ë³€ê²½.
 						GLMSG::SNETPC_PUTON_UPDATE NetMsgUpdate;
 						NetMsgUpdate.m_Slot = emSLOT;
 						NetMsgUpdate.m_Item = sCUSTOM;
@@ -2059,7 +2059,7 @@ void GLChar::RESET_TIMELMT_ITEM()
                         msgpack::pack( SendBufferA, NetMsgUpdate );
 						SendToClient( NET_MSG_GCTRL_PUTON_UPDATE, SendBufferA );
 
-						// ÁÖº¯ »ç¶÷µé¿¡°Ô Âø¿ë¾ÆÀÌÅÛ º¯°æ.
+						// ì£¼ë³€ ì‚¬ëŒë“¤ì—ê²Œ ì°©ìš©ì•„ì´í…œ ë³€ê²½.
 						GLMSG::SNETPC_PUTON_UPDATE_BRD NetMsgUpdateBrd;
 						NetMsgUpdateBrd.m_GaeaID = m_dwGaeaID;
 						NetMsgUpdateBrd.m_Slot   = emSLOT;
@@ -2073,7 +2073,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 		}
 	}
 
-	// ÀÎº¥Åä¸® Ãß°¡¶óÀÎ À¯È¿¼º °Ë»ç.
+	// ì¸ë²¤í† ë¦¬ ì¶”ê°€ë¼ì¸ ìœ íš¨ì„± ê²€ì‚¬.
 	//
 	GLMSG::SNETPC_STORAGE_STATE NetMsgStorageState;
 	for ( WORD i = 0; i < EMSTORAGE_CHANNEL_SPAN_SIZE; ++i )
@@ -2105,11 +2105,11 @@ void GLChar::RESET_TIMELMT_ITEM()
 	NetMsgPremium.bPREMIUM = bPREMIUM;
 	SendToClient( &NetMsgPremium );
 
-	// ÇöÀç È°¼ºÈ­µÈ ÀÎº¥ ¶óÀÎ ¼³Á¤.
+	// í˜„ì¬ í™œì„±í™”ëœ ì¸ë²¤ ë¼ì¸ ì„¤ì •.
 	//
 	m_cInventory.SetAddLine( GetOnINVENLINE(), true );
 
-	// Ã¢°í ¾ÆÀÌÅÛ À¯È¿¼º °»½Å
+	// ì°½ê³  ì•„ì´í…œ ìœ íš¨ì„± ê°±ì‹ 
 	for ( WORD idx = 0; idx < EMSTORAGE_CHANNEL; ++idx )
 	{
 		const GLInventory::CELL_MAP* pMapItem = m_cStorage[idx].GetItemList();
@@ -2128,7 +2128,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 
 			bool bDELETE( false );
 
-			// ½ÃÇÑºÎ ¾ÆÀÌÅÛ
+			// ì‹œí•œë¶€ ì•„ì´í…œ
 			if ( pInvenItem->sItemCustom.IsTimeLimit( SITEMCUSTOM::CHECKFLAGOP_NORMAL ) )
 			{
 				CTimeSpan cSPAN(pITEM->sDrugOp.tTIME_LMT);
@@ -2140,10 +2140,10 @@ void GLChar::RESET_TIMELMT_ITEM()
 					vecDELETE.push_back( ( *iter ).first );
 					bDELETE = true;
 
-					// ÆÖÄ«µåÀÏ °æ¿ì
+					// íŒ»ì¹´ë“œì¼ ê²½ìš°
 					if ( pITEM->sBasicOp.emItemType == ITEM_PET_CARD && pInvenItem->sItemCustom.PetDbNum() != 0 )
 					{
-						// ¾Ç¼¼»ç¸®¸¦ Ã¼Å©ÈÄ ÆÖÀ» DB¿¡¼­ »èÁ¦ÇØÁØ´Ù.
+						// ì•…ì„¸ì‚¬ë¦¬ë¥¼ ì²´í¬í›„ íŒ»ì„ DBì—ì„œ ì‚­ì œí•´ì¤€ë‹¤.
 						GLPetField* pNewPet = new GLPetField( m_pGaeaServer );						
 						AddGameAdoJob( 
                             db::DbActionPtr( 
@@ -2157,10 +2157,10 @@ void GLChar::RESET_TIMELMT_ITEM()
                                     true ) ) );
 					}
 
-					// Å»°ÍÀÏ °æ¿ì
+					// íƒˆê²ƒì¼ ê²½ìš°
 					if ( pITEM->sBasicOp.emItemType == ITEM_VEHICLE && pInvenItem->sItemCustom.m_VehicleDbNum != 0 )
 					{
-						// ¾Ç¼¼»ç¸®¸¦ Ã¼Å©ÈÄ Å»°ÍÀ» DB¿¡¼­ »èÁ¦ÇØÁØ´Ù.
+						// ì•…ì„¸ì‚¬ë¦¬ë¥¼ ì²´í¬í›„ íƒˆê²ƒì„ DBì—ì„œ ì‚­ì œí•´ì¤€ë‹¤.
 						GLVEHICLE* pNewVehicle = new GLVEHICLE;
                         AddGameAdoJob( 
                             db::DbActionPtr( 
@@ -2174,7 +2174,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 				}
 			}
 
-			// ÄÚ½ºÆ¬ ´É·ÂÄ¡°¡ Àû¿ë µÇ¾î ÀÖ´Â ¾ÆÀÌÅÛ ¸¸·áÃ¼Å©
+			// ì½”ìŠ¤íŠ¬ ëŠ¥ë ¥ì¹˜ê°€ ì ìš© ë˜ì–´ ìˆëŠ” ì•„ì´í…œ ë§Œë£Œì²´í¬
 			if ( !bDELETE && pInvenItem->sItemCustom.IsCSApplied() )
 			{
 				CTime cTimeLimit( pInvenItem->sItemCustom.costumeUser.getEndTime() );
@@ -2185,14 +2185,14 @@ void GLChar::RESET_TIMELMT_ITEM()
 				{
 					if ( cTIME_CUR > cTimeLimit )
 					{
-						// ´É·ÂÄ¡ ÃÊ±âÈ­ ¾Ë¸²
+						// ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™” ì•Œë¦¼
 						GLMSG::SNET_INVEN_COSTUME_STATS_FB netMsgFb;
 
 						netMsgFb.emFB    = ENREQ_CS_FB_NOTICE1;
 						netMsgFb.sItemID = pInvenItem->sItemCustom.GetNativeID();
 						SendToClient( &netMsgFb );
 
-						// ÄÚ½ºÆ¬¿¡ ´É·ÂÄ¡ ÃÊ±âÈ­
+						// ì½”ìŠ¤íŠ¬ì— ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™”
 						pInvenItem->sItemCustom.costumeUser.ResetInvest();
 
 						GLMSG::SNETPC_STORAGE_ITEM_UPDATE NetItemUpdate;
@@ -2202,7 +2202,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 						NetItemUpdate.sItemCustom = pInvenItem->sItemCustom;
 						SendToClient( &NetItemUpdate );
 
-						// ·Î±×
+						// ë¡œê·¸
 						LogItemExchange( pInvenItem->sItemCustom, gamelog::ID_CHAR, 0, gamelog::ID_CHAR, m_CharDbNum, ITEM_ROUTE_COSTUME_STATE_ERASE, 1, GetCurrentMap(), LOG_ITEM_COSTUME_STATE_DEL_BY_TIMEOUT, true );
 					}
 				}
@@ -2218,14 +2218,14 @@ void GLChar::RESET_TIMELMT_ITEM()
 				{
 					if ( cTIME_CUR > cTimeLimit )
 					{
-						// ¸¸·á ¾Ë¸²
+						// ë§Œë£Œ ì•Œë¦¼
 						GLMSG::SNET_INVEN_TL_GRINDING netMsgFb;
 
 						netMsgFb.eResult    = EMREQ_TEMP_ENCHANT_FIRETIME;
 						netMsgFb.fireItemID = pInvenItem->sItemCustom.GetNativeID();
 						SendToClient( &netMsgFb );
 
-						// °­È­º¹±¸
+						// ê°•í™”ë³µêµ¬
 						pInvenItem->sItemCustom.TempEnchantRecovery();
 
 						GLMSG::SNETPC_STORAGE_ITEM_UPDATE NetItemUpdate;
@@ -2235,13 +2235,13 @@ void GLChar::RESET_TIMELMT_ITEM()
 						NetItemUpdate.sItemCustom = pInvenItem->sItemCustom;
 						SendToClient( &NetItemUpdate );
 
-						// ·Î±×
+						// ë¡œê·¸
 						LogItemExchange( pInvenItem->sItemCustom, gamelog::ID_CHAR, 0, gamelog::ID_CHAR, m_CharDbNum, ITEM_ROUTE_TEMP_ENCHANT, 1, GetCurrentMap(), LOG_ITEM_COSTUME_STATE_DEL_BY_TIMEOUT, true );
 					}
 				}
 			}
 			
-			// ÄÚ½ºÆ¬
+			// ì½”ìŠ¤íŠ¬
 			if ( !bDELETE && pInvenItem->sItemCustom.nidDISGUISE != SNATIVEID( false ) )
 			{
 				if ( pInvenItem->sItemCustom.tDISGUISE != 0 )
@@ -2253,25 +2253,25 @@ void GLChar::RESET_TIMELMT_ITEM()
 					{
 						if ( cTIME_CUR > cTIME_LMT )
 						{
-							//	½Ã°£ Á¦ÇÑÀ¸·Î ¾ÆÀÌÅÛ »èÁ¦ ¾Ë¸².
+							//	ì‹œê°„ ì œí•œìœ¼ë¡œ ì•„ì´í…œ ì‚­ì œ ì•Œë¦¼.
 							GLMSG::SNET_INVEN_DEL_ITEM_TIMELMT NetMsgInvenDelTimeLmt;
 							NetMsgInvenDelTimeLmt.nidITEM = pInvenItem->sItemCustom.nidDISGUISE;
 							SendToClient( &NetMsgInvenDelTimeLmt );
 
-							// ÄÚ½ºÅù Á¤º¸ ¸®¼Â.
+							// ì½”ìŠ¤íˆ¼ ì •ë³´ ë¦¬ì…‹.
 							pInvenItem->sItemCustom.tDISGUISE = 0;
 							pInvenItem->sItemCustom.nidDISGUISE = SNATIVEID( false );
 							pInvenItem->sItemCustom.ResetPeriodExDisguise();
 
-							// ÄÚ½ºÆ¬ ¿°»ö°ª Áö¿ò. by luxes.
+							// ì½”ìŠ¤íŠ¬ ì—¼ìƒ‰ê°’ ì§€ì›€. by luxes.
 							//
 							pInvenItem->sItemCustom.dwMainColor = 0;
 							pInvenItem->sItemCustom.dwSubColor = 0;
 
-							// ÄÚ½ºÆ¬ ´É·ÂÄ¡ ÃÊ±âÈ­
+							// ì½”ìŠ¤íŠ¬ ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™”
 							pInvenItem->sItemCustom.ResetInvest();
 
-							// Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë¸².
+							// í´ë¼ì´ì–¸íŠ¸ì— ì•Œë¦¼.
 							GLMSG::SNETPC_STORAGE_ITEM_UPDATE NetItemUpdate;
 							NetItemUpdate.dwChannel = idx;
 							NetItemUpdate.wPosX = pInvenItem->wPosX;
@@ -2279,7 +2279,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 							NetItemUpdate.sItemCustom = pInvenItem->sItemCustom;
 							SendToClient( &NetItemUpdate );
 
-							// ·Î±× ÀúÀå.
+							// ë¡œê·¸ ì €ì¥.
 							LogItemConversion( pInvenItem->sItemCustom, gamelog::ID_CHAR, m_CharDbNum, ITEM_ROUTE_SYSTEM, LOG_ITEM_COSTUME_DEL_BY_TIMEOUT );
 						}
 					}
@@ -2302,8 +2302,8 @@ void GLChar::RESET_TIMELMT_ITEM()
 
 				SNATIVEID nidITEM = sINVENITEM.sItemCustom.GetNativeID();
 
-				// ½Ã°£ Á¦ÇÑÀ¸·Î ¾ÆÀÌÅÛ »èÁ¦ ·Î±× ³²±è.
-				// Åë°è ¹× ·Î±× ¼öÁ¤
+				// ì‹œê°„ ì œí•œìœ¼ë¡œ ì•„ì´í…œ ì‚­ì œ ë¡œê·¸ ë‚¨ê¹€.
+				// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 				LogItemExchange(
                     sINVENITEM.sItemCustom, 
                     gamelog::ID_CHAR, m_CharDbNum, 
@@ -2312,33 +2312,33 @@ void GLChar::RESET_TIMELMT_ITEM()
 					( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_ITEM_DEL_ITEM_BY_TIMEOUT,
 					false );
 
-				// ¾ÆÀÌÅÛ »èÁ¦.
+				// ì•„ì´í…œ ì‚­ì œ.
 				AddGameAdoJob(
 					db::DbActionPtr( 
 					new db::ItemDelete( sINVENITEM.GetGuid(), sINVENITEM.GetDbState(), DELETE_USER_LOCKER_ITEM_TIMELIMIT ) ) );
 
 				m_cStorage[idx].DeleteItem( cKEY.first, cKEY.second );
 
-				//	[ÀÚ½Å¿¡°Ô] ÇØ´ç ¾ÆÀÌÅÆÀ» ÀÎ¹ê¿¡¼­ »èÁ¦.
+				//	[ìì‹ ì—ê²Œ] í•´ë‹¹ ì•„ì´íƒ¬ì„ ì¸ë°´ì—ì„œ ì‚­ì œ.
 				GLMSG::SNETPC_STORAGE_DELETE NetMsgStorageDel;
 				NetMsgStorageDel.dwChannel = idx;
 				NetMsgStorageDel.wPosX = cKEY.first;
 				NetMsgStorageDel.wPosY = cKEY.second;
 				SendToClient( &NetMsgStorageDel );
 
-				//	½Ã°£ Á¦ÇÑÀ¸·Î ¾ÆÀÌÅÛ »èÁ¦ ¾Ë¸².
+				//	ì‹œê°„ ì œí•œìœ¼ë¡œ ì•„ì´í…œ ì‚­ì œ ì•Œë¦¼.
 				GLMSG::SNET_INVEN_DEL_ITEM_TIMELMT NetMsgInvenDelTimeLmt;
 				NetMsgInvenDelTimeLmt.nidITEM = nidITEM;
 				SendToClient( &NetMsgInvenDelTimeLmt );
 
-				// ÄÚ½ºÅù º¹±¸.
+				// ì½”ìŠ¤íˆ¼ ë³µêµ¬.
 				if ( sINVENITEM.sItemCustom.nidDISGUISE != SNATIVEID( false ) )
 				{
 					SITEM* pONE = glItemMan.GetItem( sINVENITEM.sItemCustom.nidDISGUISE );
 					if ( !pONE )
 						continue;
 
-					//	ÀÎº¥ À§Ä¡.
+					//	ì¸ë²¤ ìœ„ì¹˜.
 					WORD wInsertPosX = cKEY.first, wInsertPosY = cKEY.second;
 
 					SITEMCUSTOM sITEM_NEW( sINVENITEM.sItemCustom.nidDISGUISE );
@@ -2351,23 +2351,23 @@ void GLChar::RESET_TIMELMT_ITEM()
 						cTIME -= tLMT;
 					}
 
-					// ¿¬Àå ±â´É ÀüÀÌ;
+					// ì—°ì¥ ê¸°ëŠ¥ ì „ì´;
 					sITEM_NEW.cPeriodExtensionCount = sINVENITEM.sItemCustom.cCostumePeriodExtensionCount;
 					sITEM_NEW.SetPeriodExBasic(sINVENITEM.sItemCustom.GetPeriodExDisguise());
 					sITEM_NEW.ResetPeriodExDisguise();
 
-					// ÄÚ½ºÆ¬ ¿°»ö°ª ¿Å±è. by luxes.
+					// ì½”ìŠ¤íŠ¬ ì—¼ìƒ‰ê°’ ì˜®ê¹€. by luxes.
 					//
 					sITEM_NEW.dwMainColor = sINVENITEM.sItemCustom.dwMainColor;
 					sITEM_NEW.dwSubColor = sINVENITEM.sItemCustom.dwSubColor;
 
-					// ÄÚ½ºÆ¬ ´É·ÂÄ¡ ¿Å±è
+					// ì½”ìŠ¤íŠ¬ ëŠ¥ë ¥ì¹˜ ì˜®ê¹€
 					sITEM_NEW.costumeUser = sINVENITEM.sItemCustom.costumeUser;
 
 					pINVENITEM->sItemCustom.dwMainColor = 0;
 					pINVENITEM->sItemCustom.dwSubColor = 0;
 
-					// ¾ÆÀÌÅÛ »ı¼º.
+					// ì•„ì´í…œ ìƒì„±.
 					//
 					sITEM_NEW.tBORNTIME = cTIME.GetTime();
 					sITEM_NEW.wTurnNum = 1;
@@ -2377,12 +2377,12 @@ void GLChar::RESET_TIMELMT_ITEM()
 					sITEM_NEW.GenerateLinkSkill();
 					sITEM_NEW.GenerateAddOption();
 
-					// ÀÎº¥¿¡ µé¾î°¥ °ø°£ °Ë»ç.
+					// ì¸ë²¤ì— ë“¤ì–´ê°ˆ ê³µê°„ ê²€ì‚¬.
 					BOOL bOk = m_cStorage[idx].IsInsertable ( wInsertPosX, wInsertPosY );
 					if ( !bOk )
-						continue;	// ¿©±â·Î ¿À¸é ÄÚ½ºÆ¬ ±×³É ¾ø¾îÁü?
+						continue;	// ì—¬ê¸°ë¡œ ì˜¤ë©´ ì½”ìŠ¤íŠ¬ ê·¸ëƒ¥ ì—†ì–´ì§?
 
-					// ÀÎº¥¿¡ ³ÖÀ½.
+					// ì¸ë²¤ì— ë„£ìŒ.
 					if ( !m_cStorage[idx].InsertItem( sITEM_NEW, wInsertPosX, wInsertPosY ) )
 					{
 						continue;
@@ -2404,8 +2404,8 @@ void GLChar::RESET_TIMELMT_ITEM()
 					NetItemInsert.Data = *pINSERT_ITEM;
 					SendToClient( &NetItemInsert );
 
-					// ºĞ¸®µÈ ÄÚ½ºÅù ·Î±×.
-					// Åë°è ¹× ·Î±× ¼öÁ¤
+					// ë¶„ë¦¬ëœ ì½”ìŠ¤íˆ¼ ë¡œê·¸.
+					// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 					LogItemExchange( 
                         pINSERT_ITEM->sItemCustom, 
                         gamelog::ID_CHAR, 0, 
@@ -2420,7 +2420,7 @@ void GLChar::RESET_TIMELMT_ITEM()
 }
 
 // *****************************************************
-// Desc: ¾ÆÀÌÅÛ Á¶°Ç Ã¼Å© ( ½Ã°£Á¦ÇÑ°ú °°ÀÌ ÀÛµ¿ ) 
+// Desc: ì•„ì´í…œ ì¡°ê±´ ì²´í¬ ( ì‹œê°„ì œí•œê³¼ ê°™ì´ ì‘ë™ ) 
 // *****************************************************
 void GLChar::RESET_CHECK_ITEM()
 {
@@ -2430,7 +2430,7 @@ void GLChar::RESET_CHECK_ITEM()
 		return;
 	}
 
-	// ¾ÆÀÌÅÛ ½½·Ô Âø¿ë Á¶°ÇÀ» Ã¼Å©ÇÑ´Ù.
+	// ì•„ì´í…œ ìŠ¬ë¡¯ ì°©ìš© ì¡°ê±´ì„ ì²´í¬í•œë‹¤.
 	for ( int i = 0; i < SLOT_HOLD; ++i )
 	{
 		EMSLOT emSLOT = static_cast< EMSLOT >( i );
@@ -2446,13 +2446,13 @@ void GLChar::RESET_CHECK_ITEM()
 
 		bool bRelease( false );
 
-		// ºñÄÚ½ºÆ¬
+		// ë¹„ì½”ìŠ¤íŠ¬
 		if ( sCUSTOM.nidDISGUISE == NATIVEID_NULL() )
 		{
 			if ( !SIMPLE_CHECK_ITEM( sCUSTOM ) )
 				bRelease = true;
 		}
-		// ÄÚ½ºÆ¬
+		// ì½”ìŠ¤íŠ¬
 		else 
 		{
 			if ( !SIMPLE_CHECK_ITEM ( sCUSTOM, sCUSTOM.nidDISGUISE ) )
@@ -2474,7 +2474,7 @@ void GLChar::RESET_CHECK_ITEM()
 
 				if ( pITEM_RIGHT && ( ( pITEM_RIGHT->sSuitOp.emAttack == ITEMATT_BOW ) || ( pITEM_RIGHT->sSuitOp.emAttack == ITEMATT_SPEAR ) ) )
 				{
-					if ( pITEM_LEFT )	//	È­»ì, ºÎÀû »©³»¾ß ÇÔ.
+					if ( pITEM_LEFT )	//	í™”ì‚´, ë¶€ì  ë¹¼ë‚´ì•¼ í•¨.
 					{
 						if ( m_PutOnItems[emLHand].GetNativeID() != NATIVEID_NULL() )
 						{
@@ -2487,18 +2487,18 @@ void GLChar::RESET_CHECK_ITEM()
 							}
 							else
 							{
-								// ¹Ù´Ú¿¡ ¶³¾î¶ß¸°´Ù.
-								// ¾ÆÀÌÅÛ »óÅÂ°¡ ÃÊ±â»óÅÂÀÌ°Å³ª µğºñ»ğÀÔÇØ¾ßÇÏ´Â »óÅÂ¶ó¸é »èÁ¦µÈ ¾ÆÀÌÅÛÅ¸ÀÔÀ¸·Î µğºñ¿¡ ¿ì¼± »ğÀÔÇÑ´Ù.
-								// ±×¿Ü µğºñ¾÷µ¥ÀÌÆ® »óÅÂ¶ó¸é µğºñ ÀÎº¥Å¸ÀÔ¸¸ º¯°æÇÑ´Ù.
-								// ³ªÁß¿¡ ·£µå¿¡¼­ »ç¶óÁö°Ô µÈ´Ù¸é(¾Æ¹«µµ ÁİÁö ¾Ê°í) ¿ÏÀü »èÁ¦ Å¸ÀÔÀ¸·Î ¾÷µ¥ÀÌÆ® µÇ°í(·£µå¿¡ ÀÛ¾÷ ÇÊ¿ä)
-								// ´©±º°¡ Áİ´Â´Ù¸é ÀÚ±â ¾ÆÀÌÅÛÀ¸·Î ¾÷µ¥ÀÌÆ®µÈ´Ù.
+								// ë°”ë‹¥ì— ë–¨ì–´ëœ¨ë¦°ë‹¤.
+								// ì•„ì´í…œ ìƒíƒœê°€ ì´ˆê¸°ìƒíƒœì´ê±°ë‚˜ ë””ë¹„ì‚½ì…í•´ì•¼í•˜ëŠ” ìƒíƒœë¼ë©´ ì‚­ì œëœ ì•„ì´í…œíƒ€ì…ìœ¼ë¡œ ë””ë¹„ì— ìš°ì„  ì‚½ì…í•œë‹¤.
+								// ê·¸ì™¸ ë””ë¹„ì—…ë°ì´íŠ¸ ìƒíƒœë¼ë©´ ë””ë¹„ ì¸ë²¤íƒ€ì…ë§Œ ë³€ê²½í•œë‹¤.
+								// ë‚˜ì¤‘ì— ëœë“œì—ì„œ ì‚¬ë¼ì§€ê²Œ ëœë‹¤ë©´(ì•„ë¬´ë„ ì¤ì§€ ì•Šê³ ) ì™„ì „ ì‚­ì œ íƒ€ì…ìœ¼ë¡œ ì—…ë°ì´íŠ¸ ë˜ê³ (ëœë“œì— ì‘ì—… í•„ìš”)
+								// ëˆ„êµ°ê°€ ì¤ëŠ”ë‹¤ë©´ ìê¸° ì•„ì´í…œìœ¼ë¡œ ì—…ë°ì´íŠ¸ëœë‹¤.
 								DropItem( cDropItem.sItemCustom, m_vPosition );
 							}
 
-							//	¿ŞÂÊ ½½·Ô Áö¿öÁÜ.
+							//	ì™¼ìª½ ìŠ¬ë¡¯ ì§€ì›Œì¤Œ.
 							RELEASE_SLOT_ITEM_SERVER( emLHand );
 
-							//	[ÀÚ½Å¿¡°Ô] SLOT¿¡ ÀÖ¾ú´ø ¾ÆÀÌÅÆ Á¦°Å.
+							//	[ìì‹ ì—ê²Œ] SLOTì— ìˆì—ˆë˜ ì•„ì´íƒ¬ ì œê±°.
 							GLMSG::SNETPC_PUTON_RELEASE NetMsg_PutOn_Release( emLHand );
 							SendToClient( &NetMsg_PutOn_Release );
 						}
@@ -2506,7 +2506,7 @@ void GLChar::RESET_CHECK_ITEM()
 				}
 			}
 			
-			// Å»°Í ½½·ÔÀÏ°æ¿ì ½½·ÔÀÇ ¾ÆÀÌÅÛ Á¤¸®
+			// íƒˆê²ƒ ìŠ¬ë¡¯ì¼ê²½ìš° ìŠ¬ë¡¯ì˜ ì•„ì´í…œ ì •ë¦¬
 			if ( emSLOT == SLOT_VEHICLE &&  m_pVehicle->IsActiveValue() )
 			{
 				for ( int loop = 0; loop < ACCE_TYPE_SIZE; ++loop )
@@ -2514,7 +2514,7 @@ void GLChar::RESET_CHECK_ITEM()
 					if ( m_pVehicle->m_PutOnItems[loop].GetNativeID() == NATIVEID_NULL() )
                         continue;
 					
-					// ÀÎº¥ »ğÀÔ
+					// ì¸ë²¤ ì‚½ì…
 					CItemDrop cDropItem;
 					cDropItem.sItemCustom = m_pVehicle->m_PutOnItems[loop];
 					
@@ -2524,24 +2524,24 @@ void GLChar::RESET_CHECK_ITEM()
 					}
 					else
 					{
-						// ¹Ù´Ú¿¡ ¶³¾î¶ß¸°´Ù.
-						// ¾ÆÀÌÅÛ »óÅÂ°¡ ÃÊ±â»óÅÂÀÌ°Å³ª µğºñ»ğÀÔÇØ¾ßÇÏ´Â »óÅÂ¶ó¸é »èÁ¦µÈ ¾ÆÀÌÅÛÅ¸ÀÔÀ¸·Î µğºñ¿¡ ¿ì¼± »ğÀÔÇÑ´Ù.
-						// ±×¿Ü µğºñ¾÷µ¥ÀÌÆ® »óÅÂ¶ó¸é µğºñ ÀÎº¥Å¸ÀÔ¸¸ º¯°æÇÑ´Ù.
-						// ³ªÁß¿¡ ·£µå¿¡¼­ »ç¶óÁö°Ô µÈ´Ù¸é(¾Æ¹«µµ ÁİÁö ¾Ê°í) ¿ÏÀü »èÁ¦ Å¸ÀÔÀ¸·Î ¾÷µ¥ÀÌÆ® µÇ°í(·£µå¿¡ ÀÛ¾÷ ÇÊ¿ä)
-						// ´©±º°¡ Áİ´Â´Ù¸é ÀÚ±â ¾ÆÀÌÅÛÀ¸·Î ¾÷µ¥ÀÌÆ®µÈ´Ù.
+						// ë°”ë‹¥ì— ë–¨ì–´ëœ¨ë¦°ë‹¤.
+						// ì•„ì´í…œ ìƒíƒœê°€ ì´ˆê¸°ìƒíƒœì´ê±°ë‚˜ ë””ë¹„ì‚½ì…í•´ì•¼í•˜ëŠ” ìƒíƒœë¼ë©´ ì‚­ì œëœ ì•„ì´í…œíƒ€ì…ìœ¼ë¡œ ë””ë¹„ì— ìš°ì„  ì‚½ì…í•œë‹¤.
+						// ê·¸ì™¸ ë””ë¹„ì—…ë°ì´íŠ¸ ìƒíƒœë¼ë©´ ë””ë¹„ ì¸ë²¤íƒ€ì…ë§Œ ë³€ê²½í•œë‹¤.
+						// ë‚˜ì¤‘ì— ëœë“œì—ì„œ ì‚¬ë¼ì§€ê²Œ ëœë‹¤ë©´(ì•„ë¬´ë„ ì¤ì§€ ì•Šê³ ) ì™„ì „ ì‚­ì œ íƒ€ì…ìœ¼ë¡œ ì—…ë°ì´íŠ¸ ë˜ê³ (ëœë“œì— ì‘ì—… í•„ìš”)
+						// ëˆ„êµ°ê°€ ì¤ëŠ”ë‹¤ë©´ ìê¸° ì•„ì´í…œìœ¼ë¡œ ì—…ë°ì´íŠ¸ëœë‹¤.
 						DropItem( cDropItem.sItemCustom, m_vPosition );
 					}
 
 					m_pVehicle->m_PutOnItems[loop] = SITEMCUSTOM( NATIVEID_NULL() );
 					
-					// Å»°Í ¸±¸®Áî 
-					//	[ÀÚ½Å¿¡°Ô] ÇØ´ç ¾ÆÀÌÅÆÀ» ÀÎ¹ê¿¡¼­ »èÁ¦.
+					// íƒˆê²ƒ ë¦´ë¦¬ì¦ˆ 
+					//	[ìì‹ ì—ê²Œ] í•´ë‹¹ ì•„ì´íƒ¬ì„ ì¸ë°´ì—ì„œ ì‚­ì œ.
 					GLMSG::SNET_VEHICLE_ACCESSORY_DELETE NetMsg;
 					NetMsg.m_VehicleDbNum	= m_pVehicle->m_DbNum;
 					NetMsg.accetype = ( VEHICLE_ACCESSORYTYPE )loop;
 					SendToClient( &NetMsg );
 
-					// ÁÖº¯¿¡ ¾Ë¸².
+					// ì£¼ë³€ì— ì•Œë¦¼.
 					GLMSG::SNET_VEHICLE_ACCESSORY_DELETE_BRD NetMsgBrd;
 					NetMsgBrd.dwGaeaID = m_dwGaeaID;
 					NetMsgBrd.m_VehicleDbNum = m_pVehicle->m_DbNum;
@@ -2551,23 +2551,23 @@ void GLChar::RESET_CHECK_ITEM()
 
 				m_pGaeaServer->SaveVehicle( m_ClientSlot, m_dwGaeaID, false );
 			}
-			// Å»°Í Á¤º¸°¡ È°¼ºÈ­ µÇÁö ¾Ê¾ÒÀ»°æ¿ì¿¡´Â Á¦°Å ÇÏÁö ¾Ê´Â´Ù.
+			// íƒˆê²ƒ ì •ë³´ê°€ í™œì„±í™” ë˜ì§€ ì•Šì•˜ì„ê²½ìš°ì—ëŠ” ì œê±° í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			else if ( emSLOT == SLOT_VEHICLE &&  !m_pVehicle->IsActiveValue() )
 			{
 				continue;
 			}
 
-			//	[ÀÚ½Å¿¡°Ô] SLOT¿¡ ÀÖ¾ú´ø ¾ÆÀÌÅÆ Á¦°Å.
+			//	[ìì‹ ì—ê²Œ] SLOTì— ìˆì—ˆë˜ ì•„ì´íƒ¬ ì œê±°.
 			GLMSG::SNETPC_PUTON_RELEASE NetMsg_PutOn_Release( emSLOT );
 			SendToClient( &NetMsg_PutOn_Release );
 
-			//	[¸ğµÎ¿¡°Ô] ÀÚ½ÅÀÇ Âø¿ë º¹ÀåÀÌ ¹Ù²ñÀ» ¾Ë¸².
+			//	[ëª¨ë‘ì—ê²Œ] ìì‹ ì˜ ì°©ìš© ë³µì¥ì´ ë°”ë€œì„ ì•Œë¦¼.
 			GLMSG::SNETPC_PUTON_RELEASE_BRD NetMsg_PutOn_Release_Brd;
 			NetMsg_PutOn_Release_Brd.dwGaeaID = m_dwGaeaID;
 			NetMsg_PutOn_Release_Brd.emSlot = emSLOT;
 			SendMsgViewAround( &NetMsg_PutOn_Release_Brd );	
 
-			// ÀÎº¥¿¡ »ğÀÔ
+			// ì¸ë²¤ì— ì‚½ì…
 			CItemDrop cDropItem;
 			cDropItem.sItemCustom = m_PutOnItems[emSLOT];
 
@@ -2577,11 +2577,11 @@ void GLChar::RESET_CHECK_ITEM()
 			}
 			else
 			{
-				// ¹Ù´Ú¿¡ ¶³¾î¶ß¸°´Ù.
-				// ¾ÆÀÌÅÛ »óÅÂ°¡ ÃÊ±â»óÅÂÀÌ°Å³ª µğºñ»ğÀÔÇØ¾ßÇÏ´Â »óÅÂ¶ó¸é »èÁ¦µÈ ¾ÆÀÌÅÛÅ¸ÀÔÀ¸·Î µğºñ¿¡ ¿ì¼± »ğÀÔÇÑ´Ù.
-				// ±×¿Ü µğºñ¾÷µ¥ÀÌÆ® »óÅÂ¶ó¸é µğºñ ÀÎº¥Å¸ÀÔ¸¸ º¯°æÇÑ´Ù.
-				// ³ªÁß¿¡ ·£µå¿¡¼­ »ç¶óÁö°Ô µÈ´Ù¸é(¾Æ¹«µµ ÁİÁö ¾Ê°í) ¿ÏÀü »èÁ¦ Å¸ÀÔÀ¸·Î ¾÷µ¥ÀÌÆ® µÇ°í(·£µå¿¡ ÀÛ¾÷ ÇÊ¿ä)
-				// ´©±º°¡ Áİ´Â´Ù¸é ÀÚ±â ¾ÆÀÌÅÛÀ¸·Î ¾÷µ¥ÀÌÆ®µÈ´Ù.
+				// ë°”ë‹¥ì— ë–¨ì–´ëœ¨ë¦°ë‹¤.
+				// ì•„ì´í…œ ìƒíƒœê°€ ì´ˆê¸°ìƒíƒœì´ê±°ë‚˜ ë””ë¹„ì‚½ì…í•´ì•¼í•˜ëŠ” ìƒíƒœë¼ë©´ ì‚­ì œëœ ì•„ì´í…œíƒ€ì…ìœ¼ë¡œ ë””ë¹„ì— ìš°ì„  ì‚½ì…í•œë‹¤.
+				// ê·¸ì™¸ ë””ë¹„ì—…ë°ì´íŠ¸ ìƒíƒœë¼ë©´ ë””ë¹„ ì¸ë²¤íƒ€ì…ë§Œ ë³€ê²½í•œë‹¤.
+				// ë‚˜ì¤‘ì— ëœë“œì—ì„œ ì‚¬ë¼ì§€ê²Œ ëœë‹¤ë©´(ì•„ë¬´ë„ ì¤ì§€ ì•Šê³ ) ì™„ì „ ì‚­ì œ íƒ€ì…ìœ¼ë¡œ ì—…ë°ì´íŠ¸ ë˜ê³ (ëœë“œì— ì‘ì—… í•„ìš”)
+				// ëˆ„êµ°ê°€ ì¤ëŠ”ë‹¤ë©´ ìê¸° ì•„ì´í…œìœ¼ë¡œ ì—…ë°ì´íŠ¸ëœë‹¤.
 				DropItem( cDropItem.sItemCustom, m_vPosition );
 			}
 
@@ -2589,7 +2589,7 @@ void GLChar::RESET_CHECK_ITEM()
 		}
 	}
 
-	// Å»°Í ¾Ç¼¼¼­¸® Á¶°Ç Ã¼Å©
+	// íƒˆê²ƒ ì•…ì„¸ì„œë¦¬ ì¡°ê±´ ì²´í¬
 	if ( m_pVehicle->IsActiveValue() )
 	{
 		for ( int i = 0; i < ACCE_TYPE_SIZE; ++i )
@@ -2599,7 +2599,7 @@ void GLChar::RESET_CHECK_ITEM()
 			
             if ( !SIMPLE_CHECK_ITEM( m_pVehicle->m_PutOnItems[i] ) )
 			{
-				// ÀÎº¥ »ğÀÔ
+				// ì¸ë²¤ ì‚½ì…
 				CItemDrop cDropItem;
 				cDropItem.sItemCustom = m_pVehicle->m_PutOnItems[i];
 				
@@ -2609,24 +2609,24 @@ void GLChar::RESET_CHECK_ITEM()
 				}
 				else
 				{
-					// ¹Ù´Ú¿¡ ¶³¾î¶ß¸°´Ù.
-					// ¾ÆÀÌÅÛ »óÅÂ°¡ ÃÊ±â»óÅÂÀÌ°Å³ª µğºñ»ğÀÔÇØ¾ßÇÏ´Â »óÅÂ¶ó¸é »èÁ¦µÈ ¾ÆÀÌÅÛÅ¸ÀÔÀ¸·Î µğºñ¿¡ ¿ì¼± »ğÀÔÇÑ´Ù.
-					// ±×¿Ü µğºñ¾÷µ¥ÀÌÆ® »óÅÂ¶ó¸é µğºñ ÀÎº¥Å¸ÀÔ¸¸ º¯°æÇÑ´Ù.
-					// ³ªÁß¿¡ ·£µå¿¡¼­ »ç¶óÁö°Ô µÈ´Ù¸é(¾Æ¹«µµ ÁİÁö ¾Ê°í) ¿ÏÀü »èÁ¦ Å¸ÀÔÀ¸·Î ¾÷µ¥ÀÌÆ® µÇ°í(·£µå¿¡ ÀÛ¾÷ ÇÊ¿ä)
-					// ´©±º°¡ Áİ´Â´Ù¸é ÀÚ±â ¾ÆÀÌÅÛÀ¸·Î ¾÷µ¥ÀÌÆ®µÈ´Ù.
+					// ë°”ë‹¥ì— ë–¨ì–´ëœ¨ë¦°ë‹¤.
+					// ì•„ì´í…œ ìƒíƒœê°€ ì´ˆê¸°ìƒíƒœì´ê±°ë‚˜ ë””ë¹„ì‚½ì…í•´ì•¼í•˜ëŠ” ìƒíƒœë¼ë©´ ì‚­ì œëœ ì•„ì´í…œíƒ€ì…ìœ¼ë¡œ ë””ë¹„ì— ìš°ì„  ì‚½ì…í•œë‹¤.
+					// ê·¸ì™¸ ë””ë¹„ì—…ë°ì´íŠ¸ ìƒíƒœë¼ë©´ ë””ë¹„ ì¸ë²¤íƒ€ì…ë§Œ ë³€ê²½í•œë‹¤.
+					// ë‚˜ì¤‘ì— ëœë“œì—ì„œ ì‚¬ë¼ì§€ê²Œ ëœë‹¤ë©´(ì•„ë¬´ë„ ì¤ì§€ ì•Šê³ ) ì™„ì „ ì‚­ì œ íƒ€ì…ìœ¼ë¡œ ì—…ë°ì´íŠ¸ ë˜ê³ (ëœë“œì— ì‘ì—… í•„ìš”)
+					// ëˆ„êµ°ê°€ ì¤ëŠ”ë‹¤ë©´ ìê¸° ì•„ì´í…œìœ¼ë¡œ ì—…ë°ì´íŠ¸ëœë‹¤.
 					DropItem( cDropItem.sItemCustom, m_vPosition );
 				}
 
 				m_pVehicle->m_PutOnItems[i] = SITEMCUSTOM( NATIVEID_NULL() );
 				
-				// Å»°Í ¸±¸®Áî 
-				//	[ÀÚ½Å¿¡°Ô] ÇØ´ç ¾ÆÀÌÅÆÀ» ÀÎ¹ê¿¡¼­ »èÁ¦.
+				// íƒˆê²ƒ ë¦´ë¦¬ì¦ˆ 
+				//	[ìì‹ ì—ê²Œ] í•´ë‹¹ ì•„ì´íƒ¬ì„ ì¸ë°´ì—ì„œ ì‚­ì œ.
 				GLMSG::SNET_VEHICLE_ACCESSORY_DELETE NetMsg;
 				NetMsg.m_VehicleDbNum	= m_pVehicle->m_DbNum;
 				NetMsg.accetype = ( VEHICLE_ACCESSORYTYPE )i;
 				SendToClient( &NetMsg );
 
-				// ÁÖº¯¿¡ ¾Ë¸².
+				// ì£¼ë³€ì— ì•Œë¦¼.
 				GLMSG::SNET_VEHICLE_ACCESSORY_DELETE_BRD NetMsgBrd;
 				NetMsgBrd.dwGaeaID = m_dwGaeaID;
 				NetMsgBrd.m_VehicleDbNum = m_pVehicle->m_DbNum;
@@ -2639,14 +2639,14 @@ void GLChar::RESET_CHECK_ITEM()
 
 const bool GLChar::ConfirmItemValidation ()
 {
-	// Ä³¸¯ÅÍ Àåºñ ½½·Ô ¾ÆÀÌÅÛ À¯È¿¼º °Ë»ç;
+	// ìºë¦­í„° ì¥ë¹„ ìŠ¬ë¡¯ ì•„ì´í…œ ìœ íš¨ì„± ê²€ì‚¬;
 	for ( int i=0; i<SLOT_TSIZE; ++i )
 	{
 		EMSLOT emSLOT = static_cast< EMSLOT >( i );
 		if ( NATIVEID_NULL() == m_PutOnItems[ emSLOT ].GetNativeID() )
 			continue;
 
-		// ÇÏ³ª¶óµµ À¯È¿ÇÏÁö ¾ÊÀ¸¸é À¯È¿ÇÏÁö ¾Ê´Ù;
+		// í•˜ë‚˜ë¼ë„ ìœ íš¨í•˜ì§€ ì•Šìœ¼ë©´ ìœ íš¨í•˜ì§€ ì•Šë‹¤;
 		SITEMCUSTOM sSlotItem = m_PutOnItems[ emSLOT ];
 		if ( true == sSlotItem.IsOpItem() )
 			return false;
@@ -2658,7 +2658,7 @@ const bool GLChar::ConfirmItemValidation ()
 void GLChar::TurnAction(const EMACTIONTYPE toAction, const bool bMsg)
 {
 	const EMACTIONTYPE& emAction = GetAction();
-	// ÀÌÀü ¾×¼Ç Ãë¼Ò.
+	// ì´ì „ ì•¡ì…˜ ì·¨ì†Œ.
 	switch ( emAction )
 	{
 	case GLAT_ATTACK:
@@ -2679,7 +2679,7 @@ void GLChar::TurnAction(const EMACTIONTYPE toAction, const bool bMsg)
 		}
 		break;
 
-    // falling °ú DieÀÏ °æ¿ì ÇöÀç Á×¾îÀÖ´Â »óÅÂ¶ó¸é Action ÀüÈ¯À» ±İÁö;
+    // falling ê³¼ Dieì¼ ê²½ìš° í˜„ì¬ ì£½ì–´ìˆëŠ” ìƒíƒœë¼ë©´ Action ì „í™˜ì„ ê¸ˆì§€;
     case GLAT_FALLING:
         if ( toAction == GLAT_DIE )
             break;
@@ -2706,7 +2706,7 @@ void GLChar::TurnAction(const EMACTIONTYPE toAction, const bool bMsg)
 		break;	
 	}; //switch
 
-	// ¾×¼Ç ÃÊ±âÈ­.
+	// ì•¡ì…˜ ì´ˆê¸°í™”.
 	m_fIdleTime = 0.0f;
 
 	if ( IsActState(EM_ACT_OBSERVE) == true )
@@ -2778,7 +2778,7 @@ void GLChar::SetAction ( const EMACTIONTYPE emAction )
 }
 
 /**
- * µÎ Ä³¸¯ÅÍ°£¿¡ ÀüÅõÁßÀÎ »óÅÂÃ³¸®
+ * ë‘ ìºë¦­í„°ê°„ì— ì „íˆ¬ì¤‘ì¸ ìƒíƒœì²˜ë¦¬
  *
  * @param dwAttackedCharID				[in] a first attacker's DB id.
  * @param bClubBattle					[in] is this club battle.
@@ -2790,8 +2790,8 @@ void GLChar::AddPlayHostileEachOther( const DWORD dwAttackedCharID, const BOOL b
 	if( !pCHAR )
 		return;
 
-	pCHAR->AddPlayHostile( m_CharDbNum, TRUE, bClubBattle, fTime );				// ¶§¸° ³Ñ.
-	AddPlayHostile( pCHAR->m_CharDbNum, FALSE, bClubBattle, fTime );			// ¸ÂÀº ³Ñ.
+	pCHAR->AddPlayHostile( m_CharDbNum, TRUE, bClubBattle, fTime );				// ë•Œë¦° ë„˜.
+	AddPlayHostile( pCHAR->m_CharDbNum, FALSE, bClubBattle, fTime );			// ë§ì€ ë„˜.
 } //GLChar::AddPlayHostileEachOther
 
 void GLChar::AddPlayHostile( const DWORD dwCHARID, const BOOL bBAD, const BOOL bClubBattle, const float fTime )
@@ -2808,7 +2808,7 @@ void GLChar::AddPlayHostile( const DWORD dwCHARID, const BOOL bBAD, const BOOL b
 
 	ADD_PLAYHOSTILE ( dwCHARID, bBAD, fTime );
 
-	// Àû´ëÀÚ µî·Ï ¾Ë¸².
+	// ì ëŒ€ì ë“±ë¡ ì•Œë¦¼.
 	GLMSG::SNETPC_PLAYERKILLING_ADD		NetMsgAdd;
 	NetMsgAdd.dwCharID		= dwCHARID;
 	NetMsgAdd.wSchoolID		= pCHAR->m_wSchool;
@@ -2822,7 +2822,7 @@ void GLChar::AddPlayHostile( const DWORD dwCHARID, const BOOL bBAD, const BOOL b
 }
 
 // *****************************************************
-// Desc: ´ë·ÃÁßÀÎ ´ë»óÀÎÁö Check
+// Desc: ëŒ€ë ¨ì¤‘ì¸ ëŒ€ìƒì¸ì§€ Check
 // *****************************************************
 bool GLChar::IsConflictTarget ( ServerActor* pTARGET )
 {
@@ -2860,18 +2860,18 @@ bool GLChar::IsConflictTarget ( ServerActor* pTARGET )
 }
 
 // *****************************************************
-// Desc: ¾×¼ÇÀ» ÃëÇÒ ¼ö ÀÖ´Â ´ë»óÀÎÁö check
+// Desc: ì•¡ì…˜ì„ ì·¨í•  ìˆ˜ ìˆëŠ” ëŒ€ìƒì¸ì§€ check
 // *****************************************************
-// EMIMPACT_SIDE_PARTY   : ¾Æ±º¿¡°Ô => ÆÄÆ¼¿ø¿¡°Ô;
-// EMIMPACT_SIDE_ENEMY   : Àû¿¡°Ô   => Àû´ëÀû ´ë»ó¿¡°Ô;
-// EMIMPACT_SIDE_ANYBODY : ¸ğµÎ¿¡°Ô => ÇÃ·¹ÀÌ¾î¿¡°Ô;
+// EMIMPACT_SIDE_PARTY   : ì•„êµ°ì—ê²Œ => íŒŒí‹°ì›ì—ê²Œ;
+// EMIMPACT_SIDE_ENEMY   : ì ì—ê²Œ   => ì ëŒ€ì  ëŒ€ìƒì—ê²Œ;
+// EMIMPACT_SIDE_ANYBODY : ëª¨ë‘ì—ê²Œ => í”Œë ˆì´ì–´ì—ê²Œ;
 // 
-// ´ë»óÀ» ±¸ºĞÇÏ´Â ¹æ¹ı ÀÚÃ¼°¡ ½É°¢ÇÑ ¹®Á¦°¡ ÀÖ´Ù.;
-// ÀÌ ÇÔ¼ö´Â ³ªÁß¿¡ ½ºÅ³Å¸°Ù ½Ã½ºÅÛ °³Æí°ú ÇÔ²² ¹İµå½Ã ¹Ù²î¾î¾ß ÇÑ´Ù.;
-// ¾×¼Ç »ó´ë¿¡ ´ëÇÑ °Ë»ç´Â Àû´ëÀû°ú ºñÀû´ëÀûÀÌ ÀÌ µÎ°¡Áö·Î¸¸À¸·Î ±¸ºĞÇØ¼­´Â ¾ÈµÈ´Ù!;
-// ¼ÒÈ¯¼ö¿¡µµ µ¿ÀÏÇÑ ÇÔ¼ö°¡ ÀÖÁö¸¸ º¯°æÇÏÁö´Â ¾Ê¾Ò´Ù. ;
-// ¼ÒÈ¯¼ö´Â Àû,¾Æ±º ¸¸À» ±¸ºĞÇÏ´Â°É·Î ¾ÆÁ÷Àº ÃæºĞÇÏ°í.;
-// ¸¸¾à ¼ÒÈ¯¼öµµ º¯°æÇØ¾ß ÇÑ´Ù¸é Àü¹İÀûÀ¸·Î ´Ù½Ã ¸¸µå´Â ÂÊÀÌ ±ò²ûÇÏ°í ÁÁÀ» µí;
+// ëŒ€ìƒì„ êµ¬ë¶„í•˜ëŠ” ë°©ë²• ìì²´ê°€ ì‹¬ê°í•œ ë¬¸ì œê°€ ìˆë‹¤.;
+// ì´ í•¨ìˆ˜ëŠ” ë‚˜ì¤‘ì— ìŠ¤í‚¬íƒ€ê²Ÿ ì‹œìŠ¤í…œ ê°œí¸ê³¼ í•¨ê»˜ ë°˜ë“œì‹œ ë°”ë€Œì–´ì•¼ í•œë‹¤.;
+// ì•¡ì…˜ ìƒëŒ€ì— ëŒ€í•œ ê²€ì‚¬ëŠ” ì ëŒ€ì ê³¼ ë¹„ì ëŒ€ì ì´ ì´ ë‘ê°€ì§€ë¡œë§Œìœ¼ë¡œ êµ¬ë¶„í•´ì„œëŠ” ì•ˆëœë‹¤!;
+// ì†Œí™˜ìˆ˜ì—ë„ ë™ì¼í•œ í•¨ìˆ˜ê°€ ìˆì§€ë§Œ ë³€ê²½í•˜ì§€ëŠ” ì•Šì•˜ë‹¤. ;
+// ì†Œí™˜ìˆ˜ëŠ” ì ,ì•„êµ° ë§Œì„ êµ¬ë¶„í•˜ëŠ”ê±¸ë¡œ ì•„ì§ì€ ì¶©ë¶„í•˜ê³ .;
+// ë§Œì•½ ì†Œí™˜ìˆ˜ë„ ë³€ê²½í•´ì•¼ í•œë‹¤ë©´ ì „ë°˜ì ìœ¼ë¡œ ë‹¤ì‹œ ë§Œë“œëŠ” ìª½ì´ ê¹”ë”í•˜ê³  ì¢‹ì„ ë“¯;
 const EMREACTIONABLE GLChar::IsReActionable( ServerActor* pTARGET, const EMIMPACT_SIDE _emTargetSide )
 {
     GLChar* gsTarget=(pTARGET && pTARGET->GetCrow()==CROW_PC) ? static_cast<GLChar*>(pTARGET) : NULL;
@@ -2922,7 +2922,7 @@ const EMREACTIONABLE GLChar::IsReActionableFaction( ServerActor* pTARGET, const 
 	if ( pLand == NULL || pTARGET == NULL )
 		return EMREACTIONABLE_FALSE;
 
-	// Note : Å¸°ÙÀÌ ¼ÒÈ¯¼ö¶ó¸é ´ë»ó Å¸°Ù°Ë»ç¸¦ ¼ÒÈ¯¼öÀÇ ÁÖÀÎÀ¸·Î ¹Ù²Û´Ù
+	// Note : íƒ€ê²Ÿì´ ì†Œí™˜ìˆ˜ë¼ë©´ ëŒ€ìƒ íƒ€ê²Ÿê²€ì‚¬ë¥¼ ì†Œí™˜ìˆ˜ì˜ ì£¼ì¸ìœ¼ë¡œ ë°”ê¾¼ë‹¤
 	//
 	if ( pTARGET->GetCrow() == CROW_SUMMON )
 	{
@@ -2960,37 +2960,37 @@ const EMREACTIONABLE GLChar::IsReActionableFaction( ServerActor* pTARGET, const 
             return EMREACTIONABLE_TRUE;
         }
 
-        //	´ë·ÃÁß¿¡´Â ´ë·ÃÀÚ °ø°İ °¡´É.;
+        //	ëŒ€ë ¨ì¤‘ì—ëŠ” ëŒ€ë ¨ì ê³µê²© ê°€ëŠ¥.;
         if ( m_sCONFTING.IsCONFRONTING() )
         {
             return EMREACTIONABLE_TRUE;
         }            
 
-        // Àû´ëÇàÀ§ÀÚ °ø°İ °¡´É;
+        // ì ëŒ€í–‰ìœ„ì ê³µê²© ê°€ëŠ¥;
         if ( ( pTARGET->GetCrow() == CROW_PC ) && ( IS_PLAYHOSTILE ( pTARGET->GetCharID() ) ) )
         {
             return EMREACTIONABLE_TRUE;
         }
 
-        // Áß¸³ÀûÀÎ ´ë»ó¿¡°Ô Àû´ë¾×¼Ç¸¦ ÇÑ´Ù´Â ¶æÀº °­Á¦¾×¼ÇÀÌ¶ó´Â °É·Î ÆÇ´Ü;
+        // ì¤‘ë¦½ì ì¸ ëŒ€ìƒì—ê²Œ ì ëŒ€ì•¡ì…˜ë¥¼ í•œë‹¤ëŠ” ëœ»ì€ ê°•ì œì•¡ì…˜ì´ë¼ëŠ” ê±¸ë¡œ íŒë‹¨;
         if ( _relation == Faction::EMRELATION_NEUTRAL_ENEMY )
         {
             return EMREACTIONABLE_FORCED_TRUE;
         }
         break;
 
-		// °°Àº Æí¿¡°Ô ¾²´Â ½ºÅ³ÀÇ °æ¿ì FactionÀÌ Ãß°¡µÇ¾î ÀÖ´Ù¸é;
-		// Faction¿¡°Ô »ç¿ëÇÏµµ·Ï ÇÑ´Ù;
+		// ê°™ì€ í¸ì—ê²Œ ì“°ëŠ” ìŠ¤í‚¬ì˜ ê²½ìš° Factionì´ ì¶”ê°€ë˜ì–´ ìˆë‹¤ë©´;
+		// Factionì—ê²Œ ì‚¬ìš©í•˜ë„ë¡ í•œë‹¤;
     case EMIMPACT_SIDE_PARTY:
 	case EMIMPACT_SIDE_OUR:
         {
-			// ÆÑ¼ÇÀ¸·Î ÆÇº°ÇÑ´Ù;
+			// íŒ©ì…˜ìœ¼ë¡œ íŒë³„í•œë‹¤;
 			if ( _relation == Faction::EMRELATION_ALLY )
 				return EMREACTIONABLE_TRUE;
 
 			return EMREACTIONABLE_FALSE;
 
-			// ÆÄÆ¼·Î ÆÇº°ÇÏÁö ¾Ê´Â´Ù;
+			// íŒŒí‹°ë¡œ íŒë³„í•˜ì§€ ì•ŠëŠ”ë‹¤;
 			/*if ( pTARGET->GetGaeaID() == this->GetGaeaID() )
 				return EMREACTIONABLE_TRUE;
 
@@ -3005,7 +3005,7 @@ const EMREACTIONABLE GLChar::IsReActionableFaction( ServerActor* pTARGET, const 
 
     case EMIMPACT_SIDE_ANYBODY:
         {
-            //ÄÚµå°¡ ÀÚ½ÅÀ» ¼ÓÀÏÁö¶óµµ Çò°¥¸®Áö ¸»ÀÚ.. EMIMPACT_SIDE_ANYBODY´Â ¸ğµç´ë»óÀÌ ¾Æ´Ï´Ù.. ÇÃ·¹ÀÌ¾î¿Í NPC¸¸ÀÌ´Ù....;
+            //ì½”ë“œê°€ ìì‹ ì„ ì†ì¼ì§€ë¼ë„ í—·ê°ˆë¦¬ì§€ ë§ì.. EMIMPACT_SIDE_ANYBODYëŠ” ëª¨ë“ ëŒ€ìƒì´ ì•„ë‹ˆë‹¤.. í”Œë ˆì´ì–´ì™€ NPCë§Œì´ë‹¤....;
             if ( ( pTARGET->GetCrow() == CROW_PC ) || ( pTARGET->GetCrow() == CROW_NPC ) )
                 return EMREACTIONABLE_TRUE;
         }
@@ -3028,7 +3028,7 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
 	if ( pLand == NULL )
 		return EMREACTIONABLE_FALSE;
 
-	// Note : Å¸°ÙÀÌ ¼ÒÈ¯¼ö¶ó¸é ´ë»ó Å¸°Ù°Ë»ç¸¦ ¼ÒÈ¯¼öÀÇ ÁÖÀÎÀ¸·Î ¹Ù²Û´Ù
+	// Note : íƒ€ê²Ÿì´ ì†Œí™˜ìˆ˜ë¼ë©´ ëŒ€ìƒ íƒ€ê²Ÿê²€ì‚¬ë¥¼ ì†Œí™˜ìˆ˜ì˜ ì£¼ì¸ìœ¼ë¡œ ë°”ê¾¼ë‹¤
 	//
 	if ( pTARGET->GetCrow() == CROW_SUMMON )
 	{
@@ -3050,7 +3050,7 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
 		}
 	}
 
-	// ¼ºÇâÀÌº¥Æ® ÁßÀÎÁö
+	// ì„±í–¥ì´ë²¤íŠ¸ ì¤‘ì¸ì§€
 	bool bBRIGHTEVENT	= IsBRIGHTEVENT();
 	bool bPKServer		= IsPKServer();
 
@@ -3078,10 +3078,10 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
             {
             case CROW_PC:
                 {
-                    //	pc ¿¡°Ô ºñ°ø°İ ¸¶¹ı °°Àº °ÍÀº ´ë·ÃÀÚ°¡ ¾Æ´Ò ¶§¸¸ °¡´É.
+                    //	pc ì—ê²Œ ë¹„ê³µê²© ë§ˆë²• ê°™ì€ ê²ƒì€ ëŒ€ë ¨ìê°€ ì•„ë‹ ë•Œë§Œ ê°€ëŠ¥.
                     bREACTION = !IsConflictTarget ( pTARGET );
 
-                    //	»ó´ë¹æÀÌ ´ë·ÃÁßÀÏ ¶§´Â ÀÚ±â°¡ ´ë·ÃÁßÀÌ°í °°Àº ÆíÀÏ¶§ °¡´É.
+                    //	ìƒëŒ€ë°©ì´ ëŒ€ë ¨ì¤‘ì¼ ë•ŒëŠ” ìê¸°ê°€ ëŒ€ë ¨ì¤‘ì´ê³  ê°™ì€ í¸ì¼ë•Œ ê°€ëŠ¥.
                     SCONFTING* pTAR_CONFT = pTARGET->GETCONFTING();
 
                     if ( pTAR_CONFT->IsCONFRONTING() )
@@ -3138,7 +3138,7 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
         break;
     case EMIMPACT_SIDE_ENEMY:
         {
-            // °ø°İ ºÒ°¡´ÉÀÏ °æ¿ì
+            // ê³µê²© ë¶ˆê°€ëŠ¥ì¼ ê²½ìš°
             if ( pTARGET->IsNonDamaged() )
                 return EMREACTIONABLE_FALSE;
 
@@ -3149,7 +3149,7 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
                 {
                     GLChar* pChar = GetChar( pTARGET->GetGaeaID() );
 
-                    // ÀÚ½ÅÀ» °ø°İÇÒ¼ö ¾ø´Ù
+                    // ìì‹ ì„ ê³µê²©í• ìˆ˜ ì—†ë‹¤
                     if ( !pChar || pChar == this )
                     {
                         return EMREACTIONABLE_FALSE;
@@ -3159,11 +3159,11 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
                     if ( GLCONST_CHAR::bPKLESS )
                         return EMREACTIONABLE_FALSE;
 
-                    // Desc : Àı´ë ¾ÈÀüÇÑ ½Ã°£ (10ÃÊ)
+                    // Desc : ì ˆëŒ€ ì•ˆì „í•œ ì‹œê°„ (10ì´ˆ)
                     if ( !pTARGET->IsSafeTime() && !IsSafeTime() && !pTARGET->IsSafeZone() && !IsSafeZone() )
                     {
                         const DWORD dwTargetGaeaID = pTARGET->GetGaeaID();
-                        // °°Àº ÆÄÆ¼ÀÇ ¸â¹öÀÎÁö
+                        // ê°™ì€ íŒŒí‹°ì˜ ë©¤ë²„ì¸ì§€
                         GLPartyField* const pMyParty = GetMyParty();					
                         if ( pMyParty != NULL )
                         {
@@ -3171,7 +3171,7 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
                                 return EMREACTIONABLE_FALSE;
                         }					
 
-                        // ¼­·Î ´ë·ÃÁßÀÎÁö
+                        // ì„œë¡œ ëŒ€ë ¨ì¤‘ì¸ì§€
                         bREACTION = IsConflictTarget ( pTARGET );
 
                         if ( !bREACTION )
@@ -3196,9 +3196,9 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
                         //
                         if (bCTF)
                         {
-                            //ÀÌ Ä³¸¯ÅÍ°¡ CTF PvP°¡ ÁøÇà ÁßÀÏ ¶§, CTF PvP¸Ê»ó¿¡¼­ ÇØ´ç ÇàÀ§¸¦ ÇÒ ¼ö ÀÖ´ÂÁö ÆÇ´Ü.
-                            //ÀÌ ¶§, Ä³¸¯ÅÍ´Â ¹İµå½Ã CTF PlayerÀÌ¾î¾ß ÇÏ³ª, À§ÀÇ »ç½Ç¸¸À¸·Î ÀÌ¸¦ ÆÇ´ÜÇÒ ¼ö´Â ¾ø´Ù.
-                            //ÀÌ »ç½ÇÀº CTF Mananger¿¡¼­ º°µµ·Î Ã¼Å©µÉ °ÍÀÌ´Ù.
+                            //ì´ ìºë¦­í„°ê°€ CTF PvPê°€ ì§„í–‰ ì¤‘ì¼ ë•Œ, CTF PvPë§µìƒì—ì„œ í•´ë‹¹ í–‰ìœ„ë¥¼ í•  ìˆ˜ ìˆëŠ”ì§€ íŒë‹¨.
+                            //ì´ ë•Œ, ìºë¦­í„°ëŠ” ë°˜ë“œì‹œ CTF Playerì´ì–´ì•¼ í•˜ë‚˜, ìœ„ì˜ ì‚¬ì‹¤ë§Œìœ¼ë¡œ ì´ë¥¼ íŒë‹¨í•  ìˆ˜ëŠ” ì—†ë‹¤.
+                            //ì´ ì‚¬ì‹¤ì€ CTF Manangerì—ì„œ ë³„ë„ë¡œ ì²´í¬ë  ê²ƒì´ë‹¤.
 
                             if (m_wSchool == pTARGET->GetSchool())
                             {
@@ -3213,7 +3213,7 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
                         std::tr1::shared_ptr<GLClubField> pMyClub  = GetMyClub();
                         std::tr1::shared_ptr<GLClubField> pTarClub = GetClub(pChar->m_ClubDbNum);
 
-                        // ¼±µµÀü¿¡¼­ °°Àº µ¿¸Í Å¬·´ÀÌ¸é °ø°İ ºÒ°¡´É
+                        // ì„ ë„ì „ì—ì„œ ê°™ì€ ë™ë§¹ í´ëŸ½ì´ë©´ ê³µê²© ë¶ˆê°€ëŠ¥
                         if ( bGuidBattleMap )
                         {
                             if ( pMyClub && pTarClub )
@@ -3254,7 +3254,7 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
                             }
                         }
 
-                        // Àû´ë°ü°èÀÎÁö Ã¼Å©
+                        // ì ëŒ€ê´€ê³„ì¸ì§€ ì²´í¬
                         DWORD dwCHARID = pTARGET->GetCharID();
 
                         bREACTION = IS_PLAYHOSTILE ( dwCHARID );
@@ -3262,27 +3262,27 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
                         if ( bREACTION )
                             return EMREACTIONABLE_TRUE;
 
-                        // 20 Lev ÀÌ»óÀÏ¶§
+                        // 20 Lev ì´ìƒì¼ë•Œ
                         if ( pTARGET->GetLevel() < GLCONST_CHAR::nPK_LIMIT_LEVEL )
                             return EMREACTIONABLE_FALSE;
 
                         if ( bPKServer )
                         {
-                            //	ÇĞ¿øÀÌ ´Ù¸£°í Å¬·´ÀÌ ¾ø°Å³ª ´Ù¸¦¶§
+                            //	í•™ì›ì´ ë‹¤ë¥´ê³  í´ëŸ½ì´ ì—†ê±°ë‚˜ ë‹¤ë¥¼ë•Œ
                             if ( (GetSchool() != pChar->GetSchool()) && 
                                 ( !pMyClub || !pTarClub || !pMyClub->IsAllianceGuild_COMMON( pTarClub->m_DbNum, pTarClub->m_dwAlliance ) ))
                                 return EMREACTIONABLE_TRUE;
                         }
 
-                        // ¼ºÇâ ÀÌº¥Æ® ÁßÀÌ¸é
+                        // ì„±í–¥ ì´ë²¤íŠ¸ ì¤‘ì´ë©´
                         if ( bBRIGHTEVENT )
                             return EMREACTIONABLE_TRUE;					
 
-                        // PK °¡´ÉÇÑ ±¸¿ª ( ÇĞ±³°£ Free PK )
+                        // PK ê°€ëŠ¥í•œ êµ¬ì—­ ( í•™êµê°„ Free PK )
                         if ( bSCHOOL_FREEPK )
                             return EMREACTIONABLE_TRUE;
 
-                        //	¿©±â±îÁö ¿À¸é °­Á¦ °ø°İÀÌ´Ù.
+                        //	ì—¬ê¸°ê¹Œì§€ ì˜¤ë©´ ê°•ì œ ê³µê²©ì´ë‹¤.
                         return EMREACTIONABLE_FORCED_TRUE;
                     } // end of if
                     else
@@ -3330,15 +3330,15 @@ const EMREACTIONABLE GLChar::IsReActionableNonFaction( ServerActor* pTARGET, con
             case CROW_PC:
                 {
                     SCONFTING* pCONFTING = pTARGET->GETCONFTING();
-                    //´©±º°¡°¡ ´ë·ÃÁßÀÌ¶ó¸é?
+                    //ëˆ„êµ°ê°€ê°€ ëŒ€ë ¨ì¤‘ì´ë¼ë©´?
                     if ( m_sCONFTING.IsCONFRONTING() || pCONFTING->IsCONFRONTING() )
                     {
-                        //³ª¿Í ´ë·Ã ÁßÀÎ°¡?;
+                        //ë‚˜ì™€ ëŒ€ë ¨ ì¤‘ì¸ê°€?;
                         if ( IsConflictTarget ( pTARGET ) )
                         {
                             bREACTION = true;
                             break;
-                        }//´ë·Ã »ó´ë°¡ ¾Æ´Ò¶§ ´ë·Ã ¾Æ±ºÀÎ°¡?;
+                        }//ëŒ€ë ¨ ìƒëŒ€ê°€ ì•„ë‹ë•Œ ëŒ€ë ¨ ì•„êµ°ì¸ê°€?;
                         else if ( m_sCONFTING.IsSAMENESS(pCONFTING->emTYPE,pCONFTING->dwTAR_ID) )
                         {
                             bREACTION = true;
@@ -3386,21 +3386,21 @@ void GLChar::ReActionByForcedAction( ServerActor* const pTarget, const EMIMPACT_
     switch ( _emTargetSide )
     {
     case EMIMPACT_SIDE_ENEMY:
-        // Àû´ëÀûÀÎ ½ºÅ³À» Áß¸³¿¡°Ô °­Á¦ »ç¿ë½Ã;
+        // ì ëŒ€ì ì¸ ìŠ¤í‚¬ì„ ì¤‘ë¦½ì—ê²Œ ê°•ì œ ì‚¬ìš©ì‹œ;
         {
             const EMCROW _targetCrow = pTarget->GetCrow();
             if ( _targetCrow == CROW_PC || _targetCrow == CROW_SUMMON )
             {
                 PGLCHAR pCHAR = NULL;
 
-                // Note : ¼ÒÈ¯¼öÀÏ °æ¿ì 
+                // Note : ì†Œí™˜ìˆ˜ì¼ ê²½ìš° 
                 if ( pTarget->GetCrow() == CROW_SUMMON )
                 {
                     PGLSUMMONFIELD pSummon = pLand->GetSummon( pTarget->GetGaeaID() );
                     if ( !pSummon )
                         return;
 
-                    // Note : ÁÖÀÎÀ» °¡Á®¿Â´Ù.
+                    // Note : ì£¼ì¸ì„ ê°€ì ¸ì˜¨ë‹¤.
 					if ( pSummon->m_sOwnerID.actorType == CROW_PC )
 					{
 						pCHAR = static_cast< PGLCHAR >(
@@ -3416,21 +3416,21 @@ void GLChar::ReActionByForcedAction( ServerActor* const pTarget, const EMIMPACT_
 
                 if( pCHAR == NULL )
 				{
-					// Åë°è ¹× ·Î±× ¼öÁ¤
-					// Ä³¸¯ÅÍ°¡ Á¸ÀçÇÏÁö ¾ÊÀ½. ¿ø·¡´Â return ÇØ¾ßÇÏÁö¸¸ ·Î±×¸¦ À§ÇØ¼­ Ãß°¡ÇÑ °ÍÀÌ¹Ç·Î ÀÏ´Ü ·Î±×¸¸ ³²±â°í Â÷ÈÄ ¹ß°ß½Ã Ã³¸®
+					// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
+					// ìºë¦­í„°ê°€ ì¡´ì¬í•˜ì§€ ì•ŠìŒ. ì›ë˜ëŠ” return í•´ì•¼í•˜ì§€ë§Œ ë¡œê·¸ë¥¼ ìœ„í•´ì„œ ì¶”ê°€í•œ ê²ƒì´ë¯€ë¡œ ì¼ë‹¨ ë¡œê·¸ë§Œ ë‚¨ê¸°ê³  ì°¨í›„ ë°œê²¬ì‹œ ì²˜ë¦¬
 					sc::writeLogError( sc::string::format( "Can not find GetCharByDbNum : %1% on ReActionByForcedAction ", pTarget->GetGaeaID()));
                     return;
 				}
 
                 const bool bFreePkMap = pLand->IsFreePK();
 
-                // Áö±İ ÇöÀç ±×·¯ÇÑ °æ¿ì »ó´ë¹æ PC°¡ ¹üÁËÀÚ°¡ ¾Æ´Ñ°æ¿ì´Â Àû´ëÇàÀ§ ½ÃÀÛÀ¸·Î ÀÎÇÑ »ıÈ°Á¡¼ö ÇÏ¶ô;
-                // + FreePKMapÀÇ °æ¿ì ¼ºÇâ¼öÄ¡´Â ÇÏ¶ôÇÏÁö ¾Ê´Â´Ù.
+                // ì§€ê¸ˆ í˜„ì¬ ê·¸ëŸ¬í•œ ê²½ìš° ìƒëŒ€ë°© PCê°€ ë²”ì£„ìê°€ ì•„ë‹Œê²½ìš°ëŠ” ì ëŒ€í–‰ìœ„ ì‹œì‘ìœ¼ë¡œ ì¸í•œ ìƒí™œì ìˆ˜ í•˜ë½;
+                // + FreePKMapì˜ ê²½ìš° ì„±í–¥ìˆ˜ì¹˜ëŠ” í•˜ë½í•˜ì§€ ì•ŠëŠ”ë‹¤.
                 if ( !pCHAR->ISOFFENDER() && !bFreePkMap )
                 {
                     int nBRIGHT(GLCONST_CHAR::nPK_TRY_BRIGHT_POINT), nLIFE(GLCONST_CHAR::nPK_TRY_LIVING_POINT);
 
-                    //	Note : ¼Ó¼º¼öÄ¡ º¯È­.
+                    //	Note : ì†ì„±ìˆ˜ì¹˜ ë³€í™”.
                     m_nBright += nBRIGHT;
 
                     GLMSG::SNETPC_UPDATE_BRIGHT NetMsg;
@@ -3442,19 +3442,19 @@ void GLChar::ReActionByForcedAction( ServerActor* const pTarget, const EMIMPACT_
                     NetMsgBrd.nBright = m_nBright;
                     SendMsgViewAround(&NetMsgBrd);
 
-                    //	Note : »ıÈ°Á¡¼ö º¯È­.
+                    //	Note : ìƒí™œì ìˆ˜ ë³€í™”.
                     m_nLiving += nLIFE;
 
                     GLMSG::SNETPC_UPDATE_LP NetMsgLp;
                     NetMsgLp.nLP = m_nLiving;
                     SendToClient(&NetMsgLp);
 
-                    //	Note : Àû´ëÇàÀ§ ·Î±× ±â·Ï.                        
-					// Åë°è ¹× ·Î±× ¼öÁ¤
+                    //	Note : ì ëŒ€í–‰ìœ„ ë¡œê·¸ ê¸°ë¡.                        
+					// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
                     LogCharAction(
-                        m_CharDbNum,					//	´ç»çÀÚ.
-                        gamelog::ACT_HOSTILE,			//	ÇàÀ§.
-                        gamelog::ID_CHAR, pCHAR->m_CharDbNum,	//	»ó´ë¹æ.
+                        m_CharDbNum,					//	ë‹¹ì‚¬ì.
+                        gamelog::ACT_HOSTILE,			//	í–‰ìœ„.
+                        gamelog::ID_CHAR, pCHAR->m_CharDbNum,	//	ìƒëŒ€ë°©.
                         0,							//	exp
                         nBRIGHT,					//	bright
                         nLIFE,						//	life
@@ -3463,7 +3463,7 @@ void GLChar::ReActionByForcedAction( ServerActor* const pTarget, const EMIMPACT_
                         );
                 }
 
-                // Å¬·´¹èÆ²Á¸ÀÌ¶ó¸é ¸Ş½ÃÁöÃâ·ÂÀÌ ´Ş¶óÁ®¾ßÇØ¼­ ÀÌºÎºĞÀº °³ÆíÀ» ¾ÆÁ÷ ¸øÇÔ;
+                // í´ëŸ½ë°°í‹€ì¡´ì´ë¼ë©´ ë©”ì‹œì§€ì¶œë ¥ì´ ë‹¬ë¼ì ¸ì•¼í•´ì„œ ì´ë¶€ë¶„ì€ ê°œí¸ì„ ì•„ì§ ëª»í•¨;
                 bool bClubBattle = false;
                 std::tr1::shared_ptr<GLClubField> pMyClub = GetMyClub();
                 std::tr1::shared_ptr<GLClubField> pTarClub = pCHAR->GetMyClub();
@@ -3477,12 +3477,12 @@ void GLChar::ReActionByForcedAction( ServerActor* const pTarget, const EMIMPACT_
                     }
                 }
 
-                // Àû´ë ÇàÀ§¿¡ ´ëÇÑ µî·Ï;
-                AddPlayHostile( pCHAR->m_CharDbNum, TRUE, bClubBattle, GLCONST_CHAR::fPK_JUSTNESS_TIME );		// Àû´ë ÇàÀ§ÀÚ¿¡°Ô ÇÇÇØÀÚ µî·Ï. ( pk )
-                pCHAR->AddPlayHostile( m_CharDbNum, FALSE, bClubBattle, GLCONST_CHAR::fPK_JUSTNESS_TIME );		// Àû´ë ÇÇÇØÀÚ¿¡°Ô Àû´ëÀÚ µî·Ï. ( PK )
+                // ì ëŒ€ í–‰ìœ„ì— ëŒ€í•œ ë“±ë¡;
+                AddPlayHostile( pCHAR->m_CharDbNum, TRUE, bClubBattle, GLCONST_CHAR::fPK_JUSTNESS_TIME );		// ì ëŒ€ í–‰ìœ„ìì—ê²Œ í”¼í•´ì ë“±ë¡. ( pk )
+                pCHAR->AddPlayHostile( m_CharDbNum, FALSE, bClubBattle, GLCONST_CHAR::fPK_JUSTNESS_TIME );		// ì ëŒ€ í”¼í•´ìì—ê²Œ ì ëŒ€ì ë“±ë¡. ( PK )
 
                 //////////////////////////////////////////////////////////////////////////
-                // °ø°İÀÚ¿Í °ø°İ´ë»óÀÚ ¸ğµÎ ÆÖÀ» °ø°İ¸ğµå·Î º¯°æ
+                // ê³µê²©ìì™€ ê³µê²©ëŒ€ìƒì ëª¨ë‘ íŒ»ì„ ê³µê²©ëª¨ë“œë¡œ ë³€ê²½
                 STARGETID		sTargetID = STARGETID ( CROW_PC, m_dwGaeaID, m_vPosition );
                 PGLPETFIELD		pEnemyPet = pCHAR->GetMyPet();
                 if( pEnemyPet && pEnemyPet->IsValid () && !pEnemyPet->IsSTATE ( EM_PETACT_ATTACK ) )
@@ -3493,7 +3493,7 @@ void GLChar::ReActionByForcedAction( ServerActor* const pTarget, const EMIMPACT_
                     vDist = pEnemyPet->m_vPos - vOwnerPos;
                     fDist = D3DXVec3Length(&vDist);
 
-                    // ÀÏÁ¤°Å¸® ¾È¿¡ ÀÖÀ¸¸é 
+                    // ì¼ì •ê±°ë¦¬ ì•ˆì— ìˆìœ¼ë©´ 
                     if( fDist <= GLCONST_PET::fWalkArea )
                     {
                         pEnemyPet->ReSetAllSTATE ();
@@ -3516,7 +3516,7 @@ void GLChar::ReActionByForcedAction( ServerActor* const pTarget, const EMIMPACT_
                     vDist = pMyPet->m_vPos - m_vPosition;
                     fDist = D3DXVec3Length(&vDist);
 
-                    // ÀÏÁ¤°Å¸® ¾È¿¡ ÀÖÀ¸¸é 
+                    // ì¼ì •ê±°ë¦¬ ì•ˆì— ìˆìœ¼ë©´ 
                     if( fDist <= GLCONST_PET::fWalkArea )
                     {
                         pMyPet->ReSetAllSTATE ();
@@ -3549,8 +3549,8 @@ DWORD GLChar::ToDamage(const STARGETID &sTargetID, const int nDAMAGE, const DWOR
 	if ( !pACTOR_TAR )
 		return 0;
 
-	// PC¿¡°Ô damage¸¦ ÁÖ·Á¸é ´ë·ÃÀÚ¿©¾ß °¡´É.
-	//		´ë·Ã Á¾·á Á÷ÈÄ damage À¯ÀÔ Â÷´ÜÀ» À§ÇØ¼­.
+	// PCì—ê²Œ damageë¥¼ ì£¼ë ¤ë©´ ëŒ€ë ¨ìì—¬ì•¼ ê°€ëŠ¥.
+	//		ëŒ€ë ¨ ì¢…ë£Œ ì§í›„ damage ìœ ì… ì°¨ë‹¨ì„ ìœ„í•´ì„œ.
 	//
 	if ( IsReActionable(pACTOR_TAR, EMIMPACT_SIDE_ENEMY) == EMREACTIONABLE_FALSE )
 		return 0;
@@ -3591,18 +3591,18 @@ void GLChar::BlockProc(const STARGETID& sTargetID, const SNATIVEID& SkillID /* =
 	}
 	else
 	{
-		// SP°¡ ºÎÁ·ÇÏÁö ¾ÊÀ»¶§¿¡´Â SP ¼Ò¸ğ½ÃÅ´.
+		// SPê°€ ë¶€ì¡±í•˜ì§€ ì•Šì„ë•Œì—ëŠ” SP ì†Œëª¨ì‹œí‚´.
 		//
 		if ( !bLowSP )
 		{
-			// Ä³¸¯ÅÍ°¡ ¹è¿î ½ºÅ³ Á¤º¸ °¡Á®¿È.
+			// ìºë¦­í„°ê°€ ë°°ìš´ ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 			SKILL_MAP_ITER learniter = m_ExpSkills.find ( SkillID.dwID );
 			if( learniter==m_ExpSkills.end() )
-				return;	// ¹è¿î ½ºÅ³ÀÌ ¾Æ´Ò °æ¿ì.
+				return;	// ë°°ìš´ ìŠ¤í‚¬ì´ ì•„ë‹ ê²½ìš°.
 
 			SCHARSKILL &sSkill = (*learniter).second;
 
-			//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+			//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 			PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( SkillID.wMainID, SkillID.wSubID );
 			if ( !pSkill )
 				return;
@@ -3623,7 +3623,7 @@ void GLChar::BlockProc(const STARGETID& sTargetID, const SNATIVEID& SkillID /* =
 		}
 	}
 
-	// ÀÚ½Å¿¡°Ô.
+	// ìì‹ ì—ê²Œ.
 	GLMSG::SNETPC_ATTACK_BLOCKING NetMsg;
 	NetMsg.emTarCrow	= sTargetID.emCrow;
 	NetMsg.dwTarID		= sTargetID.GaeaId;
@@ -3631,7 +3631,7 @@ void GLChar::BlockProc(const STARGETID& sTargetID, const SNATIVEID& SkillID /* =
 	NetMsg.wSkillLevel	= wSkillLevel;
 	SendToClient( &NetMsg );
 
-	// ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+	// ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 	//
 	GLMSG::SNETPC_ATTACK_BLOCKING_BRD NetMsgBrd;
 	NetMsgBrd.dwGaeaID	= m_dwGaeaID;
@@ -3660,18 +3660,18 @@ void GLChar::AvoidProc(const SNATIVEID& SkillID /* = NATIVE_NULL()*/, const WORD
 	}
 	else
 	{
-		// SP°¡ ºÎÁ·ÇÏÁö ¾ÊÀ»¶§¿¡´Â SP ¼Ò¸ğ½ÃÅ´.
+		// SPê°€ ë¶€ì¡±í•˜ì§€ ì•Šì„ë•Œì—ëŠ” SP ì†Œëª¨ì‹œí‚´.
 		//
 		if ( !bLowSP )
 		{
-			// Ä³¸¯ÅÍ°¡ ¹è¿î ½ºÅ³ Á¤º¸ °¡Á®¿È.
+			// ìºë¦­í„°ê°€ ë°°ìš´ ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 			SKILL_MAP_ITER learniter = m_ExpSkills.find ( SkillID.dwID );
 			if( learniter==m_ExpSkills.end() )
-				return;	// ¹è¿î ½ºÅ³ÀÌ ¾Æ´Ò °æ¿ì.
+				return;	// ë°°ìš´ ìŠ¤í‚¬ì´ ì•„ë‹ ê²½ìš°.
 
 			SCHARSKILL &sSkill = (*learniter).second;
 
-			//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+			//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 			PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( SkillID.wMainID, SkillID.wSubID );
 			if ( !pSkill )
 				return;
@@ -3692,7 +3692,7 @@ void GLChar::AvoidProc(const SNATIVEID& SkillID /* = NATIVE_NULL()*/, const WORD
 		}
 	}
 
-	// ÀÚ½Å¿¡°Ô.
+	// ìì‹ ì—ê²Œ.
 	GLMSG::SNETPC_ATTACK_AVOID NetMsg;
 	NetMsg.emTarCrow	= m_TargetID.emCrow;
 	NetMsg.dwTarID		= m_TargetID.GaeaId;
@@ -3700,7 +3700,7 @@ void GLChar::AvoidProc(const SNATIVEID& SkillID /* = NATIVE_NULL()*/, const WORD
 	NetMsg.wSkillLevel	= wSkillLevel;
 	SendToClient( &NetMsg );
 
-	// ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+	// ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 	//
 	GLMSG::SNETPC_ATTACK_AVOID_BRD NetMsgBrd;
 	NetMsgBrd.dwGaeaID	= m_dwGaeaID;
@@ -3720,7 +3720,7 @@ void GLChar::Heal_SendMessage(const int nHEAL, const DWORD dwHealFlag, const STA
 {
 	ToHeal( sTargetID, nHEAL, dwHealFlag );
 
-	// ÀÚ½Å¿¡°Ô.
+	// ìì‹ ì—ê²Œ.
 	GLMSG::SNETPC_ATTACK_HEAL NetMsg;
 	NetMsg.emTarCrow	= sTargetID.emCrow;
 	NetMsg.dwTarID		= sTargetID.GaeaId;
@@ -3731,7 +3731,7 @@ void GLChar::Heal_SendMessage(const int nHEAL, const DWORD dwHealFlag, const STA
 
 	if ( bBroad )
 	{
-		// ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+		// ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 		//
 		GLMSG::SNETPC_ATTACK_HEAL_BRD NetMsgBrd;
 		NetMsgBrd.dwGaeaID	= m_dwGaeaID;
@@ -3746,11 +3746,11 @@ void GLChar::Heal_SendMessage(const int nHEAL, const DWORD dwHealFlag, const STA
 
 void GLChar::Damage_SendMessage(const int nDAMAGE, const DWORD dwDamageFlag, const STARGETID& sTargetID, const bool bBroad)
 {
-	// ´ë»óÀÚ¿¡°Ô ´ë¹ÌÁö°ª Àû¿ë.
+	// ëŒ€ìƒìì—ê²Œ ëŒ€ë¯¸ì§€ê°’ ì ìš©.
 	//
 	const int nActualDamage = (int)ToDamage( sTargetID, nDAMAGE, dwDamageFlag );
 
-	// ÀÚ½Å¿¡°Ô.
+	// ìì‹ ì—ê²Œ.
 	GLMSG::SNETPC_ATTACK_DAMAGE NetMsg;
 	NetMsg.emTarCrow		= sTargetID.emCrow;
 	NetMsg.dwTarID			= sTargetID.GaeaId;
@@ -3761,7 +3761,7 @@ void GLChar::Damage_SendMessage(const int nDAMAGE, const DWORD dwDamageFlag, con
 
 	if ( bBroad )
 	{
-		// ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+		// ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 		//
 		GLMSG::SNETPC_ATTACK_DAMAGE_BRD NetMsgBrd;
 		NetMsgBrd.dwGaeaID		= m_dwGaeaID;
@@ -3853,8 +3853,8 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 	if ( pLand == NULL )
 		return;
 
-	// µ¥¹ÌÁö »êÃâ.
-	//				( sp ºÎÁ·½Ã µ¥¹ÌÁö °¨»ê. )
+	// ë°ë¯¸ì§€ ì‚°ì¶œ.
+	//				( sp ë¶€ì¡±ì‹œ ë°ë¯¸ì§€ ê°ì‚°. )
 	float	fDAMAGE_RATE(1.0f);
 	if ( bLowSP )
 		fDAMAGE_RATE *= (1-GLCONST_CHAR::fLOWSP_DAMAGE);
@@ -3863,7 +3863,7 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 	if ( nDAMAGE < 1 )
 		nDAMAGE = 1;
 
-	// ´ë·Ã Á¾·áÈÄ ¹«ÀûÅ¸ÀÓÀÌ¸é °ø°İ ¹«½Ã
+	// ëŒ€ë ¨ ì¢…ë£Œí›„ ë¬´ì íƒ€ì„ì´ë©´ ê³µê²© ë¬´ì‹œ
 	GLChar* pCHAR = GetChar(m_TargetID.GaeaId );
 	if ( pCHAR )
 	{
@@ -3871,7 +3871,7 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 			return;
 	}
 
-	// SP ¼Ò¸ğ.
+	// SP ì†Œëª¨.
 	//
 	if ( !bLowSP )
 	{
@@ -3889,7 +3889,7 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 			nDAMAGE = 1;
 	}
 
-    //! ÀÎÁõ±âÀÏ °æ¿ì¿¡´Â BroadcatingÀ» ÇÏÁö¾Ê´Â´Ù (ToDamage¿¡¼­ ´ë½Å º¸³¿)
+    //! ì¸ì¦ê¸°ì¼ ê²½ìš°ì—ëŠ” Broadcatingì„ í•˜ì§€ì•ŠëŠ”ë‹¤ (ToDamageì—ì„œ ëŒ€ì‹  ë³´ëƒ„)
     bool bBroad = true;
     ServerActor* pACTOR = GetTarget ( pLand, m_TargetID );
     if ( pACTOR )
@@ -3915,7 +3915,7 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 	EMSLOT emRHand = GetCurRHand();
 	EMSLOT emLHand = GetCurLHand();
 
-	// »óÅÂ ÀÌ»ó À¯¹ß.
+	// ìƒíƒœ ì´ìƒ ìœ ë°œ.
 	//
 	SITEM* pRHandItem = GET_SLOT_ITEMDATA(emRHand);
 	SITEM* pLHandItem = GET_SLOT_ITEMDATA(emLHand);
@@ -3924,7 +3924,7 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 	{
 		ITEM::SSATE_BLOW &sBlow = pRHandItem->sSuitOp.sBLOW;
 
-		// ¹ß»ı È®À² °è»ê.
+		// ë°œìƒ í™•ìœ¨ ê³„ì‚°.
 		//
 		short nBLOWRESIST = pACTOR->GETRESIST().GetElement ( STATE_TO_ELEMENT(sBlow.emTYPE) );
 		if ( nBLOWRESIST>99 )	nBLOWRESIST = 99;
@@ -3940,7 +3940,7 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 
 		if ( bBLOW )
 		{
-			// »óÅÂÀÌ»ó ¹ß»ı.
+			// ìƒíƒœì´ìƒ ë°œìƒ.
 			//	
 			SSTATEBLOW sSTATEBLOW;
 			float fLIFE = sBlow.fLIFE * fPOWER;
@@ -3953,7 +3953,7 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 
 			if ( pACTOR->STATEBLOW ( sSTATEBLOW ) )
 			{
-				// »óÅÂÀÌ»ó ¹ß»ı Msg.
+				// ìƒíƒœì´ìƒ ë°œìƒ Msg.
 				//
 				GLMSG::SNETPC_STATEBLOW_BRD NetMsgState;
 				NetMsgState.emCrow = m_TargetID.emCrow;
@@ -3964,11 +3964,11 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 				NetMsgState.fSTATE_VAR2 = sBlow.fVAR2;
                 NetMsgState.wSchool     = pACTOR->GetSchool();
 
-				// '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+				// 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 				//
 				pACTOR->SendMsgViewAround(&NetMsgState);
 
-				// ½ºÅ³ ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+				// ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 				if (m_TargetID.emCrow==CROW_PC)
                     SendToClient(pACTOR->GETCLIENTID(), &NetMsgState);
 			}
@@ -3978,7 +3978,7 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 	{
 		ITEM::SSATE_BLOW &sBlow = pLHandItem->sSuitOp.sBLOW;
 
-		// ¹ß»ı È®À² °è»ê.
+		// ë°œìƒ í™•ìœ¨ ê³„ì‚°.
 		//
 		short nBLOWRESIST = pACTOR->GETRESIST().GetElement ( STATE_TO_ELEMENT(sBlow.emTYPE) );
 		if ( nBLOWRESIST>99 )	nBLOWRESIST = 99;
@@ -3993,7 +3993,7 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 
 		if ( bBLOW )
 		{
-			// »óÅÂÀÌ»ó ¹ß»ı.
+			// ìƒíƒœì´ìƒ ë°œìƒ.
 			//	 
 			SSTATEBLOW sSTATEBLOW;
 			float fLIFE = sBlow.fLIFE * fPOWER;
@@ -4006,7 +4006,7 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 
 			if ( pACTOR->STATEBLOW ( sSTATEBLOW ) )
 			{
-				// »óÅÂÀÌ»ó ¹ß»ı Msg.
+				// ìƒíƒœì´ìƒ ë°œìƒ Msg.
 				//
 				GLMSG::SNETPC_STATEBLOW_BRD NetMsgState;
 				NetMsgState.emCrow = m_TargetID.emCrow;
@@ -4017,22 +4017,22 @@ void GLChar::DamageProc ( int nDAMAGE, const DWORD dwDamageFlag, const BOOL bLow
 				NetMsgState.fSTATE_VAR2 = sBlow.fVAR2;
                 NetMsgState.wSchool     = pACTOR->GetSchool();
 
-				// '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+				// 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 				//
 				pACTOR->SendMsgViewAround(&NetMsgState);
 
-				// ½ºÅ³ ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+				// ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 				if (m_TargetID.emCrow == CROW_PC)
                     SendToClient(pACTOR->GETCLIENTID(), &NetMsgState);
 			}
 		}
 	}
 
-	// °­ÇÑ Å¸°İ
+	// ê°•í•œ íƒ€ê²©
 	if ( dwDamageFlag & DAMAGE_TYPE_CRUSHING_BLOW ) 
 	{
 		STARGETID dwActorID = STARGETID(CROW_PC,m_dwGaeaID);
-		//	¼±µµ ÀÎÁõÁßÀÎÁö Ã¼Å©ÇØ¾ß µÊ
+		//	ì„ ë„ ì¸ì¦ì¤‘ì¸ì§€ ì²´í¬í•´ì•¼ ë¨
 		if ( pLand->m_bGuidBattleMap && pLand->m_pGuidance )
 		{
 			if ( pACTOR->GetCrow() == CROW_PC && pLand->m_pGuidance->m_dwCERTIFY_CHARID == pACTOR->GetCharID() )
@@ -4068,16 +4068,16 @@ void GLChar::DamageCurse(int nDAMAGE, const STARGETID& sACTOR, EMCROW emCrow)
     int nActualDamageHP = (int)-nDAMAGE;
     int nActualDamageMP(0);
     int nActualDamageSP(0);
-    //	Ã¼·Â ±ï´Â´Ù.(²À µ¥¹ÌÁö¸¸ °¡´ÉÇÑ°ÍÀº ¾Æ´Ï´Ù Èúµµ °¡´É);
+    //	ì²´ë ¥ ê¹ëŠ”ë‹¤.(ê¼­ ë°ë¯¸ì§€ë§Œ ê°€ëŠ¥í•œê²ƒì€ ì•„ë‹ˆë‹¤ íë„ ê°€ëŠ¥);
     VAR_BODY_POINT( sACTOR.emCrow, sACTOR.GaeaId, DAMAGE_TYPE_CURSE, nActualDamageHP, nActualDamageMP, nActualDamageSP );
 
-	// ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+	// ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 	//
 	GLMSG::SNETPC_SKILLFACT_BRD NetMsgBRD;
 	NetMsgBRD.emCrow = GetCrow();
 	NetMsgBRD.dwID = m_dwGaeaID;
 
-	//	½ºÅ³À» »ç¿ëÇÑ ÇàÀ§ÀÚ ¸¶Å·.
+	//	ìŠ¤í‚¬ì„ ì‚¬ìš©í•œ í–‰ìœ„ì ë§ˆí‚¹.
 	NetMsgBRD.sACTOR.emCrow = sACTOR.emCrow;
 	NetMsgBRD.sACTOR.dwID = sACTOR.GaeaId;
 
@@ -4103,7 +4103,7 @@ void GLChar::DamageReflectionProc(int nDAMAGE, const STARGETID& sACTOR)
 
 	const int nActualDamage = (int)ToDamage(sACTOR, nDAMAGE, 0);
 
-	// ÀÚ½Å¿¡°Ô.
+	// ìì‹ ì—ê²Œ.
 	GLMSG::SNETPC_ATTACK_DAMAGE NetMsg;
 	NetMsg.emTarCrow		= sACTOR.emCrow;
 	NetMsg.dwTarID			= sACTOR.GaeaId;
@@ -4112,7 +4112,7 @@ void GLChar::DamageReflectionProc(int nDAMAGE, const STARGETID& sACTOR)
     NetMsg.wSchool          = GetSchool();
 	SendToClient( &NetMsg );
 
-	// ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+	// ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 	//
 	GLMSG::SNETPC_ATTACK_DAMAGE_BRD NetMsgBrd;
 	NetMsgBrd.dwGaeaID		= m_dwGaeaID;
@@ -4182,8 +4182,8 @@ BOOL GLChar::AttackProcess ( float fElapsedTime )
 		SITEM* pItem = GLItemMan::GetInstance().GetItem( sLHandItem.GetRealNativeID().dwID );
 		if ( pItem )
 		{
-			// Table ID °¡ °°À» °æ¿ì¿¡¸¸ Index¸¦ º¯°æÇÑ´Ù;
-			// µ¥ÀÌÅÍ¸¦ ´Ã¸®Áö ¾Ê±â À§ÇÏ¿© Pet Á¤º¸¸¦ ÀÌ¿ëÇÑ´Ù;
+			// Table ID ê°€ ê°™ì„ ê²½ìš°ì—ë§Œ Indexë¥¼ ë³€ê²½í•œë‹¤;
+			// ë°ì´í„°ë¥¼ ëŠ˜ë¦¬ì§€ ì•Šê¸° ìœ„í•˜ì—¬ Pet ì •ë³´ë¥¼ ì´ìš©í•œë‹¤;
 			if ( RF_DISGUISE( m_EffSkillVarSet ).GetTableID() == pItem->sPet.sPetID.Mid() )
 				dwIndex = pItem->sPet.sPetID.Sid();
 		}
@@ -4197,7 +4197,7 @@ BOOL GLChar::AttackProcess ( float fElapsedTime )
 	if ( vecAniAttack.empty() )
 		return FALSE;
 
-	// °ø°İ ¸ğ¼Ç Á¾·ù°¡ º¯°æµÈ °ÍÀ¸·Î º¸ÀÓ. °ø°İ Ãë¼Ò. ( Àåºñ ÂûÅ¹. )
+	// ê³µê²© ëª¨ì…˜ ì¢…ë¥˜ê°€ ë³€ê²½ëœ ê²ƒìœ¼ë¡œ ë³´ì„. ê³µê²© ì·¨ì†Œ. ( ì¥ë¹„ ì°°íƒ. )
 	//
 	if ( vecAniAttack.size() <= m_dwANISUBSELECT )
 	{
@@ -4222,7 +4222,7 @@ BOOL GLChar::AttackProcess ( float fElapsedTime )
 		{
 			TurnAction ( GLAT_IDLE );
 
-			// ÀÚ½Å¿¡°Ô.
+			// ìì‹ ì—ê²Œ.
 			GLMSG::SNETPC_ATTACK_DAMAGE NetMsg;
 			NetMsg.emTarCrow		= m_TargetID.emCrow;
 			NetMsg.dwTarID			= m_TargetID.GaeaId;
@@ -4231,20 +4231,20 @@ BOOL GLChar::AttackProcess ( float fElapsedTime )
 			SendToClient( &NetMsg );
 			SendMsgViewAround(&NetMsg);
 
-			//// ¸ğ¼Ç º¯°æ.
+			//// ëª¨ì…˜ ë³€ê²½.
 			//GLMSG::SNET_ACTION_BRD NetMsgBrd;
 			//NetMsgBrd.emCrow = CROW_PC;
 			//NetMsgBrd.dwID = m_dwGaeaID;
 			//NetMsgBrd.emAction = GLAT_IDLE;
 			//m_pGLGaeaServer->SENDTOCLIENT ( m_dwClientID, &NetMsgBrd );
 
-			//// ¸ğ¼Ç º¯°æ (¸ğµÎ¿¡°Ô).
+			//// ëª¨ì…˜ ë³€ê²½ (ëª¨ë‘ì—ê²Œ).
 			//SendMsgViewAround ( (NET_MSG_GENERIC *) &NetMsgBrd );
 
 			return FALSE;
 		}
 
-		// °íÁ¤µÈ »óÅÂ¿¡¼­ÀÇ ¿¬¼Ó °ø°İÀ¸·Î ÀÎÇÑ µ¿±âÈ­ ¿ÀÂ÷°¡ ¹ß»ıÇÒ ¿©Áö°¡ ÀÖÀ¸¹Ç·Î °è¼ö¸¦ ½ºÅ³ ÂÊ°ú µ¿ÀÏÇÏ°Ô 2 -> 20À¸·Î Á¶Á¤;
+		// ê³ ì •ëœ ìƒíƒœì—ì„œì˜ ì—°ì† ê³µê²©ìœ¼ë¡œ ì¸í•œ ë™ê¸°í™” ì˜¤ì°¨ê°€ ë°œìƒí•  ì—¬ì§€ê°€ ìˆìœ¼ë¯€ë¡œ ê³„ìˆ˜ë¥¼ ìŠ¤í‚¬ ìª½ê³¼ ë™ì¼í•˜ê²Œ 2 -> 20ìœ¼ë¡œ ì¡°ì •;
 		int nAttackRange = pTARGET->GetBodyRadius() + GETBODYRADIUS() + GETATTACKRANGE() + static_cast<int>(GETSUM_RANGE_PSY_LONG()) + 20;
 		if ( nAttackRange < 0)
 			nAttackRange = pTARGET->GetBodyRadius() + GETBODYRADIUS() + 20;
@@ -4254,7 +4254,7 @@ BOOL GLChar::AttackProcess ( float fElapsedTime )
 		{
 			TurnAction ( GLAT_IDLE );
 
-			// ÀÚ½Å¿¡°Ô.
+			// ìì‹ ì—ê²Œ.
 			GLMSG::SNETPC_ATTACK_DAMAGE NetMsg;
 			NetMsg.emTarCrow		= m_TargetID.emCrow;
 			NetMsg.dwTarID			= m_TargetID.GaeaId;
@@ -4263,14 +4263,14 @@ BOOL GLChar::AttackProcess ( float fElapsedTime )
 			SendToClient( &NetMsg );
 			SendMsgViewAround(&NetMsg);
 
-			//// ¸ğ¼Ç º¯°æ.
+			//// ëª¨ì…˜ ë³€ê²½.
 			//GLMSG::SNET_ACTION_BRD NetMsgBrd;
 			//NetMsgBrd.emCrow = CROW_PC;
 			//NetMsgBrd.dwID = m_dwGaeaID;
 			//NetMsgBrd.emAction = GLAT_IDLE;
 			//m_pGLGaeaServer->SENDTOCLIENT ( m_dwClientID, &NetMsgBrd );
 
-			//// ¸ğ¼Ç º¯°æ (¸ğµÎ¿¡°Ô).
+			//// ëª¨ì…˜ ë³€ê²½ (ëª¨ë‘ì—ê²Œ).
 			//SendMsgViewAround ( (NET_MSG_GENERIC *) &NetMsgBrd );
 
 			return FALSE;
@@ -4278,7 +4278,7 @@ BOOL GLChar::AttackProcess ( float fElapsedTime )
 	}
 
 
-	// Æ¯Á¤ °ø°İ ¿¡´Ï¸ŞÀÌ¼Ç ¼³Á¤ ¼±ÅÃ.
+	// íŠ¹ì • ê³µê²© ì—ë‹ˆë©”ì´ì…˜ ì„¤ì • ì„ íƒ.
 	//
 	const SANIATTACK &sAniAttack = vecAniAttack[m_dwANISUBSELECT];
 	const DWORD dwThisKey = sAniAttack.m_dwSTime + static_cast<DWORD>(m_fattTIMER);
@@ -4301,7 +4301,7 @@ void GLChar::SummonCrow ( const SNATIVEID& sFamiliarID
 		return;
 	}
 
-	// ³×ºñ¿¡ ¼¼¿ï¼ö ÀÖ´ÂÁö °Ë»çÇÑ´Ù;
+	// ë„¤ë¹„ì— ì„¸ìš¸ìˆ˜ ìˆëŠ”ì§€ ê²€ì‚¬í•œë‹¤;
 	D3DXVECTOR3 vEventPos = GetPosition();
 	D3DXVECTOR3 vCollision;
 	if( pLand->IsCollisionNavi(
@@ -4321,8 +4321,8 @@ void GLChar::SummonCrow ( const SNATIVEID& sFamiliarID
 		}
 	}
 
-	// ÁÖÀÎÀÇ ¹«±â °­È­ È½¼ö¸¦ ±¸ÇÑ´Ù;
-	// ÁÖÀÎÀÇ ¹«±â ¼Ó¼ºÀ» ±¸ÇÑ´Ù;
+	// ì£¼ì¸ì˜ ë¬´ê¸° ê°•í™” íšŸìˆ˜ë¥¼ êµ¬í•œë‹¤;
+	// ì£¼ì¸ì˜ ë¬´ê¸° ì†ì„±ì„ êµ¬í•œë‹¤;
 	ITEM::SSATE_BLOW sSTATEBLOW;
 	EMSLOT emSlot = GetCurRHand();
 	SITEMCUSTOM& ItemCustom = m_PutOnItems[ emSlot ];
@@ -4393,7 +4393,7 @@ void GLChar::SummonCrow ( const SNATIVEID& sFamiliarID
 		return;
 	}
 
-	// ÁÖº¯ Å¬¶óÀÌ¾ğÆ®¿¡ ·£µåÀÌº¥Æ® µî·Ï ¹× ¼Û½Å;
+	// ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ì— ëœë“œì´ë²¤íŠ¸ ë“±ë¡ ë° ì†¡ì‹ ;
 	pEventInfo->RegisterViewAroundPC( m_pGaeaServer );
 }
 
@@ -4484,9 +4484,9 @@ void GLChar::HireBasicSummon ( WORD wMainID, WORD wSubID )
 		return;
 	}
 
-	/// º¯°æ °¡´ÉÇÑ Ä³¸¯ÅÍÀÎÁö °Ë»ç;
+	/// ë³€ê²½ ê°€ëŠ¥í•œ ìºë¦­í„°ì¸ì§€ ê²€ì‚¬;
 
-	// ¼ÒÈ¯ ÆĞ½Ãºê °Ë»ç;
+	// ì†Œí™˜ íŒ¨ì‹œë¸Œ ê²€ì‚¬;
 	if ( !m_sSummonable.bSummonable )
 	{
 		msgFC.emFC = EMFAILED_HIRE_SUMMON_DONT_LEARN_PASSIVE;
@@ -4495,7 +4495,7 @@ void GLChar::HireBasicSummon ( WORD wMainID, WORD wSubID )
 		return;
 	}
 
-	// Crow °Ë»ç;
+	// Crow ê²€ì‚¬;
 	SNATIVEID sTempSummonID = SNATIVEID( wMainID, wSubID );
 	PCROWDATA pCrowData = GLCrowDataMan::GetInstance().GetCrowData (
 		sTempSummonID );
@@ -4507,7 +4507,7 @@ void GLChar::HireBasicSummon ( WORD wMainID, WORD wSubID )
 		return;
 	}
 
-	// ÇöÀç ¼ÒÈ¯ ÆĞ½Ãºê ½ºÅ³ÀÌ ¼ÒÈ¯ÇÒ ¼ö ÀÖ´Â CrowÀÎÁö ÆÇº°;
+	// í˜„ì¬ ì†Œí™˜ íŒ¨ì‹œë¸Œ ìŠ¤í‚¬ì´ ì†Œí™˜í•  ìˆ˜ ìˆëŠ” Crowì¸ì§€ íŒë³„;
 	DWORD dwCrowLevel = static_cast< DWORD >( pCrowData->GetLevel() );
 	DWORD dwMaxCrowLevel = (m_sSummonable.dwSummonLevel+1)*
 		AISystem::GLFSMContainer::Instance()->GetHireSummonLevelInterval();
@@ -4519,36 +4519,36 @@ void GLChar::HireBasicSummon ( WORD wMainID, WORD wSubID )
 		return;
 	}
 
-	// º¯°æµÉ °æ¿ì °í¿ë¼ÒÈ¯¼ö¸¦ Á×ÀÎ´Ù;
+	// ë³€ê²½ë  ê²½ìš° ê³ ìš©ì†Œí™˜ìˆ˜ë¥¼ ì£½ì¸ë‹¤;
 	if ( m_sBasicSummonID != SNATIVEID( wMainID, wSubID ) &&
 		m_sSummonable.hireInfo.bSummoning )
 	{
 		KillAllHireChildCrow ();
 	}
 
-	// º¯°æ;
+	// ë³€ê²½;
 	m_sBasicSummonID = SNATIVEID( wMainID, wSubID );
 
-	// Å¬¶óÀÌ¾ğÆ®ÀÇ m_sBasicSummonID¸¦ º¯°æ½ÃÅ²´Ù ( GaeaID´Â NULL );
+	// í´ë¼ì´ì–¸íŠ¸ì˜ m_sBasicSummonIDë¥¼ ë³€ê²½ì‹œí‚¨ë‹¤ ( GaeaIDëŠ” NULL );
 	MsgSendUpdateHireSummonState( 0, m_sBasicSummonID );
 
 	/*SKILL_MAP_ITER iter = m_ExpSkills.begin();
 	SKILL_MAP_ITER iterEnd = m_ExpSkills.end();
 	for ( ; iter != iterEnd ; ++iter )
 	{
-		// ¹è¿î ½ºÅ³ Á¤º¸ °¡Á®¿À±â;
+		// ë°°ìš´ ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜¤ê¸°;
 		SCHARSKILL sSkill = iter->second;
 		SNATIVEID sSkillID = sSkill.sNativeID;
 		WORD wSkillLevel = sSkill.wLevel;
 
-		// ½ºÅ³ Á¤º¸;
+		// ìŠ¤í‚¬ ì •ë³´;
 		PGLSKILL pSkill =
 			GLSkillMan::GetInstance().GetData(
 			sSkillID.wMainID, sSkillID.wSubID );
 		if ( !pSkill )
 			continue;
 
-		// ¼ÒÈ¯ ½ºÅ³ °Ë»ö;
+		// ì†Œí™˜ ìŠ¤í‚¬ ê²€ìƒ‰;
 		if ( pSkill->m_sSPECIAL_SKILL.emSSTYPE == SKILL::EMSSTYPE_SUMMONS )
 		{
 			if ( wSkillLevel >= 0 && wSkillLevel < MAX_LEVEL )
@@ -4556,15 +4556,15 @@ void GLChar::HireBasicSummon ( WORD wMainID, WORD wSubID )
 				SKILL::SCREATURE_LVL sCreatureLVL =
 					pSkill->m_sSPECIAL_SKILL.sCREATURE_LVL[ wSkillLevel ];
 
-				// ½ºÅ³ ID°¡ NULLÀÌ¾î¾ß¸¸ °í¿ë ¼ÒÈ¯¼ö °ü·Ã ½ºÅ³ÀÌ´Ù;
-				// °í¿ë ¼ÒÈ¯¼ö °ü·Ã ½ºÅ³ÀÌ µÎ°³ ÀÌ»óÀÌ´õ¶óµµ Ã¹¹øÂ° °Ë»öµÇ´Â;
-				// ½ºÅ³À» »ç¿ëÇÏµµ·Ï ÇÑ´Ù;
+				// ìŠ¤í‚¬ IDê°€ NULLì´ì–´ì•¼ë§Œ ê³ ìš© ì†Œí™˜ìˆ˜ ê´€ë ¨ ìŠ¤í‚¬ì´ë‹¤;
+				// ê³ ìš© ì†Œí™˜ìˆ˜ ê´€ë ¨ ìŠ¤í‚¬ì´ ë‘ê°œ ì´ìƒì´ë”ë¼ë„ ì²«ë²ˆì§¸ ê²€ìƒ‰ë˜ëŠ”;
+				// ìŠ¤í‚¬ì„ ì‚¬ìš©í•˜ë„ë¡ í•œë‹¤;
 				if ( !sCreatureLVL.sID.IsValidNativeID() )
 				{
-					// ¸ğµç ¼ÒÈ¯¼ö¸¦ Á×ÀÎ´Ù;
+					// ëª¨ë“  ì†Œí™˜ìˆ˜ë¥¼ ì£½ì¸ë‹¤;
 					RemoveAllChildCrow();
 
-					// ¼ÒÈ¯;
+					// ì†Œí™˜;
 					if ( m_sSummonable.bSummonable &&
 						m_sSummonable.hireInfo.bSummoning )
 					{
@@ -4675,8 +4675,8 @@ CEVENT_NODE_SERVER_SUMMONGATE* GLChar::GetSummonEventInfo(PGLSKILL pSkill, const
         return NULL;
     }
 
-	// ÁÖÀÎÀÇ ¹«±â °­È­ È½¼ö¸¦ ±¸ÇÑ´Ù.
-	// ÁÖÀÎÀÇ ¹«±â ¼Ó¼ºÀ» ±¸ÇÑ´Ù.
+	// ì£¼ì¸ì˜ ë¬´ê¸° ê°•í™” íšŸìˆ˜ë¥¼ êµ¬í•œë‹¤.
+	// ì£¼ì¸ì˜ ë¬´ê¸° ì†ì„±ì„ êµ¬í•œë‹¤.
 	ITEM::SSATE_BLOW	sSTATEBLOW;
 	EMSLOT				emSlot      		= GetCurRHand();
 	SITEMCUSTOM&		ItemCustom			= m_PutOnItems[emSlot];
@@ -4710,14 +4710,14 @@ CEVENT_NODE_SERVER_SUMMONGATE* GLChar::GetSummonEventInfo(PGLSKILL pSkill, const
 	pEventInfo->m_dwType				= pSkill->m_sSPECIAL_SKILL.sCREATURE_LVL[sSkill.wLevel].dwType;
 	pEventInfo->m_bEventSkill			= pSkill->m_sSPECIAL_SKILL.sCREATURE_LVL[sSkill.wLevel].bEventSkill;
 	pEventInfo->m_fSummonRemainedTime 	= fSummonRemaindTime;
-	pEventInfo->m_fOwnerIncHP           = m_fBasicRateHP;                						// ½ÃÀüÀÚÀÇ  HP È¸º¹À²
-	pEventInfo->m_wOwnerAttack          = GETSUMMONDAMGE();		     							// ½ÃÀüÀÚÀÇ  °ø°İ·Â
-	pEventInfo->m_wOwnerDefense         = m_nDEFENSE_SKILL;          							// ½ÃÀüÀÚÀÇ  ¹æ¾î·Â
-	pEventInfo->m_cOwnerWeaponsGrade    = cGrade;                    							// ½ÃÀüÀÚÀÇ  ¹«±â °­È­
-	pEventInfo->m_sOwnerBlow            = sSTATEBLOW;                							// ½ÃÀüÀÚÀÇ  ¹«±â ¼Ó¼º
-	pEventInfo->m_wOwnerSchool          = m_wSchool;                 							// ½ÃÀüÀÚÀÇ  ÇĞ¿ø
+	pEventInfo->m_fOwnerIncHP           = m_fBasicRateHP;                						// ì‹œì „ìì˜  HP íšŒë³µìœ¨
+	pEventInfo->m_wOwnerAttack          = GETSUMMONDAMGE();		     							// ì‹œì „ìì˜  ê³µê²©ë ¥
+	pEventInfo->m_wOwnerDefense         = m_nDEFENSE_SKILL;          							// ì‹œì „ìì˜  ë°©ì–´ë ¥
+	pEventInfo->m_cOwnerWeaponsGrade    = cGrade;                    							// ì‹œì „ìì˜  ë¬´ê¸° ê°•í™”
+	pEventInfo->m_sOwnerBlow            = sSTATEBLOW;                							// ì‹œì „ìì˜  ë¬´ê¸° ì†ì„±
+	pEventInfo->m_wOwnerSchool          = m_wSchool;                 							// ì‹œì „ìì˜  í•™ì›
 	pEventInfo->m_sEvent                = STARGETID( CROW_PC, dwLandEventGUID, vEventPos );
-	pEventInfo->m_sTarget               = STARGETID( CROW_MOB, EMTARGET_NULL, vEventPos );		// Áö¸éÀ§Ä¡¹Ç·Î Å¸°ÙÀº ¾øÀ½
+	pEventInfo->m_sTarget               = STARGETID( CROW_MOB, EMTARGET_NULL, vEventPos );		// ì§€ë©´ìœ„ì¹˜ë¯€ë¡œ íƒ€ê²Ÿì€ ì—†ìŒ
 	pEventInfo->m_emNeedItemAtt		    = pSkill->m_sBASIC.emUSE_RITEM;
 	return pEventInfo;
 } //GLChar::GetSummonEventInfo
@@ -4728,7 +4728,7 @@ void GLChar::SkillSummon( PGLSKILL pSkill, const SCHARSKILL& sSkill )
 	if ( pLand == NULL )
 		return;
 
-	// ³×ºñ¿¡ ¼¼¿ï¼ö ÀÖ´ÂÁö °Ë»çÇÑ´Ù
+	// ë„¤ë¹„ì— ì„¸ìš¸ìˆ˜ ìˆëŠ”ì§€ ê²€ì‚¬í•œë‹¤
 	D3DXVECTOR3		vEventPos = m_TargetID.vPos;
 	D3DXVECTOR3		vCollision;
 	if( pLand->IsCollisionNavi ( vEventPos+D3DXVECTOR3(0,+10,0), vEventPos+D3DXVECTOR3(0,-10,0), vCollision ) )
@@ -4753,7 +4753,7 @@ void GLChar::SkillSummon( PGLSKILL pSkill, const SCHARSKILL& sSkill )
 		return;
 	}
 
-	// ÁÖº¯ Å¬¶óÀÌ¾ğÆ®¿¡ ·£µåÀÌº¥Æ® ¼Û½Å
+	// ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ì— ëœë“œì´ë²¤íŠ¸ ì†¡ì‹ 
     pEventInfo->RegisterViewAroundPC(m_pGaeaServer);
     
 } //GLChar::SkillSummon
@@ -4764,9 +4764,9 @@ void GLChar::SkillBasicProc_Land( PGLSKILL pSkill, const SCHARSKILL& sSkill )
 	if ( pLand == NULL )
 		return;
 
-	switch( pSkill->m_sSPECIAL_SKILL.emSSTYPE )				// Æ¯¼ö¹ßµ¿½ºÅ³
+	switch( pSkill->m_sSPECIAL_SKILL.emSSTYPE )				// íŠ¹ìˆ˜ë°œë™ìŠ¤í‚¬
 	{
-	case SKILL::EMSSTYPE_SUMMONS:							// ¼ÒÈ¯
+	case SKILL::EMSSTYPE_SUMMONS:							// ì†Œí™˜
 		SkillSummon( pSkill, sSkill );
 		break;
 	} //switch
@@ -4777,7 +4777,7 @@ void GLChar::SkillBasicProc_Land( PGLSKILL pSkill, const SCHARSKILL& sSkill )
  */
 void GLChar::SkillBasicProc( PGLSKILL pSkill, const SCHARSKILL& sSkill, const WORD& wTARNUM, const STARID* sTARIDS )
 {
-	switch( pSkill->m_sBASIC.emIMPACT_TAR )			//  Note : Áö¸éÀ§Ä¡ ½ºÅ³¿¡´ëÇÑ Ã³¸®.
+	switch( pSkill->m_sBASIC.emIMPACT_TAR )			//  Note : ì§€ë©´ìœ„ì¹˜ ìŠ¤í‚¬ì—ëŒ€í•œ ì²˜ë¦¬.
 	{
 	case TAR_LAND:
 		SkillBasicProc_Land( pSkill, sSkill );
@@ -4799,7 +4799,7 @@ void GLChar::ReactDamage( ServerActor* pAttacker, DWORD dwDamageFlags )
 		
 		DWORD		dwFlags = MOVE_OPTION_SHOW_EFF | MOVE_OPTION_NOT_TURN_IDLE;
 		if( !MoveTo( &vPos, true, dwFlags ) )
-			MoveTo( &pAttacker->GetPosition(), true, dwFlags );			// ¿ì¼±Àº µ¥¹ÌÁö¸¦ ÇÃ·¡±×·Î ÀÌµ¿¿¡ °ü·ÃÇØ¼­ Á¤¸®ÇÊ¿ä, ÇÊ¿äÇÏ´Ù¸é..
+			MoveTo( &pAttacker->GetPosition(), true, dwFlags );			// ìš°ì„ ì€ ë°ë¯¸ì§€ë¥¼ í”Œë˜ê·¸ë¡œ ì´ë™ì— ê´€ë ¨í•´ì„œ ì •ë¦¬í•„ìš”, í•„ìš”í•˜ë‹¤ë©´..
 	} //if
 } //GLChar::ReactDamage
 
@@ -4818,7 +4818,7 @@ void GLChar::ApplySkillTarget_HP( PGLSKILL			pSkill,
 	if ( pLand == NULL )
 		return;
 
-	//	´ë»ó¿¡°Ô ÇÇÇØ¸¦ ÁÖ´Â ½ºÅ³.
+	//	ëŒ€ìƒì—ê²Œ í”¼í•´ë¥¼ ì£¼ëŠ” ìŠ¤í‚¬.
 	if ( sSKILL_DATA.fBASIC_VAR < 0.0f )
 	{
 		const SNATIVEID baseMapID(pLand->GetBaseMapID());
@@ -4838,7 +4838,7 @@ void GLChar::ApplySkillTarget_HP( PGLSKILL			pSkill,
 
 		nHP = -nHP;
 	}
-	else //	´ë»óÀ» È¸º¹½ÃÄÑ ÁÖ´Â ½ºÅ³.
+	else //	ëŒ€ìƒì„ íšŒë³µì‹œì¼œ ì£¼ëŠ” ìŠ¤í‚¬.
 	{
 		int nDX = pACTOR->GetMaxHP() - pACTOR->GetNowHP();
 		nHP += (int) min(nDX,sSKILL_DATA.fBASIC_VAR) + m_nHP_ADD;
@@ -4849,11 +4849,11 @@ void GLChar::ApplySkillTarget_MP( PGLSKILL pSkill, SKILL::CDATA_LVL& sSKILL_DATA
 {
 	if ( sSKILL_DATA.fBASIC_VAR < 0.0f )
 	{
-		short		nRESIST = min( 99, pACTOR->GETRESIST().GetElement(pSkill->m_sAPPLY.emELEMENT) );		//	ÀúÇ×Ä¡.
+		short		nRESIST = min( 99, pACTOR->GETRESIST().GetElement(pSkill->m_sAPPLY.emELEMENT) );		//	ì €í•­ì¹˜.
 		int			nVAR	= int( -sSKILL_DATA.fBASIC_VAR );
 		nMP -= (int)( nVAR - ( nVAR * nRESIST / 100.0f * GLCONST_CHAR::fRESIST_G ) );
 	}
-	else //	´ë»óÀ» È¸º¹½ÃÄÑ ÁÖ´Â ½ºÅ³.
+	else //	ëŒ€ìƒì„ íšŒë³µì‹œì¼œ ì£¼ëŠ” ìŠ¤í‚¬.
 	{
 		int			nDX = pACTOR->GetMaxMP() - pACTOR->GetNowMP();
 		nMP += (int)min( nDX, sSKILL_DATA.fBASIC_VAR ) + m_nMP_ADD;
@@ -4868,7 +4868,7 @@ void GLChar::ApplySkillTarget_SP( PGLSKILL pSkill, SKILL::CDATA_LVL& sSKILL_DATA
 		int			nVAR	= int( -sSKILL_DATA.fBASIC_VAR );
 		nSP -= (int)( nVAR - ( nVAR * nRESIST / 100.0f * GLCONST_CHAR::fRESIST_G ) );
 	}
-	else //	´ë»óÀ» È¸º¹½ÃÄÑ ÁÖ´Â ½ºÅ³.
+	else //	ëŒ€ìƒì„ íšŒë³µì‹œì¼œ ì£¼ëŠ” ìŠ¤í‚¬.
 	{
 		int			nDX = pACTOR->GetMaxSP() - pACTOR->GetNowSP();
 		nSP += (int)min( nDX, sSKILL_DATA.fBASIC_VAR ) + m_nSP_ADD;
@@ -4883,7 +4883,7 @@ void GLChar::ApplySkillTarget_SpecToMob( const EMSPEC_ADDON&	emSpec,
 										 int*					Vars )
 {
 	GLCrow* pCrow = dynamic_cast<GLCrow*>( pACTOR );
-	// ¸÷ÀÏ °æ¿ì ½ºÅ³ È¿°ú ºñÀ² Àû¿ë. by luxes.
+	// ëª¹ì¼ ê²½ìš° ìŠ¤í‚¬ íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	switch( emSpec )
 	{
 	case EMSPECA_PUSHPULL:
@@ -4894,7 +4894,7 @@ void GLChar::ApplySkillTarget_SpecToMob( const EMSPEC_ADDON&	emSpec,
 			break;
 
 		if (sc::Random::RANDOM_POS() > sSKILL_SPEC.fVAR2 * sSKILL_SPEC.fRate2)
-            break;	// ¹ß»ıÈ®À² Àû¿ë.
+            break;	// ë°œìƒí™•ìœ¨ ì ìš©.
 		dwDamageFlag |= DAMAGE_TYPE_SHOCK;
 		break;
 
@@ -4917,7 +4917,7 @@ void GLChar::ApplySkillTarget_SpecToMob( const EMSPEC_ADDON&	emSpec,
 			// if ( pCrow->m_pCrowData->m_bNoAllPenalty )
 			if ( pCrow->IsNoAllPenalty() )
 			{
-				pACTOR->SetMaxHpRate(1.0f);  //ºÒ¸®ÇÑ È¿°ú ¹æÁöÀÎ ¸÷Àº °í¸®È¿°ú ¹æÁö
+				pACTOR->SetMaxHpRate(1.0f);  //ë¶ˆë¦¬í•œ íš¨ê³¼ ë°©ì§€ì¸ ëª¹ì€ ê³ ë¦¬íš¨ê³¼ ë°©ì§€
 				break;
 			}
             const float fMaxHP = static_cast<float>(GetMaxHP());
@@ -4928,7 +4928,7 @@ void GLChar::ApplySkillTarget_SpecToMob( const EMSPEC_ADDON&	emSpec,
             const int fDamage = static_cast<int>(fActorOldHP - ( fActorMaxHP * fNoWHP / fMaxHP ));
             if( fDamage > 0 )
             {
-                Vars[IDX_HP] -= fDamage;  //ÃÖ´ë HP¸¦ º¯°æÇÏ±âÀü¿¡ µ¥¹ÌÁö È¿°ú¸¦ ÁÜÀ¸·Î½á µ¥¹ÌÁö Ç¥½Ã¸¦ ÇÒ ¼ö ÀÖ°ÔÇÔ(¾îÂ÷ÇÇ ½ÇÁ¦ ±ïÀÌ´Â HP·®Àº µ¿ÀÏ)
+                Vars[IDX_HP] -= fDamage;  //ìµœëŒ€ HPë¥¼ ë³€ê²½í•˜ê¸°ì „ì— ë°ë¯¸ì§€ íš¨ê³¼ë¥¼ ì¤Œìœ¼ë¡œì¨ ë°ë¯¸ì§€ í‘œì‹œë¥¼ í•  ìˆ˜ ìˆê²Œí•¨(ì–´ì°¨í”¼ ì‹¤ì œ ê¹ì´ëŠ” HPëŸ‰ì€ ë™ì¼)
             }
 			pACTOR->SetMaxHpRate( fNoWHP / fMaxHP );
 		}
@@ -4962,16 +4962,16 @@ void GLChar::ApplySkillTarget_SpecToMobElse( const EMSPEC_ADDON&	emSpec,
             break;
 
 		if( sc::Random::RANDOM_POS() > sSKILL_SPEC.fVAR2 )
-            break;	// ¹ß»ıÈ®À² Àû¿ë.
+            break;	// ë°œìƒí™•ìœ¨ ì ìš©.
 		
 		dwDamageFlag |= DAMAGE_TYPE_SHOCK;
 		break;
 
-    case EMSPECA_VEHICLE_GETOFF: //ºÀÁÖ
+    case EMSPECA_VEHICLE_GETOFF: //ë´‰ì£¼
 		if( !pACTOR->IsValidBody() )
             break;
 
-        if( sc::Random::RANDOM_POS() < sSKILL_SPEC.fVAR1 )   // È¿°ú Àû¿ë ¼º°øÀ²
+        if( sc::Random::RANDOM_POS() < sSKILL_SPEC.fVAR1 )   // íš¨ê³¼ ì ìš© ì„±ê³µìœ¨
         {
 			GLChar *pTargetChar = dynamic_cast<GLChar *>(pACTOR);
 			if (pTargetChar)
@@ -5012,7 +5012,7 @@ void GLChar::ApplySkillTarget_SpecToMobElse( const EMSPEC_ADDON&	emSpec,
             const int fDamage = static_cast<int>(fActorOldHP - ( fActorMaxHP * fNoWHP / fMaxHP ));
             if( fDamage > 0 )
             {
-                Vars[IDX_HP] -= fDamage;  //ÃÖ´ë HP¸¦ º¯°æÇÏ±âÀü¿¡ µ¥¹ÌÁö È¿°ú¸¦ ÁÜÀ¸·Î½á µ¥¹ÌÁö Ç¥½Ã¸¦ ÇÒ ¼ö ÀÖ°ÔÇÔ(¾îÂ÷ÇÇ ½ÇÁ¦ ±ïÀÌ´Â HP·®Àº µ¿ÀÏ)
+                Vars[IDX_HP] -= fDamage;  //ìµœëŒ€ HPë¥¼ ë³€ê²½í•˜ê¸°ì „ì— ë°ë¯¸ì§€ íš¨ê³¼ë¥¼ ì¤Œìœ¼ë¡œì¨ ë°ë¯¸ì§€ í‘œì‹œë¥¼ í•  ìˆ˜ ìˆê²Œí•¨(ì–´ì°¨í”¼ ì‹¤ì œ ê¹ì´ëŠ” HPëŸ‰ì€ ë™ì¼)
             }
 			pACTOR->SetMaxHpRate( fNoWHP / fMaxHP );
 		}
@@ -5025,7 +5025,7 @@ void GLChar::ApplySkillTarget_SpecToMobElse( const EMSPEC_ADDON&	emSpec,
 
 void GLChar::ApplySkillTarget_Spec( PGLSKILL pSkill, WORD wSKILL_LVL, ServerActor* pACTOR, DWORD& dwDamageFlag, int* nGather, int* Vars )
 {
-	// ½ºÅ³ Æ¯¼ö ±â´É.
+	// ìŠ¤í‚¬ íŠ¹ìˆ˜ ê¸°ëŠ¥.
 	for ( DWORD k = 0; k < pSkill->m_sAPPLY.vecSPEC.size(); ++k )
 	{
 		const SKILL::SSPEC&		sSKILL_SPEC = pSkill->m_sAPPLY.vecSPEC[k].sSPEC[wSKILL_LVL];
@@ -5047,7 +5047,7 @@ void GLChar::ApplySkillTargetCrushingBlow( const SKILL::SSPEC&	sSKILL_SPEC,
     if( !pACTOR->IsValidBody() )
         return;
 
-	if( pACTOR->GetCrow() == CROW_MOB )			// ¸÷ÀÏ °æ¿ì ½ºÅ³ È¿°ú ºñÀ² Àû¿ë. by luxes.
+	if( pACTOR->GetCrow() == CROW_MOB )			// ëª¹ì¼ ê²½ìš° ìŠ¤í‚¬ íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	{
 		GLCrow*		pMob = dynamic_cast<GLCrow*>( pACTOR );
 		if( pMob->IsCheckedActFlags( EMCROWACT_POSHOLD | EMCROWACT_DIRHOLD ) ||
@@ -5071,19 +5071,19 @@ void GLChar::ApplySkillTargetRebirth( ServerActor*			pTarget,
 {
 	if( pTarget->GetCrow() == CROW_PC )
 	{
-        // ¿ÀÁ÷ Á×Àº ´ë»ó¿¡°Ô¸¸ ºÎÈ° ½ºÅ³À» »ç¿ëÇÒ ¼ö ÀÖ´Ù.;
+        // ì˜¤ì§ ì£½ì€ ëŒ€ìƒì—ê²Œë§Œ ë¶€í™œ ìŠ¤í‚¬ì„ ì‚¬ìš©í•  ìˆ˜ ìˆë‹¤.;
 		GLChar*		pPC = dynamic_cast<GLChar*>( pTarget );
 		if( pPC && pPC->IsActState(EM_ACT_DIE))
 		{
 			if( pPC->IsCTFPlayer() )
 			{
-				if( GetSchool() != pPC->GetSchool() )		//CTF¿¡¼­´Â °°Àº ÇĞ¿ø»ı¸¸ ºÎÈ°ÇÒ ¼ö ÀÖ´Ù.
+				if( GetSchool() != pPC->GetSchool() )		//CTFì—ì„œëŠ” ê°™ì€ í•™ì›ìƒë§Œ ë¶€í™œí•  ìˆ˜ ìˆë‹¤.
 					return;
 
 				CTFRebirthTo();
 			} //if
 
-            // ½ºÅ³ ºÎÈ°°¡´É »óÅÂ·Î º¯°æ;
+            // ìŠ¤í‚¬ ë¶€í™œê°€ëŠ¥ ìƒíƒœë¡œ ë³€ê²½;
 			pPC->Receive_ResurrectSkill(sSKILL_SPEC.fVAR1*100.0f);
 		} //if
 	} //if
@@ -5106,7 +5106,7 @@ void GLChar::ApplySkillTargetStigma(const STARGETID& sTARID, const SKILL::SSPEC&
             return;
 
 		switch ( pACTOR->GetCrow() )
-		{ // ½ÇÁ¦ µî·Ï Àü¿¡ ¹Ì¸® ÇÑ¹ø µî·Ï ÇØÁÖ´Â ÀÌÀ¯´Â ApplySkill ÀÚÃ¼ ³»¾Ö¼­ ³«ÀÎ °Ë»ç¸¦ ÇÔ;
+		{ // ì‹¤ì œ ë“±ë¡ ì „ì— ë¯¸ë¦¬ í•œë²ˆ ë“±ë¡ í•´ì£¼ëŠ” ì´ìœ ëŠ” ApplySkill ìì²´ ë‚´ì• ì„œ ë‚™ì¸ ê²€ì‚¬ë¥¼ í•¨;
 		case CROW_MOB:
 			{
 				GLCrow* const pCrow = (GLCrow*)pACTOR;
@@ -5186,9 +5186,9 @@ void GLChar::ApplySkillTargetSkillLink(const STARGETID& sSelectTARID, const STAR
 	SKILL::CDATA_LVL&	sSKILL_DATA	= sSAPPLY.sDATA_LVL[sSkill.wLevel];
 	SSKILLACT			sSKILLACT;
 	SSKILLACTEX			sSKILLACTEX;
-	STARID				sTARID;	// Ãß°¡ ¹ßµ¿½ºÅ³ Å¸°Ù;
+	STARID				sTARID;	// ì¶”ê°€ ë°œë™ìŠ¤í‚¬ íƒ€ê²Ÿ;
 
-	// ÀÚ±â ÀÚ½Å ¶Ç´Â Å¸°Ù ÀÌ¿Ü¿¡´Â Àû¿ëµÇÁö ¾Ê´Â´Ù;
+	// ìê¸° ìì‹  ë˜ëŠ” íƒ€ê²Ÿ ì´ì™¸ì—ëŠ” ì ìš©ë˜ì§€ ì•ŠëŠ”ë‹¤;
 	if( emTarget == TAR_SELF )
 	{
 		sTARID.SET( STARGETID( CROW_PC, m_dwGaeaID ) );
@@ -5227,7 +5227,7 @@ void GLChar::ApplySkillTargetSkillLink(const STARGETID& sSelectTARID, const STAR
 			break;
 		}
 
-		if ( CalcBlocking(pACTOR, nVarsArray[IDX_HP], pLinkSkill, sSkill.wLevel) == true ) // Note : ºí·ÎÅ· °Ë»ç
+		if ( CalcBlocking(pACTOR, nVarsArray[IDX_HP], pLinkSkill, sSkill.wLevel) == true ) // Note : ë¸”ë¡œí‚¹ ê²€ì‚¬
 		{
 			BlockProc(sTARID, sSPEC.dwNativeID, sSkill.wLevel);
 			return;
@@ -5392,7 +5392,7 @@ void GLChar::ApplySkillTarget_Special( PGLSKILL					pSkill,
 									   SSKILLACTEX&				sSKILLACTEX, 
 									   BOOL& bStigmaEffect  )
 {
-	for ( DWORD k = 0; k < pSkill->m_sAPPLY.vecSPEC.size(); ++k )					// ½ºÅ³ Æ¯¼ö ±â´É.
+	for ( DWORD k = 0; k < pSkill->m_sAPPLY.vecSPEC.size(); ++k )					// ìŠ¤í‚¬ íŠ¹ìˆ˜ ê¸°ëŠ¥.
 	{
 		const SKILL::SSPEC_ADDON&		sSpecAddOn	= pSkill->m_sAPPLY.vecSPEC[k];
 		const SKILL::SSPEC&				sSPEC = sSpecAddOn.sSPEC[sSkill.wLevel];
@@ -5402,7 +5402,7 @@ void GLChar::ApplySkillTarget_Special( PGLSKILL					pSkill,
 
 		switch( sSpecAddOn.emSPEC )
 		{
-		case EMSPECA_RECBLOW:			// »óÅÂ ÀÌ»ó Ä¡·á.
+		case EMSPECA_RECBLOW:			// ìƒíƒœ ì´ìƒ ì¹˜ë£Œ.
 			sSKILLACTEX.dwCUREFLAG |= sSPEC.dwFLAG;
 			break;
 
@@ -5485,7 +5485,7 @@ void GLChar::ApplySkillSummons( PGLSKILL pSkill, const SCHARSKILL& sSkill, const
     }
 
 	D3DXVECTOR3			vEventPos;
-	if ( pACTOR->GetCrow() == GetCrow() && pACTOR->GetGaeaID() == GetGaeaID() )			// Note : ´ë»óÀÌ ÀÚ±â ÀÚ½ÅÀÌ¶ó¸é Å¸°ÙÆ÷ÀÎÆ®¿¡ ¼ÒÈ¯ÇÑ´Ù.
+	if ( pACTOR->GetCrow() == GetCrow() && pACTOR->GetGaeaID() == GetGaeaID() )			// Note : ëŒ€ìƒì´ ìê¸° ìì‹ ì´ë¼ë©´ íƒ€ê²Ÿí¬ì¸íŠ¸ì— ì†Œí™˜í•œë‹¤.
 	{
 		vEventPos = m_TargetID.vPos;
 	}
@@ -5507,11 +5507,11 @@ void GLChar::ApplySkillSummons( PGLSKILL pSkill, const SCHARSKILL& sSkill, const
 		vEventPos = m_vPosition + (vDir * (fLength*fRatio));
 	} //if..else
 
-	// Ãæµ¹Object¿Í Ãæµ¹ÀÌ µÈ´Ù¸é, ³» À§Ä¡¿¡¼­ »ı¼ºµÇµµ·Ï ÇÑ´Ù.
+	// ì¶©ëŒObjectì™€ ì¶©ëŒì´ ëœë‹¤ë©´, ë‚´ ìœ„ì¹˜ì—ì„œ ìƒì„±ë˜ë„ë¡ í•œë‹¤.
 	if ( pLand->IsLayerSimpleCollision( m_vPosition, vEventPos, 5.f ) )
 		vEventPos = m_vPosition;
 
-	// Note : ³×ºñ¿¡ ¼¼¿ï¼ö ÀÖ´ÂÁö °Ë»çÇÑ´Ù
+	// Note : ë„¤ë¹„ì— ì„¸ìš¸ìˆ˜ ìˆëŠ”ì§€ ê²€ì‚¬í•œë‹¤
 	D3DXVECTOR3		vCollision;
 	if ( !pLand->IsCollisionNavi ( vEventPos+D3DXVECTOR3(0,+10,0), vEventPos+D3DXVECTOR3(0,-10,0), vCollision ) )
 	{
@@ -5527,13 +5527,13 @@ void GLChar::ApplySkillSummons( PGLSKILL pSkill, const SCHARSKILL& sSkill, const
 		vEventPos = vCollision;
 	}
 
-	// Note : ÁÖÀÎÀÇ ¹«±â °­È­ È½¼ö¸¦ ±¸ÇÑ´Ù.
+	// Note : ì£¼ì¸ì˜ ë¬´ê¸° ê°•í™” íšŸìˆ˜ë¥¼ êµ¬í•œë‹¤.
 	//
 	EMSLOT      emSlot      = GetCurRHand();
 	SITEMCUSTOM &ItemCustom = m_PutOnItems[emSlot];
 	BYTE        cGrade      = ItemCustom.GETGRADE( EMGRINDING_DAMAGE );
 
-	// Note : ÁÖÀÎÀÇ ¹«±â ¼Ó¼ºÀ» ±¸ÇÑ´Ù.
+	// Note : ì£¼ì¸ì˜ ë¬´ê¸° ì†ì„±ì„ êµ¬í•œë‹¤.
 	ITEM::SSATE_BLOW sSTATEBLOW;
 	if ( SITEM* pITEM = GET_ELMT_ITEM () )
 	{
@@ -5566,22 +5566,22 @@ void GLChar::ApplySkillSummons( PGLSKILL pSkill, const SCHARSKILL& sSkill, const
 	pEventInfo->m_bEventSkill			= pSkill->m_sSPECIAL_SKILL.sCREATURE_LVL[sSkill.wLevel].bEventSkill;
 	pEventInfo->m_fSummonRemainedTime = fSummonRemaindTime;
 
-	pEventInfo->m_fOwnerIncHP         = m_fBasicRateHP;          // ½ÃÀüÀÚÀÇ  HP È¸º¹À²
-	pEventInfo->m_wOwnerAttack        = GETSUMMONDAMGE();		   // ½ÃÀüÀÚÀÇ  °ø°İ·Â
-	pEventInfo->m_wOwnerDefense       = m_nDEFENSE_SKILL;          // ½ÃÀüÀÚÀÇ  ¹æ¾î·Â
-	pEventInfo->m_cOwnerWeaponsGrade  = cGrade;                    // ½ÃÀüÀÚÀÇ  ¹«±â °­È­
-    pEventInfo->m_sOwnerBlow          = sSTATEBLOW;                // ½ÃÀüÀÚÀÇ  ¹«±â ¼Ó¼º
-    pEventInfo->m_wOwnerSchool        = m_wSchool;                 // ½ÃÀüÀÚÀÇ  ÇĞ¿ø
+	pEventInfo->m_fOwnerIncHP         = m_fBasicRateHP;          // ì‹œì „ìì˜  HP íšŒë³µìœ¨
+	pEventInfo->m_wOwnerAttack        = GETSUMMONDAMGE();		   // ì‹œì „ìì˜  ê³µê²©ë ¥
+	pEventInfo->m_wOwnerDefense       = m_nDEFENSE_SKILL;          // ì‹œì „ìì˜  ë°©ì–´ë ¥
+	pEventInfo->m_cOwnerWeaponsGrade  = cGrade;                    // ì‹œì „ìì˜  ë¬´ê¸° ê°•í™”
+    pEventInfo->m_sOwnerBlow          = sSTATEBLOW;                // ì‹œì „ìì˜  ë¬´ê¸° ì†ì„±
+    pEventInfo->m_wOwnerSchool        = m_wSchool;                 // ì‹œì „ìì˜  í•™ì›
 
 	pEventInfo->m_sEvent              = STARGETID(CROW_PC, dwLandEventGUID, vEventPos);
 	pEventInfo->m_sTarget             = STARGETID(_sTARID.GETCROW(), _sTARID.GETID(), pACTOR->GetPosition());
 	pEventInfo->m_emNeedItemAtt		  = pSkill->m_sBASIC.emUSE_RITEM;
 
-	// Note :ÁÖº¯ Å¬¶óÀÌ¾ğÆ®¿¡ ·£µåÀÌº¥Æ® ¼Û½Å
+	// Note :ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ì— ëœë“œì´ë²¤íŠ¸ ì†¡ì‹ 
 	//
 	pEventInfo->RegisterViewAroundPC(m_pGaeaServer);
 	
-	// Note : ÇØ´ç Å¸°ÙÀÌ ³ª¸¦ Å¸°ÙÀ¸·Î Àâµµ·Ï ÇÑ´Ù
+	// Note : í•´ë‹¹ íƒ€ê²Ÿì´ ë‚˜ë¥¼ íƒ€ê²Ÿìœ¼ë¡œ ì¡ë„ë¡ í•œë‹¤
 	// 
 	ServerActor* pActor = GetTarget( pLand, STARGETID(_sTARID.GETCROW(), _sTARID.GETID()) );
 
@@ -5620,7 +5620,7 @@ void GLChar::ApplySkillTarget_Blow( PGLSKILL pSkill, const WORD wSKILL_LVL, Serv
 
 	if( sBLOW.emTYPE != EMBLOW_NONE )
 	{
-		// ¹ß»ı È®À² °è»ê.
+		// ë°œìƒ í™•ìœ¨ ê³„ì‚°.
 		//
 		short	nBLOWRESIST = min( 99, pACTOR->GETRESIST().GetElement ( STATE_TO_ELEMENT(sBLOW.emTYPE) ) );
 		DWORD	dwWeather	= GLPeriod::GetInstance().GetMapWeather( pLand->GetBaseMapID().wMainID, pLand->GetBaseMapID().wSubID );
@@ -5629,7 +5629,7 @@ void GLChar::ApplySkillTarget_Blow( PGLSKILL pSkill, const WORD wSKILL_LVL, Serv
 		if ( !(pACTOR->GETHOLDBLOW()&STATE_TO_DISORDER(sBLOW.emTYPE)) )
 			bBLOW = GLOGICEX::CHECKSTATEBLOW ( sBLOW.fRATE * fPOWER, GETLEVEL(), pACTOR->GetLevel(), nBLOWRESIST );
 
-		if ( bBLOW )		// »óÅÂÀÌ»ó ¹ß»ı.
+		if ( bBLOW )		// ìƒíƒœì´ìƒ ë°œìƒ.
 		{
 			SSTATEBLOW		sSTATEBLOW;
 			float	fLIFE = sBLOW.fLIFE * fPOWER;
@@ -5641,7 +5641,7 @@ void GLChar::ApplySkillTarget_Blow( PGLSKILL pSkill, const WORD wSKILL_LVL, Serv
 			
 			if ( pACTOR->STATEBLOW( sSTATEBLOW ) )
 			{
-				// »óÅÂÀÌ»ó ¹ß»ı ÀúÀå
+				// ìƒíƒœì´ìƒ ë°œìƒ ì €ì¥
 				sSKILLACTEX.sSTATEBLOW = sSTATEBLOW;
 			}
 		} //if
@@ -5761,7 +5761,7 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 	DWORD dwDamageFlag = DAMAGE_TYPE_NONE;
 	BOOL bStigmaEff = FALSE;
 
-	for( WORD i = 0; i < wTARNUM; ++i )		// ½ºÅ³ÀÌ Àû¿ëµÇ´Â Å¸°Ù °Ë»ç.
+	for( WORD i = 0; i < wTARNUM; ++i )		// ìŠ¤í‚¬ì´ ì ìš©ë˜ëŠ” íƒ€ê²Ÿ ê²€ì‚¬.
 	{
 		const STARID&		_sTARID = sTARIDS[i];
 
@@ -5777,7 +5777,7 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
                 target->GetNowHP()<=0 || IsReActionable(target,EMIMPACT_SIDE_ENEMY)!=EMREACTIONABLE_TRUE) continue;
         }		
 
-		// ¸é¿ª½ºÅ³È¿°úÁß¿¡µµ ½ºÅÏµî ½ºÅ³È¿°úÀû¿ëµÇ´Â ¹®Á¦ ¼öÁ¤ [3/5/2014 hsshin];
+		// ë©´ì—­ìŠ¤í‚¬íš¨ê³¼ì¤‘ì—ë„ ìŠ¤í„´ë“± ìŠ¤í‚¬íš¨ê³¼ì ìš©ë˜ëŠ” ë¬¸ì œ ìˆ˜ì • [3/5/2014 hsshin];
 		DAMAGE_SPEC*	pDamageSpec = pTargetActor->GetDamageSpecPtr();
 		if ( CHECK_FLAG_SKILL(pDamageSpec->m_emImmuneActionType, pSkill->m_sBASIC.emACTION_TYPE) ||
 			CHECK_FLAG_SKILL(pDamageSpec->m_emImmuneApplyType, pSkill->m_sBASIC.emAPPLY))
@@ -5794,7 +5794,7 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 		nVarsArray[IDX_MP] = 0;
 		nVarsArray[IDX_SP] = 0;
 
-		/*======== ¹İ°İ Àû¿ë È¿°ú °á°ú »Ì¾Æ³¿ =========================================================================================*/
+		/*======== ë°˜ê²© ì ìš© íš¨ê³¼ ê²°ê³¼ ë½‘ì•„ëƒ„ =========================================================================================*/
 
 		CSkillCAInterface cSkillCA;
 
@@ -5849,8 +5849,8 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 
 		if ( pTargetActor->GetNowHP() != 0 )
 		{
-			dwDamageFlag = DAMAGE_TYPE_NONE;				// ¹°¸® µ¥¹ÌÁö ¹ß»ı.
-			switch( pSkill->m_sAPPLY.emBASIC_TYPE )						//	SKILL ±âº» Àû¿ë.
+			dwDamageFlag = DAMAGE_TYPE_NONE;				// ë¬¼ë¦¬ ë°ë¯¸ì§€ ë°œìƒ.
+			switch( pSkill->m_sAPPLY.emBASIC_TYPE )						//	SKILL ê¸°ë³¸ ì ìš©.
 			{
 			case SKILL::EMFOR_HP:
 				if( wAttackDivCount > 0 )
@@ -5866,14 +5866,14 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 				break;
 			} //switch
 
-			if( bLowSP )		// SP ºÎÁ·½Ã¿¡´Â º¯È­ °ªÀ» ¹İÀ¸·Î Á¶Á¤.
+			if( bLowSP )		// SP ë¶€ì¡±ì‹œì—ëŠ” ë³€í™” ê°’ì„ ë°˜ìœ¼ë¡œ ì¡°ì •.
 			{
 				nVarsArray[IDX_HP] >>= 1;
 				nVarsArray[IDX_MP] >>= 1;
 				nVarsArray[IDX_SP] >>= 1;
 			} //if
 
-			if ( CalcBlocking(pTargetActor, nVarsArray[IDX_HP], pSkill, sSkill.wLevel) == true ) // Note : ºí·ÎÅ· °Ë»ç
+			if ( CalcBlocking(pTargetActor, nVarsArray[IDX_HP], pSkill, sSkill.wLevel) == true ) // Note : ë¸”ë¡œí‚¹ ê²€ì‚¬
 			{
 				BlockProc(sTARID, sSkill.sNativeID, sSkill.wLevel);
 				return FALSE;
@@ -5886,7 +5886,7 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
                 if (!IsGsFake())
                     ApplySkillTarget_Spec(pSkill,sSkill.wLevel,pTargetActor,dwDamageFlag,nGATHER,nVarsArray);
 
-				if ( sTARID != STARGETID( CROW_PC, m_dwGaeaID ) )		// ÀÚ±â ÀÚ½Å¿¡°Ô ¾´ ½ºÅ³Àº Á¦¿ÜÇÏ°í EXP ÀÚ·á¸¦ ¼öÁı.
+				if ( sTARID != STARGETID( CROW_PC, m_dwGaeaID ) )		// ìê¸° ìì‹ ì—ê²Œ ì“´ ìŠ¤í‚¬ì€ ì œì™¸í•˜ê³  EXP ìë£Œë¥¼ ìˆ˜ì§‘.
 				{
 					++nEXP_NUM;
 					nALL_LVL += pTargetActor->GetLevel();
@@ -5905,7 +5905,7 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 					dwDamageFlag |= DAMAGE_TYPE_CA;
 				}
 
-				// ½ºÅ³ ±âº» ¿µÇâ.
+				// ìŠ¤í‚¬ ê¸°ë³¸ ì˜í–¥.
 				//sSKILLACT.sID			= STARGETID(CROW_PC,m_dwGaeaID);
 				//sSKILLACT.sID_TAR		= STARGETID(_sTARID.GETCROW(),_sTARID.GETID());
 				sSKILLACT.sID			= sCId;
@@ -5915,10 +5915,10 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 				sSKILLACT.sSkillID			= sSkill.sNativeID;
 				sSKILLACT.wSkillLevel		= sSkill.wLevel;
 				sSKILLACT.dwDamageFlag	= dwDamageFlag;			
-				sSKILLACT.nVAR_HP 		= nVarsArray[IDX_HP];									// Ã¼·Â º¯È­ ÀúÀå.
+				sSKILLACT.nVAR_HP 		= nVarsArray[IDX_HP];									// ì²´ë ¥ ë³€í™” ì €ì¥.
 				sSKILLACT.nVAR_MP 		= nVarsArray[IDX_MP];
 				sSKILLACT.nVAR_SP 		= nVarsArray[IDX_SP];
-				sSKILLACT.nGATHER_HP 	= nGATHER[IDX_HP];										// Ã¼·Â Èí¼ö ÀúÀå.
+				sSKILLACT.nGATHER_HP 	= nGATHER[IDX_HP];										// ì²´ë ¥ í¡ìˆ˜ ì €ì¥.
 				sSKILLACT.nGATHER_MP 	= nGATHER[IDX_MP];
 				sSKILLACT.nGATHER_SP 	= nGATHER[IDX_SP];			
 
@@ -5932,7 +5932,7 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 		
 
 		//////////////////////////////////////////////////////////////////////////
-		// ½ºÅ³ º¸Á¶ ¿µÇâ.
+		// ìŠ¤í‚¬ ë³´ì¡° ì˜í–¥.
         if (IsGsFake()) continue; // Direct damage only; no status, counter, movement or summon chain.
 		SSKILLACTEX			sSKILLACTEX;
 		SSKILLACTEX			sCASKILLACTEX;
@@ -5944,7 +5944,7 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 
 		sCASKILLACTEX = sSKILLACTEX;
 
-		//  °­ÇÑ Å¸°İ È®·ü
+		//  ê°•í•œ íƒ€ê²© í™•ë¥ 
 		if ( bCrushBlowOne )
 		{
 			sSKILLACTEX.fPUSH_PULL	= GLCONST_CHAR::fCRUSH_BLOW_RANGE;
@@ -5954,10 +5954,10 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 		if( ( pSkill->m_sAPPLY.nEffectFrame == 0 ) || //zero mean always to apply
 			( pSkill->m_sAPPLY.nEffectFrame > 0 && pSkill->m_sAPPLY.nEffectFrame-1 == m_WorkingSkill.GetCurStep() ) )
 		{
-			ApplySkillTarget_Blow( pSkill, sSkill.wLevel, pTargetActor, sSKILLACTEX );												// »óÅÂ ÀÌ»ó À¯¹ß.
-			//ApplySkillTarget_Special( pSkill, sSkill, sSelectTargetID, sTARID, pTargetActor, bCrushBlowOne, sSKILLACTEX );			// ½ºÅ³ Æ¯¼ö ±â´É.
+			ApplySkillTarget_Blow( pSkill, sSkill.wLevel, pTargetActor, sSKILLACTEX );												// ìƒíƒœ ì´ìƒ ìœ ë°œ.
+			//ApplySkillTarget_Special( pSkill, sSkill, sSelectTargetID, sTARID, pTargetActor, bCrushBlowOne, sSKILLACTEX );			// ìŠ¤í‚¬ íŠ¹ìˆ˜ ê¸°ëŠ¥.
 			sCASKILLACTEX.sSTATEBLOW = sSKILLACTEX.sSTATEBLOW;
-			ApplySkillTarget_CASpecial( pSkill, sSkill, sSelectTargetID, sTARID, pTargetActor, bCrushBlowOne, sSKILLACTEX, sCASKILLACTEX, bStigmaEff );			// ½ºÅ³ Æ¯¼ö ±â´É.
+			ApplySkillTarget_CASpecial( pSkill, sSkill, sSelectTargetID, sTARID, pTargetActor, bCrushBlowOne, sSKILLACTEX, sCASKILLACTEX, bStigmaEff );			// ìŠ¤í‚¬ íŠ¹ìˆ˜ ê¸°ëŠ¥.
 
 			if( pSkill->m_sAPPLY.nEffectFrame == 0 && m_WorkingSkill.GetHitSize() > 1 && m_WorkingSkill.GetCurStep() > 0 )
 			{
@@ -5965,7 +5965,7 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 			}
 		} //if
 
-		if( pSkill->m_sAPPLY.emBASIC_TYPE == SKILL::EMFOR_CURE )						// »óÅÂ ÀÌ»ó Ä¡·á.
+		if( pSkill->m_sAPPLY.emBASIC_TYPE == SKILL::EMFOR_CURE )						// ìƒíƒœ ì´ìƒ ì¹˜ë£Œ.
 			sSKILLACTEX.dwCUREFLAG |= pSkill->m_sAPPLY.dwCUREFLAG;
 
 		if ( sSKILLACTEX.VALID() )
@@ -5976,18 +5976,18 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 			//pLand->RegSkillActEx ( sSKILLACTEX );
 		}
 
-		//  Note : Æ¯¼ö¹ßµ¿½ºÅ³
+		//  Note : íŠ¹ìˆ˜ë°œë™ìŠ¤í‚¬
 		if( pSkill->m_sSPECIAL_SKILL.emSSTYPE == SKILL::EMSSTYPE_SUMMONS )
 			ApplySkillSummons( pSkill, sSkill, _sTARID, pTargetActor );
 
-		// È¸º¹¿¡ ±â¿©ÇßÀ» ¶§¸¸ °æÇèÄ¡ ¹ß»ı. (°ø°İ½Ã´Â Á¦¿Ü)
+		// íšŒë³µì— ê¸°ì—¬í–ˆì„ ë•Œë§Œ ê²½í—˜ì¹˜ ë°œìƒ. (ê³µê²©ì‹œëŠ” ì œì™¸)
 		int nSUM_EXP = 0;        
 
-		// °æÇèÄ¡ È¹µæ·® Àû¿ë.
+		// ê²½í—˜ì¹˜ íšë“ëŸ‰ ì ìš©.
 		//
 		if ( nSUM_EXP )
 		{
-			// ¾ÆÀÌÅÛ ¿¡µğÆ®¿¡¼­ ÀÔ·ÂÇÑ °æÇèÄ¡ ¹èÀ² Àû¿ë
+			// ì•„ì´í…œ ì—ë””íŠ¸ì—ì„œ ì…ë ¥í•œ ê²½í—˜ì¹˜ ë°°ìœ¨ ì ìš©
 			nSUM_EXP = int( (float)nSUM_EXP * GetExpMultiple() );
 
 			m_sExperience.lnNow += nSUM_EXP;
@@ -6003,10 +6003,10 @@ BOOL GLChar::ApplySkillTarget( PGLSKILL				pSkill,
 		sSKILLACT_STIGMA.sSkillID		= sSkill.sNativeID;
 		sSKILLACT_STIGMA.wSkillLevel	= sSkill.wLevel;
 		sSKILLACT_STIGMA.dwDamageFlag	= dwDamageFlag | DAMAGE_TYPE_STIGMA;			
-		sSKILLACT_STIGMA.nVAR_HP 		= nVarsArray[IDX_HP];	// Ã¼·Â º¯È­ ÀúÀå.
+		sSKILLACT_STIGMA.nVAR_HP 		= nVarsArray[IDX_HP];	// ì²´ë ¥ ë³€í™” ì €ì¥.
 		sSKILLACT_STIGMA.nVAR_MP 	= nVarsArray[IDX_MP];
 		sSKILLACT_STIGMA.nVAR_SP	 	= nVarsArray[IDX_SP];
-		sSKILLACT_STIGMA.nGATHER_HP 	= nGATHER[IDX_HP];	// Ã¼·Â Èí¼ö ÀúÀå.
+		sSKILLACT_STIGMA.nGATHER_HP 	= nGATHER[IDX_HP];	// ì²´ë ¥ í¡ìˆ˜ ì €ì¥.
 		sSKILLACT_STIGMA.nGATHER_MP 	= nGATHER[IDX_MP];
 		sSKILLACT_STIGMA.nGATHER_SP 	= nGATHER[IDX_SP];
 
@@ -6051,7 +6051,7 @@ void GLChar::ApplySkillSelf( PGLSKILL pSkill, const WORD wSKILL_LVL, const STARG
 } //GLChar::ApplySkillSelf
 
 // *****************************************************
-// Desc: ½ºÅ³ ¿µÇâÀ» ÄÉ¸¯ÅÍ¿¡ Àû¿ë½ÃÅ²´Ù.
+// Desc: ìŠ¤í‚¬ ì˜í–¥ì„ ì¼€ë¦­í„°ì— ì ìš©ì‹œí‚¨ë‹¤.
 // *****************************************************
 BOOL GLChar::SkillProc( const SCHARSKILL&	sSkill,
 					    BOOL				bLowSP, 
@@ -6064,7 +6064,7 @@ BOOL GLChar::SkillProc( const SCHARSKILL&	sSkill,
 	if ( pLand == NULL || (pLand && pLand->IsPeaceZone()) )
 		return FALSE;
 
-	// ¿¡´Ï¸ŞÀÌ¼Ç Á¤º¸.
+	// ì—ë‹ˆë©”ì´ì…˜ ì •ë³´.
     PGLSKILL pSkill=GLSkillMan::GetInstance().GetData(sSkill.sNativeID);
     if (IsGsFake()) {
         const SCHARSKILL* learned=GETLEARNED_SKILL(sSkill.sNativeID);
@@ -6077,12 +6077,12 @@ BOOL GLChar::SkillProc( const SCHARSKILL&	sSkill,
     }
     SKILL::CDATA_LVL& sSKILL_DATA=pSkill->m_sAPPLY.sDATA_LVL[sSkill.wLevel];
 
-	if( !bLowSP )		// SP°¡ ºÎÁ·ÇÏÁö ¾ÊÀ»¶§¿¡´Â SP ¼Ò¸ğ½ÃÅ´.
+	if( !bLowSP )		// SPê°€ ë¶€ì¡±í•˜ì§€ ì•Šì„ë•Œì—ëŠ” SP ì†Œëª¨ì‹œí‚´.
 	{
-		// ±âº»ÀûÀ¸·Î SP ¼Ò¸ğ·®ÀÌ °è»êµÇ¾îÀÖ´Â m_wSUM_DisSP¿¡´Â;
-		// ¹«±â »ç¿ë½Ã sp ¼Ò¸ğµÇ´Â °æ¿ì°¡ ÀÖ´Ù(°úÇĞºÎ¹«±â);
-		// ¿©±â¼­ ½ºÅ³ »ç¿ë½Ã ¸µÅ© ½ºÅ³ÀÌ ÀÖÀ» °æ¿ì ½ºÅ³, ¸µÅ©½ºÅ³ µÑ´Ù µ¿ÀÛÇÏ¿© µÎ¹øºüÁö°ÔµÈ´Ù;
-		// ½ºÅ³ »ç¿ë½Ã ¿øº»½ºÅ³ÀÌ ¾Æ´Ï¸é ±âº»ÀûÀ¸·Î °è»êµÇ¾îÀÖ´Â ¼Ò¸ğ·®Àº °è»êµÇÁö¾Êµµ·Ï ÇÑ´Ù;
+		// ê¸°ë³¸ì ìœ¼ë¡œ SP ì†Œëª¨ëŸ‰ì´ ê³„ì‚°ë˜ì–´ìˆëŠ” m_wSUM_DisSPì—ëŠ”;
+		// ë¬´ê¸° ì‚¬ìš©ì‹œ sp ì†Œëª¨ë˜ëŠ” ê²½ìš°ê°€ ìˆë‹¤(ê³¼í•™ë¶€ë¬´ê¸°);
+		// ì—¬ê¸°ì„œ ìŠ¤í‚¬ ì‚¬ìš©ì‹œ ë§í¬ ìŠ¤í‚¬ì´ ìˆì„ ê²½ìš° ìŠ¤í‚¬, ë§í¬ìŠ¤í‚¬ ë‘˜ë‹¤ ë™ì‘í•˜ì—¬ ë‘ë²ˆë¹ ì§€ê²Œëœë‹¤;
+		// ìŠ¤í‚¬ ì‚¬ìš©ì‹œ ì›ë³¸ìŠ¤í‚¬ì´ ì•„ë‹ˆë©´ ê¸°ë³¸ì ìœ¼ë¡œ ê³„ì‚°ë˜ì–´ìˆëŠ” ì†Œëª¨ëŸ‰ì€ ê³„ì‚°ë˜ì§€ì•Šë„ë¡ í•œë‹¤;
 		WORD wDisSP = (sSkill.sNativeID == m_WorkingSkill.GetId() ? m_wSUM_DisSP : 0) + sSKILL_DATA.wUSE_SP;
 		m_sSP.DECREASE ( wDisSP );
 	} //if
@@ -6102,14 +6102,14 @@ BOOL GLChar::SkillProc( const SCHARSKILL&	sSkill,
     if (!IsGsFake())
         ApplySkillSelf(pSkill,sSkill.wLevel,TargetID,wTARNUM,sTARIDS);
 
-	// Áö¸é Å¸°Ù ½ºÅ³ÀÌ ¾Æ´Ï¶ó¸é;
+	// ì§€ë©´ íƒ€ê²Ÿ ìŠ¤í‚¬ì´ ì•„ë‹ˆë¼ë©´;
 	if ( pSkill->m_sBASIC.emIMPACT_TAR != TAR_LAND )
 	{
 		if ( ApplySkillTarget( pSkill, sSkill, wAttackDiv, sSKILL_DATA, bLowSP, TargetID, wTARNUM, sTARIDS ) == FALSE )
 			return FALSE;
 	}
 
-	// ½ºÅ³ »ç¿ë¿¡ µû¸¥ ¼Ò¸ğ·® FB MSG.
+	// ìŠ¤í‚¬ ì‚¬ìš©ì— ë”°ë¥¸ ì†Œëª¨ëŸ‰ FB MSG.
 	GLMSG::SNETPC_SKILLCONSUME_FB		NetMsgFB;
 	EMSLOT		emLHand = GetCurLHand();
 	SITEM*		pItem	= GET_SLOT_ITEMDATA(emLHand);
@@ -6122,7 +6122,7 @@ BOOL GLChar::SkillProc( const SCHARSKILL&	sSkill,
 
 	SendToClient( &NetMsgFB );
 
-	// ¼Ò¸ğ¼º ¾ÆÀÌÅÆ À¯È¿¼º °Ë»çÈÄ, »ç¶óÁú¶§ ¸Ş½ÃÁö ¹ß»ı.
+	// ì†Œëª¨ì„± ì•„ì´íƒ¬ ìœ íš¨ì„± ê²€ì‚¬í›„, ì‚¬ë¼ì§ˆë•Œ ë©”ì‹œì§€ ë°œìƒ.
 	//
 	CheckInstanceItem ();
 
@@ -6136,7 +6136,7 @@ BOOL GLChar::CheckSkillToStart( const SNATIVEID& idSkill, EMSKILLCHECK& emCHECK 
 		dwSkillCheckOption |= EMSKILLCHECKOPTION_DEFENSESKILL;
 
 	emCHECK = GLCHARLOGIC::CHECHSKILL( idSkill, 1, m_emVehicle, dwSkillCheckOption );
-	if ( emCHECK != EMSKILL_OK && emCHECK != EMSKILL_NOTSP )		// ½ºÅ³ ±¸µ¿ ½ÇÆĞ FB ¸Ş½ÃÁö.
+	if ( emCHECK != EMSKILL_OK && emCHECK != EMSKILL_NOTSP )		// ìŠ¤í‚¬ êµ¬ë™ ì‹¤íŒ¨ FB ë©”ì‹œì§€.
 	{
 		GLMSG::SNETPC_REQ_SKILL_FB NetMsgFB;
 		NetMsgFB.emSKILL_FB = emCHECK;
@@ -6152,8 +6152,8 @@ BOOL GLChar::GetSkillRange( const SNATIVEID& idSkill, float& fRange )
 	if( !GetSkillLevel( idSkill, sSkill ) )
 		return FALSE;
 
-	PGLSKILL	pSkill		= GLSkillMan::GetInstance().GetData( idSkill );		//	½ºÅ³ Á¤º¸ °¡Á®¿È.
-	fRange = (float)( GETBODYRADIUS() + GETSKILLRANGE_TAR(*pSkill) +			//	ÀÚ½ÅÀÇ µ¿Ã¼¹İ°æ + ½ºÅ³Å¸°Ù¿µ¿ª + ½ºÅ³Àû¿ë¿µ¿ª + 20(¿©À¯°ª)
+	PGLSKILL	pSkill		= GLSkillMan::GetInstance().GetData( idSkill );		//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
+	fRange = (float)( GETBODYRADIUS() + GETSKILLRANGE_TAR(*pSkill) +			//	ìì‹ ì˜ ë™ì²´ë°˜ê²½ + ìŠ¤í‚¬íƒ€ê²Ÿì˜ì—­ + ìŠ¤í‚¬ì ìš©ì˜ì—­ + 20(ì—¬ìœ ê°’)
 			 GETSKILLRANGE_APPLY( *pSkill, sSkill.wLevel ) + 20 );
 
 	return TRUE;
@@ -6173,8 +6173,8 @@ SANIATTACK* GLChar::GetAniAttack( EMANI_MAINTYPE eSkillMType, EMANI_SUBTYPE eSki
 		SITEM* pItem = GLItemMan::GetInstance().GetItem( sLHandItem.GetRealNativeID().dwID );
 		if ( pItem )
 		{
-			// Table ID °¡ °°À» °æ¿ì¿¡¸¸ Index¸¦ º¯°æÇÑ´Ù;
-			// µ¥ÀÌÅÍ¸¦ ´Ã¸®Áö ¾Ê±â À§ÇÏ¿© Pet Á¤º¸¸¦ ÀÌ¿ëÇÑ´Ù;
+			// Table ID ê°€ ê°™ì„ ê²½ìš°ì—ë§Œ Indexë¥¼ ë³€ê²½í•œë‹¤;
+			// ë°ì´í„°ë¥¼ ëŠ˜ë¦¬ì§€ ì•Šê¸° ìœ„í•˜ì—¬ Pet ì •ë³´ë¥¼ ì´ìš©í•œë‹¤;
 			if ( RF_DISGUISE( m_EffSkillVarSet ).GetTableID() == pItem->sPet.sPetID.Mid() )
 				iID = pItem->sPet.sPetID.Sid();
 		}
@@ -6187,7 +6187,7 @@ SANIATTACK* GLChar::GetAniAttack( EMANI_MAINTYPE eSkillMType, EMANI_SUBTYPE eSki
 
 	if ( vecAniAttack.empty() )
 	{
-		// Ä³¸¯ÅÍÀÇ ½ºÅ³¿¡´Ï¸ŞÀÌ¼ÇÀÌ ¾ø½À´Ï´Ù.
+		// ìºë¦­í„°ì˜ ìŠ¤í‚¬ì—ë‹ˆë©”ì´ì…˜ì´ ì—†ìŠµë‹ˆë‹¤.
 // 		sc::writeLogError(
 // 			sc::string::format(
 // 			"MsgReqSkill skill animation. ChaClass %1% animation %2%/%3%",
@@ -6210,25 +6210,25 @@ SANIATTACK* GLChar::GetAniAttack()
 } //GLChar::GetAniAttack
 
 // *****************************************************
-// Desc: ½Ãµ¿ÁßÀÎ ½ºÅ³°ü·Ã Á¤º¸ °»½Å
+// Desc: ì‹œë™ì¤‘ì¸ ìŠ¤í‚¬ê´€ë ¨ ì •ë³´ ê°±ì‹ 
 // *****************************************************
 BOOL GLChar::SkillProcess ( float fElapsedTime )
 {
 	//CONSOLEMSG_WRITE( "SkillProcess Start [%u]", m_idACTIVESKILL.dwID );
 
-	// Ä³¸¯ÅÍ°¡ ¹è¿î ½ºÅ³ Á¤º¸ °¡Á®¿È.
+	// ìºë¦­í„°ê°€ ë°°ìš´ ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	//
-	if ( m_sCONFTING.IsPOWERFULTIME() )				// ´ë·Ã Á¾·áÈÄ ¹«ÀûÅ¸ÀÓÀÌ¸é °ø°İ ¹«½Ã
+	if ( m_sCONFTING.IsPOWERFULTIME() )				// ëŒ€ë ¨ ì¢…ë£Œí›„ ë¬´ì íƒ€ì„ì´ë©´ ê³µê²© ë¬´ì‹œ
 		return FALSE;
 
-	if( m_WorkingSkill.SendToClientNoTarget() )	// ½ºÅ³ À¯È¿¹İ°æ ³»¿¡ Å¸°ÙÀÌ ¾øÀ» °æ¿ì (´Ü Áö¸éÀ§Ä¡ ½ºÅ³Àº Á¦¿Ü)
+	if( m_WorkingSkill.SendToClientNoTarget() )	// ìŠ¤í‚¬ ìœ íš¨ë°˜ê²½ ë‚´ì— íƒ€ê²Ÿì´ ì—†ì„ ê²½ìš° (ë‹¨ ì§€ë©´ìœ„ì¹˜ ìŠ¤í‚¬ì€ ì œì™¸)
 		return FALSE;
 
 	const float fAccumTime = (GLCHARLOGIC::GETATT_ITEM() + GLCHARLOGIC::GETATTVELO()) * fElapsedTime * UNITANIKEY_PERSEC;	
 	m_fattTIMER += fAccumTime;
 
-	//	ÀÌ»óÁõ»ó¿¡ ÀÇÇØ µ¥ÀÌÅ¸°¡ ÀüÇô Ã³¸®µÇÁö ¾ÊÀº°æ¿ì,
-	//	¸¶Áö¸·¿¡ ÇÑ²¨¹ø¿¡ Ã³¸®ÇÏ°í, FALSE¸¦ ¸®ÅÏÇÑ´Ù.
+	//	ì´ìƒì¦ìƒì— ì˜í•´ ë°ì´íƒ€ê°€ ì „í˜€ ì²˜ë¦¬ë˜ì§€ ì•Šì€ê²½ìš°,
+	//	ë§ˆì§€ë§‰ì— í•œêº¼ë²ˆì— ì²˜ë¦¬í•˜ê³ , FALSEë¥¼ ë¦¬í„´í•œë‹¤.
 	if ( m_WorkingSkill.MoveNext() == FALSE )
 	{ //it's over time
 		m_fattTIMER = 0.0f;
@@ -6311,32 +6311,32 @@ void GLChar::ApplySkillDealy( const SCHARSKILL& sSkill, const STARGETID& TargetI
 
 void GLChar::ACCOUNTBIKESKILL ( SNATIVEID skill_id, WORD wStrikeNum, bool bServer )
 {
-	// Ä³¸¯ÅÍ°¡ ¹è¿î ½ºÅ³ Á¤º¸ °¡Á®¿È.
-	// ¹ßµ¿½ºÅ³Àº ¹è¿î½ºÅ³ ¸ñ·Ï¿¡ ¾øÀ½
+	// ìºë¦­í„°ê°€ ë°°ìš´ ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
+	// ë°œë™ìŠ¤í‚¬ì€ ë°°ìš´ìŠ¤í‚¬ ëª©ë¡ì— ì—†ìŒ
 	SCHARSKILL sSkill;
 	if( !GetSkillLevel( skill_id, sSkill ) )
 		return;
 
-	//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( pSkill == NULL )
 		return;
 	SKILL::CDATA_LVL &sSKILL_DATA = pSkill->m_sAPPLY.sDATA_LVL[sSkill.wLevel];
 
 
-	//	½ºÅ³ µô·¡ÀÌ µî·Ï.
+	//	ìŠ¤í‚¬ ë”œë˜ì´ ë“±ë¡.
     SKILL::SKILLDELAY sSkilldelay;
 	const float fDecreaseT(sSKILL_DATA.fDELAYTIME*GetDecR_SkillDelayT(pSkill->m_sBASIC.dwGRADE-1))
 		, fDelayTime(sSKILL_DATA.fDELAYTIME-fDecreaseT);
 	sSkilldelay.fDelayTime = GLOGICEX::SKILLDELAY(pSkill->m_sBASIC.dwGRADE,sSkill.wLevel,GETLEVEL(), fDelayTime);
 
 	sSkilldelay.fDefultMaxDelayTime = sSkilldelay.fDelayTime;
-	// »óÅÂÀÌ»óÀÇ µô·¡ÀÌ °¨¾È.
+	// ìƒíƒœì´ìƒì˜ ë”œë˜ì´ ê°ì•ˆ.
 	sSkilldelay.fDelayTime = sSkilldelay.fDelayTime * m_fSTATE_DELAY;
     sSkilldelay.fMAXDelayTime = sSkilldelay.fDelayTime;
 
 
-	// ¼­¹ö¿¡¼­´Â ¸Ş½ÃÁö µô·¡ÀÌ ¸¹Å­ °¨¼Ò½ÃÄÑ ÁØ´Ù.
+	// ì„œë²„ì—ì„œëŠ” ë©”ì‹œì§€ ë”œë˜ì´ ë§í¼ ê°ì†Œì‹œì¼œ ì¤€ë‹¤.
 	if ( bServer )
 		APPLY_MSGDELAY ( sSkilldelay.fDelayTime );
 
@@ -6349,7 +6349,7 @@ void GLChar::ACCOUNTBIKESKILL ( SNATIVEID skill_id, WORD wStrikeNum, bool bServe
 		SITEM* pItem = GET_SLOT_ITEMDATA(SLOT_VEHICLE);
 		if ( pItem )
 		{
-			//	¹èÅÍ¸® ³²Àº °¹¼ö´Â Á¡°ËÇÏÁö ¾Ê´Â´Ù.
+			//	ë°°í„°ë¦¬ ë‚¨ì€ ê°¯ìˆ˜ëŠ” ì ê²€í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			int& nTurnNum(m_pVehicle->m_nFull);
 
 			const int nUseBattery(sSKILL_DATA.nUSE_BATTERY);
@@ -6357,16 +6357,16 @@ void GLChar::ACCOUNTBIKESKILL ( SNATIVEID skill_id, WORD wStrikeNum, bool bServe
 		}
 	}
 
-	//	±âÃÊ Ã¼·Â ¼Ò¸ğ.
+	//	ê¸°ì´ˆ ì²´ë ¥ ì†Œëª¨.
 	m_sHP.DECREASE(int(sSKILL_DATA.wUSE_HP * wStrikeNum));
 	m_sMP.DECREASE(int(sSKILL_DATA.wUSE_MP * wStrikeNum));
 	m_sSP.DECREASE(int(sSKILL_DATA.wUSE_SP * wStrikeNum));
 
-	//  CP ¼Ò¸ğ 
+	//  CP ì†Œëª¨ 
 	m_sCP.DECREASE(sSKILL_DATA.wUSE_CP * wStrikeNum);
 }
 
-// Å¬¶ó °´Ã¼¿Í µ¿ÀÏÇØ¾ßÇÑ´Ù;
+// í´ë¼ ê°ì²´ì™€ ë™ì¼í•´ì•¼í•œë‹¤;
 void GLChar::UpdateActState(void)
 {
 	if ( IsActState( EM_ACT_EMERGENCY ) )
@@ -6389,15 +6389,15 @@ void GLChar::UpdateActState(void)
 
 HRESULT GLChar::UpdateClientState ( float fElapsedTime )
 {
-	// Áõ°¡¼öÄ¡¸¦ Å¬¶óÀÌ¾ğÆ®°¡ ¿¹ÃøÀ» ÇÏ°Ô µÇ¸é? ¸Ş¼¼Áö ¹ß»ıÀ» ¾ÈÇØµµ µÈ´Ù.
-	//		´Ü ¾à°£ÀÇ ¿ÀÂ÷°¡ ¹ß»ıÇÒ ¼ÒÁö°¡ ÀÖÀ½.
+	// ì¦ê°€ìˆ˜ì¹˜ë¥¼ í´ë¼ì´ì–¸íŠ¸ê°€ ì˜ˆì¸¡ì„ í•˜ê²Œ ë˜ë©´? ë©”ì„¸ì§€ ë°œìƒì„ ì•ˆí•´ë„ ëœë‹¤.
+	//		ë‹¨ ì•½ê°„ì˜ ì˜¤ì°¨ê°€ ë°œìƒí•  ì†Œì§€ê°€ ìˆìŒ.
 	//
 	m_fSTATE_TIMER += fElapsedTime;
 	if ( m_fSTATE_TIMER > 1.6f )
 	{
 		m_fSTATE_TIMER = 0.0f;
 
-		// ÀÚ½Å, ´ë·ÃÀÚ¿¡°Ô hp,mp °ª °»½Å.
+		// ìì‹ , ëŒ€ë ¨ìì—ê²Œ hp,mp ê°’ ê°±ì‹ .
 		MsgSendUpdateState();
 	}
 
@@ -6411,8 +6411,8 @@ HRESULT GLChar::UpdateClientState ( float fElapsedTime )
 		{
 			GLMSG::SNET_PARTY_MBR_UPDATE NetMsg(PartyID, m_dwGaeaID, m_vPosition, m_sHP, m_wLevel);
 			SendToParty(PartyID, &NetMsg);
-			// ´Ù¸¥ ÇÊµå ¼­¹öÀÇ ÆÄÆ¼¿ø¿¡°Ôµµ Á¤º¸¸¦ ÁÖ±â À§ÇØ;
-			// ¿¡ÀÌÀüÆ® ¼­¹ö¸¦ °æÀ¯ÇÑ´Ù;
+			// ë‹¤ë¥¸ í•„ë“œ ì„œë²„ì˜ íŒŒí‹°ì›ì—ê²Œë„ ì •ë³´ë¥¼ ì£¼ê¸° ìœ„í•´;
+			// ì—ì´ì „íŠ¸ ì„œë²„ë¥¼ ê²½ìœ í•œë‹¤;
 			m_pGaeaServer->SENDTOAGENT(&NetMsg);
 		}
 	}
@@ -6425,14 +6425,14 @@ void GLChar::UpdateMapEffect()
 	if ( pLand == NULL )
 		return;
 
-	//	¼±µµÀü¸Ê¿¡¼± ´Ù¸¥ ÁöÇüÈ¿°ú°¡ Àû¿ëµÈ´Ù.
+	//	ì„ ë„ì „ë§µì—ì„  ë‹¤ë¥¸ ì§€í˜•íš¨ê³¼ê°€ ì ìš©ëœë‹¤.
 	if ( pLand->m_bGuidBattleMap ) 
 	{
 		GLGuidance* pGuid = m_pGaeaServer->GuidanceFind(pLand->m_dwClubMapID);
 		if ( !pGuid || !pGuid->m_bMapEffectUse )
             return;
 
-		//	¼±µµÀü Á¾·á
+		//	ì„ ë„ì „ ì¢…ë£Œ
 		if ( !pGuid->IsBattle() ) 
 		{
 			DISABLEALLMAPEFF();
@@ -6444,11 +6444,11 @@ void GLChar::UpdateMapEffect()
 		
 		if ( pClub && pGuidClub ) 
 		{
-			//	ÀÎÁõ Å¬·´ ¹× µ¿¸Í¿¡°Ô È¿°ú Ãß°¡ÇÑ´Ù. 
-			//	ÀÎÁõÀÌ ¹Ù²ğ°æ¿ì ¸Ê¿¡¼­ ´Ù Æ¨±â¹Ç·Î »èÁ¦µÇ´Â °æ¿ì´Â ¾ø´Ù.
-			//	´Ù¸¥ ÇüÅÂÀÇ ¸Ê È¿°ú°¡ Ãß°¡µÇ¸é »èÁ¦ ÄÚµåµµ ¸¸µé¾îÁà¾ß ÇÕ´Ï´Ù.
+			//	ì¸ì¦ í´ëŸ½ ë° ë™ë§¹ì—ê²Œ íš¨ê³¼ ì¶”ê°€í•œë‹¤. 
+			//	ì¸ì¦ì´ ë°”ë€”ê²½ìš° ë§µì—ì„œ ë‹¤ íŠ•ê¸°ë¯€ë¡œ ì‚­ì œë˜ëŠ” ê²½ìš°ëŠ” ì—†ë‹¤.
+			//	ë‹¤ë¥¸ í˜•íƒœì˜ ë§µ íš¨ê³¼ê°€ ì¶”ê°€ë˜ë©´ ì‚­ì œ ì½”ë“œë„ ë§Œë“¤ì–´ì¤˜ì•¼ í•©ë‹ˆë‹¤.
 			
-			//	°°Àº Å¬·´ÀÌ°Å³ª µ¿¸ÍÀÎÁö Ã¼Å©
+			//	ê°™ì€ í´ëŸ½ì´ê±°ë‚˜ ë™ë§¹ì¸ì§€ ì²´í¬
 			if ( pClub->IsAllianceGuild_COMMON( pGuidClub->m_DbNum, pGuidClub->m_dwAlliance ) )
 			{
 				int nMax = pGuid->m_nMapEffectIndex + 1;
@@ -6472,7 +6472,7 @@ void GLChar::UpdateMapEffect()
 		}
 	}
 	
-	//	¿©±â±îÁö ¿À¸é ÇØ´ç»çÇ× ¾ø´Â°Í ÀÌ´Ù.
+	//	ì—¬ê¸°ê¹Œì§€ ì˜¤ë©´ í•´ë‹¹ì‚¬í•­ ì—†ëŠ”ê²ƒ ì´ë‹¤.
 	DISABLEALLMAPEFF();
 	return;
 }
@@ -6508,10 +6508,10 @@ void GLChar::UpdateLandEffect()
 		{
 			if ( pos == m_vecLandEffect.end() ) 
 			{
-				// Ãß°¡ÇØÁà¾ß µÈ´Ù.
+				// ì¶”ê°€í•´ì¤˜ì•¼ ëœë‹¤.
 				ADDLANDEFF( landEffectValue );
 
-				// Å¬¶óÀÌ¾ğÆ® °»½Å
+				// í´ë¼ì´ì–¸íŠ¸ ê°±ì‹ 
 				GLMSG::SNETPC_LANDEFFECT_UPDATE_BRD NetMsg;
 				NetMsg.bADD = true;
 				NetMsg.landEffect = landEffectValue;
@@ -6526,10 +6526,10 @@ void GLChar::UpdateLandEffect()
 			if ( pos != m_vecLandEffect.end() ) 
 			{
 
-				//	»èÁ¦ÇØÁà¾ß ÇÑ´Ù.
+				//	ì‚­ì œí•´ì¤˜ì•¼ í•œë‹¤.
 				m_vecLandEffect.erase( pos );
 
-				// Å¬¶óÀÌ¾ğÆ® °»½Å
+				// í´ë¼ì´ì–¸íŠ¸ ê°±ì‹ 
 				GLMSG::SNETPC_LANDEFFECT_UPDATE_BRD NetMsg;
 				NetMsg.bADD = false;
 				NetMsg.landEffect = landEffectValue;
@@ -6541,7 +6541,7 @@ void GLChar::UpdateLandEffect()
 		}
 	}
 
-	// ¸ğµç ¹öÇÁ¸¦ Ãë¼ÒÇØ¾ßÇÒ °æ¿ìÀÇ Ã³¸®
+	// ëª¨ë“  ë²„í”„ë¥¼ ì·¨ì†Œí•´ì•¼í•  ê²½ìš°ì˜ ì²˜ë¦¬
 	for( DWORD i = 0; i < m_vecLandEffect.size(); i++ )
 	{
 		SLANDEFFECT_VALUE landEffect = m_vecLandEffect[i];
@@ -6562,7 +6562,7 @@ void GLChar::UpdateMacroState( float fElapsedTime )
 	if ( GLUseFeatures::GetInstance().IsUsingMacro_LimitTime() == TRUE )
 	{
 		m_fRemainMacroTime -= fElapsedTime;
-		// Á¾·á¸¦ ¾Ë·Á¾ßÇÔ;
+		// ì¢…ë£Œë¥¼ ì•Œë ¤ì•¼í•¨;
 		if ( m_fRemainMacroTime <= 0.0f )
 		{
 			m_fRemainMacroTime = 0.0f;
@@ -6653,21 +6653,21 @@ float GLChar::GetMoveVelo ()
 
 void GLChar::ResetConfront ( EMCONFRONT_END emEND )
 {
-	// Note : ÀÚ½ÅÀÇ ¼ÒÈ¯¼ö¸¦ ÇØÁ¦
+	// Note : ìì‹ ì˜ ì†Œí™˜ìˆ˜ë¥¼ í•´ì œ
 	//SummonAllRemove();
 	KillAllChildCrow();
 	//RemoveAllChildCrow();
 
-	// ´ë·Ã Á¾·á¸¦ (ÀÚ½Å) ¿¡ÀÌÀüÆ®¿¡ ¾Ë¸².
+	// ëŒ€ë ¨ ì¢…ë£Œë¥¼ (ìì‹ ) ì—ì´ì „íŠ¸ì— ì•Œë¦¼.
 	GLMSG::SNETPC_CONFRONT_END2_AGT NetMsgMyAgt(emEND);
 	NetMsgMyAgt.dwChaNum = CharDbNum();
 	SendToAgent(&NetMsgMyAgt);
 
-	// (ÀÚ½Å) Å¬¶óÀÌ¾ğÆ®¿¡.
+	// (ìì‹ ) í´ë¼ì´ì–¸íŠ¸ì—.
 	GLMSG::SNETPC_CONFRONT_END2_CLT NetMsgMyClt(emEND);
 	SendToClient(&NetMsgMyClt);
 
-	//	ÆÄÆ¼¿¡ ÀÖ´Â '´ë·Ã' Âü°¡Á¤º¸¸¦ ¸®¼Â.
+	//	íŒŒí‹°ì— ìˆëŠ” 'ëŒ€ë ¨' ì°¸ê°€ì •ë³´ë¥¼ ë¦¬ì…‹.
 	GLMSG::SNETPC_CONFRONT_END2_CLT_MBR NetMsgTarMbr(GAEAID_NULL);
 
 	switch ( m_sCONFTING.emTYPE )
@@ -6680,14 +6680,14 @@ void GLChar::ResetConfront ( EMCONFRONT_END emEND )
 
 			NetMsgTarMbr.dwID = m_dwGaeaID;
 
-			//	´ë·Ã ¸®½ºÆ®¿¡¼­ Á¦°Å.
+			//	ëŒ€ë ¨ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì œê±°.
 			pParty->MBR_CONFRONT_LEAVE(m_dwGaeaID);
 
-			//	ÆÄÆ¼¿ø¿¡°Ô ´ë·Ã¿¡¼­ ºüÁ® ³ª°¨À» ¾Ë¸².
+			//	íŒŒí‹°ì›ì—ê²Œ ëŒ€ë ¨ì—ì„œ ë¹ ì ¸ ë‚˜ê°ì„ ì•Œë¦¼.
 			SendToParty(&NetMsgTarMbr);
 
-			//	´ë·Ã »ó´ë¹æ ÆÄÆ¼¿ø¿¡°Ô.
-			//	´ë·Ã »ó´ë¹æ ÆÄÆ¼¿ø¿¡°Ô ´ë·Ã¿¡¼­ ºüÁ® ³ª°¨À» ¾Ë¸².
+			//	ëŒ€ë ¨ ìƒëŒ€ë°© íŒŒí‹°ì›ì—ê²Œ.
+			//	ëŒ€ë ¨ ìƒëŒ€ë°© íŒŒí‹°ì›ì—ê²Œ ëŒ€ë ¨ì—ì„œ ë¹ ì ¸ ë‚˜ê°ì„ ì•Œë¦¼.
 			SendToParty(pParty->GetPartyID(), &NetMsgTarMbr);
 		}
 		break;
@@ -6699,13 +6699,13 @@ void GLChar::ResetConfront ( EMCONFRONT_END emEND )
 			{
 				NetMsgTarMbr.dwID = m_CharDbNum;
 
-				// ÀÚ½ÅÀÇ Å¬·´ Á¤º¸¿¡¼­ ´ë·ÃÂü°¡ ¸â¹ö¿¡¼­ Á¦°Å.
+				// ìì‹ ì˜ í´ëŸ½ ì •ë³´ì—ì„œ ëŒ€ë ¨ì°¸ê°€ ë©¤ë²„ì—ì„œ ì œê±°.
 				pCLUB->DELCONFT_MEMBER ( m_CharDbNum );
 
-				// ÀÚ½ÅÀÇ Å¬·´¿ø¿¡°Ô.
+				// ìì‹ ì˜ í´ëŸ½ì›ì—ê²Œ.
 				SendToClub(&NetMsgTarMbr);
 
-				// »ó´ë¹æ Å¬·´¿ø¿¡°Ô.
+				// ìƒëŒ€ë°© í´ëŸ½ì›ì—ê²Œ.
 				std::tr1::shared_ptr<GLClubField> pTAR_CLUB = GetClub(m_sCONFTING.dwTAR_ID);
 				if ( pTAR_CLUB )
 				{
@@ -6728,17 +6728,17 @@ void GLChar::ResetConfront ( EMCONFRONT_END emEND )
 			if (!pMaster)
 				return;
 
-			// ´ë·ÃÁ¾·á Ã³¸®
+			// ëŒ€ë ¨ì¢…ë£Œ ì²˜ë¦¬
 			EndConfting();
             
 			if ( m_mapID == pMaster->GetCurrentMap() )
 			{	
-				// ÁÖº¯ À¯´Öµé¿¡ ´ë·ÃÁ¾·á Åëº¸
+				// ì£¼ë³€ ìœ ë‹›ë“¤ì— ëŒ€ë ¨ì¢…ë£Œ í†µë³´
 				GLMSG::SNETPC_CONFRONT_END2_CLT_BRD NetMsgTarBrd(emEND);
 				NetMsgTarBrd.dwGaeaID = m_dwGaeaID; 
 				SendMsgViewAround(&NetMsgTarBrd);
 
-				// ´ë·Ã Á¾·á, ¹«Àû Å¸ÀÓ ¼³Á¤ (ÀÚ½Å & Àû)
+				// ëŒ€ë ¨ ì¢…ë£Œ, ë¬´ì  íƒ€ì„ ì„¤ì • (ìì‹  & ì )
 				m_sCONFTING.SETPOWERFULTIME(10.0f);
 			}
 		}
@@ -6754,12 +6754,12 @@ void GLChar::ResetConfront ( EMCONFRONT_END emEND )
 			if ( !pMASTER )
                 return;
 
-			// ´ë·ÃÁ¾·á Ã³¸®
+			// ëŒ€ë ¨ì¢…ë£Œ ì²˜ë¦¬
 			EndConfting();
            
 			if ( m_mapID == pMASTER->GetCurrentMap() )
 			{
-				// ÁÖº¯ À¯´Öµé¿¡ ´ë·ÃÁ¾·á Åëº¸.
+				// ì£¼ë³€ ìœ ë‹›ë“¤ì— ëŒ€ë ¨ì¢…ë£Œ í†µë³´.
 				//
 				GLMSG::SNETPC_CONFRONT_END2_CLT_BRD NetMsgTarBrd(emEND);
 				NetMsgTarBrd.dwGaeaID = m_dwGaeaID;
@@ -6771,13 +6771,13 @@ void GLChar::ResetConfront ( EMCONFRONT_END emEND )
 		break;
 	default:
 		{
-			// ÁÖº¯ À¯´Öµé¿¡ ´ë·ÃÁ¾·á Åëº¸.
+			// ì£¼ë³€ ìœ ë‹›ë“¤ì— ëŒ€ë ¨ì¢…ë£Œ í†µë³´.
 			//
 			GLMSG::SNETPC_CONFRONT_END2_CLT_BRD NetMsgTarBrd(emEND);
 			NetMsgTarBrd.dwGaeaID = m_dwGaeaID;
 			SendMsgViewAround(&NetMsgTarBrd);
 
-			// ´ë·ÃÁ¾·á Ã³¸®
+			// ëŒ€ë ¨ì¢…ë£Œ ì²˜ë¦¬
 			EndConfting();
             
 			m_sCONFTING.SETPOWERFULTIME ( 10.0f );
@@ -6794,7 +6794,7 @@ void GLChar::VietnamGainCalculate()
 	if ( m_dwVietnamGainType == GAINTYPE_EMPTY )
 		return;
 
-	// Áß±¹ ´©Àû ½Ã°£ º° ¼öÀÍ º¯°æ
+	// ì¤‘êµ­ ëˆ„ì  ì‹œê°„ ë³„ ìˆ˜ìµ ë³€ê²½
 	CTimeSpan gameTime( 0, (int)m_sVietnamSystem.gameTime / 60, (int)m_sVietnamSystem.gameTime % 60, 0 );
 	CTime	  crtTime     = CTime::GetCurrentTime();
 	CTimeSpan crtGameSpan, crtGame15Span;
@@ -6805,8 +6805,8 @@ void GLChar::VietnamGainCalculate()
 
 	LONGLONG totalHours	  = crtGameSpan.GetTotalHours();
 
-	// 5½Ã°£ ÀÌ»óÀÌ¸é °è»êÇÏÁö ¾Ê°í ³Ñ¾î°£´Ù.
-	// ¼öÀÍ µî±ŞÀÌ ¹Ù²î¸é ¸Ş½ÃÁö¸¦ º¸³¿
+	// 5ì‹œê°„ ì´ìƒì´ë©´ ê³„ì‚°í•˜ì§€ ì•Šê³  ë„˜ì–´ê°„ë‹¤.
+	// ìˆ˜ìµ ë“±ê¸‰ì´ ë°”ë€Œë©´ ë©”ì‹œì§€ë¥¼ ë³´ëƒ„
 	if( totalHours >= 5 && m_dwVietnamGainType != GAINTYPE_EMPTY )
 	{
 		m_dwVietnamGainType = GAINTYPE_EMPTY;	
@@ -6814,7 +6814,7 @@ void GLChar::VietnamGainCalculate()
 		GLMSG::SNETPC_VIETNAM_GAINTYPE NetMsg;
 		NetMsg.dwGainType = (BYTE)GAINTYPE_EMPTY;
 		SendToClient( &NetMsg );
-		// ¼öÀÍ 50%
+		// ìˆ˜ìµ 50%
 	}else if( totalHours >= 3 && m_dwVietnamGainType != GAINTYPE_HALF )
 	{	
 		m_dwVietnamGainType = GAINTYPE_HALF;	
@@ -6831,24 +6831,24 @@ void GLChar::ChinaGainCalculate()
 	if ( IsActState(EM_ACT_WAITING) )
 		return; 
 
-	// 18¼¼ ÀÌ»óÀÌ¸é ¸®ÅÏÇÑ´Ù.
+	// 18ì„¸ ì´ìƒì´ë©´ ë¦¬í„´í•œë‹¤.
 	if( m_sChinaTime.userAge == 1 )
 		return;
 
 //	GLGaeaServer & glGaeaServer = m_pGLGaeaServer;
 
-	// Áß±¹ ´©Àû ½Ã°£ º° ¼öÀÍ º¯°æ
+	// ì¤‘êµ­ ëˆ„ì  ì‹œê°„ ë³„ ìˆ˜ìµ ë³€ê²½
 	CTimeSpan gameTime( 0, (int)m_sChinaTime.gameTime / 60, (int)m_sChinaTime.gameTime % 60, 0 );
 	CTime	  crtTime     = CTime::GetCurrentTime();
 	CTimeSpan crtGameSpan, crtGame15Span;
 	CTime	  loginTime   = m_sChinaTime.loginTime;
 	crtGameSpan			  = gameTime + ( crtTime - loginTime );
 
-	// ¼öÀÍ 0%
+	// ìˆ˜ìµ 0%
 	//if( m_ChinaGainType == 2 )
 	//{
 	//	crtGame15Span = crtTime - m_China15Time;
-	//	// 15ºĞÀÌ Áö³ª¸é ¸Ş½ÃÁö¸¦ º¸³¿
+	//	// 15ë¶„ì´ ì§€ë‚˜ë©´ ë©”ì‹œì§€ë¥¼ ë³´ëƒ„
 	//	if( crtGame15Span.GetTotalMinutes() > 15 )
 	//	{
 	//		m_China15Time	= CTime::GetCurrentTime();
@@ -6864,7 +6864,7 @@ void GLChar::ChinaGainCalculate()
 //		LONGLONG totalMinutes = crtGameSpan.GetTotalMinutes();
 //		LONGLONG totalSecond  = crtGameSpan.GetTotalSeconds();
 
-		// ¼öÀÍ µî±ŞÀÌ ¹Ù²î¸é ¸Ş½ÃÁö¸¦ º¸³¿
+		// ìˆ˜ìµ ë“±ê¸‰ì´ ë°”ë€Œë©´ ë©”ì‹œì§€ë¥¼ ë³´ëƒ„
 		if( totalHours >= 5 && m_ChinaGainType != GAINTYPE_EMPTY )
 			//if( totalSecond >= 60 && m_ChinaGainType != 2 )
 		{
@@ -6874,7 +6874,7 @@ void GLChar::ChinaGainCalculate()
 			GLMSG::SNETPC_CHINA_GAINTYPE NetMsg;
 			NetMsg.dwGainType = GAINTYPE_EMPTY;
 			SendToClient( &NetMsg );
-			// ¼öÀÍ 50%
+			// ìˆ˜ìµ 50%
 		}
         else if (totalHours >= 3 && m_ChinaGainType != GAINTYPE_HALF) //}else if( totalSecond >= 50 && m_ChinaGainType != 2 )			
 		{	
@@ -6907,7 +6907,7 @@ void GLChar::EventCalculate()
 	if( sEventState.bEventStart == FALSE )
 		return;
 
-	// ÀÌº¥Æ® Àû¿ë ·¹º§ÀÌ ¾Æ´Ï¸é ¸®ÅÏ
+	// ì´ë²¤íŠ¸ ì ìš© ë ˆë²¨ì´ ì•„ë‹ˆë©´ ë¦¬í„´
 	if( m_bEventApply == FALSE )
 		return;
 
@@ -6917,15 +6917,15 @@ void GLChar::EventCalculate()
 	crtGameSpan					 = ( crtTime - loginTime );
 	m_sEventTime.currentGameTime = crtGameSpan.GetTimeSpan();
 
-	// ÀÌº¥Æ®°¡ »õ·Î ½ÃÀÛ µÊ
+	// ì´ë²¤íŠ¸ê°€ ìƒˆë¡œ ì‹œì‘ ë¨
 	if( m_bEventStart == FALSE )
 	{
-		// Å×½ºÆ® ½Ã¿£ Second·Î ÇÑ´Ù.
+		// í…ŒìŠ¤íŠ¸ ì‹œì—” Secondë¡œ í•œë‹¤.
 		if( crtGameSpan.GetTotalSeconds() >= sEventState.EventPlayTime )
 		{
 			m_bEventStart = TRUE;
 
-			// ÀÚ½ÅÀÇ Å¬¶óÀÌ¾ğÆ®¿¡.
+			// ìì‹ ì˜ í´ë¼ì´ì–¸íŠ¸ì—.
 			GLMSG::SNET_GM_LIMIT_EVENT_APPLY_START NetMsg;
 			NetMsg.loginTime = m_sEventTime.loginTime;
 			SendToClient( &NetMsg );
@@ -6939,14 +6939,14 @@ void GLChar::EventCalculate()
 			m_bEventStart = FALSE;
 			m_sEventTime.loginTime = crtTime.GetTime();
 
-			// »õ·Î °»½ÅµÈ ÀÌº¥Æ® ½Ã°£
+			// ìƒˆë¡œ ê°±ì‹ ëœ ì´ë²¤íŠ¸ ì‹œê°„
 			GLMSG::SNET_GM_LIMIT_EVENT_RESTART NetMsg;
 			NetMsg.dwChaNum = CharDbNum();
 			NetMsg.restartTime = crtTime.GetTime();
 
 			SendToAgent(&NetMsg);
 
-			// ÀÚ½ÅÀÇ Å¬¶óÀÌ¾ğÆ®¿¡.
+			// ìì‹ ì˜ í´ë¼ì´ì–¸íŠ¸ì—.
 			GLMSG::SNET_GM_LIMIT_EVENT_APPLY_END NetMsg2;
 			NetMsg2.loginTime = m_sEventTime.loginTime;
 			SendToClient(&NetMsg2);
@@ -6955,11 +6955,11 @@ void GLChar::EventCalculate()
 }
 
 /**
- * Àû»óÅÂÀÇ À¯Áö½Ã°£À» º¯°æ. (¼öÁ¤ÇÑ ½Ã°£ÀÌ 0 ÀÌÇÏÀÌ¸é »èÁ¦)
+ * ì ìƒíƒœì˜ ìœ ì§€ì‹œê°„ì„ ë³€ê²½. (ìˆ˜ì •í•œ ì‹œê°„ì´ 0 ì´í•˜ì´ë©´ ì‚­ì œ)
  *
- * @param dwCharDB					[in] Ä³¸¯ÅÍ µğºñ ¾ÆÀÌµğ.
- * @param fExtendTime				[in] ¿¬Àå½Ã°£.
- * @return ¼º°ø½Ã TRUE.
+ * @param dwCharDB					[in] ìºë¦­í„° ë””ë¹„ ì•„ì´ë””.
+ * @param fExtendTime				[in] ì—°ì¥ì‹œê°„.
+ * @return ì„±ê³µì‹œ TRUE.
  */
 BOOL GLChar::ModifyExpiredTimeHostile( const DWORD dwCharDB, const float fExtendTime )
 {
@@ -6995,7 +6995,7 @@ void GLChar::RemoveOverTimeHostile( const float fElapsedTime )
 		pHOSTILE = pos->second;
 		if( !pHOSTILE )
 		{
-			// Àû´ëÀÚ »èÁ¦ ¾Ë¸².				
+			// ì ëŒ€ì ì‚­ì œ ì•Œë¦¼.				
 			NetMsgDel.dwCharID = pos->first;
 			SendToClient( &NetMsgDel );
 
@@ -7007,7 +7007,7 @@ void GLChar::RemoveOverTimeHostile( const float fElapsedTime )
 		pHOSTILE->fTIME -= fElapsedTime;
 		if ( pHOSTILE->fTIME < 0 )
 		{
-			// Àû´ëÀÚ »èÁ¦ ¾Ë¸².				
+			// ì ëŒ€ì ì‚­ì œ ì•Œë¦¼.				
 			NetMsgDel.dwCharID = pos->first;
 			SendToClient( &NetMsgDel );
 
@@ -7020,7 +7020,7 @@ void GLChar::RemoveOverTimeHostile( const float fElapsedTime )
 } //GLChar::RemoveOverTimeHostile
 
 /**
- * ´ë·Ã À¯È¿¼º °Ë»ç.
+ * ëŒ€ë ¨ ìœ íš¨ì„± ê²€ì‚¬.
  */
 BOOL GLChar::CheckConfronting()
 {
@@ -7056,7 +7056,7 @@ void GLChar::Confronting( const float fElapsedTime )
 {
 	bool	bFIGHT = m_sCONFTING.UPDATE( fElapsedTime );
 	if( bFIGHT )
-	{ // ´ë·Ã FIGHT ¾Ë¸².
+	{ // ëŒ€ë ¨ FIGHT ì•Œë¦¼.
 		GLMSG::SNETPC_CONFRONT_FIGHT2_CLT NetMsg;
 		SendToClient( &NetMsg );
 	} //if
@@ -7082,12 +7082,12 @@ void GLChar::Confronting( const float fElapsedTime )
 				} //if
 			} //if
 
-			//	´ë·ÃÀÌ 'Á¶°Ç'¿¡ ÀÇÇØ¼­ Ãë¼ÒµÌÀ» °æ¿ì.
+			//	ëŒ€ë ¨ì´ 'ì¡°ê±´'ì— ì˜í•´ì„œ ì·¨ì†Œë«ì„ ê²½ìš°.
 			if( !m_sCONFTING.IsCONFRONTING() )
 				break;
 
 			const GLPartyID& PartyID = GetPartyID();
-			if ( PartyID.isValidParty() && (pTAR_ONE->GetPartyID() == PartyID) )		// ¼­·Î °°Àº ÆÄÆ¼ÀÎÁö °Ë»ç.
+			if ( PartyID.isValidParty() && (pTAR_ONE->GetPartyID() == PartyID) )		// ì„œë¡œ ê°™ì€ íŒŒí‹°ì¸ì§€ ê²€ì‚¬.
 				ResetConfront ( EMCONFRONT_END_PARTY );
 		}
 		break;
@@ -7133,7 +7133,7 @@ void GLChar::FrameMoveTAIWAN_HONGKONG()
 			}
 			else
 			{
-				// ÇØÅ·À¸·Î ·Î±×¸¦ ³²±è
+				// í•´í‚¹ìœ¼ë¡œ ë¡œê·¸ë¥¼ ë‚¨ê¹€
 				sc::writeLogError(
                     sc::string::format(
 					    "Different Update Money!!, Account[%1%], ID[%2%], Money %3%, TempMoney %4%, Money Gap %5%", 
@@ -7158,7 +7158,7 @@ void GLChar::FrameMoveTAIWAN_HONGKONG()
 			}
 			else
 			{
-				// ÇØÅ·À¸·Î ·Î±×¸¦ ³²±è
+				// í•´í‚¹ìœ¼ë¡œ ë¡œê·¸ë¥¼ ë‚¨ê¹€
 				sc::writeLogError(
                     sc::string::format(
 					    "Different Update Storage Money!!, Account[%1%], ID[%2%], Storage Money %3%, TempStorage Money %4%, Storage Money Gap %5%",
@@ -7193,12 +7193,12 @@ void GLChar::FrameMoveAction( const float fElapsedTime )
 	case GLAT_MOVE:
 		{
 			
-			// ÄÉ¸¯ÀÇ ÀÌµ¿ ¾÷µ¥ÀÌÆ®.
+			// ì¼€ë¦­ì˜ ì´ë™ ì—…ë°ì´íŠ¸.
 			m_actorMove.SetMaxSpeed( GetMoveVelo() );
 			m_actorMove.Update ( pLand->GetvecLayerCollision(), fElapsedTime );
 
-            // Àå¾Ö¹°ÆÇÁ¤ ·ÎÁ÷Àº ºÎÇÏ°¡ Å©°í Çö ·ÎÁ÷ÀÌ ºñÈ¿À²ÀûÀ¸·Î µÇ¾î ÀÖ¾î¼­ Áö±İ ÇöÀç µüÈ÷ »ç¿ëµÇ´Â °÷ÀÌ ¾ø¾î¼­ ÁÖ¼® Ã³¸®ÇÔ;
-            // ¸¸¾à »ç¿ëÇÏ°í ½Í´Ù¸é »õ·Î ¸¸µå´Â°ÍÀ» ÃßÃµ;
+            // ì¥ì• ë¬¼íŒì • ë¡œì§ì€ ë¶€í•˜ê°€ í¬ê³  í˜„ ë¡œì§ì´ ë¹„íš¨ìœ¨ì ìœ¼ë¡œ ë˜ì–´ ìˆì–´ì„œ ì§€ê¸ˆ í˜„ì¬ ë”±íˆ ì‚¬ìš©ë˜ëŠ” ê³³ì´ ì—†ì–´ì„œ ì£¼ì„ ì²˜ë¦¬í•¨;
+            // ë§Œì•½ ì‚¬ìš©í•˜ê³  ì‹¶ë‹¤ë©´ ìƒˆë¡œ ë§Œë“œëŠ”ê²ƒì„ ì¶”ì²œ;
 // 			if (GetLandMan()->IsObstacle(m_actorMove.Position(), m_actorMove.GetPreviousPosition()))
 // 			{
 // 				SetPositionActor(m_actorMove.GetPreviousPosition());
@@ -7216,11 +7216,11 @@ void GLChar::FrameMoveAction( const float fElapsedTime )
 				}
 			}
 
-			// ÄÉ¸¯ÀÇ ÇöÀç À§Ä¡ ¾÷µ¥ÀÌÆ®.
+			// ì¼€ë¦­ì˜ í˜„ì¬ ìœ„ì¹˜ ì—…ë°ì´íŠ¸.
 			//
 			m_vPosition = m_actorMove.Position();
 
-			// ÄÉ¸¯ÀÇ ÇöÀç ¹æÇâ ¾÷µ¥ÀÌÆ®.
+			// ì¼€ë¦­ì˜ í˜„ì¬ ë°©í–¥ ì—…ë°ì´íŠ¸.
 			//
 			D3DXVECTOR3 vMovement(m_actorMove.NextPosition());
 			if ( vMovement.x != FLT_MAX && vMovement.y != FLT_MAX && vMovement.z != FLT_MAX )
@@ -7264,11 +7264,11 @@ void GLChar::FrameMoveAction( const float fElapsedTime )
 		m_actorMove.Update ( pLand->GetvecLayerCollision(), fElapsedTime );
 
         /**
-            GLAT_PUSHPULL Àº ½ºÅ³ »óÅÂÀÇ ¾Æ·ù·Î ÀÌÇØ ÇØ¾ß ÇÑ´Ù.
-            ¿ø·¡ GLAT_PUSHPULL ¿Í GLAT_SKILL ´Â ´Ù¸¥ »óÅÂ¿´´Âµ¥ ÀÌ·¸°Ô µÇ¸é
-            ´Ù¹ß¼º(Å¸°İÁ¡ÀÌ ¿©·¯°³ÀÎ) ½ºÅ³Àº ÀÛµ¿ÀÌ ¾ÈµÇ¾î °³³äÀ» È®Àå ÇÑ´Ù.
+            GLAT_PUSHPULL ì€ ìŠ¤í‚¬ ìƒíƒœì˜ ì•„ë¥˜ë¡œ ì´í•´ í•´ì•¼ í•œë‹¤.
+            ì›ë˜ GLAT_PUSHPULL ì™€ GLAT_SKILL ëŠ” ë‹¤ë¥¸ ìƒíƒœì˜€ëŠ”ë° ì´ë ‡ê²Œ ë˜ë©´
+            ë‹¤ë°œì„±(íƒ€ê²©ì ì´ ì—¬ëŸ¬ê°œì¸) ìŠ¤í‚¬ì€ ì‘ë™ì´ ì•ˆë˜ì–´ ê°œë…ì„ í™•ì¥ í•œë‹¤.
 
-            ÀÚ¼¼ÇÑ »çÇ×Àº À§Å°¿¡¼­ GLAT_PUSHPULL Å°¿öµå·Î Ã£¾Æ º¸ÀÚ.
+            ìì„¸í•œ ì‚¬í•­ì€ ìœ„í‚¤ì—ì„œ GLAT_PUSHPULL í‚¤ì›Œë“œë¡œ ì°¾ì•„ ë³´ì.
 
          */
         if( !SkillProcess ( fElapsedTime ) )
@@ -7356,29 +7356,29 @@ void GLChar::FrameMoveForcedExitMap()
 	if ( pLand == NULL )
 		return;
 
-	// °­Á¦ ÅğÀåµÇ´Â ¸ÊÀÎÁö È®ÀÎ
+	// ê°•ì œ í‡´ì¥ë˜ëŠ” ë§µì¸ì§€ í™•ì¸
 	const SLEVEL_REQUIRE* pRequire = pLand->GetLevelRequire();	
 	if( NULL != pRequire && true == pRequire->m_bForceExit && pRequire->IsCheckItem() )
 	{
-		// ÁøÀÔÁ¶°Ç ¾ÆÀÌÅÛ ¾øÀ¸¸é ÅğÀå
+		// ì§„ì…ì¡°ê±´ ì•„ì´í…œ ì—†ìœ¼ë©´ í‡´ì¥
 		std::vector<SNATIVEID> vList;
 		std::vector<SNATIVEID>::iterator _iter;
 
 		if( !pRequire->IsHaveItem(this, vList))
 		{
-			// ½ÃÀÛ À§Ä¡·Î ÅğÀå½ÃÅ²´Ù;
+			// ì‹œì‘ ìœ„ì¹˜ë¡œ í‡´ì¥ì‹œí‚¨ë‹¤;
 
-			/// ÀÌµ¿Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù;
+			/// ì´ë™ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤;
 			MoveSystem::SMOVE_INFO sMoveInfo;
 			sMoveInfo.dwChaDBNum = CharDbNum();
 			sMoveInfo.sMapID = m_sStartMapID;
 			sMoveInfo.dwGateID = m_dwStartGate;
 			sMoveInfo.vPosition = D3DXVECTOR3( FLT_MAX, FLT_MAX, FLT_MAX );
 
-			/// ÀÌµ¿ÇÑ´Ù;
+			/// ì´ë™í•œë‹¤;
 			MoveSystem::CMoveManagerField::Instance()->MoveMap( sMoveInfo );
 
-			/*// ÅğÀå... ½ÃÀÛÀ§Ä¡·Î
+			/*// í‡´ì¥... ì‹œì‘ìœ„ì¹˜ë¡œ
 			m_pGaeaServer->MoveMap( this, m_sStartMapID, m_dwStartGate, D3DXVECTOR3( FLT_MAX, FLT_MAX, FLT_MAX ) );
 			m_dwLastPremiumExitNotifyTime = 0;*/
 
@@ -7416,19 +7416,19 @@ void GLChar::FrameMoveForcedExitMap()
 
 		if( tMaxTime < cTimeCur )
 		{
-			// ½ÃÀÛÀ§Ä¡·Î ÅğÀå½ÃÅ²´Ù;
+			// ì‹œì‘ìœ„ì¹˜ë¡œ í‡´ì¥ì‹œí‚¨ë‹¤;
 
-			/// ÀÌµ¿Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù;
+			/// ì´ë™ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤;
 			MoveSystem::SMOVE_INFO sMoveInfo;
 			sMoveInfo.dwChaDBNum = CharDbNum();
 			sMoveInfo.sMapID = m_sStartMapID;
 			sMoveInfo.dwGateID = m_dwStartGate;
 			sMoveInfo.vPosition = D3DXVECTOR3( FLT_MAX, FLT_MAX, FLT_MAX );
 
-			/// ÀÌµ¿ÇÑ´Ù;
+			/// ì´ë™í•œë‹¤;
 			MoveSystem::CMoveManagerField::Instance()->MoveMap( sMoveInfo );
 
-			/*// ÅğÀå... ½ÃÀÛÀ§Ä¡·Î
+			/*// í‡´ì¥... ì‹œì‘ìœ„ì¹˜ë¡œ
 			m_pGaeaServer->MoveMap( this, m_sStartMapID, m_dwStartGate, D3DXVECTOR3( FLT_MAX, FLT_MAX, FLT_MAX ) );*/
 			m_dwLastPremiumExitNotifyTime = 0;
 		}
@@ -7461,10 +7461,10 @@ void GLChar::FrameMoveForcedExitMap()
 
 void GLChar::FrameMove_ReservedAction()
 {
-	// CTF QUIT ¿¹¾à Ã³¸®;
+	// CTF QUIT ì˜ˆì•½ ì²˜ë¦¬;
 	if ( m_bReservedActionFlags[ EMRESERVED_ACTION_CTF_QUIT ] )
 	{
-		// »ì¾ÆÀÖ´Ù´Â Á¶°Ç ´Ş¼º ½Ã ¿¹¾àÀ» ¼öÇàÇÑ´Ù;
+		// ì‚´ì•„ìˆë‹¤ëŠ” ì¡°ê±´ ë‹¬ì„± ì‹œ ì˜ˆì•½ì„ ìˆ˜í–‰í•œë‹¤;
 		if ( false == IsDie() )
 		{
 			// Send Message 'Quit CTF' to Agent
@@ -7472,7 +7472,7 @@ void GLChar::FrameMove_ReservedAction()
 			msgCTFQuit.dwChaNum = CharDbNum();
 			SendToAgent( &msgCTFQuit );
 
-			// ¿¹¾à ÇØÁ¦;
+			// ì˜ˆì•½ í•´ì œ;
 			m_bReservedActionFlags[ EMRESERVED_ACTION_CTF_QUIT ] = false;
 		}
 	}
@@ -7519,22 +7519,22 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 //#if defined(VN_PARAM) //vietnamtest%%%
 	if (m_ServiceProvider == SP_VIETNAM)
 	{
-		// º£Æ®³² Å½´Ğ ¹æÁö °è»ê
+		// ë² íŠ¸ë‚¨ íƒë‹‰ ë°©ì§€ ê³„ì‚°
 		VietnamGainCalculate();
 	}
 //#endif
 
 #ifdef CH_PARAM_USEGAIN
-	// Áß±¹ Å½´Ğ ¹æÁö °è»ê
+	// ì¤‘êµ­ íƒë‹‰ ë°©ì§€ ê³„ì‚°
 	ChinaGainCalculate();
 #else
-	// ¸®¹ÌÆ® ÀÌº¥Æ® °è»ê
+	// ë¦¬ë¯¸íŠ¸ ì´ë²¤íŠ¸ ê³„ì‚°
 	EventCalculate();
 #endif
 
 	if ( !IsActState(EM_ACT_WAITING) && m_bEntryFailed )
 	{
-		//  ÁøÀÔÁ¶°ÇÀÌ ¸ÂÁö¾Ê¾Æ ´Ù¸¥ °÷À¸·Î ÀÌµ¿ ÇØ¾ßÇÏ´Â °æ¿ì ¸Ş½ÃÁö¸¦ º¸³½´Ù.
+		//  ì§„ì…ì¡°ê±´ì´ ë§ì§€ì•Šì•„ ë‹¤ë¥¸ ê³³ìœ¼ë¡œ ì´ë™ í•´ì•¼í•˜ëŠ” ê²½ìš° ë©”ì‹œì§€ë¥¼ ë³´ë‚¸ë‹¤.
 		GLMSG::SNETENTRY_FAILED NetMsg;
 		SendToClient( &NetMsg );
 
@@ -7543,18 +7543,18 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 
 	UpdateBooster( fElapsedTime );
 
-	// Å»°Í ¹èÅÍ¸® Ã¼Å©
+	// íƒˆê²ƒ ë°°í„°ë¦¬ ì²´í¬
 	UpdateVehicle( fElapsedTime );
 
 	if (!IsActState(EM_GETVA_AFTER) && !(IsReserveServerStop()))
         return S_FALSE;
 
-    //  ¾ÆÀÌÅÛ Á¤·Ä Á¦ÇÑ ½Ã°£ ¾÷µ¥ÀÌÆ®.
+    //  ì•„ì´í…œ ì •ë ¬ ì œí•œ ì‹œê°„ ì—…ë°ì´íŠ¸.
     m_fLimitTimeItemSort -= fElapsedTime;
     if (m_fLimitTimeItemSort < 0.0f)
         m_fLimitTimeItemSort = 0.0f;
 
-    // Æê ¼ÒÈ¯ Á¦ÇÑ ½Ã°£ ¾÷µ¥ÀÌÆ®.
+    // í« ì†Œí™˜ ì œí•œ ì‹œê°„ ì—…ë°ì´íŠ¸.
     m_fLimitTimeSummonPet -= fElapsedTime;
     if ( m_fLimitTimeSummonPet < 0.0f )
         m_fLimitTimeSummonPet = 0.0f;
@@ -7588,7 +7588,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 
 	m_WorkingSkill.FrameMove( fElapsedTime );
 	
-	// Æ®·¹ÀÌµå »óÅÂ °»½Å
+	// íŠ¸ë ˆì´ë“œ ìƒíƒœ ê°±ì‹ 
 	if (m_sTrade.Valid())
 	{
 		m_sTrade.FrameMove(fTime, fElapsedTime);
@@ -7604,7 +7604,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 		}
 	}
 
-	//	DB¿¡ Á¤º¸ ÀúÀåÇÒ ½Ã°£ÀÌ µÇ¾ú´ÂÁö °Ë»çÈÄ¿¡ ÀúÀå ¼öÇà.
+	//	DBì— ì •ë³´ ì €ì¥í•  ì‹œê°„ì´ ë˜ì—ˆëŠ”ì§€ ê²€ì‚¬í›„ì— ì €ì¥ ìˆ˜í–‰.
 	//
 	m_fSAVEDB_TIMER += fElapsedTime;
 	if (m_fSAVEDB_TIMER >= 120.0f)
@@ -7631,12 +7631,12 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 		else
 			ResetConfront ( EMCONFRONT_END_FAIL );
 	}
-	else if (m_sCONFTING.IsPOWERFULTIME())				// ´ë·ÃÁ¾·áÈÄ µô·¹ÀÌ ½Ã°£ °»½Å
+	else if (m_sCONFTING.IsPOWERFULTIME())				// ëŒ€ë ¨ì¢…ë£Œí›„ ë”œë ˆì´ ì‹œê°„ ê°±ì‹ 
 	{
 		m_sCONFTING.UPDATEPWRFULTIME(fElapsedTime);
 	} //if..else
 
-	RemoveOverTimeHostile(fElapsedTime);		// Àû´ë ÇàÀ§ÀÚÀÇ Å¸ÀÌ¸Ó °»½Å ¹× °ü¸®.
+	RemoveOverTimeHostile(fElapsedTime);		// ì ëŒ€ í–‰ìœ„ìì˜ íƒ€ì´ë¨¸ ê°±ì‹  ë° ê´€ë¦¬.
 
 	if (IsValidBody() && m_nBright < 0)
 	{
@@ -7645,7 +7645,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 		{
 			m_fBRIGHT_TIMER = 0.0f;
 
-			// ¼Ó¼º¼öÄ¡ º¯È­.
+			// ì†ì„±ìˆ˜ì¹˜ ë³€í™”.
 			m_nBright += 1;
 
 			GLMSG::SNETPC_UPDATE_BRIGHT NetMsg;
@@ -7659,7 +7659,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 		}
 	}
 
-	// ½Ã°£ °»½Å
+	// ì‹œê°„ ê°±ì‹ 
 	m_fPERIOD_TIMER += fElapsedTime;
 	if (m_fPERIOD_TIMER > 360.0f)
 	{
@@ -7692,10 +7692,10 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 			GLMSG::SNETPC_QITEMFACT_END_BRD	NetMsgBrd;
 			NetMsgBrd.dwGaeaID = m_dwGaeaID;
 
-			// Á¾·áµÇ¾úÀ» °æ¿ì ÀÚ½Å¿¡°Ô ¾Ë¸².
+			// ì¢…ë£Œë˜ì—ˆì„ ê²½ìš° ìì‹ ì—ê²Œ ì•Œë¦¼.
 			SendToClient(&NetMsgBrd);
 
-			// Á¾·áµÇ¾úÀ» °æ¿ì ÁÖº¯ »ç¶÷¿¡°Ô ¾Ë¸².
+			// ì¢…ë£Œë˜ì—ˆì„ ê²½ìš° ì£¼ë³€ ì‚¬ëŒì—ê²Œ ì•Œë¦¼.
 			SendMsgViewAround(&NetMsgBrd);
 		}
 	}
@@ -7727,7 +7727,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 	{
 		m_lnLastSendExp = m_sExperience.lnNow;
 
-		// °æÇèÄ¡ º¯È­ Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë·ÁÁÜ.
+		// ê²½í—˜ì¹˜ ë³€í™” í´ë¼ì´ì–¸íŠ¸ì— ì•Œë ¤ì¤Œ.
 		//
 		GLMSG::SNETPC_UPDATE_EXP NetMsgExp;
 		NetMsgExp.lnNowExp = m_sExperience.lnNow;
@@ -7747,7 +7747,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 				RemoveSkillFactBySpecial(EMSPECA_INVISIBLE);	
 				RestoreActStateByInvisible();
 			}
-			// ·¦¾÷ ¼öÇà. ( ·ÎÄÃ ¸Ş½ÃÁö ¹ß»ı. )
+			// ë©ì—… ìˆ˜í–‰. ( ë¡œì»¬ ë©”ì‹œì§€ ë°œìƒ. )
 			//
 			GLMSG::SNETPC_REQ_LEVELUP NetMsg;
 			MsgReqLevelUp ( (NET_MSG_GENERIC*) &NetMsg );
@@ -7773,7 +7773,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 	{
 		m_lnLastSendVNExp = m_lVNGainSysExp;
 
-		// °æÇèÄ¡ º¯È­ Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë·ÁÁÜ.
+		// ê²½í—˜ì¹˜ ë³€í™” í´ë¼ì´ì–¸íŠ¸ì— ì•Œë ¤ì¤Œ.
 		//
 		GLMSG::SNETPC_VIETNAM_GAIN_EXP NetMsgExp;
 		NetMsgExp.gainExp = m_lVNGainSysExp;
@@ -7784,8 +7784,8 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 	FrameMoveTAIWAN_HONGKONG();
 //#endif
 
-	// °ø°İ ¸ñÇ¥ÀÇ À¯È¿¼º °Ë»ç.
-	//		(ÁÖÀÇ) Å¸°¹Á¤º¸ »ç¿ëÀü ¹İµå½Ã È£ÃâÇÏ¿© À¯È¿¼º °Ë»ç ÇÊ¿ä.
+	// ê³µê²© ëª©í‘œì˜ ìœ íš¨ì„± ê²€ì‚¬.
+	//		(ì£¼ì˜) íƒ€ê°¯ì •ë³´ ì‚¬ìš©ì „ ë°˜ë“œì‹œ í˜¸ì¶œí•˜ì—¬ ìœ íš¨ì„± ê²€ì‚¬ í•„ìš”.
 	//
 	if ( m_TargetID.GaeaId != EMTARGET_NULL )
 	{
@@ -7796,7 +7796,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 	if ( m_TargetID.GaeaId == EMTARGET_NULL && isAction(GLAT_ATTACK) )
 		TurnAction ( GLAT_IDLE );
 
-	// Note : µµ½Ã¶ô »ç¿ë °¡´ÉÇÑ Áö¿ªÀÌ¸é ¸ğµç LUNCHBOX¸¦ Enable ÇÑ´Ù
+	// Note : ë„ì‹œë½ ì‚¬ìš© ê°€ëŠ¥í•œ ì§€ì—­ì´ë©´ ëª¨ë“  LUNCHBOXë¥¼ Enable í•œë‹¤
 	BOOL bLunchBoxForbid = pLand->IsLunchBoxForbid();
 	if ( IsValidBody() && !m_sCONFTING.IsCONFRONTING() && !bLunchBoxForbid )
 	{
@@ -7804,7 +7804,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 	}
 	else
 	{
-		// Note : ¸ğµç LUNCHBOX¸¦ Disable ÇÑ´Ù
+		// Note : ëª¨ë“  LUNCHBOXë¥¼ Disable í•œë‹¤
 		SETENABLEALLLUNCHBOX ( FALSE );
 	}
 
@@ -7815,16 +7815,16 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 
 		DoQuestCheckLimitTime ( fTime, fElapsedTime );
 
-		if ( m_sHP.nNow > 0 )  // »ì¾ÆÀÖ´Ù¸é;
+		if ( m_sHP.nNow > 0 )  // ì‚´ì•„ìˆë‹¤ë©´;
 		{
 			float fCONFT_POINT_RATE(1.0f);
 			if ( m_sCONFTING.IsCONFRONTING() )		fCONFT_POINT_RATE = m_sCONFTING.sOption.fHP_RATE;
 
-			// ÁöÇü ÀÌ»óÈ¿°ú ¾÷µ¥ÀÌÆ®
+			// ì§€í˜• ì´ìƒíš¨ê³¼ ì—…ë°ì´íŠ¸
 			UpdateLandEffect();
 			UpdateMapEffect();
 
-            if ( m_bSTATE_STUN && !isAction( GLAT_PUSHPULL ) ) // ½ºÅÏÁßÀÌ¶óµµ ¹Ğ°í´ç±â±â ¾×¼Ç ÁßÀÌ¶ó¸é ¿òÁ÷ÀÓÀ» ¸ØÃßÁö ¾Ê´Â´Ù
+            if ( m_bSTATE_STUN && !isAction( GLAT_PUSHPULL ) ) // ìŠ¤í„´ì¤‘ì´ë¼ë„ ë°€ê³ ë‹¹ê¸°ê¸° ì•¡ì…˜ ì¤‘ì´ë¼ë©´ ì›€ì§ì„ì„ ë©ˆì¶”ì§€ ì•ŠëŠ”ë‹¤
             {
                 if ( m_actorMove.PathIsActive() && m_emVehicle != EMVEHICLE_PASSENGER )
                 {
@@ -7833,7 +7833,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
                 }
             }
 
-			// ±âÃÊ LOGIC Á¤º¸¸¦ ¾÷´ëÀÌÆ®.
+			// ê¸°ì´ˆ LOGIC ì •ë³´ë¥¼ ì—…ëŒ€ì´íŠ¸.
 			//
 			GLCHARLOGIC::UPDATE_DATA ( fTime, fElapsedTime, FALSE, fCONFT_POINT_RATE );
 
@@ -7871,7 +7871,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 	UpdateActState();
 	FrameMoveAction( fElapsedTime );
 
-	// MobÀÇ ÇöÀç À§Ä¡ ¾÷µ¥ÀÌÆ®.
+	// Mobì˜ í˜„ì¬ ìœ„ì¹˜ ì—…ë°ì´íŠ¸.
 	//
 	m_vPosition = m_actorMove.Position();
 
@@ -7891,7 +7891,7 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 		ReportPositionToAgent();
 	}
 
-	// °­Á¦ ÅğÀåµÇ´Â ¸Ê È®ÀÎ
+	// ê°•ì œ í‡´ì¥ë˜ëŠ” ë§µ í™•ì¸
 	m_fPremiumExitCheckTimer += fElapsedTime;
 	if( m_fPremiumExitCheckTimer > GLCONST_CHAR::fPremiumMapExitCheckTime )
 	{
@@ -7902,20 +7902,20 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 
 	UpdateForcedResurrect( fElapsedTime );
 
-	/// °í¿ë ¼ÒÈ¯¼ö °ü·Ã;
+	/// ê³ ìš© ì†Œí™˜ìˆ˜ ê´€ë ¨;
 	if ( m_sSummonable.bSummonable )
 	{
-		// ¼ÒÈ¯µÈ »óÅÂÀÎµ¥;
+		// ì†Œí™˜ëœ ìƒíƒœì¸ë°;
 		if ( m_sSummonable.hireInfo.bSummoning /*&&
 			m_sSummonable.hireInfo.bMoveMap*/ )
 		{
-			// ·£µå¿¡ ¼ÒÈ¯¼ö°¡ ¾ø´Ù¸é;
+			// ëœë“œì— ì†Œí™˜ìˆ˜ê°€ ì—†ë‹¤ë©´;
 			if ( !pLand->GetSummon( m_sSummonable.hireInfo.dwGaeaID ) )
 			{
-				// ¼ÒÈ¯;
+				// ì†Œí™˜;
 				if ( IsValidBody() )
 				{
-					// Àç¼ÒÈ¯À» ¼³Á¤ÇÑ´Ù;
+					// ì¬ì†Œí™˜ì„ ì„¤ì •í•œë‹¤;
 					m_sSummonable.hireInfo.bResummoning = true;
 
 					SummonCrow( SNATIVEID( false ),
@@ -7935,10 +7935,10 @@ HRESULT GLChar::FrameMove(float fTime, float fElapsedTime, __time64_t CurrentTim
 		KillAllHireChildCrow();
 	}
 
-	/// ¿¹¾à ¾×¼Ç ¼öÇà;
+	/// ì˜ˆì•½ ì•¡ì…˜ ìˆ˜í–‰;
 	FrameMove_ReservedAction();
 
-	/// Ä³¸¯ÅÍ ½½·Ô º¯°æ ÄğÅ¸ÀÓ Ã¼Å©;
+	/// ìºë¦­í„° ìŠ¬ë¡¯ ë³€ê²½ ì¿¨íƒ€ì„ ì²´í¬;
 	if ( m_fCoolTime_ChangeCharSlot < GLCharSlotMan::Instance()->GetCoolTime_ChangeSlot() )
 	{
 		m_fCoolTime_ChangeCharSlot += fElapsedTime;
@@ -7963,19 +7963,19 @@ bool GLChar::STATEBLOW ( const SSTATEBLOW &sStateBlow )
 
     if ( IsValidBody() )
     {
-        //	»óÅÂÀÌ»ó ( ±âÀı ) À» ¹ŞÀ»¶§ ÇöÀç ÇàÀ§ Áß´Ü.
+        //	ìƒíƒœì´ìƒ ( ê¸°ì ˆ ) ì„ ë°›ì„ë•Œ í˜„ì¬ í–‰ìœ„ ì¤‘ë‹¨.
         if ( sStateBlow.emBLOW == EMBLOW_STUN )
         {
-            // ¾²·¯ÁüÀ» Å¬¶óÀÌ¾ğÆ® µé¿¡°Ô ¾Ë¸².
+            // ì“°ëŸ¬ì§ì„ í´ë¼ì´ì–¸íŠ¸ ë“¤ì—ê²Œ ì•Œë¦¼.
             GLMSG::SNET_ACTION_BRD NetMsgBrd;
             NetMsgBrd.emCrow	= CROW_PC;
             NetMsgBrd.dwID		= m_dwGaeaID;
             NetMsgBrd.emAction	= GLAT_IDLE;
 
-            // ÁÖº¯ÀÇ Char ¿¡°Ô.
+            // ì£¼ë³€ì˜ Char ì—ê²Œ.
             SendMsgViewAround(&NetMsgBrd);
 
-            // ÀÚ½ÅÀÇ Å¬¶óÀÌ¾ğÆ®¿¡.
+            // ìì‹ ì˜ í´ë¼ì´ì–¸íŠ¸ì—.
             SendToClient(&NetMsgBrd);
 
             TurnAction ( GLAT_IDLE );
@@ -8005,18 +8005,18 @@ void GLChar::CURE_STATEBLOW ( DWORD dwCUREFLAG )
 	if ( !bChanged )
 		return;
 
-	// »óÅÂ ÀÌ»ó º¯È­ MsgFB.
+	// ìƒíƒœ ì´ìƒ ë³€í™” MsgFB.
 	//
 	GLMSG::SNETPC_CURESTATEBLOW_BRD NetMsgBRD;
 	NetMsgBRD.dwID = m_dwGaeaID;
 	NetMsgBRD.emCrow = CROW_PC;
 	NetMsgBRD.dwCUREFLAG = dwCUREFLAG;
 
-	// ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+	// ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 	//
 	SendMsgViewAround(&NetMsgBRD);
 
-	// ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+	// ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 	SendToClient(&NetMsgBRD);
 }
 
@@ -8025,7 +8025,7 @@ void GLChar::SKILL_EFFECT_REMOVE ( DWORD dwRemoveFlag )
     if (dwRemoveFlag >= SKILL::EMACTION_TYPE_NSIZE)
         return;
 
-    //ÀÏ¹İÀûÀÎ ½ºÅ³ÀÇ È¿°ú¸¸ Á¦°ÅÇÑ´Ù. (µµ½Ã¶ô,½Ã½ºÅÛ ¹öÇÁ µîÀº Á¦¿ÜÇÑ´Ù.);
+    //ì¼ë°˜ì ì¸ ìŠ¤í‚¬ì˜ íš¨ê³¼ë§Œ ì œê±°í•œë‹¤. (ë„ì‹œë½,ì‹œìŠ¤í…œ ë²„í”„ ë“±ì€ ì œì™¸í•œë‹¤.);
     for (size_t i=SKILLFACT_INDEX_NORMAL_START; i<SKILLFACT_INDEX_NORMAL_END; ++i)
     {
         if (i >= SKILLFACT_SIZE || m_sSKILLFACT[i].sNATIVEID == NATIVEID_NULL())
@@ -8035,15 +8035,15 @@ void GLChar::SKILL_EFFECT_REMOVE ( DWORD dwRemoveFlag )
         if (!pSkill)
             continue;
 
-        //Á¦°Å ºÒ°¡ ¿É¼Ç;
+        //ì œê±° ë¶ˆê°€ ì˜µì…˜;
         if (pSkill->m_sBASIC.bNonEffectRemove)
             continue;
 
-        //ÇØ´çÇÏ´Â ½ºÅ³Å¸ÀÔÀÎÁö?
+        //í•´ë‹¹í•˜ëŠ” ìŠ¤í‚¬íƒ€ì…ì¸ì§€?
         if (pSkill->m_sBASIC.emACTION_TYPE != (SKILL::EMACTION_TYPE)dwRemoveFlag)
             continue;
 
-        //È°¼ºÈ­ ¿©ºÎ;
+        //í™œì„±í™” ì—¬ë¶€;
         if ( !m_sSKILLFACT[i].bEnable )
             continue;
 
@@ -8053,16 +8053,16 @@ void GLChar::SKILL_EFFECT_REMOVE ( DWORD dwRemoveFlag )
 
 void GLChar::DO_STUN_ACTION ()
 {
-	// ¾²·¯ÁüÀ» Å¬¶óÀÌ¾ğÆ® µé¿¡°Ô ¾Ë¸².
+	// ì“°ëŸ¬ì§ì„ í´ë¼ì´ì–¸íŠ¸ ë“¤ì—ê²Œ ì•Œë¦¼.
 	GLMSG::SNET_ACTION_BRD NetMsgBrd;
 	NetMsgBrd.emCrow	= CROW_PC;
 	NetMsgBrd.dwID		= m_dwGaeaID;
 	NetMsgBrd.emAction	= GLAT_IDLE;
 
-	// ÁÖº¯ÀÇ Char ¿¡°Ô.
+	// ì£¼ë³€ì˜ Char ì—ê²Œ.
 	SendMsgViewAround(&NetMsgBrd);
 
-	// ÀÚ½ÅÀÇ Å¬¶óÀÌ¾ğÆ®¿¡.
+	// ìì‹ ì˜ í´ë¼ì´ì–¸íŠ¸ì—.
 	SendToClub(&NetMsgBrd);
 
 	TurnAction ( GLAT_IDLE );
@@ -8080,7 +8080,7 @@ void GLChar::VAR_BODY_POINT( const EMCROW emActorCrow, const DWORD dwActorID, co
         return;
 
     if ( nVar_HP < 0 )
-        nVar_HP = -(int)ReceiveDamage(emActorCrow, dwActorID, abs(nVar_HP), dwVarTypeFlag);  // ÁÖÀÇ: -ºÎÈ£¿¡ ÁÖÀÇÇØ¾ßÇÔ;
+        nVar_HP = -(int)ReceiveDamage(emActorCrow, dwActorID, abs(nVar_HP), dwVarTypeFlag);  // ì£¼ì˜: -ë¶€í˜¸ì— ì£¼ì˜í•´ì•¼í•¨;
     else if ( nVar_HP > 0 )
         nVar_HP = ReceiveHeal(emActorCrow, dwActorID, abs(nVar_HP), dwVarTypeFlag);
 
@@ -8101,11 +8101,11 @@ DWORD GLChar::SELECT_SKILLSLOT ( SNATIVEID skill_id, EMSKILLFACT_TYPE emSkillFac
 {
 	DWORD dwSELECT = UINT_MAX;
 
-	// Å¸ÀÔ¿¡ µû¶ó ½ºÅ³ÀÌ µé¾î°¥ ½½·Ô ¼±ÅÃ.
+	// íƒ€ì…ì— ë”°ë¼ ìŠ¤í‚¬ì´ ë“¤ì–´ê°ˆ ìŠ¬ë¡¯ ì„ íƒ.
 	//
 	switch ( emSkillFactType )
 	{
-	// Note : ÀÏ¹İ ½ºÅ³
+	// Note : ì¼ë°˜ ìŠ¤í‚¬
 	case EMSKILLFACT_TYPE_NORMAL:
 		{
 			for ( DWORD i=SKILLFACT_INDEX_NORMAL_START; i<SKILLFACT_INDEX_NORMAL_END; ++i )
@@ -8160,7 +8160,7 @@ DWORD GLChar::SELECT_SKILLSLOT ( SNATIVEID skill_id, EMSKILLFACT_TYPE emSkillFac
 		}
 		break;
 
-	// Note : µµ½Ã¶ô ¹öÇÁ ½ºÅ³
+	// Note : ë„ì‹œë½ ë²„í”„ ìŠ¤í‚¬
 	case EMSKILLFACT_TYPE_LUNCHBOX:
 		{
 			for ( DWORD i=SKILLFACT_INDEX_LUNCHBOX_START; i<SKILLFACT_INDEX_LUNCHBOX_END; ++i )
@@ -8188,11 +8188,11 @@ DWORD GLChar::SELECT_SKILLSLOT ( SNATIVEID skill_id, EMSKILLFACT_TYPE emSkillFac
 		}
 		break;
 
-		// Note : µµ½Ã¶ô ¹öÇÁ ½ºÅ³
+		// Note : ë„ì‹œë½ ë²„í”„ ìŠ¤í‚¬
 	case EMSKILLFACT_TYPE_EXP_LUNCHBOX:
 		return SKILLFACT_INDEX_EXP_LUNCHBOX_START;		
 
-    // Note : Áö¿ª ¹öÇÁ ½ºÅ³
+    // Note : ì§€ì—­ ë²„í”„ ìŠ¤í‚¬
     case EMSKILLFACT_TYPE_SYSTEM:
         {
             for ( DWORD i=SKILLFACT_INDEX_SYSTEM_START; i<SKILLFACT_INDEX_SYSTEM_END; ++i )
@@ -8236,7 +8236,7 @@ void GLChar::RestoreActStateByInvisible()
 }
 void GLChar::RECEIVE_DAMAGE_AFTER(void)
 {
-	if ( GLHIDESET::CheckHideSet(EMHIDE_ON_HIT) ) // Àº½Å ÁßÀÌ¾úÀ¸¸é Ã³¸®;
+	if ( GLHIDESET::CheckHideSet(EMHIDE_ON_HIT) ) // ì€ì‹  ì¤‘ì´ì—ˆìœ¼ë©´ ì²˜ë¦¬;
 	{
 		RemoveSkillFactBySpecial(EMSPECA_INVISIBLE);	
 		RestoreActStateByInvisible();
@@ -8250,8 +8250,8 @@ void GLChar::AddSkillFact_SpecialAddon_Server( const EMSPEC_ADDON& emAddon, cons
 	sAddon.emSPEC			= emAddon;
 	sAddon.sSPEC.fVAR1		= sSPEC.fVAR1;
 	sAddon.sSPEC.fVAR2		= sSPEC.fVAR2;
-	sAddon.sSPEC.fRate		= sSPEC.fRate;	// È¿°ú ºñÀ² Àû¿ë. by luxes.
-	sAddon.sSPEC.fRate2 	= sSPEC.fRate2;	// È¿°ú ºñÀ² Àû¿ë. by luxes.
+	sAddon.sSPEC.fRate		= sSPEC.fRate;	// íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
+	sAddon.sSPEC.fRate2 	= sSPEC.fRate2;	// íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 	sAddon.sSPEC.dwFLAG 	= sSPEC.dwFLAG;
 	sAddon.sSPEC.dwNativeID = sSPEC.dwNativeID;
 
@@ -8395,19 +8395,19 @@ const BOOL GLChar::RECEIVE_SKILLFACT_Special( PGLSKILL pSkill, const SNATIVEID& 
 			RECEIVE_SKILLFACT_SpecialProvocation( sID, sSPEC.fVAR2 );
 			AddSkillFact_SpecialAddon_Server( emAddon, sSPEC, sSKILLEF );
 			break;
-        case EMSPECA_ENDURE_VARY:   // ºÀÁÖ
+        case EMSPECA_ENDURE_VARY:   // ë´‰ì£¼
             bHold = TRUE;
             GLCHARLOGIC::SetFactTime( sSPEC.fVAR1, sSPEC.dwFLAG );
             AddSkillFact_SpecialAddon_Server( emAddon, sSPEC, sSKILLEF );
             break;
-        case EMSPECA_SKILLDELAY: //ºÀÁÖ
+        case EMSPECA_SKILLDELAY: //ë´‰ì£¼
 			{
 				const SKILL::SSPEC& sSPEC_SkillDelay = sSPEC;
 				bHold = TRUE;
 				bool bSuccess = GLCHARLOGIC::SET_SKILLDELAY_INC ( sSPEC.fVAR1, sSPEC.fVAR2, sSPEC_SkillDelay.dwFLAG, sSkillID );
 				AddSkillFact_SpecialAddon_Server( emAddon, sSPEC_SkillDelay, sSKILLEF );
 
-				// µô·¹ÀÌ °¨¼Ò¿¡ ¼º°øÇß´Ù¸é Å¬¶ó¿¡°Ô Åëº¸ÇÏÀÚ.
+				// ë”œë ˆì´ ê°ì†Œì— ì„±ê³µí–ˆë‹¤ë©´ í´ë¼ì—ê²Œ í†µë³´í•˜ì.
 				if ( bSuccess )
 				{
 					GLMSG::SNETPC_SKILL_DELAY NetMsg;
@@ -8424,7 +8424,7 @@ const BOOL GLChar::RECEIVE_SKILLFACT_Special( PGLSKILL pSkill, const SNATIVEID& 
 			GLCHARLOGIC::SET_IGNORED_DAMAGE(WORD(sSPEC.fVAR1), WORD(sSPEC.fVAR2));
 			AddSkillFact_SpecialAddon_Server( emAddon, sSPEC, sSKILLEF );			
 			break;
-        case EMSPECA_LINK_HP: //ºÀÁÖ
+        case EMSPECA_LINK_HP: //ë´‰ì£¼
             bHold = TRUE;
             GLOGICEX::VARIATION( m_sHP.nMax, USHRT_MAX, int (static_cast<float>(m_sHP.nMax) * m_sLINKHP.fRef) );
             m_sHP.LIMIT();
@@ -8492,7 +8492,7 @@ const BOOL GLChar::RECEIVE_SKILLFACT_Special( PGLSKILL pSkill, const SNATIVEID& 
 			break;
 		case EMSPECA_FEIGN_DEATH :
 			{
-				// ÆêÀ» ¾ø¾Ø´Ù.
+				// í«ì„ ì—†ì•¤ë‹¤.
 				RECEIVE_SKILLFACT_ReleasePet();
 				RECEIVE_SKILLFACT_FeignDeath( sSkillID, sSPEC, wlevel, sID );
 				
@@ -8546,7 +8546,7 @@ const BOOL GLChar::RECEIVE_SKILLFACT_Special( PGLSKILL pSkill, const SNATIVEID& 
 		case EMSPECA_NPC_TALK:
 		case EMSPECA_ITEMDROP_SPECIFIC:
 		case EMSPECA_INCREASE_EFF:
-		case EMSPECA_VEHICLE_GETOFF: //// ºÀÁÖ : Server				
+		case EMSPECA_VEHICLE_GETOFF: //// ë´‰ì£¼ : Server				
 		case EMSPECA_RECVISIBLE:
 		case EMSPECA_RELEASE_ENDURE:		
 		case EMSPECA_IMMUNE:
@@ -8612,7 +8612,7 @@ const BOOL GLChar::RECEIVE_SKILLFACT_Addon( PGLSKILL pSkill, const WORD wlevel, 
 		
 		sAddon.emADDON = pSkill->m_sAPPLY.vecADDON[i].emADDON;
 		sAddon.fADDON_VAR = pSkill->m_sAPPLY.vecADDON[i].fADDON_VAR[wlevel];
-		sAddon.fRate = pSkill->m_sAPPLY.vecADDON[i].fRate[wlevel]; // È¿°ú ºñÀ² Àû¿ë. by luxes.
+		sAddon.fRate = pSkill->m_sAPPLY.vecADDON[i].fRate[wlevel]; // íš¨ê³¼ ë¹„ìœ¨ ì ìš©. by luxes.
 		sSKILLEF.vecADDON.push_back( sAddon );
 	} //for
 
@@ -8654,10 +8654,10 @@ const BOOL GLChar::RECEIVE_SKILLFACT( const SNATIVEID&			skill_id,
 								EMSKILLFACT_TYPE			emSkillFactType,
 								const float* const pLaunchTime, const float* const fLaunchValue)
 {
-	// Note : ½½·Ô ÃÖ´ë »çÀÌÁî·Î ÃÊ±âÈ­ÇÑ´Ù.
+	// Note : ìŠ¬ë¡¯ ìµœëŒ€ ì‚¬ì´ì¦ˆë¡œ ì´ˆê¸°í™”í•œë‹¤.
 	dwSELECT = UINT_MAX;
 
-	//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( !pSkill )
 		return FALSE;
@@ -8669,7 +8669,7 @@ const BOOL GLChar::RECEIVE_SKILLFACT( const SNATIVEID&			skill_id,
 	bHold |= RECEIVE_SKILLFACT_Addon( pSkill, wlevel, sSKILLEF );
 	bHold |= RECEIVE_SKILLFACT_Special( pSkill, skill_id, wlevel, dwCount, sSKILLEF, sID, pLaunchTime, fLaunchValue );
 
-	if( bHold )		// Áö¼ÓÇü ½ºÅ³ÀÏ °æ¿ì ÃÖÀû ½½·ÔÀ» Ã£¾Æ¼­ ½ºÅ³ È¿°ú¸¦ ³Ö¾îÁÜ.
+	if( bHold )		// ì§€ì†í˜• ìŠ¤í‚¬ì¼ ê²½ìš° ìµœì  ìŠ¬ë¡¯ì„ ì°¾ì•„ì„œ ìŠ¤í‚¬ íš¨ê³¼ë¥¼ ë„£ì–´ì¤Œ.
 	{
 		GLLandMan* const pLand( GetLandMan() );
 		if ( pLand != NULL && pSkill->m_sBASIC.emIMPACT_SIDE == EMIMPACT_SIDE_ANYBODY )
@@ -8689,7 +8689,7 @@ const BOOL GLChar::RECEIVE_SKILLFACT( const SNATIVEID&			skill_id,
 
         if ( sTime.IsEXPIREDTIME )
         {
-			// Á¡·ÉÀü ¹öÇÁ Ç¥±â ¿À·ù·Î ÀÎÇÑ ÀÓ½Ã ÄÚµå
+			// ì ë ¹ì „ ë²„í”„ í‘œê¸° ì˜¤ë¥˜ë¡œ ì¸í•œ ì„ì‹œ ì½”ë“œ
 			if( int(sTime.nEXPIREDTIME) < 0 )
 				return FALSE;
 
@@ -8704,7 +8704,7 @@ const BOOL GLChar::RECEIVE_SKILLFACT( const SNATIVEID&			skill_id,
                 sSKILLEF.fAGE = pSkill->m_sAPPLY.sDATA_LVL[wlevel].fLIFE * fSkillLifeInc + GetInc_SkillDurationTAdd(pSkill->m_sBASIC.dwGRADE-1);
                 sSKILLEF.fLIFE = sSKILLEF.fAGE + GetInc_SkillDurationTAdd(pSkill->m_sBASIC.dwGRADE-1);
             }
-			// Á¡·ÉÀü ¹öÇÁ Ç¥±â ¿À·ù·Î ÀÎÇÑ ÀÓ½Ã ÄÚµå
+			// ì ë ¹ì „ ë²„í”„ í‘œê¸° ì˜¤ë¥˜ë¡œ ì¸í•œ ì„ì‹œ ì½”ë“œ
 			//else if( sTime.fAGE < 1 || sTime.fAGE >= 10000 )
 			else if( sTime.fAGE >= 10000 )
 				sSKILLEF.fAGE = _SKILLFACT_INFINITY;
@@ -8731,10 +8731,10 @@ const BOOL GLChar::RECEIVE_SKILLFACTII( const SNATIVEID&			skill_id,
 									 EMSKILLFACT_TYPE			emSkillFactType,
 									 const float* const pLaunchTime, const float* const fLaunchValue)
 {
-	// Note : ½½·Ô ÃÖ´ë »çÀÌÁî·Î ÃÊ±âÈ­ÇÑ´Ù.
+	// Note : ìŠ¬ë¡¯ ìµœëŒ€ ì‚¬ì´ì¦ˆë¡œ ì´ˆê¸°í™”í•œë‹¤.
 	dwSELECT = UINT_MAX;
 
-	//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
 	if ( !pSkill )
 		return FALSE;
@@ -8771,7 +8771,7 @@ const BOOL GLChar::RECEIVE_SKILLFACTII( const SNATIVEID&			skill_id,
 	bHold |= RECEIVE_SKILLFACT_Addon( &tempSkill, wlevel, sSKILLEF );
 	bHold |= RECEIVE_SKILLFACT_Special( &tempSkill, skill_id, wlevel, dwCount, sSKILLEF, sID, pLaunchTime, fLaunchValue );
 
-	if( bHold )		// Áö¼ÓÇü ½ºÅ³ÀÏ °æ¿ì ÃÖÀû ½½·ÔÀ» Ã£¾Æ¼­ ½ºÅ³ È¿°ú¸¦ ³Ö¾îÁÜ.
+	if( bHold )		// ì§€ì†í˜• ìŠ¤í‚¬ì¼ ê²½ìš° ìµœì  ìŠ¬ë¡¯ì„ ì°¾ì•„ì„œ ìŠ¤í‚¬ íš¨ê³¼ë¥¼ ë„£ì–´ì¤Œ.
 	{
 		GLLandMan* const pLand( GetLandMan() );
 		if ( pLand != NULL && pSkill->m_sBASIC.emIMPACT_SIDE == EMIMPACT_SIDE_ANYBODY )
@@ -8791,7 +8791,7 @@ const BOOL GLChar::RECEIVE_SKILLFACTII( const SNATIVEID&			skill_id,
 
 		if ( sTime.IsEXPIREDTIME )
 		{
-			// Á¡·ÉÀü ¹öÇÁ Ç¥±â ¿À·ù·Î ÀÎÇÑ ÀÓ½Ã ÄÚµå
+			// ì ë ¹ì „ ë²„í”„ í‘œê¸° ì˜¤ë¥˜ë¡œ ì¸í•œ ì„ì‹œ ì½”ë“œ
 			if( int(sTime.nEXPIREDTIME) < 0 )
 				return FALSE;
 
@@ -8804,9 +8804,9 @@ const BOOL GLChar::RECEIVE_SKILLFACTII( const SNATIVEID&			skill_id,
 			{
 				float fSkillLifeInc = CheckEndureVaryInSPEC( pSkill->m_sBASIC.emACTION_TYPE );
 				sSKILLEF.fAGE = pSkill->m_sAPPLY.sDATA_LVL[wlevel].fLIFE * fSkillLifeInc + GetInc_SkillDurationTAdd(pSkill->m_sBASIC.dwGRADE-1);
-				sSKILLEF.fLIFE = sSKILLEF.fAGE + GetInc_SkillDurationTAdd(pSkill->m_sBASIC.dwGRADE-1); //ºÀÁÖ
+				sSKILLEF.fLIFE = sSKILLEF.fAGE + GetInc_SkillDurationTAdd(pSkill->m_sBASIC.dwGRADE-1); //ë´‰ì£¼
 			}
-			// Á¡·ÉÀü ¹öÇÁ Ç¥±â ¿À·ù·Î ÀÎÇÑ ÀÓ½Ã ÄÚµå
+			// ì ë ¹ì „ ë²„í”„ í‘œê¸° ì˜¤ë¥˜ë¡œ ì¸í•œ ì„ì‹œ ì½”ë“œ
 			else if( sTime.fAGE < 1 || sTime.fAGE > 10000 )
 				return FALSE;
 			else
@@ -8830,7 +8830,7 @@ const BOOL GLChar::RECEIVE_SKILLCA( const SSKILLACTEX &sACTEX )
 
 	if( (sTar != sACTEX.sID) || (sACTEX.sID == sACTEX.sID_TAR) ) return FALSE;
 
-	//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( sACTEX.idSKILL.wMainID, sACTEX.idSKILL.wSubID );
 	if ( !pSkill )
 		return FALSE;
@@ -8910,7 +8910,7 @@ const BOOL GLChar::RECEIVE_SKILLCA( const SSKILLACTEX &sACTEX )
 		}
 	}
 
-	if( bHold )		// Áö¼ÓÇü ½ºÅ³ÀÏ °æ¿ì ÃÖÀû ½½·ÔÀ» Ã£¾Æ¼­ ½ºÅ³ È¿°ú¸¦ ³Ö¾îÁÜ.
+	if( bHold )		// ì§€ì†í˜• ìŠ¤í‚¬ì¼ ê²½ìš° ìµœì  ìŠ¬ë¡¯ì„ ì°¾ì•„ì„œ ìŠ¤í‚¬ íš¨ê³¼ë¥¼ ë„£ì–´ì¤Œ.
 	{
 		const SSKILLFACT::STIME	sTime = SSKILLFACT::STIME(_SKILLFACT_DEFAULTTIME);
 
@@ -8994,7 +8994,7 @@ const BOOL GLChar::RECEIVE_SKILLCA( const SSKILLACTEX &sACTEX )
 		if( sACTEX.sSTATEBLOW.emBLOW!=EMBLOW_NONE && STATEBLOW ( sACTEX.sSTATEBLOW ))
 		{
 			ServerActor* pACTOR = GetTarget ( sACTEX.sID_TAR );
-			// »óÅÂÀÌ»ó ¹ß»ı Msg.
+			// ìƒíƒœì´ìƒ ë°œìƒ Msg.
 			GLMSG::SNETPC_STATEBLOW_SOURCE_BRD NetMsgState;
 			NetMsgState.emCrow		= sACTEX.sID.emCrow;
 			NetMsgState.dwID		= sACTEX.sID.GaeaId;
@@ -9007,11 +9007,11 @@ const BOOL GLChar::RECEIVE_SKILLCA( const SSKILLACTEX &sACTEX )
 			if( pACTOR )
 				NetMsgState.wSchool = pACTOR->GetSchool();
 
-			// '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+			// 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 			//
 			SendMsgViewAround(&NetMsgState);
 
-			// ½ºÅ³ ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+			// ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 			if ( sACTEX.sID_TAR.emCrow == CROW_PC )
 				m_pGaeaServer->SENDTOCLIENT( GETCLIENTID (), &NetMsgState );
 
@@ -9096,7 +9096,7 @@ BOOL GLChar::RESET_SKILLFACT( const SNATIVEID& skill_id, DWORD& dwOutSlot, EMSKI
         break;
     };
 
-    //	½ºÅ³ Á¤º¸ °¡Á®¿È.
+    //	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
     PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill_id.wMainID, skill_id.wSubID );
     if ( !pSkill )	return FALSE;
 
@@ -9163,7 +9163,7 @@ BOOL GLChar::RECEIVE_DRUGFACT ( EMITEM_DRUG emDRUG, WORD wCURE, BOOL bRATIO )
 	//	SSKILLFACT sSKILLEF;
 	//	sSKILLEF.emTYPE = emTYPE[i];
 	//	
-	//	//	½ºÅ³ Á¤º¸ °¡Á®¿È.
+	//	//	ìŠ¤í‚¬ ì •ë³´ ê°€ì ¸ì˜´.
 	//	PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( skill );
 	//	if ( !pSkill )				return FALSE;
 	//	SKILL::CDATA_LVL &sSKILL_DATA = pSkill->m_sAPPLY.sDATA_LVL[0];
@@ -9188,11 +9188,11 @@ BOOL GLChar::RECEIVE_DRUGFACT ( EMITEM_DRUG emDRUG, WORD wCURE, BOOL bRATIO )
 	//	NetMsgBRD.wSLOT = wSELECT;
 	//	NetMsgBRD.sSKILLEF = sSKILLEF;
 
-	//	// '½ºÅ³´ë»ó'ÀÇ ÁÖº¯ Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+	//	// 'ìŠ¤í‚¬ëŒ€ìƒ'ì˜ ì£¼ë³€ í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 	//	//
 	//	SNDMSGAROUND ( (NET_MSG_GENERIC*) &NetMsgBRD );
 
-	//	// ½ºÅ³ ´ë»ó¿¡°Ô ¸Ş¼¼Áö Àü¼Û.
+	//	// ìŠ¤í‚¬ ëŒ€ìƒì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡.
 	//	m_pGLGaeaServer->SENDTOCLIENT ( GETCLIENTID(), &NetMsgBRD );
 	//}
 
@@ -9200,12 +9200,12 @@ BOOL GLChar::RECEIVE_DRUGFACT ( EMITEM_DRUG emDRUG, WORD wCURE, BOOL bRATIO )
 }
 
 /**
- * Áö¼Ó È¿°ú°¡ ½Ã°£ ¸¸·á ¹× ¹«±â ±³Ã¼, ÇØÁ¦ µî¿¡ ÀÇÇØ Á¾·áµÈ °æ¿ì È£Ãâ µÇ¾î¾ß ÇÔ; 
- * ½Ã°£ ¸¸·áÀÇ °æ¿ì Å¬¶óÂÊ¿¡¼­µµ Ã³¸® ÇÏ°í ÀÖÀ¸¹Ç·Î µû·Î ¸Ş¼¼Áö¸¦ º¸³»Áö ¾Ê¾Æµµ ÁÁÁö¸¸,
- * ±âÅ¸ Á¶°Ç¿¡ ÀÇÇØ ¸¸·áµÇ´Â °æ¿ì ¸Ş¼¼Áö¸¦ º¸³»ÁÖ¾î¾ß ÇÔ;
- * ±âÁ¸ ¶õ ¿Â¶óÀÎÀÇ Áö¼ÓÈ¿°ú ·ÎÁ÷ÀÇ °æ¿ì Áß°£ º¯È­¿¡ ´ëÇØ À¯¿¬ÇÏÁö ¸øÇÔ;
+ * ì§€ì† íš¨ê³¼ê°€ ì‹œê°„ ë§Œë£Œ ë° ë¬´ê¸° êµì²´, í•´ì œ ë“±ì— ì˜í•´ ì¢…ë£Œëœ ê²½ìš° í˜¸ì¶œ ë˜ì–´ì•¼ í•¨; 
+ * ì‹œê°„ ë§Œë£Œì˜ ê²½ìš° í´ë¼ìª½ì—ì„œë„ ì²˜ë¦¬ í•˜ê³  ìˆìœ¼ë¯€ë¡œ ë”°ë¡œ ë©”ì„¸ì§€ë¥¼ ë³´ë‚´ì§€ ì•Šì•„ë„ ì¢‹ì§€ë§Œ,
+ * ê¸°íƒ€ ì¡°ê±´ì— ì˜í•´ ë§Œë£Œë˜ëŠ” ê²½ìš° ë©”ì„¸ì§€ë¥¼ ë³´ë‚´ì£¼ì–´ì•¼ í•¨;
+ * ê¸°ì¡´ ë€ ì˜¨ë¼ì¸ì˜ ì§€ì†íš¨ê³¼ ë¡œì§ì˜ ê²½ìš° ì¤‘ê°„ ë³€í™”ì— ëŒ€í•´ ìœ ì—°í•˜ì§€ ëª»í•¨;
  *
- * @ Param dwSkillfactIndex		[in] ¸¸·áµÈ Áö¼ÓÈ¿°úÀÇ ÀÎµ¦½º;
+ * @ Param dwSkillfactIndex		[in] ë§Œë£Œëœ ì§€ì†íš¨ê³¼ì˜ ì¸ë±ìŠ¤;
 **/
 void GLChar::UPDATE_DATA_END(const DWORD dwSkillfactIndex, BOOL bTimeDel, BOOL bForceEnd, BOOL bOverLabEnd )
 {
@@ -9252,8 +9252,8 @@ void GLChar::UPDATE_DATA_END(const DWORD dwSkillfactIndex, BOOL bTimeDel, BOOL b
 			break;
         case EMSPECA_TAUNT:
             m_sTaunt.RESET();
-			// [shhan][2015.03.30] Å¸°Ù°ú ¸ğ¼ÇÀº ÃÊ±âÈ­ ÇÒ ÇÊ¿ä°¡ ÀÖ´Â°¡~?
-			//						rm #1029 - ±¦È÷ EMSPECA_TAUNT Á¾·á½Ã ´Ù¸¥À¯Àú°¡ º¸¾ÒÀ» ¶§ ¿òÁ÷ÀÓÀÌ ¸ØÃçº¸ÀÏ ¼ö ÀÖ´Ù.
+			// [shhan][2015.03.30] íƒ€ê²Ÿê³¼ ëª¨ì…˜ì€ ì´ˆê¸°í™” í•  í•„ìš”ê°€ ìˆëŠ”ê°€~?
+			//						rm #1029 - ê´œíˆ EMSPECA_TAUNT ì¢…ë£Œì‹œ ë‹¤ë¥¸ìœ ì €ê°€ ë³´ì•˜ì„ ë•Œ ì›€ì§ì„ì´ ë©ˆì¶°ë³´ì¼ ìˆ˜ ìˆë‹¤.
             //TurnAction(GLAT_IDLE);
             //ResetTargetID();
             break;
@@ -9262,7 +9262,7 @@ void GLChar::UPDATE_DATA_END(const DWORD dwSkillfactIndex, BOOL bTimeDel, BOOL b
 			break;
 		case EMSPECA_DELAY_ACTION_SKILL:
 			{
-				// Á¤»ó¹öÇÁ Á¾·á½Ã¿¡¸¸
+				// ì •ìƒë²„í”„ ì¢…ë£Œì‹œì—ë§Œ
 				if( !sSKILLFACT.IsAlive() )
 					DelayActionSkillStart( sSKILLFACT.sID, SNATIVEID(spec.sSPEC.fVAR1,spec.sSPEC.fVAR2), sSKILLFACT.wLEVEL );
 			}			
@@ -9298,17 +9298,17 @@ void GLChar::UPDATE_DATA_END(const DWORD dwSkillfactIndex, BOOL bTimeDel, BOOL b
 }
 
 /*
- * ÀÎ¼úºÎ°¡ Ãß°¡ µÇ¸é¼­ °Å¸®¿¡ ÀÇÇØ ÇØÁ¦µÇ´Â Á¶°ÇÀÌ »ı±è;
- * ±âÁ¸ ±¸Á¶°¡ GLogicPC/NPC ¿Í GLActor ¾çÂÊÀ» »ó¼Ó ¹Ş´Â ±¸Á¶·Î µÇ¾î ÀÖ¾î,
- * GLogicPC/NPC ÂÊ¿¡¼­´Â À§Ä¡ °ªÀ» ÂüÁ¶ ÇÒ ¼ö°¡ ¾øÀ½;
- * ÇØ¼­ ¾Æ·¡ UPDATE_DATA_Additional() ÇÔ¼ö¸¦ ÅëÇØ -
- * GLogicPC/NPC´Ü¿¡¼­ Ã³¸® ÇÒ ¼ö ¾ø´Â ÀÛ¾÷À» ÇÏµµ·Ï ÇÔ;
- * ¾Æ·¡ ÇÔ¼öÀÇ ±¸Á¶¸¦ ¿Ã¹Ù¸£´Ù ÇÒ ¼ö ¾øÀ½;
- * Çã³ª ¼±°á Á¶°ÇÀ¸·Î GLogicPC/NPC¿Í GLActor¿¡ ´ëÇÑ Á¤¸®°¡ ÀÌ·ç¾îÁ®¾ß ÇÔ;
+ * ì¸ìˆ ë¶€ê°€ ì¶”ê°€ ë˜ë©´ì„œ ê±°ë¦¬ì— ì˜í•´ í•´ì œë˜ëŠ” ì¡°ê±´ì´ ìƒê¹€;
+ * ê¸°ì¡´ êµ¬ì¡°ê°€ GLogicPC/NPC ì™€ GLActor ì–‘ìª½ì„ ìƒì† ë°›ëŠ” êµ¬ì¡°ë¡œ ë˜ì–´ ìˆì–´,
+ * GLogicPC/NPC ìª½ì—ì„œëŠ” ìœ„ì¹˜ ê°’ì„ ì°¸ì¡° í•  ìˆ˜ê°€ ì—†ìŒ;
+ * í•´ì„œ ì•„ë˜ UPDATE_DATA_Additional() í•¨ìˆ˜ë¥¼ í†µí•´ -
+ * GLogicPC/NPCë‹¨ì—ì„œ ì²˜ë¦¬ í•  ìˆ˜ ì—†ëŠ” ì‘ì—…ì„ í•˜ë„ë¡ í•¨;
+ * ì•„ë˜ í•¨ìˆ˜ì˜ êµ¬ì¡°ë¥¼ ì˜¬ë°”ë¥´ë‹¤ í•  ìˆ˜ ì—†ìŒ;
+ * í—ˆë‚˜ ì„ ê²° ì¡°ê±´ìœ¼ë¡œ GLogicPC/NPCì™€ GLActorì— ëŒ€í•œ ì •ë¦¬ê°€ ì´ë£¨ì–´ì ¸ì•¼ í•¨;
 */
 void GLChar::UPDATE_DATA_Additional(const float fElapsedTime)
 {	
-	// ÀÏ´Ü ¿©±â¼­..
+	// ì¼ë‹¨ ì—¬ê¸°ì„œ..
 	if( !RF_PROVOKE( m_EffSkillVarSet ).IsOn() )
 	{
 		const STARGETID& sID = RF_PROVOKE( m_EffSkillVarSet ).GetPreTargetID();
@@ -9395,7 +9395,7 @@ void GLChar::UPDATE_DATA_Additional_Domination(SKILL::SSPEC& sSPEC, SSKILLFACT& 
 void GLChar::UPDATE_DATA_Additional_Stigma(SSKILLFACT& sSKEFF, const DWORD dwStigmaIndex, const DWORD dwSkillfactIndex)
 {
 	const SSTIGMA::SSTIGMA_PACK* pSSTIGMA_PACK = m_sSTIGMA_TAKER.GetStigmaPack(dwStigmaIndex);
-	ServerActor* pACTOR = GetTarget(pSSTIGMA_PACK->sUserID); // ½ÃÀüÀÚ;
+	ServerActor* pACTOR = GetTarget(pSSTIGMA_PACK->sUserID); // ì‹œì „ì;
 
 	if ( !pACTOR )
 	{
@@ -9428,7 +9428,7 @@ void GLChar::UPDATE_DATA_Additional_Taunt(SKILL::SSPEC& sSPEC, SSKILLFACT& sSKEF
     }
 
 	SCONFTING* pConfting = pACTOR->GETCONFTING();
-    if ( ( pACTOR->IsValidBody() == FALSE ) || ( pConfting && pConfting->IsPOWERFULTIME() ) )   //ÇÃ·¹ÀÌ¾î »ç¸Á,´ë·ÃÁ¾·á, ¸ÊÀÌµ¿ µî »óÈ²¿¡¼­ µµ¹ß ÇØÁ¦;
+    if ( ( pACTOR->IsValidBody() == FALSE ) || ( pConfting && pConfting->IsPOWERFULTIME() ) )   //í”Œë ˆì´ì–´ ì‚¬ë§,ëŒ€ë ¨ì¢…ë£Œ, ë§µì´ë™ ë“± ìƒí™©ì—ì„œ ë„ë°œ í•´ì œ;
     {
         UPDATE_DATA_END( dwSkillfactIndex );
         return;
@@ -9458,7 +9458,7 @@ void GLChar::UPDATE_DATA_Additional_Provoke(SKILL::SSPEC& sSPEC, SSKILLFACT& sSK
 	}
 
 	SCONFTING* pConfting = pACTOR->GETCONFTING();
-	if ( ( pACTOR->IsValidBody() == FALSE ) || ( pConfting && pConfting->IsPOWERFULTIME() ) )   //ÇÃ·¹ÀÌ¾î »ç¸Á,´ë·ÃÁ¾·á, ¸ÊÀÌµ¿ µî »óÈ²¿¡¼­ µµ¹ß ÇØÁ¦;
+	if ( ( pACTOR->IsValidBody() == FALSE ) || ( pConfting && pConfting->IsPOWERFULTIME() ) )   //í”Œë ˆì´ì–´ ì‚¬ë§,ëŒ€ë ¨ì¢…ë£Œ, ë§µì´ë™ ë“± ìƒí™©ì—ì„œ ë„ë°œ í•´ì œ;
 	{
 		UPDATE_DATA_END( dwSkillfactIndex );
 		return;
@@ -9490,7 +9490,7 @@ void GLChar::RemoveAllPlayHostiles()
 	MAPPLAYHOSTILE_ITER				pos = m_mapPlayHostile.begin();
 	while( pos != m_mapPlayHostile.end() )
 	{
-		// Àû´ëÀÚ »èÁ¦ ¾Ë¸².		
+		// ì ëŒ€ì ì‚­ì œ ì•Œë¦¼.		
 		NetMsgDel.dwCharID = pos->first;
 		SendToClient( &NetMsgDel );
 
@@ -9511,7 +9511,7 @@ void GLChar::RemovePlayHostile( DWORD dwCharID )
 {
 	if( DEL_PLAYHOSTILE( dwCharID ) )
 	{
-		// Àû´ëÀÚ »èÁ¦ ¾Ë¸².
+		// ì ëŒ€ì ì‚­ì œ ì•Œë¦¼.
 		GLMSG::SNETPC_PLAYERKILLING_DEL		NetMsgDel;
 		NetMsgDel.dwCharID = dwCharID;
 		SendToClient(&NetMsgDel);
@@ -9527,7 +9527,7 @@ void GLChar::RemovePlayHostileEachOther( DWORD dwCharID )
 		pCHAR->RemovePlayHostile( m_CharDbNum );
 } //GLChar::RemovePlayHostileEachOther
 
-//	Æ¯Á¤ Å¬·´ÀÇ Àû´ëÀÚ¸¦ ¸ğµÎ Áö¿î´Ù.
+//	íŠ¹ì • í´ëŸ½ì˜ ì ëŒ€ìë¥¼ ëª¨ë‘ ì§€ìš´ë‹¤.
 void GLChar::RemovePlayHostileClub( DWORD dwClubID )
 {
 	GLChar* pCHAR = NULL;
@@ -9545,7 +9545,7 @@ void GLChar::RemovePlayHostileClub( DWORD dwClubID )
 	while( pos != pos_end )
 	{
 		del = pos++;
-		// Àû´ëÀÚ »èÁ¦ ¾Ë¸².	
+		// ì ëŒ€ì ì‚­ì œ ì•Œë¦¼.	
 		pCHAR = GetCharByDbNum(del->first );
 		if (!pCHAR)
             continue;
@@ -9620,7 +9620,7 @@ void GLChar::SummonGateAllRemove ()
             continue;
         }
 
-        // ÁÖº¯ À¯Àú¿¡°Ô »èÁ¦ ¸Ş¼¼Áö¸¦ º¸³½´Ù.
+        // ì£¼ë³€ ìœ ì €ì—ê²Œ ì‚­ì œ ë©”ì„¸ì§€ë¥¼ ë³´ë‚¸ë‹¤.
         GLMSG::SNETLANDEVENT_REMOVE MsgFc(dwGUID);
         pNode->ProcessViewAroundMsg(&MsgFc, CROW_PC, dwGUID);
         pLand->DropOutLandEvent(dwGUID);
@@ -9636,8 +9636,8 @@ BOOL GLChar::IsCTFPlayer()
 	return (m_pGaeaServer->IsCTFPvPMap(pLand->GetBaseMapID().dwID) && m_pGaeaServer->IsCTFPlaying());
 }
 
-// IsCTFPlayer ÇÔ¼ö¸¦ »ç¿ëÇØ¾ßÇÔ
-// ¹ö±× È®ÀÎÀ» À§ÇØ¼­ CTFPlayerÀ¸·Î °Ë»çÇÏ´Â ºÎºĞÀ» È®ÀÎÀ» À§ÇØ¼­ Map °Ë»ç¸¦ Á¦¿ÜÇÏ°í ·Î±× Ãß°¡.
+// IsCTFPlayer í•¨ìˆ˜ë¥¼ ì‚¬ìš©í•´ì•¼í•¨
+// ë²„ê·¸ í™•ì¸ì„ ìœ„í•´ì„œ CTFPlayerìœ¼ë¡œ ê²€ì‚¬í•˜ëŠ” ë¶€ë¶„ì„ í™•ì¸ì„ ìœ„í•´ì„œ Map ê²€ì‚¬ë¥¼ ì œì™¸í•˜ê³  ë¡œê·¸ ì¶”ê°€.
 BOOL GLChar::IsCTFPlayerNotCheckMap()
 {
 	GLLandMan* const pLand( GetLandMan() );
@@ -9663,7 +9663,7 @@ BOOL GLChar::IsCTFMap()
 	return (m_pGaeaServer->IsCTFPvPMap(pLand->GetBaseMapID().dwID));
 }
 
-// °¨¿Á¸ÊÀÎÁö È®ÀÎ
+// ê°ì˜¥ë§µì¸ì§€ í™•ì¸
 BOOL GLChar::IsPrisonMap()
 {
 	const SMAPNODE* pMapNode = m_pGaeaServer->FindMapNode( GetCurrentMap().getBaseMapID() );
@@ -9677,16 +9677,16 @@ BOOL GLChar::IsPrisonMap()
 
 
 //
-// Recall Ã³¸®°¡ ¿Ï·áµÇ±â Á÷Àü, Áï, Å¸°Ù Field·ÎÀÇ ÀÌµ¿Àº ¿Ï·á(ÇØ´ç ÇÊµå¿¡ GLChar »ı¼º ¿Ï·á)µÇ¾úÀ¸³ª, ¾ÆÁ÷ Land·ÎÀÇ ÁøÀÔ(EnterLand())ÀÌ ¿Ï·áµÇÁö ¾ÊÀº ½ÃÁ¡.
+// Recall ì²˜ë¦¬ê°€ ì™„ë£Œë˜ê¸° ì§ì „, ì¦‰, íƒ€ê²Ÿ Fieldë¡œì˜ ì´ë™ì€ ì™„ë£Œ(í•´ë‹¹ í•„ë“œì— GLChar ìƒì„± ì™„ë£Œ)ë˜ì—ˆìœ¼ë‚˜, ì•„ì§ Landë¡œì˜ ì§„ì…(EnterLand())ì´ ì™„ë£Œë˜ì§€ ì•Šì€ ì‹œì .
 //
 void GLChar::ToDoRightBeforeRecallDone( const GLLandMan* const pEnterLand, const MapID& mapIDTo )
 {
 	//
 	// This is a recall for CTF players. (Nobody can play in CTFPvPMap not during CTF.)
 	//
-	if (m_pGaeaServer->IsCTFPvPMap(mapIDTo.getGaeaMapID()))	//CTF ½Ã½ºÅÛ¿¡ ÀÇÇÑ Recall ÁßÀÎ°¡?
+	if (m_pGaeaServer->IsCTFPvPMap(mapIDTo.getGaeaMapID()))	//CTF ì‹œìŠ¤í…œì— ì˜í•œ Recall ì¤‘ì¸ê°€?
 	{
-		if (m_pGaeaServer->GetCTFState() >= CTF_STATE_READY && m_pGaeaServer->GetCTFState() < CTF_STATE_DONE && !m_pGaeaServer->IsCTFPvPMap(m_mapID.getGaeaMapID()))	//ÀÌ ½ÃÁ¡¿¡ m_sMapID´Â Recall Á÷ÀüÀÇ MapID¸¦ °¡¸£Å°°í ÀÖ´Ù.
+		if (m_pGaeaServer->GetCTFState() >= CTF_STATE_READY && m_pGaeaServer->GetCTFState() < CTF_STATE_DONE && !m_pGaeaServer->IsCTFPvPMap(m_mapID.getGaeaMapID()))	//ì´ ì‹œì ì— m_sMapIDëŠ” Recall ì§ì „ì˜ MapIDë¥¼ ê°€ë¥´í‚¤ê³  ìˆë‹¤.
 		{
 			SetActState(EM_RECALLED_BY_CTF);
 		}
@@ -9695,7 +9695,7 @@ void GLChar::ToDoRightBeforeRecallDone( const GLLandMan* const pEnterLand, const
 
 
 //
-// Recall Ã³¸®°¡ ¿Ï·áµÇ´Â ½ÃÁ¡, Áï, Å¸°Ù Field·ÎÀÇ ÀÌµ¿ÀÌ ¿Ï·áµÇ¾î¼­ ViewAround¸¦ ¼³Á¤ÇÏ´Â ½ÃÁ¡¿¡ Æ¯º°È÷ Ã³¸® ÇØ¾ßÇÒ »çÇ×ÀÌ ÀÖ´Ù¸é, ¿©±â¿¡¼­ ÇÏµµ·Ï ÇÏÀÚ.
+// Recall ì²˜ë¦¬ê°€ ì™„ë£Œë˜ëŠ” ì‹œì , ì¦‰, íƒ€ê²Ÿ Fieldë¡œì˜ ì´ë™ì´ ì™„ë£Œë˜ì–´ì„œ ViewAroundë¥¼ ì„¤ì •í•˜ëŠ” ì‹œì ì— íŠ¹ë³„íˆ ì²˜ë¦¬ í•´ì•¼í•  ì‚¬í•­ì´ ìˆë‹¤ë©´, ì—¬ê¸°ì—ì„œ í•˜ë„ë¡ í•˜ì.
 //
 void GLChar::ToDoRightAfterRecallDone()
 {
@@ -9703,35 +9703,35 @@ void GLChar::ToDoRightAfterRecallDone()
 	if ( pLand == NULL )
 		return;
 
-	// LandÀÇ ÆÑ¼Ç Á¤º¸ µ¿±âÈ­;
+	// Landì˜ íŒ©ì…˜ ì •ë³´ ë™ê¸°í™”;
 	const Faction::ManagerField* const  pFactionMan(pLand->GetFactionManager());
 	if ( pFactionMan )
 	{
 		pFactionMan->sendRelationInformation(this);
 		pFactionMan->sendFactionInformation(this);
 
-		// HPÇ¥½Ã Á¤º¸ º¸³¿;
+		// HPí‘œì‹œ ì •ë³´ ë³´ëƒ„;
 		GLMSG::NET_FACTION_HP_VISIBLE_INFO netMsg(pFactionMan->getHPVisible());
 		m_pGaeaServer->SENDTOCLIENT(GETCLIENTID(), &netMsg);
 	}
 
-	// °í¿ë ¼ÒÈ¯¼ö °ü·Ã ÀÌµ¿ Ã³¸®;
+	// ê³ ìš© ì†Œí™˜ìˆ˜ ê´€ë ¨ ì´ë™ ì²˜ë¦¬;
 	if ( m_sSummonable.bSummonable &&
 		m_sSummonable.hireInfo.bSummoning )
 	{
 		m_sSummonable.hireInfo.bResummoning = true;
 	}
 
-    // ¸Ê ÀÌµ¿½Ã ÀÌº¥Æ® Ã³¸®;
+    // ë§µ ì´ë™ì‹œ ì´ë²¤íŠ¸ ì²˜ë¦¬;
     if ( m_mapID != m_mapIDPrevious )
     {
-        // ¸ÊÀÇ À§Ä¡°¡ ¹Ù²¼À»¶§ Äù½ºÆ® ½ÇÆĞ ¿©ºÎ¸¦ ÆÇ´ÜÇÑ´Ù.
+        // ë§µì˜ ìœ„ì¹˜ê°€ ë°”ê¼ˆì„ë•Œ í€˜ìŠ¤íŠ¸ ì‹¤íŒ¨ ì—¬ë¶€ë¥¼ íŒë‹¨í•œë‹¤.
         DoQuestCheckLeaveMap();
 
-        // ¸ÊÀÌ º¯°æµÇ¸é ºä¾î¶ó¿îµå ¼¼ÆÃµµ ÃÊ±âÈ­ ½ÃÅ²´Ù.;
+        // ë§µì´ ë³€ê²½ë˜ë©´ ë·°ì–´ë¼ìš´ë“œ ì„¸íŒ…ë„ ì´ˆê¸°í™” ì‹œí‚¨ë‹¤.;
         m_fViewAroundSettingReleaseTimer = 0;
 
-        // ½ºÅ©¸³Æ® ÀÌº¥Æ® Ã³¸®
+        // ìŠ¤í¬ë¦½íŠ¸ ì´ë²¤íŠ¸ ì²˜ë¦¬
         InstanceSystem::InstanceField* pInstance = pLand->GetScriptInstance();
         if ( pInstance )
         {
@@ -9742,7 +9742,7 @@ void GLChar::ToDoRightAfterRecallDone()
 		if ( m_pActivityMan ) m_pActivityMan->AddPointsTest();
     }
 
-    // CTF Àü¿ë ¿¹¿ÜÃ³¸®
+    // CTF ì „ìš© ì˜ˆì™¸ì²˜ë¦¬
     {
         if (IsActState(EM_RECALLED_BY_CTF) && IsCTFPlayer())
         {	
@@ -9759,27 +9759,27 @@ void GLChar::ToDoRightAfterRecallDone()
 
             SendToClient(&msgFC);
 
-            //CTFResetCounters();	//Kill & Death counter ÃÊ±âÈ­
+            //CTFResetCounters();	//Kill & Death counter ì´ˆê¸°í™”
 
             ReSetActState(EM_RECALLED_BY_CTF);
         }
     }
 
-	// ÇöÀç ¸ÊÀÇ WorldBattle ±¹±â¸¦ Client ¿¡ º¸³»ÁØ´Ù.
-	// ¶ÇÇÑ 4°³ ¼±µµ Áö¿ªÀÇ ÇØ´ç ±¹±â¸¦ Client ¿¡ º¸³»ÁØ´Ù.
+	// í˜„ì¬ ë§µì˜ WorldBattle êµ­ê¸°ë¥¼ Client ì— ë³´ë‚´ì¤€ë‹¤.
+	// ë˜í•œ 4ê°œ ì„ ë„ ì§€ì—­ì˜ í•´ë‹¹ êµ­ê¸°ë¥¼ Client ì— ë³´ë‚´ì¤€ë‹¤.
 	m_pGaeaServer->SendWorldBattleNationFlag( this );
 
-	// Layer °¡ È°¼ºÈ­ µÇ¾î ÀÖ´Ù¸é Layer Effect Rendering À» ÇÏ¶ó°í Client ¿¡°Ô º¸³»ÁØ´Ù.
+	// Layer ê°€ í™œì„±í™” ë˜ì–´ ìˆë‹¤ë©´ Layer Effect Rendering ì„ í•˜ë¼ê³  Client ì—ê²Œ ë³´ë‚´ì¤€ë‹¤.
 	pLand->SendLayerActiveInfo();
 
 	if ( GLUseFeatures::GetInstance().IsUsingCheckOverStat() )
 	{
 		if ( UserLevel() < USER_GM3 )
 		{
-			// Ä³¸¯ÅÍ°¡ ¿À¹ö½ºÅÈÀÎÁö È®ÀÎÇÑ´Ù;
+			// ìºë¦­í„°ê°€ ì˜¤ë²„ìŠ¤íƒ¯ì¸ì§€ í™•ì¸í•œë‹¤;
 			if ( CheckOverStatPoint() )
 			{
-				// ½ºÅ³°ú ½ºÅÈÀ» ÃÊ±âÈ­ÇÑ´Ù;
+				// ìŠ¤í‚¬ê³¼ ìŠ¤íƒ¯ì„ ì´ˆê¸°í™”í•œë‹¤;
 				RESET_STATS_SKILL( NULL );
 
 				GLMSG::SNETPC_FORCERESET_STAT_SKILL	sMsgFB;
@@ -9788,14 +9788,14 @@ void GLChar::ToDoRightAfterRecallDone()
 		}
 	}
 
-	/// ÀåÂø ¾ÆÀÌÅÛ À¯È¿¼º °Ë»ç´Â Ä³¸¯ÅÍ ½½·Ô º¯°æ½Ã¿¡¸¸ ¼öÇàÇÑ´Ù;
-	// Ä³¸¯ÅÍ ÀåÂø ¾ÆÀÌÅÛ À¯È¿¼º °Ë»ç¸¦ ÇÑ´Ù;
+	/// ì¥ì°© ì•„ì´í…œ ìœ íš¨ì„± ê²€ì‚¬ëŠ” ìºë¦­í„° ìŠ¬ë¡¯ ë³€ê²½ì‹œì—ë§Œ ìˆ˜í–‰í•œë‹¤;
+	// ìºë¦­í„° ì¥ì°© ì•„ì´í…œ ìœ íš¨ì„± ê²€ì‚¬ë¥¼ í•œë‹¤;
 	//CheckEquipedItems();
 
-	// Ä³¸¯ÅÍ ½½·Ô º¯°æ ÄğÅ¸ÀÓÀ» ÃÊ±âÈ­ÇÑ´Ù;
+	// ìºë¦­í„° ìŠ¬ë¡¯ ë³€ê²½ ì¿¨íƒ€ì„ì„ ì´ˆê¸°í™”í•œë‹¤;
 	m_fCoolTime_ChangeCharSlot = GLCharSlotMan::Instance()->GetCoolTime_ChangeSlot();
 
-	// ÀÏ´Ü ÅÂ±¹À» ´ë»óÀ¸·Î ³Ö´Â´Ù.
+	// ì¼ë‹¨ íƒœêµ­ì„ ëŒ€ìƒìœ¼ë¡œ ë„£ëŠ”ë‹¤.
 	switch ( GetServiceProvider() )
 	{
 	case SP_OFFICE_TEST:
@@ -9811,20 +9811,26 @@ const bool GLChar::CheckOverStatPoint ()
 {
 	if ( m_emClass == GLCC_EXTREME_M || m_emClass == GLCC_EXTREME_W )
 	{
-		for ( int i=0; i<GLCONST_CHAR::vecExtremeMaxStatPoint.size(); ++i )
+		if ( GLCONST_CHAR::vecExtremeMaxStatPoint.empty() )
+			return false;
+
+		for ( size_t i=0; i<GLCONST_CHAR::vecExtremeMaxStatPoint.size(); ++i )
 		{
 			SSTATPOINT_BYLEVEL sStatPointByLevel = GLCONST_CHAR::vecExtremeMaxStatPoint.at( i );
 			if ( static_cast< WORD >( sStatPointByLevel.dwLevel ) < GetLevel() )
 				continue;
 
-			if ( static_cast<unsigned long long>(sStatPointByLevel.dwStatPoint) + m_dwRebirthExtraStats < GetSumStats() )
+			const unsigned long long ullMaxAllowed = static_cast<unsigned long long>(sStatPointByLevel.dwStatPoint) + m_dwRebirthExtraStats;
+			if ( ullMaxAllowed < GetSumStats() )
 			{
 				sc::writeLogInfo( sc::string::format(
-					"[ Check ] [ Checked OverStatPoint!! ChaNum : %1%, Level : %2%, StatPoint : %3% / %4% ]",
+					"[ Check ] [ Checked OverStatPoint!! ChaNum : %1%, Level : %2%, StatPoint : %3% / %4% (BaseMax: %5%, RebirthExtra: %6%) ]",
 					CharDbNum(),
 					GetLevel(),
 					GetSumStats(),
-					sStatPointByLevel.dwStatPoint ) );
+					ullMaxAllowed,
+					sStatPointByLevel.dwStatPoint,
+					m_dwRebirthExtraStats ) );
 
 				return true;
 			}
@@ -9832,20 +9838,26 @@ const bool GLChar::CheckOverStatPoint ()
 	}
 	else
 	{
-		for ( int i=0; i<GLCONST_CHAR::vecMaxStatPoint.size(); ++i )
+		if ( GLCONST_CHAR::vecMaxStatPoint.empty() )
+			return false;
+
+		for ( size_t i=0; i<GLCONST_CHAR::vecMaxStatPoint.size(); ++i )
 		{
 			SSTATPOINT_BYLEVEL sStatPointByLevel = GLCONST_CHAR::vecMaxStatPoint.at( i );
 			if ( static_cast< WORD >( sStatPointByLevel.dwLevel ) < GetLevel() )
 				continue;
 
-			if ( static_cast<unsigned long long>(sStatPointByLevel.dwStatPoint) + m_dwRebirthExtraStats < GetSumStats() )
+			const unsigned long long ullMaxAllowed = static_cast<unsigned long long>(sStatPointByLevel.dwStatPoint) + m_dwRebirthExtraStats;
+			if ( ullMaxAllowed < GetSumStats() )
 			{
 				sc::writeLogInfo( sc::string::format(
-					"[ Check ] [ Checked OverStatPoint!! ChaNum : %1%, Level : %2%, StatPoint : %3% / %4% ]",
+					"[ Check ] [ Checked OverStatPoint!! ChaNum : %1%, Level : %2%, StatPoint : %3% / %4% (BaseMax: %5%, RebirthExtra: %6%) ]",
 					CharDbNum(),
 					GetLevel(),
 					GetSumStats(),
-					sStatPointByLevel.dwStatPoint ) );
+					ullMaxAllowed,
+					sStatPointByLevel.dwStatPoint,
+					m_dwRebirthExtraStats ) );
 
 				return true;
 			}
@@ -9858,11 +9870,11 @@ const bool GLChar::CheckOverStatPoint ()
 
 const bool GLChar::CheckEquipedItems ( const bool _bPost )
 {
-	// À¯È¿ÇÏÁö ¾ÊÀº ¾ÆÀÌÅÛ Á¤º¸¸¦ ÀúÀåÇÑ´Ù;
+	// ìœ íš¨í•˜ì§€ ì•Šì€ ì•„ì´í…œ ì •ë³´ë¥¼ ì €ì¥í•œë‹¤;
 	SITEMCUSTOM arrTempToInvenItems[ SLOT_TSIZE ];
 	WORD wCount = 0;
 
-	// ÀåÂøÇÑ ¾ÆÀÌÅÛÀÇ À¯È¿¼º °Ë»ç¸¦ ÇÑ´Ù;
+	// ì¥ì°©í•œ ì•„ì´í…œì˜ ìœ íš¨ì„± ê²€ì‚¬ë¥¼ í•œë‹¤;
 	for ( int i=0; i<SLOT_TSIZE; ++i )
 	{
 		SITEMCUSTOM sTempEquipedItem = m_PutOnItems[ i ];
@@ -9870,17 +9882,17 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 		if ( false == sTempNativeID.IsValidNativeID() )
 			continue;
 
-		// ½½·Ô¿¡ ÀåÂø°¡´ÉÇÑ ¾ÆÀÌÅÛÀÎÁö È®ÀÎÇÑ´Ù;
+		// ìŠ¬ë¡¯ì— ì¥ì°©ê°€ëŠ¥í•œ ì•„ì´í…œì¸ì§€ í™•ì¸í•œë‹¤;
 		if ( ( TRUE == ACCEPT_ITEM( sTempEquipedItem ) ) &&
 			( EMSLOTCHECK_OK == CHECKSLOT_ITEM( sTempNativeID, static_cast< EMSLOT >( i ) ) ) )
 			continue;
 
-		// ¾ÆÁ÷ Ãß°¡ÇÏÁö ¾Ê¾Ò´Âµ¥ Á¸ÀçÇÒ °æ¿ì ±×³É ³Ñ±ä´Ù ( ¿À¸¥¼Õ ¾ÆÀÌÅÛÀ» ÇØÁ¦ÇÏ¿© ¿Ş¼Õµµ ÀÌ¹Ì ÇØÁ¦µÈ °æ¿ì°¡ ÀÖ´Ù );
+		// ì•„ì§ ì¶”ê°€í•˜ì§€ ì•Šì•˜ëŠ”ë° ì¡´ì¬í•  ê²½ìš° ê·¸ëƒ¥ ë„˜ê¸´ë‹¤ ( ì˜¤ë¥¸ì† ì•„ì´í…œì„ í•´ì œí•˜ì—¬ ì™¼ì†ë„ ì´ë¯¸ í•´ì œëœ ê²½ìš°ê°€ ìˆë‹¤ );
 		const SNATIVEID sTempReleaseItemNativeID = arrTempToInvenItems[ i ].GetNativeID();
 		if ( true == sTempReleaseItemNativeID.IsValidNativeID() )
 			continue;
 
-		// ½½·Ô¿¡ ÀåÂøµÈ ¾ÆÀÌÅÛÀÌ À¯È¿ÇÏÁö ¾Ê´Ù¸é ±â·ÏÇÑ´Ù;
+		// ìŠ¬ë¡¯ì— ì¥ì°©ëœ ì•„ì´í…œì´ ìœ íš¨í•˜ì§€ ì•Šë‹¤ë©´ ê¸°ë¡í•œë‹¤;
 		arrTempToInvenItems[ i ] = GET_SLOT_ITEM( static_cast< EMSLOT >( i ) );
 		wCount++;
 
@@ -9889,7 +9901,7 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 			CharDbNum(),
 			i ) );
 
-		// ¿À¸¥¼ÕÀÇ ¹«±â¸¦ »«´Ù¸é ¿Ş¼Õµµ °°ÀÌ Á¦°ÅÇÑ´Ù;
+		// ì˜¤ë¥¸ì†ì˜ ë¬´ê¸°ë¥¼ ëº€ë‹¤ë©´ ì™¼ì†ë„ ê°™ì´ ì œê±°í•œë‹¤;
 		if ( static_cast< EMSLOT >( i ) == GetCurRHand() )
 		{
 			EMSLOT emLHand = GetCurLHand();
@@ -9906,7 +9918,7 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 				case ITEM_BULLET: 
 				case ITEM_CHANGE_ACTORS_DISGUISE_INFO:
 					{
-						// LHand ¿¡ ÀåÂøÇÑ ¾ÆÀÌÅÛµµ ±â·ÏÇÑ´Ù;
+						// LHand ì— ì¥ì°©í•œ ì•„ì´í…œë„ ê¸°ë¡í•œë‹¤;
 						arrTempToInvenItems[ static_cast< int >( emLHand ) ] = GET_SLOT_ITEM( emLHand );
 						wCount++;
 
@@ -9918,7 +9930,7 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 						BOOL bOK = m_cInventory.ValidCheckInsrt( wCount, false );
 						if ( FALSE == bOK )
 						{
-							// RHand, LHand °¡ µ¿½Ã¿¡ ÇØÁ¦µÉ °ø°£ÀÌ ¾ø´Ù¸é ±×³É µĞ´Ù;
+							// RHand, LHand ê°€ ë™ì‹œì— í•´ì œë  ê³µê°„ì´ ì—†ë‹¤ë©´ ê·¸ëƒ¥ ë‘”ë‹¤;
 							arrTempToInvenItems[ i ] = SITEMCUSTOM( SNATIVEID( false ) );
 							arrTempToInvenItems[ static_cast< int >( emLHand ) ] = SITEMCUSTOM( SNATIVEID( false ) );
 							wCount -= 2;
@@ -9942,7 +9954,7 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 		}
 	}
 
-	// À¯È¿ÇÏÁö ¾ÊÀº ¾ÆÀÌÅÛµéÀ» Ã³¸®ÇÑ´Ù;
+	// ìœ íš¨í•˜ì§€ ì•Šì€ ì•„ì´í…œë“¤ì„ ì²˜ë¦¬í•œë‹¤;
 	for ( int i=0; i<SLOT_TSIZE; ++i )
 	{
 		SITEMCUSTOM sTempEquipedItem = arrTempToInvenItems[ i ];
@@ -9950,22 +9962,22 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 		if ( false == sTempNativeID.IsValidNativeID() )
 			continue;
 
-		// ÀÎº¥Åä¸®¿¡ µÇµ¹¸± °ø°£À» Ã£´Â´Ù;
+		// ì¸ë²¤í† ë¦¬ì— ë˜ëŒë¦´ ê³µê°„ì„ ì°¾ëŠ”ë‹¤;
 		bool bInsertable = true;
 		WORD wTempInvenPosX = 0;
 		WORD wTempInvenPosY = 0;
 		BOOL bOK = m_cInventory.FindInsertable( wTempInvenPosX, wTempInvenPosY );
 		if ( FALSE == bOK )
 		{
-			// ÀÎº¥Åä¸®¿¡ °ø°£ÀÌ ¾ø´Â °æ¿ì¸¦ Ã¼Å©ÇÑ´Ù;
+			// ì¸ë²¤í† ë¦¬ì— ê³µê°„ì´ ì—†ëŠ” ê²½ìš°ë¥¼ ì²´í¬í•œë‹¤;
 			bInsertable = false;
 
-			// ÀÎº¥Åä¸®¿¡ °ø°£ÀÌ ¾ø´Âµ¥ ¿ìÆíÀ¸·Î º¸³»Áö ¾ÊÀ» °æ¿ì ¾ÆÀÌÅÛÀ» ±×´ë·Î µÎ¸ç ½ÇÆĞ½ÃÅ²´Ù;
+			// ì¸ë²¤í† ë¦¬ì— ê³µê°„ì´ ì—†ëŠ”ë° ìš°í¸ìœ¼ë¡œ ë³´ë‚´ì§€ ì•Šì„ ê²½ìš° ì•„ì´í…œì„ ê·¸ëŒ€ë¡œ ë‘ë©° ì‹¤íŒ¨ì‹œí‚¨ë‹¤;
 			if ( false == _bPost )
 				return false;
 		}
 
-		// ÀÌ ºÎºĞ¿¡¼­ 0 ÀÌÇÏ°¡ ³ª¿Ã ¼ö ¾ø´Ù, Å©¸®Æ¼ÄÃÇÑ ¹ö±×;
+		// ì´ ë¶€ë¶„ì—ì„œ 0 ì´í•˜ê°€ ë‚˜ì˜¬ ìˆ˜ ì—†ë‹¤, í¬ë¦¬í‹°ì»¬í•œ ë²„ê·¸;
 		if ( wCount <= 0 )
 		{
 			sc::writeLogError( sc::string::format(
@@ -9975,7 +9987,7 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 			return false;
 		}
 
-		// [¸ğµÎ¿¡°Ô] ÀÚ½ÅÀÇ Âø¿ë º¹ÀåÀÌ ¹Ù²ñÀ» ¾Ë¸°´Ù;
+		// [ëª¨ë‘ì—ê²Œ] ìì‹ ì˜ ì°©ìš© ë³µì¥ì´ ë°”ë€œì„ ì•Œë¦°ë‹¤;
 		RELEASE_SLOT_ITEM_SERVER( static_cast< EMSLOT >( i ), true );
 
 		GLMSG::SNETPC_PUTON_RELEASE sNetMsg_PutRelease( static_cast< EMSLOT >( i ) );
@@ -10005,12 +10017,12 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 				sNetMsgFB.fireItemID = arrTempToInvenItems[ i ].GetNativeID();
 				SendToClient( &sNetMsgFB );
 
-				// °­È­¸¦ º¹±¸½ÃÅ²´Ù;
+				// ê°•í™”ë¥¼ ë³µêµ¬ì‹œí‚¨ë‹¤;
 				arrTempToInvenItems[ i ].TempEnchantRecovery();
 
 				bJustInvenTypeUpdate = false;
 
-				// ·Î±×¸¦ ³²±ä´Ù;
+				// ë¡œê·¸ë¥¼ ë‚¨ê¸´ë‹¤;
 				LogItemExchange(
 					arrTempToInvenItems[ i ],
 					gamelog::ID_CHAR,
@@ -10027,10 +10039,10 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 
 		if ( bInsertable )
 		{
-			// ÀÎº¥Åä¸®¿¡ ¾ÆÀÌÅÛÀ» »ğÀÔÇÑ´Ù;
+			// ì¸ë²¤í† ë¦¬ì— ì•„ì´í…œì„ ì‚½ì…í•œë‹¤;
 			InvenInsertItem( arrTempToInvenItems[i], wTempInvenPosX, wTempInvenPosY, true, 1, false );
 
-			// DB ¸¦ ¾÷µ¥ÀÌÆ®ÇÑ´Ù;
+			// DB ë¥¼ ì—…ë°ì´íŠ¸í•œë‹¤;
 			InvenUpdateItem( m_cInventory.GetItem( wTempInvenPosX, wTempInvenPosY ), bJustInvenTypeUpdate );
 
 			sc::writeLogInfo( sc::string::format(
@@ -10040,7 +10052,7 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 		}
 		else
 		{
-			// ¿ìÆíÀ¸·Î ¾ÆÀÌÅÛÀ» º¸³½´Ù;
+			// ìš°í¸ìœ¼ë¡œ ì•„ì´í…œì„ ë³´ë‚¸ë‹¤;
 			m_pGaeaServer->PostSendSystemMail(
 				CharDbNum(),
 				std::string( GetName() ),
@@ -10052,7 +10064,7 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 				std::string( ID2SERVERTEXT( "TEXT_FULL_INVENTORY_POST_TITLE", 0 ) ),
 				std::string( ID2SERVERTEXT( "TEXT_FULL_INVENTORY_POST_CONTENTS", 0 ) ) );
 
-			// ½Ã½ºÅÛ ¸Ş½ÃÁö¸¦ Ãâ·ÂÇÑ´Ù;
+			// ì‹œìŠ¤í…œ ë©”ì‹œì§€ë¥¼ ì¶œë ¥í•œë‹¤;
 			GLMSG::NET_INSTANCE_UI_CHATXMLMSG sNetMsg;
 			sNetMsg.xmlString.emXmlType = InstanceSystem::InstanceXmlString::EMXMLGAME_IN_TEXT;
 			sNetMsg.xmlString.strXmlKey = "TEXT_FULL_INVENTORY_POST_PRINT_MESSAGE";
@@ -10072,7 +10084,7 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 				i ) );
 		}
 
-		// Á¦°ÅÇÒ ¶§ ¸¶´Ù ¼ıÀÚ¸¦ ÁÙÀÎ´Ù;
+		// ì œê±°í•  ë•Œ ë§ˆë‹¤ ìˆ«ìë¥¼ ì¤„ì¸ë‹¤;
 		wCount--;
 
 		sc::writeLogInfo( sc::string::format(
@@ -10081,13 +10093,13 @@ const bool GLChar::CheckEquipedItems ( const bool _bPost )
 			i ) );
 	}
 
-	// ¾ÆÀÌÅÛ º¯°æ ½Ã °ªÀÇ ÀçÈ¯»ê ÇÊ¿äÇÏ´Ù;
+	// ì•„ì´í…œ ë³€ê²½ ì‹œ ê°’ì˜ ì¬í™˜ì‚° í•„ìš”í•˜ë‹¤;
 	INIT_DATA( FALSE, FALSE );
 
-	// ¹«±â¿¡ µû¸¥ ¹öÇÁ¸¦ ÃÊ±âÈ­ ÇÑ´Ù;
+	// ë¬´ê¸°ì— ë”°ë¥¸ ë²„í”„ë¥¼ ì´ˆê¸°í™” í•œë‹¤;
 	DisableSkillFact();
 
-	// ¸ğµç ¾ÆÀÌÅÛÀÌ Á¦°ÅµÇÁö ¸øÇÑ °æ¿ì¿¡ Ã³¸®ÇÑ´Ù;
+	// ëª¨ë“  ì•„ì´í…œì´ ì œê±°ë˜ì§€ ëª»í•œ ê²½ìš°ì— ì²˜ë¦¬í•œë‹¤;
 	if ( wCount > 0 )
 	{
 		sc::writeLogInfo( sc::string::format(
@@ -10137,7 +10149,7 @@ const bool GLChar::CheckInvalidInventoryLine()
 		{
 			InvenDeleteItem( pInvenItem->wPosX, pInvenItem->wPosY, true, false, 191990, false );
 
-			// µğºñ Ã³¸®
+			// ë””ë¹„ ì²˜ë¦¬
 			SINVENITEM_SAVE sItem;
 			sItem.sItemCustom = sITEM_CUSTOM;
 			int DbState = sItem.sItemCustom.GetDbState();
@@ -10211,7 +10223,7 @@ HRESULT GLChar::TouchQItem ( DWORD dwGlobID )
 	const ITEM::SQUESTIONITEM &sQUESTIONITEM = pItemData->sQuestionItem;
 	
 
-	// ?¾ÆÀÌÅÛÀÇ ¿µÇâ. ÆÄÆ¼ÀÏ °æ¿ì ¿µÇâÀÌ ÆÄÆ¼¿ø¿¡°Ô ¹ÌÄ£´Ù.
+	// ?ì•„ì´í…œì˜ ì˜í–¥. íŒŒí‹°ì¼ ê²½ìš° ì˜í–¥ì´ íŒŒí‹°ì›ì—ê²Œ ë¯¸ì¹œë‹¤.
 	//
 	switch ( sQUESTIONITEM.emType )
 	{
@@ -10226,7 +10238,7 @@ HRESULT GLChar::TouchQItem ( DWORD dwGlobID )
 		{
 			//SNATIVEID sNativeID;
 
-			// ¼­ºñ½º ÇÁ·Î¹ÙÀÌ´õ°¡ ÇØ¿ÜÀÎ °æ¿ì
+			// ì„œë¹„ìŠ¤ í”„ë¡œë°”ì´ë”ê°€ í•´ì™¸ì¸ ê²½ìš°
 			if (m_ServiceProvider != SP_KOREA)
 			{
                 if ( sQUESTIONITEM.emType == QUESTION_SPEED_UP_M ||
@@ -10245,7 +10257,7 @@ HRESULT GLChar::TouchQItem ( DWORD dwGlobID )
                 sNativeID = glItemMan.GetRandomQItemID ( pItemDrop->sItemCustom.GetNativeID(), GLItemMan::MAX_NUM );
 			}
 			
-			// »õ·Ó°Ô Ãß°¡ÇÑ ?¾ÆÀÌÅÛÀÏ °æ¿ì Á¾Àü°ú °°Àº ¹æ¹ıÀ¸·Î Ã³¸®
+			// ìƒˆë¡­ê²Œ ì¶”ê°€í•œ ?ì•„ì´í…œì¼ ê²½ìš° ì¢…ì „ê³¼ ê°™ì€ ë°©ë²•ìœ¼ë¡œ ì²˜ë¦¬
 			if ( sNativeID == NATIVEID_NULL() )
 			{
 				sNativeID = pItemDrop->sItemCustom.GetNativeID();
@@ -10260,7 +10272,7 @@ HRESULT GLChar::TouchQItem ( DWORD dwGlobID )
 
 			const GLPartyID& PartyID = GetPartyID();
 			if ( PartyID.isValidParty() )
-			{ // ¿øÁ¤´ë »óÅÂ¶ó ÇÏ´õ¶óµµ ÆÄÆ¼¸¸ Àû¿ë ¹ŞÀ½; ±âÈ¹ÆÀ ¿äÃ»;
+			{ // ì›ì •ëŒ€ ìƒíƒœë¼ í•˜ë”ë¼ë„ íŒŒí‹°ë§Œ ì ìš© ë°›ìŒ; ê¸°íšíŒ€ ìš”ì²­;
 				GLPartyManagerField* const pPartyManager = m_pGaeaServer->GetPartyManager();
 				GLPartyField* const pParty = pPartyManager->GetParty(PartyID);;
 				if ( pParty != NULL )
@@ -10515,7 +10527,7 @@ HRESULT GLChar::TouchQItem ( DWORD dwGlobID )
 	DoQuestItemUse(sNativeID);
 
 
-	// ¾ÆÀÌÅÆ Land¿¡¼­ »èÁ¦.
+	// ì•„ì´íƒ¬ Landì—ì„œ ì‚­ì œ.
 	pLand->DropOutItem ( pItemDrop->dwGlobID );
 
 	return S_OK;
@@ -10657,7 +10669,7 @@ void GLChar::SENDBOXITEMINFO(bool bFirstJoin, DWORD requestId)
 
 	NetMsgFB.SetType(EMREQ_CHARGEDITEM_FROMDB_FB_OK);
 
-	// ¾ÆÀÌÅÛ ˜Ş¿¡¼­ ±¸ÀÔÇÑ ¹°Ç° ¸ñ·Ï Å¬¶óÀÌ¾ğÆ®¿¡ Àü¼Û
+	// ì•„ì´í…œ ìƒ¾ì—ì„œ êµ¬ì…í•œ ë¬¼í’ˆ ëª©ë¡ í´ë¼ì´ì–¸íŠ¸ì— ì „ì†¡
 
 //	GLGaeaServer & glGaeaServer = m_pGLGaeaServer;
 
@@ -10688,7 +10700,7 @@ HRESULT GLChar::UpdateVehicle( float fElapsedTime )
         return S_OK;
 	m_fVehicleTimer += fElapsedTime;
 	
-	// ÆÖÀÇ Æ÷¸¸µµ °»½Å
+	// íŒ»ì˜ í¬ë§Œë„ ê°±ì‹ 
 	if( m_emVehicle == EMVEHICLE_DRIVER )
 	{
 		if ( m_fVehicleTimer > 3600.0f/GLPeriod::REALTIME_TO_VBR )
@@ -10697,7 +10709,7 @@ HRESULT GLChar::UpdateVehicle( float fElapsedTime )
 			m_pVehicle->m_nFull -= GLCONST_VEHICLE::nFullDecrVehicle[m_pVehicle->m_emTYPE];
 			if ( m_pVehicle->m_nFull < 0 ) m_pVehicle->m_nFull = 0;
 
-			// Å¬¶óÀÌ¾ğÆ® Æ÷¸¸µµ °»½Å
+			// í´ë¼ì´ì–¸íŠ¸ í¬ë§Œë„ ê°±ì‹ 
 			GLMSG::SNET_VEHICLE_UPDATE_CLIENT_BATTERY NetMsg;
 			NetMsg.nFull = m_pVehicle->m_nFull;
 
@@ -10732,7 +10744,7 @@ HRESULT GLChar::UpdateBooster( float fElapsedTime )
 
 		if( m_pVehicle->m_fBoostTime > 6.0f )
 		{
-			//ºÎ½ºÆ® ²ô´Â ¸Ş¼¼Áö
+			//ë¶€ìŠ¤íŠ¸ ë„ëŠ” ë©”ì„¸ì§€
 			GLMSG::SNETPC_USE_BIKE_BOOST_CANCEL_FB MsgFB;
 			MsgFB.emFB = EMINVEN_USE_BIKE_BOOST_CANCEL;
 			SendToClient( &MsgFB );
@@ -10752,7 +10764,7 @@ HRESULT GLChar::UpdateBooster( float fElapsedTime )
 
 		if( m_pVehicle->m_fBoostDelay <= 0.0f )
 		{
-			//ºÎ½ºÆ® µô·¹ÀÌ Á¾·á ¸Ş¼¼Áö
+			//ë¶€ìŠ¤íŠ¸ ë”œë ˆì´ ì¢…ë£Œ ë©”ì„¸ì§€
 			GLMSG::SNETPC_USE_BIKE_BOOST_CANCEL_FB MsgFB;
 			MsgFB.emFB = EMINVEN_USE_BIKE_BOOST_DELAY_CANCEL;
 			SendToClient( &MsgFB );
@@ -10776,7 +10788,7 @@ HRESULT GLChar::UpdateDurDamage ( float fTime, float fElapsedTime )
 	if ( pLand == NULL )
 		return E_FAIL;
 
-	//	Áö¼Ó µ¥¹ÌÁö Ã³¸®( µ¥¹ÌÁö ÁØ´Ù. ) 
+	//	ì§€ì† ë°ë¯¸ì§€ ì²˜ë¦¬( ë°ë¯¸ì§€ ì¤€ë‹¤. ) 
 	for ( int i = 0; i < EMELEMENT_MAXNUM; ++i ) 
 	{
 		if ( !m_sDurDamage[i].VAILD() ) continue;
@@ -10802,18 +10814,18 @@ HRESULT GLChar::UpdateDurDamage ( float fTime, float fElapsedTime )
 				break;
 			}
 
-			//	µ¥¹ÌÁö ÁØ´Ù.
+			//	ë°ë¯¸ì§€ ì¤€ë‹¤.
 			m_sDurDamage[i].m_fTime = m_sDurDamage[i].m_fTickTime;
 
 
-			//	µ¥¹ÌÁö °è»ê
+			//	ë°ë¯¸ì§€ ê³„ì‚°
 
-			// ÀüÃ¼ÀúÇ×°ª = »ó´ëÀÇ ÀúÇ×°ª / 100 * ¼Ó¼ºÀúÇ×Ä¡ Àû¿ëºñÀ²
+			// ì „ì²´ì €í•­ê°’ = ìƒëŒ€ì˜ ì €í•­ê°’ / 100 * ì†ì„±ì €í•­ì¹˜ ì ìš©ë¹„ìœ¨
 			int nRESIST = m_sSUMRESIST.GetElement( (EMELEMENT)i );
 			float fResistTotal = (float) ((float) nRESIST * 0.01f * GLCONST_CHAR::fRESIST_G);
 			fResistTotal = fResistTotal > GLCONST_CHAR::fREGIST_MAX_G ? GLCONST_CHAR::fREGIST_MAX_G : fResistTotal;
 
-			// µ¥¹ÌÁö = µ¥¹ÌÁö-(µ¥¹ÌÁö*ÀüÃ¼ÀúÇ×°ª)
+			// ë°ë¯¸ì§€ = ë°ë¯¸ì§€-(ë°ë¯¸ì§€*ì „ì²´ì €í•­ê°’)
 			int nDamage = int(m_sDurDamage[i].m_fDamage);
 			nDamage -= int(m_sDurDamage[i].m_fDamage  * fResistTotal);
 
@@ -10824,7 +10836,7 @@ HRESULT GLChar::UpdateDurDamage ( float fTime, float fElapsedTime )
                 continue;
             }
 
-			// Ä³¸®°Ñ°¡ Ä³¸¯ÅÍ¿¡°Ô Áö¼Ó´ë¹ÌÁö¸¦ ÁÙ ¶§´Â ´ë¹ÌÁö¸¦ °¨¼Ò½ÃÅ²´Ù;
+			// ìºë¦¬ê²‰ê°€ ìºë¦­í„°ì—ê²Œ ì§€ì†ëŒ€ë¯¸ì§€ë¥¼ ì¤„ ë•ŒëŠ” ëŒ€ë¯¸ì§€ë¥¼ ê°ì†Œì‹œí‚¨ë‹¤;
 			if ( CROW_PC == pACTOR->GetCrow() )
 			{
 				nDamage = static_cast< int >( nDamage * fPK_POINT_DEC );
@@ -10833,14 +10845,14 @@ HRESULT GLChar::UpdateDurDamage ( float fTime, float fElapsedTime )
             int nActualDamageHP = -nDamage;
             int nActualDamageMP(0);
             int nActualDamageSP(0);
-            //	Ã¼·Â ±ï´Â´Ù.(²À µ¥¹ÌÁö¸¸ °¡´ÉÇÑ°ÍÀº ¾Æ´Ï´Ù Èúµµ °¡´É);
+            //	ì²´ë ¥ ê¹ëŠ”ë‹¤.(ê¼­ ë°ë¯¸ì§€ë§Œ ê°€ëŠ¥í•œê²ƒì€ ì•„ë‹ˆë‹¤ íë„ ê°€ëŠ¥);
             VAR_BODY_POINT( m_sDurDamage[i].m_sID.emCrow, m_sDurDamage[i].m_sID.GaeaId, DAMAGE_TYPE_DOT, nActualDamageHP, nActualDamageMP, nActualDamageSP );
 
 			GLMSG::SNETPC_SKILLFACT_BRD NetMsgBRD;
 			NetMsgBRD.emCrow = GetCrow();
 			NetMsgBRD.dwID = m_dwGaeaID;
 
-			//	½ºÅ³À» »ç¿ëÇÑ ÇàÀ§ÀÚ ¸¶Å·.
+			//	ìŠ¤í‚¬ì„ ì‚¬ìš©í•œ í–‰ìœ„ì ë§ˆí‚¹.
 			NetMsgBRD.sACTOR.emCrow = m_sDurDamage[i].m_sID.emCrow;
 			NetMsgBRD.sACTOR.dwID = m_sDurDamage[i].m_sID.GaeaId;
 
@@ -10870,7 +10882,7 @@ BOOL GLChar::CheckMoneyUpdate(const LONGLONG lnCurrentMoney, const LONGLONG lnUp
 	if (lnUpdateMoney < 100000000 && lnUpdateMoney >= 0)
 		return FALSE;
  
-    // ¾Æ¹«·± µ¿ÀÛÀ» ÇÏÁö ¾Ê¾Æ ÁÖ¼® 2011-09-21 jgkim
+    // ì•„ë¬´ëŸ° ë™ì‘ì„ í•˜ì§€ ì•Šì•„ ì£¼ì„ 2011-09-21 jgkim
     /*
     std::string TempChar(
         sc::string::format(
@@ -11044,7 +11056,7 @@ bool GLChar::CheckCoolTime(const SNATIVEID& sNativeID)
 
 __time64_t GLChar::GetMaxCoolTime(const SNATIVEID& sNativeID) const
 {
-	//	¾ÆÀÌÅÛ Á¤º¸ °¡Á®¿È.
+	//	ì•„ì´í…œ ì •ë³´ ê°€ì ¸ì˜´.
 	const SITEM* pItem = GLogicData::GetInstance().GetItem( sNativeID );
 	if (!pItem)
         return 0;
@@ -11056,7 +11068,7 @@ __time64_t GLChar::GetMaxCoolTime(const SNATIVEID& sNativeID) const
 
 bool GLChar::SetCoolTime( SNATIVEID sNativeID , EMCOOL_TYPE emCoolType )
 {
-	//	¾ÆÀÌÅÛ Á¤º¸ °¡Á®¿È.
+	//	ì•„ì´í…œ ì •ë³´ ê°€ì ¸ì˜´.
 	const SITEM* pItem = GLogicData::GetInstance().GetItem( sNativeID );
 	if (!pItem)
         return false;
@@ -11064,7 +11076,7 @@ bool GLChar::SetCoolTime( SNATIVEID sNativeID , EMCOOL_TYPE emCoolType )
 	if (!pItem->sBasicOp.IsCoolTime())
         return false;
 
-	// ÄğÅ¸ÀÓ ¼ÂÆÃ
+	// ì¿¨íƒ€ì„ ì…‹íŒ…
 	__time64_t  tCurTime = CTime::GetCurrentTime().GetTime();
 	__time64_t  tCoolTime = tCurTime + pItem->sBasicOp.dwCoolTime;
 
@@ -11126,17 +11138,17 @@ bool GLChar::UpdateNpcCommission( LONGLONG lnCommission )
 	GLChar* pTarChar = GetCharByDbNum( m_CharDbNum );
 	if ( !pTarChar ) 
 	{
-		// Åë°è ¹× ·Î±× ¼öÁ¤
-		// Ä³¸¯ÅÍ°¡ Á¸ÀçÇÏÁö ¾ÊÀ½. ¿ø·¡´Â return ÇØ¾ßÇÏÁö¸¸ ·Î±×¸¦ À§ÇØ¼­ Ãß°¡ÇÑ °ÍÀÌ¹Ç·Î ÀÏ´Ü ·Î±×¸¸ ³²±â°í Â÷ÈÄ ¹ß°ß½Ã Ã³¸®
+		// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
+		// ìºë¦­í„°ê°€ ì¡´ì¬í•˜ì§€ ì•ŠìŒ. ì›ë˜ëŠ” return í•´ì•¼í•˜ì§€ë§Œ ë¡œê·¸ë¥¼ ìœ„í•´ì„œ ì¶”ê°€í•œ ê²ƒì´ë¯€ë¡œ ì¼ë‹¨ ë¡œê·¸ë§Œ ë‚¨ê¸°ê³  ì°¨í›„ ë°œê²¬ì‹œ ì²˜ë¦¬
 		sc::writeLogError( sc::string::format( "Can not find GetCharByDbNum : %1% on UpdateNpcCommission", m_CharDbNum ) );
 	}
 	
 	CheckMoneyUpdate( GetStorageMoney(), lnCommission, TRUE, "Add Npc Commission");
 	AddStorageMoney( lnCommission );
 
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 	LogMoneyExchange(gamelog::ID_CHAR, m_CharDbNum, gamelog::ID_USER, m_dwUserID,     lnCommission, ITEM_ROUTE_NPCCOME, ( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_MONEY_NPC_COMMISSION);
-	// Åë°è ¹× ·Î±× ¼öÁ¤
+	// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
     LogMoneyExchange(gamelog::ID_CHAR, m_CharDbNum, gamelog::ID_USER, m_dwUserID, GetStorageMoney(), MONEY_ROUTE_USER_INVEN_TOTAL_MONEY, ( pTarChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pTarChar->GetCurrentMap(), LOG_MONEY_CHAR_STORAGE_CURRENT);
 
 	GLMSG::SNETPC_REQ_STORAGE_UPDATE_MONEY NetMsgStorage;
@@ -11185,7 +11197,7 @@ int GLChar::GetChatLinkDataParty(SLINK_DATA_BASIC& sLinkDataBasic, BYTE* pBuffer
             GLPartyField* const pMyParty = GetMyParty();
 			if ( pMyParty == NULL )
 			{
-				// ¸ÊÁ¤º¸¸¦ ³Ö´Â´Ù.
+				// ë§µì •ë³´ë¥¼ ë„£ëŠ”ë‹¤.
 				if ((dwSize + sizeof(SNATIVEID)) >= BufferSize)
 					break;
 				memcpy_s(pBuffer, BufferSize-dwSize, &m_mapID, sizeof(SNATIVEID));
@@ -11209,7 +11221,7 @@ int GLChar::GetChatLinkDataParty(SLINK_DATA_BASIC& sLinkDataBasic, BYTE* pBuffer
             if ( pMyParty->isMasterByGaeaID(m_dwGaeaID) == false )
                 break;
 
-			// ¸ÊÁ¤º¸¸¦ ³Ö´Â´Ù.
+			// ë§µì •ë³´ë¥¼ ë„£ëŠ”ë‹¤.
 			if ((dwSize + sizeof(SNATIVEID)) >= BufferSize)
 				break;
 
@@ -11249,9 +11261,9 @@ int GLChar::GetChatLinkDataParty(SLINK_DATA_BASIC& sLinkDataBasic, BYTE* pBuffer
 			}
         }
         break;
-    case PARTY_LINK_ACCEPT:	// ÇØ´ç »çÇ×ÀÌ ¾øÀ½
+    case PARTY_LINK_ACCEPT:	// í•´ë‹¹ ì‚¬í•­ì´ ì—†ìŒ
         break;
-    case PARTY_LINK_REFUSE:	// ÇØ´ç »çÇ×ÀÌ ¾øÀ½
+    case PARTY_LINK_REFUSE:	// í•´ë‹¹ ì‚¬í•­ì´ ì—†ìŒ
         break;
     }
     return dwSize;
@@ -11312,7 +11324,7 @@ int GLChar::GetChatLinkDataItemLink(SLINK_DATA_BASIC &sLinkDataBasic, BYTE* pBuf
 
     case ITEM_LINK_CLUB_STORAGE:
         {
-            // club storage ¸µÅ©´Â agent ·Î data °¡ ¿Å°ÜÁü¿¡ µû¶ó ¾î¶»°Ô ±¸ÇöÇÒÁö °í¹ÎÇØ º¸¾Æ¾ß ÇÑ´Ù.
+            // club storage ë§í¬ëŠ” agent ë¡œ data ê°€ ì˜®ê²¨ì§ì— ë”°ë¼ ì–´ë–»ê²Œ êµ¬í˜„í• ì§€ ê³ ë¯¼í•´ ë³´ì•„ì•¼ í•œë‹¤.
             /*
             if (m_ClubDbNum == CLUB_NULL)
                 break;
@@ -11379,7 +11391,7 @@ int GLChar::GetChatLinkDataItemLink(SLINK_DATA_BASIC &sLinkDataBasic, BYTE* pBuf
     return dwSize;
 }
 
-//	Æê ÀÚµ¿ ¹°¾à ½ºÅ³ ½ÃÀü½Ã »ç¿ë
+//	í« ìë™ ë¬¼ì•½ ìŠ¤í‚¬ ì‹œì „ì‹œ ì‚¬ìš©
 HRESULT GLChar::AutoPotionDrug()
 {
 	if ( !IsValidBody() )
@@ -11388,12 +11400,12 @@ HRESULT GLChar::AutoPotionDrug()
 	if ( m_sCONFTING.IsFIGHTING() )
 		return false;
 
-	//	Ä³¸¯ÅÍ Á×À½À» Framemove¿¡¼­ Ã³¸®ÇÏ¹Ç·Î Ä³¸¯ÅÍ È£Ãâ ¼ø¼­¿¡ µû¶ó ¾ÆÁ÷ Á×À½ÀÌ Ã³¸®µÇÁö ¾Ê¾ÒÀ»¼öµµ ÀÖ´Ù.
-	//	±×·²°æ¿ì¸¦ ´ëºñÇØ¼­ ÇöÀç HP¸¦ Ã¼Å©ÇØÁØ´Ù.
+	//	ìºë¦­í„° ì£½ìŒì„ Framemoveì—ì„œ ì²˜ë¦¬í•˜ë¯€ë¡œ ìºë¦­í„° í˜¸ì¶œ ìˆœì„œì— ë”°ë¼ ì•„ì§ ì£½ìŒì´ ì²˜ë¦¬ë˜ì§€ ì•Šì•˜ì„ìˆ˜ë„ ìˆë‹¤.
+	//	ê·¸ëŸ´ê²½ìš°ë¥¼ ëŒ€ë¹„í•´ì„œ í˜„ì¬ HPë¥¼ ì²´í¬í•´ì¤€ë‹¤.
 	if ( m_sHP.nNow <= 0 )
         return false;
 	
-	//	»ìÀÎ¸¶ µî±ŞÀÌ¸é È¸º¹¾à »ç¿ë ¸øÇÑ´Ù.
+	//	ì‚´ì¸ë§ˆ ë“±ê¸‰ì´ë©´ íšŒë³µì•½ ì‚¬ìš© ëª»í•œë‹¤.
 	DWORD dwPK_LEVEL = GET_PK_LEVEL();
 	if ( dwPK_LEVEL != UINT_MAX && dwPK_LEVEL>GLCONST_CHAR::dwPK_DRUG_ENABLE_LEVEL )
 	{
@@ -11413,7 +11425,7 @@ HRESULT GLChar::AutoPotionDrug()
 	}
 
 	
-	// ³»ºÎ¿¡ ¸Ş¼¼Áö ÇüÅÂ·Î º¸³½´Ù.
+	// ë‚´ë¶€ì— ë©”ì„¸ì§€ í˜•íƒœë¡œ ë³´ë‚¸ë‹¤.
 	GLMSG::SNETPC_REQ_INVENDRUG NetMsg;
 	NetMsg.bPetSkill = true;
 
@@ -11446,7 +11458,7 @@ HRESULT GLChar::AutoPotionDrug()
 		NetMsg.wPosX = pInvenItem->wPosX;
 		NetMsg.wPosY = pInvenItem->wPosY;
 
-		// HP °ü·ÃÀÌ¸é
+		// HP ê´€ë ¨ì´ë©´
 		switch ( pITEM->sDrugOp.emDrug )
 		{
 		case ITEM_DRUG_HP:
@@ -11472,7 +11484,7 @@ HRESULT GLChar::AutoPotionDrug()
 					}
 				}
 
-				// HP°¡ 20% ¹ØÀ¸·Î ¶³¾îÁö¸é ¹«Á¶°Ç ¸Ô´Â´Ù.
+				// HPê°€ 20% ë°‘ìœ¼ë¡œ ë–¨ì–´ì§€ë©´ ë¬´ì¡°ê±´ ë¨¹ëŠ”ë‹¤.
 				if ( (float)(dwMaxOwnersHP-dwHPVar)/dwMaxOwnersHP*100.0f < GLCONST_PET::fMaginotLineHP )
 				{
 					MsgReqInvenDrug(NetMsg.wPosX, NetMsg.wPosY, NetMsg.bPetSkill);
@@ -11481,7 +11493,7 @@ HRESULT GLChar::AutoPotionDrug()
 			}
 		};
 
-		// MP °ü·ÃÀÌ¸é
+		// MP ê´€ë ¨ì´ë©´
 		switch ( pITEM->sDrugOp.emDrug )
 		{
 		case ITEM_DRUG_MP:
@@ -11507,7 +11519,7 @@ HRESULT GLChar::AutoPotionDrug()
 					}
 				}
 
-				// MP°¡ 20% ¹ØÀ¸·Î ¶³¾îÁö¸é
+				// MPê°€ 20% ë°‘ìœ¼ë¡œ ë–¨ì–´ì§€ë©´
 				if ( (float)(dwMaxOwnersMP-nMPVar)/dwMaxOwnersMP*100.0f < GLCONST_PET::fMaginotLineMP )
 				{
 					MsgReqInvenDrug(NetMsg.wPosX, NetMsg.wPosY, NetMsg.bPetSkill);
@@ -11518,7 +11530,7 @@ HRESULT GLChar::AutoPotionDrug()
 
 		
 
-		// SP °ü·ÃÀÌ¸é
+		// SP ê´€ë ¨ì´ë©´
 		switch ( pITEM->sDrugOp.emDrug )
 		{
 		case ITEM_DRUG_SP:
@@ -11543,7 +11555,7 @@ HRESULT GLChar::AutoPotionDrug()
 					}
 				}
 
-				// SP°¡ 20% ¹ØÀ¸·Î ¶³¾îÁö¸é
+				// SPê°€ 20% ë°‘ìœ¼ë¡œ ë–¨ì–´ì§€ë©´
 				if ( (float)(dwMaxOwnersSP-nSPVar)/dwMaxOwnersSP*100.0f < GLCONST_PET::fMaginotLineSP )
 				{
 					MsgReqInvenDrug(NetMsg.wPosX, NetMsg.wPosY, NetMsg.bPetSkill);
@@ -11554,7 +11566,7 @@ HRESULT GLChar::AutoPotionDrug()
 
 	
 		
-		// ÀÌ»óÄ¡·á
+		// ì´ìƒì¹˜ë£Œ
 		if ( pITEM->sDrugOp.emDrug == ITEM_DRUG_CURE )
 		{
 			if ( ISSTATEBLOW() )
@@ -11636,30 +11648,30 @@ void GLChar::EndConfting()
         AttendanceCheckSparingParty();
     }
 
-	//´ë·Ã Äù½ºÆ®
+	//ëŒ€ë ¨ í€˜ìŠ¤íŠ¸
 	DoQuestConfting(m_sCONFTING.emTYPE, m_sCONFTING.sOption.bSCHOOL);
 
-	// Ã¼·Â È¯¿ø.
+	// ì²´ë ¥ í™˜ì›.
 	//
 	DoConftStateRestore();
 
-    // µğ¹öÇÁ ½ºÅ³ »èÁ¦
+    // ë””ë²„í”„ ìŠ¤í‚¬ ì‚­ì œ
     DisableDebuffSkillFact();
 
-    //  ´ë·Ã Á¤º¸ ¸®¼Â
+    //  ëŒ€ë ¨ ì •ë³´ ë¦¬ì…‹
     m_sCONFTING.RESET ();
 
-    // ¼ÒÈ¯°ÔÀÌÆ® ÀüºÎ »èÁ¦
-    // ÇÃ·¹ÀÌ¾î°¡ ÇÊµå¼­¹ö ÀÌµ¿À¸·Î ´ë·ÃÁ¾·á½Ã¿¡´Â LandManÀÌ º¯°æµÈ »óÅÂ·Î µé¾î¿À°Ô µÇ¾î 
-    // ÀÌÀü LandMan¿¡ ÀÖ´Â EventNodeÀÇ »èÁ¦¿¡ ½ÇÆĞÇÑ´Ù.
-    // ÇÏÁö¸¸ ¾îÂ÷ÇÇ ¼ÒÈ¯°ÔÀÌÆ®¿Í ÁÖÀÎÀÇ MapID°¡ ´Ù¸£¸é ¼ÒÈ¯ÀÌ ¾ÈµÇ¹Ç·Î ¹®Á¦´Â ¾øÁö¸¸
-    // ÇÊ¿ä½Ã ³ªÁß¿¡ ¼öÁ¤ÇØÁØ´Ù.
+    // ì†Œí™˜ê²Œì´íŠ¸ ì „ë¶€ ì‚­ì œ
+    // í”Œë ˆì´ì–´ê°€ í•„ë“œì„œë²„ ì´ë™ìœ¼ë¡œ ëŒ€ë ¨ì¢…ë£Œì‹œì—ëŠ” LandManì´ ë³€ê²½ëœ ìƒíƒœë¡œ ë“¤ì–´ì˜¤ê²Œ ë˜ì–´ 
+    // ì´ì „ LandManì— ìˆëŠ” EventNodeì˜ ì‚­ì œì— ì‹¤íŒ¨í•œë‹¤.
+    // í•˜ì§€ë§Œ ì–´ì°¨í”¼ ì†Œí™˜ê²Œì´íŠ¸ì™€ ì£¼ì¸ì˜ MapIDê°€ ë‹¤ë¥´ë©´ ì†Œí™˜ì´ ì•ˆë˜ë¯€ë¡œ ë¬¸ì œëŠ” ì—†ì§€ë§Œ
+    // í•„ìš”ì‹œ ë‚˜ì¤‘ì— ìˆ˜ì •í•´ì¤€ë‹¤.
     SummonGateAllRemove();
 }
 
 BOOL GLChar::CHECK_ACTIVITY_POINT ( const SITEM& sItem )
 {
-    //  È°µ¿ ¿ä±¸ Æ÷ÀÎÆ® Ã¼Å©
+    //  í™œë™ ìš”êµ¬ í¬ì¸íŠ¸ ì²´í¬
     if ( sItem.sBasicOp.wReqActPointDW || sItem.sBasicOp.wReqActPointUP )
     {
         if ( !m_pActivityMan ) return FALSE;
@@ -11674,7 +11686,7 @@ BOOL GLChar::CHECK_ACTIVITY_POINT ( const SITEM& sItem )
 
 BOOL GLChar::CHECK_CONTRIBUTION_POINT ( const SITEM& sItem )
 {
-	//  È°µ¿ ±â¿©µµ Ã¼Å©
+	//  í™œë™ ê¸°ì—¬ë„ ì²´í¬
 	if ( sItem.sBasicOp.dwReqContribution )
 	{
 		if ( (DWORD)m_nContributionPoint < sItem.sBasicOp.dwReqContribution )
@@ -11702,11 +11714,11 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 {
 	bool bDelete = false;
 
-	// ½ÇÁ¦ ¿øº»ÀÌ ·¹ÆÛ·±½º·Î ³Ñ¾î¿À±â ¶§¹®¿¡ º¹»çÇØ¼­ »ç¿ëÇÑ´Ù.
-	// sInvenItemOriginal À» »ç¿ëÇÒ ¶§µµ ÀÖ´Ù.
+	// ì‹¤ì œ ì›ë³¸ì´ ë ˆí¼ëŸ°ìŠ¤ë¡œ ë„˜ì–´ì˜¤ê¸° ë•Œë¬¸ì— ë³µì‚¬í•´ì„œ ì‚¬ìš©í•œë‹¤.
+	// sInvenItemOriginal ì„ ì‚¬ìš©í•  ë•Œë„ ìˆë‹¤.
 	SINVENITEM sInvenItem = sInvenItemOriginal;
 
-    //	À¯È¿±â°£ ÃÊ°ú Á¡°Ë.
+    //	ìœ íš¨ê¸°ê°„ ì´ˆê³¼ ì ê²€.
     const SITEM* pITEM = GLogicData::GetInstance().GetItem( sInvenItem.sItemCustom.GetNativeID() );
 	if ( !pITEM )
 	{
@@ -11727,7 +11739,7 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 
             if ( cTIME_CUR > cTIME_LMT )
             {
-                // Å»°ÍÀÏ °æ¿ì
+                // íƒˆê²ƒì¼ ê²½ìš°
                 if ( pITEM->sBasicOp.emItemType == ITEM_VEHICLE && sInvenItem.sItemCustom.m_VehicleDbNum != 0 )
                 {
                     GLVEHICLE* pNewVehicle = new GLVEHICLE;
@@ -11741,21 +11753,21 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
                         true ) ) );					
                 }
 
-                // ÆÖÄ«µåÀÏ °æ¿ì
+                // íŒ»ì¹´ë“œì¼ ê²½ìš°
                 if ( pITEM->sBasicOp.emItemType == ITEM_PET_CARD && sInvenItem.sItemCustom.PetDbNum() != 0 )
                 {
                     AddGameAdoJob(
                         db::DbActionPtr(
                             new db::PetDelete( m_CharDbNum, sInvenItem.sItemCustom.PetDbNum() ) ) );					
 
-                    // È°µ¿ÁßÀÌ¸é »ç¶óÁö°Ô ÇØÁØ´Ù.
+                    // í™œë™ì¤‘ì´ë©´ ì‚¬ë¼ì§€ê²Œ í•´ì¤€ë‹¤.
                     PGLPETFIELD pMyPet = GetMyPet();
                     if ( pMyPet && sInvenItem.sItemCustom.PetDbNum() == pMyPet->DbNum() )
                     {
-                        // ÆÖÀÇ ¾Ç¼¼»ç¸®¸¦ °Ë»çÇÑ´Ù.
+                        // íŒ»ì˜ ì•…ì„¸ì‚¬ë¦¬ë¥¼ ê²€ì‚¬í•œë‹¤.
                         pMyPet->UpdateTimeLmtItem( this );
 
-                        // ³Ö¾îÁÙ²¨ ³Ö¾îÁØ´Ù.
+                        // ë„£ì–´ì¤„êº¼ ë„£ì–´ì¤€ë‹¤.
                         for ( WORD i = 0; i < ACCETYPESIZE; ++i )
                         {
 							if ( pMyPet->m_PutOnItems[i].GetNativeID() == NATIVEID_NULL() )
@@ -11774,11 +11786,11 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 								GLLandMan* const pLand( GetLandMan() );
 								if ( pLand )
 								{
-									// ¹Ù´Ú¿¡ ¶³¾î¶ß¸°´Ù.
-									// ¾ÆÀÌÅÛ »óÅÂ°¡ ÃÊ±â»óÅÂÀÌ°Å³ª µğºñ»ğÀÔÇØ¾ßÇÏ´Â »óÅÂ¶ó¸é »èÁ¦µÈ ¾ÆÀÌÅÛÅ¸ÀÔÀ¸·Î µğºñ¿¡ ¿ì¼± »ğÀÔÇÑ´Ù.
-									// ±×¿Ü µğºñ¾÷µ¥ÀÌÆ® »óÅÂ¶ó¸é µğºñ ÀÎº¥Å¸ÀÔ¸¸ º¯°æÇÑ´Ù.
-									// ³ªÁß¿¡ ·£µå¿¡¼­ »ç¶óÁö°Ô µÈ´Ù¸é(¾Æ¹«µµ ÁİÁö ¾Ê°í) ¿ÏÀü »èÁ¦ Å¸ÀÔÀ¸·Î ¾÷µ¥ÀÌÆ® µÇ°í(·£µå¿¡ ÀÛ¾÷ ÇÊ¿ä)
-									// ´©±º°¡ Áİ´Â´Ù¸é ÀÚ±â ¾ÆÀÌÅÛÀ¸·Î ¾÷µ¥ÀÌÆ®µÈ´Ù.
+									// ë°”ë‹¥ì— ë–¨ì–´ëœ¨ë¦°ë‹¤.
+									// ì•„ì´í…œ ìƒíƒœê°€ ì´ˆê¸°ìƒíƒœì´ê±°ë‚˜ ë””ë¹„ì‚½ì…í•´ì•¼í•˜ëŠ” ìƒíƒœë¼ë©´ ì‚­ì œëœ ì•„ì´í…œíƒ€ì…ìœ¼ë¡œ ë””ë¹„ì— ìš°ì„  ì‚½ì…í•œë‹¤.
+									// ê·¸ì™¸ ë””ë¹„ì—…ë°ì´íŠ¸ ìƒíƒœë¼ë©´ ë””ë¹„ ì¸ë²¤íƒ€ì…ë§Œ ë³€ê²½í•œë‹¤.
+									// ë‚˜ì¤‘ì— ëœë“œì—ì„œ ì‚¬ë¼ì§€ê²Œ ëœë‹¤ë©´(ì•„ë¬´ë„ ì¤ì§€ ì•Šê³ ) ì™„ì „ ì‚­ì œ íƒ€ì…ìœ¼ë¡œ ì—…ë°ì´íŠ¸ ë˜ê³ (ëœë“œì— ì‘ì—… í•„ìš”)
+									// ëˆ„êµ°ê°€ ì¤ëŠ”ë‹¤ë©´ ìê¸° ì•„ì´í…œìœ¼ë¡œ ì—…ë°ì´íŠ¸ëœë‹¤.
 									DropItem( cDropItem.sItemCustom, m_vPosition );
 								}
                             }
@@ -11786,14 +11798,14 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 
                         m_pGaeaServer->ReserveDropOutPet( SDROPOUTPETINFO( pMyPet->m_dwGUID, true, false ) );
 
-                        // ÆÖÀÌ »èÁ¦µÇ¸é ºÎÈ°Á¤º¸¸¦ Å¬¶óÀÌ¾ğÆ®¿¡ ¾Ë·ÁÁÜ.
+                        // íŒ»ì´ ì‚­ì œë˜ë©´ ë¶€í™œì •ë³´ë¥¼ í´ë¼ì´ì–¸íŠ¸ì— ì•Œë ¤ì¤Œ.
                         AddGameAdoJob(
                             db::DbActionPtr(
                                 new db::PetListRestoreGet( m_CharDbNum, m_ClientSlot ) ) );						
                     }
                     else
                     {
-                        // ¾Ç¼¼»ç¸®¸¦ Ã¼Å©ÈÄ ÆÖÀ» DB¿¡¼­ »èÁ¦ÇØÁØ´Ù.
+                        // ì•…ì„¸ì‚¬ë¦¬ë¥¼ ì²´í¬í›„ íŒ»ì„ DBì—ì„œ ì‚­ì œí•´ì¤€ë‹¤.
                         GLPetField* pNewPet = new GLPetField( m_pGaeaServer );
                         AddGameAdoJob(
                             db::DbActionPtr(
@@ -11810,16 +11822,16 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 
 				bDelete = true;
 
-                //	½Ã°£ Á¦ÇÑÀ¸·Î ¾ÆÀÌÅÛ »èÁ¦ ¾Ë¸².
+                //	ì‹œê°„ ì œí•œìœ¼ë¡œ ì•„ì´í…œ ì‚­ì œ ì•Œë¦¼.
                 GLMSG::SNET_INVEN_DEL_ITEM_TIMELMT NetMsgInvenDelTimeLmt;
                 NetMsgInvenDelTimeLmt.nidITEM = sInvenItem.sItemCustom.GetNativeID();
                 SendToClient( &NetMsgInvenDelTimeLmt );
 
-                // ¾ÆÀÌÅÛ »èÁ¦.
+                // ì•„ì´í…œ ì‚­ì œ.
                 //
                 InvenDeleteItem( sInvenItem.wPosX, sInvenItem.wPosY, true, FALSE, DELETE_ITEM_CHECKITEMDURATION, true  );
 
-                // ÄÚ½ºÅù º¹±¸.
+                // ì½”ìŠ¤íˆ¼ ë³µêµ¬.
                 if ( sInvenItem.sItemCustom.nidDISGUISE != SNATIVEID( false ) )
                 {
                     const SITEM* pONE = GLogicData::GetInstance().GetItem( sInvenItem.sItemCustom.nidDISGUISE );
@@ -11836,23 +11848,23 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
                         cTIME -= tLMT;
                     }
 
-					// ¿¬Àå ±â´É ÀüÀÌ;
+					// ì—°ì¥ ê¸°ëŠ¥ ì „ì´;
 					sITEM_NEW.cPeriodExtensionCount = sInvenItem.sItemCustom.cCostumePeriodExtensionCount;
 					sITEM_NEW.SetPeriodExBasic( sInvenItem.sItemCustom.GetPeriodExDisguise() );
 					sITEM_NEW.ResetPeriodExDisguise();
 
-                    // ÄÚ½ºÆ¬ ¿°»ö°ª ¿Å±è. by luxes.
+                    // ì½”ìŠ¤íŠ¬ ì—¼ìƒ‰ê°’ ì˜®ê¹€. by luxes.
                     //
                     sITEM_NEW.dwMainColor = sInvenItem.sItemCustom.dwMainColor;
                     sITEM_NEW.dwSubColor = sInvenItem.sItemCustom.dwSubColor;
 
-					// ÄÚ½ºÆ¬ ´É·ÂÄ¡ ¿Å±è
+					// ì½”ìŠ¤íŠ¬ ëŠ¥ë ¥ì¹˜ ì˜®ê¹€
 					sITEM_NEW.costumeUser = sInvenItem.sItemCustom.costumeUser;
 
                     sInvenItem.sItemCustom.dwMainColor = 0;	// ?
                     sInvenItem.sItemCustom.dwSubColor = 0;	// ?
 
-                    // ¾ÆÀÌÅÛ »ı¼º
+                    // ì•„ì´í…œ ìƒì„±
                     sITEM_NEW.tBORNTIME = cTIME.GetTime();
                     sITEM_NEW.wTurnNum = 1;
                     sITEM_NEW.cGenType = EMGEN_BILLING;
@@ -11861,15 +11873,15 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 					sITEM_NEW.GenerateLinkSkill();
 					sITEM_NEW.GenerateAddOption();
 
-                    // ÀÎº¥¿¡ µé¾î°¥ °ø°£ °Ë»ç.
+                    // ì¸ë²¤ì— ë“¤ì–´ê°ˆ ê³µê°„ ê²€ì‚¬.
                     BOOL bOk = m_cInventory.IsInsertable( wInsertPosX, wInsertPosY );
                     if ( !bOk )
 					{
-						// À§¿¡¼­ ¾ÆÀÌÅÛÀ» »èÁ¦ÇÏ°í ±× ÀÚ¸®¿¡ ³Ö´Â°Çµ¥ ÀÚ¸®°¡ ¾øÀ¸¸é ¾ÈµÉµí
+						// ìœ„ì—ì„œ ì•„ì´í…œì„ ì‚­ì œí•˜ê³  ê·¸ ìë¦¬ì— ë„£ëŠ”ê±´ë° ìë¦¬ê°€ ì—†ìœ¼ë©´ ì•ˆë ë“¯
                         return E_FAIL;
 					}
 
-                    // ÀÎº¥¿¡ ³ÖÀ½.
+                    // ì¸ë²¤ì— ë„£ìŒ.
                     InvenInsertItem( sITEM_NEW, wInsertPosX, wInsertPosY, true, INSERT_ITEM_CHECKITEMDURATION, true );
 					SINVENITEM* pINSERT_ITEM = m_cInventory.GetItem( wInsertPosX, wInsertPosY );
 					if ( pINSERT_ITEM )
@@ -11877,13 +11889,13 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 						GLChar* pTarChar = GetCharByDbNum( m_CharDbNum );
 						if ( !pTarChar )
 						{		
-							// Åë°è ¹× ·Î±× ¼öÁ¤
-							// Ä³¸¯ÅÍ°¡ Á¸ÀçÇÏÁö ¾ÊÀ½. ¿ø·¡´Â return ÇØ¾ßÇÏÁö¸¸ ·Î±×¸¦ À§ÇØ¼­ Ãß°¡ÇÑ °ÍÀÌ¹Ç·Î ÀÏ´Ü ·Î±×¸¸ ³²±â°í Â÷ÈÄ ¹ß°ß½Ã Ã³¸®
+							// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
+							// ìºë¦­í„°ê°€ ì¡´ì¬í•˜ì§€ ì•ŠìŒ. ì›ë˜ëŠ” return í•´ì•¼í•˜ì§€ë§Œ ë¡œê·¸ë¥¼ ìœ„í•´ì„œ ì¶”ê°€í•œ ê²ƒì´ë¯€ë¡œ ì¼ë‹¨ ë¡œê·¸ë§Œ ë‚¨ê¸°ê³  ì°¨í›„ ë°œê²¬ì‹œ ì²˜ë¦¬
 							sc::writeLogError( sc::string::format( "Can not find GetCharByDbNum : %1% on CheckItemDuration", m_CharDbNum ) );
 						}
 
-						// ºĞ¸®µÈ ÄÚ½ºÅù ·Î±×.
-						// Åë°è ¹× ·Î±× ¼öÁ¤
+						// ë¶„ë¦¬ëœ ì½”ìŠ¤íˆ¼ ë¡œê·¸.
+						// í†µê³„ ë° ë¡œê·¸ ìˆ˜ì •
 						LogItemExchange( 
 							pINSERT_ITEM->sItemCustom, 
 							gamelog::ID_CHAR, 0, 
@@ -11897,7 +11909,7 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
         }
     }
 
-	// ÄÚ½ºÆ¬ ´É·ÂÄ¡°¡ Àû¿ë µÇ¾î ÀÖ´Â ¾ÆÀÌÅÛ ¸¸·áÃ¼Å©
+	// ì½”ìŠ¤íŠ¬ ëŠ¥ë ¥ì¹˜ê°€ ì ìš© ë˜ì–´ ìˆëŠ” ì•„ì´í…œ ë§Œë£Œì²´í¬
 	if ( !bDelete && ( sInvenItemOriginal.sItemCustom.nidDISGUISE != NATIVEID_NULL() || sInvenItemOriginal.sItemCustom.IsDisguise() ) )
 	{
 		if ( sInvenItemOriginal.sItemCustom.IsCSApplied())
@@ -11907,14 +11919,14 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 			
 			if ( cTIME_CUR > cTimeLimit )
 			{
-				// ´É·ÂÄ¡ ÃÊ±âÈ­ ¾Ë¸²
+				// ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™” ì•Œë¦¼
 				GLMSG::SNET_INVEN_COSTUME_STATS_FB netMsgFb;
 
 				netMsgFb.emFB    = ENREQ_CS_FB_NOTICE1;
 				netMsgFb.sItemID = sInvenItemOriginal.sItemCustom.GetNativeID();
 				SendToClient( &netMsgFb );
 
-				// ÄÚ½ºÆ¬¿¡ ´É·ÂÄ¡ ÃÊ±âÈ­
+				// ì½”ìŠ¤íŠ¬ì— ëŠ¥ë ¥ì¹˜ ì´ˆê¸°í™”
 				sInvenItemOriginal.sItemCustom.ResetInvest();
 
 				GLMSG::SNET_INVEN_ITEM_UPDATE NetItemUpdate;
@@ -11923,7 +11935,7 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 				NetItemUpdate.sItemCustom = sInvenItemOriginal.sItemCustom;
 				SendToClient( &NetItemUpdate );
 
-				// ·Î±×
+				// ë¡œê·¸
 				LogItemExchange( sInvenItemOriginal.sItemCustom, gamelog::ID_CHAR, 0, gamelog::ID_CHAR, m_CharDbNum, ITEM_ROUTE_COSTUME_STATE_ERASE, 1, GetCurrentMap(), LOG_ITEM_COSTUME_STATE_DEL_BY_TIMEOUT, true );
 				
 			}
@@ -11944,7 +11956,7 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 			netMsgFb.fireItemID = sInvenItemOriginal.sItemCustom.GetNativeID();
 			SendToClient( &netMsgFb );
 
-			// °­È­º¹±¸
+			// ê°•í™”ë³µêµ¬
 			sInvenItemOriginal.sItemCustom.TempEnchantRecovery();
 
 			GLMSG::SNET_INVEN_ITEM_UPDATE NetItemUpdate;
@@ -11953,7 +11965,7 @@ HRESULT GLChar::CheckItemDuration( SINVENITEM& sInvenItemOriginal )
 			NetItemUpdate.sItemCustom = sInvenItemOriginal.sItemCustom;
 			SendToClient( &NetItemUpdate );
 
-			// ·Î±×
+			// ë¡œê·¸
 			LogItemExchange( sInvenItemOriginal.sItemCustom, gamelog::ID_CHAR, 0, gamelog::ID_CHAR, m_CharDbNum, ITEM_ROUTE_TEMP_ENCHANT, 1, GetCurrentMap(), LOG_ITEM_TEMP_ENCHANT_ERASE, true );
 
 		}
@@ -12121,7 +12133,7 @@ void GLChar::SendMsgReferChar( bool bToClient, DWORD nRequestClientSlot, DWORD n
 		NetMsg.m_sInfo.m_nMP = m_sMP.nMax;
 		NetMsg.m_sInfo.m_nSP = m_sSP.nMax;
 
-		// ºÎ°¡Á¤º¸
+		// ë¶€ê°€ì •ë³´
 		NetMsg.m_sInfoAddition.m_fCritical = m_sSUMITEM.fIncR_Critical;
 		NetMsg.m_sInfoAddition.m_fCrushingBlow = m_sSUMITEM.fIncR_CrushingBlow;
 
@@ -12150,7 +12162,7 @@ void GLChar::LogMonsterKill(const SNATIVEID& MonsterID, const std::string& Monst
 
 	if (m_ClubDbNum != CLUB_NULL && m_pGaeaServer)
 	{
-		// [%1%]´ÔÀÌ [%2%]À»(¸¦) ¾²·¯¶ß·È½À´Ï´Ù.
+		// [%1%]ë‹˜ì´ [%2%]ì„(ë¥¼) ì“°ëŸ¬ëœ¨ë ¸ìŠµë‹ˆë‹¤.
 		std::string ClubLog(
 			sc::string::format(
 			ID2GAMEINTEXT("CLUB_LOG_27"),
@@ -12170,7 +12182,7 @@ void GLChar::LogPlayerKill(const std::string& KillCharName, const std::string& D
     {
         if (bKill)
         {
-            // [%1%]´ÔÀÌ [%2%]´ÔÀ» Á¦¾ĞÇß½À´Ï´Ù.
+            // [%1%]ë‹˜ì´ [%2%]ë‹˜ì„ ì œì••í–ˆìŠµë‹ˆë‹¤.
             std::string ClubLog(
                 sc::string::format(
                     ID2GAMEINTEXT("CLUB_LOG_31"),
@@ -12180,7 +12192,7 @@ void GLChar::LogPlayerKill(const std::string& KillCharName, const std::string& D
         }
         else
         {
-            // [%1%]´ÔÀÌ [%2%]´Ô¿¡°Ô Á¦¾Ğ ´çÇß½À´Ï´Ù.
+            // [%1%]ë‹˜ì´ [%2%]ë‹˜ì—ê²Œ ì œì•• ë‹¹í–ˆìŠµë‹ˆë‹¤.
             std::string ClubLog(
                 sc::string::format(
                     ID2GAMEINTEXT("CLUB_LOG_32"),
@@ -12225,10 +12237,10 @@ void GLChar::SetMovement(const CharStateID id, const CharState state)
 void GLChar::SetState(const CharStateID id, const CharState state, GLStateMiniFSM& fsm)
 {
 	/**
-		false ÀÏ ¶§ Add ÇØÁÖ°í true ÀÏ ¶§ Remove ÇØÁÜ¿¡ ÁÖÀÇ ÇÑ´Ù.
-		ÀÌ´Â »óÅÂÀÇ ±âº»°ªÀº true ÀÌ¹Ç·Î false ÀÏ¶§´Â ±âº»°ª°ú ´Ù¸£¹Ç·Î ÀúÀåÇØÁÖ°í
-		true ´Â ±âº»°ª°ú µ¿ÀÏÇÏ¹Ç·Î ÀúÀåÇÒ ÇÊ¿ä°¡ ¾øÀ¸¹Ç·Î Remove ÇØ ÁØ´Ù.
-		ÀÌ¸¦ Àß ÀÌÇØÇØ¾ß ÀÌºÎºĞÀ» ¼öÁ¤ ÇÏ´Âµ¥ ¹®Á¦°¡ ¾øÀ» °ÍÀÌ´Ù.
+		false ì¼ ë•Œ Add í•´ì£¼ê³  true ì¼ ë•Œ Remove í•´ì¤Œì— ì£¼ì˜ í•œë‹¤.
+		ì´ëŠ” ìƒíƒœì˜ ê¸°ë³¸ê°’ì€ true ì´ë¯€ë¡œ false ì¼ë•ŒëŠ” ê¸°ë³¸ê°’ê³¼ ë‹¤ë¥´ë¯€ë¡œ ì €ì¥í•´ì£¼ê³ 
+		true ëŠ” ê¸°ë³¸ê°’ê³¼ ë™ì¼í•˜ë¯€ë¡œ ì €ì¥í•  í•„ìš”ê°€ ì—†ìœ¼ë¯€ë¡œ Remove í•´ ì¤€ë‹¤.
+		ì´ë¥¼ ì˜ ì´í•´í•´ì•¼ ì´ë¶€ë¶„ì„ ìˆ˜ì • í•˜ëŠ”ë° ë¬¸ì œê°€ ì—†ì„ ê²ƒì´ë‹¤.
 
 	 */
     if (!state)
@@ -12259,7 +12271,7 @@ void GLChar::ToAllDamage_PVE(const DWORD dwDamage)
 	if ( pLand == NULL )
 		return;
 
-    // Æ®¸®°Å ½Ã½ºÅÛ¿¡ µ¥¹ÌÁö Àü´Ş
+    // íŠ¸ë¦¬ê±° ì‹œìŠ¤í…œì— ë°ë¯¸ì§€ ì „ë‹¬
     TriggerSystem::SServerDamageMessage msg;
     msg.dwDamage = dwDamage;
     msg.dwCharDbNum = m_CharDbNum;        
@@ -12272,7 +12284,7 @@ void GLChar::ToAllHeal_PVE(const DWORD dwHeal)
 	if ( pLand == NULL )
 		return;
 
-    // Æ®¸®°Å ½Ã½ºÅÛ¿¡ Èú Àü´Ş
+    // íŠ¸ë¦¬ê±° ì‹œìŠ¤í…œì— í ì „ë‹¬
     TriggerSystem::SServerHealMessage msg;
     msg.dwHeal = dwHeal;
     msg.dwCharDbNum = m_CharDbNum;        
@@ -12281,10 +12293,10 @@ void GLChar::ToAllHeal_PVE(const DWORD dwHeal)
 
 void GLChar::SetAlive_PVE()
 {
-    // ºÎÈ° ¿Ï·á Ã¼Å©.
+    // ë¶€í™œ ì™„ë£Œ ì²´í¬.
     ReSetActState(EM_ACT_DIE);
 
-    // ºÎÈ°½Ã Ã¼·Â È¸º¹.
+    // ë¶€í™œì‹œ ì²´ë ¥ íšŒë³µ.
     m_fGenAge = 0.0f;
     GLCHARLOGIC::INIT_RECOVER(100);
     ResetCP();
@@ -12294,7 +12306,7 @@ void GLChar::SetAlive_PVE()
     m_lnRestorableExp = 0;
 
     // PET
-    // ¸ÊÀÌµ¿½Ã Pet »èÁ¦
+    // ë§µì´ë™ì‹œ Pet ì‚­ì œ
     m_pGaeaServer->ReserveDropOutPet ( SDROPOUTPETINFO(m_dwPetGUID,true,true) );
 
     //VEHICLE
@@ -12307,7 +12319,7 @@ void GLChar::SetAlive_PVE()
 	m_sResurrectAbleState.reset();
 	m_sResurrectAbleState.setState(EM_RESURRECTION_TYPE_NOT_SET);
 
-    //	ºÎÈ° È®ÀÎ ¸Ş½ÃÁö.
+    //	ë¶€í™œ í™•ì¸ ë©”ì‹œì§€.
 	GLMSG::NET_PVE_REBIRTH_FC NetMsg;
 	NetMsg.dwGaeaID = GetGaeaID();
 	msgpack::sbuffer buf;
@@ -12328,18 +12340,18 @@ void GLChar::ReportPositionToAgent(void)
 void GLChar::SetViewAround(unsigned int _ViewAround)
 {
     m_uintViewAround = _ViewAround;
-    m_fViewAroundSettingReleaseTimer = 60; // ±âº» 1ºĞ
+    m_fViewAroundSettingReleaseTimer = 60; // ê¸°ë³¸ 1ë¶„
 }
 
 void GLChar::SetViewAround(unsigned int _ViewAround,float ViewAroundDuration)
 {
     m_uintViewAround = _ViewAround;
-    //¾ÈÀü½Ã°£ µî·Ï
+    //ì•ˆì „ì‹œê°„ ë“±ë¡
     m_fViewAroundSettingReleaseTimer = ViewAroundDuration;
 }
 bool GLChar::GetViewAroundUsed()
 { 
-    //¾ÈÀüÀåÄ¡·Î Ç®¸²
+    //ì•ˆì „ì¥ì¹˜ë¡œ í’€ë¦¼
     if(m_fViewAroundSettingReleaseTimer <= 0 )
         return false;
 
@@ -12499,6 +12511,17 @@ LONGLONG GLChar::SubtractInvenMoneyServer( LONGLONG llMoney, int nCause /*= INVE
 {
 	if ( llMoney < 0 )
 	{
+		sc::writeLogError( sc::string::format(
+			"SubtractInvenMoneyServer negative amount refused! ChaDbNum:%1% llMoney:%2% CurMoney:%3% Cause:%4%",
+			m_CharDbNum, llMoney, m_lnMoney, nCause ) );
+		return m_lnMoney;
+	}
+
+	if ( m_lnMoney < llMoney )
+	{
+		sc::writeLogError( sc::string::format(
+			"SubtractInvenMoneyServer underflow refused! ChaDbNum:%1% llMoney:%2% CurMoney:%3% Cause:%4%",
+			m_CharDbNum, llMoney, m_lnMoney, nCause ) );
 		return m_lnMoney;
 	}
 
@@ -12574,7 +12597,7 @@ BOOL GLChar::ApplyItemSkillRun( const SCHARSKILL& sSkill, PGLSKILL pSkill, const
 	{
 	case CROW_PC  :
 		{			
-			if( m_dwGaeaID == TargetID.GaeaId ) {	// ÀÚ½Å
+			if( m_dwGaeaID == TargetID.GaeaId ) {	// ìì‹ 
 				wEmType = (WORD)EMITEM_SKILL_SELF;
 			}
 			else {
@@ -12583,11 +12606,11 @@ BOOL GLChar::ApplyItemSkillRun( const SCHARSKILL& sSkill, PGLSKILL pSkill, const
 				bool bREACT = ( IsReActionable(pTargetActor, EMIMPACT_SIDE_ENEMY) ? true : false );
 
 				if( bREACT ) {
-					// ÀûÄ³¸¯ÅÍ
+					// ì ìºë¦­í„°
 					wEmType = (WORD)EMITEM_SKILL_ENERMY;
 					
 				} else {
-					// ¾Æ±º Ä³¸¯ÅÍ
+					// ì•„êµ° ìºë¦­í„°
 					wEmType = (WORD)EMITEM_SKILL_SELF;
 				}
 			}
@@ -12808,7 +12831,7 @@ const bool GLChar::RECEIVE_SKILLFACT_EntranceExit( const SNATIVEID& sSkillID, co
 
 						vDestRandomPos.y = vDest.y;
 
-						// GenÀÌ ¾Æ´Ñ °°Àº¸Ê³» ÀÌµ¿.
+						// Genì´ ì•„ë‹Œ ê°™ì€ë§µë‚´ ì´ë™.
 						if( MoveTo( &vDestRandomPos, true, MOVE_OPTION_NOT_TURN_IDLE ) )
 						{
 							GLPetField* pPet = m_pGaeaServer->GetPET( m_dwPetGUID );
@@ -12872,7 +12895,7 @@ void GLChar::End_FeignDeath( BOOL bForce )
 
 void GLChar::UpdateSkillEff( float fElapsedTime )
 {
-	/// º¯Àå ///////////////////////////////////////////////////
+	/// ë³€ì¥ ///////////////////////////////////////////////////
 	BOOL bOn   = RF_DISGUISE( m_EffSkillVarSet ).IsOn();
 	UINT Index = RF_DISGUISE( m_EffSkillVarSet ).GetIndex();
 
@@ -12880,8 +12903,8 @@ void GLChar::UpdateSkillEff( float fElapsedTime )
 	SITEM* pItem = GLItemMan::GetInstance().GetItem( sLHandItem.GetRealNativeID().dwID );
 	if ( pItem )
 	{
-		// Table ID °¡ °°À» °æ¿ì¿¡¸¸ Index¸¦ º¯°æÇÑ´Ù;
-		// µ¥ÀÌÅÍ¸¦ ´Ã¸®Áö ¾Ê±â À§ÇÏ¿© Pet Á¤º¸¸¦ ÀÌ¿ëÇÑ´Ù;
+		// Table ID ê°€ ê°™ì„ ê²½ìš°ì—ë§Œ Indexë¥¼ ë³€ê²½í•œë‹¤;
+		// ë°ì´í„°ë¥¼ ëŠ˜ë¦¬ì§€ ì•Šê¸° ìœ„í•˜ì—¬ Pet ì •ë³´ë¥¼ ì´ìš©í•œë‹¤;
 		if ( RF_DISGUISE( m_EffSkillVarSet ).GetTableID() == pItem->sPet.sPetID.Mid() )
 			Index = pItem->sPet.sPetID.Sid();
 	}
@@ -12892,14 +12915,14 @@ void GLChar::UpdateSkillEff( float fElapsedTime )
 	else {
 		Play_Disguise( Index, bOn );
 	}
-	/// µµ¹ß ////////////////////////////////////////////////////
+	/// ë„ë°œ ////////////////////////////////////////////////////
 	if( RF_PROVOKE( m_EffSkillVarSet ).IsOn() )
 	{
 		const STARGETID& sID = RF_PROVOKE( m_EffSkillVarSet ).GetHostID();
 
 		if( !sID.ISNULL() && sID != m_TargetID ) SetTargetID( sID );
 	}
-	/// ÇÇÇØ¹ßµ¿ ////////////////////////////////////////////////
+	/// í”¼í•´ë°œë™ ////////////////////////////////////////////////
 	if( RF_ACTIVE( m_EffSkillVarSet ).IsOn() )
 	{
 		Play_ActiveDamage();
@@ -13067,7 +13090,7 @@ void GLChar::LockCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// 0¹ø ½½·Ô¿¡ LockÀ» °Å´Â°ÍÀº ¾ÈµÈ´Ù;
+	// 0ë²ˆ ìŠ¬ë¡¯ì— Lockì„ ê±°ëŠ”ê²ƒì€ ì•ˆëœë‹¤;
 	if ( _wCharSlotNum <= 0 )
 	{
 		m_pGaeaServer->SENDTOCLIENT( ClientSlot(), &sNetMsg );
@@ -13082,7 +13105,7 @@ void GLChar::LockCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// ±âº» È°¼ºÈ­ ½½·Ô¿¡´Â Lock À» °É ¼ö ¾ø´Ù;
+	// ê¸°ë³¸ í™œì„±í™” ìŠ¬ë¡¯ì—ëŠ” Lock ì„ ê±¸ ìˆ˜ ì—†ë‹¤;
 	if ( _wCharSlotNum < GLCharSlotMan::Instance()->GetDefaultActiveSlotCount() )
 	{
 		m_pGaeaServer->SENDTOCLIENT( ClientSlot(), &sNetMsg );
@@ -13090,7 +13113,7 @@ void GLChar::LockCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// ÀÌ¹Ì Lock ÀÌ °É·ÁÀÖ´Â °æ¿ì¿¡´Â ¶ôÀ» °É ¼ö ¾ø´Ù;
+	// ì´ë¯¸ Lock ì´ ê±¸ë ¤ìˆëŠ” ê²½ìš°ì—ëŠ” ë½ì„ ê±¸ ìˆ˜ ì—†ë‹¤;
 	if ( true == m_arrLockSlotState[ _wCharSlotNum ] )
 	{
 		sNetMsg.emFlag = EMCHARSLOT_LOCK_ALREADY;
@@ -13128,7 +13151,7 @@ void GLChar::UnlockCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// ¿ÀÇÂµÇ¾î ÀÖÁö ¾ÊÀº ½½·ÔÀº Unlock ÇÒ ¼ö ¾ø´Ù;
+	// ì˜¤í”ˆë˜ì–´ ìˆì§€ ì•Šì€ ìŠ¬ë¡¯ì€ Unlock í•  ìˆ˜ ì—†ë‹¤;
 	if ( GLCharSlotMan::Instance()->GetOpenSlotCount() <= _wCharSlotNum )
 	{
 		m_pGaeaServer->SENDTOCLIENT( ClientSlot(), &sNetMsg );
@@ -13173,7 +13196,7 @@ void GLChar::ChangeCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// ¿ÀÇÂµÇ¾î ÀÖÁö ¾ÊÀº ½½·ÔÀ¸·Î Change ÇÒ ¼ö ¾ø´Ù;
+	// ì˜¤í”ˆë˜ì–´ ìˆì§€ ì•Šì€ ìŠ¬ë¡¯ìœ¼ë¡œ Change í•  ìˆ˜ ì—†ë‹¤;
 	if ( GLCharSlotMan::Instance()->GetOpenSlotCount() <= _wCharSlotNum )
 	{
 		m_pGaeaServer->SENDTOCLIENT( ClientSlot(), &sNetMsg );
@@ -13181,7 +13204,7 @@ void GLChar::ChangeCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// °°Àº ½½·ÔÀÌ¶ó¸é º¯°æÇÒ ¼ö ¾ø´Ù;
+	// ê°™ì€ ìŠ¬ë¡¯ì´ë¼ë©´ ë³€ê²½í•  ìˆ˜ ì—†ë‹¤;
 	if ( m_wSlotIndex == _wCharSlotNum )
 	{
 		sNetMsg.emFlag = EMCHARSLOT_CHANGE_SAMESLOT;
@@ -13190,7 +13213,7 @@ void GLChar::ChangeCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// ÇöÀç ¸ÊÀÌ Ä³¸¯ÅÍ ½½·Ô º¯°æºÒ°¡ ¸ÊÀÌ¶ó¸é º¯°æÇÒ ¼ö ¾ø´Ù;
+	// í˜„ì¬ ë§µì´ ìºë¦­í„° ìŠ¬ë¡¯ ë³€ê²½ë¶ˆê°€ ë§µì´ë¼ë©´ ë³€ê²½í•  ìˆ˜ ì—†ë‹¤;
 	const SMAPNODE* pMapNode = m_pGaeaServer->FindMapNode( GetCurrentMap().getBaseMapID() );
 	if ( NULL == pMapNode || false == pMapNode->IsChangeCharSlot() )
 	{
@@ -13200,7 +13223,7 @@ void GLChar::ChangeCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// ÄğÅ¸ÀÓ ÁßÀÌ¶ó¸é º¯°æÇÒ ¼ö ¾ø´Ù;
+	// ì¿¨íƒ€ì„ ì¤‘ì´ë¼ë©´ ë³€ê²½í•  ìˆ˜ ì—†ë‹¤;
 	if ( m_fCoolTime_ChangeCharSlot < GLCharSlotMan::Instance()->GetCoolTime_ChangeSlot() )
 	{
 		sNetMsg.emFlag = EMCHARSLOT_CHANGE_COOLTIME;
@@ -13209,7 +13232,7 @@ void GLChar::ChangeCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// Ä³¸¯ÅÍ°¡ Á×Àº »óÅÂ¶ó¸é º¯°æÇÒ ¼ö ¾ø´Ù;
+	// ìºë¦­í„°ê°€ ì£½ì€ ìƒíƒœë¼ë©´ ë³€ê²½í•  ìˆ˜ ì—†ë‹¤;
 	if ( false == IsAlive() )
 	{
 		sNetMsg.emFlag = EMCHARSLOT_CHANGE_DIE;
@@ -13218,7 +13241,7 @@ void GLChar::ChangeCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// Ä³¸¯ÅÍ°¡ ¾×¼ÇÁßÀÌ¶ó¸é º¯°æÇÒ ¼ö ¾ø´Ù;
+	// ìºë¦­í„°ê°€ ì•¡ì…˜ì¤‘ì´ë¼ë©´ ë³€ê²½í•  ìˆ˜ ì—†ë‹¤;
 	if ( false == isAction( GLAT_IDLE ) )
 	{
 		sNetMsg.emFlag = EMCHARSLOT_CHANGE_ACTION;
@@ -13236,18 +13259,18 @@ void GLChar::ChangeCharSlot ( const WORD _wCharSlotNum )
 		return;
 	}
 
-	// ÄğÅ¸ÀÓÀ» ÁØ´Ù;
+	// ì¿¨íƒ€ì„ì„ ì¤€ë‹¤;
 	m_fCoolTime_ChangeCharSlot = 0.f;
 
-	// Normal ½ºÅ³ Á¦°Å;
+	// Normal ìŠ¤í‚¬ ì œê±°;
 	RemoveSkillFactofNormalAll();
 
-	// ÀåÂø¾ÆÀÌÅÛ °Ë»ç;
+	// ì¥ì°©ì•„ì´í…œ ê²€ì‚¬;
 	if ( false == CheckEquipedItems( false ) )
 	{
 		if ( false == CHANGE_CHARACTER_SLOT( wBackUpSlotIndex ) )
 		{
-			// ¿ø·¡ »ç¿ëÇÏ´ø ½½·ÔÀ¸·Î ´Ù½Ã µ¹¾Æ°¡´Â °ÍÀ» ½ÇÆĞÇÒ ¼ö´Â ¾ø´Ù;
+			// ì›ë˜ ì‚¬ìš©í•˜ë˜ ìŠ¬ë¡¯ìœ¼ë¡œ ë‹¤ì‹œ ëŒì•„ê°€ëŠ” ê²ƒì„ ì‹¤íŒ¨í•  ìˆ˜ëŠ” ì—†ë‹¤;
 			sc::writeLogError( "[ Character Slot ] [ Critical Error!! Failed restore this character slot! ]" );
 		}
 

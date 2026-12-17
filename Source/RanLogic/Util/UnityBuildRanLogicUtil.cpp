@@ -23,3 +23,4 @@
 #include "s_CWhiteRock.cpp"
 #include "s_CWhiteRockXML.cpp"
 #include "s_Util.cpp"
+#include "GLFileHash.cpp"

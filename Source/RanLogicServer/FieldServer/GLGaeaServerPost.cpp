@@ -98,6 +98,16 @@ BOOL GLGaeaServer::MsgPostSend( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERI
 		PostInfo.byPostClass = EMPOST_GM;
 	}
 
+	if ( pChar->m_sTrade.Valid() || pChar->IsPrivateMarketOpen() )
+	{
+		GLMSG::SNET_POST_SEND_FB msg;
+		msg.byResut = EMPOST_NOT_AVAILABLE;
+		msg.iSender = PostInfo.iSender;
+		msg.nReqID  = PostInfo.nReqID;
+		SENDTOCLIENT( dwClientID, &msg );
+		return FALSE;
+	}
+
 	if ( !pChar->IsPOSTBOXUSEABLE( pChar->m_emPOSTBOXIDTYPE, pChar->m_sPOSTBOXID ) )
 	{
 		GLMSG::SNET_POST_SEND_FB msg;
@@ -366,6 +376,15 @@ BOOL GLGaeaServer::MsgPostSend( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERI
 		//
 		// 14. Does the character have enough money for attachedMoney ?
 		//
+		if ( PostInfo.llRestMoney < PostInfo.llAttachMoney )
+		{
+			GLMSG::SNET_POST_SEND_FB msg;
+			msg.byResut = EMPOST_NOTENOUGH_MONEY;
+			msg.iSender = PostInfo.iSender;
+			msg.nReqID  = PostInfo.nReqID;
+			SENDTOCLIENT( dwClientID, &msg );
+			return FALSE;
+		}
 		PostInfo.llRestMoney -= PostInfo.llAttachMoney;
 		if ( PostInfo.llRestMoney < ( LONGLONG )dwPostFee )	// There is no money for PostFee.
 		{
@@ -524,7 +543,8 @@ BOOL GLGaeaServer::MsgPostOpenAndTakeAF( DWORD dwClientID, DWORD dwGaeaID, NET_M
         }
 */
 
-        if ( pCha->GetInvenMoney() + msg->aPOST.m_llAttachMoney < msg->aPOST.m_llCharge)	// Consider the attached money !!
+        const LONGLONG llAddMoney = bMoneyAccept ? msg->aPOST.m_llAttachMoney : 0;
+        if ( msg->aPOST.m_llCharge < 0 || msg->aPOST.m_llAttachMoney < 0 || pCha->GetInvenMoney() > ( _I64_MAX - llAddMoney ) || ( pCha->GetInvenMoney() + llAddMoney ) < msg->aPOST.m_llCharge )
         {
             GLMSG::SNET_POST_OPEN_TAKE_AF_FB msgFA_FB;
 
@@ -1542,6 +1562,9 @@ BOOL GLGaeaServer::MsgPostRenewSendReq( DWORD dwClientID, DWORD dwGaeaID, NET_MS
 
 	if (pChar)
 	{
+		if ( pChar->m_sTrade.Valid() || pChar->IsPrivateMarketOpen() )
+			return FALSE;
+
 		NET_MSG_PACK* pPacket = (NET_MSG_PACK*)nmg;
 
 		// 다른 대부분 정보는 DB처리가 된후에 채워넣지만
@@ -1710,7 +1733,7 @@ BOOL GLGaeaServer::MsgPostRenewAttachAck( DWORD dwClientID, DWORD dwGaeaID, NET_
 		switch ( RecvData.emMoneyType )
 		{
 		case EMPOST_MONEY_CHARGE_GOLD:
-			if( pChar->GetInvenMoney() < RecvData.llMoney )
+			if( RecvData.llMoney < 0 || pChar->GetInvenMoney() < RecvData.llMoney )
 			{
 				// 캐쉬로 롤백 전송 롤백하자.
 				GLMSG::NET_POST_RENEW_ATTACH_ROLLBACK_REQ SendData;
@@ -1731,7 +1754,7 @@ BOOL GLGaeaServer::MsgPostRenewAttachAck( DWORD dwClientID, DWORD dwGaeaID, NET_
 			pChar->LogMoneyExchange( gamelog::ID_CHAR, pChar->m_CharDbNum, gamelog::ID_CHAR, pChar->m_CharDbNum, pChar->GetInvenMoney(), ITEM_ROUTE_CONSIGMENT_SALE, ( pChar == NULL ) ? MapID( SNATIVEID( false ), SNATIVEID( false ) ) : pChar->GetCurrentMap(), LOG_MONEY_CURRENT_INVEN_BY_CONSIGEMENT );
 			break;
 		case EMPOST_MONEY_CHARGE_POINT:
-			if( pChar->PointShopPoint() < RecvData.llMoney )
+			if( RecvData.llMoney < 0 || pChar->PointShopPoint() < RecvData.llMoney )
 			{
 				// 캐쉬로 롤백 전송 롤백하자.
 				GLMSG::NET_POST_RENEW_ATTACH_ROLLBACK_REQ SendData;

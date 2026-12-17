@@ -11,6 +11,7 @@
 #include "../PK/GLSchoolFreePK.h"
 #include "../ClubDeathMatch/GLClubDeathMatch.h"
 #include "../Util/GLItemLimit.h"
+#include "../Util/SecurityAuditLog.h"
 
 
 #include "../../SigmaCore/DebugInclude.h"
@@ -379,6 +380,11 @@ HRESULT	GLChar::MsgReqSkill_Targets( GLMSG::SNETPC_REQ_SKILL* pNetMsg, PGLSKILL	
         if ( m_fSkillDelay < 0.3f )
             return E_FAIL;  // 05.11.30  0.5f -> 0.3f
     }
+    else if ( ServiceProvider == SP_GS )
+    {
+        if ( !pNetMsg->bDefenseSkill && m_fSkillDelay < 0.3f )
+            return E_FAIL;
+    }
     //#endif	
 
     // 타겟 갯수에 대한 유효성 검사; 클라이언트 측에서 조작 가능;
@@ -412,9 +418,12 @@ HRESULT	GLChar::MsgReqSkill_Targets( GLMSG::SNETPC_REQ_SKILL* pNetMsg, PGLSKILL	
             break;
         }
     }
+	if ( !pNetMsg || !pNetMsg->IsValidTargetCount() )
+		return E_FAIL;
+
 	SKILL::CDATA_LVL &sSKILL_DATA = pSkill->m_sAPPLY.sDATA_LVL[wLevel];
     WORD i = 0, j = 0;
-    for( i = 0; i < pNetMsg->btTARNUM; ++i )
+    for( i = 0; i < pNetMsg->btTARNUM && i < EMTARGET_NET; ++i )
     {
         //	Note : 유효성 검사.
         //		
@@ -450,6 +459,8 @@ HRESULT	GLChar::MsgReqSkill_Targets( GLMSG::SNETPC_REQ_SKILL* pNetMsg, PGLSKILL	
             continue;
         }
 
+		if ( j >= (EMTARGET_NET << 1) )
+			break;
 		sTARIDS[j++] = pNetMsg->sTARIDS[i];
     } //for
 
@@ -503,9 +514,24 @@ HRESULT GLChar::MsgReqSkill ( NET_MSG_GENERIC* nmg )
 
 	GLLandMan* const pLand( GetLandMan() );
 	if ( pLand == NULL )
-		return E_FAIL;	
+		return E_FAIL;
+
+	if ( !nmg || nmg->Size() < GLMSG::SNETPC_REQ_SKILL::GetHeaderSize() )
+	{
+		SecurityAudit::LogNetworkSecurity( sc::string::format(
+			"event=SKILL_PACKET_TRUNCATED server=Field slot=%1% chaDbNum=%2% size=%3% minHeader=%4% action=reject",
+			m_ClientSlot, m_CharDbNum, nmg ? nmg->Size() : 0, GLMSG::SNETPC_REQ_SKILL::GetHeaderSize() ) );
+		return E_FAIL;
+	}
 
 	GLMSG::SNETPC_REQ_SKILL *pNetMsg = (GLMSG::SNETPC_REQ_SKILL *) nmg;
+	if ( !pNetMsg->IsValidTargetCount() || nmg->Size() < pNetMsg->GetExpectedMinSize() )
+	{
+		SecurityAudit::LogNetworkSecurity( sc::string::format(
+			"event=SKILL_TARGET_OVERFLOW server=Field slot=%1% chaDbNum=%2% btTar=%3% btSecTar=%4% size=%5% expectedMin=%6% action=reject",
+			m_ClientSlot, m_CharDbNum, (WORD)pNetMsg->btTARNUM, (WORD)pNetMsg->btSECONDTARNUM, nmg->Size(), pNetMsg->GetExpectedMinSize() ) );
+		return E_FAIL;
+	}
 	SNATIVEID				skill_id = pNetMsg->skill_id;
 
 	// 발동 스킬일경우 현재 발동 스킬인지 검사
@@ -675,8 +701,12 @@ HRESULT GLChar::MsgReqSkill ( NET_MSG_GENERIC* nmg )
 	{
 		if( pNetMsg->btSECONDTARNUM > 0 )
 		{
-			memcpy( m_sTARIDS + m_wTARNUM, pNetMsg->sTARIDS + pNetMsg->btTARNUM, sizeof( STARID ) * pNetMsg->btSECONDTARNUM );
-			m_sTARIDS[m_wTARNUM + pNetMsg->btSECONDTARNUM].dwID = 0xFFFFFFFF;			//end mask
+			if ( static_cast<size_t>(m_wTARNUM) + static_cast<size_t>(pNetMsg->btSECONDTARNUM) < (EMTARGET_NET << 1) &&
+				static_cast<size_t>(pNetMsg->btTARNUM) + static_cast<size_t>(pNetMsg->btSECONDTARNUM) < (EMTARGET_NET << 1) )
+			{
+				memcpy( m_sTARIDS + m_wTARNUM, pNetMsg->sTARIDS + pNetMsg->btTARNUM, sizeof( STARID ) * pNetMsg->btSECONDTARNUM );
+				m_sTARIDS[m_wTARNUM + pNetMsg->btSECONDTARNUM].dwID = 0xFFFFFFFF;			//end mask
+			}
 		} //if
 
 		m_WorkingSkill.Start(

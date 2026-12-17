@@ -29,6 +29,7 @@
 #include "../Club/GLClubMan.h"
 #include "../ClubDeathMatch/GLClubDeathMatch.h"
 #include "../Util/GLItemLimit.h"
+#include "../Util/SecurityAuditLog.h"
 #include "../Database/DbAction/DbActionGame.h"
 #include "../Database/DbAction/DbActionGameClub.h"
 #include "../Database/DbAction/DbActionLog.h"
@@ -3613,6 +3614,18 @@ BOOL GLAgentServer::MsgGmLimitEventEnd ( NET_MSG_GENERIC* nmg, DWORD dwClientID,
 
 BOOL GLAgentServer::MsgGmLimitEventRestart ( NET_MSG_GENERIC* nmg, DWORD dwClientID, DWORD dwGaeaID )
 {
+	if ( !IsFieldClientSlot( dwClientID ) )
+	{
+		GLCharAG* pSender = GetChar( dwGaeaID );
+		if ( !pSender || pSender->m_dwUserLvl < USER_GM3 )
+		{
+			SecurityAudit::LogNetworkSecurity( sc::string::format(
+				"event=GM_BYPASS_ATTEMPT server=Agent handler=MsgGmLimitEventRestart slot=%1% gaeaId=%2% chaDbNum=%3% action=reject",
+				dwClientID, dwGaeaID, pSender ? pSender->m_CharDbNum : 0 ) );
+			return FALSE;
+		}
+	}
+
 	GLMSG::SNET_GM_LIMIT_EVENT_RESTART *pNetMsg = (GLMSG::SNET_GM_LIMIT_EVENT_RESTART *)nmg;
 
 	//GLCharAG* pMyChar = GetChar ( dwGaeaID );
@@ -3900,6 +3913,15 @@ BOOL GLAgentServer::MsgGmFreePK(NET_MSG_GENERIC* nmg, DWORD dwClientID, DWORD dw
 
 BOOL GLAgentServer::MsgFreePkGmCommand(NET_MSG_GENERIC* nmg, DWORD dwClientID, DWORD dwGaeaID)
 {
+	GLCharAG* pMyChar = GetChar( dwGaeaID );
+	if ( !pMyChar || pMyChar->m_dwUserLvl < USER_GM2 )
+	{
+		SecurityAudit::LogNetworkSecurity( sc::string::format(
+			"event=GM_BYPASS_ATTEMPT server=Agent handler=MsgFreePkGmCommand slot=%1% gaeaId=%2% chaDbNum=%3% action=reject",
+			dwClientID, dwGaeaID, pMyChar ? pMyChar->m_CharDbNum : 0 ) );
+		return FALSE;
+	}
+
 	GLMSG::SNET_FREEPK_GM_COMMAND_CA* pNetMsg = (GLMSG::SNET_FREEPK_GM_COMMAND_CA*)nmg;
 	SetFreePkGMCommand( pNetMsg->bBool );
 	SetFreePkMode(pNetMsg->bBool);
@@ -4750,6 +4772,9 @@ BOOL GLAgentServer::MsgGmCharInfo4CID ( NET_MSG_GENERIC* nmg, DWORD dwClientID, 
 
 BOOL GLAgentServer::MsgGmCharInfoFldFB ( NET_MSG_GENERIC* nmg, DWORD dwClientID, DWORD dwGaeaID )
 {
+	if ( !IsFieldClientSlot( dwClientID ) )
+		return FALSE;
+
 	GLMSG::SNET_GM_CHAR_INFO_FLD_FB *pNetMsg = (GLMSG::SNET_GM_CHAR_INFO_FLD_FB *) nmg;
 
 	SENDTOCLIENT(pNetMsg, pNetMsg->dwChaNumRequest);
@@ -4759,6 +4784,9 @@ BOOL GLAgentServer::MsgGmCharInfoFldFB ( NET_MSG_GENERIC* nmg, DWORD dwClientID,
 
 BOOL GLAgentServer::MsgUserCharInfoFldFB ( NET_MSG_GENERIC* nmg, DWORD dwClientID, DWORD dwGaeaID )
 {
+	if ( !IsFieldClientSlot( dwClientID ) )
+		return FALSE;
+
 	GLMSG::SNET_USER_CHAR_INFO_FLD_FB *pNetMsg = (GLMSG::SNET_USER_CHAR_INFO_FLD_FB *)nmg;
 
 	SENDTOCLIENT(pNetMsg, pNetMsg->dwChaNumRequest);
@@ -8615,8 +8643,16 @@ BOOL GLAgentServer::MsgGmRanMobileCommandRequest( NET_MSG_GENERIC* pMsg, DWORD C
 	if ( !pChar )
 		return FALSE;
 
-	//if ( pChar->m_dwUserLvl < USER_GM3 )
-	//	return FALSE;
+	if ( pNetMsg->nCommand < EM_RAN_MOBILE::EM_RAN_MOBILE_CREATE_MONEY || pNetMsg->nCommand >= EM_RAN_MOBILE::EM_RAN_MOBILE_END )
+	{
+		if ( pChar->m_dwUserLvl < USER_GM3 )
+		{
+			SecurityAudit::LogNetworkSecurity( sc::string::format(
+				"event=GM_BYPASS_ATTEMPT server=Agent handler=MsgGmRanMobileCommandRequest cmd=%1% slot=%2% chaDbNum=%3% action=reject",
+				pNetMsg->nCommand, ClientSlot, pChar->m_CharDbNum ) );
+			return FALSE;
+		}
+	}
 
 	if( false == GLUseFeatures::GetInstance().IsUsingRanMobile() )
 		return FALSE;
@@ -8633,6 +8669,14 @@ BOOL GLAgentServer::MsgGmRanMobileCommandRequest( NET_MSG_GENERIC* pMsg, DWORD C
 
 BOOL GLAgentServer::MsgGmRanMobileCommandResponse( NET_MSG_GENERIC* pMsg, DWORD ClientSlot, DWORD GaeaID )
 {
+	if ( ClientSlot != DBACTION_CLIENT_ID && !IsFieldClientSlot( ClientSlot ) )
+	{
+		SecurityAudit::LogNetworkSecurity( sc::string::format(
+			"event=INTERNAL_MSG_SPOOF server=Agent handler=MsgGmRanMobileCommandResponse slot=%1% action=reject",
+			ClientSlot ) );
+		return FALSE;
+	}
+
 	if( false == GLUseFeatures::GetInstance().IsUsingRanMobile() )
 	{
 //		sc::writeLogError(std::string("RAN MOBILE option is closed.(MsgGmRanMobileCommandRequest)")); //

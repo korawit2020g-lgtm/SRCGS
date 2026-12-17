@@ -14,9 +14,9 @@ enum EMSKILLHOLDRESET
 
 enum EMSKILL_REVIVE_FB
 {
-    EMSKILL_REVIVE_FB_OK        = 0, //  ¼º°ø
-    EMSKILL_REVIVE_FB_FAIL      = 1, //  ºÎÈ° ¿À·ù
-    EMSKILL_REVIVE_FB_NOTVALUE  = 2, //  ºÎÈ°Á¤º¸ ¾øÀ½
+    EMSKILL_REVIVE_FB_OK        = 0, //  ì„±ê³µ
+    EMSKILL_REVIVE_FB_FAIL      = 1, //  ë¶€í™œ ì˜¤ë¥˜
+    EMSKILL_REVIVE_FB_NOTVALUE  = 2, //  ë¶€í™œì •ë³´ ì—†ìŒ
 };
 
 namespace GLMSG
@@ -195,7 +195,7 @@ namespace GLMSG
         {
             WORD wSIZE = sizeof(sSkillID);
 
-            // Ãß°¡ÇÒ °ø°£ÀÌ ÀÖ´ÂÁö °Ë»ç
+            // ì¶”ê°€í•  ê³µê°„ì´ ìžˆëŠ”ì§€ ê²€ì‚¬
             if( EMMAX_SIZE <= wSIZE * nCount )
             {
                 return false;
@@ -267,7 +267,7 @@ namespace GLMSG
 		D3DXVECTOR3			vSelectTargetPosition;
 
 		D3DXVECTOR3			vTargetPosition;
-		bool				bDefenseSkill;			// ¹ßµ¿ ½ºÅ³
+		bool				bDefenseSkill;			// ë°œë™ ìŠ¤í‚¬
 
 		BYTE				btTARNUM;
 		BYTE				btSECONDTARNUM;
@@ -292,17 +292,41 @@ namespace GLMSG
 
 		void CALCSIZE ()
 		{
-			dwSize  = sizeof(*this) - sizeof(STARID) * ( EMTARGET_NET - btTARNUM );
-			dwSize += sizeof(STARID) * btSECONDTARNUM;
+			const WORD wTar = (btTARNUM <= EMTARGET_NET) ? btTARNUM : EMTARGET_NET;
+			const WORD wSec = (btSECONDTARNUM <= EMTARGET_NET) ? btSECONDTARNUM : EMTARGET_NET;
+			dwSize  = sizeof(*this) - sizeof(STARID) * ( EMTARGET_NET - wTar );
+			dwSize += sizeof(STARID) * wSec;
 			//MIN_STATIC_ASSERT(sizeof(SNETPC_REQ_SKILL)<=NET_DATA_BUFSIZE);
+		}
+
+		static size_t GetHeaderSize ()
+		{
+			return sizeof(SNETPC_REQ_SKILL) - sizeof(STARID) * (EMTARGET_NET << 1);
+		}
+
+		BOOL IsValidTargetCount () const
+		{
+			if ( btTARNUM > EMTARGET_NET )
+				return FALSE;
+			if ( btSECONDTARNUM > EMTARGET_NET )
+				return FALSE;
+			// Strictly < (EMTARGET_NET << 1) because server appends a 0xFFFFFFFF sentinel at [m_wTARNUM + btSECONDTARNUM].
+			if ( static_cast<WORD>(btTARNUM) + static_cast<WORD>(btSECONDTARNUM) >= (EMTARGET_NET << 1) )
+				return FALSE;
+			return TRUE;
+		}
+
+		size_t GetExpectedMinSize () const
+		{
+			return GetHeaderSize() + sizeof(STARID) * (static_cast<size_t>(btTARNUM) + static_cast<size_t>(btSECONDTARNUM));
 		}
 
 		BOOL ADDTARGET ( const STARID& starget )
 		{
-			if( btTARNUM == EMTARGET_NET )
+			if( btTARNUM >= EMTARGET_NET )
 				return FALSE;
 
-			GASSERT( btSECONDTARNUM == 0 && "±âº»Å¸°ÙµéÀ» ¸ðµÎ Ãß°¡ÇÑ ´ÙÀ½¿¡ second targetµéÀ» ¸ðµÎÀû¿ëÇØ¾ßÇÑ´Ù." );
+			GASSERT( btSECONDTARNUM == 0 && "ê¸°ë³¸íƒ€ê²Ÿë“¤ì„ ëª¨ë‘ ì¶”ê°€í•œ ë‹¤ìŒì— second targetë“¤ì„ ëª¨ë‘ì ìš©í•´ì•¼í•œë‹¤." );
 
 			sTARIDS[btTARNUM++] = starget;
 			CALCSIZE();
@@ -312,7 +336,9 @@ namespace GLMSG
 
 		BOOL ADDSECONDTARGET ( const STARID& starget )
 		{
-			if( btSECONDTARNUM == EMTARGET_NET )
+			if( btSECONDTARNUM >= EMTARGET_NET )
+				return FALSE;
+			if( static_cast<WORD>(btTARNUM) + static_cast<WORD>(btSECONDTARNUM) + 1 >= (EMTARGET_NET << 1) )
 				return FALSE;
 
 			sTARIDS[btTARNUM + btSECONDTARNUM] = starget;
@@ -550,8 +576,8 @@ namespace GLMSG
 		enum ERECVTYPE
 		{
 			E_REV_NONE  ,
-			E_REV_ATTACK, // °ø°ÝÀÚ
-			E_REV_TARGET, // Å¸ÄÏ
+			E_REV_ATTACK, // ê³µê²©ìž
+			E_REV_TARGET, // íƒ€ì¼“
 		};
 
 		struct stEFFINFO {
@@ -570,7 +596,7 @@ namespace GLMSG
 		WORD				wSELSLOT;
         SSKILLFACT::STIME   sTIME;
         float					fPARAM;
-        STARGETID			sID;    //½ºÅ³ ½ÃÀüÀÚ ID
+        STARGETID			sID;    //ìŠ¤í‚¬ ì‹œì „ìž ID
 
 		stEFFINFO			sEffInfo;
 
@@ -722,7 +748,7 @@ namespace GLMSG
 	{
 		
 
-		WORD		wTurnNum;	// ¼Ò¸ðÇü ¾ÆÀÌÅÛÀÇ »ç¿ë°¡´É È½¼ö.
+		WORD		wTurnNum;	// ì†Œëª¨í˜• ì•„ì´í…œì˜ ì‚¬ìš©ê°€ëŠ¥ íšŸìˆ˜.
 		int				nNowHP;
 		int				nNowMP;
 		int				nNowSP;

@@ -58,14 +58,14 @@ GLUseFeatures::GLUseFeatures()
 	IMPLEMENT_FEATURES_DEFAULT( ExtremeClass, true );
 	IMPLEMENT_FEATURES( NewControlType );
 	IMPLEMENT_FEATURES( RenewProduct );
-	IMPLEMENT_FEATURES( RenewCharWindow); // »õÄ³¸¯ÅÍÃ¢
+	IMPLEMENT_FEATURES( RenewCharWindow); // ìƒˆìºë¦­í„°ì°½
 	IMPLEMENT_FEATURES( RenewInvenWindow );
     IMPLEMENT_FEATURES_DEFAULT( WorldBattleClub, false );
     IMPLEMENT_FEATURES_DEFAULT( EssentialSelectClub, false );
 	IMPLEMENT_FEATURES( CursorTargetInfo );
 	IMPLEMENT_FEATURES( ReferChar );
     IMPLEMENT_FEATURES( RenewSkillWindow );
-	IMPLEMENT_FEATURES( RenewMapWindow ); // »õ¸Ê
+	IMPLEMENT_FEATURES( RenewMapWindow ); // ìƒˆë§µ
     IMPLEMENT_FEATURES_DEFAULT( NewDefenseRate, true );
 	IMPLEMENT_FEATURES_PRIVATE( PartyWindowRenewal, false );
 	IMPLEMENT_FEATURES_PRIVATE( ExpeditionWindowRenewal, false );
@@ -73,8 +73,8 @@ GLUseFeatures::GLUseFeatures()
 	IMPLEMENT_FEATURES_DEFAULT( MatchSystem, false );
 	IMPLEMENT_FEATURES( GroupChat );
     IMPLEMENT_FEATURES( NotifyWindow );
-	IMPLEMENT_FEATURES( PrivateMarketSearchBuy ); // °³ÀÎ»óÁ¡
-    IMPLEMENT_FEATURES( PrivateMarketConsignmentSale ); // À§Å¹ÆÇ¸Å ( °³ÀÎ»óÁ¡¿¡ Á¾¼ÓÀû )
+	IMPLEMENT_FEATURES( PrivateMarketSearchBuy ); // ê°œì¸ìƒì 
+    IMPLEMENT_FEATURES( PrivateMarketConsignmentSale ); // ìœ„íƒíŒë§¤ ( ê°œì¸ìƒì ì— ì¢…ì†ì  )
     IMPLEMENT_FEATURES( ItemDurability );
     IMPLEMENT_FEATURES( InfinityStairs );
 	IMPLEMENT_FEATURES( RnattendancePage );
@@ -91,14 +91,14 @@ GLUseFeatures::GLUseFeatures()
 	IMPLEMENT_FEATURES_PRIVATE( LottoSystemDevelopMode, false );
 	IMPLEMENT_FEATURES( ColorProperty3D );
 	IMPLEMENT_FEATURES_PRIVATE( MegaphoneControl, false );
-	IMPLEMENT_FEATURES(SetItemUse); //¼¼Æ®¾ÆÀÌÅÛ
+	IMPLEMENT_FEATURES(SetItemUse); //ì„¸íŠ¸ì•„ì´í…œ
 	IMPLEMENT_FEATURES_PRIVATE( PostRenew, false );
 	IMPLEMENT_FEATURES( RandomOptionClientView );
 	IMPLEMENT_FEATURES( SelectCountry );
 
 	IMPLEMENT_FEATURES( FactionInfo );
 
-	// µÎ°¡Áö°¡ µ¿½Ã¿¡ ÄÑÁ®¼­´Â ¾ÈµÈ´Ù;
+	// ë‘ê°€ì§€ê°€ ë™ì‹œì— ì¼œì ¸ì„œëŠ” ì•ˆëœë‹¤;
 	IMPLEMENT_FEATURES( WorldBattle );
 	IMPLEMENT_FEATURES( JoinWorldBattle );
 
@@ -107,20 +107,20 @@ GLUseFeatures::GLUseFeatures()
 	IMPLEMENT_FEATURES_PRIVATE( Macro, false );
 	IMPLEMENT_FEATURES_PRIVATE( Macro_LimitTime, false );
 
-	IMPLEMENT_FEATURES( CheckOverStat );
-	IMPLEMENT_FEATURES( ValidationSkill );
+	IMPLEMENT_FEATURES_DEFAULT( CheckOverStat, true );
+	IMPLEMENT_FEATURES_DEFAULT( ValidationSkill, true );
 
     /*
-     * redmine : #1161 Randombox È®·üÁ¦¾î ½Ã½ºÅÛ Ã³¸®
-     * created : sckim, 2015.12.17, 5% ¹Ì¸¸ ¾ÆÀÌÅÛ ´çÃ·½Ã ÀüÃ¼ °øÁö ¼³Á¤
+     * redmine : #1161 Randombox í™•ë¥ ì œì–´ ì‹œìŠ¤í…œ ì²˜ë¦¬
+     * created : sckim, 2015.12.17, 5% ë¯¸ë§Œ ì•„ì´í…œ ë‹¹ì²¨ì‹œ ì „ì²´ ê³µì§€ ì„¤ì •
      * modified : 
      */
 	IMPLEMENT_FEATURES_PRIVATE(RandomboxChanceWin_notify, false);
-	IMPLEMENT_FEATURES_PRIVATE(OPItemCheck, false);
+	IMPLEMENT_FEATURES_PRIVATE(OPItemCheck, true);
 
 	IMPLEMENT_FEATURES( RanMobile );
 
-	// Ä³¸¯ÅÍ ½½·Ô ¼±ÅÃ ±â´É;
+	// ìºë¦­í„° ìŠ¬ë¡¯ ì„ íƒ ê¸°ëŠ¥;
 	IMPLEMENT_FEATURES( SelectCharSlot );
 
 	IMPLEMENT_FEATURES( ClubLockerMoneyDraw );
@@ -232,6 +232,11 @@ const bool GLUseFeatures::LoadFile(const std::string& strFileName, const SUBPATH
             sc::ErrorMessageBox(ErrorMsg, bToolMode);
         }
     }
+
+	// Security enforcement: keep critical anti-cheat/validation features enabled regardless of .luc overrides.
+	SetUseFeature( EMUSE_FEATURN_CHECK_OVERSTAT, true );
+	SetUseFeature( EMUSE_FEATURE_VALIDATION_SKILL, true );
+	SetUseFeature( EMUSE_FEATURE_OPITEMCHECK, true );
 
 	m_bUseFeaturesLoad = TRUE;
 

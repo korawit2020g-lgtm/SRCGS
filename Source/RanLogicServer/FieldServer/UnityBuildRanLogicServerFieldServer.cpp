@@ -23,3 +23,4 @@
 #include "GLGaeaServerStorage.cpp"
 #include "GLGaeaServerSummon.cpp"
 #include "GLGaeaServerVehicle.cpp"
+#include "GLGaeaServerAntiCheat.cpp"

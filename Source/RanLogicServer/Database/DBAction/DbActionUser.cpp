@@ -4,6 +4,7 @@
 #include "DbActionUser.h"
 
 #include "../../Server/AgentServer.h"
+#include "../../Util/SecurityAuditLog.h"
 
 #include <boost/tuple/tuple.hpp>
 
@@ -12,7 +13,7 @@
 // ----------------------------------------------------------------------------
 
 ///////////////////////////////////////////////////////////////////////////////
-// Agent ¼­¹ö : Ä³¸¯ÅÍ »ı¼º¼ıÀÚ 1 °¨¼Ò
+// Agent ì„œë²„ : ìºë¦­í„° ìƒì„±ìˆ«ì 1 ê°ì†Œ
 CAgentUserChaNumDecrease::CAgentUserChaNumDecrease(int nUserNum)
 {
     m_nUserNum = nUserNum;
@@ -24,7 +25,7 @@ int CAgentUserChaNumDecrease::Execute(NetServer* pServer)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// TEST Session ¼­¹ö : Ä³¸¯ÅÍ »ı¼º¼ıÀÚ 1 °¨¼Ò
+// TEST Session ì„œë²„ : ìºë¦­í„° ìƒì„±ìˆ«ì 1 ê°ì†Œ
 CUserTestChaNumDecrease::CUserTestChaNumDecrease(int nUserNum)
 {
 	m_nUserNum = nUserNum;
@@ -36,7 +37,7 @@ int CUserTestChaNumDecrease::Execute(NetServer* pServer)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// TEST Agent ¼­¹ö : Ä³¸¯ÅÍ »ı¼º¼ıÀÚ 1 °¨¼Ò
+// TEST Agent ì„œë²„ : ìºë¦­í„° ìƒì„±ìˆ«ì 1 ê°ì†Œ
 CAgentUserTestChaNumDecrease::CAgentUserTestChaNumDecrease(int nUserNum)
 {
     m_nUserNum = nUserNum;
@@ -48,7 +49,7 @@ int CAgentUserTestChaNumDecrease::Execute(NetServer* pServer)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// Session : »ı¼ºÇÒ ¼ö ÀÖ´Â Ä³¸¯ÅÍ ¼ö 1 Áõ°¡
+// Session : ìƒì„±í•  ìˆ˜ ìˆëŠ” ìºë¦­í„° ìˆ˜ 1 ì¦ê°€
 CUserChaNumIncrease::CUserChaNumIncrease(int nUserNum)
 {
 	m_nUserNum = nUserNum;
@@ -61,7 +62,7 @@ int CUserChaNumIncrease::Execute(NetServer* pServer)
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// Session ¼­¹ö : Ä³¸¯ÅÍ »ı¼º¼ıÀÚ 1 °¨¼Ò
+// Session ì„œë²„ : ìºë¦­í„° ìƒì„±ìˆ«ì 1 ê°ì†Œ
 CUserChaNumDecrease::CUserChaNumDecrease(int nUserNum) 
 { 
 	m_nUserNum = nUserNum;
@@ -74,7 +75,7 @@ int CUserChaNumDecrease::Execute(NetServer* pServer)
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// Agent : »ı¼ºÇÒ ¼ö ÀÖ´Â Ä³¸¯ÅÍ ¼ö 1 Áõ°¡
+// Agent : ìƒì„±í•  ìˆ˜ ìˆëŠ” ìºë¦­í„° ìˆ˜ 1 ì¦ê°€
 CAgentUserChaNumIncrease::CAgentUserChaNumIncrease(int nUserNum)
 {
 	m_nUserNum = nUserNum;
@@ -87,7 +88,7 @@ int CAgentUserChaNumIncrease::Execute(NetServer* pServer)
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// TEST Session : »ı¼ºÇÒ ¼ö ÀÖ´Â Ä³¸¯ÅÍ ¼ö 1 Áõ°¡
+// TEST Session : ìƒì„±í•  ìˆ˜ ìˆëŠ” ìºë¦­í„° ìˆ˜ 1 ì¦ê°€
 CUserTestChaNumIncrease::CUserTestChaNumIncrease(int nUserNum)
 {
 	m_nUserNum = nUserNum;
@@ -99,7 +100,7 @@ int CUserTestChaNumIncrease::Execute(NetServer* pServer)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// TEST Agent : »ı¼ºÇÒ ¼ö ÀÖ´Â Ä³¸¯ÅÍ ¼ö 1 Áõ°¡
+// TEST Agent : ìƒì„±í•  ìˆ˜ ìˆëŠ” ìºë¦­í„° ìˆ˜ 1 ì¦ê°€
 CAgentUserTestChaNumIncrease::CAgentUserTestChaNumIncrease(int nUserNum)
 {
     m_nUserNum = nUserNum;
@@ -133,7 +134,7 @@ int CUserUpdateCha::Execute(NetServer* pServer)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// ÀÏº» WhiteRock°úÀÇ ·Î±×ÀÎ Åë½Å
+// ì¼ë³¸ WhiteRockê³¼ì˜ ë¡œê·¸ì¸ í†µì‹ 
 CAgentJapnaWRLogin::CAgentJapnaWRLogin(
     const char* szUserID,
     const char* szPassword,
@@ -164,14 +165,14 @@ int CAgentJapnaWRLogin::Execute(NetServer* pServer)
 
 	if ( HTTP_STATUS_OK != nResult )
 	{
-		// WhiteRock ¼­¹ö¿Í Åë½Å ½ÇÆĞ
+		// WhiteRock ì„œë²„ì™€ í†µì‹  ì‹¤íŒ¨
 		pTemp->JapanWRFailed( m_dwClientNum, nResult );
 	}
 	else
 	{
 		const CString& strUUID   = CWhiteRock::GetInstance()->GetUUID();
 		int nUserNum = CWhiteRock::GetInstance()->GetUserNum();
-		// WhiteRock ¼­¹ö¿Í Åë½Å ¼º°ø
+		// WhiteRock ì„œë²„ì™€ í†µì‹  ì„±ê³µ
 		pTemp->JapanWRSuccess( m_dwClientNum, m_strUserID,
 									m_nServerGroup, m_nServerNum, strUUID, nUserNum );
 	}
@@ -180,7 +181,7 @@ int CAgentJapnaWRLogin::Execute(NetServer* pServer)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// ÀÏº» WhiteRock°úÀÇ ·Î±×¾Æ¿ô Åë½Å
+// ì¼ë³¸ WhiteRockê³¼ì˜ ë¡œê·¸ì•„ì›ƒ í†µì‹ 
 CAgentJapnaWRLogout::CAgentJapnaWRLogout( const char* szUserUUID )
 {
 	m_strUserUUID	= szUserUUID;
@@ -258,8 +259,8 @@ int CUserLogout::Execute(NetServer* pServer)
 
 /**
  * \ingroup NetServerLib
- * »ç¿ëÀÚ Ã¼Å©
- * Thailand (ÅÂ±¹)
+ * ì‚¬ìš©ì ì²´í¬
+ * Thailand (íƒœêµ­)
  */
 CAgentThaiUserCheck::CAgentThaiUserCheck(
     const char* szUserID,
@@ -294,7 +295,7 @@ int CAgentThaiUserCheck::Execute (NetServer* pServer)
         m_nSvrNum );
 	int nResult1 = m_pDbManager->ThaiUserClassCheck( m_strUserIP.c_str() );
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_LOGIN_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = NET_MSG_LOGIN_FB;
 	NetMsgFB.m_ClientSlot   = m_dwClientNum;
@@ -306,21 +307,21 @@ int CAgentThaiUserCheck::Execute (NetServer* pServer)
 	
 	switch (nResult)
 	{
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
 		break;
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)	
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)	
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;
 		break;
 	case 1 :
-	case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-	case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
-		// »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+	case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 		nRetCode = m_pDbManager->ThaiGetUserInfo( m_strUserID.GetString(), &NetMsgFB );
-		if (nRetCode == sc::db::DB_ERROR) // °¡Á®¿À±â ½ÇÆĞ
+		if (nRetCode == sc::db::DB_ERROR) // ê°€ì ¸ì˜¤ê¸° ì‹¤íŒ¨
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 			// m_pDbManager->UserLogoutSimple2(NetMsgFB.nUserNum);
 
@@ -330,31 +331,31 @@ int CAgentThaiUserCheck::Execute (NetServer* pServer)
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_OK;
 
-			// ¾ÆÀÌÅÛ º¯È¯ ÁßÀÎÁö È®ÀÎ
+			// ì•„ì´í…œ ë³€í™˜ ì¤‘ì¸ì§€ í™•ì¸
 			int Result = 0;
 			m_pDbManager->GetItemTransferStatus( NetMsgFB.nUserNum, Result );
 			NetMsgFB.ItemTransferResult = Result;
 		}
 		break;
-	case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;
 		break;
-	case 5 : // Áßº¹Á¢¼Ó
+	case 5 : // ì¤‘ë³µì ‘ì†
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_DUP;
 		break;
-	case 6 : // Block µÈ »óÅÂ
+	case 6 : // Block ëœ ìƒíƒœ
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_BLOCK;
 		break;	
-	case 7 : // 18 ¼¼¹Ì¸¸ 3 ½Ã°£ °æ°ú
+	case 7 : // 18 ì„¸ë¯¸ë§Œ 3 ì‹œê°„ ê²½ê³¼
 		NetMsgFB.m_emResult = EM_LOGIN_FB_THAI_UNDER18_3HOUR;
 		break;
-	case 8 : // 18 ¼¼¹Ì¸¸ Á¢¼ÓºÒ°¡´É ½Ã°£
+	case 8 : // 18 ì„¸ë¯¸ë§Œ ì ‘ì†ë¶ˆê°€ëŠ¥ ì‹œê°„
 		NetMsgFB.m_emResult = EM_LOGIN_FB_THAI_UNDER18_TIME;
 		break;
-	case 9 : // 18 ¼¼ÀÌ»ó Á¢¼ÓºÒ°¡´É ½Ã°£
+	case 9 : // 18 ì„¸ì´ìƒ ì ‘ì†ë¶ˆê°€ëŠ¥ ì‹œê°„
 		NetMsgFB.m_emResult = EM_LOGIN_FB_THAI_OVER18_TIME;
 		break;
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_FAIL;
 		break;
 	}
@@ -365,7 +366,7 @@ int CAgentThaiUserCheck::Execute (NetServer* pServer)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// ÀÏ¹İ : »ç¿ëÀÚ ·Î±×ÀÎ
+// ì¼ë°˜ : ì‚¬ìš©ì ë¡œê·¸ì¸
 CAgentUserRegister::CAgentUserRegister(
 	const TCHAR* szUserID, // ID 
 	const TCHAR* szUserEmail, // ID 
@@ -398,7 +399,7 @@ int CAgentUserRegister::Execute(NetServer* pServer)
         m_strPasswd.GetString(),
         m_strPasswd2.GetString());
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_REGISTER_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = NET_MSG_REGISTER_FB;
 	NetMsgFB.m_ClientSlot	= m_dwClientNum;
@@ -406,23 +407,23 @@ int CAgentUserRegister::Execute(NetServer* pServer)
 	StringCchCopy(NetMsgFB.szIp,	 MAX_IP_LENGTH+1, m_strUserIP.c_str()); // ip
 	StringCchCopy(NetMsgFB.szUserid, USR_ID_LENGTH+1, m_strUserID.GetString()); // id
 
-	// ³»ºÎ ¼­¹ö¿¡¼­ ÅÂ±¹ User Class Type Ã¼Å©¸¦ À§ÇØ¼­ Ãß°¡
-	//	IPº¸³Ê½º
+	// ë‚´ë¶€ ì„œë²„ì—ì„œ íƒœêµ­ User Class Type ì²´í¬ë¥¼ ìœ„í•´ì„œ ì¶”ê°€
+	//	IPë³´ë„ˆìŠ¤
 	
 	switch (nResult)
 	{
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		NetMsgFB.m_emResult = EM_REGISTER_FB_SUB_FAIL;		
 		sc::writeLogError(sc::string::format("CAgentUserRegister result %1% %2%", nResult, m_strUserID.GetString()));
 		break;
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)	
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)	
 		NetMsgFB.m_emResult = EM_REGISTER_FB_SUB_EXIST;		
 		sc::writeLogError(sc::string::format("CAgentUserRegister result %1% %2%", nResult, m_strUserID.GetString()));
 		break;
 	case 1 :
 		NetMsgFB.m_emResult = EM_REGISTER_FB_SUB_OK;
 		break;
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		NetMsgFB.m_emResult = EM_REGISTER_FB_SUB_FAIL;		
 		sc::writeLogError(sc::string::format("CAgentUserRegister result %1% %2%", nResult, m_strUserID.GetString()));
 		break;
@@ -463,7 +464,7 @@ int CAgentUserChangePin::Execute(NetServer* pServer)
 		m_strPasswd2.GetString(),
 		m_strCaptcha.GetString());
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_CPN_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = CHINA_NET_MSG_PIN_FB;
 	NetMsgFB.nClient = m_dwClientNum;
@@ -528,7 +529,7 @@ int CAgentUserChangePassword::Execute(NetServer* pServer)
 		m_strPasswd2.GetString(),
 		m_strCaptcha.GetString());
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_CP_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = CHINA_NET_MSG_PASS_FB;
 	NetMsgFB.nClient = m_dwClientNum;
@@ -593,7 +594,7 @@ int CAgentUserChangeEmail::Execute(NetServer* pServer)
 		m_strUserEmail.GetString(),
 		m_strCaptcha.GetString());
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_CE_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = CHINA_NET_MSG_EMAIL_FB;
 	NetMsgFB.nClient = m_dwClientNum;
@@ -656,7 +657,7 @@ int CAgentUserTopUp::Execute(NetServer* pServer)
 		m_strPin.GetString(),
 		m_strCaptcha.GetString());
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_TOPUP_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = CHINA_NET_MSG_TOPUP_FB;
 	NetMsgFB.nClient = m_dwClientNum;
@@ -717,7 +718,7 @@ int CAgentUserGameTimeCVT::Execute(NetServer* pServer)
 		m_dwGameTime,
 		m_strCaptcha.GetString());
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_GTCVT_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = CHINA_NET_MSG_GT2VP_FB;
 	NetMsgFB.nClient = m_dwClientNum;
@@ -775,7 +776,7 @@ int CAgentUserPremiumPointCVT::Execute(NetServer* pServer)
 		m_strValue.GetString(),
 		m_strCaptcha.GetString());
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_PPCVT_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = CHINA_NET_MSG_PP2VP_FB;
 	NetMsgFB.nClient = m_dwClientNum;
@@ -828,7 +829,7 @@ int CAgentUserResetPassword::Execute(NetServer* pServer)
 		m_strPasswd2.GetString(),
 		m_strCaptcha.GetString());
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_RPS_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = CHINA_NET_MSG_RESETPASS_FB;
 	NetMsgFB.nClient = m_dwClientNum;
@@ -889,7 +890,7 @@ int CAgentUserResetPassword2::Execute(NetServer* pServer)
 		m_strPasswd2.GetString(),
 		m_strCaptcha.GetString());
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_RPS2_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = CHINA_NET_MSG_RESETPASS2_FB;
 	NetMsgFB.nClient = m_dwClientNum;
@@ -956,7 +957,7 @@ int CAgentUserResetPin::Execute(NetServer* pServer)
 		m_strPasswd2.GetString(),
 		m_strCaptcha.GetString());
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_RPN_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = CHINA_NET_MSG_RESETPIN_FB;
 	NetMsgFB.nClient = m_dwClientNum;
@@ -998,7 +999,7 @@ int CAgentUserResetPin::Execute(NetServer* pServer)
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// ÀÏ¹İ : »ç¿ëÀÚ ·Î±×ÀÎ
+// ì¼ë°˜ : ì‚¬ìš©ì ë¡œê·¸ì¸
 CAgentUserCheck::CAgentUserCheck(
 	const TCHAR* szUserID,
 	const TCHAR* szPasswd, 
@@ -1043,7 +1044,7 @@ int CAgentUserCheck::Execute(NetServer* pServer)
         m_nSvrGrp,
         m_nSvrNum);
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	NET_LOGIN_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = NET_MSG_LOGIN_FB;
 	NetMsgFB.m_ClientSlot	= m_dwClientNum;
@@ -1051,8 +1052,8 @@ int CAgentUserCheck::Execute(NetServer* pServer)
 	StringCchCopy(NetMsgFB.szIp,	 MAX_IP_LENGTH+1, m_strUserIP.c_str()); // ip
 	StringCchCopy(NetMsgFB.szUserid, USR_ID_LENGTH+1, m_strUserID.GetString()); // id
 
-	// ³»ºÎ ¼­¹ö¿¡¼­ ÅÂ±¹ User Class Type Ã¼Å©¸¦ À§ÇØ¼­ Ãß°¡
-	//	IPº¸³Ê½º
+	// ë‚´ë¶€ ì„œë²„ì—ì„œ íƒœêµ­ User Class Type ì²´í¬ë¥¼ ìœ„í•´ì„œ ì¶”ê°€
+	//	IPë³´ë„ˆìŠ¤
 /*
 #if defined(_RELEASED) 
 	int nResult1 = m_pDbManager->PhUserClassCheck( m_strUserIP.GetString() );	
@@ -1062,36 +1063,36 @@ int CAgentUserCheck::Execute(NetServer* pServer)
 	
 	switch (nResult)
 	{
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;		
 		sc::writeLogError(sc::string::format("CAgentUserCheck result %1% %2%", nResult, m_strUserID.GetString()));
 		break;
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)	
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)	
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;		
 		sc::writeLogError(sc::string::format("CAgentUserCheck result %1% %2% %3%", nResult, m_strUserID.GetString(),m_strUserIP.c_str()));
 		break;
 	case 1 :
-	case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-	case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
-	case 7 : // ID/PWD/·£´ıºñ¹Ğ¹øÈ£ ÀÏÄ¡
+	case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+	case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
+	case 7 : // ID/PWD/ëœë¤ë¹„ë°€ë²ˆí˜¸ ì¼ì¹˜
 
 		//
 		//mjeon.ReturnOfHero
 		//
-	case 11 : // case 1°ú µ¿ÀÏ + ReturnOfHero event
-	case 12 : // case 2°ú µ¿ÀÏ + ReturnOfHero event
-	case 13 : // case 3°ú µ¿ÀÏ + ReturnOfHero event
-	case 17 : // case 7°ú µ¿ÀÏ + ReturnOfHero event
+	case 11 : // case 1ê³¼ ë™ì¼ + ReturnOfHero event
+	case 12 : // case 2ê³¼ ë™ì¼ + ReturnOfHero event
+	case 13 : // case 3ê³¼ ë™ì¼ + ReturnOfHero event
+	case 17 : // case 7ê³¼ ë™ì¼ + ReturnOfHero event
 
-	case 30 : // ·Î±×ÀÎÀº ¼º°ø + 2Â÷ºñ¹ø ½Å±Ô ¼³Á¤ ÇÊ¿ä
-	case 31 : // case 1, 2, 3, 7°ú µ¿ÀÏ + 2Â÷ºñ¹ø »ç¿ëÁß
+	case 30 : // ë¡œê·¸ì¸ì€ ì„±ê³µ + 2ì°¨ë¹„ë²ˆ ì‹ ê·œ ì„¤ì • í•„ìš”
+	case 31 : // case 1, 2, 3, 7ê³¼ ë™ì¼ + 2ì°¨ë¹„ë²ˆ ì‚¬ìš©ì¤‘
 
-		// »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 		nRetCode = m_pDbManager->GetUserInfo(m_strUserID.GetString(), &NetMsgFB);
-		if (nRetCode == sc::db::DB_ERROR) // °¡Á®¿À±â ½ÇÆĞ
+		if (nRetCode == sc::db::DB_ERROR) // ê°€ì ¸ì˜¤ê¸° ì‹¤íŒ¨
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 			// m_pDbManager->UserLogoutSimple2(NetMsgFB.nUserNum);
 
@@ -1106,7 +1107,7 @@ int CAgentUserCheck::Execute(NetServer* pServer)
 			else
 				NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_OK;
 
-			// ¾ÆÀÌÅÛ º¯È¯ ÁßÀÎÁö È®ÀÎ
+			// ì•„ì´í…œ ë³€í™˜ ì¤‘ì¸ì§€ í™•ì¸
 			int Result = 0;
 			m_pDbManager->GetItemTransferStatus( NetMsgFB.nUserNum, Result );
 			NetMsgFB.ItemTransferResult = Result;
@@ -1117,24 +1118,24 @@ int CAgentUserCheck::Execute(NetServer* pServer)
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
 
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 			// m_pDbManager->UserLogoutSimple2(NetMsgFB.nUserNum);
 
 			sc::writeLogError(std::string("CAgentUserCheck GetUserCountryInfo sc::db::DB_ERROR") );
 		}
 		break;
-	case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;		
 		sc::writeLogError(sc::string::format("CAgentUserCheck result %1% %2%", nResult, m_strUserID.GetString()));
 		break;
-	case 5 : // Áßº¹Á¢¼Ó
-		// »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	case 5 : // ì¤‘ë³µì ‘ì†
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 		nRetCode = m_pDbManager->GetUserInfo(m_strUserID.GetString(), &NetMsgFB);
-		if (nRetCode == sc::db::DB_ERROR) // °¡Á®¿À±â ½ÇÆĞ
+		if (nRetCode == sc::db::DB_ERROR) // ê°€ì ¸ì˜¤ê¸° ì‹¤íŒ¨
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 
 			sc::writeLogError(std::string("CAgentUserCheck GetUserInfo sc::db::DB_ERROR") );
@@ -1151,7 +1152,7 @@ int CAgentUserCheck::Execute(NetServer* pServer)
                     m_strUserIP.c_str()));
 		}
 		break;
-	case 6 : // Block µÈ »óÅÂ
+	case 6 : // Block ëœ ìƒíƒœ
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_BLOCK;		
 		sc::writeLogError(sc::string::format("CAgentUserCheck result %1% %2%", nResult, m_strUserID.GetString()));
 		break;
@@ -1169,7 +1170,7 @@ int CAgentUserCheck::Execute(NetServer* pServer)
 		sc::writeLogError(sc::string::format("CAgentUserCheck result %1% %2%", nResult, m_strUserID.GetString()));
 		break;
 #endif
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError(sc::string::format("CAgentUserCheck result %1% %2%", nResult, m_strUserID.GetString()));
 		break;
@@ -1218,12 +1219,12 @@ int DIdnUserCheck::Execute(NetServer* pServer)
 
 	/*
 	mjeon
-	ÀÎµµ³×½Ã¾Æ - ¹«ÀÛÀ§ Login ÇØÅ· ¹®Á¦ ¹æÁö¸¦ À§ÇØ ÀÓ½Ã¹æÆíÀ¸·Î Ban ÄÚµå »ğÀÔ
+	ì¸ë„ë„¤ì‹œì•„ - ë¬´ì‘ìœ„ Login í•´í‚¹ ë¬¸ì œ ë°©ì§€ë¥¼ ìœ„í•´ ì„ì‹œë°©í¸ìœ¼ë¡œ Ban ì½”ë“œ ì‚½ì…
 
-	±Ùº»ÀûÀÎ ¹®Á¦¸¦ ÇØ°áÇÏ±â À§ÇØ¼­´Â VTCÂÊ eBank´Ü¿¡¼­ Ã³¸®ÇØÁÖ¾î¾ß ÇÑ´Ù.
+	ê·¼ë³¸ì ì¸ ë¬¸ì œë¥¼ í•´ê²°í•˜ê¸° ìœ„í•´ì„œëŠ” VTCìª½ eBankë‹¨ì—ì„œ ì²˜ë¦¬í•´ì£¼ì–´ì•¼ í•œë‹¤.
 	*/
-#define IDN_LOGIN_BAN_FAILURE_LIMIT		(3)				//3¹ø ½ÇÆĞ½Ã Ban
-#define IDN_LOGIN_BAN_TIME_LIMIT		(180000)		//3ºĞ
+#define IDN_LOGIN_BAN_FAILURE_LIMIT		(3)				//3ë²ˆ ì‹¤íŒ¨ì‹œ Ban
+#define IDN_LOGIN_BAN_TIME_LIMIT		(180000)		//3ë¶„
 	
 	static std::map<std::string, boost::tuple<DWORD/*failure count*/, DWORD/*last timestamp*/>> mapBan;	
 	
@@ -1255,7 +1256,7 @@ int DIdnUserCheck::Execute(NetServer* pServer)
 
 
 	//
-	//HTTP¸¦ ÀÌ¿ëÇØ¼­ VTC ÀÎÁõ
+	//HTTPë¥¼ ì´ìš©í•´ì„œ VTC ì¸ì¦
 	//
 	int nUserNum = pAgentServer->IdnAuthVTC(m_strId, m_strPass);
 
@@ -1338,21 +1339,21 @@ int DIdnUserCheck::Execute(NetServer* pServer)
 		sc::writeLogError(sc::string::format("DIdnUserCheck result %d", nResult));
 		break;
 
-	case 0: // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)
+	case 0: // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)
 		msgFB.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;
 		sc::writeLogError(sc::string::format("DIdnUserCheck result %d", nResult));
 		break;
 
 	case 1:
-	case 2: // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É
-	case 3: // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
+	case 2: // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥
+	case 3: // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
 		nRetCode = m_pDbManager->IdnGetUserInfo(m_strId, OUT &msgFB);
 		
 		if (nRetCode == sc::db::DB_ERROR)
 		{
 			msgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
 			
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple(m_strId.c_str());
 
 			sc::writeLogError(std::string("DIdnUserCheck GetUserInfo sc::db::DB_ERROR") );
@@ -1363,19 +1364,19 @@ int DIdnUserCheck::Execute(NetServer* pServer)
 		}	
 		break;
 
-	case 4: // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4: // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		msgFB.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;
 		sc::writeLogError( sc::string::format("DIdnUserCheck result %d", nResult) );
 		break;
 
-	case 5: // Áßº¹Á¢¼Ó
+	case 5: // ì¤‘ë³µì ‘ì†
 		nRetCode = m_pDbManager->IdnGetUserInfo(m_strId, OUT &msgFB);
 		
 		if (nRetCode == sc::db::DB_ERROR)
 		{
 			msgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
 			
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple (m_strId.c_str());
 
 			sc::writeLogError(std::string("DIdnUserCheck GetUserInfo sc::db::DB_ERROR") );
@@ -1389,12 +1390,12 @@ int DIdnUserCheck::Execute(NetServer* pServer)
 		}
 		break;
 
-	case 6: // Block µÈ »óÅÂ
+	case 6: // Block ëœ ìƒíƒœ
 		msgFB.m_emResult = EM_LOGIN_FB_SUB_BLOCK;		
 		sc::writeLogError( sc::string::format("DIdnUserCheck result %d", nResult));
 		break;
 
-	default: // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	default: // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		msgFB.m_emResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError( sc::string::format("DIdnUserCheck result %d", nResult) );
 		break;
@@ -1407,7 +1408,7 @@ int DIdnUserCheck::Execute(NetServer* pServer)
 
 /*
 ///////////////////////////////////////////////////////////////////////////////
-// DAUM : »ç¿ëÀÚ ·Î±×ÀÎ
+// DAUM : ì‚¬ìš©ì ë¡œê·¸ì¸
 CAgentDaumUserCheck::CAgentDaumUserCheck(const char* szDaumGID, 
 		                                 const char* szDaumUID,
 				                         const char* szDaumSSNHEAD,
@@ -1426,7 +1427,7 @@ CAgentDaumUserCheck::CAgentDaumUserCheck(const char* szDaumGID,
 	m_nSvrGrp			= nSvrGrp;
 	m_nSvrNum			= nSvrNum;		
 	m_dwClient			= dwClient; 
-	m_dwClientNum		= dwClientNum; // Agent Å¬¶óÀÌ¾ğÆ® ¹øÈ£
+	m_dwClientNum		= dwClientNum; // Agent í´ë¼ì´ì–¸íŠ¸ ë²ˆí˜¸
 }
 	
 int CAgentDaumUserCheck::Execute(CServer* pServer)
@@ -1446,7 +1447,7 @@ int CAgentDaumUserCheck::Execute(CServer* pServer)
 															 m_nSvrGrp,
 															 m_nSvrNum);
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	DAUM_NET_LOGIN_FEEDBACK_DATA2 nlfd2;
 	nlfd2.nmg.nType = DAUM_NET_MSG_LOGIN_FB;
 	nlfd2.nClient	= m_dwClientNum;
@@ -1457,35 +1458,35 @@ int CAgentDaumUserCheck::Execute(CServer* pServer)
 	
 	switch (nResult)
 	{
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		nlfd2.nResult = EM_LOGIN_FB_SUB_SYSTEM;
 		sc::writeLogError("CAgentDaumUserCheck result %d", nResult);
 		break;
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)	
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)	
 		nlfd2.nResult = EM_LOGIN_FB_SUB_INCORRECT;
 		sc::writeLogError("CAgentDaumUserCheck result %d", nResult);
 		break;
 	case 1 :
-	case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-	case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
-		// »ç¿ëÀÚ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù.
+	case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+	case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤.
 		nlfd2.nResult      = EM_LOGIN_FB_SUB_OK;
         m_pDbManager->DaumGetUserInfo(m_strDaumUID.GetString(), &nlfd2);
 		break;
-	case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		nlfd2.nResult = EM_LOGIN_FB_SUB_IP_BAN;
 		sc::writeLogError("CAgentDaumUserCheck result %d", nResult);
 		break;
-	case 5 : // Áßº¹Á¢¼Ó
+	case 5 : // ì¤‘ë³µì ‘ì†
 		nlfd2.nResult = EM_LOGIN_FB_SUB_DUP;
 		sc::writeLogError("CAgentDaumUserCheck result %d", nResult);
 		break;
-	case 6 : // Block µÈ »óÅÂ
+	case 6 : // Block ëœ ìƒíƒœ
 		nlfd2.nResult = EM_LOGIN_FB_SUB_BLOCK;
 		sc::writeLogError("CAgentDaumUserCheck result %d", nResult);
 		break;
-	case 7 : // À¯Àú°¡ Á¸ÀçÇÕ´Ï´Ù. À¯Àú »ğÀÔ½ÇÆĞ
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	case 7 : // ìœ ì €ê°€ ì¡´ì¬í•©ë‹ˆë‹¤. ìœ ì € ì‚½ì…ì‹¤íŒ¨
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		nlfd2.nResult = EM_LOGIN_FB_SUB_FAIL;
 		sc::writeLogError("CAgentDaumUserCheck result %d", nResult);
 		break;
@@ -1496,7 +1497,7 @@ int CAgentDaumUserCheck::Execute(CServer* pServer)
 }
 */
 ///////////////////////////////////////////////////////////////////////////////
-// DAUM : »ç¿ëÀÚ ·Î±×ÀÎ
+// DAUM : ì‚¬ìš©ì ë¡œê·¸ì¸
 CAgentDaumUserCheck::CAgentDaumUserCheck(
 		const TCHAR* szUUID,
         const std::string& UserIP,
@@ -1540,29 +1541,29 @@ int CAgentDaumUserCheck::Execute( NetServer *pServer )
 
 	switch (nResult)
 	{
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;		
 		sc::writeLogError( sc::string::format("CAgentDaumUserCheck result %d", nResult) );
 		break;
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)	
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)	
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;		
 		sc::writeLogError( sc::string::format("CAgentDaumUserCheck result %d", nResult) );
 		break;
 	case 1 :
-	case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-	case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
+	case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+	case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
 
 	case 11 : // case 1: + Return Of Hero
 	case 12 : // case 2: + Return Of Hero
 	case 13 : // case 3: + Return Of Hero
 
-	case 30 : // ·Î±×ÀÎÀº ¼º°ø + 2Â÷ºñ¹ø ½Å±Ô ¼³Á¤ ÇÊ¿ä
-	case 31 : // case 1, 2, 3, 7°ú µ¿ÀÏ + 2Â÷ºñ¹ø »ç¿ëÁß
+	case 30 : // ë¡œê·¸ì¸ì€ ì„±ê³µ + 2ì°¨ë¹„ë²ˆ ì‹ ê·œ ì„¤ì • í•„ìš”
+	case 31 : // case 1, 2, 3, 7ê³¼ ë™ì¼ + 2ì°¨ë¹„ë²ˆ ì‚¬ìš©ì¤‘
 
-		// »ç¿ëÀÚ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù.
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤.
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_OK;
 
-		if( m_pDbManager->DaumGetUserInfo(szKorUserID, &nlfd2) == sc::db::DB_ERROR ) // °¡Á®¿À±â ½ÇÆĞ
+		if( m_pDbManager->DaumGetUserInfo(szKorUserID, &nlfd2) == sc::db::DB_ERROR ) // ê°€ì ¸ì˜¤ê¸° ì‹¤íŒ¨
 		{
 			nlfd2.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
 		}
@@ -1575,7 +1576,7 @@ int CAgentDaumUserCheck::Execute( NetServer *pServer )
 			else
 				nlfd2.m_emResult = EM_LOGIN_FB_SUB_OK;	
 
-			// ¾ÆÀÌÅÛ º¯È¯ ÁßÀÎÁö È®ÀÎ
+			// ì•„ì´í…œ ë³€í™˜ ì¤‘ì¸ì§€ í™•ì¸
 			int Result = 0;
 			m_pDbManager->GetItemTransferStatus( nlfd2.nUserNum, Result );
 			nlfd2.ItemTransferResult = Result;
@@ -1589,28 +1590,28 @@ int CAgentDaumUserCheck::Execute( NetServer *pServer )
 			sc::writeLogError(std::string("CAgentDaumUserCheck GetUserCountryInfo sc::db::DB_ERROR") );
 		}
 		break;
-	case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;		
 		sc::writeLogError(sc::string::format("CAgentDaumUserCheck result %d", nResult));
 		break;
-	case 5 : // Áßº¹Á¢¼Ó
+	case 5 : // ì¤‘ë³µì ‘ì†
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_DUP;		
 		sc::writeLogError(sc::string::format("CAgentDaumUserCheck result %d", nResult));
 		break;
-	case 6 : // Block µÈ »óÅÂ
+	case 6 : // Block ëœ ìƒíƒœ
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_BLOCK;		
 		sc::writeLogError(sc::string::format("CAgentDaumUserCheck result %d", nResult));
 		break;
-	case 20 : // Web ÀÎÁõ ½Ã°£ ÃÊ°ú 
+	case 20 : // Web ì¸ì¦ ì‹œê°„ ì´ˆê³¼ 
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_EXPIRED;		
 		sc::writeLogError(sc::string::format("CAgentDaumUserCheck result %d", nResult));
 		break;
-	case 21 : // UUID°¡ webÁßº¹ ·Î±×ÀÎÀ¸·Î ÀÎÇØ »ç¶óÁü
+	case 21 : // UUIDê°€ webì¤‘ë³µ ë¡œê·¸ì¸ìœ¼ë¡œ ì¸í•´ ì‚¬ë¼ì§
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_UID_ERR;		
 		sc::writeLogError(sc::string::format("CAgentDaumUserCheck result %d", nResult));
 		break;
-	case 7 : // À¯Àú°¡ Á¸ÀçÇÕ´Ï´Ù. À¯Àú »ğÀÔ½ÇÆĞ
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	case 7 : // ìœ ì €ê°€ ì¡´ì¬í•©ë‹ˆë‹¤. ìœ ì € ì‚½ì…ì‹¤íŒ¨
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError(sc::string::format("CAgentDaumUserCheck result %d", nResult));
 		break;
@@ -1621,7 +1622,7 @@ int CAgentDaumUserCheck::Execute( NetServer *pServer )
 }
 
 /**
- * GSP : »ç¿ëÀÚ ·Î±×ÀÎ
+ * GSP : ì‚¬ìš©ì ë¡œê·¸ì¸
  * \param szDecodedTID 
  * \param szUserIP 
  * \param nSvrGrp 
@@ -1642,7 +1643,7 @@ CAgentGspUserCheck::CAgentGspUserCheck(
 	m_strUserIP = UserIP.c_str();
 	m_nSvrGrp = nSvrGrp;
 	m_nSvrNum = nSvrNum;
-	m_dwClientNum = dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	m_dwClientNum = dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 }
 
 int CAgentGspUserCheck::Execute(NetServer* pServer)
@@ -1660,7 +1661,7 @@ int CAgentGspUserCheck::Execute(NetServer* pServer)
 		m_nSvrGrp,
 		m_nSvrNum );
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	GSP_NET_LOGIN_FEEDBACK_DATA2 nlfd2;
 	nlfd2.nType = GSP_NET_MSG_LOGIN_FB;
 	nlfd2.nClient	= m_dwClientNum;
@@ -1672,43 +1673,43 @@ int CAgentGspUserCheck::Execute(NetServer* pServer)
 	switch (nResult)
 	{
 	/*
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		nlfd2.nResult = EM_LOGIN_FB_SUB_SYSTEM;
 		sc::writeLogError(
 			_T("CAgentGspUserCheck result %d"), 
 			nResult);
 		break;
 	*/
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)	
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)	
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;		
 		sc::writeLogError( sc::string::format("CAgentGspUserCheck result %d", nResult) );
 		break;
 	case 1 :
-	case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-	case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
-		// »ç¿ëÀÚ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù.
+	case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+	case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤.
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_OK;
         m_pDbManager->GspGetUserInfo( szGspUserID, &nlfd2 );
 		break;
-	case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;					
 		sc::writeLogError( sc::string::format("CAgentGspUserCheck result %d", nResult) );
 		break;
-	case 5 : // Áßº¹Á¢¼Ó
+	case 5 : // ì¤‘ë³µì ‘ì†
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_DUP;
 		sc::writeLogError( sc::string::format("CAgentGspUserCheck result %d", nResult) );
 		break;
-	case 6 : // Block µÈ »óÅÂ
+	case 6 : // Block ëœ ìƒíƒœ
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_BLOCK;
 		sc::writeLogError( sc::string::format("CAgentGspUserCheck result %d", nResult) );
 		break;
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 	case GSP_ALLOW_TIME_ERROR:
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_EXPIRED;		
 		sc::writeLogError( sc::string::format("CAgentGspUserCheck result %d", nResult) );
 		break;
-	case 7 : // À¯Àú°¡ Á¸ÀçÇÕ´Ï´Ù. À¯Àú »ğÀÔ½ÇÆĞ
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	case 7 : // ìœ ì €ê°€ ì¡´ì¬í•©ë‹ˆë‹¤. ìœ ì € ì‚½ì…ì‹¤íŒ¨
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError( sc::string::format("CAgentTerraUserCheck result %d", nResult) );
 		break;
@@ -1720,7 +1721,7 @@ int CAgentGspUserCheck::Execute(NetServer* pServer)
 }
 
 /**
- * TERRA : »ç¿ëÀÚ ·Î±×ÀÎ
+ * TERRA : ì‚¬ìš©ì ë¡œê·¸ì¸
  * \param szDecodedTID 
  * \param szUserIP 
  * \param nSvrGrp 
@@ -1741,7 +1742,7 @@ CAgentTerraUserCheck::CAgentTerraUserCheck(
 	m_strUserIP     = UserIP.c_str();
 	m_nSvrGrp       = nSvrGrp;
 	m_nSvrNum       = nSvrNum;
-	m_dwClientNum   = dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	m_dwClientNum   = dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 }
 
 int CAgentTerraUserCheck::Execute(NetServer* pServer)
@@ -1763,7 +1764,7 @@ int CAgentTerraUserCheck::Execute(NetServer* pServer)
 
 	EMSERVICE_PROVIDER sp = pTemp->GetServiceProvider();
 	
-//	IPº¸³Ê½º
+//	IPë³´ë„ˆìŠ¤
 //#if	defined( MYE_PARAM ) || defined( MY_PARAM )
 	if (sp == SP_MALAYSIA || sp == SP_MALAYSIA_EN)
 	{
@@ -1776,7 +1777,7 @@ int CAgentTerraUserCheck::Execute(NetServer* pServer)
 	}
 //#endif 
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	TERRA_NET_LOGIN_FEEDBACK_DATA2 nlfd2;
 	nlfd2.nType = TERRA_NET_MSG_LOGIN_FB;
 	nlfd2.nClient	= m_dwClientNum;
@@ -1789,32 +1790,32 @@ int CAgentTerraUserCheck::Execute(NetServer* pServer)
 	
 	switch (nResult)
 	{
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;		
 		sc::writeLogError( sc::string::format("CAgentTerraUserCheck result %d ClientNum %d LoginName %s UserIp %s", nResult, m_dwClientNum, szTLoginName, m_strUserIP.GetString()) );
 		break;
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;		
 		sc::writeLogError( sc::string::format("CAgentTerraUserCheck result %d", nResult) );
 		break;
 	case 1 :
-	case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-	case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
-		// »ç¿ëÀÚ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù.
+	case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+	case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤.
         m_pDbManager->TerraGetUserInfo(szTLoginName, &nlfd2);
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_OK;
 /*
 #if	defined( MYE_PARAM ) || defined( MY_PARAM ) 
 		{
-			// ¸»·¹»ş ipÂ÷´Ü %%%
-			// ·Î±ä ¼º°øÈÄ ÇöÀç Á¢¼Ó °¡´ÉÇÑ ¾ÆÀÌÇÇÀÎÁö Ã¼Å©ÇÑ´Ù.
+			// ë§ë ˆìƒ¤ ipì°¨ë‹¨ %%%
+			// ë¡œê¸´ ì„±ê³µí›„ í˜„ì¬ ì ‘ì† ê°€ëŠ¥í•œ ì•„ì´í”¼ì¸ì§€ ì²´í¬í•œë‹¤.
 			CTime time = m_pDbManager->GetCreateDate(nlfd2.nUserNum);
-			// 2009/10/1ÀÏ ÀÌÈÄ °¡ÀÔÀÚ´Â IP Ã¼Å©¸¦ ÇÑ´Ù.
+			// 2009/10/1ì¼ ì´í›„ ê°€ì…ìëŠ” IP ì²´í¬ë¥¼ í•œë‹¤.
 			if( time.GetYear() >= 2009 && time.GetMonth() >= 10 )
 			{
 				if( !pTemp->CheckConnectionIP(m_strUserIP.GetString()) )
 				{
-					// ·Î±×¾Æ¿ô Ã³¸®
+					// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 					m_pDbManager->UserLogoutSimple (nlfd2.szTerraTLoginName);
 					nlfd2.nResult = EM_LOGIN_FB_SUB_IMPOSSIBLEIP;
 
@@ -1825,21 +1826,21 @@ int CAgentTerraUserCheck::Execute(NetServer* pServer)
 #endif
 */
 		break;
-	case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;		
 		sc::writeLogError( sc::string::format("CAgentTerraUserCheck result %d", nResult) );
 		break;
-	case 5 : // Áßº¹Á¢¼Ó
+	case 5 : // ì¤‘ë³µì ‘ì†
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_DUP;
         m_pDbManager->TerraGetUserInfo(szTLoginName, &nlfd2);
 		sc::writeLogError( sc::string::format("CAgentTerraUserCheck result %d ClientNum %d LoginName %s UserIp %s", nResult, m_dwClientNum, szTLoginName, m_strUserIP.GetString()) );
 		break;
-	case 6 : // Block µÈ »óÅÂ
+	case 6 : // Block ëœ ìƒíƒœ
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_BLOCK;		
 		sc::writeLogError( sc::string::format("CAgentTerraUserCheck result %d", nResult) );
 		break;
-	case 7 : // À¯Àú°¡ Á¸ÀçÇÕ´Ï´Ù. À¯Àú »ğÀÔ½ÇÆĞ
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	case 7 : // ìœ ì €ê°€ ì¡´ì¬í•©ë‹ˆë‹¤. ìœ ì € ì‚½ì…ì‹¤íŒ¨
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError( sc::string::format("CAgentTerraUserCheck result %d", nResult) );
 		break;
@@ -1851,7 +1852,7 @@ int CAgentTerraUserCheck::Execute(NetServer* pServer)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// ÀÏ¹İ : GS ·Î±×ÀÎ
+// ì¼ë°˜ : GS ë¡œê·¸ì¸
 CAgentGsUserCheck::CAgentGsUserCheck(
 	const TCHAR* szUserID,
 	const TCHAR* szPasswd, 
@@ -1860,13 +1861,17 @@ CAgentGsUserCheck::CAgentGsUserCheck(
 	int nSvrNum,
 	DWORD dwClient,
 	DWORD dwClientNum,
-	DWORD dwServiceProvider )
+	DWORD dwServiceProvider,
+	const TCHAR* szHWID,
+	const TCHAR* szMAC )
 	: m_strUserID( szUserID )
 	, m_strPasswd( szPasswd )	
 	, m_nSvrGrp( nSvrGrp )
 	, m_nSvrNum( nSvrNum )
 	, m_dwClientNum( dwClientNum )
 	, m_dwServiceProvider( dwServiceProvider )
+	, m_strHWID( szHWID ? szHWID : _T("") )
+	, m_strMAC( szMAC ? szMAC : _T("") )
 {	
 	m_ClientSlot = dwClient;
 	m_strUserIP = UserIP;
@@ -1891,7 +1896,7 @@ int CAgentGsUserCheck::Execute(NetServer* pServer)
 	if (nResult1 < 0)
 		nResult1 = EMIP_BONUS_NONE;
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	GS_NET_LOGIN_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = NET_MSG_LOGIN_FB;
 	NetMsgFB.nClient	= m_dwClientNum;
@@ -1903,26 +1908,26 @@ int CAgentGsUserCheck::Execute(NetServer* pServer)
 	NetMsgFB.emIPBonus = (EMIP_BONUS_CLASS) nResult1;
 	switch (nResult)
 	{
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;		
 		sc::writeLogError( sc::string::format("CAgentGsUserCheck result %d", nResult) );
 		break;
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)	
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)	
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;		
 		sc::writeLogError( sc::string::format("CAgentGsUserCheck result %d", nResult) );
 		break;
 	case 1 :
-	case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-	case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
+	case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+	case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
 
-	case 30 : // ·Î±×ÀÎÀº ¼º°ø + 2Â÷ºñ¹ø ½Å±Ô ¼³Á¤ ÇÊ¿ä
-	case 31 : // case 1, 2, 3, 7°ú µ¿ÀÏ + 2Â÷ºñ¹ø »ç¿ëÁß
-		// »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	case 30 : // ë¡œê·¸ì¸ì€ ì„±ê³µ + 2ì°¨ë¹„ë²ˆ ì‹ ê·œ ì„¤ì • í•„ìš”
+	case 31 : // case 1, 2, 3, 7ê³¼ ë™ì¼ + 2ì°¨ë¹„ë²ˆ ì‚¬ìš©ì¤‘
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 		nRetCode = m_pDbManager->GsGetUserInfo(m_strUserID.GetString(), &NetMsgFB);
-		if (nRetCode == sc::db::DB_ERROR) // °¡Á®¿À±â ½ÇÆĞ
+		if (nRetCode == sc::db::DB_ERROR) // ê°€ì ¸ì˜¤ê¸° ì‹¤íŒ¨
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 			// m_pDbManager->UserLogoutSimple2(NetMsgFB.nUserNum);
 
@@ -1937,7 +1942,7 @@ int CAgentGsUserCheck::Execute(NetServer* pServer)
 			else	
 				NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_OK;
 
-			// ¾ÆÀÌÅÛ º¯È¯ ÁßÀÎÁö È®ÀÎ
+			// ì•„ì´í…œ ë³€í™˜ ì¤‘ì¸ì§€ í™•ì¸
 			int Result = 0;
 			m_pDbManager->GetItemTransferStatus( NetMsgFB.nUserNum, Result );
 			NetMsgFB.ItemTransferResult = Result;
@@ -1948,24 +1953,24 @@ int CAgentGsUserCheck::Execute(NetServer* pServer)
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
 
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 			// m_pDbManager->UserLogoutSimple2(NetMsgFB.nUserNum);
 
 			sc::writeLogError(std::string("CAgentGsUserCheck GetUserCountryInfo sc::db::DB_ERROR") );
 		}
 		break;
-	case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;		
 		sc::writeLogError( sc::string::format("CAgentGsUserCheck result %d", nResult) );
 		break;
-	case 5 : // Áßº¹Á¢¼Ó
-		// »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	case 5 : // ì¤‘ë³µì ‘ì†
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 		nRetCode = m_pDbManager->GsGetUserInfo(m_strUserID.GetString(), &NetMsgFB);
-		if (nRetCode == sc::db::DB_ERROR) // °¡Á®¿À±â ½ÇÆĞ
+		if (nRetCode == sc::db::DB_ERROR) // ê°€ì ¸ì˜¤ê¸° ì‹¤íŒ¨
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 
 			sc::writeLogError(std::string("CAgentGsUserCheck GetUserInfo sc::db::DB_ERROR") );
@@ -1982,7 +1987,7 @@ int CAgentGsUserCheck::Execute(NetServer* pServer)
                     m_strUserIP.c_str()));
 		}
 		break;
-	case 6 : // Block µÈ »óÅÂ
+	case 6 : // Block ëœ ìƒíƒœ
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_BLOCK;		
 		sc::writeLogError( sc::string::format("CAgentGsUserCheck result %d", nResult) );
 		break;
@@ -2000,10 +2005,47 @@ int CAgentGsUserCheck::Execute(NetServer* pServer)
 		sc::writeLogError( sc::string::format("CAgentUserCheck result %d", nResult) );
 		break;
 #endif
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError( sc::string::format("CAgentGsUserCheck result %d", nResult) );
 		break;
+	}
+
+	if (NetMsgFB.m_emResult == EM_LOGIN_FB_SUB_OK ||
+		NetMsgFB.m_emResult == EM_LOGIN_FB_KR_OK_NEW_PASS ||
+		NetMsgFB.m_emResult == EM_LOGIN_FB_KR_OK_USE_PASS)
+	{
+		const int nPcidResult = m_pDbManager->CheckPCID(
+			m_strUserID.GetString(),
+			m_strUserIP.c_str(),
+			m_strHWID.GetString(),
+			m_strMAC.GetString());
+		if (nPcidResult == 1)
+		{
+			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_BLOCK;
+			m_pDbManager->UserLogoutSimple(m_strUserID.GetString());
+			SecurityAudit::LogNetworkSecurity(sc::string::format(
+				"event=PCID_BAN_REJECT server=Agent slot=%1% ip=%2% user=%3% userDbNum=%4% hwid=%5% mac=%6% action=reject",
+				m_dwClientNum,
+				m_strUserIP,
+				m_strUserID.GetString(),
+				NetMsgFB.nUserNum,
+				m_strHWID.GetString(),
+				m_strMAC.GetString()));
+		}
+		else if (nPcidResult == 2)
+		{
+			const std::string strAlert = sc::string::format(
+				"[PCID_WATCHLIST] server=Agent slot=%1% ip=%2% user=%3% userDbNum=%4% hwid=%5% mac=%6% action=allow_alert",
+				m_dwClientNum,
+				m_strUserIP,
+				m_strUserID.GetString(),
+				NetMsgFB.nUserNum,
+				m_strHWID.GetString(),
+				m_strMAC.GetString());
+			SecurityAudit::LogAntiCheat(strAlert);
+			SecurityAudit::LogNetworkSecurity(strAlert);
+		}
 	}
 	
 	pTemp->GsMsgLoginBack( &NetMsgFB );
@@ -2013,7 +2055,7 @@ int CAgentGsUserCheck::Execute(NetServer* pServer)
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// ÀÏ¹İ : EU ·Î±×ÀÎ
+// ì¼ë°˜ : EU ë¡œê·¸ì¸
 CAgentGmUserCheck::CAgentGmUserCheck(
 									 const TCHAR* szUserID,
 									 const TCHAR* szPasswd, 
@@ -2041,13 +2083,13 @@ int CAgentGmUserCheck::Execute( NetServer* pServer )
 	if ( pAgentServer == NULL )
 		return NET_ERROR;
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	GM_NET_LOGIN_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = NET_MSG_LOGIN_FB;
 	NetMsgFB.nClient	= m_dwClientNum;
 
 	//
-	//HTTP BASIC AUTH¸¦ ÅëÇÑ ÀÎÁõ
+	//HTTP BASIC AUTHë¥¼ í†µí•œ ì¸ì¦
 	//
 	std::string strUserNum;
 	int nRetCode = 0;	
@@ -2056,8 +2098,8 @@ int CAgentGmUserCheck::Execute( NetServer* pServer )
 
 	if ( !pAgentServer->GmHTTPAuth(m_strUserID, m_strPasswd, strUserNum, nBlock) )
 	{
-		// EUÀÇ °æ¿ì GM¾ÆÀÌµğ¸¦ ÀÔ·ÂÇÏ¸é ¶õ¿¡¼­ »ç¿ëÇÏ´Â ¾ÆÀÌµğ¸¦ ¹Ş¾Æ¿À¹Ç·Î º¯È¯ÇØÁÖ¾î¾ß ÇÑ´Ù
-		// ClientManagerÀÇ ¾ÆÀÌµğÀÇ °æ¿ì ¾Æ·¡ GmMsgLoginBack() ÇÔ¼ö¿¡¼­ º¯È¯ÇÑ´Ù
+		// EUì˜ ê²½ìš° GMì•„ì´ë””ë¥¼ ì…ë ¥í•˜ë©´ ë€ì—ì„œ ì‚¬ìš©í•˜ëŠ” ì•„ì´ë””ë¥¼ ë°›ì•„ì˜¤ë¯€ë¡œ ë³€í™˜í•´ì£¼ì–´ì•¼ í•œë‹¤
+		// ClientManagerì˜ ì•„ì´ë””ì˜ ê²½ìš° ì•„ë˜ GmMsgLoginBack() í•¨ìˆ˜ì—ì„œ ë³€í™˜í•œë‹¤
 		m_strUserID = strUserNum.c_str();
 		StringCchCopy(NetMsgFB.szIp,	 MAX_IP_LENGTH+1, m_strUserIP.c_str()); // ip
 		StringCchCopy(NetMsgFB.szUserid, USR_ID_LENGTH+1, m_strUserID.GetString()); // id
@@ -2075,8 +2117,8 @@ int CAgentGmUserCheck::Execute( NetServer* pServer )
 	}
 	else
 	{
-		// EUÀÇ °æ¿ì GM¾ÆÀÌµğ¸¦ ÀÔ·ÂÇÏ¸é ¶õ¿¡¼­ »ç¿ëÇÏ´Â ¾ÆÀÌµğ¸¦ ¹Ş¾Æ¿À¹Ç·Î º¯È¯ÇØÁÖ¾î¾ß ÇÑ´Ù
-		// ClientManagerÀÇ ¾ÆÀÌµğÀÇ °æ¿ì ¾Æ·¡ GmMsgLoginBack() ÇÔ¼ö¿¡¼­ º¯È¯ÇÑ´Ù
+		// EUì˜ ê²½ìš° GMì•„ì´ë””ë¥¼ ì…ë ¥í•˜ë©´ ë€ì—ì„œ ì‚¬ìš©í•˜ëŠ” ì•„ì´ë””ë¥¼ ë°›ì•„ì˜¤ë¯€ë¡œ ë³€í™˜í•´ì£¼ì–´ì•¼ í•œë‹¤
+		// ClientManagerì˜ ì•„ì´ë””ì˜ ê²½ìš° ì•„ë˜ GmMsgLoginBack() í•¨ìˆ˜ì—ì„œ ë³€í™˜í•œë‹¤
 		m_strUserID = strUserNum.c_str();
 		StringCchCopy(NetMsgFB.szIp,	 MAX_IP_LENGTH+1, m_strUserIP.c_str()); // ip
 		StringCchCopy(NetMsgFB.szUserid, USR_ID_LENGTH+1, m_strUserID.GetString()); // id
@@ -2089,23 +2131,23 @@ int CAgentGmUserCheck::Execute( NetServer* pServer )
 
 		switch (nResult)
 		{
-		case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+		case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;		
 			sc::writeLogError( sc::string::format("CAgentGmUserCheck result %d", nResult) );
 			break;
-		case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)	
+		case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)	
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;		
 			sc::writeLogError( sc::string::format("CAgentGmUserCheck result %d", nResult) );
 			break;
 		case 1 :
-		case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-		case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
-			// »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+		case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+		case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
+			// ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 			nRetCode = m_pDbManager->GmGetUserInfo(m_strUserID.GetString(), &NetMsgFB);
-			if (nRetCode == sc::db::DB_ERROR) // °¡Á®¿À±â ½ÇÆĞ
+			if (nRetCode == sc::db::DB_ERROR) // ê°€ì ¸ì˜¤ê¸° ì‹¤íŒ¨
 			{
 				NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
-				// ·Î±×¾Æ¿ô Ã³¸®
+				// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 				m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 				// m_pDbManager->UserLogoutSimple2(NetMsgFB.nUserNum);
 
@@ -2116,17 +2158,17 @@ int CAgentGmUserCheck::Execute( NetServer* pServer )
 				NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_OK;
 			}
 			break;
-		case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+		case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;		
 			sc::writeLogError( sc::string::format("CAgentGmUserCheck result %d", nResult) );
 			break;
-		case 5 : // Áßº¹Á¢¼Ó
-			// »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+		case 5 : // ì¤‘ë³µì ‘ì†
+			// ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 			nRetCode = m_pDbManager->GmGetUserInfo(m_strUserID.GetString(), &NetMsgFB);
-			if (nRetCode == sc::db::DB_ERROR) // °¡Á®¿À±â ½ÇÆĞ
+			if (nRetCode == sc::db::DB_ERROR) // ê°€ì ¸ì˜¤ê¸° ì‹¤íŒ¨
 			{
 				NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
-				// ·Î±×¾Æ¿ô Ã³¸®
+				// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 				m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 
 				sc::writeLogError(std::string("CAgentGmUserCheck GetUserInfo sc::db::DB_ERROR") );
@@ -2143,7 +2185,7 @@ int CAgentGmUserCheck::Execute( NetServer* pServer )
 					m_strUserIP.c_str()));
 			}
 			break;
-		case 6 : // Block µÈ »óÅÂ
+		case 6 : // Block ëœ ìƒíƒœ
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_BLOCK;		
 			sc::writeLogError( sc::string::format("CAgentGmUserCheck result %d", nResult) );
 			break;
@@ -2157,7 +2199,7 @@ int CAgentGmUserCheck::Execute( NetServer* pServer )
 			sc::writeLogError( sc::string::format("CAgentUserCheck result %d", nResult) );
 			break;
 #endif
-		default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+		default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_FAIL;		
 			sc::writeLogError( sc::string::format("CAgentGmUserCheck result %d", nResult) );
 			break;
@@ -2170,7 +2212,7 @@ int CAgentGmUserCheck::Execute( NetServer* pServer )
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// ÀÏ¹İ : US ·Î±×ÀÎ
+// ì¼ë°˜ : US ë¡œê·¸ì¸
 CAgentUsUserCheck::CAgentUsUserCheck(
 									 const TCHAR* szUserID,
 									 const TCHAR* szPasswd, 
@@ -2205,7 +2247,7 @@ int CAgentUsUserCheck::Execute( NetServer* pServer )
 		m_nSvrGrp,
 		m_nSvrNum );
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	US_NET_LOGIN_FEEDBACK_DATA2 NetMsgFB;
 	NetMsgFB.nType = NET_MSG_LOGIN_FB;
 	NetMsgFB.nClient	= m_dwClientNum;
@@ -2216,23 +2258,23 @@ int CAgentUsUserCheck::Execute( NetServer* pServer )
 
 	switch (nResult)
 	{
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;		
 		sc::writeLogError( sc::string::format("CAgentUsUserCheck result %d", nResult) );
 		break;
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)	
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)	
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;		
 		sc::writeLogError( sc::string::format("CAgentUsUserCheck result %d", nResult) );
 		break;
 	case 1 :
-	case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-	case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
-		// »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+	case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 		nRetCode = m_pDbManager->UsGetUserInfo(m_strUserID.GetString(), &NetMsgFB);
-		if (nRetCode == sc::db::DB_ERROR) // °¡Á®¿À±â ½ÇÆĞ
+		if (nRetCode == sc::db::DB_ERROR) // ê°€ì ¸ì˜¤ê¸° ì‹¤íŒ¨
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 			// m_pDbManager->UserLogoutSimple2(NetMsgFB.nUserNum);
 
@@ -2242,23 +2284,23 @@ int CAgentUsUserCheck::Execute( NetServer* pServer )
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_OK;
 
-			// ¾ÆÀÌÅÛ º¯È¯ ÁßÀÎÁö È®ÀÎ
+			// ì•„ì´í…œ ë³€í™˜ ì¤‘ì¸ì§€ í™•ì¸
 			int Result = 0;
 			m_pDbManager->GetItemTransferStatus( NetMsgFB.nUserNum, Result );
 			NetMsgFB.ItemTransferResult = Result;
 		}
 		break;
-	case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;		
 		sc::writeLogError( sc::string::format("CAgentUsUserCheck result %d", nResult) );
 		break;
-	case 5 : // Áßº¹Á¢¼Ó
-		// »ç¿ëÀÚ Á¤º¸¸¦ °¡Á®¿Â´Ù.
+	case 5 : // ì¤‘ë³µì ‘ì†
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 		nRetCode = m_pDbManager->UsGetUserInfo(m_strUserID.GetString(), &NetMsgFB);
-		if (nRetCode == sc::db::DB_ERROR) // °¡Á®¿À±â ½ÇÆĞ
+		if (nRetCode == sc::db::DB_ERROR) // ê°€ì ¸ì˜¤ê¸° ì‹¤íŒ¨
 		{
 			NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;
-			// ·Î±×¾Æ¿ô Ã³¸®
+			// ë¡œê·¸ì•„ì›ƒ ì²˜ë¦¬
 			m_pDbManager->UserLogoutSimple (m_strUserID.GetString());
 
 			sc::writeLogError(std::string("CAgentUsUserCheck GetUserInfo sc::db::DB_ERROR") );
@@ -2275,7 +2317,7 @@ int CAgentUsUserCheck::Execute( NetServer* pServer )
 				m_strUserIP.c_str()));
 		}
 		break;
-	case 6 : // Block µÈ »óÅÂ
+	case 6 : // Block ëœ ìƒíƒœ
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_BLOCK;		
 		sc::writeLogError( sc::string::format("CAgentUsUserCheck result %d", nResult) );
 		break;
@@ -2289,7 +2331,7 @@ int CAgentUsUserCheck::Execute( NetServer* pServer )
 		sc::writeLogError( sc::string::format("CAgentUserCheck result %d", nResult) );
 		break;
 #endif
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		NetMsgFB.m_emResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError( sc::string::format("CAgentUsUserCheck result %d", nResult) );
 		break;
@@ -2301,7 +2343,7 @@ int CAgentUsUserCheck::Execute( NetServer* pServer )
 }
 
 /**
- * Daum : »ç¿ëÀÚ Password Check
+ * Daum : ì‚¬ìš©ì Password Check
  * \param szUserGID
  * \param szUserPass 
  * \param dwClient 
@@ -2333,7 +2375,7 @@ int CAgentDaumPassCheck::Execute(NetServer* pServer)
 																	m_nCheckFlag);
 		
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	DAUM_NET_PASSCHECK_FEEDBACK_DATA2 nlfd2;
 	
 	nlfd2.nClient = m_dwClientNum;
@@ -2341,22 +2383,22 @@ int CAgentDaumPassCheck::Execute(NetServer* pServer)
 
 	switch(nResult)
 	{
-	case sc::db::DB_ERROR : // DB¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // DBì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		nlfd2.nResult = sc::db::DB_ERROR;		
 		sc::writeLogError( sc::string::format("CAgentDaumPassCheck result %d", nResult) );
 		break;	
 	case 0 :
-		// »ç¿ëÀÚ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù. (0)
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤. (0)
 		nlfd2.nResult = EM_LOGIN_FB_SUB_OK;
 		break;
-	case 1 : // ID / PWD ºÒÀÏÄ¡ (·Î±×ÀÎ ½ÇÆĞ) (1)
+	case 1 : // ID / PWD ë¶ˆì¼ì¹˜ (ë¡œê·¸ì¸ ì‹¤íŒ¨) (1)
 		nlfd2.nResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError( sc::string::format("CAgentDaumUserCheck result %d", nResult) );
 		break;
-	case 2 : // PW ÀÔ·Â ½ÇÆĞ (2) 
+	case 2 : // PW ì…ë ¥ ì‹¤íŒ¨ (2) 
 		nlfd2.nResult = EM_LOGIN_FB_SUB_PASS_OK;
 		break;			
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ(1)
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨(1)
 		nlfd2.nResult = sc::db::DB_ERROR;		
 		sc::writeLogError( sc::string::format("CAgentDaumPassCheck result %d", nResult) );
 		break;
@@ -2369,7 +2411,7 @@ int CAgentDaumPassCheck::Execute(NetServer* pServer)
 
 
 /**
- * TERRA : »ç¿ëÀÚ Password Check
+ * TERRA : ì‚¬ìš©ì Password Check
  * \param szTLoginName
  * \param szUserPass 
  * \param dwClient 
@@ -2400,7 +2442,7 @@ int CAgentTerraPassCheck::Execute(NetServer* pServer)
 																   m_strUserPass.GetString(),
 																   m_nCheckFlag );
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	TERRA_NET_PASSCHECK_FEEDBACK_DATA2 nlfd2;
 	nlfd2.nClient	= m_dwClientNum;	
 
@@ -2408,22 +2450,22 @@ int CAgentTerraPassCheck::Execute(NetServer* pServer)
 	
 	switch(nResult)
 	{
-	case sc::db::DB_ERROR : // DB¿¡·¯·Î ÆĞ½º¿öµå ¾÷µ¥ÀÌÆ® ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // DBì—ëŸ¬ë¡œ íŒ¨ìŠ¤ì›Œë“œ ì—…ë°ì´íŠ¸ ì‹¤íŒ¨ (-1)
 		nlfd2.nResult = sc::db::DB_ERROR;		
 		sc::writeLogError( sc::string::format("CAgentTerraPassCheck result %d", nResult) );
 		break;	
 	case 0 :
-		// »ç¿ëÀÚ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù. (0)
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤. (0)
 		nlfd2.nResult = EM_LOGIN_FB_SUB_OK;
 		break;
-	case 1 : // ID / PWD ºÒÀÏÄ¡ (·Î±×ÀÎ ½ÇÆĞ) (1)
+	case 1 : // ID / PWD ë¶ˆì¼ì¹˜ (ë¡œê·¸ì¸ ì‹¤íŒ¨) (1)
 		nlfd2.nResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError( sc::string::format("CAgentTerraUserCheck result %d", nResult) );
 		break;
-	case 2 : // ÃÊ±â ÆĞ½º¿öµå ¾÷µ¥ÀÌÆ® ¼º°ø
+	case 2 : // ì´ˆê¸° íŒ¨ìŠ¤ì›Œë“œ ì—…ë°ì´íŠ¸ ì„±ê³µ
 		nlfd2.nResult = EM_LOGIN_FB_SUB_PASS_OK;
 		break;			
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ(1)
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨(1)
 		nlfd2.nResult = sc::db::DB_ERROR;		
 		sc::writeLogError( sc::string::format("CAgentTerraPassCheck result %d", nResult) );
 		break;
@@ -2436,7 +2478,7 @@ int CAgentTerraPassCheck::Execute(NetServer* pServer)
 
 
 /**
-* Excite »ç¿ëÀÚ Ã¼Å©
+* Excite ì‚¬ìš©ì ì²´í¬
 */
 CAgentExciteUserCheck::CAgentExciteUserCheck(
     const char* szUserID,
@@ -2451,7 +2493,7 @@ CAgentExciteUserCheck::CAgentExciteUserCheck(
 	m_nSvrGrp = nSvrGrp;
 	m_nSvrNum = nSvrNum;
 
-	m_dwClientNum = dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
+	m_dwClientNum = dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
 }
 
 int CAgentExciteUserCheck::Execute(NetServer* pServer)
@@ -2464,7 +2506,7 @@ int CAgentExciteUserCheck::Execute(NetServer* pServer)
 															 m_strUserIP.GetString(),
 															 m_nSvrGrp,
 															 m_nSvrNum);
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	EXCITE_NET_LOGIN_FEEDBACK_DATA2 nlfd2;
 	nlfd2.nType = EXCITE_NET_MSG_LOGIN_FB;
 	nlfd2.nClient	= m_dwClientNum;
@@ -2474,37 +2516,37 @@ int CAgentExciteUserCheck::Execute(NetServer* pServer)
 	
 	switch (nResult)
 	{
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;		
 		sc::writeLogError( sc::string::format("CAgentExciteUserCheck result %d", nResult) );
 		break;
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;		
 		sc::writeLogError( sc::string::format("CAgentExciteUserCheck result %d", nResult) );
 		break;
 	case 1 :
-	case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-	case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
-		// »ç¿ëÀÚ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù.
+	case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+	case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤.
 		nlfd2.m_emResult      = EM_LOGIN_FB_SUB_OK;
         m_pDbManager->ExciteGetUserInfo(m_strUserID.GetString(), &nlfd2);
 		break;
-	case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;		
 		sc::writeLogError( sc::string::format("CAgentExciteUserCheck result %d", nResult) );
 		break;
-	case 5 : // Áßº¹Á¢¼Ó
+	case 5 : // ì¤‘ë³µì ‘ì†
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_DUP;
-		// Áßº¹µÈ Á¢¼ÓÀÌ¶óµµ À¯Àú Á¤º¸¸¦ °¡Á®¿Í¼­ ¼ÂÆÃÇÑ´Ù.
+		// ì¤‘ë³µëœ ì ‘ì†ì´ë¼ë„ ìœ ì € ì •ë³´ë¥¼ ê°€ì ¸ì™€ì„œ ì…‹íŒ…í•œë‹¤.
 		m_pDbManager->ExciteGetUserInfo(m_strUserID.GetString(), &nlfd2);		
 		sc::writeLogError( sc::string::format("CAgentExciteUserCheck result %d", nResult) );
 		break;
-	case 6 : // Block µÈ »óÅÂ
+	case 6 : // Block ëœ ìƒíƒœ
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_BLOCK;		
 		sc::writeLogError( sc::string::format("CAgentExciteUserCheck result %d", nResult) );
 		break;
-	case 7 : // À¯Àú°¡ Á¸ÀçÇÕ´Ï´Ù. À¯Àú »ğÀÔ½ÇÆĞ
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	case 7 : // ìœ ì €ê°€ ì¡´ì¬í•©ë‹ˆë‹¤. ìœ ì € ì‚½ì…ì‹¤íŒ¨
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError( sc::string::format("CAgentExciteUserCheck result %d", nResult) );
 		break;
@@ -2517,7 +2559,7 @@ int CAgentExciteUserCheck::Execute(NetServer* pServer)
 
 
 /**
-* ÀÏº» Gonzo »ç¿ëÀÚ Ã¼Å©
+* ì¼ë³¸ Gonzo ì‚¬ìš©ì ì²´í¬
 */
 CAgentJapanUserCheck::CAgentJapanUserCheck(
     const char* szUserID,
@@ -2533,8 +2575,8 @@ CAgentJapanUserCheck::CAgentJapanUserCheck(
 	m_nSvrGrp = nSvrGrp;
 	m_nSvrNum = nSvrNum;
 
-	m_dwClientNum = dwClientNum; // Agent ¿¡¼­ÀÇ Client ¹øÈ£
-	m_nUserNum = nUserNum;		// WhiteRock System¿¡¼­ÀÇ UserNum
+	m_dwClientNum = dwClientNum; // Agent ì—ì„œì˜ Client ë²ˆí˜¸
+	m_nUserNum = nUserNum;		// WhiteRock Systemì—ì„œì˜ UserNum
 }
 
 int CAgentJapanUserCheck::Execute(NetServer* pServer)
@@ -2549,7 +2591,7 @@ int CAgentJapanUserCheck::Execute(NetServer* pServer)
 		m_nSvrGrp,
 		m_nSvrNum,
 		m_nUserNum);
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	JAPAN_NET_LOGIN_FEEDBACK_DATA2 nlfd2;
 	nlfd2.nType = JAPAN_NET_MSG_LOGIN_FB;
 	nlfd2.nClient	= m_dwClientNum;
@@ -2559,37 +2601,37 @@ int CAgentJapanUserCheck::Execute(NetServer* pServer)
 	
 	switch (nResult)
 	{
-	case sc::db::DB_ERROR : // ½Ã½ºÅÛ¿¡·¯·Î ·Î±×ÀÎ ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // ì‹œìŠ¤í…œì—ëŸ¬ë¡œ ë¡œê·¸ì¸ ì‹¤íŒ¨ (-1)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_SYSTEM;		
 		sc::writeLogError( sc::string::format("CAgentJapanUserCheck result %d", nResult) );
 		break;
-	case 0 : // ID / PWD ºÒÀÏÄ¡ (»õ·Î¿î °èÁ¤À» »ı¼º ¶Ç´Â ÀçÀÔ·Â¿ä±¸)
+	case 0 : // ID / PWD ë¶ˆì¼ì¹˜ (ìƒˆë¡œìš´ ê³„ì •ì„ ìƒì„± ë˜ëŠ” ì¬ì…ë ¥ìš”êµ¬)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_INCORRECT;		
 		sc::writeLogError( sc::string::format("CAgentJapaneUserCheck result %d", nResult) );
 		break;
 	case 1 :
-	case 2 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP °¡ »ç¿ë°¡´É	
-	case 3 : // ID/PWD °¡ ÀÏÄ¡ÇÏ°í, IP Á¤º¸´Â ¾øÀ½ (ÀÏ¹İÀûÀ¸·Î ·Î±×ÀÎ ¼º°ø)
-		// »ç¿ëÀÚ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù.
+	case 2 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ê°€ ì‚¬ìš©ê°€ëŠ¥	
+	case 3 : // ID/PWD ê°€ ì¼ì¹˜í•˜ê³ , IP ì •ë³´ëŠ” ì—†ìŒ (ì¼ë°˜ì ìœ¼ë¡œ ë¡œê·¸ì¸ ì„±ê³µ)
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤.
 		nlfd2.m_emResult      = EM_LOGIN_FB_SUB_OK;
         m_pDbManager->JapanGetUserInfo(m_strUserID.GetString(), &nlfd2);
 		break;
-	case 4 : // ID/PWD °¡ ÀÏÄ¡ÇÏÁö¸¸ IP °¡ »ç¿ëºÒ°¡´É »óÅÂ(Á¢±Ù Â÷´ÜµÈ IP)
+	case 4 : // ID/PWD ê°€ ì¼ì¹˜í•˜ì§€ë§Œ IP ê°€ ì‚¬ìš©ë¶ˆê°€ëŠ¥ ìƒíƒœ(ì ‘ê·¼ ì°¨ë‹¨ëœ IP)
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_IP_BAN;		
 		sc::writeLogError( sc::string::format("CAgentJapanUserCheck result %d", nResult) );
 		break;
-	case 5 : // Áßº¹Á¢¼Ó
+	case 5 : // ì¤‘ë³µì ‘ì†
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_DUP;
-		// Áßº¹µÈ Á¢¼ÓÀÌ¶óµµ À¯Àú Á¤º¸¸¦ °¡Á®¿Í¼­ ¼ÂÆÃÇÑ´Ù.
+		// ì¤‘ë³µëœ ì ‘ì†ì´ë¼ë„ ìœ ì € ì •ë³´ë¥¼ ê°€ì ¸ì™€ì„œ ì…‹íŒ…í•œë‹¤.
 		m_pDbManager->JapanGetUserInfo(m_strUserID.GetString(), &nlfd2);		
 		sc::writeLogError( sc::string::format("CAgentJapanUserCheck result %d", nResult) );
 		break;
-	case 6 : // Block µÈ »óÅÂ
+	case 6 : // Block ëœ ìƒíƒœ
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_BLOCK;		
 		sc::writeLogError( sc::string::format("CAgentJapanUserCheck result %d", nResult) );
 		break;
-	case 7 : // À¯Àú°¡ Á¸ÀçÇÕ´Ï´Ù. À¯Àú »ğÀÔ½ÇÆĞ
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ
+	case 7 : // ìœ ì €ê°€ ì¡´ì¬í•©ë‹ˆë‹¤. ìœ ì € ì‚½ì…ì‹¤íŒ¨
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨
 		nlfd2.m_emResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError( sc::string::format("CAgentJapanUserCheck result %d", nResult) );
 		break;
@@ -2601,7 +2643,7 @@ int CAgentJapanUserCheck::Execute(NetServer* pServer)
 }
 
 /**
- * EXCITE : »ç¿ëÀÚ Password Check
+ * EXCITE : ì‚¬ìš©ì Password Check
  * \param szExciteUserID
  * \param szUserPass 
  * \param dwClient 
@@ -2649,7 +2691,7 @@ int CAgentExcitePassCheck::Execute(NetServer* pServer)
 									  m_strUserPass.GetString(),
 									  m_nCheckFlag );
 
-	// Àü¼ÛÇÒ ±¸Á¶Ã¼¸¦ ¼¼ÆÃÇÑ´Ù.
+	// ì „ì†¡í•  êµ¬ì¡°ì²´ë¥¼ ì„¸íŒ…í•œë‹¤.
 	EXCITE_NET_PASSCHECK_FEEDBACK_DATA2 nlfd2;
 	nlfd2.nClient	= m_dwClientNum;	
 
@@ -2657,25 +2699,25 @@ int CAgentExcitePassCheck::Execute(NetServer* pServer)
 	
 	switch(nResult)
 	{
-	case sc::db::DB_ERROR : // DB¿¡·¯·Î ÆĞ½º¿öµå ¾÷µ¥ÀÌÆ® ½ÇÆĞ (-1)
+	case sc::db::DB_ERROR : // DBì—ëŸ¬ë¡œ íŒ¨ìŠ¤ì›Œë“œ ì—…ë°ì´íŠ¸ ì‹¤íŒ¨ (-1)
 		nlfd2.nResult = sc::db::DB_ERROR;		
 		sc::writeLogError( sc::string::format("CAgentExcitePassCheck result %d", nResult) );
 		break;	
 	case 0 :
-		// »ç¿ëÀÚ Á¤º¸¸¦ ¼¼ÆÃÇÑ´Ù. (0)
+		// ì‚¬ìš©ì ì •ë³´ë¥¼ ì„¸íŒ…í•œë‹¤. (0)
 		nlfd2.nResult = EM_LOGIN_FB_SUB_OK;
 		break;
-	case 1 : // ID / PWD ºÒÀÏÄ¡ (·Î±×ÀÎ ½ÇÆĞ) (1)
+	case 1 : // ID / PWD ë¶ˆì¼ì¹˜ (ë¡œê·¸ì¸ ì‹¤íŒ¨) (1)
 		nlfd2.nResult = EM_LOGIN_FB_SUB_FAIL;		
 		sc::writeLogError( sc::string::format("CAgentExciteUserCheck result %d", nResult) );
 		break;
-	case 2 : // ÃÊ±â ÆĞ½º¿öµå ¾÷µ¥ÀÌÆ® ¼º°ø
+	case 2 : // ì´ˆê¸° íŒ¨ìŠ¤ì›Œë“œ ì—…ë°ì´íŠ¸ ì„±ê³µ
 		nlfd2.nResult = EM_LOGIN_FB_SUB_PASS_OK;
 		break;			
-	case 3 : // ÃÊ±â ÆĞ½º¿öµå ¾÷µ¥ÀÌÆ® ¼º°ø
+	case 3 : // ì´ˆê¸° íŒ¨ìŠ¤ì›Œë“œ ì—…ë°ì´íŠ¸ ì„±ê³µ
 		nlfd2.nResult = EM_LOGIN_FB_SUB_SECID_ALREADY;
 		break;			
-	default : // ´Ù¸¥ ¸ğµç°æ¿ì ·Î±×ÀÎ ½ÇÆĞ(1)
+	default : // ë‹¤ë¥¸ ëª¨ë“ ê²½ìš° ë¡œê·¸ì¸ ì‹¤íŒ¨(1)
 		nlfd2.nResult = sc::db::DB_ERROR;		
 		sc::writeLogError( sc::string::format("CAgentExcitePassCheck result %d", nResult) );
 		break;

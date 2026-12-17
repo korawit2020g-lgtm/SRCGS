@@ -7,6 +7,7 @@
 
 #include "../Client/NetSessionClientMan.h"
 #include "./SessionServer.h"
+#include "../Util/SecurityAuditLog.h"
 
 // ----------------------------------------------------------------------------
 #include "../../SigmaCore/DebugInclude.h"
@@ -163,6 +164,18 @@ void CSessionServer::MsgChatProcess(DWORD dwClient, MSG_LIST* pMsg)
     if (!pMsg)
         return;
 
+	NET_MSG_GENERIC* pGeneric = reinterpret_cast<NET_MSG_GENERIC*>(pMsg->Buffer);
+	if (!pGeneric || pGeneric->Size() < sizeof(NET_MSG_GENERIC) + sizeof(int))
+	{
+		SecurityAudit::LogNetworkSecurity(sc::string::format(
+			"event=CHAT_CTRL_INVALID_SIZE server=Session slot=%1% ip=%2% user= userDbNum=-1 chaDbNum=-1 msgType=%3% size=%4% action=disconnect",
+			dwClient,
+			(dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetClientIP(dwClient) : "",
+			pGeneric ? pGeneric->nType : 0,
+			pGeneric ? pGeneric->Size() : 0));
+		CloseClient(dwClient);
+		return;
+	}
 	NET_CHAT_CTRL* pPacket = (NET_CHAT_CTRL*) pMsg->Buffer;
 	
 	sc::writeLogError(std::string("Chat message"));
@@ -171,6 +184,17 @@ void CSessionServer::MsgChatProcess(DWORD dwClient, MSG_LIST* pMsg)
 	{
 	// 관리프로그램에서 오는 전체메시지
 	case CHAT_TYPE_CTRL_GLOBAL2: 
+		if (pGeneric->Size() != sizeof(NET_CHAT_CTRL2))
+		{
+			SecurityAudit::LogNetworkSecurity(sc::string::format(
+				"event=CHAT_CTRL2_INVALID_SIZE server=Session slot=%1% ip=%2% user= userDbNum=-1 chaDbNum=-1 msgType=%3% size=%4% action=disconnect",
+				dwClient,
+				(dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetClientIP(dwClient) : "",
+				pGeneric->nType,
+				pGeneric->Size()));
+			CloseClient(dwClient);
+			return;
+		}
 		//
 		//mjeon.ToDo
 		//MsgSndChatCtrlGlobal2() sends specific message to AgentServer with server type flag.
@@ -180,6 +204,17 @@ void CSessionServer::MsgChatProcess(DWORD dwClient, MSG_LIST* pMsg)
 		break;
 	case CHAT_TYPE_GLOBAL:
 	case CHAT_TYPE_CTRL_GLOBAL:		
+		if (pGeneric->Size() != sizeof(NET_CHAT_CTRL))
+		{
+			SecurityAudit::LogNetworkSecurity(sc::string::format(
+				"event=CHAT_CTRL_INVALID_SIZE server=Session slot=%1% ip=%2% user= userDbNum=-1 chaDbNum=-1 msgType=%3% size=%4% action=disconnect",
+				dwClient,
+				(dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetClientIP(dwClient) : "",
+				pGeneric->nType,
+				pGeneric->Size()));
+			CloseClient(dwClient);
+			return;
+		}
 		//
 		//mjeon
 		//MsgSndChatCtrlGlobal() sends specific message to the server specified with IP adddress in pMsg.		
@@ -210,7 +245,11 @@ void CSessionServer::MsgSndChatCtrlGlobal(MSG_LIST* pMsg)
 
 	sc::writeLogInfo(std::string("Notice Message"));
 
-	NET_CHAT_CTRL* ncc = reinterpret_cast<NET_CHAT_CTRL*> (pMsg->Buffer);    
+	NET_CHAT_CTRL* ncc = reinterpret_cast<NET_CHAT_CTRL*> (pMsg->Buffer);
+	if (!ncc || ncc->Size() != sizeof(NET_CHAT_CTRL))
+		return;
+	ncc->szServerIP[_countof(ncc->szServerIP) - 1] = _T('\0');
+	ncc->szChatMsg[_countof(ncc->szChatMsg) - 1] = _T('\0');
 
 	// Find Server	
 	DWORD dwClient = m_pClientManager->FindServer(ncc->szServerIP, ncc->nServicePort);
@@ -238,6 +277,9 @@ void CSessionServer::MsgSndChatCtrlGlobal2(MSG_LIST* pMsg)
     sc::writeLogInfo(std::string("Notice Message"));
 
 	NET_CHAT_CTRL2* ncc = reinterpret_cast <NET_CHAT_CTRL2*> (pMsg->Buffer);
+	if (!ncc || ncc->Size() != sizeof(NET_CHAT_CTRL2))
+		return;
+	ncc->szChatMsg[_countof(ncc->szChatMsg) - 1] = _T('\0');
 	
     // Find AgentServer	
 	DWORD dwClient = m_pClientManager->FindServer(net::SERVER_AGENT, ncc->nSvrGrp, 0, 0);
@@ -822,6 +864,17 @@ void CSessionServer::MsgSvrCmdProcess(DWORD dwClient, MSG_LIST* pMsg)
         return;
 
     NET_SVR_CMD_CHANGE_STATE* pTemp = (NET_SVR_CMD_CHANGE_STATE*) pMsg->Buffer;
+    if (!pTemp || pTemp->Size() != sizeof(NET_SVR_CMD_CHANGE_STATE) || dwClient == m_nAuthServerSlot)
+    {
+        SecurityAudit::LogNetworkSecurity(sc::string::format(
+            "event=SVR_CMD_INVALID server=Session slot=%1% ip=%2% user= userDbNum=-1 chaDbNum=-1 msgType=%3% size=%4% action=disconnect",
+            dwClient,
+            (dwClient < (DWORD)m_pClientManager->GetMaxClient()) ? m_pClientManager->GetClientIP(dwClient) : "",
+            pTemp ? pTemp->nType : 0,
+            pTemp ? pTemp->Size() : 0));
+        CloseClient(dwClient);
+        return;
+    }
 	int nClient = FindServer(pTemp->nSvrType, pTemp->nSvrGrp, pTemp->nSvrNum, pTemp->nSvrField);
 		
 	sc::writeLogInfo(sc::string::format("Server state change command %1%", nClient));

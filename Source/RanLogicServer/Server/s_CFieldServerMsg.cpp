@@ -18,6 +18,45 @@
 #include "../Database/DBAction/DbActionGame.h"
 #include "../Client/NetFieldClientMan.h"
 #include "./s_CFieldServer.h"
+#include "../Util/SecurityAuditLog.h"
+
+namespace
+{
+	void LogFieldSecEvent(
+		NetFieldClientMan* pClientMan,
+		const char* szEvent,
+		DWORD dwClient,
+		int nMsgType,
+		DWORD dwSize,
+		const char* szAction)
+	{
+		if (pClientMan && dwClient < (DWORD)pClientMan->GetMaxClient())
+		{
+			const TCHAR* szUserId = pClientMan->GetUserID(dwClient);
+			SecurityAudit::LogNetworkSecurity(sc::string::format(
+				"event=%1% server=Field slot=%2% ip=%3% user=%4% userDbNum=%5% chaDbNum=%6% msgType=%7% size=%8% action=%9%",
+				szEvent ? szEvent : "UNKNOWN",
+				dwClient,
+				pClientMan->GetClientIP(dwClient),
+				szUserId ? szUserId : "",
+				pClientMan->UserDbNum(dwClient),
+				pClientMan->ChaDbNum(dwClient),
+				nMsgType,
+				dwSize,
+				szAction ? szAction : "reject"));
+		}
+		else
+		{
+			SecurityAudit::LogNetworkSecurity(sc::string::format(
+				"event=%1% server=Field slot=%2% ip= user= userDbNum=-1 chaDbNum=-1 msgType=%3% size=%4% action=%5%",
+				szEvent ? szEvent : "UNKNOWN",
+				dwClient,
+				nMsgType,
+				dwSize,
+				szAction ? szAction : "reject"));
+		}
+	}
+}
 
 #include "../InstanceSystem/LogicField/InstanceSystemField.h"
 #include "../TriggerManager/GLTriggerManagerFD.h"
@@ -170,7 +209,7 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 			return;
 		}
 
-		if ( emType != NET_MSG_GCTRL_GOTO )
+		// All client packets rate-limited (no NET_MSG_GCTRL_GOTO exemption)
 		{
 			if( m_pClientManager->IncPacketCount( dwClient, emType ) )		
 			{
@@ -183,6 +222,7 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 					sc::string::format(
 					"MsgProcess there are so many packets in short time that mean hack : %1%", dwClient ) );
 
+				LogFieldSecEvent( m_pClientManager, "PACKET_COUNT_EXCEEDED", dwClient, emType, nmg->Size(), "disconnect" );
 				ReserveCloseClient( dwClient );
 				return;
 			} //if
@@ -198,6 +238,7 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 			sc::string::format(
 				"MsgProcess Out of range or illegal message %1%", emType));
 
+		LogFieldSecEvent( m_pClientManager, "ILLEGAL_MSG_TYPE", dwClient, emType, nmg->Size(), "disconnect" );
 		CloseClient( dwClient, net::KICKOUT_ILLEGAL_MSG );
 		return;
 	} //if
@@ -218,6 +259,8 @@ void CFieldServer::MsgProcess( MSG_LIST* pMsg )
 			{
 				// 태국 무작위 패킷을 계속 날리는 유저가 있어서 추가한다. 로그를 계속해서 출력하다가 문제가 생긴 것 같다.
 				// 그냥 종료시켜버린다.
+				// 그냥 종료시켜버린다.
+				LogFieldSecEvent( m_pClientManager, "UNHANDLED_CLIENT_MSG", dwClient, emType, nmg->Size(), "disconnect" );
 				CloseClient( dwClient, net::KICKOUT_ILLEGAL_MSG );
 			}
 		}
@@ -234,9 +277,23 @@ void CFieldServer::MsgJson(DWORD ClientSlot, NET_MSG_GENERIC* pMsg)
     if (m_pClientManager->IsClientSlot(ClientSlot))
         GaeaId = m_pClientManager->GetGaeaID(ClientSlot);
 
+    if (!pMsg || pMsg->Size() < sizeof(NET_MSG_GENERIC) || pMsg->Size() > sizeof(NET_JSON))
+    {
+        if (ClientSlot < (DWORD)m_pClientManager->GetMaxClient() && m_pClientManager->IsClientSlot(ClientSlot))
+        {
+            LogFieldSecEvent(m_pClientManager, "JSON_INVALID_SIZE", ClientSlot, pMsg ? pMsg->nType : 0, pMsg ? pMsg->Size() : 0, "disconnect");
+            CloseClient(ClientSlot, net::KICKOUT_ILLEGAL_MSG);
+        }
+        return;
+    }
     NET_JSON* pPacket = (NET_JSON*) pMsg;
     char JsonStr[NET_JSON::BUF_SIZE] = {0};
-    StringCchCopy(JsonStr, NET_JSON::BUF_SIZE, pPacket->Buffer);
+    const size_t payloadBytes = pMsg->Size() - sizeof(NET_MSG_GENERIC);
+    const size_t copyLen = (payloadBytes < NET_JSON::BUF_SIZE) ? payloadBytes : (NET_JSON::BUF_SIZE - 1);
+    if (copyLen > 0)
+        memcpy(JsonStr, pPacket->Buffer, copyLen);
+    JsonStr[copyLen] = '\0';
+    JsonStr[NET_JSON::BUF_SIZE - 1] = '\0';
     MsgJsonParser(ClientSlot, GaeaId, std::string(JsonStr));
 }
 
@@ -264,6 +321,22 @@ bool CFieldServer::MsgJsonParser(DWORD ClientSlot, DWORD GaeaID, const std::stri
 
 void CFieldServer::MsgIamAgent(DWORD dwClient, NET_MSG_GENERIC* nmg)
 {
+    if (!nmg || nmg->Size() != sizeof(NET_I_AM_AGENT) ||
+        dwClient >= (DWORD)m_pClientManager->GetMaxClient() ||
+        m_pClientManager->IsClientSlot(dwClient) ||
+        (m_dwAgentSlot != net::INVALID_SLOT && m_dwAgentSlot != dwClient))
+    {
+        LogFieldSecEvent(
+            m_pClientManager,
+            "SPOOFED_I_AM_AGENT",
+            dwClient,
+            nmg ? nmg->nType : 0,
+            nmg ? nmg->Size() : 0,
+            "disconnect");
+        CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+        return;
+    }
+
     NET_I_AM_AGENT* pPacket = (NET_I_AM_AGENT*) nmg;
     if (pPacket->MagicNum != NET_I_AM_AGENT::MAGIC_NUM)
     {
@@ -306,6 +379,12 @@ void CFieldServer::MsgIamAgent(DWORD dwClient, NET_MSG_GENERIC* nmg)
 
 void CFieldServer::MsgHeartbeatClientAns(DWORD dwClient, NET_MSG_GENERIC* nmg)
 {
+	if (!nmg || nmg->Size() != sizeof(NET_HEARTBEAT_CLIENT_ANS))
+	{
+		LogFieldSecEvent(m_pClientManager, "HEARTBEAT_INVALID_SIZE", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
 	m_pClientManager->SetHeartBeat( dwClient );
 }
 

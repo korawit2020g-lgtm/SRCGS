@@ -136,6 +136,9 @@ protected:
     {
         MAX_PACKET_COUNT = 900,
         PACKET_LOG_SIZE = 10,
+        RCV_RATE_WINDOW_MS = 1000,
+        MAX_RCV_CHUNKS_PER_SEC = 400,
+        MAX_RCV_MSGS_PER_SEC = 400,
         UPDATE_PACKET_TIME = 3000, // 10초
     };
 
@@ -143,6 +146,11 @@ protected:
     DWORD m_dwLastCheckTime;
     LONG m_nPacketCount;
     boost::circular_buffer<int> m_cMsgBuffer;
+    ULONGLONG m_ullRcvWindowStartMs;
+    DWORD m_dwRcvChunksInSec;
+    ULONGLONG m_ullMsgWindowStartMs;
+    DWORD m_dwMsgsInSec;
+    bool m_bMsgRateExceeded;
 
 	// reference count
 	LONG m_nRequestedIOCount;

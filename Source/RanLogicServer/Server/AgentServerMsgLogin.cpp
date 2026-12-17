@@ -13,6 +13,35 @@
 #include "../Client/NetAgentClientMan.h"
 #include "./AgentServerConfigXml.h"
 #include "./AgentServer.h"
+#include "../Util/SecurityAuditLog.h"
+
+namespace
+{
+	void LogAgentLoginSecEvent(
+		NetAgentClientMan* pClientMan,
+		const char* szEvent,
+		DWORD dwClient,
+		int nMsgType,
+		DWORD dwSize,
+		const char* szAction)
+	{
+		if (pClientMan && dwClient < (DWORD)pClientMan->GetMaxClient())
+		{
+			const TCHAR* szUserId = pClientMan->GetUserID(dwClient);
+			SecurityAudit::LogNetworkSecurity(sc::string::format(
+				"event=%1% server=Agent slot=%2% ip=%3% user=%4% userDbNum=%5% chaDbNum=%6% msgType=%7% size=%8% action=%9%",
+				szEvent ? szEvent : "UNKNOWN",
+				dwClient,
+				pClientMan->GetClientIP(dwClient),
+				szUserId ? szUserId : "",
+				pClientMan->UserDbNum(dwClient),
+				pClientMan->ChaDbNum(dwClient),
+				nMsgType,
+				dwSize,
+				szAction ? szAction : "reject"));
+		}
+	}
+}
 
 // ----------------------------------------------------------------------------
 #include "../../SigmaCore/DebugInclude.h"
@@ -24,6 +53,28 @@ void CAgentServer::MsgChangePass( MSG_LIST* pMsg )
 
 	CHINA_NET_CP_DATA* pNml = NULL;
 
+	if (!pMsg)
+		return;
+	const DWORD dwSlot = pMsg->dwClient;
+	NET_MSG_GENERIC* pGeneric = reinterpret_cast<NET_MSG_GENERIC*>(pMsg->Buffer);
+	if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() &&
+		m_pClientManager->IsClientSlot(dwSlot) &&
+		!m_pClientManager->IsAccountPass(dwSlot))
+	{
+		LogAgentLoginSecEvent(m_pClientManager, "PREAUTH_CHANGE_PASS", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+		CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!pGeneric || sizeof(CHINA_NET_CP_DATA) != pGeneric->Size())
+	{
+		sc::writeLogError( "ERROR:CHINA_NET_CP_DATA Wrong Message Size" );
+		if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() && m_pClientManager->IsClientSlot(dwSlot))
+		{
+			LogAgentLoginSecEvent(m_pClientManager, "INVALID_SIZE_CHANGE_PASS", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+			CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
 	pNml = reinterpret_cast<CHINA_NET_CP_DATA *> (pMsg->Buffer);
 
 	if (sizeof(CHINA_NET_CP_DATA) != pNml->Size())
@@ -106,6 +157,28 @@ void CAgentServer::MsgChangePin( MSG_LIST* pMsg )
 
 	CHINA_NET_CPN_DATA* pNml = NULL;
 
+	if (!pMsg)
+		return;
+	const DWORD dwSlot = pMsg->dwClient;
+	NET_MSG_GENERIC* pGeneric = reinterpret_cast<NET_MSG_GENERIC*>(pMsg->Buffer);
+	if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() &&
+		m_pClientManager->IsClientSlot(dwSlot) &&
+		!m_pClientManager->IsAccountPass(dwSlot))
+	{
+		LogAgentLoginSecEvent(m_pClientManager, "PREAUTH_CHANGE_PIN", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+		CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!pGeneric || sizeof(CHINA_NET_CPN_DATA) != pGeneric->Size())
+	{
+		sc::writeLogError("ERROR:CHINA_NET_CPN_DATA Wrong Message Size");
+		if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() && m_pClientManager->IsClientSlot(dwSlot))
+		{
+			LogAgentLoginSecEvent(m_pClientManager, "INVALID_SIZE_CHANGE_PIN", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+			CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
 	pNml = reinterpret_cast<CHINA_NET_CPN_DATA *> (pMsg->Buffer);
 
 	if (sizeof(CHINA_NET_CPN_DATA) != pNml->Size())
@@ -186,6 +259,28 @@ void CAgentServer::MsgChangeEmail( MSG_LIST* pMsg )
 
 	CHINA_NET_CE_DATA* pNml = NULL;
 
+	if (!pMsg)
+		return;
+	const DWORD dwSlot = pMsg->dwClient;
+	NET_MSG_GENERIC* pGeneric = reinterpret_cast<NET_MSG_GENERIC*>(pMsg->Buffer);
+	if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() &&
+		m_pClientManager->IsClientSlot(dwSlot) &&
+		!m_pClientManager->IsAccountPass(dwSlot))
+	{
+		LogAgentLoginSecEvent(m_pClientManager, "PREAUTH_CHANGE_EMAIL", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+		CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!pGeneric || sizeof(CHINA_NET_CE_DATA) != pGeneric->Size())
+	{
+		sc::writeLogError("ERROR:CHINA_NET_CE_DATA Wrong Message Size" );
+		if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() && m_pClientManager->IsClientSlot(dwSlot))
+		{
+			LogAgentLoginSecEvent(m_pClientManager, "INVALID_SIZE_CHANGE_EMAIL", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+			CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
 	pNml = reinterpret_cast<CHINA_NET_CE_DATA *> (pMsg->Buffer);
 
 	if (sizeof(CHINA_NET_CE_DATA) != pNml->Size())
@@ -266,6 +361,28 @@ void CAgentServer::MsgTopUp( MSG_LIST* pMsg )
 
 	CHINA_NET_TOPUP_DATA* pNml = NULL;
 
+	if (!pMsg)
+		return;
+	const DWORD dwSlot = pMsg->dwClient;
+	NET_MSG_GENERIC* pGeneric = reinterpret_cast<NET_MSG_GENERIC*>(pMsg->Buffer);
+	if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() &&
+		m_pClientManager->IsClientSlot(dwSlot) &&
+		!m_pClientManager->IsAccountPass(dwSlot))
+	{
+		LogAgentLoginSecEvent(m_pClientManager, "PREAUTH_TOPUP", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+		CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!pGeneric || sizeof(CHINA_NET_TOPUP_DATA) != pGeneric->Size())
+	{
+		sc::writeLogError("ERROR:CHINA_NET_TOPUP_DATA Wrong Message Size" );
+		if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() && m_pClientManager->IsClientSlot(dwSlot))
+		{
+			LogAgentLoginSecEvent(m_pClientManager, "INVALID_SIZE_TOPUP", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+			CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
 	pNml = reinterpret_cast<CHINA_NET_TOPUP_DATA *> (pMsg->Buffer);
 
 	if (sizeof(CHINA_NET_TOPUP_DATA) != pNml->Size())
@@ -340,6 +457,28 @@ void CAgentServer::MsgGameTimeCVT( MSG_LIST* pMsg )
 
 	CHINA_NET_GTCVT_DATA* pNml = NULL;
 
+	if (!pMsg)
+		return;
+	const DWORD dwSlot = pMsg->dwClient;
+	NET_MSG_GENERIC* pGeneric = reinterpret_cast<NET_MSG_GENERIC*>(pMsg->Buffer);
+	if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() &&
+		m_pClientManager->IsClientSlot(dwSlot) &&
+		!m_pClientManager->IsAccountPass(dwSlot))
+	{
+		LogAgentLoginSecEvent(m_pClientManager, "PREAUTH_GAMETIME_CVT", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+		CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!pGeneric || sizeof(CHINA_NET_GTCVT_DATA) != pGeneric->Size())
+	{
+		sc::writeLogError("ERROR:CHINA_NET_GTCVT_DATA Wrong Message Size" );
+		if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() && m_pClientManager->IsClientSlot(dwSlot))
+		{
+			LogAgentLoginSecEvent(m_pClientManager, "INVALID_SIZE_GAMETIME_CVT", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+			CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
 	pNml = reinterpret_cast<CHINA_NET_GTCVT_DATA *> (pMsg->Buffer);
 
 	if (sizeof(CHINA_NET_GTCVT_DATA) != pNml->Size())
@@ -410,6 +549,28 @@ void CAgentServer::MsgPremiumPointCVT( MSG_LIST* pMsg )
 
 	CHINA_NET_PPCVT_DATA* pNml = NULL;
 
+	if (!pMsg)
+		return;
+	const DWORD dwSlot = pMsg->dwClient;
+	NET_MSG_GENERIC* pGeneric = reinterpret_cast<NET_MSG_GENERIC*>(pMsg->Buffer);
+	if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() &&
+		m_pClientManager->IsClientSlot(dwSlot) &&
+		!m_pClientManager->IsAccountPass(dwSlot))
+	{
+		LogAgentLoginSecEvent(m_pClientManager, "PREAUTH_PREMIUM_CVT", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+		CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!pGeneric || sizeof(CHINA_NET_PPCVT_DATA) != pGeneric->Size())
+	{
+		sc::writeLogError("ERROR:CHINA_NET_PPCVT_DATA Wrong Message Size" );
+		if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() && m_pClientManager->IsClientSlot(dwSlot))
+		{
+			LogAgentLoginSecEvent(m_pClientManager, "INVALID_SIZE_PREMIUM_CVT", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+			CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
 	pNml = reinterpret_cast<CHINA_NET_PPCVT_DATA *> (pMsg->Buffer);
 
 	if (sizeof(CHINA_NET_PPCVT_DATA) != pNml->Size())
@@ -478,6 +639,28 @@ void CAgentServer::MsgResetPin ( MSG_LIST* pMsg )
 
 	CHINA_NET_RPN_DATA* pNml = NULL;
 
+	if (!pMsg)
+		return;
+	const DWORD dwSlot = pMsg->dwClient;
+	NET_MSG_GENERIC* pGeneric = reinterpret_cast<NET_MSG_GENERIC*>(pMsg->Buffer);
+	if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() &&
+		m_pClientManager->IsClientSlot(dwSlot) &&
+		!m_pClientManager->IsAccountPass(dwSlot))
+	{
+		LogAgentLoginSecEvent(m_pClientManager, "PREAUTH_RESET_PIN", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+		CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!pGeneric || sizeof(CHINA_NET_RPN_DATA) != pGeneric->Size())
+	{
+		sc::writeLogError("ERROR:CHINA_NET_RPN_DATA Wrong Message Size" );
+		if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() && m_pClientManager->IsClientSlot(dwSlot))
+		{
+			LogAgentLoginSecEvent(m_pClientManager, "INVALID_SIZE_RESET_PIN", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+			CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
 	pNml = reinterpret_cast<CHINA_NET_RPN_DATA *> (pMsg->Buffer);
 
 	if (sizeof(CHINA_NET_RPN_DATA) != pNml->Size())
@@ -563,6 +746,29 @@ void CAgentServer::MsgResetPass ( MSG_LIST* pMsg )
 {
 	CHINA_NET_RPS_DATA* pNml = NULL;
 
+	if (!pMsg)
+		return;
+	const DWORD dwSlot = pMsg->dwClient;
+	NET_MSG_GENERIC* pGeneric = reinterpret_cast<NET_MSG_GENERIC*>(pMsg->Buffer);
+	if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() &&
+		m_pClientManager->IsClientSlot(dwSlot) &&
+		!m_pClientManager->IsAccountPass(dwSlot))
+	{
+		LogAgentLoginSecEvent(m_pClientManager, "PREAUTH_RESET_PASS", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+		CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!pGeneric || sizeof(CHINA_NET_RPS_DATA) != pGeneric->Size())
+	{
+		sc::writeLogError("ERROR:CHINA_NET_RPS_DATA Wrong Message Size" );
+		if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() && m_pClientManager->IsClientSlot(dwSlot))
+		{
+			LogAgentLoginSecEvent(m_pClientManager, "INVALID_SIZE_RESET_PASS", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+			CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
+
 	if (m_pClientManager->IsAccountPassing( pMsg->dwClient ) == true)
 	{
 		return;
@@ -641,6 +847,28 @@ void CAgentServer::MsgResetPass2 ( MSG_LIST* pMsg )
 {
 	CHINA_NET_RPS2_DATA* pNml = NULL;
 
+	if (!pMsg)
+		return;
+	const DWORD dwSlot = pMsg->dwClient;
+	NET_MSG_GENERIC* pGeneric = reinterpret_cast<NET_MSG_GENERIC*>(pMsg->Buffer);
+	if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() &&
+		m_pClientManager->IsClientSlot(dwSlot) &&
+		!m_pClientManager->IsAccountPass(dwSlot))
+	{
+		LogAgentLoginSecEvent(m_pClientManager, "PREAUTH_RESET_PASS2", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+		CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!pGeneric || sizeof(CHINA_NET_RPS2_DATA) != pGeneric->Size())
+	{
+		sc::writeLogError("ERROR:CHINA_NET_RPS2_DATA Wrong Message Size" );
+		if (dwSlot < (DWORD)m_pClientManager->GetMaxClient() && m_pClientManager->IsClientSlot(dwSlot))
+		{
+			LogAgentLoginSecEvent(m_pClientManager, "INVALID_SIZE_RESET_PASS2", dwSlot, pGeneric ? pGeneric->nType : 0, pGeneric ? pGeneric->Size() : 0, "disconnect");
+			CloseClient(dwSlot, net::KICKOUT_ILLEGAL_MSG);
+		}
+		return;
+	}
 	pNml = reinterpret_cast<CHINA_NET_RPS2_DATA *> (pMsg->Buffer);
 
 	if (sizeof(CHINA_NET_RPS2_DATA) != pNml->Size())
@@ -2016,8 +2244,16 @@ void CAgentServer::GsMsgWBLogin( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC
 	if (pNml->Size() != sizeof(GS_NET_WB_LOGIN_DATA) || pNml->szUserid[GS_USER_ID] != 0)
 	{
 		sc::writeLogError("GS WB login: invalid packet");
+		LogAgentLoginSecEvent(m_pClientManager, "INVALID_GS_WB_LOGIN", dwClient, pNml->nType, pNml->Size(), "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
 		return;
 	}
+	pNml->szPCID_HWID[PCID_STRING_LENGTH] = '\0';
+	pNml->szPCID_MAC[PCID_STRING_LENGTH] = '\0';
+	m_Tea.decrypt(pNml->szPCID_HWID, PCID_STRING_LENGTH + 1);
+	m_Tea.decrypt(pNml->szPCID_MAC, PCID_STRING_LENGTH + 1);
+	pNml->szPCID_HWID[PCID_STRING_LENGTH] = '\0';
+	pNml->szPCID_MAC[PCID_STRING_LENGTH] = '\0';
 	// Older clients still send the WB precheck when the feature is disabled.
 	if (!GLUseFeatures::GetInstance().IsUsingWorldBattle() &&
 		!GLUseFeatures::GetInstance().IsUsingJoinWorldBattle())
@@ -2126,6 +2362,14 @@ void CAgentServer::GsMsgLogin( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* 
 	if (!nmg)
 		return;
 
+	if (sizeof(GS_NET_LOGIN_DATA) != nmg->Size())
+	{
+		sc::writeLogError(std::string("GS_NET_LOGIN_DATA Wrong Message Size"));
+		LogAgentLoginSecEvent(m_pClientManager, "INVALID_SIZE_GS_LOGIN", dwClient, nmg->nType, nmg->Size(), "disconnect");
+		CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+
 	// 이미 인증중임...
 	if (m_pClientManager->IsAccountPassing(dwClient) == true)
 	{
@@ -2146,9 +2390,28 @@ void CAgentServer::GsMsgLogin( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* 
 		return;
 	}
 
+	pNml->szUserid[GS_USER_ID] = '\0';
+	pNml->szPassword[GS_USER_PASS] = '\0';
+	pNml->szEnCrypt[ENCRYPT_KEY] = '\0';
+	pNml->szPCID_HWID[PCID_STRING_LENGTH] = '\0';
+	pNml->szPCID_MAC[PCID_STRING_LENGTH] = '\0';
 	m_Tea.decrypt (pNml->szUserid, GS_USER_ID+1);
 	m_Tea.decrypt (pNml->szPassword, GS_USER_PASS+1);
 	m_Tea.decrypt (pNml->szEnCrypt, ENCRYPT_KEY+1);
+	m_Tea.decrypt (pNml->szPCID_HWID, PCID_STRING_LENGTH+1);
+	m_Tea.decrypt (pNml->szPCID_MAC, PCID_STRING_LENGTH+1);
+	pNml->szUserid[GS_USER_ID] = '\0';
+	pNml->szPassword[GS_USER_PASS] = '\0';
+	pNml->szEnCrypt[ENCRYPT_KEY] = '\0';
+	pNml->szPCID_HWID[PCID_STRING_LENGTH] = '\0';
+	pNml->szPCID_MAC[PCID_STRING_LENGTH] = '\0';
+
+	CHAR szPCID_HWID[PCID_STRING_LENGTH+1] = {0};
+	CHAR szPCID_MAC[PCID_STRING_LENGTH+1] = {0};
+	StringCchCopyA(szPCID_HWID, PCID_STRING_LENGTH+1, pNml->szPCID_HWID);
+	StringCchCopyA(szPCID_MAC, PCID_STRING_LENGTH+1, pNml->szPCID_MAC);
+	szPCID_HWID[PCID_STRING_LENGTH] = '\0';
+	szPCID_MAC[PCID_STRING_LENGTH] = '\0';
 
 	TCHAR szPassword[USR_PASS_LENGTH+1] = {0};
 	TCHAR szUserid[USR_ID_LENGTH+1] = {0};
@@ -2185,6 +2448,7 @@ void CAgentServer::GsMsgLogin( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* 
 		SendClient(dwClient, &nlfd); // 결과전송
 		CloseClient(dwClient, net::KICKOUT_UNDEFINE); // 접속종료
 
+		m_pClientManager->SetAccountPassing(dwClient, false);
 		sc::writeLogError(sc::string::format("GsMsgLogIn Invalid Channel Number (Channel:%d)", nChannel ));
 		return;
 	}
@@ -2200,6 +2464,7 @@ void CAgentServer::GsMsgLogin( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* 
 		SendClient(dwClient, &nlfd); // 결과전송
 
 //		CloseClient(dwClient); // 접속종료
+		m_pClientManager->SetAccountPassing(dwClient, false);
 		sc::writeLogWarn(sc::string::format("CH(%d) is FULL", nChannel ));
 		return;
 	}
@@ -2234,7 +2499,9 @@ void CAgentServer::GsMsgLogin( DWORD dwClient, DWORD dwGaeaID, NET_MSG_GENERIC* 
 		        m_nServerNum,
 		        0,
 		        dwClient,
-		        static_cast<DWORD> (m_ServiceProvider))));
+		        static_cast<DWORD> (m_ServiceProvider),
+		        szPCID_HWID,
+		        szPCID_MAC)));
 }
 
 void CAgentServer::GsMsgLoginBack( GS_NET_LOGIN_FEEDBACK_DATA2* nlfd2 )

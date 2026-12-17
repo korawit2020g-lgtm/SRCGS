@@ -5,6 +5,45 @@
 
 #include "../Client/NetLoginClientMan.h"
 #include "./LoginServer.h"
+#include "../Util/SecurityAuditLog.h"
+
+namespace
+{
+	void LogLoginMsgSecEvent(
+		NetLoginClientMan* pClientMan,
+		const char* szEvent,
+		DWORD dwClient,
+		int nMsgType,
+		DWORD dwSize,
+		const char* szAction)
+	{
+		if (pClientMan && dwClient < (DWORD)pClientMan->GetMaxClient())
+		{
+			const TCHAR* szUserId = pClientMan->GetUserID(dwClient);
+			SecurityAudit::LogNetworkSecurity(sc::string::format(
+				"event=%1% server=Login slot=%2% ip=%3% user=%4% userDbNum=%5% chaDbNum=%6% msgType=%7% size=%8% action=%9%",
+				szEvent ? szEvent : "UNKNOWN",
+				dwClient,
+				pClientMan->GetClientIP(dwClient),
+				szUserId ? szUserId : "",
+				pClientMan->UserDbNum(dwClient),
+				pClientMan->ChaDbNum(dwClient),
+				nMsgType,
+				dwSize,
+				szAction ? szAction : "reject"));
+		}
+		else
+		{
+			SecurityAudit::LogNetworkSecurity(sc::string::format(
+				"event=%1% server=Login slot=%2% ip= user= userDbNum=-1 chaDbNum=-1 msgType=%3% size=%4% action=%5%",
+				szEvent ? szEvent : "UNKNOWN",
+				dwClient,
+				nMsgType,
+				dwSize,
+				szAction ? szAction : "reject"));
+		}
+	}
+}
 
 // ----------------------------------------------------------------------------
 #include "../../SigmaCore/DebugInclude.h"
@@ -26,11 +65,20 @@ int CLoginServer::MsgProcess(MSG_LIST* pMsg)
 
 	NET_MSG_GENERIC* nmg = reinterpret_cast<NET_MSG_GENERIC*> (pMsg->Buffer);
 	DWORD dwClient = pMsg->dwClient;
+	if (!nmg || dwClient >= (DWORD)m_pClientManager->GetMaxClient())
+		return NET_ERROR;
+
+	if (nmg->Size() < sizeof(NET_MSG_GENERIC) || nmg->Size() > NET_DATA_BUFSIZE)
+	{
+		LogLoginMsgSecEvent(m_pClientManager, "INVALID_MSG_SIZE", dwClient, nmg->nType, nmg->Size(), "disconnect");
+		CloseClient(dwClient);
+		return NET_ERROR;
+	}
 
 	//	MsgProfile
 	PROFILE_MSG_COUNT_RECV(nmg->nType, nmg->dwSize);
 	
-    // ¼­¹ö°£ Åë½Å ¸Ş½ÃÁö
+    // ì„œë²„ê°„ í†µì‹  ë©”ì‹œì§€
     if (dwClient == m_SessionServerSlot)
     {
         ServerMsgProcess(pMsg);
@@ -38,6 +86,14 @@ int CLoginServer::MsgProcess(MSG_LIST* pMsg)
     }
 
 	EMNET_MSG emType = nmg->nType;
+	if (m_pClientManager->IsClientSlot(dwClient) && m_pClientManager->IncPacketCount(dwClient, emType))
+	{
+		m_pClientManager->WritePacketLog(dwClient);
+		LogLoginMsgSecEvent(m_pClientManager, "PACKET_COUNT_EXCEEDED", dwClient, emType, nmg->Size(), "disconnect");
+		CloseClient(dwClient);
+		return NET_ERROR;
+	}
+
 	if (emType < 0 || 
         emType >= NET_MSG_GCTRL_MAX || 
         NULL == m_MsgFunc[emType].Msgfunc )
@@ -45,6 +101,8 @@ int CLoginServer::MsgProcess(MSG_LIST* pMsg)
 		sc::writeLogError(
             sc::string::format(
                 "CLoginServer::MsgProcess Out of range or illegal message %1%", emType));
+		LogLoginMsgSecEvent(m_pClientManager, "ILLEGAL_MSG_TYPE", dwClient, emType, nmg->Size(), "disconnect");
+		CloseClient(dwClient);
 	}
 	else
 	{
@@ -66,23 +124,27 @@ void CLoginServer::ServerMsgProcess(MSG_LIST* pMsg)
 
 void CLoginServer::MsgVersion(DWORD dwClient, NET_MSG_GENERIC* nmg)
 {	
-	if (!nmg)
+	if (!nmg || nmg->Size() != sizeof(NET_CLIENT_VERSION_CS))
+	{
+		LogLoginMsgSecEvent(m_pClientManager, "VERSION_INVALID_SIZE", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		CloseClient(dwClient);
 		return;
+	}
 
-	//NET_CLIENT_VERSION_SC ·Î º¯°æÇß¾úÀ¸³ª, ÀÌ¹Ì ¸±¸®ÁîµÇ¾îÀÖ´Â Launcher¿¡¼­´Â ÀÌ ¸Ş½ÃÁö¸¦ ¹Şµµ·Ï ±¸ÇöµÇ¾î ÀÖÁö ¾ÊÀ¸¹Ç·Î,
-	//´Ù½Ã NET_CLIENT_VERSION_CS·Î º¯°æÇÑ´Ù. Launcher patchµµ ÀÌ ¸Ş½ÃÁö¸¦ ¹ŞÀº ÈÄ¿¡ ¹öÀüºñ±³¸¦ ÇØ¼­ ¼öÇàÇÏ±â ¶§¹®¿¡ ÀÌ ¸Ş½ÃÁö ¹øÈ£´Â º¯°æµÇ¾î¼­´Â ¾ÈµÈ´Ù.
+	//NET_CLIENT_VERSION_SC ë¡œ ë³€ê²½í–ˆì—ˆìœ¼ë‚˜, ì´ë¯¸ ë¦´ë¦¬ì¦ˆë˜ì–´ìˆëŠ” Launcherì—ì„œëŠ” ì´ ë©”ì‹œì§€ë¥¼ ë°›ë„ë¡ êµ¬í˜„ë˜ì–´ ìˆì§€ ì•Šìœ¼ë¯€ë¡œ,
+	//ë‹¤ì‹œ NET_CLIENT_VERSION_CSë¡œ ë³€ê²½í•œë‹¤. Launcher patchë„ ì´ ë©”ì‹œì§€ë¥¼ ë°›ì€ í›„ì— ë²„ì „ë¹„êµë¥¼ í•´ì„œ ìˆ˜í–‰í•˜ê¸° ë•Œë¬¸ì— ì´ ë©”ì‹œì§€ ë²ˆí˜¸ëŠ” ë³€ê²½ë˜ì–´ì„œëŠ” ì•ˆëœë‹¤.
     NET_CLIENT_VERSION_CS msg(net::INVALID_VERSION, net::INVALID_VERSION);
 
 	SOCKET sSocket = m_pClientManager->GetSocket(dwClient);
 
 	bool bIsAllowIp = CheckAllowIP( sSocket );
-	// Çã¿ë¾ÆÀÌÇÇ´Â xml¿¡¼­ ¼öÁ¤°¡´ÉÇÏ±â¶§¹®¿¡ ±¹°¡·Î¸¸ ¼³Á¤ÇÏµµ·Ï º¯°æ
+	// í—ˆìš©ì•„ì´í”¼ëŠ” xmlì—ì„œ ìˆ˜ì •ê°€ëŠ¥í•˜ê¸°ë•Œë¬¸ì— êµ­ê°€ë¡œë§Œ ì„¤ì •í•˜ë„ë¡ ë³€ê²½
 	//if( bIsAllowIp == false && CountryAccessApprove( sSocket ) == false )
 	//{	
-	//	msg.m_PatchVersion		= net::INVALID_COUNTRY; // Á¢¼ÓÇÒ ¼ö ¾ø´Â ±¹°¡ÄÚµå
-	//	msg.m_LauncherVersion	= net::INVALID_COUNTRY;  // Á¢¼ÓÇÒ ¼ö ¾ø´Â ±¹°¡ÄÚµå
+	//	msg.m_PatchVersion		= net::INVALID_COUNTRY; // ì ‘ì†í•  ìˆ˜ ì—†ëŠ” êµ­ê°€ì½”ë“œ
+	//	msg.m_LauncherVersion	= net::INVALID_COUNTRY;  // ì ‘ì†í•  ìˆ˜ ì—†ëŠ” êµ­ê°€ì½”ë“œ
 	//}
-	// Çã¿ëµÈ ±¹°¡°¡ ¾Æ´Ï¸é Á¢¼Ó ºÒ°¡
+	// í—ˆìš©ëœ êµ­ê°€ê°€ ì•„ë‹ˆë©´ ì ‘ì† ë¶ˆê°€
 	if( CountryAccessApprove( sSocket ) == false )
 	{	
 		msg.m_PatchVersion		= net::INVALID_COUNTRY;
@@ -103,10 +165,10 @@ void CLoginServer::MsgVersion(DWORD dwClient, NET_MSG_GENERIC* nmg)
 		else // Check End
 		{
 
-			// ÀÌ¸§ ¹Ù²ÙÀÚ!!!!
+			// ì´ë¦„ ë°”ê¾¸ì!!!!
 
 			//
-			// GetAllowIP() ----> AllowIP¸¸ Á¢¼Ó°¡´ÉÇÏ°Ô ÇÒ °ÍÀÎ°¡? Áï, OnlyAllowIPConnect
+			// GetAllowIP() ----> AllowIPë§Œ ì ‘ì†ê°€ëŠ¥í•˜ê²Œ í•  ê²ƒì¸ê°€? ì¦‰, OnlyAllowIPConnect
 			//
 
 
@@ -123,14 +185,14 @@ void CLoginServer::MsgVersion(DWORD dwClient, NET_MSG_GENERIC* nmg)
 				msg.m_PatchVersion		= net::EXCEED_VERSION;
 				msg.m_LauncherVersion	= net::EXCEED_VERSION;
 
-				// ¼³Á¤ÇÑ ¹öÀüº¸´Ù Å¬ °æ¿ì¿¡¸¸ ÆĞÄ¡ÇÑ´Ù.
+				// ì„¤ì •í•œ ë²„ì „ë³´ë‹¤ í´ ê²½ìš°ì—ë§Œ íŒ¨ì¹˜í•œë‹¤.
 				if( m_PatchCutVersion < netMessage->m_PatchVersion )
 				{
 					msg.m_PatchVersion		= m_PatchVersion;
 					msg.m_LauncherVersion	= m_LauncherVersion;
 				}
 
-				// 0ÀÌ°Å³ª ·±ÃÄ°¡ ±¸ÇüÀÌ¶ó¸é ±âÁ¸ ¹æ½Ä´ë·Î µ¿ÀÛÇÑ´Ù.
+				// 0ì´ê±°ë‚˜ ëŸ°ì³ê°€ êµ¬í˜•ì´ë¼ë©´ ê¸°ì¡´ ë°©ì‹ëŒ€ë¡œ ë™ì‘í•œë‹¤.
 				if( m_PatchCutVersion == 0  || msg.m_LauncherVersion == -1 )
 				{
 					msg.m_PatchVersion		= m_PatchVersion;
@@ -153,17 +215,23 @@ void CLoginServer::MsgVersion(DWORD dwClient, NET_MSG_GENERIC* nmg)
 
 void CLoginServer::MsgHeartbeatClientAns(DWORD dwClient, NET_MSG_GENERIC* nmg)
 {
+	if (!nmg || nmg->Size() != sizeof(NET_HEARTBEAT_CLIENT_ANS))
+	{
+		LogLoginMsgSecEvent(m_pClientManager, "HEARTBEAT_INVALID_SIZE", dwClient, nmg ? nmg->nType : 0, nmg ? nmg->Size() : 0, "disconnect");
+		CloseClient(dwClient);
+		return;
+	}
 	m_pClientManager->SetHeartBeat(dwClient);
 }
 
-// °ÔÀÓ¼­¹ö Á¤º¸¸¦ Å¬¶óÀÌ¾ğÆ®¿¡ Àü¼ÛÇÑ´Ù.
+// ê²Œì„ì„œë²„ ì •ë³´ë¥¼ í´ë¼ì´ì–¸íŠ¸ì— ì „ì†¡í•œë‹¤.
 void CLoginServer::MsgSndGameSvrInfo(DWORD dwClient, NET_MSG_GENERIC* nmg)
 {
     if (!nmg)
         return;
 
     DWORD m_dwTemp = timeGetTime();    
-    // °ÔÀÓ¼­¹ö Á¤º¸ ¾÷µ¥ÀÌÆ® ½Ã°£ÀÌ ÁöÁ¤½Ã°£ ÀÌ»ó °æ°úÇßÀ¸¸é »õ·Ó°Ô Á¤º¸¸¦ ¿äÃ»ÇÑ´Ù.
+    // ê²Œì„ì„œë²„ ì •ë³´ ì—…ë°ì´íŠ¸ ì‹œê°„ì´ ì§€ì •ì‹œê°„ ì´ìƒ ê²½ê³¼í–ˆìœ¼ë©´ ìƒˆë¡­ê²Œ ì •ë³´ë¥¼ ìš”ì²­í•œë‹¤.
     if ((m_dwTemp - m_dwLastGameSvrUpdateTime) > SVR_STATE_UPDATE_TIME)	// 3min
     {
         SessionReqSvrInfo();

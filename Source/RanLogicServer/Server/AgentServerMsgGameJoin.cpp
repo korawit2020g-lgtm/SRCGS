@@ -12,6 +12,7 @@
 #include "../InstanceSystem/InstanceSystem.h"
 #include "./AgentServerConfigXml.h"
 #include "./AgentServer.h"
+#include "../Util/SecurityAuditLog.h"
 
 #include "../TriggerManager/GLTriggerManagerAG.h"
 
@@ -510,8 +511,25 @@ void CAgentServer::MsgAgentReqJoinDA(DWORD dwClient, DWORD dwGaeaID, NET_MSG_GEN
 //! Field->Agent : 캐릭터가 게임에 조인했음
 void CAgentServer::MsgLobbyCharJoinFA(DWORD dwClient, DWORD _dwGaeaID, NET_MSG_GENERIC* nmg)
 {
-	GASSERT(dwClient < (DWORD) m_nMaxClient);
-	GASSERT(m_pClientManager->IsAgentFieldSlot(dwClient) && "Slot must be AgentFieldSlot!");
+	if (dwClient >= (DWORD)m_nMaxClient || !m_pClientManager->IsAgentFieldSlot(dwClient))
+	{
+		const TCHAR* szUserId = (dwClient < (DWORD)m_nMaxClient) ? m_pClientManager->GetUserID(dwClient) : NULL;
+		SecurityAudit::LogNetworkSecurity(sc::string::format(
+			"event=SPOOFED_LOBBY_CHAR_JOIN_FA server=Agent slot=%1% ip=%2% user=%3% userDbNum=%4% chaDbNum=%5% msgType=%6% size=%7% action=disconnect",
+			dwClient,
+			(dwClient < (DWORD)m_nMaxClient) ? m_pClientManager->GetClientIP(dwClient) : "",
+			szUserId ? szUserId : "",
+			(dwClient < (DWORD)m_nMaxClient) ? m_pClientManager->UserDbNum(dwClient) : -1,
+			(dwClient < (DWORD)m_nMaxClient) ? m_pClientManager->ChaDbNum(dwClient) : -1,
+			nmg ? nmg->nType : 0,
+			nmg ? nmg->Size() : 0));
+		if (dwClient < (DWORD)m_nMaxClient && m_pClientManager->IsClientSlot(dwClient))
+			CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!nmg || nmg->Size() != sizeof(NET_GAME_JOIN_FIELDSVR_FB))
+		return;
+	// Slot verified above
 	
 	NET_GAME_JOIN_FIELDSVR_FB* pPacket = (NET_GAME_JOIN_FIELDSVR_FB*) nmg;
 	
@@ -651,8 +669,25 @@ void CAgentServer::MsgChaJoin2ndPassword(DWORD dwClient, DWORD dwGaeaID, NET_MSG
 
 void CAgentServer::MsgJoinInstance(DWORD dwClient, DWORD _dwGaeaID, NET_MSG_GENERIC* nmg)
 {
-	GASSERT(dwClient<(DWORD)m_nMaxClient);
-	GASSERT(m_pClientManager->IsMatchSlot(dwClient)&&"Slot must be MatchSlot!");
+	if (dwClient >= (DWORD)m_nMaxClient || !m_pClientManager->IsMatchSlot(dwClient))
+	{
+		const TCHAR* szUserId = (dwClient < (DWORD)m_nMaxClient) ? m_pClientManager->GetUserID(dwClient) : NULL;
+		SecurityAudit::LogNetworkSecurity(sc::string::format(
+			"event=SPOOFED_JOIN_INSTANCE server=Agent slot=%1% ip=%2% user=%3% userDbNum=%4% chaDbNum=%5% msgType=%6% size=%7% action=disconnect",
+			dwClient,
+			(dwClient < (DWORD)m_nMaxClient) ? m_pClientManager->GetClientIP(dwClient) : "",
+			szUserId ? szUserId : "",
+			(dwClient < (DWORD)m_nMaxClient) ? m_pClientManager->UserDbNum(dwClient) : -1,
+			(dwClient < (DWORD)m_nMaxClient) ? m_pClientManager->ChaDbNum(dwClient) : -1,
+			nmg ? nmg->nType : 0,
+			nmg ? nmg->Size() : 0));
+		if (dwClient < (DWORD)m_nMaxClient && m_pClientManager->IsClientSlot(dwClient))
+			CloseClient(dwClient, net::KICKOUT_ILLEGAL_MSG);
+		return;
+	}
+	if (!nmg || nmg->Size() != sizeof(NET_MSG_JOIN_INSTANCESVR_INFO))
+		return;
+	// Slot verified above
 	
 	NET_MSG_JOIN_INSTANCESVR_INFO* pMsg = (NET_MSG_JOIN_INSTANCESVR_INFO*)nmg;
 	

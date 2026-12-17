@@ -694,6 +694,13 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include=".\FieldServer\GLGaeaServerAntiCheat.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include=".\FieldServer\UnityBuildRanLogicServerFieldServer.cpp">
       <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
       <ObjectFileName>$(IntDir)%(Filename)-80c9315d6279.obj</ObjectFileName>
@@ -1898,6 +1905,7 @@
     <ClInclude Include=".\Club\WorldBattleClubCountry.h" />
     <ClCompile Include=".\Util\GLItemCheck.cpp" />
     <ClInclude Include=".\Util\GLItemCheck.h" />
+    <ClInclude Include=".\Util\SecurityAuditLog.h" />
     <ClCompile Include=".\Util\GLItemLimit.cpp" />
     <ClInclude Include=".\Util\GLItemLimit.h" />
     <ClCompile Include=".\Util\GLogicExServer.cpp" />

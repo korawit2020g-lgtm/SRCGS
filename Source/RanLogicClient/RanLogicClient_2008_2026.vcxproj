@@ -1458,6 +1458,22 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClInclude Include=".\RanParamClient.h" />
+    <ClCompile Include=".\ClientGuard\GLClientGuard.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\ClientGuard\GLClientGuard.h" />
+    <ClCompile Include=".\PCID\GLPCID.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\PCID\GLPCID.h" />
     <ClCompile Include=".\Macro\ReturnByOptionMacro.cpp" />
     <ClInclude Include=".\Macro\ReturnByOptionMacro.h" />
     <ClCompile Include=".\stdafx.cpp">

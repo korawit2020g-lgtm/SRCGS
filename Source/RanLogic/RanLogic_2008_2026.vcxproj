@@ -801,6 +801,14 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClInclude Include=".\Util\s_Util.h" />
+    <ClCompile Include=".\Util\GLFileHash.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_VLD|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='ReleaseD_GFx|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include=".\Util\GLFileHash.h" />
     <ClCompile Include=".\Util\UnityBuildRanLogicUtil.cpp" />
     <None Include=".\Util\nProtect\ggerror.h.txt" />
     <ClCompile Include=".\Util\nProtect\ggsrv.cpp" />

@@ -82,6 +82,7 @@ const bool setTarget_Self_Zone(GLSkillTargetArgv& SkillTargetArgv, const EMIMPAC
 	
 	const D3DXVECTOR3& vMyPosition = pCaster->GetPosition();	
 	const DWORD nTarget = SkillTargetArgv.pNetMsg->btTARNUM;	
+	if ( nTarget > EMTARGET_NET ) return false;
 	for (DWORD _i = 0; _i < nTarget; ++_i )
 	{
 		const EMCROW emCrow = EMCROW(sTARIDS[_i].emCrow);
@@ -110,13 +111,17 @@ const bool setTarget_Self_Zone(GLSkillTargetArgv& SkillTargetArgv, const EMIMPAC
 			continue;
 		}
 
+		if ( btIndex >= (EMTARGET_NET << 1) ) break;
 		sTARIDS[btIndex++] = sTARIDS[_i];
 	}
 
 	// MultiSkill이 존재한다면 유효성검사로 줄어든 타겟수만큼 당긴다;
 	if ( SkillTargetArgv.pNetMsg->btSECONDTARNUM > 0 )
 	{
-		memcpy( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
+		if ( static_cast<size_t>(SkillTargetArgv.pNetMsg->btTARNUM) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) ||
+			static_cast<size_t>(btIndex) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) )
+			return false;
+		memmove( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
 		sTARIDS[ btIndex + SkillTargetArgv.pNetMsg->btSECONDTARNUM ].dwID = 0xFFFFFFFF;			//end mask
 	}
 
@@ -131,6 +136,9 @@ const bool SkillTarget_Spec_Self(GLSkillTargetArgv& SkillTargetArgv, const EMIMP
 	if ( !pLand )
 		return false;
 	
+	if ( SkillTargetArgv.pNetMsg->btTARNUM == 0 )
+		return false;
+
 	STARID* const sTARIDS = SkillTargetArgv.pNetMsg->sTARIDS;
 	const EMCROW emCrow = EMCROW(sTARIDS[0].emCrow);
 	const DWORD dwTargetGaeaID = sTARIDS[0].dwID;
@@ -208,6 +216,7 @@ const bool SkillTarget_Spec_Zone(GLSkillTargetArgv& SkillTargetArgv, const EMIMP
 	
 	BYTE btIndex = 0;	
 	STARID* const sTARIDS = SkillTargetArgv.pNetMsg->sTARIDS;	
+	if ( nTarget > EMTARGET_NET ) return false;
 	for (DWORD _i = 0; _i < nTarget; ++_i )
 	{
 		const EMCROW emCrow = EMCROW(sTARIDS[_i].emCrow);
@@ -236,13 +245,17 @@ const bool SkillTarget_Spec_Zone(GLSkillTargetArgv& SkillTargetArgv, const EMIMP
 			continue;
 		}
 		
+		if ( btIndex >= (EMTARGET_NET << 1) ) break;
 		sTARIDS[btIndex++] = sTARIDS[_i];
 	}
 
 	// MultiSkill이 존재한다면 유효성검사로 줄어든 타겟수만큼 당긴다;
 	if ( SkillTargetArgv.pNetMsg->btSECONDTARNUM > 0 )
 	{
-		memcpy( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
+		if ( static_cast<size_t>(SkillTargetArgv.pNetMsg->btTARNUM) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) ||
+			static_cast<size_t>(btIndex) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) )
+			return false;
+		memmove( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
 		sTARIDS[ btIndex + SkillTargetArgv.pNetMsg->btSECONDTARNUM ].dwID = 0xFFFFFFFF;			//end mask
 	}
 
@@ -289,6 +302,7 @@ const bool SkillTarget_Spec_FanWize(GLSkillTargetArgv& SkillTargetArgv, const EM
 
 	BYTE btIndex = 0;	
 	STARID* sTARIDS = SkillTargetArgv.pNetMsg->sTARIDS;
+	if ( nTarget > EMTARGET_NET ) return false;
 	for (DWORD _i = 0; _i < nTarget; ++_i )
 	{
 		const EMCROW emCrow = EMCROW(sTARIDS[_i].emCrow);
@@ -322,13 +336,17 @@ const bool SkillTarget_Spec_FanWize(GLSkillTargetArgv& SkillTargetArgv, const EM
 			continue;
 		}
 
+		if ( btIndex >= (EMTARGET_NET << 1) ) break;
 		sTARIDS[btIndex++] = sTARIDS[_i];
 	}
 
 	// MultiSkill이 존재한다면 유효성검사로 줄어든 타겟수만큼 당긴다;
 	if ( SkillTargetArgv.pNetMsg->btSECONDTARNUM > 0 )
 	{
-		memcpy( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
+		if ( static_cast<size_t>(SkillTargetArgv.pNetMsg->btTARNUM) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) ||
+			static_cast<size_t>(btIndex) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) )
+			return false;
+		memmove( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
 		sTARIDS[ btIndex + SkillTargetArgv.pNetMsg->btSECONDTARNUM ].dwID = 0xFFFFFFFF;			//end mask
 	}
 
@@ -375,6 +393,7 @@ const bool SetTarget_SelfToSpec_Piercing(GLSkillTargetArgv& SkillTargetArgv, con
 
 	BYTE btIndex = 0;	
 	STARID* sTARIDS = SkillTargetArgv.pNetMsg->sTARIDS;
+	if ( nTarget > EMTARGET_NET ) return false;
 	for (DWORD _i = 0; _i < nTarget; ++_i )
 	{
 		const EMCROW emCrow = EMCROW(sTARIDS[_i].emCrow);
@@ -409,13 +428,17 @@ const bool SetTarget_SelfToSpec_Piercing(GLSkillTargetArgv& SkillTargetArgv, con
 		}
 
 
+		if ( btIndex >= (EMTARGET_NET << 1) ) break;
 		sTARIDS[btIndex++] = sTARIDS[_i];
 	}
 
 	// MultiSkill이 존재한다면 유효성검사로 줄어든 타겟수만큼 당긴다;
 	if ( SkillTargetArgv.pNetMsg->btSECONDTARNUM > 0 )
 	{
-		memcpy( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
+		if ( static_cast<size_t>(SkillTargetArgv.pNetMsg->btTARNUM) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) ||
+			static_cast<size_t>(btIndex) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) )
+			return false;
+		memmove( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
 		sTARIDS[ btIndex + SkillTargetArgv.pNetMsg->btSECONDTARNUM ].dwID = 0xFFFFFFFF;			//end mask
 	}
 
@@ -453,6 +476,7 @@ inline const bool SetTarget_Zone_Zone(GLSkillTargetArgv& SkillTargetArgv, const 
 
 	BYTE btIndex = 0;	
 	STARID* sTARIDS = SkillTargetArgv.pNetMsg->sTARIDS;
+	if ( nTarget > EMTARGET_NET ) return false;
 	for (DWORD _i = 0; _i < nTarget; ++_i )
 	{
 		const EMCROW emCrow = EMCROW(sTARIDS[_i].emCrow);
@@ -482,13 +506,17 @@ inline const bool SetTarget_Zone_Zone(GLSkillTargetArgv& SkillTargetArgv, const 
 		}
 
 
+		if ( btIndex >= (EMTARGET_NET << 1) ) break;
 		sTARIDS[btIndex++] = sTARIDS[_i];
 	}
 
 	// MultiSkill이 존재한다면 유효성검사로 줄어든 타겟수만큼 당긴다;
 	if ( SkillTargetArgv.pNetMsg->btSECONDTARNUM > 0 )
 	{
-		memcpy( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
+		if ( static_cast<size_t>(SkillTargetArgv.pNetMsg->btTARNUM) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) ||
+			static_cast<size_t>(btIndex) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) )
+			return false;
+		memmove( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
 		sTARIDS[ btIndex + SkillTargetArgv.pNetMsg->btSECONDTARNUM ].dwID = 0xFFFFFFFF;			//end mask
 	}
 
@@ -531,6 +559,7 @@ inline const bool SetTarget_Zone_FanWize(GLSkillTargetArgv& SkillTargetArgv, con
 
 	BYTE btIndex = 0;	
 	STARID* sTARIDS = SkillTargetArgv.pNetMsg->sTARIDS;
+	if ( nTarget > EMTARGET_NET ) return false;
 	for (DWORD _i = 0; _i < nTarget; ++_i )
 	{
 		const EMCROW emCrow = EMCROW(sTARIDS[_i].emCrow);
@@ -567,13 +596,17 @@ inline const bool SetTarget_Zone_FanWize(GLSkillTargetArgv& SkillTargetArgv, con
 			continue;
 		}
 
+		if ( btIndex >= (EMTARGET_NET << 1) ) break;
 		sTARIDS[btIndex++] = sTARIDS[_i];
 	}
 
 	// MultiSkill이 존재한다면 유효성검사로 줄어든 타겟수만큼 당긴다;
 	if ( SkillTargetArgv.pNetMsg->btSECONDTARNUM > 0 )
 	{
-		memcpy( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
+		if ( static_cast<size_t>(SkillTargetArgv.pNetMsg->btTARNUM) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) ||
+			static_cast<size_t>(btIndex) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) )
+			return false;
+		memmove( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
 		sTARIDS[ btIndex + SkillTargetArgv.pNetMsg->btSECONDTARNUM ].dwID = 0xFFFFFFFF;			//end mask
 	}
 
@@ -588,6 +621,9 @@ inline const bool SetTarget_Zone_FanWize(GLSkillTargetArgv& SkillTargetArgv, con
 
 const bool setTarget_Self(GLSkillTargetArgv& SkillTargetArgv)
 {
+    if ( !SkillTargetArgv.pNetMsg || !SkillTargetArgv.pNetMsg->IsValidTargetCount() )
+        return false;
+
     static std::set<DWORD> setHackingUser;
 
 	const SKILL::CDATA_LVL& SkillLevelData = SkillTargetArgv.pSkill->m_sAPPLY.sDATA_LVL[SkillTargetArgv.wSkillLevel];
@@ -633,6 +669,9 @@ const bool setTarget_Self(GLSkillTargetArgv& SkillTargetArgv)
 
 const bool setTarget_Spec(GLSkillTargetArgv& SkillTargetArgv)
 {
+    if ( !SkillTargetArgv.pNetMsg || !SkillTargetArgv.pNetMsg->IsValidTargetCount() )
+        return false;
+
     //도발에 걸려있다면 타겟은 무조건 도발대상이어야한다.
     if ( SkillTargetArgv.pChar->IsCheckedSkillFlagSpecial( EMSPECA_TAUNT ) )
     {
@@ -666,6 +705,9 @@ const bool setTarget_Spec(GLSkillTargetArgv& SkillTargetArgv)
 
 const bool setTarget_SelfToSpec(GLSkillTargetArgv& SkillTargetArgv)
 {
+    if ( !SkillTargetArgv.pNetMsg || !SkillTargetArgv.pNetMsg->IsValidTargetCount() )
+        return false;
+
     //도발에 걸려있다면 타겟은 무조건 도발대상이어야한다.
     if ( SkillTargetArgv.pChar->IsCheckedSkillFlagSpecial( EMSPECA_TAUNT ) )
     {
@@ -689,7 +731,10 @@ const bool setTarget_SelfToSpec(GLSkillTargetArgv& SkillTargetArgv)
 }
 
 const bool setTarget_Zone(GLSkillTargetArgv& SkillTargetArgv)
-{	
+{
+    if ( !SkillTargetArgv.pNetMsg || !SkillTargetArgv.pNetMsg->IsValidTargetCount() )
+        return false;
+
     //도발에 걸려있다면 타겟은 무조건 도발대상이어야한다.
     if ( SkillTargetArgv.pChar->IsCheckedSkillFlagSpecial( EMSPECA_TAUNT ) )
     {
@@ -721,6 +766,9 @@ const bool setTarget_Zone(GLSkillTargetArgv& SkillTargetArgv)
 
 const bool setTarget_Land(GLSkillTargetArgv& SkillTargetArgv)
 {
+	if ( !SkillTargetArgv.pNetMsg || !SkillTargetArgv.pNetMsg->IsValidTargetCount() )
+		return false;
+
 	GLChar* const pCaster = SkillTargetArgv.pChar;
 	GLLandMan* const pLand(pCaster->GetLandMan());
 	if ( !pLand )
@@ -751,6 +799,7 @@ const bool setTarget_Land(GLSkillTargetArgv& SkillTargetArgv)
 
 	BYTE btIndex = 0;	
 	STARID* sTARIDS = SkillTargetArgv.pNetMsg->sTARIDS;
+	if ( nTarget > EMTARGET_NET ) return false;
 	for (DWORD _i = 0; _i < nTarget; ++_i )
 	{
 		const EMCROW emCrow = EMCROW(sTARIDS[_i].emCrow);
@@ -779,13 +828,17 @@ const bool setTarget_Land(GLSkillTargetArgv& SkillTargetArgv)
 			continue;
 		}
 
+		if ( btIndex >= (EMTARGET_NET << 1) ) break;
 		sTARIDS[btIndex++] = sTARIDS[_i];
 	}
 
 	// MultiSkill이 존재한다면 유효성검사로 줄어든 타겟수만큼 당긴다;
 	if ( SkillTargetArgv.pNetMsg->btSECONDTARNUM > 0 )
 	{
-		memcpy( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
+		if ( static_cast<size_t>(SkillTargetArgv.pNetMsg->btTARNUM) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) ||
+			static_cast<size_t>(btIndex) + static_cast<size_t>(SkillTargetArgv.pNetMsg->btSECONDTARNUM) >= (EMTARGET_NET << 1) )
+			return false;
+		memmove( sTARIDS + btIndex, sTARIDS + SkillTargetArgv.pNetMsg->btTARNUM, sizeof( STARID ) * SkillTargetArgv.pNetMsg->btSECONDTARNUM );
 		sTARIDS[ btIndex + SkillTargetArgv.pNetMsg->btSECONDTARNUM ].dwID = 0xFFFFFFFF;			//end mask
 	}
 

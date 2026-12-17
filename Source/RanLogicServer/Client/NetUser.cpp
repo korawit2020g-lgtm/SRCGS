@@ -9,6 +9,7 @@
 
 #include "../FieldServer/GLGaeaServer.h"
 #include "./NetUser.h"
+#include "../Util/SecurityAuditLog.h"
 
 // ----------------------------------------------------------------------------
 #include "../../SigmaCore/DebugInclude.h"
@@ -290,6 +291,11 @@ void CNetUser::Reset()
     m_nPacketCount = 0;
     m_cMsgBuffer.clear();
     m_cMsgBuffer.set_capacity(PACKET_LOG_SIZE);
+    m_ullRcvWindowStartMs = 0;
+    m_dwRcvChunksInSec = 0;
+    m_ullMsgWindowStartMs = 0;
+    m_dwMsgsInSec = 0;
+    m_bMsgRateExceeded = false;
 
     m_wAge = 0;    
     m_Country = wb::UNKNOWN_COUNTRY;
@@ -383,6 +389,42 @@ int CNetUser::addRcvMsg(void* pMsg, DWORD dwSize)
 	}
 
 	// The capacity check and append must hold the SAME parser lock.
+	if (m_SlotType == net::SLOT_CLIENT)
+	{
+		bool bRateExceeded = false;
+		DWORD dwChunksInSec = 0;
+		const ULONGLONG ullNow = ::GetTickCount64();
+
+		lockOn();
+		if (m_SlotType == net::SLOT_CLIENT)
+		{
+			if (m_ullRcvWindowStartMs == 0 || (ullNow - m_ullRcvWindowStartMs) >= RCV_RATE_WINDOW_MS)
+			{
+				m_ullRcvWindowStartMs = ullNow;
+				m_dwRcvChunksInSec = 1;
+			}
+			else
+			{
+				++m_dwRcvChunksInSec;
+				if (m_dwRcvChunksInSec > MAX_RCV_CHUNKS_PER_SEC)
+				{
+					bRateExceeded = true;
+					dwChunksInSec = m_dwRcvChunksInSec;
+				}
+			}
+		}
+		lockOff();
+
+		if (bRateExceeded)
+		{
+			SecurityAudit::LogNetworkSecurity(sc::string::format(
+				"event=RCV_RATE_LIMIT server=NetUser slot=-1 ip=%1% user=%2% userDbNum=%3% chaDbNum=%4% msgType=0 size=%5% chunksPerSec=%6% action=disconnect",
+				GetIP(), GetUserID(), UserDbNum(), GetChaDbNum(), dwSize, dwChunksInSec));
+			return NET_ERROR;
+		}
+	}
+
+	// The capacity check and append must hold the SAME parser lock.
 	if (m_pRcvManager->addRcvMsg(pMsg, (int)dwSize) < 0)
 	{
 		sc::writeLogError(sc::string::format(
@@ -404,6 +446,44 @@ void* CNetUser::getRcvMsg()
                 "SECURITY_PACKET action=disconnect reason=%1% ip=%2% account=%3% character=%4% size=%5% type=%6%",
                 m_pRcvManager->getError(), GetIP(), GetUserID(), GetChaDbNum(),
                 m_pRcvManager->getErrorSize(), m_pRcvManager->getErrorType()));
+        if (result && m_SlotType == net::SLOT_CLIENT)
+        {
+            bool bRateExceeded = false;
+            DWORD dwMsgsInSec = 0;
+            const ULONGLONG ullNow = ::GetTickCount64();
+
+            lockOn();
+            if (m_SlotType == net::SLOT_CLIENT)
+            {
+                if (m_ullMsgWindowStartMs == 0 || (ullNow - m_ullMsgWindowStartMs) >= RCV_RATE_WINDOW_MS)
+                {
+                    m_ullMsgWindowStartMs = ullNow;
+                    m_dwMsgsInSec = 1;
+                }
+                else
+                {
+                    ++m_dwMsgsInSec;
+                    if (m_dwMsgsInSec > MAX_RCV_MSGS_PER_SEC)
+                    {
+                        bRateExceeded = true;
+                        dwMsgsInSec = m_dwMsgsInSec;
+                        m_bMsgRateExceeded = true;
+                    }
+                }
+            }
+            lockOff();
+
+            if (bRateExceeded)
+            {
+                NET_MSG_GENERIC* pNmg = static_cast<NET_MSG_GENERIC*>(result);
+                SecurityAudit::LogNetworkSecurity(sc::string::format(
+                    "event=MSG_RATE_LIMIT server=NetUser slot=-1 ip=%1% user=%2% userDbNum=%3% chaDbNum=%4% msgType=%5% size=%6% msgsPerSec=%7% action=disconnect",
+                    GetIP(), GetUserID(), UserDbNum(), GetChaDbNum(),
+                    pNmg ? pNmg->nType : 0, pNmg ? pNmg->Size() : 0, dwMsgsInSec));
+                m_pRcvManager->resetPosition();
+                return NULL;
+            }
+        }
         return result;
 	}
 	else
@@ -423,6 +503,8 @@ void CNetUser::SetSocket(SOCKET s)
 
 int CNetUser::GetReceiveError()
 {
+    if (m_bMsgRateExceeded)
+        return 100;
     return m_pRcvManager->getError();
 }
 
