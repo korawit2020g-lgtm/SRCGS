@@ -609,7 +609,7 @@ namespace gsfeature
 		// Procedural two-handed fishing upper-body & arm IK applied onto the relaxed AN_PLACID skeleton.
 		// Runs on main thread right before character/shadow rendering (100% thread-safe on swapped m_pSkeleton).
 		static void ApplyFishingSkeletonPose(
-			const DxSkinChar* pSkinChar,
+			DxSkinChar* pSkinChar,
 			const SFishingVisualState& st)
 		{
 			if (!pSkinChar || !st.bActive)
@@ -791,9 +791,9 @@ namespace gsfeature
 			// 2) Compute natural waist-level Right Hand grip target & Rod orientation
 			const D3DXVECTOR3 vWaitRHand =
 				pRS
-				+ vFwd * (0.42f * armSpanR)
-				- vUp * (0.50f * armSpanR)
-				- vRight * (0.22f * armSpanR);
+				+ vFwd * (0.44f * armSpanR)
+				- vUp * (0.46f * armSpanR)
+				- vRight * (0.14f * armSpanR);
 
 			D3DXVECTOR3 vRHandTarget = vWaitRHand;
 			D3DXVECTOR3 vRPole = -vUp * 0.88f + vRight * 0.45f - vFwd * 0.18f;
@@ -802,14 +802,14 @@ namespace gsfeature
 			{
 				const D3DXVECTOR3 vWindupRHand =
 					pRS
-					+ vFwd * (0.26f * armSpanR)
+					+ vFwd * (0.28f * armSpanR)
 					+ vUp * (0.24f * armSpanR)
 					+ vRight * (0.04f * armSpanR);
 				const D3DXVECTOR3 vFollowRHand =
 					pRS
 					+ vFwd * (0.64f * armSpanR)
 					- vUp * (0.30f * armSpanR)
-					- vRight * (0.18f * armSpanR);
+					- vRight * (0.12f * armSpanR);
 
 				if (p < 0.35f)
 				{
@@ -850,9 +850,9 @@ namespace gsfeature
 				float pull = sinf(p * 3.1415926f);
 				vRHandTarget =
 					pRS
-					+ vFwd * (0.40f * armSpanR)
-					- vUp * ((0.36f - 0.12f * pull) * armSpanR)
-					- vRight * (0.20f * armSpanR);
+					+ vFwd * (0.42f * armSpanR)
+					- vUp * ((0.34f - 0.12f * pull) * armSpanR)
+					- vRight * (0.14f * armSpanR);
 			}
 
 			// Solve Right Arm 2-Bone IK so Right Hand cleanly grips the rod handle!
@@ -869,7 +869,8 @@ namespace gsfeature
 			const float sp = sinf(pitchRad);
 			const D3DXVECTOR3 vRodFwd = vFwd * cp + vUp * sp;
 			const D3DXVECTOR3 vRodUp = vUp * cp - vFwd * sp;
-			const D3DXVECTOR3 vRodOrigin = vActualRHand - vRodUp * 0.12f;
+			// Offset rod origin slightly forward so right hand wraps cleanly around rear cork handle & butt never clips shirt!
+			const D3DXVECTOR3 vRodOrigin = vActualRHand + vRodFwd * 0.65f - vRodUp * 0.08f;
 
 			// Gently orient Right Hand palm forward along rod shaft (clamped so wrist never twists)
 			DxBoneTransMaintain* pRFinger2 = FindBoneFlex(pSkel, "Bip01_R_Finger2");
@@ -887,15 +888,15 @@ namespace gsfeature
 			// 3) Compute Left Hand target: supports spinning reel handle (or lower butt during cast; cranks reel during reeling!)
 			D3DXVECTOR3 vLHandTarget =
 				vRodOrigin
-				+ vRodFwd * (0.28f * armSpanL)
-				- vRodUp * (0.15f * armSpanL)
-				- vRight * (0.11f * armSpanL);
+				+ vRodFwd * 1.15f
+				- vRodUp * 0.80f
+				- vRight * 0.50f;
 			D3DXVECTOR3 vLPole = -vUp * 0.88f - vRight * 0.45f - vFwd * 0.18f;
 
 			if (st.byPhase == FISHING_PHASE_CASTING)
 			{
 				// Two-handed cast: left hand guides the lower butt grip smoothly then meets the reel
-				const D3DXVECTOR3 vButtTarget = vRodOrigin - vRodFwd * (0.26f * armSpanL) - vRight * (0.04f * armSpanL);
+				const D3DXVECTOR3 vButtTarget = vRodOrigin - vRodFwd * 1.45f - vRight * 0.18f;
 				if (p < 0.65f)
 				{
 					vLHandTarget = vButtTarget;
@@ -911,12 +912,12 @@ namespace gsfeature
 			{
 				// Animated circular reel-cranking motion with the left hand!
 				const float crankAng = t * 14.0f;
-				const float crankR = 0.095f * armSpanL;
+				const float crankR = 0.52f;
 				vLHandTarget =
 					vRodOrigin
-					+ vRodFwd * (0.28f * armSpanL + cosf(crankAng) * crankR)
-					- vRodUp * (0.18f * armSpanL - sinf(crankAng) * crankR)
-					- vRight * (0.13f * armSpanL);
+					+ vRodFwd * (1.20f + cosf(crankAng) * crankR)
+					- vRodUp * (0.90f - sinf(crankAng) * crankR)
+					- vRight * 0.58f;
 			}
 
 			// Solve Left Arm 2-Bone IK!
@@ -940,6 +941,9 @@ namespace gsfeature
 					RotateBonesAroundPivot(pSkel, kLeftHandBones, _countof(kLeftHandBones), vActualLHand, rotLWrist);
 				}
 			}
+
+			// CRITICAL: Rebuild all CharPart GPU skinning bone-palette matrices from the newly posed skeleton!
+			pSkinChar->RecalculateBoneMatricesFromCurrentSkeleton();
 		}
 
 		// Opaque 3D Pass: Renders Blender-sculpted Fishing Rod (with live vertex bending), 3D Bobber, 3D Leaping Fish & Line.
@@ -966,8 +970,9 @@ namespace gsfeature
 			ComputeRodKinematics(st, pitchRad, bendDown, bendSide);
 
 			const D3DXVECTOR3 vUpWorld(0.0f, 1.0f, 0.0f);
+			const D3DXVECTOR3 vRodFwd = vDir * cosf(pitchRad) + vUpWorld * sinf(pitchRad);
 			const D3DXVECTOR3 vRodUp = vUpWorld * cosf(pitchRad) - vDir * sinf(pitchRad);
-			const D3DXVECTOR3 rodOrigin = handPos - vRodUp * 0.12f;
+			const D3DXVECTOR3 rodOrigin = handPos + vRodFwd * 0.65f - vRodUp * 0.08f;
 
 			D3DXMATRIX matRodWorld = BuildRodWorldMatrix(rodOrigin, vDir, pitchRad);
 

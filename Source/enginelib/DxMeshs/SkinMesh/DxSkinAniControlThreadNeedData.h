@@ -103,6 +103,7 @@ public:
 	const D3DXMATRIXA16* GetBoneMatrices() const;
 
 	void SwapBoneMatrices( float fElapsedTime );
+	void RecalculateUsedFromCurrentSkeleton();
 
 
 	// Ghosting

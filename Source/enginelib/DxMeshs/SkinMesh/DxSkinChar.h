@@ -170,6 +170,8 @@ public:
 
 
 	// const
+	void RecalculateBoneMatricesFromCurrentSkeleton();
+
 	virtual const DxSkeletonMaintain* GetSkeletonMaintain() const override
 	{ 
 		return m_spSkinAniControlThread->GetSkeletonMaintain(); 

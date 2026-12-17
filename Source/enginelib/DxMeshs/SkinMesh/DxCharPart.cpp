@@ -2263,6 +2263,12 @@ const D3DXMATRIXA16* DxCharPart::GetBoneMatrices() const
 	return m_spCharPartBoneMatrices->GetBoneMatrices();
 }
 
+void DxCharPart::RecalculateBoneMatricesFromCurrentSkeleton()
+{
+	if ( m_spCharPartBoneMatrices.get() )
+		m_spCharPartBoneMatrices->RecalculateUsedFromCurrentSkeleton();
+}
+
 void DxCharPart::GhostingON( BOOL bGhosting, float fLifeTime )
 {
 	if ( !m_spCharPartBoneMatrices.get() )

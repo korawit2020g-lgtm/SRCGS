@@ -232,6 +232,7 @@ public:
 	//void CreateEffRenderTarget();
 
 	const D3DXMATRIXA16*	GetBoneMatrices() const;//	{ return m_arrayBoneMatrices; }
+	void RecalculateBoneMatricesFromCurrentSkeleton();
 
 	const DxSkinPiece* GetSkinPiece() const		{ return m_rSkinPiece; }
 

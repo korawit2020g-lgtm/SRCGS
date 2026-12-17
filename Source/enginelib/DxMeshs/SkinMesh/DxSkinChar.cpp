@@ -2348,6 +2348,14 @@ void DxSkinChar::SetPosOffset( const D3DXVECTOR3& vPosOffset )
 	}
 }
 
+void DxSkinChar::RecalculateBoneMatricesFromCurrentSkeleton()
+{
+	for ( int i = 0; i < PIECE_SIZE; ++i )
+	{
+		m_PartArray[i].RecalculateBoneMatricesFromCurrentSkeleton();
+	}
+}
+
 void DxSkinChar::RenderMaterialOpaque( const LPDIRECT3DDEVICEQ pd3dDevice, float fAlpha )
 {
 	// 렌더시 필수 요소가 있는가~?

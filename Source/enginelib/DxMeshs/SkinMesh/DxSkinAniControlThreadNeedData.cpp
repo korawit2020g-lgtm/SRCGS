@@ -186,6 +186,19 @@ void CharPartBoneMatrices::CaculateBoneMatrices( const SMeshContainer& sMeshCont
 	}
 }
 
+void CharPartBoneMatrices::RecalculateUsedFromCurrentSkeleton()
+{
+	if ( !m_rMeshContainer || !m_spSkinAniControlThread )
+		return;
+	const DxSkeletonMaintain* pSkel = m_spSkinAniControlThread->GetSkeletonMaintain();
+	if ( !pSkel || !pSkel->IsActiveBone() )
+		return;
+	if ( m_dwUsedIndex < m_vecarrayBoneMatrices.size() && m_vecarrayBoneMatrices[m_dwUsedIndex] )
+	{
+		CaculateBoneMatrices( *m_rMeshContainer, m_vecarrayBoneMatrices[m_dwUsedIndex], *pSkel );
+	}
+}
+
 void CharPartBoneMatrices::FrameMove_PureThread()
 {
 	// Bone Matrices °è»ê
