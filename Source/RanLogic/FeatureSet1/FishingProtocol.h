@@ -171,6 +171,8 @@ namespace gsfeature
 		char        szLastReward[64];
 		bool        bLastRare;
 		float       fLastMsgTimer;
+		mutable const void* pLastPosedSkel;
+		mutable float       fLastPoseTotalElapsed;
 
 		SFishingVisualState()
 		{
@@ -195,6 +197,8 @@ namespace gsfeature
 			memset(szLastReward, 0, sizeof(szLastReward));
 			bLastRare = false;
 			fLastMsgTimer = 0.0f;
+			pLastPosedSkel = NULL;
+			fLastPoseTotalElapsed = -1.0f;
 		}
 	};
 }

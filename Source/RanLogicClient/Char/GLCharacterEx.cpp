@@ -2100,6 +2100,9 @@ HRESULT GLCharacter::Render ( LPDIRECT3DDEVICEQ pd3dDevice, DxLandMan* pLandMan 
 	//}
 
     //
+	if ( m_sFishing.bActive )
+		gsfeature::FishingVisualRenderer::ApplyFishingSkeletonPose( pRenderChar, m_sFishing );
+
  	UpdateCharPos_RenderChar( pd3dDevice, bHALF_VISIBLE );
 
 	if ( m_sFishing.bActive )
@@ -2209,6 +2212,8 @@ HRESULT GLCharacter::RenderShadow ( LPDIRECT3DDEVICEQ pd3dDevice, BOOL bWorldSys
 		//}
 		//else
 		//{
+			if ( m_sFishing.bActive )
+				gsfeature::FishingVisualRenderer::ApplyFishingSkeletonPose( pRenderChar, m_sFishing );
 			DxShadowMap::GetInstance().RenderShadowCharMob ( pRenderChar, GetTransMatrix(), pd3dDevice, bWorldSystemOLD );
 		//}
 	}

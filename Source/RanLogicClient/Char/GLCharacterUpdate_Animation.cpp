@@ -170,27 +170,16 @@ HRESULT GLCharacter::UpdateAnimation ( float fTime, float fElapsedTime, const EM
 
 			if ( m_sFishing.bActive )
 			{
-				// Standing pole-holding fishing stance (works across all classes with safe fallback)
-				if ( m_sFishing.byPhase == gsfeature::FISHING_PHASE_CASTING &&
-					 pRenderChar->GETANI( AN_ATTACK, AN_SUB_SPEAR ) )
-				{
-					emMType = AN_ATTACK;
-					emSType = AN_SUB_SPEAR;
-				}
-				else if ( pRenderChar->GETANI( AN_GUARD_N, AN_SUB_SPEAR ) )
-				{
-					emMType = AN_GUARD_N;
-					emSType = AN_SUB_SPEAR;
-				}
-				else if ( pRenderChar->GETANI( AN_GUARD_N, AN_SUB_STICK ) )
-				{
-					emMType = AN_GUARD_N;
-					emSType = AN_SUB_STICK;
-				}
-				else if ( pRenderChar->GETANI( AN_PLACID, AN_SUB_NONE ) )
+				// Relaxed upright standing base pose (feet naturally together, no wide combat guard!).
+				// Upper body, arms, casting whip, and reeling crank are posed procedurally via 2-bone IK.
+				if ( pRenderChar->GETANI( AN_PLACID, AN_SUB_NONE ) )
 				{
 					emMType = AN_PLACID;
 					emSType = AN_SUB_NONE;
+				}
+				else if ( pRenderChar->GETANI( AN_PLACID, emSType ) )
+				{
+					emMType = AN_PLACID;
 				}
 			}
 

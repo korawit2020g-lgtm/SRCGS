@@ -1954,26 +1954,14 @@ HRESULT GLCharClient::UpdateAnimation ( float fTime, float fElapsedTime )
 
 			if ( m_sFishing.bActive )
 			{
-				if ( m_sFishing.byPhase == gsfeature::FISHING_PHASE_CASTING &&
-					 pRenderChar->GETANI( AN_ATTACK, AN_SUB_SPEAR ) )
-				{
-					emMType = AN_ATTACK;
-					emSType = AN_SUB_SPEAR;
-				}
-				else if ( pRenderChar->GETANI( AN_GUARD_N, AN_SUB_SPEAR ) )
-				{
-					emMType = AN_GUARD_N;
-					emSType = AN_SUB_SPEAR;
-				}
-				else if ( pRenderChar->GETANI( AN_GUARD_N, AN_SUB_STICK ) )
-				{
-					emMType = AN_GUARD_N;
-					emSType = AN_SUB_STICK;
-				}
-				else if ( pRenderChar->GETANI( AN_PLACID, AN_SUB_NONE ) )
+				if ( pRenderChar->GETANI( AN_PLACID, AN_SUB_NONE ) )
 				{
 					emMType = AN_PLACID;
 					emSType = AN_SUB_NONE;
+				}
+				else if ( pRenderChar->GETANI( AN_PLACID, emSType ) )
+				{
+					emMType = AN_PLACID;
 				}
 			}
 
@@ -3263,6 +3251,9 @@ HRESULT GLCharClient::Render ( LPDIRECT3DDEVICEQ pd3dDevice, CLIPVOLUME &cv, BOO
         return S_OK;
 	}
 
+	if ( m_sFishing.bActive )
+		gsfeature::FishingVisualRenderer::ApplyFishingSkeletonPose( pRenderChar, m_sFishing );
+
 	//if ( pLandMan )
 	//{
 	//	CalculateAmbientColor( pd3dDevice, pLandMan, GetPosition() );
@@ -3543,8 +3534,12 @@ HRESULT GLCharClient::RenderShadow ( LPDIRECT3DDEVICEQ pd3dDevice, CLIPVOLUME &c
 	if ( (pRenderChar = m_pTransformSet->GetTransformSkinChar(m_sHALLUCINATE.dwTransformID, m_sHALLUCINATE.bTransform)) == NULL )
 		pRenderChar = m_pSkinChar;		
 
-	if ( pRenderChar )	
+	if ( pRenderChar )
+	{
+		if ( m_sFishing.bActive )
+			gsfeature::FishingVisualRenderer::ApplyFishingSkeletonPose( pRenderChar, m_sFishing );
 		hr = DxShadowMap::GetInstance().RenderShadowCharMob ( pRenderChar, GetTransMatrix(), pd3dDevice, bWorldSystemOLD );
+	}
 	
 	if ( FAILED(hr) )
         return hr;

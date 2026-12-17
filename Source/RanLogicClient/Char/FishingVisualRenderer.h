@@ -287,6 +287,145 @@ namespace gsfeature
 			m_bWaterTexAttempted = false;
 		}
 
+		static DxBoneTransMaintain* FindBoneFlex(const DxSkeletonMaintain* pSkel, const char* szUnder)
+		{
+			if (!pSkel || !szUnder) return NULL;
+			const DxBoneTransMaintain* p = pSkel->FindBone(TSTRING(szUnder));
+			if (p) return const_cast<DxBoneTransMaintain*>(p);
+			// Fallback: space-separated Biped bone naming
+			std::string alt(szUnder);
+			for (size_t i = 0; i < alt.size(); ++i)
+				if (alt[i] == '_') alt[i] = ' ';
+			p = pSkel->FindBone(TSTRING(alt.c_str()));
+			return const_cast<DxBoneTransMaintain*>(p);
+		}
+
+		static D3DXVECTOR3 GetBonePos(const DxBoneTransMaintain* pBone)
+		{
+			return D3DXVECTOR3(pBone->m_matCombined._41, pBone->m_matCombined._42, pBone->m_matCombined._43);
+		}
+
+		static D3DXMATRIX BuildShortestArcMatrix(const D3DXVECTOR3& fromDirIn, const D3DXVECTOR3& toDirIn, float maxAngleRad = 3.1415926f)
+		{
+			D3DXVECTOR3 a, b;
+			D3DXVec3Normalize(&a, &fromDirIn);
+			D3DXVec3Normalize(&b, &toDirIn);
+			float d = D3DXVec3Dot(&a, &b);
+			if (d > 0.99999f)
+			{
+				D3DXMATRIX id;
+				D3DXMatrixIdentity(&id);
+				return id;
+			}
+			D3DXVECTOR3 axis;
+			if (d < -0.99999f)
+			{
+				D3DXVECTOR3 ortho = (fabsf(a.y) < 0.9f) ? D3DXVECTOR3(0, 1, 0) : D3DXVECTOR3(1, 0, 0);
+				D3DXVec3Cross(&axis, &a, &ortho);
+				D3DXVec3Normalize(&axis, &axis);
+				float ang = (std::min)(3.1415926f, maxAngleRad);
+				D3DXMATRIX m;
+				D3DXMatrixRotationAxis(&m, &axis, ang);
+				return m;
+			}
+			D3DXVec3Cross(&axis, &a, &b);
+			float axisLen = D3DXVec3Length(&axis);
+			if (axisLen < 1e-6f)
+			{
+				D3DXMATRIX id;
+				D3DXMatrixIdentity(&id);
+				return id;
+			}
+			axis /= axisLen;
+			float ang = acosf((std::max)(-1.0f, (std::min)(1.0f, d)));
+			if (ang > maxAngleRad) ang = maxAngleRad;
+			D3DXMATRIX m;
+			D3DXMatrixRotationAxis(&m, &axis, ang);
+			return m;
+		}
+
+		static void RotateBonesAroundPivot(
+			const DxSkeletonMaintain* pSkel,
+			const char* const* boneNames,
+			size_t boneCount,
+			const D3DXVECTOR3& pivot,
+			const D3DXMATRIX& rotMat)
+		{
+			D3DXMATRIX mToOrigin, mFromOrigin, mDelta;
+			D3DXMatrixTranslation(&mToOrigin, -pivot.x, -pivot.y, -pivot.z);
+			D3DXMatrixTranslation(&mFromOrigin, pivot.x, pivot.y, pivot.z);
+			D3DXMatrixMultiply(&mDelta, &mToOrigin, &rotMat);
+			D3DXMatrixMultiply(&mDelta, &mDelta, &mFromOrigin);
+
+			for (size_t i = 0; i < boneCount; ++i)
+			{
+				DxBoneTransMaintain* pB = FindBoneFlex(pSkel, boneNames[i]);
+				if (pB)
+				{
+					D3DXMATRIXA16 out;
+					D3DXMatrixMultiply(&out, &pB->m_matCombined, &mDelta);
+					pB->m_matCombined = out;
+				}
+			}
+		}
+
+		static void SolveTwoBoneArmIK(
+			const DxSkeletonMaintain* pSkel,
+			const char* szUpper,
+			const char* szFore,
+			const char* szHand,
+			const char* const* upperSubtree,
+			size_t upperCount,
+			const char* const* foreSubtree,
+			size_t foreCount,
+			const D3DXVECTOR3& targetHand,
+			const D3DXVECTOR3& poleHint)
+		{
+			DxBoneTransMaintain* pU = FindBoneFlex(pSkel, szUpper);
+			DxBoneTransMaintain* pF = FindBoneFlex(pSkel, szFore);
+			DxBoneTransMaintain* pH = FindBoneFlex(pSkel, szHand);
+			if (!pU || !pF || !pH) return;
+
+			const D3DXVECTOR3 pS = GetBonePos(pU);
+			const D3DXVECTOR3 pE = GetBonePos(pF);
+			const D3DXVECTOR3 pHPos = GetBonePos(pH);
+
+			const float L1 = D3DXVec3Length(&(pE - pS));
+			const float L2 = D3DXVec3Length(&(pHPos - pE));
+			if (L1 < 0.05f || L2 < 0.05f) return;
+
+			D3DXVECTOR3 toTarget = targetHand - pS;
+			float dist = D3DXVec3Length(&toTarget);
+			const float minReach = fabsf(L1 - L2) + 0.08f;
+			const float maxReach = (L1 + L2) * 0.965f;
+			if (dist < 0.001f) toTarget = D3DXVECTOR3(0.0f, -1.0f, 0.0f);
+			else toTarget /= dist;
+
+			const float clampedDist = (std::max)(minReach, (std::min)(maxReach, dist));
+			const D3DXVECTOR3 clampedTarget = pS + toTarget * clampedDist;
+
+			// Analytical elbow point in the (toTarget, poleOrtho) plane
+			D3DXVECTOR3 poleOrtho = poleHint - toTarget * D3DXVec3Dot(&poleHint, &toTarget);
+			if (D3DXVec3LengthSq(&poleOrtho) < 1e-5f)
+				poleOrtho = D3DXVECTOR3(0.0f, -1.0f, 0.0f) - toTarget * (-toTarget.y);
+			D3DXVec3Normalize(&poleOrtho, &poleOrtho);
+
+			const float a = (L1 * L1 - L2 * L2 + clampedDist * clampedDist) / (2.0f * clampedDist);
+			const float hSq = (std::max)(0.0f, L1 * L1 - a * a);
+			const float h = sqrtf(hSq);
+			const D3DXVECTOR3 desiredE = pS + toTarget * a + poleOrtho * h;
+
+			// Step 1: Rotate entire arm subtree around shoulder pivot so forearm joint hits desiredE
+			D3DXMATRIX rotUpper = BuildShortestArcMatrix(pE - pS, desiredE - pS);
+			RotateBonesAroundPivot(pSkel, upperSubtree, upperCount, pS, rotUpper);
+
+			// Step 2: Rotate forearm + hand + fingers around new elbow pivot so hand hits clampedTarget
+			const D3DXVECTOR3 newE = GetBonePos(pF);
+			const D3DXVECTOR3 newH = GetBonePos(pH);
+			D3DXMATRIX rotFore = BuildShortestArcMatrix(newH - newE, clampedTarget - newE);
+			RotateBonesAroundPivot(pSkel, foreSubtree, foreCount, newE, rotFore);
+		}
+
 		static D3DXVECTOR3 GetRightHandPos(const DxSkinChar* pSkinChar, const D3DXVECTOR3& vCharPos, const D3DXVECTOR3& vDir)
 		{
 			if (pSkinChar)
@@ -294,15 +433,10 @@ namespace gsfeature
 				const DxSkeletonMaintain* pSkel = pSkinChar->GetSkeletonMaintain();
 				if (pSkel && pSkel->IsActiveBone())
 				{
-					const DxBoneTransMaintain* pBone = pSkel->FindBone(TSTRING(_T("Bip01 R Hand")));
-					if (!pBone) pBone = pSkel->FindBone(TSTRING(_T("Bip01_R_Hand")));
+					const DxBoneTransMaintain* pBone = FindBoneFlex(pSkel, "Bip01_R_Hand");
 					if (pBone)
 					{
-						D3DXVECTOR3 bonePos(
-							pBone->m_matCombined._41,
-							pBone->m_matCombined._42,
-							pBone->m_matCombined._43);
-						// Sanity check bone is near character
+						D3DXVECTOR3 bonePos = GetBonePos(pBone);
 						const float dx = bonePos.x - vCharPos.x;
 						const float dy = bonePos.y - vCharPos.y;
 						const float dz = bonePos.z - vCharPos.z;
@@ -314,9 +448,9 @@ namespace gsfeature
 			// Fallback natural right-hand position relative to character
 			D3DXVECTOR3 vRight(vDir.z, 0.0f, -vDir.x);
 			return D3DXVECTOR3(
-				vCharPos.x + vDir.x * 2.6f + vRight.x * 1.9f,
-				vCharPos.y + 10.2f,
-				vCharPos.z + vDir.z * 2.6f + vRight.z * 1.9f);
+				vCharPos.x + vDir.x * 2.4f + vRight.x * 0.8f,
+				vCharPos.y + 10.6f,
+				vCharPos.z + vDir.z * 2.4f + vRight.z * 0.8f);
 		}
 
 		static void ComputeRodKinematics(
@@ -330,7 +464,7 @@ namespace gsfeature
 				? (std::max)(0.0f, (std::min)(1.0f, st.fPhaseElapsed / st.fPhaseDuration))
 				: 0.0f;
 
-			outPitchRad = 0.44f; // ~25 deg upward
+			outPitchRad = 0.40f; // ~23 deg calm angling elevation
 			outBendDown = 1.4f;
 			outBendSide = 0.0f;
 
@@ -340,22 +474,22 @@ namespace gsfeature
 				if (p < 0.35f)
 				{
 					float u = p / 0.35f;
-					outPitchRad = 0.44f + 0.68f * sinf(u * 1.5707963f); // whip back
+					outPitchRad = 0.40f + 0.74f * sinf(u * 1.5707963f); // smooth overhead wind-up
 					outBendDown = -2.2f * u;
 				}
 				else
 				{
 					float u = (p - 0.35f) / 0.65f;
 					float ease = 1.0f - (1.0f - u) * (1.0f - u);
-					outPitchRad = 1.12f - 0.80f * ease; // snap forward
-					outBendDown = 3.2f * sinf(u * 3.1415926f) + 1.1f * ease;
+					outPitchRad = 1.14f - 0.74f * ease; // whip forward into resting angle
+					outBendDown = 3.2f * sinf(u * 3.1415926f) + 1.2f * ease;
 				}
 				break;
 
 			case FISHING_PHASE_WAITING:
-				outPitchRad = 0.44f + 0.025f * sinf(t * 1.8f);
-				outBendDown = 1.55f + 0.30f * sinf(t * 2.1f);
-				outBendSide = 0.15f * sinf(t * 1.1f);
+				outPitchRad = 0.40f + 0.022f * sinf(t * 1.6f);
+				outBendDown = 1.55f + 0.28f * sinf(t * 2.1f);
+				outBendSide = 0.14f * sinf(t * 1.1f);
 				break;
 
 			case FISHING_PHASE_BITING:
@@ -366,7 +500,7 @@ namespace gsfeature
 				break;
 
 			case FISHING_PHASE_REELING:
-				outPitchRad = 0.48f + 0.36f * sinf(p * 3.1415926f);
+				outPitchRad = 0.54f + 0.28f * sinf(p * 3.1415926f);
 				outBendDown = 6.2f * (1.0f - 0.72f * p) + 0.8f * sinf(t * 18.0f) * (1.0f - p);
 				outBendSide = 0.6f * sinf(t * 20.0f) * (1.0f - p);
 				break;
@@ -472,6 +606,342 @@ namespace gsfeature
 			return s_inst;
 		}
 
+		// Procedural two-handed fishing upper-body & arm IK applied onto the relaxed AN_PLACID skeleton.
+		// Runs on main thread right before character/shadow rendering (100% thread-safe on swapped m_pSkeleton).
+		static void ApplyFishingSkeletonPose(
+			const DxSkinChar* pSkinChar,
+			const SFishingVisualState& st)
+		{
+			if (!pSkinChar || !st.bActive)
+				return;
+
+			const DxSkeletonMaintain* pSkel = pSkinChar->GetSkeletonMaintain();
+			if (!pSkel || !pSkel->IsActiveBone())
+				return;
+
+			// Idempotency guard: prevent double-rotating the same skeleton buffer when RenderShadow + Render both run
+			if (pSkel == st.pLastPosedSkel && fabsf(st.fTotalElapsed - st.fLastPoseTotalElapsed) < 1e-6f)
+				return;
+			st.pLastPosedSkel = pSkel;
+			st.fLastPoseTotalElapsed = st.fTotalElapsed;
+
+			DxBoneTransMaintain* pSpine1 = FindBoneFlex(pSkel, "Bip01_Spine1");
+			DxBoneTransMaintain* pRU = FindBoneFlex(pSkel, "Bip01_R_UpperArm");
+			DxBoneTransMaintain* pRF = FindBoneFlex(pSkel, "Bip01_R_Forearm");
+			DxBoneTransMaintain* pRH = FindBoneFlex(pSkel, "Bip01_R_Hand");
+			DxBoneTransMaintain* pLU = FindBoneFlex(pSkel, "Bip01_L_UpperArm");
+			DxBoneTransMaintain* pLF = FindBoneFlex(pSkel, "Bip01_L_Forearm");
+			DxBoneTransMaintain* pLH = FindBoneFlex(pSkel, "Bip01_L_Hand");
+			if (!pRU || !pRF || !pRH || !pLU || !pLF || !pLH)
+				return;
+
+			static const char* const kRightHandBones[] = {
+				"Bip01_R_Hand", "slot_rhand", "whal_slot",
+				"Bip01_R_Finger0", "Bip01_R_Finger01", "Bip01_R_Finger02", "Bip01_R_Finger0Nub",
+				"Bip01_R_Finger1", "Bip01_R_Finger11", "Bip01_R_Finger12", "Bip01_R_Finger1Nub",
+				"Bip01_R_Finger2", "Bip01_R_Finger21", "Bip01_R_Finger22", "Bip01_R_Finger2Nub",
+				"Bip01_R_Finger3", "Bip01_R_Finger31", "Bip01_R_Finger32", "Bip01_R_Finger3Nub",
+				"Bip01_R_Finger4", "Bip01_R_Finger41", "Bip01_R_Finger42", "Bip01_R_Finger4Nub"
+			};
+			static const char* const kRightForeBones[] = {
+				"Bip01_R_Forearm",
+				"Bip01_R_Hand", "slot_rhand", "whal_slot",
+				"Bip01_R_Finger0", "Bip01_R_Finger01", "Bip01_R_Finger02", "Bip01_R_Finger0Nub",
+				"Bip01_R_Finger1", "Bip01_R_Finger11", "Bip01_R_Finger12", "Bip01_R_Finger1Nub",
+				"Bip01_R_Finger2", "Bip01_R_Finger21", "Bip01_R_Finger22", "Bip01_R_Finger2Nub",
+				"Bip01_R_Finger3", "Bip01_R_Finger31", "Bip01_R_Finger32", "Bip01_R_Finger3Nub",
+				"Bip01_R_Finger4", "Bip01_R_Finger41", "Bip01_R_Finger42", "Bip01_R_Finger4Nub"
+			};
+			static const char* const kRightUpperBones[] = {
+				"Bip01_R_UpperArm", "Bip01_R_Forearm",
+				"Bip01_R_Hand", "slot_rhand", "whal_slot",
+				"Bip01_R_Finger0", "Bip01_R_Finger01", "Bip01_R_Finger02", "Bip01_R_Finger0Nub",
+				"Bip01_R_Finger1", "Bip01_R_Finger11", "Bip01_R_Finger12", "Bip01_R_Finger1Nub",
+				"Bip01_R_Finger2", "Bip01_R_Finger21", "Bip01_R_Finger22", "Bip01_R_Finger2Nub",
+				"Bip01_R_Finger3", "Bip01_R_Finger31", "Bip01_R_Finger32", "Bip01_R_Finger3Nub",
+				"Bip01_R_Finger4", "Bip01_R_Finger41", "Bip01_R_Finger42", "Bip01_R_Finger4Nub"
+			};
+
+			static const char* const kLeftHandBones[] = {
+				"Bip01_L_Hand", "whal",
+				"Bip01_L_Finger0", "Bip01_L_Finger01", "Bip01_L_Finger02", "Bip01_L_Finger0Nub",
+				"Bip01_L_Finger1", "Bip01_L_Finger11", "Bip01_L_Finger12", "Bip01_L_Finger1Nub",
+				"Bip01_L_Finger2", "Bip01_L_Finger21", "Bip01_L_Finger22", "Bip01_L_Finger2Nub",
+				"Bip01_L_Finger3", "Bip01_L_Finger31", "Bip01_L_Finger32", "Bip01_L_Finger3Nub",
+				"Bip01_L_Finger4", "Bip01_L_Finger41", "Bip01_L_Finger42", "Bip01_L_Finger4Nub"
+			};
+			static const char* const kLeftForeBones[] = {
+				"Bip01_L_Forearm",
+				"Bip01_L_Hand", "whal",
+				"Bip01_L_Finger0", "Bip01_L_Finger01", "Bip01_L_Finger02", "Bip01_L_Finger0Nub",
+				"Bip01_L_Finger1", "Bip01_L_Finger11", "Bip01_L_Finger12", "Bip01_L_Finger1Nub",
+				"Bip01_L_Finger2", "Bip01_L_Finger21", "Bip01_L_Finger22", "Bip01_L_Finger2Nub",
+				"Bip01_L_Finger3", "Bip01_L_Finger31", "Bip01_L_Finger32", "Bip01_L_Finger3Nub",
+				"Bip01_L_Finger4", "Bip01_L_Finger41", "Bip01_L_Finger42", "Bip01_L_Finger4Nub"
+			};
+			static const char* const kLeftUpperBones[] = {
+				"Bip01_L_UpperArm", "Bip01_L_Forearm",
+				"Bip01_L_Hand", "whal",
+				"Bip01_L_Finger0", "Bip01_L_Finger01", "Bip01_L_Finger02", "Bip01_L_Finger0Nub",
+				"Bip01_L_Finger1", "Bip01_L_Finger11", "Bip01_L_Finger12", "Bip01_L_Finger1Nub",
+				"Bip01_L_Finger2", "Bip01_L_Finger21", "Bip01_L_Finger22", "Bip01_L_Finger2Nub",
+				"Bip01_L_Finger3", "Bip01_L_Finger31", "Bip01_L_Finger32", "Bip01_L_Finger3Nub",
+				"Bip01_L_Finger4", "Bip01_L_Finger41", "Bip01_L_Finger42", "Bip01_L_Finger4Nub"
+			};
+
+			static const char* const kHeadBones[] = {
+				"Bip01_Neck", "Bip01_Head", "Bip01_HeadNub"
+			};
+			static const char* const kUpperBodyBones[] = {
+				"Bip01_Spine1", "Bip01_Spine2", "Bip01_Neck", "Bip01_Head", "Bip01_HeadNub",
+				"Bip01_R_Clavicle", "Bip01_R_UpperArm", "Bip01_R_Forearm",
+				"Bip01_R_Hand", "slot_rhand", "whal_slot",
+				"Bip01_R_Finger0", "Bip01_R_Finger01", "Bip01_R_Finger02", "Bip01_R_Finger0Nub",
+				"Bip01_R_Finger1", "Bip01_R_Finger11", "Bip01_R_Finger12", "Bip01_R_Finger1Nub",
+				"Bip01_R_Finger2", "Bip01_R_Finger21", "Bip01_R_Finger22", "Bip01_R_Finger2Nub",
+				"Bip01_R_Finger3", "Bip01_R_Finger31", "Bip01_R_Finger32", "Bip01_R_Finger3Nub",
+				"Bip01_R_Finger4", "Bip01_R_Finger41", "Bip01_R_Finger42", "Bip01_R_Finger4Nub",
+				"Bip01_L_Clavicle", "Bip01_L_UpperArm", "Bip01_L_Forearm",
+				"Bip01_L_Hand", "whal",
+				"Bip01_L_Finger0", "Bip01_L_Finger01", "Bip01_L_Finger02", "Bip01_L_Finger0Nub",
+				"Bip01_L_Finger1", "Bip01_L_Finger11", "Bip01_L_Finger12", "Bip01_L_Finger1Nub",
+				"Bip01_L_Finger2", "Bip01_L_Finger21", "Bip01_L_Finger22", "Bip01_L_Finger2Nub",
+				"Bip01_L_Finger3", "Bip01_L_Finger31", "Bip01_L_Finger32", "Bip01_L_Finger3Nub",
+				"Bip01_L_Finger4", "Bip01_L_Finger41", "Bip01_L_Finger42", "Bip01_L_Finger4Nub"
+			};
+
+			// Orthonormal character world frame (Left-Handed DX9: vRight = Up x Fwd)
+			D3DXVECTOR3 vFwd(st.fDirX, 0.0f, st.fDirZ);
+			if (D3DXVec3LengthSq(&vFwd) < 0.0001f) vFwd = D3DXVECTOR3(0.0f, 0.0f, 1.0f);
+			D3DXVec3Normalize(&vFwd, &vFwd);
+			const D3DXVECTOR3 vUp(0.0f, 1.0f, 0.0f);
+			D3DXVECTOR3 vRight;
+			D3DXVec3Cross(&vRight, &vUp, &vFwd);
+			D3DXVec3Normalize(&vRight, &vRight);
+
+			const float t = st.fTotalElapsed;
+			const float p = (st.fPhaseDuration > 0.01f)
+				? (std::max)(0.0f, (std::min)(1.0f, st.fPhaseElapsed / st.fPhaseDuration))
+				: 0.0f;
+
+			float pitchRad = 0.40f, bendDown = 1.4f, bendSide = 0.0f;
+			ComputeRodKinematics(st, pitchRad, bendDown, bendSide);
+
+			// 1) Gentle natural angler torso twist & lean (positive Y yaw = left shoulder slightly forward toward reel)
+			float torsoYaw = 0.14f;
+			float torsoPitch = 0.04f + 0.012f * sinf(t * 1.6f); // positive around vRight = slight forward lean
+			if (st.byPhase == FISHING_PHASE_CASTING)
+			{
+				if (p < 0.35f)
+				{
+					float u = sinf((p / 0.35f) * 1.5707963f);
+					torsoYaw = 0.14f + 0.16f * u;
+					torsoPitch = 0.04f - 0.18f * u; // lean back for cast wind-up
+				}
+				else
+				{
+					float u = (p - 0.35f) / 0.65f;
+					float whip = sinf(u * 3.1415926f);
+					torsoYaw = 0.30f - 0.16f * u;
+					torsoPitch = -0.14f + 0.18f * u + 0.10f * whip; // smooth follow-through
+				}
+			}
+			else if (st.byPhase == FISHING_PHASE_BITING)
+			{
+				torsoYaw = 0.18f;
+				torsoPitch = -0.06f - 0.025f * sinf(t * 16.0f);
+			}
+			else if (st.byPhase == FISHING_PHASE_REELING)
+			{
+				float pull = sinf(p * 3.1415926f);
+				torsoYaw = 0.16f + 0.06f * pull;
+				torsoPitch = -0.10f - 0.10f * pull; // confident lean back reeling in fish
+			}
+
+			if (pSpine1)
+			{
+				D3DXMATRIX mYaw, mPitch, mTorso;
+				D3DXMatrixRotationY(&mYaw, torsoYaw);
+				D3DXMatrixRotationAxis(&mPitch, &vRight, torsoPitch);
+				D3DXMatrixMultiply(&mTorso, &mPitch, &mYaw);
+				RotateBonesAroundPivot(pSkel, kUpperBodyBones, _countof(kUpperBodyBones), GetBonePos(pSpine1), mTorso);
+
+				// Keep head gently looking straight ahead & slightly down at bobber
+				DxBoneTransMaintain* pNeck = FindBoneFlex(pSkel, "Bip01_Neck");
+				if (pNeck)
+				{
+					D3DXMATRIX mHYaw, mHPitch, mHead;
+					D3DXMatrixRotationY(&mHYaw, -torsoYaw * 0.85f);
+					D3DXMatrixRotationAxis(&mHPitch, &vRight, 0.10f - torsoPitch * 0.55f);
+					D3DXMatrixMultiply(&mHead, &mHPitch, &mHYaw);
+					RotateBonesAroundPivot(pSkel, kHeadBones, _countof(kHeadBones), GetBonePos(pNeck), mHead);
+				}
+			}
+
+			// Measure live shoulder & arm span AFTER torso twist (adapts automatically to all classes & heights!)
+			const D3DXVECTOR3 pRS = GetBonePos(pRU);
+			const D3DXVECTOR3 pLS = GetBonePos(pLU);
+			const float lenRU = D3DXVec3Length(&(GetBonePos(pRF) - pRS));
+			const float lenRF = D3DXVec3Length(&(GetBonePos(pRH) - GetBonePos(pRF)));
+			const float armSpanR = (std::max)(2.5f, lenRU + lenRF);
+			const float lenLU = D3DXVec3Length(&(GetBonePos(pLF) - pLS));
+			const float lenLF = D3DXVec3Length(&(GetBonePos(pLH) - GetBonePos(pLF)));
+			const float armSpanL = (std::max)(2.5f, lenLU + lenLF);
+
+			// 2) Compute natural waist-level Right Hand grip target & Rod orientation
+			const D3DXVECTOR3 vWaitRHand =
+				pRS
+				+ vFwd * (0.42f * armSpanR)
+				- vUp * (0.50f * armSpanR)
+				- vRight * (0.22f * armSpanR);
+
+			D3DXVECTOR3 vRHandTarget = vWaitRHand;
+			D3DXVECTOR3 vRPole = -vUp * 0.88f + vRight * 0.45f - vFwd * 0.18f;
+
+			if (st.byPhase == FISHING_PHASE_CASTING)
+			{
+				const D3DXVECTOR3 vWindupRHand =
+					pRS
+					+ vFwd * (0.26f * armSpanR)
+					+ vUp * (0.24f * armSpanR)
+					+ vRight * (0.04f * armSpanR);
+				const D3DXVECTOR3 vFollowRHand =
+					pRS
+					+ vFwd * (0.64f * armSpanR)
+					- vUp * (0.30f * armSpanR)
+					- vRight * (0.18f * armSpanR);
+
+				if (p < 0.35f)
+				{
+					float u = sinf((p / 0.35f) * 1.5707963f);
+					vRHandTarget = vWaitRHand * (1.0f - u) + vWindupRHand * u;
+					vRPole = (-vUp * 0.55f + vRight * 0.78f + vFwd * 0.15f);
+				}
+				else
+				{
+					float u = (p - 0.35f) / 0.65f;
+					if (u < 0.45f)
+					{
+						float k = u / 0.45f;
+						float ease = 1.0f - (1.0f - k) * (1.0f - k);
+						vRHandTarget = vWindupRHand * (1.0f - ease) + vFollowRHand * ease;
+					}
+					else
+					{
+						float k = (u - 0.45f) / 0.55f;
+						float smooth = k * k * (3.0f - 2.0f * k);
+						vRHandTarget = vFollowRHand * (1.0f - smooth) + vWaitRHand * smooth;
+					}
+				}
+			}
+			else if (st.byPhase == FISHING_PHASE_WAITING)
+			{
+				// Calm gentle breathing bob
+				vRHandTarget.y += sinf(t * 1.6f) * (0.018f * armSpanR);
+			}
+			else if (st.byPhase == FISHING_PHASE_BITING)
+			{
+				vRHandTarget += -vFwd * (0.04f * armSpanR) + vUp * (0.06f * armSpanR);
+				vRHandTarget.y += sinf(t * 24.0f) * (0.016f * armSpanR);
+				vRHandTarget += vRight * (sinf(t * 19.0f) * (0.012f * armSpanR));
+			}
+			else if (st.byPhase == FISHING_PHASE_REELING)
+			{
+				float pull = sinf(p * 3.1415926f);
+				vRHandTarget =
+					pRS
+					+ vFwd * (0.40f * armSpanR)
+					- vUp * ((0.36f - 0.12f * pull) * armSpanR)
+					- vRight * (0.20f * armSpanR);
+			}
+
+			// Solve Right Arm 2-Bone IK so Right Hand cleanly grips the rod handle!
+			SolveTwoBoneArmIK(
+				pSkel,
+				"Bip01_R_UpperArm", "Bip01_R_Forearm", "Bip01_R_Hand",
+				kRightUpperBones, _countof(kRightUpperBones),
+				kRightForeBones, _countof(kRightForeBones),
+				vRHandTarget, vRPole);
+
+			// Exact posed Right Hand position + Rod orientation axes
+			const D3DXVECTOR3 vActualRHand = GetBonePos(pRH);
+			const float cp = cosf(pitchRad);
+			const float sp = sinf(pitchRad);
+			const D3DXVECTOR3 vRodFwd = vFwd * cp + vUp * sp;
+			const D3DXVECTOR3 vRodUp = vUp * cp - vFwd * sp;
+			const D3DXVECTOR3 vRodOrigin = vActualRHand - vRodUp * 0.12f;
+
+			// Gently orient Right Hand palm forward along rod shaft (clamped so wrist never twists)
+			DxBoneTransMaintain* pRFinger2 = FindBoneFlex(pSkel, "Bip01_R_Finger2");
+			if (pRFinger2)
+			{
+				D3DXVECTOR3 vCurHandDir = GetBonePos(pRFinger2) - vActualRHand;
+				if (D3DXVec3LengthSq(&vCurHandDir) > 1e-4f)
+				{
+					D3DXVECTOR3 vDesHandDir = vRodFwd * 0.72f - vRight * 0.25f;
+					D3DXMATRIX rotWrist = BuildShortestArcMatrix(vCurHandDir, vDesHandDir, 0.75f);
+					RotateBonesAroundPivot(pSkel, kRightHandBones, _countof(kRightHandBones), vActualRHand, rotWrist);
+				}
+			}
+
+			// 3) Compute Left Hand target: supports spinning reel handle (or lower butt during cast; cranks reel during reeling!)
+			D3DXVECTOR3 vLHandTarget =
+				vRodOrigin
+				+ vRodFwd * (0.28f * armSpanL)
+				- vRodUp * (0.15f * armSpanL)
+				- vRight * (0.11f * armSpanL);
+			D3DXVECTOR3 vLPole = -vUp * 0.88f - vRight * 0.45f - vFwd * 0.18f;
+
+			if (st.byPhase == FISHING_PHASE_CASTING)
+			{
+				// Two-handed cast: left hand guides the lower butt grip smoothly then meets the reel
+				const D3DXVECTOR3 vButtTarget = vRodOrigin - vRodFwd * (0.26f * armSpanL) - vRight * (0.04f * armSpanL);
+				if (p < 0.65f)
+				{
+					vLHandTarget = vButtTarget;
+				}
+				else
+				{
+					float k = (p - 0.65f) / 0.35f;
+					float smooth = k * k * (3.0f - 2.0f * k);
+					vLHandTarget = vButtTarget * (1.0f - smooth) + vLHandTarget * smooth;
+				}
+			}
+			else if (st.byPhase == FISHING_PHASE_REELING)
+			{
+				// Animated circular reel-cranking motion with the left hand!
+				const float crankAng = t * 14.0f;
+				const float crankR = 0.095f * armSpanL;
+				vLHandTarget =
+					vRodOrigin
+					+ vRodFwd * (0.28f * armSpanL + cosf(crankAng) * crankR)
+					- vRodUp * (0.18f * armSpanL - sinf(crankAng) * crankR)
+					- vRight * (0.13f * armSpanL);
+			}
+
+			// Solve Left Arm 2-Bone IK!
+			SolveTwoBoneArmIK(
+				pSkel,
+				"Bip01_L_UpperArm", "Bip01_L_Forearm", "Bip01_L_Hand",
+				kLeftUpperBones, _countof(kLeftUpperBones),
+				kLeftForeBones, _countof(kLeftForeBones),
+				vLHandTarget, vLPole);
+
+			// Gently orient Left Hand toward reel
+			DxBoneTransMaintain* pLFinger2 = FindBoneFlex(pSkel, "Bip01_L_Finger2");
+			if (pLFinger2)
+			{
+				const D3DXVECTOR3 vActualLHand = GetBonePos(pLH);
+				D3DXVECTOR3 vCurLDir = GetBonePos(pLFinger2) - vActualLHand;
+				if (D3DXVec3LengthSq(&vCurLDir) > 1e-4f)
+				{
+					D3DXVECTOR3 vDesLDir = vRodFwd * 0.45f + vRight * 0.55f;
+					D3DXMATRIX rotLWrist = BuildShortestArcMatrix(vCurLDir, vDesLDir, 0.70f);
+					RotateBonesAroundPivot(pSkel, kLeftHandBones, _countof(kLeftHandBones), vActualLHand, rotLWrist);
+				}
+			}
+		}
+
 		// Opaque 3D Pass: Renders Blender-sculpted Fishing Rod (with live vertex bending), 3D Bobber, 3D Leaping Fish & Line.
 		void RenderOpaque(
 			LPDIRECT3DDEVICEQ pd3dDevice,
@@ -492,10 +962,14 @@ namespace gsfeature
 			D3DXVec3Normalize(&vDir, &vDir);
 
 			D3DXVECTOR3 handPos = GetRightHandPos(pSkinChar, vCharPos, vDir);
-			float pitchRad = 0.44f, bendDown = 1.4f, bendSide = 0.0f;
+			float pitchRad = 0.40f, bendDown = 1.4f, bendSide = 0.0f;
 			ComputeRodKinematics(st, pitchRad, bendDown, bendSide);
 
-			D3DXMATRIX matRodWorld = BuildRodWorldMatrix(handPos, vDir, pitchRad);
+			const D3DXVECTOR3 vUpWorld(0.0f, 1.0f, 0.0f);
+			const D3DXVECTOR3 vRodUp = vUpWorld * cosf(pitchRad) - vDir * sinf(pitchRad);
+			const D3DXVECTOR3 rodOrigin = handPos - vRodUp * 0.12f;
+
+			D3DXMATRIX matRodWorld = BuildRodWorldMatrix(rodOrigin, vDir, pitchRad);
 
 			SavedDx9State saved;
 			saved.Save(pd3dDevice);
