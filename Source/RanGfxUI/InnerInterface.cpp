@@ -1,4 +1,4 @@
-#include "StdAfx.h"
+﻿#include "StdAfx.h"
 
 #include "./StaticUIManager.h"
 #include "InnerInterface.h"
@@ -296,7 +296,7 @@ CInnerInterface::~CInnerInterface ()
 		{
 			WORD wPileNum = pItemData->sDrugOp.wPileNum;
 			WORD wTurnNum = sItemCustom.wTurnNum;				
-			if ( bInPrivateMarket )	//	?? ??
+			if ( bInPrivateMarket )	//	개인 상점
 			{
 				strText.Format("%s:%d", ID2GAMEWORD("ITEM_TURN_INFO", 0 ), wTurnNum);
 				AddTextNoSplit(strText,NS_UITEXTCOLOR::CHARTREUSE);
@@ -321,19 +321,19 @@ CInnerInterface::~CInnerInterface ()
 		SITEM* pItemData = GLItemMan::GetInstance().GetItem ( sNativeID );
 		SNATIVEID sSkillID = pItemData->sSkillBookOp.sSkill_ID;
 
-		//	Note : ?? ?? ???.
+		//	Note : 스킬 정보 가져옴.
 		PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( sSkillID.wMainID, sSkillID.wSubID );
 		if ( pSkill )
 		{
-			//	?? ??
+			//	기본 정보
 			//{
-			//	//	3. ??
+			//	//	3. 속성
 			//	strText.Format("%s:%s",ID2GAMEWORD("SKILL_BASIC_INFO", 2), COMMENT::BRIGHT[pSkill->m_sLEARN.emBRIGHT].c_str());
 			//	AddTextNoSplit(strText,NS_UITEXTCOLOR::PALEGREEN);
 			//}
 
 			//{
-			//	//	?? ????
+			//	//	목표 가능거리
 			//	const SKILL::SBASIC& sBASIC = pSkill->m_sBASIC;		
 
 			//	if ( sBASIC.wTARRANGE )
@@ -343,7 +343,7 @@ CInnerInterface::~CInnerInterface ()
 			//	}
 			//}
 
-			//	?? ?? ??
+			//	이미 배운 스킬
 			if ( pPetClient->ISLEARNED_SKILL( sSkillID ) )
 			{
 				AddTextNoSplit ( ID2GAMEWORD ( "ITEM_SKILL_CONDITION", 0 ), NS_UITEXTCOLOR::RED );	
@@ -361,21 +361,21 @@ CInnerInterface::~CInnerInterface ()
 		SITEM* pItemData = GLItemMan::GetInstance().GetItem ( sNativeID );
 		SNATIVEID sSkillID = pItemData->sSkillBookOp.sSkill_ID;
 
-		//	Note : ?? ?? ???.
+		//	Note : 스킬 정보 가져옴.
 		PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( sSkillID.wMainID, sSkillID.wSubID );
 		if ( pSkill )
 		{
-			//	?? ??
+			//	기본 정보
 			{
-				//	2. ??
+				//	2. 등급
 				strText.Format("%s:%d",ID2GAMEWORD("SKILL_BASIC_INFO", 1), pSkill->m_sBASIC.dwGRADE);
 				AddTextNoSplit(strText,NS_UITEXTCOLOR::PALEGREEN);
 
-				//	3. ??
+				//	3. 속성
 				strText.Format("%s:%s",ID2GAMEWORD("SKILL_BASIC_INFO", 2), COMMENT::BRIGHT[pSkill->m_sLEARN.emBRIGHT].c_str());
 				AddTextNoSplit(strText,NS_UITEXTCOLOR::PALEGREEN);
 
-				//	4. ??
+				//	4. 직업
 				strText.Format ("%s:", ID2GAMEWORD("SKILL_BASIC_INFO", 3) );
 				if ( pSkill->m_sLEARN.dwCLASS & GLCC_FIGHTER_M )	strText.AppendFormat ( "%s", COMMENT::CHARCLASS[0].c_str() );
 				if ( pSkill->m_sLEARN.dwCLASS & GLCC_FIGHTER_W )	strText.AppendFormat ( "%s", COMMENT::CHARCLASS[6].c_str() );
@@ -398,7 +398,7 @@ CInnerInterface::~CInnerInterface ()
 			}
 
 			{
-				//	?? ????, ??, ??? ??
+				//	목표 가능거리, 왼손, 오른손 도구
 				const SKILL::SBASIC& sBASIC = pSkill->m_sBASIC;		
 
 				if ( sBASIC.wTARRANGE )
@@ -433,14 +433,14 @@ CInnerInterface::~CInnerInterface ()
 				}
 			}
 
-			//	?? ?? ??
+			//	이미 배운 스킬
 			if ( pCharacter->GETLEARNED_SKILL ( sSkillID ) )
 			{
 				AddTextNoSplit ( ID2GAMEWORD ( "ITEM_SKILL_CONDITION", 0 ), NS_UITEXTCOLOR::RED );	
 				return ;
 			}
 
-			//	??? ??
+			//	요구치 정보
 			{
 				AddTextNoSplit( ID2GAMEWORD("SKILL_CATEGORY", 7), NS_UITEXTCOLOR::LIGHTSKYBLUE);
 
@@ -448,7 +448,7 @@ CInnerInterface::~CInnerInterface ()
 				SKILL::SLEARN& sLEARN = pSkill->m_sLEARN;
 				SKILL::SLEARN_LVL& sLVL = sLEARN.sLVL_STEP[wLevel];
 
-				//	1. ??????
+				//	1. 요구보유스킬
 				SNATIVEID NeedSkillID = pSkill->m_sLEARN.sSKILL;			
 				if ( NeedSkillID != NATIVEID_NULL() )
 				{
@@ -462,7 +462,7 @@ CInnerInterface::~CInnerInterface ()
 					strNeedSkillName.Format("%s:%s", ID2GAMEWORD( "SKILL_ADVANCED_INFO", 0), pNeedSkill->GetName() );
 					bVALID = pCharacter->ISLEARNED_SKILL ( NeedSkillID );			
 
-					//	2. ????????
+					//	2. 요구보유스킬레벨
 					if ( 0 < sLVL.dwSKILL_LVL )
 					{
 						strNeedSkillLevel.Format("%s:%d",ID2GAMEWORD( "SKILL_ADVANCED_INFO", 1), (sLVL.dwSKILL_LVL + 1) );
@@ -474,7 +474,7 @@ CInnerInterface::~CInnerInterface ()
 						{
 							SCHARSKILL& rCharSkill = (*iter).second;
 
-							//	? ??
+							//	색 조절
 							bVALID = rCharSkill.wLevel >= sLVL.dwSKILL_LVL;						
 						}
 					}
@@ -485,21 +485,21 @@ CInnerInterface::~CInnerInterface ()
 						AddTextNoSplit(strNeedSkillLevel, NS_UITEXTCONTROL::GetEvaluateColor ( bVALID ) );
 				}
 
-				//	3. ?????
+				//	3. 요구경험치
 				if ( 0 < sLVL.dwSKP )
 				{
 					strText.Format("%s:%d",ID2GAMEWORD( "SKILL_ADVANCED_INFO", 2), sLVL.dwSKP);				
 					AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( pCharacter->m_dwSkillPoint >= sLVL.dwSKP ) );
 				}
 
-				//	4. ????
+				//	4. 요구레벨
 				if ( 0 < sLVL.dwLEVEL )
 				{
 					strText.Format("%s:%d",ID2GAMEWORD( "SKILL_ADVANCED_INFO", 3), sLVL.dwLEVEL);
 					AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( pCharacter->GETLEVEL () >= int(sLVL.dwLEVEL) ) );
 				}
 
-				//	5. ?? - ??
+				//	5. 조건 - 암광
 				BOOL bValue = TRUE;
 				strText.Format ( "%s", COMMENT::BRIGHT[pItemData->sBasicOp.emReqBright].c_str() );
 				if ( pItemData->sBasicOp.emReqBright != BRIGHT_BOTH )
@@ -520,42 +520,42 @@ CInnerInterface::~CInnerInterface ()
 				//}
 
 				//	Stats
-				//	1. ???
+				//	1. 요구힘
 				if ( 0 < sLVL.sSTATS.wPow )
 				{
 					strText.Format("%s:%d",ID2GAMEWORD( "SKILL_ADVANCED_INFO_STATS", 0), sLVL.sSTATS.wPow);
 					AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( pCharacter->m_sSUMSTATS.wPow >= sLVL.sSTATS.wPow ) );
 				}
 
-				//	2. ????
+				//	2. 요구체력
 				if ( 0 < sLVL.sSTATS.wStr )
 				{
 					strText.Format("%s:%d",ID2GAMEWORD( "SKILL_ADVANCED_INFO_STATS", 1), sLVL.sSTATS.wStr);
 					AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( pCharacter->m_sSUMSTATS.wStr >= sLVL.sSTATS.wStr ) );
 				}
 
-				//	3. ????
+				//	3. 요구정신
 				if ( 0 < sLVL.sSTATS.wSpi )
 				{
 					strText.Format("%s:%d",ID2GAMEWORD( "SKILL_ADVANCED_INFO_STATS", 2), sLVL.sSTATS.wSpi);
 					AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( pCharacter->m_sSUMSTATS.wSpi >= sLVL.sSTATS.wSpi ));
 				}
 
-				//	4. ????
+				//	4. 요구민첩
 				if ( 0 < sLVL.sSTATS.wDex )
 				{
 					strText.Format("%s:%d",ID2GAMEWORD( "SKILL_ADVANCED_INFO_STATS", 3), sLVL.sSTATS.wDex);
 					AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( pCharacter->m_sSUMSTATS.wDex >= sLVL.sSTATS.wDex ) );
 				}
 
-				//	5. ????
+				//	5. 요구지력
 				if ( 0 < sLVL.sSTATS.wInt )
 				{
 					strText.Format("%s:%d",ID2GAMEWORD( "SKILL_ADVANCED_INFO_STATS", 4), sLVL.sSTATS.wInt);
 					AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( pCharacter->m_sSUMSTATS.wInt >= sLVL.sSTATS.wInt ) );
 				}
 
-				//	6. ????
+				//	6. 요구근력
 				if ( 0 < sLVL.sSTATS.wSta )
 				{
 					strText.Format("%s:%d",ID2GAMEWORD( "SKILL_ADVANCED_INFO_STATS", 5), sLVL.sSTATS.wSta);
@@ -582,9 +582,9 @@ CInnerInterface::~CInnerInterface ()
 			EMITEM_ADDON emTYPE = sSUIT.sADDON[i].emTYPE;
 			{
 				//	NOTE
-				//		????? ??????? ????
-				//		???? ??, ??? ??? ????
-				//		???? ?? ????.
+				//		가산효과가 존재할경우에만 타이틀을
+				//		출력하기 위해, 적어도 하나가 존재할때
+				//		뿌린다는 것을 체크한다.
 				if ( bLEAST_HAVE_ONE && emTYPE < EMADDEX_INCR_NONE )
 				{
 					AddTextNoSplit( ID2GAMEWORD ( "ITEM_CATEGORY", 10 ),NS_UITEXTCOLOR::LIGHTSKYBLUE);
@@ -790,13 +790,13 @@ CInnerInterface::~CInnerInterface ()
 
 	void CInnerInterface::CutZero( CString& cstr, int ncount  )
 	{
-		// '.' ?? ??? ?? ??? ?? ??? ???? ??
+		// '.' 점이 없다는 것은 소수점 이하 자리가 없으므로 리턴
 		if (cstr.Find('.') == -1)
 			return;
 
 		CString temp = cstr;
 
-		//ncount ??? ?? ?? ?? ???? ???
+		//ncount 소숫점 몇째 자리 까지 잘라낼찌 정한다
 		for (int i = 0; i < ncount + 1; i++ )
 		{
 			temp = cstr.Right( 1 );
@@ -820,7 +820,7 @@ CInnerInterface::~CInnerInterface ()
 		if ( !pItemData ) return ;
 		
 		DWORD dwLevel = pItemData->sBasicOp.emLevel;
-		//	??
+		//	이름
 		AddTextNoSplit ( pItemData->GetName(), COMMENT::ITEMCOLOR[dwLevel] );
 	}
 
@@ -893,7 +893,7 @@ CInnerInterface::~CInnerInterface ()
 
 			//////////////////////////////////////////////////////////////////////////////////////////////////////
 			//	BasicInfo
-			//	1.??? ??		
+			//	1.아이템 이름		
 			BOOL bInsert = FALSE;
 
 			/*item wrapper, Juver, 2018/01/12 */
@@ -909,7 +909,7 @@ CInnerInterface::~CInnerInterface ()
 			DWORD dwLevel = (DWORD)pItemData->sBasicOp.emLevel;
 //			AddTextNoSplit ( strText, COMMENT::ITEMCOLOR[dwLevel] );
 
-			//	???
+			//	코스춤
 			if ( sItemCustom.nidDISGUISE!=SNATIVEID(false) )
 			{
 				SITEM* pDisguiseData = GLItemMan::GetInstance().GetItem ( sItemCustom.nidDISGUISE );
@@ -918,7 +918,7 @@ CInnerInterface::~CInnerInterface ()
 				AddTextNoSplit ( strText, NS_UITEXTCOLOR::GREENYELLOW );
 			}
 
-			//	??? ?? ??
+			//	코스츔 기간 표시
 			if ( sItemCustom.tDISGUISE!=0 )
 			{				
 				CTime cTime(sItemCustom.tDISGUISE);
@@ -939,7 +939,7 @@ CInnerInterface::~CInnerInterface ()
 
 			DWORD dwCOMMISSION_MONEY = 0;
 
-			//	2.??
+			//	2.가격
 			if ( pItemData->sBasicOp.dwBuyPrice || bInPrivateMarket )
 			{
 				if ( bInPrivateMarket )
@@ -948,7 +948,7 @@ CInnerInterface::~CInnerInterface ()
 					DWORD dwPrivateMarketID;
 					GetPrivateMarketInfo ( bOPENER, dwPrivateMarketID );
 					D3DCOLOR dwColor = NS_UITEXTCOLOR::GOLD;
-					if ( bOPENER )	//	?? ??
+					if ( bOPENER )	//	파는 사람
 					{
 						GLPrivateMarket &sPMarket = GetGaeaClient()->GetCharacter()->m_sPMarket;
 
@@ -968,7 +968,7 @@ CInnerInterface::~CInnerInterface ()
 							AddTextNoSplit ( strText, dwColor );
 						}						
 					}
-					else		//	?? ??
+					else		//	사는 사람
 					{
 						//std::tr1::shared_ptr<GLCharClient> pCLIENT = GetGaeaClient()->GetChar ( dwPrivateMarketID );
 						//if ( !pCLIENT ) return ;
@@ -992,7 +992,7 @@ CInnerInterface::~CInnerInterface ()
 						//}
 					}
 				}				
-				else if ( bShopOpen && bInMarket )	// ?? ??
+				else if ( bShopOpen && bInMarket )	// 살때 가격
 				{
 					LONGLONG dwNpcSellPrice = 0;
 
@@ -1022,7 +1022,7 @@ CInnerInterface::~CInnerInterface ()
 
 					strText.Format( "%s:%s", ID2GAMEWORD("ITEM_BASIC_INFO", 1), strMoney );
 
-					//	??? ??
+					//	커미션 액수
 					dwCOMMISSION_MONEY = dwPrice - dwNpcSellPrice;
 					
 					D3DCOLOR dwColor = NS_UITEXTCOLOR::RED;
@@ -1039,7 +1039,7 @@ CInnerInterface::~CInnerInterface ()
 					}
 					AddTextNoSplit ( strText, dwColor );
 				}
-				else if ( bShopOpen ) // ?? ??
+				else if ( bShopOpen ) // 팔때 가격
 				{
 					D3DCOLOR dwColor = NS_UITEXTCOLOR::PALEGREEN;
 					volatile float fSHOP_RATE = GetGaeaClient()->GetCharacter()->GetSaleRate();
@@ -1048,7 +1048,7 @@ CInnerInterface::~CInnerInterface ()
 					volatile DWORD dwPrice = pItemData->GETSELLPRICE ( sItemCustom.wTurnNum );
 					volatile DWORD dwSALE_PRICE = DWORD ( dwPrice * fSALE_DISCOUNT );					
 
-					//	??? ??
+					//	커미션 액수
 					volatile DWORD dwDISPRICE = pItemData->GETSELLPRICE ( sItemCustom.wTurnNum );
 					dwCOMMISSION_MONEY = dwDISPRICE - dwSALE_PRICE;
 
@@ -1066,7 +1066,7 @@ CInnerInterface::~CInnerInterface ()
 				}
 			}
 
-			//	??? ??
+			//	수수료 표시
 			if ( dwCOMMISSION_MONEY )
 			{
 				CString strMoney = NS_UITEXTCONTROL::MAKE_MONEY_FORMAT ( dwCOMMISSION_MONEY, 3, "," );
@@ -1075,10 +1075,10 @@ CInnerInterface::~CInnerInterface ()
 				AddTextNoSplit ( strText, NS_UITEXTCOLOR::PALEGREEN );
 			}
 
-			//	????
+			//	수량표시
 			AddItemTurnInfo ( sItemCustom, bInMarket, bInPrivateMarket );
 
-			//	????
+			//	기간표시
 			if ( sItemCustom.IsTimeLimit() )
 			{
 				CTime cTime(sItemCustom.tBORNTIME);
@@ -1096,7 +1096,7 @@ CInnerInterface::~CInnerInterface ()
 				}
 			}
 
-			//	????->?? ??
+			//	착용조건->요구 레벨
 			if ( pItemData->sBasicOp.wReqLevelDW || pItemData->sBasicOp.wReqLevelUP )
 			{
 				bool bReqLevel = true;
@@ -1112,7 +1112,7 @@ CInnerInterface::~CInnerInterface ()
 				AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( pItemData->sBasicOp.wReqLevelDW <= pCharacter->m_wLevel && bReqLevel ) );
 			}
 
-			//	??? ????
+			//	재사용 대기시간
 			if ( pItemData->sBasicOp.IsCoolTime() )
 			{
 				CString strTime = "";
@@ -1129,7 +1129,7 @@ CInnerInterface::~CInnerInterface ()
 				AddTextNoSplit ( strText, NS_UITEXTCOLOR::DARKORANGE );	
 			}
 
-			//	????
+			//	남은시간
 
 
 			GLCharacter* pCharacter = GetGaeaClient()->GetCharacter();
@@ -1171,13 +1171,13 @@ CInnerInterface::~CInnerInterface ()
 
 					BYTE uGRADE = 0;
 
-					//	???
+					//	공격력
 					GLPADATA &sDamage = sItemCustom.getdamage();
 					nExtraValue = sItemCustom.GETGRADE_DAMAGE();
 					uGRADE = sItemCustom.GETGRADE(EMGRINDING_DAMAGE);
 					AddInfoItemAddonRange ( sDamage.wLow, sDamage.wHigh, nExtraValue, uGRADE, ID2GAMEWORD("ITEM_ADVANCED_INFO", 0) );
 
-					//	???
+					//	기력치
 					nExtraValue = sItemCustom.GETGRADE_DAMAGE();
 					if ( nExtraValue )
 					{
@@ -1187,45 +1187,45 @@ CInnerInterface::~CInnerInterface ()
 						AddTextNoSplit ( strText, NS_UITEXTCOLOR::PRIVATE );
 					}
 
-					//	???
+					//	방어력
 					short nDefense = sItemCustom.getdefense();
 					nExtraValue = sItemCustom.GETGRADE_DEFENSE();
 					uGRADE = sItemCustom.GETGRADE(EMGRINDING_DEFENSE);
 					AddInfoItemAddon ( nDefense, nExtraValue, uGRADE, ID2GAMEWORD("ITEM_ADVANCED_INFO", 1) );
 
-					//	?? ??
+					//	공격 거리
 					if ( sItemCustom.GETATTRANGE() )
 					{
 						strText.Format("%s:%d",ID2GAMEWORD("ITEM_ADVANCED_INFO", 2), sItemCustom.GETATTRANGE() );
 						AddTextNoSplit ( strText, NS_UITEXTCOLOR::DEFAULT );
 					}
 
-					//	???
+					//	명중률
 					if ( sItemCustom.GETHITRATE() )
 					{
 						nExtraValue = 0;
 						AddInfoItemAddon ( sItemCustom.GETHITRATE(), nExtraValue, ID2GAMEWORD("ITEM_ADVANCED_INFO", 3) );		
 					}
 
-					//	???
+					//	회피율
 					if ( sItemCustom.GETAVOIDRATE() )
 					{
 						nExtraValue = 0;
 						AddInfoItemAddon ( sItemCustom.GETAVOIDRATE(), nExtraValue, ID2GAMEWORD("ITEM_ADVANCED_INFO", 4) );
 					}
 
-					//	????
+					//	착용위치
 					strText.Format("%s:%s ", ID2GAMEWORD("ITEM_ADVANCED_INFO", 5), COMMENT::ITEMSUIT[pItemData->sSuitOp.emSuit].c_str() );
 					AddTextNoSplit (strText, NS_UITEXTCOLOR::DEFAULT );
 
-					//	?? ??
+					//	공격 속성
 					if ( pItemData->sSuitOp.emAttack != ITEMATT_NOTHING )
 					{
 						strText.Format("%s:%s", ID2GAMEWORD("ITEM_ADVANCED_INFO", 6), COMMENT::ITEMATTACK[pItemData->sSuitOp.emAttack].c_str() );
 						AddTextNoSplit ( strText, NS_UITEXTCOLOR::DEFAULT );
 					}
 
-					//	SP ??
+					//	SP 소모
 					const WORD wReqSP = sItemCustom.GETREQ_SP();
 					if ( 0 < wReqSP )
 					{
@@ -1233,8 +1233,8 @@ CInnerInterface::~CInnerInterface ()
 						AddTextNoSplit ( strText, NS_UITEXTCOLOR::ORANGE );
 					}
 				
-					//	????-------------------------------------------------------------------------------------
-					//	????-???? ???
+					//	착용조건-------------------------------------------------------------------------------------
+					//	착용조건-착용가능 클래스
 					AddTextNoSplit( ID2GAMEWORD ( "ITEM_CATEGORY", 2 ), NS_UITEXTCOLOR::LIGHTSKYBLUE );
 
 					if ( pItemData->sBasicOp.dwReqSchool!=GLSCHOOL_ALL )
@@ -1825,7 +1825,7 @@ CInnerInterface::~CInnerInterface ()
 						}
 					}
 
-					//	?? - ??
+					//	조건 - 암광
 					bValue = TRUE;
 					strText.Format ( "%s", COMMENT::BRIGHT[pItemData->sBasicOp.emReqBright].c_str() );
 					if ( pItemData->sBasicOp.emReqBright != BRIGHT_BOTH )
@@ -1837,13 +1837,13 @@ CInnerInterface::~CInnerInterface ()
 					}
 					AddTextNoSplit ( strText, NS_UITEXTCONTROL::GetEvaluateColor ( bValue ) );					
 
-					//	????->???
+					//	착용조건->격투치
 					if ( pItemData->sBasicOp.wReqPA )
 					{
 						strText.Format("%s:%d", ID2GAMEWORD("ITEM_ADVANCED_INFO_CONDITION", 1), pItemData->sBasicOp.wReqPA );
 						AddTextNoSplit ( strText, NS_UITEXTCONTROL::GetEvaluateColor ( pItemData->sBasicOp.wReqPA <= pCharacter->m_nPA_ADD ) );
 					}
-					//	????->???
+					//	착용조건->사격치
 					if ( pItemData->sBasicOp.wReqSA )
 					{
 						strText.Format("%s:%d", ID2GAMEWORD("ITEM_ADVANCED_INFO_CONDITION", 2 ), pItemData->sBasicOp.wReqSA );
@@ -1851,44 +1851,44 @@ CInnerInterface::~CInnerInterface ()
 					}
 
 					//	Stats
-					//	????->?
+					//	착용조건->힘
 					if ( rItemStats.wPow )
 					{
 						strText.Format( "%s:%d", ID2GAMEWORD("ITEM_ADVANCED_INFO_CONDITION_STATS", 0 ), rItemStats.wPow );
 						AddTextNoSplit ( strText, NS_UITEXTCONTROL::GetEvaluateColor ( rItemStats.wPow <= rCharStats.wPow ) );
 					}
-					//	????->??
+					//	착용조건->체력
 					if ( rItemStats.wStr )
 					{
 						strText.Format("%s:%d", ID2GAMEWORD("ITEM_ADVANCED_INFO_CONDITION_STATS", 1 ), rItemStats.wStr );
 						AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( rItemStats.wStr <= rCharStats.wStr ) );
 					}
-					//	????->???
+					//	착용조건->정신력
 					if ( rItemStats.wSpi)
 					{
 						strText.Format("%s:%d", ID2GAMEWORD("ITEM_ADVANCED_INFO_CONDITION_STATS", 2 ), rItemStats.wSpi );
 						AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( rItemStats.wSpi <= rCharStats.wSpi ) );
 					}
-					//	????->???
+					//	착용조건->민첩성
 					if ( rItemStats.wDex )
 					{
 						strText.Format("%s:%d", ID2GAMEWORD("ITEM_ADVANCED_INFO_CONDITION_STATS", 3 ), rItemStats.wDex );
 						AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( rItemStats.wDex <= rCharStats.wDex ) );
 					}
-					//	????->??
+					//	착용조건->지력
 					if ( rItemStats.wInt  )
 					{
 						strText.Format("%s:%d", ID2GAMEWORD("ITEM_ADVANCED_INFO_CONDITION_STATS", 4 ), rItemStats.wInt );
 						AddTextNoSplit(strText, NS_UITEXTCONTROL::GetEvaluateColor ( rItemStats.wInt <= rCharStats.wInt ) );
 					}
-					//	????->??
+					//	착용조건->근력
 					if ( rItemStats.wSta )
 					{
 						strText.Format("%s:%d", ID2GAMEWORD("ITEM_ADVANCED_INFO_CONDITION_STATS", 5 ), rItemStats.wSta );
 						AddTextNoSplit ( strText, NS_UITEXTCONTROL::GetEvaluateColor ( rItemStats.wSta <= rCharStats.wSta ) );
 					}
 					//-----------------------------------------------------------------------------------------------
-					//	???
+					//	저항값
 					const int nELEC   = sItemCustom.GETRESIST_ELEC();
 					const int nFIRE   = sItemCustom.GETRESIST_FIRE();
 					const int nICE    = sItemCustom.GETRESIST_ICE();
@@ -1937,7 +1937,7 @@ CInnerInterface::~CInnerInterface ()
 					}
 
 
-					//	????
+					//	상태이상
 					EMSTATE_BLOW emBLOW = pItemData->sSuitOp.sBLOW.emTYPE;
 					if ( emBLOW !=EMBLOW_NONE )
 					{
@@ -1983,7 +1983,7 @@ CInnerInterface::~CInnerInterface ()
 
 
 					//	NOTE
-					//		?? ??
+					//		가산 효과
 					AddTextAddValue( sItemCustom, pItemData->sSuitOp );
 					if( pItemData->sBasicOp.emItemType == ITEM_VEHICLE )
 					{
@@ -2033,7 +2033,7 @@ CInnerInterface::~CInnerInterface ()
 						}
 					}
 
-					//	????
+					//	특수기능
 					//
 					{
 						BOOL bSPAC = sItemCustom.GETINCHP() || sItemCustom.GETINCMP() || sItemCustom.GETINCSP() || sItemCustom.GETINCAP();
@@ -2046,7 +2046,7 @@ CInnerInterface::~CInnerInterface ()
 							AddTextNoSplit ( ID2GAMEWORD ( "ITEM_CATEGORY", 5 ), NS_UITEXTCOLOR::LIGHTSKYBLUE );
 						}
 						
-						//	???? ( ??? )
+						//	특수기능 ( 변화율 )
 						//
 						float fVAR_SCALE(0);
 						if ( emITEM_VAR != EMVAR_NONE )
@@ -2120,7 +2120,7 @@ CInnerInterface::~CInnerInterface ()
 							AddTextNoSplit(strText,NS_UITEXTCOLOR::PRIVATE);
 						}
 
-						// ??? ??
+						// 경험치 배율
 						float fExpMultiple = pItemData->GetExpMultiple();
 						if( fExpMultiple != 1.0f )
 						{
@@ -2132,7 +2132,7 @@ CInnerInterface::~CInnerInterface ()
 							AddTextNoSplit(strText,NS_UITEXTCOLOR::PRIVATE);
 						}
 
-						//	???? ( ??? )
+						//	특수기능 ( 변화량 )
 						//
 						if ( emITEM_VOL != EMVAR_NONE)
 						{
@@ -2183,7 +2183,7 @@ CInnerInterface::~CInnerInterface ()
 					}
 
 
-					// Info : ?? ??
+					// Info : 랜덤 수치
 					{
 						if( sItemCustom.IsSetRandOpt() )
 						{
@@ -2514,7 +2514,7 @@ CInnerInterface::~CInnerInterface ()
 				{
 					AddTextNoSplit ( ID2GAMEWORD ( "ITEM_CATEGORY", 1 ), NS_UITEXTCOLOR::LIGHTSKYBLUE );
 
-					//	???
+					//	공격력
 					GLDWDATA &sDAMAGE = sItemCustom.GETDAMAGE();
 					if ( sDAMAGE.dwLow || sDAMAGE.dwHigh  )
 					{
@@ -2527,7 +2527,7 @@ CInnerInterface::~CInnerInterface ()
  
 
 					//	NOTE
-					//		?? ??
+					//		가산 효과
 					AddTextAddValue( sItemCustom, pItemData->sSuitOp );					
 				}
 				break;
@@ -2567,7 +2567,7 @@ CInnerInterface::~CInnerInterface ()
 				}
 				break;
 
-				// ??? ?? ?? ??
+				// 경험치 획득 카드 정보
 			case ITEM_VIETNAM_EXPGET:
 				{
 					if ( pItemData->sDrugOp.bRatio )
@@ -2582,7 +2582,7 @@ CInnerInterface::~CInnerInterface ()
 					AddTextNoSplit(strText,NS_UITEXTCOLOR::LIGHTSKYBLUE);
 				}
 				break;
-				// ??? ?? ?? ??
+				// 아이템 획득 카드 정보
 			case ITEM_VIETNAM_ITEMGET:
 				{
 					strText.Format(ID2GAMEWORD ("ITEM_CATEGORY_VIETNAM_ITEM", 0) , pItemData->sDrugOp.dwCureVolume );
@@ -2596,7 +2596,7 @@ CInnerInterface::~CInnerInterface ()
 			{
 				INFO_DISPLAY_ITEM_AddTextNoSplit( ID2GAMEWORD( "ITEM_CATEGORY", 8 ), NS_UITEXTCOLOR::LIGHTSKYBLUE );
 
-				// Note : ??/?? ??? ??? ?? ??
+				// Note : 시귀/직귀 카드에 맵이름 좌표 출력
 				if( pItemData->sDrugOp.emDrug == ITEM_DRUG_CALL_REGEN )
 				{
 					GLCharacter* pCharacter = m_pGaeaClient->GetCharacter();	
@@ -2701,12 +2701,12 @@ CInnerInterface::~CInnerInterface ()
 			}
 
 
-			//  ????->????
+			//  착용조건->요구활동
 			if ( pItemData->sBasicOp.wReqActPointDW || pItemData->sBasicOp.wReqActPointUP )
 			{
 				int emType = pItemData->sBasicOp.emReqActivityType;
 				bool bReqActPoint = true;
-				// ??? COMMENT? ????? ???????;
+				// 아래의 COMMENT는 데이터에서 읽어오지않는다;
 				strText.Format( "%s:%s(%d", ID2GAMEWORD("ITEM_ADVANCED_INFO_CONDITION", 3), 
 					COMMENT::ACTIVITY_CLASS[emType].c_str(), pItemData->sBasicOp.wReqActPointDW );
 
@@ -2726,7 +2726,7 @@ CInnerInterface::~CInnerInterface ()
 			}
 
 
-			//  ????->???
+			//  착용조건->기여도
 			if ( pItemData->sBasicOp.dwReqContribution )
 			{
 				bool bReqPoint = true;
@@ -2737,7 +2737,7 @@ CInnerInterface::~CInnerInterface ()
 					pItemData->sBasicOp.dwReqContribution <= static_cast< DWORD >( pCharacter->m_nContributionPoint ) ) );
 			}
 
-			{ // ??
+			{ // 설명
 				const TCHAR * pszComment(NULL);
 
 				if ( (emItemType != ITEM_SKILL) || (emItemType != ITEM_PET_SKILL) )
@@ -2750,7 +2750,7 @@ CInnerInterface::~CInnerInterface ()
 					SITEM* pItemData = GLItemMan::GetInstance().GetItem ( sNativeID );
 					SNATIVEID sSkillID = pItemData->sSkillBookOp.sSkill_ID;
 
-					//	Note : ?? ?? ???.
+					//	Note : 스킬 정보 가져옴.
 					PGLSKILL pSkill = GLSkillMan::GetInstance().GetData ( sSkillID.wMainID, sSkillID.wSubID );
 					if ( pSkill )
 					{
@@ -3225,8 +3225,8 @@ HRESULT CInnerInterface::FrameMove( LPDIRECT3DDEVICEQ pd3dDevice, float fElapsed
 {
 	GASSERT( pd3dDevice );
 
-	//	??? ? ??? ??.
-	//	???? Update()?? ?? ??.
+	//	무조건 안 보이게 만듦.
+	//	사용시에 Update()에서 켜고 동작.
     UiHideGroup( ITEM_INFOR_TOOLTIP );
     UiHideGroup( ITEM_INFOR_TOOLTIP_WEAR );
 	UiHideGroup( ITEM_INFOR_TOOLTIP_DURABILITY );
@@ -3238,16 +3238,16 @@ HRESULT CInnerInterface::FrameMove( LPDIRECT3DDEVICEQ pd3dDevice, float fElapsed
 	UiHideGroup( INFO_DISPLAY_EX );
 	
 
-	ResetTargetInfoMouseOver ();	//	?? ??? ??
-	NSGUI::ResetCharMoveAllBlock();	//	???? ?? ??? ?? ??
-	NSGUI::ResetCharMoveBlock ();	//	??? ??? ?? ??	
-	ResetSnapItem ();		        //	??? ?? ??
-	ResetFirstItemSlot ();	        //	????? ?? ??
+	ResetTargetInfoMouseOver ();	//	타겟 정보창 리셋
+	NSGUI::ResetCharMoveAllBlock();	//	캐릭터의 전체 움직임 잠금 풀기
+	NSGUI::ResetCharMoveBlock ();	//	캐릭터 움직임 잠금 풀기	
+	ResetSnapItem ();		        //	아이템 스냅 리셋
+	ResetFirstItemSlot ();	        //	아이템슬롯 붙기 리셋
 
 	gsmovediag::UiFrameReset();
 	m_bUSING_INFO_DISPLAY = false;
  
-	// ??? ??? ??? ??
+	// 아이템 뱅크창 딜레이 측정
 	if( !IsBankOpen() && m_fItemBankDelay < 5.0f )
 	{
 		m_fItemBankDelay += fElapsedTime;
@@ -3258,7 +3258,7 @@ HRESULT CInnerInterface::FrameMove( LPDIRECT3DDEVICEQ pd3dDevice, float fElapsed
 	// DXInputString* pInputString = m_pEngineDevice->GetInputString();
 	//if (UiIsVisibleGroup ( MODAL_WINDOW ) ||
 	//	UiIsVisibleGroup ( REBIRTH_DIALOGUE ) ||
-	//	//UiIsVisibleGroup ( HELP_WINDOW ) ||	// ? ?????, ?? ?? ??
+	//	//UiIsVisibleGroup ( HELP_WINDOW ) ||	// 웹 브라우저용, 아직 사용 안함
 	//	UiIsVisibleGroup ( ITEMSHOP_WINDOW ) ||
 	//  UiIsVisibleGroup ( FACEBOOK_WINDOW ) ||
 	//  UiIsVisibleGroup ( TWITTER_WINDOW ) ||
@@ -3285,7 +3285,7 @@ HRESULT CInnerInterface::FrameMove( LPDIRECT3DDEVICEQ pd3dDevice, float fElapsed
 
 	UpdateStatus();
 
-	//	??? ??? ??? ???? ?? ??? ????. 
+	//	더이상 아이템 정보를 표시하지 않을 경우에 지워준다. 
 	if ( !m_bUSING_INFO_DISPLAY )
 		RESET_INFO();
 	if ( !bKEYBOARD_BLOCK )
@@ -3698,15 +3698,15 @@ void CInnerInterface::UpdateShortcutBefore ()
 				return ;
 			}
 
-			//	??
-			GLPartyClient* const pMyParty = m_pGaeaClient->GetMyPartyClient(); //	???
+			//	파티
+			GLPartyClient* const pMyParty = m_pGaeaClient->GetMyPartyClient(); //	마스터
 			if ( pMyParty->isValid() == true )
 			{				
-				if (m_pGaeaClient->GetCharacter()->IsConfting())	//	?? ?? ????
+				if (m_pGaeaClient->GetCharacter()->IsConfting())	//	파티 대련 중인가?
 				{
 					m_pNameDisplayMan->SetNameType ( NAME_DISPLAY_PARTY_CONFT );			
 				}
-				else	//	?? ?? ? ??
+				else	//	파티 구성 된 경우
 				{
 					m_pNameDisplayMan->SetNameType ( NAME_DISPLAY_PARTY );		
 				}
@@ -3714,7 +3714,7 @@ void CInnerInterface::UpdateShortcutBefore ()
 			}
 			else
 			{
-				//	??? ??
+				//	무조건 뿌림
 				m_pNameDisplayMan->SetNameType ( NAME_DISPLAY_DEFAULT );
 				UiShowGroupBottom ( NAME_DISPLAY_MAN );
 			}
@@ -3725,7 +3725,7 @@ void CInnerInterface::UpdateShortcutBefore ()
 void CInnerInterface::UpdateShortcutAfter ()
 {
 	// bjju.ControlType
-	// ????? RanLogicClient/GLControlBase.cpp ? ???
+	// 단축키들이 RanLogicClient/GLControlBase.cpp 로 옮겨짐
 	// 11-10-31
 
 	if ( UIKeyCheck::GetInstance()->Check ( DIK_ESCAPE, DXKEY_DOWN ) )
@@ -3733,9 +3733,9 @@ void CInnerInterface::UpdateShortcutAfter ()
 		bool bALLHIDE = true;
 
 		//	NOTE
-		//		??? ? ??? FocusList?
-		//		??? ???? ??? ??? ??? ??.
-		//		???? ?.?
+		//		동시에 두 곳에서 FocusList에
+		//		접근할 가능성이 없다는 가정이 있어야 한다.
+		//		위험하군 ㅡ.ㅡ
 		CUIFocusContainer::UICONTROL_FOCUSLIST list = uiman::GetInnerUIMan().GetFocusList()->GetFocusList ();
 		CUIFocusContainer::UICONTROL_FOCUSLIST_RITER riter = list.rbegin ();
 		CUIFocusContainer::UICONTROL_FOCUSLIST_RITER riter_end = list.rend ();
@@ -3791,7 +3791,7 @@ void CInnerInterface::UpdateShortcutAfter ()
 				else if ( cID == MINIPARTY_WINDOW )
 				{
 					//UiShowGroupBottom ( MINIPARTY_OPEN );
-					//// #ifdef CH_PARAM // ?? ????? ??
+					//// #ifdef CH_PARAM // 중국 인터페이스 변경
 					////					UpdatePotionTrayPosition();
 					//// #endif
 					bAnotherProcess = true;	
@@ -3812,11 +3812,11 @@ void CInnerInterface::UpdateShortcutAfter ()
 				{
 					SetItemRebuildWindowClose();
 				}
-				else if( cID == ITEM_GARBAGE_WINDOW )	// ???
+				else if( cID == ITEM_GARBAGE_WINDOW )	// 휴지통
 				{
 					CloseItemGarbageWindow();
 				}
-				else if( cID == PRODUCT_WINDOW )	// ??? ??
+				else if( cID == PRODUCT_WINDOW )	// 아이템 조합
 				{
 					ToggleWindowProduct();
 				}
@@ -3874,7 +3874,7 @@ void CInnerInterface::UpdateShortcutAfter ()
 	GLCharacter* const pCharacter = m_pGaeaClient->GetCharacter ();
 	//if ( pCharacter )
 	//{
-	//	//	? ??
+	//	//	퀵 스킬
 	//	for( int i = 0; i < QUICK_SKILL_SLOT_MAX; ++i)
 	//	{
  //          		 if ( UIKeyCheck::GetInstance()->Check ( RANPARAM::SkillSlot[i], DXKEY_DOWN ) )
@@ -3882,8 +3882,8 @@ void CInnerInterface::UpdateShortcutAfter ()
 	//			INT nIndex = m_pSkillTrayTab->GetTabIndex() * QUICK_SKILL_SLOT_MAX + i;
 	//			if ( S_OK == pCharacter->ReqSkillRunSet( nIndex ) )
 	//			{	
-	//				// ??? ???? ?? ??? ?? ??? ??? ? ?? ??? 
-	//				// ?????? ????. ?, ?? ?? ?? ????? ?? ???.
+	//				// 스킬을 변경시에 서브 무기에 해당 스킬을 사용할 수 있는 무기가 
+	//				// 장착중이라면 변경한다. 단, 이미 스왑 기능 예약시에는 하지 않는다.
 	//				AutoArmSwap();
 	//			}
 	//		}
@@ -3901,7 +3901,7 @@ void CInnerInterface::UpdateShortcutAfter ()
 	
 
 
-	////	?? ?? ( ?? ????? ?? X )
+	////	탭키 예약 ( 이미 예약중이면 동작 X )
 	//if ( UIKeyCheck::GetInstance()->Check( DIK_TAB, DXKEY_DOWN ) && !m_bArmsSwapReserve )
 	//{
 	//	EMCHARCLASS emClass = m_pGaeaClient->GetCharacter()->m_emClass;
@@ -3910,19 +3910,19 @@ void CInnerInterface::UpdateShortcutAfter ()
 	//	{
 	//		m_bArmsSwapReserve = true;
 
-	//		// ?? ?? ??? ??? ??. AutoArmSwap???? ?? ?? ??
+	//		// 미리 스킬 슬롯을 체인지 한다. AutoArmSwap기능이랑 중복 방지 위해
  //           bool bMain = (0!=pCharacter->IsUseArmSub());
 	//		AutoSkillSolt( bMain );
 	//	}
 	//}
 
-	////	?? ?? ???
+	////	탭키 예약 중이면
 	//if ( m_bArmsSwapReserve ) 
 	//{
 	//	if ( S_OK == m_pGaeaClient->GetCharacter()->ReqSlotChange() ) 
 	//	{
 	//		m_bArmsSwapReserve = false;
-	//		// ?? ?? ???
+	//		// 스킬 슬롯 체인지
 	//	}
 	//}
 
@@ -4093,7 +4093,7 @@ void CInnerInterface::UpdateShortcutAfter ()
     //}
 
 
-//#if defined ( CH_PARAM ) || defined ( TH_PARAM ) || defined( PH_PARAM ) || defined ( JP_PARAM ) || defined(_RELEASED) // ??? ????
+//#if defined ( CH_PARAM ) || defined ( TH_PARAM ) || defined( PH_PARAM ) || defined ( JP_PARAM ) || defined(_RELEASED) // 필리핀 아이템샵
 //	if ( UIKeyCheck::GetInstance()->Check ( RANPARAM::MenuShotcut[SHOTCUT_POINT_SHOP], DXKEY_DOWN) )
 //	{
 //		if ( !UiIsVisibleGroup ( ITEMSHOP_WINDOW ) )
@@ -4154,7 +4154,7 @@ void CInnerInterface::UpdateShortcutAfter ()
 	//}
 
 
-	// ?? ?? F4?? ????? ???? ?? ??.
+	// 스킬 슬롯 F4키를 할당하면서 이부분은 삭제 한다.
 /*
 	if ( UIKeyCheck::GetInstance()->CheckSimple ( DIK_LMENU, DXKEY_PRESSED ) )
 	{
@@ -4166,11 +4166,11 @@ void CInnerInterface::UpdateShortcutAfter ()
 */
 
 
-////#ifndef CH_PARAM // ?? ????? ??
+////#ifndef CH_PARAM // 중국 인터페이스 변경
 //	if( UIKeyCheck::GetInstance()->Check ( DIK_GRAVE, DXKEY_DOWN ) )
 ////		UIKeyCheck::GetInstance()->Check ( DIK_Y, DXKEY_DOWN ) )
 //	{
-//		if ( m_pGaeaClient->GetTutorial()->IsTutorial() ) // ???? ??? ????.
+//		if ( m_pGaeaClient->GetTutorial()->IsTutorial() ) // 튜토리얼 중에는 사용금지.
 //			PrintMsgText ( NS_UITEXTCOLOR::DISABLE, ID2GAMEINTEXT("TUTORIAL_CANNOT_USE") );
 //		else
 //		{
@@ -4292,7 +4292,7 @@ void CInnerInterface::UpdateStatus ()
 	}	
 	
 	
-	//	??? ?? ?? ??
+	//	캐릭터 생존 상태 확인
 	if ( pCharacter->IsDie () && m_pRebirthWindow->CapableVisible() )
 	{
         if ( !UiIsVisibleGroup ( REBIRTH_WINDOW ) )
@@ -4303,7 +4303,7 @@ void CInnerInterface::UpdateStatus ()
 			bool bAutoRebirth = false;
 			bool bCantUseRebirth = true;
 
-			//	??? ? ?? ??
+			//	귀혼주 쿨 타임 체크
 			if( true == bItemRebirth ) 
 			{
 				if( NULL != pReviveItem &&
@@ -4321,7 +4321,7 @@ void CInnerInterface::UpdateStatus ()
 
 			if( true == bItemRebirth )
 			{
-				// ??? ????? ?? ??? ??
+				// 소모성 귀혼주이면 자동 귀혼주 사용
 				if( NULL  != pReviveItem &&
 					false == pReviveItem->ISINSTANCE() )
 					bAutoRebirth = true;
@@ -4348,7 +4348,7 @@ void CInnerInterface::UpdateStatus ()
                 bool bAutoRebirth = false;
                 bool bCantUseRebirth = FALSE;
 
-                //	??? ? ?? ??
+                //	귀혼주 쿨 타임 체크
                 if ( bItemRebirth ) 
 				{
 					SITEM* pITEM = pCharacter->FindRevive();
@@ -4366,7 +4366,7 @@ void CInnerInterface::UpdateStatus ()
 
                 if ( bItemRebirth )
                 {
-                    // ??? ????? ?? ??? ??
+                    // 소모성 귀혼주이면 자동 귀혼주 사용
 					SITEM* pITEM = pCharacter->FindRevive();
                     if ( pITEM && !pITEM->ISINSTANCE() ) bAutoRebirth = true;
                 }
@@ -4403,7 +4403,7 @@ void CInnerInterface::UpdateStatus ()
 				UiHideGroup ( MULTIMAPMOVE_DISPLAY );
 				break;
 			case 1:
-				{ //	?? ? ??? ???, ??? ? ??.					
+				{ //	만약 맵 이름이 없다면, 이동할 수 없다.					
 					if ( m_pMapMoveDisplay == NULL )
 						break;
 					
@@ -4484,12 +4484,12 @@ void CInnerInterface::UpdateStatus ()
 		}
 	}
 
-    // TODO : ?? ???? ?? ???..
+    // TODO : 불법 프로그램 감지 테스트..
     /*if ( !IsBlockProgramFound() )
         SetBlockProgramFound( true );*/
     //
     
-	//	??, ?? ???? ??
+	//	스핵, 오토 프로세스 체크
 	if ( IsBlockProgramFound () )
 	{
 		if ( !UiIsVisibleGroup ( WAITSERVER_DISPLAY ) )
@@ -4497,7 +4497,7 @@ void CInnerInterface::UpdateStatus ()
 	}
 
     DxGlobalStage* pGlobalStage = m_pGaeaClient->GetGlobalStage();
-	if (!pGlobalStage->IsEmulator()  && !m_bDuplicateLogin)	//???? ??? ???? ?? ???? ?? ??
+	if (!pGlobalStage->IsEmulator()  && !m_bDuplicateLogin)	//네트워크 연결이 끊어졌고 중복 로그인이 아닌 경우
 	{
 		if (!pGlobalStage->IsSTATE(DxGlobalStage::EM_CHANGE))
 		{
@@ -4535,7 +4535,7 @@ void CInnerInterface::UpdateStatus ()
 	UpdateStateSimpleHP ();	
 
 	if ( UiIsVisibleGroup ( ACADEMY_CONFT_DISPLAY ) || UiIsVisibleGroup ( SYSTEM_MESSAGE_WINDOW )
-		|| m_pGaeaClient->GetTutorial()->IsTutorial() ) // ?? : ???? ?? ?? ?? ??. by luxes.
+		|| m_pGaeaClient->GetTutorial()->IsTutorial() ) // 수정 : 튜토리얼 중에 표시 하지 말지. by luxes.
 	{
 		UiHideGroup ( SIMPLE_MESSAGE_MAN );
 
@@ -4547,7 +4547,7 @@ void CInnerInterface::UpdateStatus ()
 	}
 	else
 	{
-		// ????? ??? ??? ??.
+		// 토너먼트중 파티를 할수가 없다.
 		// TOURNAMENT_UNIQ_DISABLE
 		bool bTOURNAMNET = m_pGaeaClient->GetTournamentClient()->GetIsTournamentView();
 
@@ -4561,13 +4561,13 @@ void CInnerInterface::UpdateStatus ()
 		}
 	}
 
-    //! Progress Display ????
+    //! Progress Display 업데이트
     if( m_pProgressDisplay )
     {
         m_pProgressDisplay->Update();		
     }
 
-    //! ??? ?? ?? UI ????
+    //! 점령전 정보 표시 UI 업데이트
     if ( m_pInfoCTFDisplay )
     {
         m_pInfoCTFDisplay->Update();
@@ -4580,7 +4580,7 @@ void CInnerInterface::UpdateFocusOrder ()
     enum EMORDERSTATE{ EMORDERSTATE_NONE, EMORDERSTATE_CHECK, EMORDERSTATE_CHANGE };
     enum EMORDERTUPLE{ INDEX_SRCID, INDEX_DESTID, INDEX_FUNCTION, INDEX_STATE };
 
-    // ??ID, ??? ?? ???? ID, ????, ??
+    // 해당ID, 무조건 뒤에 있어야할 ID, 체크함수, 상태
     typedef tuple<UIGUID, UIGUID, function<bool (void)>, EMORDERSTATE>  ORDERTUPLE;
     typedef std::list<ORDERTUPLE>                                       ORDERLIST;
     typedef ORDERLIST::iterator                                         ORDERLIST_ITER;
@@ -4599,14 +4599,14 @@ void CInnerInterface::UpdateFocusOrder ()
 
         OrderList.push_back( make_tuple(QUICK_SKILL_TRAY_TAB_WINDOW, BASIC_CHAT_BOX, !bind( &IBasicChatWindow::IsChatBegin, GetBasicChatWindow() ), EMORDERSTATE_NONE ) );
 		
-		// Non Close UI? ?????? ??? ?? ??? ??;
+		// Non Close UI는 채팅박스보다 무조건 위에 있어야 한다;
 		for( unsigned int i=0; i<m_vNonCloseUI.size(); ++i )
 			OrderList.push_back( make_tuple(m_vNonCloseUI.at( i ), BASIC_CHAT_BOX, !bind( &IBasicChatWindow::IsChatBegin, GetBasicChatWindow() ), EMORDERSTATE_NONE ) );
 
         m_bInitUpdateOrder = true;
     }
 
-    // ???
+    // 초기화
     BOOST_FOREACH ( ORDERTUPLE& sTuple, OrderList )
     {
         EMORDERSTATE& emState = tuples::get<INDEX_STATE>(sTuple);
@@ -4615,7 +4615,7 @@ void CInnerInterface::UpdateFocusOrder ()
 
     DWORD dwCount = (DWORD)OrderList.size();
 
-    // ??? ????
+    // 순서를 검사한다
     BOOST_REVERSE_FOREACH ( const CUIFocusContainer::SUICONTROL& sControl,
         uiman::GetInnerUIMan().GetFocusList()->GetFocusList() )
     {
@@ -4657,7 +4657,7 @@ void CInnerInterface::UpdateFocusOrder ()
         }
     }
 
-    // ???? ????? ??? ???
+    // 바꿔야할 컨트롤들의 위치를 바꾼다
     BOOST_FOREACH ( ORDERTUPLE& sTuple, OrderList )
     {   
         if ( tuples::get<INDEX_STATE>(sTuple) != EMORDERSTATE_CHANGE )
@@ -4710,7 +4710,7 @@ void CInnerInterface::MoveBasicInfoWindow ()
 {
 	IUILeftTopGroup* pUILeftTopGroup = GetUILeftTopGroup();
 
-//#ifdef CH_PARAM // ?? ????? ??
+//#ifdef CH_PARAM // 중국 인터페이스 변경
 //	pControl = m_pBasicQuickSkillSlot;
 //#else
 	//pControl = m_pUILeftTopGroup;
@@ -4731,7 +4731,7 @@ void CInnerInterface::MoveBasicInfoWindow ()
 	const D3DXVECTOR2 vDist = vBasicInfoViewDummy - vBasicInfoView;
 	const float fDist = D3DXVec2LengthSq ( &vDist );
 
-	if ( fDist > 900.0f )	//	???? ?????
+	if ( fDist > 900.0f )	//	컨트롤이 떨어졌나?
 	{	
 		if ( vBasicInfoViewDummy != vLeftTopGroup ) pUILeftTopGroup->SetUIWindowGlobalPos ( vBasicInfoViewDummy );
 	}
@@ -4746,7 +4746,7 @@ void CInnerInterface::BasicInfoViewDoubleClick()
 {
 	IUILeftTopGroup* pUILeftTopGroup = GetUILeftTopGroup();
 
-//#ifdef CH_PARAM // ?? ????? ??
+//#ifdef CH_PARAM // 중국 인터페이스 변경
 //	pControl = m_pBasicQuickSkillSlot;
 //#else
 	//pControl = m_pUILeftTopGroup;
@@ -4771,7 +4771,7 @@ void CInnerInterface::BasicInfoViewDoubleClick()
 //************************************
 BOOL CInnerInterface::IsOpenWindowToMoveBlock()
 {
-	// ??? ???? ???? ??? InitDeviceObjects?? ??? SetVisibleSingle( FALSE )? ??? ??.
+	// 여기에 추가되는 컨트롤은 반듯이 InitDeviceObjects에서 생성시 SetVisibleSingle( FALSE )를 해줘야 한다.
 	if( UiIsVisibleGroup( TRADE_WINDOW ) || 
 		UiIsVisibleGroup( TRADEINVENTORY_WINDOW ) || 
 		UiIsVisibleGroup( PRIVATE_MARKET_WINDOW ) ||
@@ -4782,7 +4782,7 @@ BOOL CInnerInterface::IsOpenWindowToMoveBlock()
  		UiIsVisibleGroup( ITEM_GARBAGE_WINDOW ) || 
 		UiIsVisibleGroup( ITEMSHOP_WINDOW ) ||
  		UiIsVisibleGroup( ITEM_SHOP_SEARCH_WINDOW ) ||
- 		UiIsVisibleGroup( ITEM_SEARCH_RESULT_WINDOW ) || // ??? ?? ?
+ 		UiIsVisibleGroup( ITEM_SEARCH_RESULT_WINDOW ) || // 아이템 검색 창
         UiIsVisibleGroup( PETSKIN_MIX_IMAGE_WINDOW ) ||
 		UiIsVisibleGroup( COSTUME_STATS_WINDOW ) )
 	{
@@ -4883,7 +4883,7 @@ void CInnerInterface::CloseAllWindowFromNPC()
 }
 
 /*
-#ifdef CH_PARAM // ?? ????? ??
+#ifdef CH_PARAM // 중국 인터페이스 변경
 void CInnerInterface::UpdatePotionTrayPosition()
 {
 	m_pUILeftTopGroup->SetGlobalPos( m_pBasicPotionTrayDummy->GetGlobalPos() );
@@ -4895,7 +4895,7 @@ void CInnerInterface::UpdatePotionTrayPosition()
 	if( bVisibleQuest && bVisibleMini ) return;
 
 	UIRECT rcDummy = m_pUILeftTopGroup->GetGlobalPos();
-	rcDummy.left += 41; // ???, ???? ??? ?? ??? 41
+	rcDummy.left += 41; // 퀘스트, 미니파티 버튼의 가로 크기가 41
 	rcDummy.right = rcDummy.left + rcDummy.sizeX;
 	m_pUILeftTopGroup->SetGlobalPos( rcDummy );
 
@@ -4955,7 +4955,7 @@ bool CInnerInterface::ItemShopAuth ()
 
 		m_bItemShopLoad = true;
 
-		// ?? ?? ???? ???? ????.
+		// 로딩 완료 메세지가 올때까지 기다린다.
 		return false;
 	}
 //#endif
@@ -5022,7 +5022,7 @@ void CInnerInterface::VisibleCDMSafeTime( bool bVisible, float fCDM_SAFE_TIME )
 {
 	if ( !m_pCdmSafeTimeDisplay ) return;
     
-	// ?? ?? ??? ?? ??
+	// 지속 스킬 정보창 위치 갱신
 	if ( bVisible )
 	{
 		m_pCdmSafeTimeDisplay->SetCDMSafeTime( fCDM_SAFE_TIME );
@@ -5038,7 +5038,7 @@ void CInnerInterface::CalcSkillDisplayPos( bool bVisible )
 {
 	if ( !m_pSkillTimeDisplay || !m_pCdmSafeTimeDisplay ) return;
     
-	// ?? ?? ??? ?? ??
+	// 지속 스킬 정보창 위치 갱신
 	if ( bVisible )
 	{
 		const UIRECT& rcPos = m_pCdmSafeTimeDisplay->GetGlobalPos ();
@@ -5065,11 +5065,11 @@ void CInnerInterface::SetChatType(DWORD dwChatType)
         m_pBasicChat->SetChatType(dwChatType);
 }
 
-void CInnerInterface::ChatToLink( const SLINK_DATA_BASIC& sLinkDataBasic, const SITEMCUSTOM *pItemCustom/*GroupChat??? SITEMCUSTOM? ????*/)
+void CInnerInterface::ChatToLink( const SLINK_DATA_BASIC& sLinkDataBasic, const SITEMCUSTOM *pItemCustom/*GroupChat에서는 SITEMCUSTOM을 사용한다*/)
 {
 	/*
 	//GroupChat
-	if ( ?????? )
+	if ( 그룹채팅이면 )
 	{
 		GASSERT(pItemCustom);
 
@@ -5118,7 +5118,7 @@ void  CInnerInterface::SetPartyLinkOnce ( int nLinkIndex )
 	MAP_PARTY_LINK_DATA_INDEX_ITER pos = m_mapPartyLinkData.find ( nLinkIndex );	
 	if ( pos == m_mapPartyLinkData.end() ) return;
 
-	// ???? UI??
+	// 파티모집 UI표시
 	GLPARTY_LINK& sPartyLink = pos->second;
 	sPartyLink.bOnce = true;
 }
@@ -5189,9 +5189,9 @@ BOOL CInnerInterface::GetLinkdataIndex(SLINK_DATA_ITEM& itrLinkData, int nIdx)
 
 bool CInnerInterface::LinkDataProcess( int nLinkIndex )
 {
-	// ?? ??? ????;
-	// ???? ?? ?? ??? ???? ???? ?? ?????;
-	// ? ??? ????? ????? ?????? ???;
+	// 함수 확장이 필요하다;
+	// 아이템에 따라 서로 타입이 다르지만 단축키는 같은 경우가있다;
+	// 또 마우스 입력정보는 이함수로는 캐치해내기가 힘들다;
 	if ( nLinkIndex < 0 ) return false;
 	
 	SLINK_DATA_INDEX* pLinkBasic = GetLinkBasicData( nLinkIndex );
@@ -5244,10 +5244,10 @@ bool CInnerInterface::LinkDataProcess( int nLinkIndex )
 					if ( pos == m_mapPartyLinkData.end() )
 						return false;
 
-					// ???? UI??
+					// 파티모집 UI표시
 					const GLPARTY_LINK& sPartyLink = pos->second;
 
-					//	??? ??
+					//	파티장 확인
 					if ( !sPartyLink.sPartyMem[0].VALID() )
 						return false;
 
@@ -5262,10 +5262,10 @@ bool CInnerInterface::LinkDataProcess( int nLinkIndex )
 					if ( pos == m_mapPartyLinkData.end() )
 						return false;
 
-					// ???? UI??
+					// 파티모집 UI표시
 					GLPARTY_LINK& sPartyLink = pos->second;
 
-					//	??? ??
+					//	파티장 확인
 					if ( !sPartyLink.sPartyMem[0].VALID() ) return false;
 					if ( sPartyLink.bOnce ) return false;
 
@@ -5281,10 +5281,10 @@ bool CInnerInterface::LinkDataProcess( int nLinkIndex )
 					MAP_PARTY_LINK_DATA_INDEX_ITER pos = m_mapPartyLinkData.find ( nDataIndex );	
 					if ( pos == m_mapPartyLinkData.end() ) return false;
 
-					// ???? UI??
+					// 파티모집 UI표시
 					GLPARTY_LINK& sPartyLink = pos->second;
 
-					//	??? ??
+					//	파티장 확인
 					if ( !sPartyLink.sPartyMem[0].VALID() ) return false;
 
 					if ( sPartyLink.bOnce ) return false;
@@ -5354,7 +5354,7 @@ bool CInnerInterface::GetLinkName( CString& strLinkName, int nLinkIndex )
 			case ITEM_LINK_CLUB_STORAGE:
 			case ITEM_LINK_CROW_SALE:			
 
-				//	?? ??? ???? ???? ??? ???? ??
+				//	이미 항목이 있을경우 삭제하고 새로운 데이터로 갱신
 				MAP_ITEM_LINK_DATA_INDEX_ITER pos = m_mapItemLinkData.find ( nDataIndex );	
 				if ( pos == m_mapItemLinkData.end() )
 					return false;
@@ -5382,7 +5382,7 @@ bool CInnerInterface::GetLinkName( CString& strLinkName, int nLinkIndex )
  
                     CString strLocation("");
 
-                    // ?? ?? ??
+                    // 지역 정보 표시
                     if ( m_pGaeaClient )
                     {
                         GLPARTY_LINK& sPartyLink = pos->second;
@@ -5453,7 +5453,7 @@ DWORD CInnerInterface::GetLinkColor( int nLinkIndex )
 			case ITEM_LINK_CLUB_STORAGE:
 			case ITEM_LINK_CROW_SALE:			
 
-				//	?? ??? ???? ???? ??? ???? ??
+				//	이미 항목이 있을경우 삭제하고 새로운 데이터로 갱신
 				MAP_ITEM_LINK_DATA_INDEX_ITER pos = m_mapItemLinkData.find ( nDataIndex );	
 				if ( pos == m_mapItemLinkData.end() )
 					return dwColor;
@@ -5464,7 +5464,7 @@ DWORD CInnerInterface::GetLinkColor( int nLinkIndex )
 				if ( !pItem )
 					return dwColor;
 
-                //??? ???? ??? ???? ?? 
+                //아이템 링크별로 색상이 다르도록 수정 
                 //dwColor = COMMENT::ITEMCOLOR[pItem->sBasicOp.emLevel];
                 dwColor = ITEM_INFOR_COLOR::dwItemRank[ pItem->sBasicOp.emLevel ];
 
@@ -5685,8 +5685,8 @@ int CInnerInterface::AddLinkDataToList_Client( const SLINK_DATA_BASIC& sLinkData
 			{
 			case PARTY_LINK_RECRUIT:
 				{
-					// ?? ??? ???????.
-					// ???? ??? ???.
+					// 나의 정보를 입력하는곳이다.
+					// 파티장이 아니면 안된다.
 					
 					GLCharacter* pCharacter = m_pGaeaClient->GetCharacter();
 					if ( pCharacter == NULL )
@@ -5735,9 +5735,9 @@ int CInnerInterface::AddLinkDataToList_Client( const SLINK_DATA_BASIC& sLinkData
 					return nLinkIndex;
 				}
 				break;
-			case PARTY_LINK_ACCEPT:				//	?? ??? ??.
+			case PARTY_LINK_ACCEPT:				//	해당 사항이 없다.
 				break;
-			case PARTY_LINK_REFUSE:				//	?? ??? ??.
+			case PARTY_LINK_REFUSE:				//	해당 사항이 없다.
 				break;
 			}
 		}
@@ -5763,7 +5763,7 @@ int CInnerInterface::AddLinkDataToList ( const std::string& strCharName, const S
 	if ( !sLinkType.VALID() )
 		return nLinkIndex;
 
-	//	Index? ?? ??? ?? 0?? ??? 
+	//	Index를 모두 소모한 경우 0으로 초기화 
 	if ( m_dwLinkDataIndex == CHAT_LINK_INDEX_MAX ) 
 	{
 		m_dwLinkDataIndex = 0;
@@ -5782,13 +5782,13 @@ int CInnerInterface::AddLinkDataToList ( const std::string& strCharName, const S
 		{
 			int nDelete = m_dwLinkDataIndex - CHAT_LINK_BASIC_DATA_MAX; 
 
-			// 0?? ????? Index? ??? ???? ???.
+			// 0보다 작다는것은 Index가 한바퀴 돌았다는 뜻이다.
 			if ( nDelete < 0 ) 
 			{
 				nDelete += CHAT_LINK_INDEX_MAX;
 			}
 
-			//	?? ??? ?? ??
+			//	이전 데이터 부터 삭제
 			MAP_LINK_DATA_INDEX_ITER pos = m_mapLinkData.find ( nDelete );	
 			if ( pos != m_mapLinkData.end() )
 			{
@@ -5830,7 +5830,7 @@ int	CInnerInterface::AddLinkDataToTypeList ( const std::string& strCharName, con
 
 					memcpy ( &sItemCustom, pBuffer, dwSize );
 
-					//	Index? ?? ??? ?? 0?? ??? 
+					//	Index를 모두 소모한 경우 0으로 초기화 
 					if ( m_dwItemLinkDataIndex == CHAT_LINK_INDEX_MAX )
 					{
 						m_dwItemLinkDataIndex = 0;
@@ -5843,12 +5843,12 @@ int	CInnerInterface::AddLinkDataToTypeList ( const std::string& strCharName, con
 					m_mapItemLinkData.insert( std::make_pair( m_dwItemLinkDataIndex, sData ) );
 					nIndex = m_dwItemLinkDataIndex;
 
-					//	CHAT_LINK_DATA_MAX ?????? ??? ???.
+					//	CHAT_LINK_DATA_MAX 사이즈만큼만 가지고 있는다.
 					if ( m_mapItemLinkData.size() > CHAT_LINK_DATA_MAX ) 
 					{
 						int nDelete = m_dwItemLinkDataIndex - CHAT_LINK_DATA_MAX; 
 
-						// 0?? ????? Index? ??? ???? ???.
+						// 0보다 작다는것은 Index가 한바퀴 돌았다는 뜻이다.
 						if ( nDelete < 0 ) 
 						{
 							nDelete += CHAT_LINK_INDEX_MAX;
@@ -5878,7 +5878,7 @@ int	CInnerInterface::AddLinkDataToTypeList ( const std::string& strCharName, con
                     DWORD        dwOffset  = 0;
                     DWORD        dwCurSize = 0;
 
-					// ??????
+					// 맵아이디복사
 					memcpy ( &sPartyLink.sMapID, pBuffer, sizeof(SNATIVEID) );
 					dwOffset  += sizeof(SNATIVEID);
 
@@ -5894,7 +5894,7 @@ int	CInnerInterface::AddLinkDataToTypeList ( const std::string& strCharName, con
 
 					memcpy ( sPartyLink.sPartyMem, (BYTE*)pBuffer+dwOffset, dwCurSize );
 
-					//	Index? ?? ??? ?? 0?? ??? 
+					//	Index를 모두 소모한 경우 0으로 초기화 
 					if ( m_dwPartyLinkDataIndex == CHAT_LINK_INDEX_MAX )
 					{
 						m_dwPartyLinkDataIndex = 0;
@@ -5903,12 +5903,12 @@ int	CInnerInterface::AddLinkDataToTypeList ( const std::string& strCharName, con
 					m_mapPartyLinkData.insert( std::make_pair( m_dwPartyLinkDataIndex, sPartyLink ) );
 					nIndex = m_dwPartyLinkDataIndex;
 
-					//	CHAT_LINK_DATA_MAX ?????? ??? ???.
+					//	CHAT_LINK_DATA_MAX 사이즈만큼만 가지고 있는다.
 					if ( m_mapPartyLinkData.size() > CHAT_LINK_DATA_MAX ) 
 					{
 						int nDelete = m_dwPartyLinkDataIndex - CHAT_LINK_DATA_MAX; 
 
-						// 0?? ????? Index? ??? ???? ???.
+						// 0보다 작다는것은 Index가 한바퀴 돌았다는 뜻이다.
 						if ( nDelete < 0 ) 
 						{
 							nDelete += CHAT_LINK_INDEX_MAX;
@@ -5933,7 +5933,7 @@ int	CInnerInterface::AddLinkDataToTypeList ( const std::string& strCharName, con
 					sPartyLink.dwHashKey = pBuffer4Byte[1];
 					sPartyLink.dwTimeKey = pBuffer4Byte[2];
 
-					//	Index? ?? ??? ?? 0?? ??? 
+					//	Index를 모두 소모한 경우 0으로 초기화 
 					if ( m_dwPartyLinkDataIndex == CHAT_LINK_INDEX_MAX )
 					{
 						m_dwPartyLinkDataIndex = 0;
@@ -5942,12 +5942,12 @@ int	CInnerInterface::AddLinkDataToTypeList ( const std::string& strCharName, con
 					m_mapPartyLinkData.insert( std::make_pair( m_dwPartyLinkDataIndex, sPartyLink ) );
 					nIndex = m_dwPartyLinkDataIndex;
 
-					//	CHAT_LINK_DATA_MAX ?????? ??? ???.
+					//	CHAT_LINK_DATA_MAX 사이즈만큼만 가지고 있는다.
 					if ( m_mapPartyLinkData.size() > CHAT_LINK_DATA_MAX ) 
 					{
 						int nDelete = m_dwPartyLinkDataIndex - CHAT_LINK_DATA_MAX; 
 
-						// 0?? ????? Index? ??? ???? ???.
+						// 0보다 작다는것은 Index가 한바퀴 돌았다는 뜻이다.
 						if ( nDelete < 0 ) 
 						{
 							nDelete += CHAT_LINK_INDEX_MAX;
@@ -5968,7 +5968,7 @@ int	CInnerInterface::AddLinkDataToTypeList ( const std::string& strCharName, con
 					GLPARTY_LINK sPartyLink;
 					memcpy ( &sPartyLink.sPartyMem[0].dwGaeaID, pBuffer, dwSize );
 
-					//	Index? ?? ??? ?? 0?? ??? 
+					//	Index를 모두 소모한 경우 0으로 초기화 
 					if ( m_dwPartyLinkDataIndex == CHAT_LINK_INDEX_MAX )
 					{
 						m_dwPartyLinkDataIndex = 0;
@@ -5977,12 +5977,12 @@ int	CInnerInterface::AddLinkDataToTypeList ( const std::string& strCharName, con
 					m_mapPartyLinkData.insert( std::make_pair( m_dwPartyLinkDataIndex, sPartyLink ) );
 					nIndex = m_dwPartyLinkDataIndex;
 
-					//	CHAT_LINK_DATA_MAX ?????? ??? ???.
+					//	CHAT_LINK_DATA_MAX 사이즈만큼만 가지고 있는다.
 					if ( m_mapPartyLinkData.size() > CHAT_LINK_DATA_MAX ) 
 					{
 						int nDelete = m_dwPartyLinkDataIndex - CHAT_LINK_DATA_MAX; 
 
-						// 0?? ????? Index? ??? ???? ???.
+						// 0보다 작다는것은 Index가 한바퀴 돌았다는 뜻이다.
 						if ( nDelete < 0 ) 
 						{
 							nDelete += CHAT_LINK_INDEX_MAX;
@@ -6015,7 +6015,7 @@ int	CInnerInterface::AddLinkDataToTypeList ( const std::string& strCharName, con
 
 void CInnerInterface::ConvertLinkData ( const VEC_LINK_TEXT_DATA_EX& vecLinkDataIN, VEC_LINK_TEXT_DATA& vecLinkDataOut )
 {
-	// ????? ?? ???? ?????? ?? 
+	// 클라이언트 링크 데이터를 서버데이터로 변환 
 	for ( DWORD i =0; i < vecLinkDataIN.size(); ++i )
 	{
 		int nLinkIndex = AddLinkDataToList_Client( vecLinkDataIN[i].sLinkDataBasic );
@@ -6032,7 +6032,7 @@ void CInnerInterface::ConvertLinkData ( const VEC_LINK_TEXT_DATA_EX& vecLinkData
 	}	
 }
 
-// ??? ?? ??? ????.
+// 서버에 보낼 정보로 변경한다.
 void CInnerInterface::ConvertSendData(CString& strInput, const VEC_LINK_TEXT_DATA_EX& vecLinkData, VEC_LINK_DATA_BASIC& vecLinkDataBasic)
 {
     size_t LinkDataSize = vecLinkData.size();
@@ -6135,25 +6135,25 @@ void CInnerInterface::ConvertRecvData( CString& strText, VEC_LINK_TEXT_DATA& vec
 	}
 }
 
-//	??? ???. ( ?? ???? ????. ) 
+//	무기가 바뀐다. ( 바뀔 예정값이 들어온다. ) 
 void CInnerInterface::AutoSkillSolt( bool bMain )
 {
-	//	?? ?? ???
+	//	스킬 슬롯 체인지
 	int nIndex = m_pSkillTrayTab->GetTabIndex();
 	
-	//	?? ??
+	//	메인 무기
 	if ( bMain ) 
 	{
-		//F3,F4 ??? F1,F2? ??.
+		//F3,F4 일경우 F1,F2로 간다.
 		if ( nIndex == 2 ) nIndex = 0;
 		if ( nIndex == 3 ) nIndex = 1;
 		
 		m_pSkillTrayTab->SetTabIndex( nIndex );
 	}
-	//	????
+	//	보조무기
 	else
 	{
-		// F1,F2 ??? F3,F4? ??.
+		// F1,F2 일경우 F3,F4로 간다.
 		if ( nIndex == 0 ) nIndex = 2;
 		if ( nIndex == 1 ) nIndex = 3;
 
@@ -6185,7 +6185,7 @@ void CInnerInterface::AutoArmSwap ()
 	if ( !pSkill ) return;
 	if ( pSkill->m_sBASIC.emROLE == SKILL::EMROLE_PASSIVE )	return;
 
-	//	Note : ??? ?? ?? ??.
+	//	Note : 아이템 착용 조건 검사.
 	//
 
 	EMSLOT emRHand, emRHand_S;
@@ -6209,10 +6209,10 @@ void CInnerInterface::AutoArmSwap ()
 	{
 		SITEM* pItem = pCharacter->GET_SLOT_ITEMDATA(emRHand);
 		
-		//	???? ??? ?? ?? ?? ???? ??? 
+		//	아이템이 없거나 스킬 구동 조건 아이템이 아닐때 
 		if ( !pItem || !CHECHSKILL_ITEM(emSKILL_RIGHT,pCharacter->CONVERT_ITEMATT( pItem->sSuitOp.emAttack ),bHiddenWeapon) )
 		{
-			// Sub??? ???? ???? ????.
+			// Sub무기를 체크해서 맞을경우 스왑한다.
 			SITEM* pItem_S = pCharacter->GET_SLOT_ITEMDATA(emRHand_S);
 			if ( pItem_S && CHECHSKILL_ITEM(emSKILL_RIGHT,pCharacter->CONVERT_ITEMATT( pItem_S->sSuitOp.emAttack ),bHiddenWeapon) )
 			{
@@ -6229,7 +6229,7 @@ void CInnerInterface::DoModal(const std::string& strText, int nModalTitle, int n
         // UiHideGroup ( MODAL_WINDOW, true );
         if (UiIsVisibleGroup(MODAL_WINDOW))
         {
-            // GASSERT ( 0 && "?? ??????." );
+            // GASSERT ( 0 && "이미 켜져있습니다." );
             UiHideGroup(MODAL_WINDOW, true);
         }
 
@@ -6246,7 +6246,7 @@ void CInnerInterface::DoModalTipBox ( const std::string& strText, const std::str
         // UiHideGroup ( MODAL_WINDOW, true );
         if (UiIsVisibleGroup(MODAL_WINDOW))
         {
-            // GASSERT ( 0 && "?? ??????." );
+            // GASSERT ( 0 && "이미 켜져있습니다." );
             UiHideGroup(MODAL_WINDOW, true);
         }
 
@@ -6296,7 +6296,7 @@ void CInnerInterface::DoPartyModal ( const std::string& strText, UIGUID CallerID
 	if ( pPartyModalWindow == NULL || pPartyWindowRenewal == NULL )
 		return;
 
-	// bExpedition : ??? ??? ?????;;
+	// bExpedition : 메세지 다르게 출력해야함;;
 
 	pPartyModalWindow->DoModal( strText.c_str(), CallerID );
 	pPartyModalWindow->SetPartyOption(PartyOption);
@@ -6571,7 +6571,7 @@ void CInnerInterface::SetEnableDialogueWindowMarketPage(bool bEnable)
 
 void CInnerInterface::ProductWindowSetSeletedTabID( UIGUID ControlID )
 {
-	//?? ??????
+	//탭이 변경되었을때
 	if( m_pProductWindow )
 		m_pProductWindow->SetSeletedTabID( ControlID );
 }
@@ -6581,7 +6581,7 @@ void CInnerInterface::ProductWindowSetSeletedItem( SProductRecipe* pProductRecip
     if( pProductRecipe == NULL )
         return;
 
-	//?? ???? ???? ?????
+	//제조 목록에서 아이템을 선택했을때
 	if( m_pProductWindow )
 		m_pProductWindow->SetItemMix( pProductRecipe );
 }
@@ -6591,7 +6591,7 @@ void CInnerInterface::MsgWishListInsert( BYTE nType )
 	if( !m_pInventory )
 		return;
 
-	// ????? ???? ?????? ???? ? ???? ??
+	// 인벤토리와 뱅크에서 위시리스트로 담을때는 탭 변경하지 말자
 	if( nType == WishList::ETypeInventory ||
 		nType == WishList::ETypeBank )
 	{
@@ -6622,7 +6622,7 @@ void CInnerInterface::OpenPopupMenu( popupmenu::SP_POPUP_MENU PopupMenu )
 
 void CInnerInterface::UpdateWhenReceiveDamage()
 {
-    // TODO : ?? ?? UI?? ? ? ??.
+    // TODO : 피격 시에 UI에서 해 줄 일들.
 }
 
 void CInnerInterface::SetVisibleSkillEffectPartyStateWindow(const BOOL bChecked)
