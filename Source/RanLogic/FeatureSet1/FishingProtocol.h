@@ -170,7 +170,37 @@ namespace gsfeature
 		char        szRodName[48];
 		char        szLastReward[64];
 		bool        bLastRare;
+		bool        bLastActiveBonus;
+		bool        bLastPerfectHit;
+		WORD        wLastRewardCount;
+		DWORD       dwLastBonusGold;
 		float       fLastMsgTimer;
+		float       fLastRareBurstTimer;
+
+		// Live Pro HUD Stats & Equipment Readout (Client-Only)
+		WORD        wBaitCount;
+		BYTE        byBaitTier;          // 0=None, 1=Normal, 2=Master
+		DWORD       dwSessionRareCatches;
+		ULONGLONG   ullSessionGold;
+		DWORD       dwActiveStreak;
+
+		// Bite Sweet-Spot Timing Minigame Visuals (Client-Only)
+		float       fSweetSpotCenter;
+		float       fSweetSpotWidth;
+		float       fCursorPos;
+
+		// Recent Catch Mini-Log (last 3)
+		int         nRecentCount;
+		char        szRecentName[3][48];
+		bool        bRecentRare[3];
+		DWORD       dwRecentGold[3];
+
+		// Interactive Button Hitboxes (written by renderer, read by GLCharacter::FrameMoveFishing)
+		mutable float rcReelBtn[4];      // x, y, w, h
+		mutable float rcStopBtn[4];      // x, y, w, h
+		mutable bool  bHoverReel;
+		mutable bool  bHoverStop;
+
 		mutable const void* pLastPosedSkel;
 		mutable float       fLastPoseTotalElapsed;
 
@@ -196,7 +226,28 @@ namespace gsfeature
 			memset(szRodName, 0, sizeof(szRodName));
 			memset(szLastReward, 0, sizeof(szLastReward));
 			bLastRare = false;
+			bLastActiveBonus = false;
+			bLastPerfectHit = false;
+			wLastRewardCount = 0;
+			dwLastBonusGold = 0;
 			fLastMsgTimer = 0.0f;
+			fLastRareBurstTimer = 0.0f;
+			wBaitCount = 0;
+			byBaitTier = 0;
+			dwSessionRareCatches = 0;
+			ullSessionGold = 0;
+			dwActiveStreak = 0;
+			fSweetSpotCenter = 0.52f;
+			fSweetSpotWidth = 0.24f;
+			fCursorPos = 0.5f;
+			nRecentCount = 0;
+			memset(szRecentName, 0, sizeof(szRecentName));
+			memset(bRecentRare, 0, sizeof(bRecentRare));
+			memset(dwRecentGold, 0, sizeof(dwRecentGold));
+			memset(rcReelBtn, 0, sizeof(rcReelBtn));
+			memset(rcStopBtn, 0, sizeof(rcStopBtn));
+			bHoverReel = false;
+			bHoverStop = false;
 			pLastPosedSkel = NULL;
 			fLastPoseTotalElapsed = -1.0f;
 		}

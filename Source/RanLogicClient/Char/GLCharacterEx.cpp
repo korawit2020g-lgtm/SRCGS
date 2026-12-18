@@ -44,6 +44,7 @@
 #include "../../RanLogic/Product/GLProductRecipeMan.h"
 #include "../../RanLogic/Activity/ActivityBase.h"
 #include "FishingVisualRenderer.h"
+#include "../../EngineLib/DxSound/DxSoundLib.h"
 #include "../../RanLogic/Msg/TraceMsg.h"
 #include "../../RanLogic/RANPARAM.h"
 #include "../../RanLogic/GLUseFeatures.h"
@@ -5191,12 +5192,54 @@ void GLCharacter::FrameMoveFishing( float fElapsedTime )
 {
 	if ( m_sFishing.fLastMsgTimer > 0.0f )
 		m_sFishing.fLastMsgTimer = (std::max)( 0.0f, m_sFishing.fLastMsgTimer - fElapsedTime );
+	if ( m_sFishing.fLastRareBurstTimer > 0.0f )
+		m_sFishing.fLastRareBurstTimer = (std::max)( 0.0f, m_sFishing.fLastRareBurstTimer - fElapsedTime );
 
 	if ( !m_sFishing.bActive )
+	{
+		m_sFishing.bHoverReel = false;
+		m_sFishing.bHoverStop = false;
 		return;
+	}
 
 	m_sFishing.fPhaseElapsed += fElapsedTime;
 	m_sFishing.fTotalElapsed += fElapsedTime;
+
+	// Animate smooth timing needle across the sweet-spot bar during BITING
+	if ( m_sFishing.byPhase == gsfeature::FISHING_PHASE_BITING )
+	{
+		m_sFishing.fCursorPos = 0.50f + 0.45f * sinf( m_sFishing.fPhaseElapsed * 4.6f );
+	}
+	else
+	{
+		m_sFishing.fCursorPos = 0.50f;
+	}
+
+	// Scan live fishing bait count & highest bait tier in inventory for Pro HUD readout
+	{
+		WORD totalBait = 0;
+		BYTE bestBaitTier = 0;
+		const GLInventory::CELL_MAP* pInvMap = m_cInventory.GetItemList();
+		if ( pInvMap )
+		{
+			for ( GLInventory::CELL_MAP_CITER it = pInvMap->begin(); it != pInvMap->end(); ++it )
+			{
+				const SINVENITEM* pInv = it->second;
+				if ( !pInv ) continue;
+				const SITEM* pData = GLogicData::GetInstance().GetItem( pInv->sItemCustom.GetNativeID() );
+				if ( pData && pData->BasicType() == ITEM_FISHING_BAIT )
+				{
+					WORD cnt = ( pInv->sItemCustom.wTurnNum > 0 ) ? pInv->sItemCustom.wTurnNum : 1;
+					if ( static_cast<DWORD>(totalBait) + cnt > 60000 ) totalBait = 60000;
+					else totalBait = static_cast<WORD>(totalBait + cnt);
+					BYTE bt = ( pData->sBasicOp.emLevel >= EMITEM_LEVEL_UNIQUE || pInv->sItemCustom.GetNativeID().Sid() == 105 ) ? 2 : 1;
+					if ( bt > bestBaitTier ) bestBaitTier = bt;
+				}
+			}
+		}
+		m_sFishing.wBaitCount = totalBait;
+		m_sFishing.byBaitTier = bestBaitTier;
+	}
 
 	// Keep character facing the cast direction while fishing
 	D3DXVECTOR3 vCastDir( m_sFishing.fDirX, 0.0f, m_sFishing.fDirZ );
@@ -5206,24 +5249,53 @@ void GLCharacter::FrameMoveFishing( float fElapsedTime )
 		SetDirect( vCastDir );
 	}
 
+	// Mouse hit-testing for Pro Fishing HUD interactive buttons ([???????] / [??????])
+	DxInputDevice& input = DxInputDevice::GetInstance();
+	const float mx = static_cast<float>( input.GetMouseLocateX() );
+	const float my = static_cast<float>( input.GetMouseLocateY() );
+	const bool bInReel = ( m_sFishing.rcReelBtn[2] > 1.0f &&
+		mx >= m_sFishing.rcReelBtn[0] && mx <= (m_sFishing.rcReelBtn[0] + m_sFishing.rcReelBtn[2]) &&
+		my >= m_sFishing.rcReelBtn[1] && my <= (m_sFishing.rcReelBtn[1] + m_sFishing.rcReelBtn[3]) );
+	const bool bInStop = ( m_sFishing.rcStopBtn[2] > 1.0f &&
+		mx >= m_sFishing.rcStopBtn[0] && mx <= (m_sFishing.rcStopBtn[0] + m_sFishing.rcStopBtn[2]) &&
+		my >= m_sFishing.rcStopBtn[1] && my <= (m_sFishing.rcStopBtn[1] + m_sFishing.rcStopBtn[3]) );
+	m_sFishing.bHoverReel = bInReel;
+	m_sFishing.bHoverStop = bInStop;
+
+	const bool bClickL = ( ( input.GetMouseState( DXMOUSE_LEFT ) & DXKEY_DOWN ) != 0 );
+	if ( bClickL && bInStop )
+	{
+		ReqFishingStop();
+		return;
+	}
+
+	bool bTriggerReel = ( bClickL && bInReel && m_sFishing.byPhase == gsfeature::FISHING_PHASE_BITING );
+
 	// Keyboard controls (only when chat box is closed)
 	EngineDeviceMan* pDevice = m_pGaeaClient ? m_pGaeaClient->GetEngineDevice() : NULL;
 	DXInputString* pInputString = pDevice ? pDevice->GetInputString() : NULL;
 	const bool bTyping = ( pInputString && pInputString->IsOn() );
 	if ( !bTyping )
 	{
-		DxInputDevice& input = DxInputDevice::GetInstance();
 		if ( m_sFishing.byPhase == gsfeature::FISHING_PHASE_BITING )
 		{
 			if ( ( input.GetKeyState( DIK_SPACE ) & DXKEY_DOWN ) != 0 )
 			{
-				ReqFishingReel();
+				bTriggerReel = true;
 			}
 		}
 		if ( ( input.GetKeyState( DIK_ESCAPE ) & DXKEY_DOWN ) != 0 )
 		{
 			ReqFishingStop();
+			return;
 		}
+	}
+
+	if ( bTriggerReel )
+	{
+		const float dist = fabsf( m_sFishing.fCursorPos - m_sFishing.fSweetSpotCenter );
+		m_sFishing.bLastPerfectHit = ( dist <= ( m_sFishing.fSweetSpotWidth * 0.52f ) );
+		ReqFishingReel();
 	}
 }
 
@@ -5268,11 +5340,26 @@ void GLCharacter::MsgGsFishingFb( NET_MSG_GENERIC* pMsg )
 		m_sFishing.fTotalElapsed = 0.0f;
 		m_sFishing.szLastReward[0] = '\0';
 		m_sFishing.bLastRare = false;
+		m_sFishing.bLastActiveBonus = false;
+		m_sFishing.bLastPerfectHit = false;
+		m_sFishing.wLastRewardCount = 0;
+		m_sFishing.dwLastBonusGold = 0;
+		m_sFishing.dwSessionRareCatches = 0;
+		m_sFishing.ullSessionGold = 0;
+		m_sFishing.dwActiveStreak = 0;
+		m_sFishing.nRecentCount = 0;
+		memset( m_sFishing.szRecentName, 0, sizeof(m_sFishing.szRecentName) );
+		DxSoundLib::GetInstance()->PlaySound( "PICKUP_ITEM" );
 		m_pGaeaClient->PrintMsgText( NS_UITEXTCOLOR::LIGHTSKYBLUE,
 			( gsfeature::Thai(L"[\u0e15\u0e01\u0e1b\u0e25\u0e32] \u0e40\u0e2b\u0e27\u0e35\u0e48\u0e22\u0e07\u0e40\u0e1a\u0e47\u0e14\u0e25\u0e07\u0e19\u0e49\u0e33\u0e41\u0e25\u0e49\u0e27! (") + m_sFishing.szRodName + ")" ).c_str() );
 		break;
 
 	case gsfeature::FISHING_FB_BITE:
+		m_sFishing.bLastPerfectHit = false;
+		m_sFishing.fSweetSpotCenter = 0.34f + fmodf( static_cast<float>(GetTickCount64() % 350ULL) * 0.001f, 0.34f );
+		m_sFishing.fSweetSpotWidth = 0.24f;
+		m_sFishing.fCursorPos = 0.50f;
+		DxSoundLib::GetInstance()->PlaySound( "QITEM_FACT" );
 		m_pGaeaClient->PrintMsgText( NS_UITEXTCOLOR::GOLD,
 			gsfeature::Thai(L"[\u0e15\u0e01\u0e1b\u0e25\u0e32] \u0e1b\u0e25\u0e32\u0e01\u0e34\u0e19\u0e40\u0e1a\u0e47\u0e14\u0e41\u0e25\u0e49\u0e27! \u0e01\u0e14 [SPACEBAR] \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e14\u0e36\u0e07\u0e40\u0e1a\u0e47\u0e14!").c_str() );
 		break;
@@ -5281,7 +5368,39 @@ void GLCharacter::MsgGsFishingFb( NET_MSG_GENERIC* pMsg )
 		{
 			strncpy_s( m_sFishing.szLastReward, sizeof(m_sFishing.szLastReward), pFb->szRewardName, _TRUNCATE );
 			m_sFishing.bLastRare = ( pFb->byRare != 0 );
-			m_sFishing.fLastMsgTimer = 4.0f;
+			m_sFishing.bLastActiveBonus = ( pFb->byActiveBonus != 0 );
+			m_sFishing.wLastRewardCount = pFb->wRewardCount;
+			m_sFishing.dwLastBonusGold = pFb->dwBonusGold;
+			m_sFishing.fLastMsgTimer = pFb->byRare ? 4.8f : 3.6f;
+
+			if ( pFb->byRare )
+			{
+				++m_sFishing.dwSessionRareCatches;
+				m_sFishing.fLastRareBurstTimer = 3.8f;
+				DxSoundLib::GetInstance()->PlaySound( "GRINDING_SUCCEED" );
+			}
+			else
+			{
+				DxSoundLib::GetInstance()->PlaySound( "PICKUP_ITEM" );
+			}
+
+			m_sFishing.ullSessionGold += static_cast<ULONGLONG>(pFb->dwBonusGold);
+			if ( pFb->byActiveBonus )
+				++m_sFishing.dwActiveStreak;
+			else
+				m_sFishing.dwActiveStreak = 0;
+
+			// Push into 3-slot Recent Catch Mini-Log
+			for ( int k = 2; k > 0; --k )
+			{
+				strncpy_s( m_sFishing.szRecentName[k], sizeof(m_sFishing.szRecentName[k]), m_sFishing.szRecentName[k - 1], _TRUNCATE );
+				m_sFishing.bRecentRare[k] = m_sFishing.bRecentRare[k - 1];
+				m_sFishing.dwRecentGold[k] = m_sFishing.dwRecentGold[k - 1];
+			}
+			strncpy_s( m_sFishing.szRecentName[0], sizeof(m_sFishing.szRecentName[0]), pFb->szRewardName, _TRUNCATE );
+			m_sFishing.bRecentRare[0] = ( pFb->byRare != 0 );
+			m_sFishing.dwRecentGold[0] = pFb->dwBonusGold;
+			if ( m_sFishing.nRecentCount < 3 ) ++m_sFishing.nRecentCount;
 
 			std::string msg = gsfeature::Thai(L"[\u0e15\u0e01\u0e1b\u0e25\u0e32] \u0e15\u0e01\u0e44\u0e14\u0e49: ") + pFb->szRewardName;
 			if ( pFb->wRewardCount > 1 )
@@ -5305,6 +5424,8 @@ void GLCharacter::MsgGsFishingFb( NET_MSG_GENERIC* pMsg )
 		break;
 
 	case gsfeature::FISHING_FB_MISSED:
+		m_sFishing.dwActiveStreak = 0;
+		DxSoundLib::GetInstance()->PlaySound( "GRINDING_FAIL" );
 		m_pGaeaClient->PrintMsgText( NS_UITEXTCOLOR::NEGATIVE,
 			gsfeature::Thai(L"[\u0e15\u0e01\u0e1b\u0e25\u0e32] \u0e14\u0e36\u0e07\u0e40\u0e1a\u0e47\u0e14\u0e44\u0e21\u0e48\u0e17\u0e31\u0e19 \u0e1b\u0e25\u0e32\u0e2b\u0e25\u0e38\u0e14\u0e44\u0e1b\u0e41\u0e25\u0e49\u0e27!").c_str() );
 		break;
