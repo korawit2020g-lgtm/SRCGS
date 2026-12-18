@@ -172,7 +172,9 @@ namespace gsfeature
 		char        szLastReward[64];
 		bool        bLastRare;
 		bool        bLastActiveBonus;
+		bool        bLastAutoReel;
 		bool        bLastPerfectHit;
+		SNATIVEID   sLastRewardID;
 		WORD        wLastRewardCount;
 		DWORD       dwLastBonusGold;
 		float       fLastMsgTimer;
@@ -181,6 +183,7 @@ namespace gsfeature
 		// Live Pro HUD Stats & Equipment Readout (Client-Only)
 		WORD        wBaitCount;
 		BYTE        byBaitTier;          // 0=None, 1=Normal, 2=Master
+		BYTE        byGloveTier;         // 0=None, 1=1-Day(130/124), 2=7-Day(130/125), 3=30-Day(130/126)
 		DWORD       dwSessionRareCatches;
 		ULONGLONG   ullSessionGold;
 		DWORD       dwActiveStreak;
@@ -229,13 +232,16 @@ namespace gsfeature
 			memset(szLastReward, 0, sizeof(szLastReward));
 			bLastRare = false;
 			bLastActiveBonus = false;
+			bLastAutoReel = false;
 			bLastPerfectHit = false;
+			sLastRewardID = SNATIVEID(false);
 			wLastRewardCount = 0;
 			dwLastBonusGold = 0;
 			fLastMsgTimer = 0.0f;
 			fLastRareBurstTimer = 0.0f;
 			wBaitCount = 0;
 			byBaitTier = 0;
+			byGloveTier = 0;
 			dwSessionRareCatches = 0;
 			ullSessionGold = 0;
 			dwActiveStreak = 0;

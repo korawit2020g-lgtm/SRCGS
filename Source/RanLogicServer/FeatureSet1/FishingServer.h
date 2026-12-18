@@ -83,6 +83,45 @@ namespace gsfeature
 			return NULL;
 		}
 
+		static bool FindActiveAutoReelGlove(GLChar* pChar, SFishingGloveDef& outDef)
+		{
+			if (!pChar) return false;
+			const FishingConfig& cfg = FishingConfig::Instance();
+			if (cfg.mapGloves.empty()) return false;
+
+			// 1) Primary: check equipped SLOT_HAND glove
+			const SITEMCUSTOM& sHand = pChar->m_PutOnItems[SLOT_HAND];
+			if (sHand.GetNativeID() != NATIVEID_NULL())
+			{
+				const SITEM* pItem = GLogicData::GetInstance().GetItem(sHand.GetNativeID());
+				if (pItem && !IsItemExpired(sHand, pItem) && cfg.GetGloveDef(sHand.GetNativeID(), outDef))
+				{
+					return true;
+				}
+			}
+
+			// 2) Optional fallback: if any configured glove sets RequireEquip = 0, allow inventory carry
+			const GLInventory::CELL_MAP* pItemList = pChar->m_cInventory.GetItemList();
+			if (pItemList)
+			{
+				for (GLInventory::CELL_MAP_CITER it = pItemList->begin(); it != pItemList->end(); ++it)
+				{
+					SINVENITEM* pInv = it->second;
+					if (!pInv) continue;
+					SFishingGloveDef cand;
+					if (!cfg.GetGloveDef(pInv->sItemCustom.GetNativeID(), cand) || cand.bRequireEquip)
+						continue;
+					const SITEM* pItem = GLogicData::GetInstance().GetItem(pInv->sItemCustom.GetNativeID());
+					if (pItem && !IsItemExpired(pInv->sItemCustom, pItem))
+					{
+						outDef = cand;
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
 		static void BroadcastVisualState(GLChar* pChar, bool bActive)
 		{
 			if (!pChar) return;
@@ -105,7 +144,7 @@ namespace gsfeature
 			WORD wRewardCount = 0,
 			DWORD dwBonusGold = 0,
 			bool bRare = false,
-			bool bActiveBonus = false,
+			BYTE byActiveBonusFlag = 0,
 			const char* szRewardName = NULL)
 		{
 			if (!pChar) return;
@@ -118,7 +157,7 @@ namespace gsfeature
 			fb.byMode = pChar->m_sFishing.byMode;
 			fb.byRodTier = pChar->m_sFishing.byRodTier;
 			fb.byRare = bRare ? 1 : 0;
-			fb.byActiveBonus = bActiveBonus ? 1 : 0;
+			fb.byActiveBonus = byActiveBonusFlag;
 			fb.wRewardCount = wRewardCount;
 			fb.sRewardID = sRewardID;
 			fb.dwBonusGold = dwBonusGold;
@@ -299,7 +338,7 @@ namespace gsfeature
 			return true;
 		}
 
-		static void ResolveCatch(GLChar* pChar, GLGaeaServer* pServer, bool bActiveBonus)
+		static void ResolveCatch(GLChar* pChar, GLGaeaServer* pServer, bool bActiveBonus, bool bAutoReelGlove = false, int nGloveExtraRarePct = 0)
 		{
 			if (!pChar) return;
 			FishingConfig& cfg = FishingConfig::Instance();
@@ -311,6 +350,8 @@ namespace gsfeature
 				totalRareBonusPct += pChar->m_sFishing.nBaitRareBonusPct;
 			if (bActiveBonus)
 				totalRareBonusPct += cfg.nActiveReelBonusPct;
+			if (nGloveExtraRarePct > 0)
+				totalRareBonusPct += nGloveExtraRarePct;
 
 			const SFishingDropEntry* pChosen = NULL;
 			if (pTable && !pTable->empty())
@@ -372,6 +413,13 @@ namespace gsfeature
 				if (pChosen->sItemID.wMainID != 0 || pChosen->sItemID.wSubID != 0)
 				{
 					const SITEM* pItemData = GLogicData::GetInstance().GetItem(pChosen->sItemID);
+					if (!pItemData)
+					{
+						sc::writeLogError(sc::string::format(
+							"[GS_FISHING] Drop item %1%/%2% not found in GLogicData! Check server glogic.rcc / item.isf.",
+							static_cast<unsigned>(pChosen->sItemID.wMainID),
+							static_cast<unsigned>(pChosen->sItemID.wSubID)));
+					}
 					if (pItemData)
 					{
 						if (strRewardName.empty())
@@ -463,7 +511,8 @@ namespace gsfeature
 			if (strRewardName.empty())
 				strRewardName = Thai(L"\u0e1b\u0e25\u0e32\u0e17\u0e30\u0e40\u0e25");
 
-			SendFeedback(pChar, FISHING_FB_CAUGHT, sRewardID, wRewardCount, dwBonusGold, bRare, bActiveBonus, strRewardName.c_str());
+			const BYTE byActiveFlag = bAutoReelGlove ? 2 : (bActiveBonus ? 1 : 0);
+			SendFeedback(pChar, FISHING_FB_CAUGHT, sRewardID, wRewardCount, dwBonusGold, bRare, byActiveFlag, strRewardName.c_str());
 			BroadcastVisualState(pChar, true);
 
 			if (bRare && cfg.bAnnounceRare && pServer)
@@ -492,7 +541,11 @@ namespace gsfeature
 				// Server-authoritative anti-cheat: ONLY valid while actively in BITING phase!
 				if (!pChar->m_sFishing.bActive || pChar->m_sFishing.byPhase != FISHING_PHASE_BITING)
 					return;
-				ResolveCatch(pChar, pServer, true);
+				{
+					SFishingGloveDef gloveDef;
+					const int nGloveExtra = FindActiveAutoReelGlove(pChar, gloveDef) ? gloveDef.nExtraRareBonusPct : 0;
+					ResolveCatch(pChar, pServer, true, false, nGloveExtra);
+				}
 				return;
 
 			case FISHING_ACT_START:
@@ -578,7 +631,9 @@ namespace gsfeature
 				{
 					const float r01 = sc::Random::getInstance().GetFloatPercent() / 100.0f;
 					float waitSec = cfg.fMinWaitSec + r01 * (cfg.fMaxWaitSec - cfg.fMinWaitSec);
-					float speedMult = rodDef.fSpeedMult * (1.0f + pChar->m_sFishing.nBaitSpeedBonusPct / 100.0f);
+					SFishingGloveDef gloveSpeed;
+					const int nGloveSpd = FindActiveAutoReelGlove(pChar, gloveSpeed) ? gloveSpeed.nSpeedBonusPct : 0;
+					float speedMult = rodDef.fSpeedMult * (1.0f + (pChar->m_sFishing.nBaitSpeedBonusPct + nGloveSpd) / 100.0f);
 					if (speedMult < 0.25f) speedMult = 0.25f;
 					waitSec = (std::max)(1.5f, waitSec / speedMult);
 
@@ -604,12 +659,21 @@ namespace gsfeature
 				break;
 
 			case FISHING_PHASE_BITING:
+				{
+					SFishingGloveDef gloveDef;
+					if (FindActiveAutoReelGlove(pChar, gloveDef) &&
+						pChar->m_sFishing.fPhaseElapsed >= gloveDef.fDelaySec)
+					{
+						ResolveCatch(pChar, pServer, gloveDef.bGrantActiveBonus, true, gloveDef.nExtraRareBonusPct);
+						break;
+					}
+				}
 				if (pChar->m_sFishing.fPhaseElapsed >= pChar->m_sFishing.fPhaseDuration)
 				{
 					if (pChar->m_sFishing.byMode == FISHING_MODE_AFK ||
 						pChar->m_sFishing.byMode == FISHING_MODE_HYBRID)
 					{
-						ResolveCatch(pChar, pServer, false);
+						ResolveCatch(pChar, pServer, false, false, 0);
 					}
 					else
 					{

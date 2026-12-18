@@ -186,6 +186,8 @@ namespace gsfeature
 		LPDIRECT3DTEXTUREQ m_pTexUiEmblem;
 		LPDIRECT3DTEXTUREQ m_pTexRodIcons[4];
 		LPDIRECT3DTEXTUREQ m_pTexBaitIcons[2];
+		LPDIRECT3DTEXTUREQ m_pTexGloveIcons[3];
+		LPDIRECT3DTEXTUREQ m_pTexFishIcons[14];
 		bool               m_bWaterTexAttempted;
 
 		// Live 3D Particle Pool & Edge-Trigger VFX State
@@ -227,6 +229,8 @@ namespace gsfeature
 		{
 			for (int i = 0; i < 4; ++i) m_pTexRodIcons[i] = NULL;
 			for (int i = 0; i < 2; ++i) m_pTexBaitIcons[i] = NULL;
+			for (int i = 0; i < 3; ++i) m_pTexGloveIcons[i] = NULL;
+			for (int i = 0; i < 14; ++i) m_pTexFishIcons[i] = NULL;
 			memset(m_Particles, 0, sizeof(m_Particles));
 		}
 
@@ -428,6 +432,15 @@ namespace gsfeature
 				m_pTexRodIcons[3]  = LoadManagedTextureFullPath(dev, ResolveSlotIconPath("gs_fishing_0_3.png"));
 				m_pTexBaitIcons[0] = LoadManagedTextureFullPath(dev, ResolveSlotIconPath("gs_fishing_0_4.png"));
 				m_pTexBaitIcons[1] = LoadManagedTextureFullPath(dev, ResolveSlotIconPath("gs_fishing_0_5.png"));
+				m_pTexGloveIcons[0] = LoadManagedTextureFullPath(dev, ResolveSlotIconPath("gs_fish_0_14.png"));
+				m_pTexGloveIcons[1] = LoadManagedTextureFullPath(dev, ResolveSlotIconPath("gs_fish_0_15.png"));
+				m_pTexGloveIcons[2] = LoadManagedTextureFullPath(dev, ResolveSlotIconPath("gs_fish_0_16.png"));
+				for (int fi = 0; fi < 14; ++fi)
+				{
+					char fn[48] = { 0 };
+					_snprintf_s(fn, sizeof(fn), _TRUNCATE, "gs_fish_0_%d.png", fi);
+					m_pTexFishIcons[fi] = LoadManagedTextureFullPath(dev, ResolveSlotIconPath(fn));
+				}
 			}
 		}
 
@@ -443,6 +456,14 @@ namespace gsfeature
 			for (int i = 0; i < 2; ++i)
 			{
 				if (m_pTexBaitIcons[i]) { m_pTexBaitIcons[i]->Release(); m_pTexBaitIcons[i] = NULL; }
+			}
+			for (int i = 0; i < 3; ++i)
+			{
+				if (m_pTexGloveIcons[i]) { m_pTexGloveIcons[i]->Release(); m_pTexGloveIcons[i] = NULL; }
+			}
+			for (int i = 0; i < 14; ++i)
+			{
+				if (m_pTexFishIcons[i]) { m_pTexFishIcons[i]->Release(); m_pTexFishIcons[i] = NULL; }
 			}
 			if (m_Bobber.pTexture) { m_Bobber.pTexture->Release(); m_Bobber.pTexture = NULL; }
 			m_Bobber.bAttempted = false; m_Bobber.bLoaded = false;
@@ -895,6 +916,49 @@ namespace gsfeature
 				{ p3.x, p3.y, p3.z, color, 1.0f, 1.0f },
 			};
 			dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, q, sizeof(DxQuad3DVert));
+		}
+
+		// Classic RAN Online beveled steel frame (outer black outline + 1px top/left highlight + 1px bottom/right shadow)
+		static void DrawRanBevelBox(
+			LPDIRECT3DDEVICEQ dev,
+			float x, float y, float w, float h,
+			DWORD fillTop, DWORD fillBot,
+			DWORD hiCol, DWORD loCol,
+			BYTE outerAlpha = 235)
+		{
+			DrawHudGradV(dev, x, y, w, h, fillTop, fillBot);
+			// Outer crisp 1px dark rim
+			DrawHudBorder(dev, x - 1.0f, y - 1.0f, w + 2.0f, h + 2.0f, 1.0f, D3DCOLOR_ARGB(outerAlpha, 6, 8, 12));
+			// Top & Left inner bevel highlight
+			DrawHudRect(dev, x, y, w, 1.0f, hiCol);
+			DrawHudRect(dev, x, y, 1.0f, h, hiCol);
+			// Bottom & Right inner bevel shadow
+			DrawHudRect(dev, x, y + h - 1.0f, w, 1.0f, loCol);
+			DrawHudRect(dev, x + w - 1.0f, y, 1.0f, h, loCol);
+		}
+
+		// Classic RAN recessed inventory slot box (dark top/left shadow, subtle bottom/right rim)
+		static void DrawRanSlotFrame(
+			LPDIRECT3DDEVICEQ dev,
+			float x, float y, float sz,
+			DWORD rimCol)
+		{
+			DrawHudRect(dev, x, y, sz, sz, D3DCOLOR_ARGB(235, 11, 13, 18));
+			DrawHudRect(dev, x, y, sz, 1.0f, D3DCOLOR_ARGB(245, 4, 5, 8));
+			DrawHudRect(dev, x, y, 1.0f, sz, D3DCOLOR_ARGB(245, 4, 5, 8));
+			DrawHudRect(dev, x, y + sz - 1.0f, sz, 1.0f, rimCol);
+			DrawHudRect(dev, x + sz - 1.0f, y, 1.0f, sz, rimCol);
+		}
+
+		LPDIRECT3DTEXTUREQ GetCaughtRewardIcon(SNATIVEID sID) const
+		{
+			if (sID.wMainID == 130 && sID.wSubID >= 110 && sID.wSubID <= 123)
+				return m_pTexFishIcons[sID.wSubID - 110];
+			if (sID.wMainID == 130 && sID.wSubID >= 124 && sID.wSubID <= 126)
+				return m_pTexGloveIcons[sID.wSubID - 124];
+			if (sID.wMainID == 130 && sID.wSubID >= 100 && sID.wSubID <= 103)
+				return m_pTexRodIcons[sID.wSubID - 100];
+			return m_pTexFishIcons[0];
 		}
 
 		static std::string FormatGoldCompact(ULONGLONG gold)
@@ -1856,99 +1920,66 @@ namespace gsfeature
 					}
 				}
 
-				// 6) EPIC TOP-CENTER CATCH CELEBRATION BANNER (Normal & Radiant Legendary!)
+				// 6) CLASSIC NATIVE RAN CATCH NOTIFICATION RIBBON (Compact, Zero AI Slop)
 				if (st.fLastMsgTimer > 0.0f && st.szLastReward[0] != '\0')
 				{
-					const float totalDur = st.bLastRare ? 4.8f : 3.6f;
+					const float totalDur = st.bLastRare ? 4.4f : 3.2f;
 					const float elapsed = (std::max)(0.0f, totalDur - st.fLastMsgTimer);
-					const float enterT = (std::min)(1.0f, elapsed / 0.28f);
+					const float enterT = (std::min)(1.0f, elapsed / 0.20f);
 					const float enterEase = 1.0f - (1.0f - enterT) * (1.0f - enterT);
-					const float exitAlpha = (st.fLastMsgTimer < 0.6f) ? (st.fLastMsgTimer / 0.6f) : 1.0f;
+					const float exitAlpha = (st.fLastMsgTimer < 0.45f) ? (st.fLastMsgTimer / 0.45f) : 1.0f;
 					const BYTE masterA = static_cast<BYTE>((std::max)(0.0f, (std::min)(255.0f, enterEase * exitAlpha * 255.0f)));
 
-					const float bw = st.bLastRare ? 448.0f : 390.0f;
-					const float bh = 74.0f;
+					const float bw = 328.0f;
+					const float bh = 52.0f;
 					const float bx = (static_cast<float>(vp.Width) - bw) * 0.5f;
-					const float by = 78.0f + (1.0f - enterEase) * (-26.0f);
+					const float by = 72.0f + (1.0f - enterEase) * (-12.0f);
 
-					// Soft shadow
-					DrawHudRect(pd3dDevice, bx + 4.0f, by + 5.0f, bw, bh, D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.55f), 0, 0, 0));
+					// Subtle drop shadow
+					DrawHudRect(pd3dDevice, bx + 2.0f, by + 3.0f, bw, bh, D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.45f), 0, 0, 0));
 
-					// Ornate banner body gradient
-					if (st.bLastRare)
-					{
-						DrawHudGradV(pd3dDevice, bx, by, bw, bh,
-							D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.94f), 46, 30, 8),
-							D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.96f), 18, 12, 6));
-						// Animated shimmering gold highlight strip across top
-						DrawHudGradH(pd3dDevice, bx + 2.0f, by + 2.0f, bw - 4.0f, 22.0f,
-							D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.72f), 130, 86, 16),
-							D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.25f), 50, 32, 8));
-						DrawHudBorder(pd3dDevice, bx, by, bw, bh, 2.0f, D3DCOLOR_ARGB(masterA, 255, 214, 76));
-						DrawHudBorder(pd3dDevice, bx + 3.0f, by + 3.0f, bw - 6.0f, bh - 6.0f, 1.0f, D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.65f), 255, 240, 155));
-						DrawHudCornerStuds(pd3dDevice, bx, by, bw, bh, 5.0f, D3DCOLOR_ARGB(masterA, 255, 238, 145));
-					}
-					else
-					{
-						DrawHudGradV(pd3dDevice, bx, by, bw, bh,
-							D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.92f), 14, 34, 52),
-							D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.95f), 8, 16, 28));
-						DrawHudGradH(pd3dDevice, bx + 2.0f, by + 2.0f, bw - 4.0f, 20.0f,
-							D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.60f), 22, 68, 92),
-							D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.15f), 12, 24, 38));
-						DrawHudBorder(pd3dDevice, bx, by, bw, bh, 1.5f, D3DCOLOR_ARGB(masterA, 102, 214, 238));
-						DrawHudCornerStuds(pd3dDevice, bx, by, bw, bh, 4.0f, D3DCOLOR_ARGB(masterA, 212, 184, 102));
-					}
+					// Classic RAN dark-slate beveled frame (muted bronze-gold tint for rare, classic steel for normal)
+					const DWORD bTop = st.bLastRare
+						? D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.90f), 34, 29, 20)
+						: D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.88f), 22, 25, 31);
+					const DWORD bBot = st.bLastRare
+						? D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.94f), 20, 17, 12)
+						: D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.92f), 14, 16, 21);
+					const DWORD bHi = st.bLastRare
+						? D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.90f), 186, 152, 82)
+						: D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.85f), 96, 106, 122);
+					const DWORD bLo = st.bLastRare
+						? D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.90f), 78, 62, 32)
+						: D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.85f), 32, 36, 44);
+					DrawRanBevelBox(pd3dDevice, bx, by, bw, bh, bTop, bBot, bHi, bLo, static_cast<BYTE>(masterA * 0.92f));
 
-					// Left Koi Crest Medallion + Rotating Sunburst Halo!
-					const float embCx = bx + 42.0f;
-					const float embCy = by + bh * 0.5f;
-					if (m_pTexVfxSunburst)
-					{
-						pd3dDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
-						const float sunRad = st.bLastRare ? 58.0f : 38.0f;
-						const DWORD sunCol = st.bLastRare
-							? D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.85f), 255, 212, 74)
-							: D3DCOLOR_ARGB(static_cast<BYTE>(masterA * 0.50f), 90, 225, 255);
-						DrawHudSpriteRot(pd3dDevice, m_pTexVfxSunburst, embCx, embCy, sunRad, elapsed * 1.4f, sunCol);
-						pd3dDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-					}
-					if (m_pTexUiEmblem)
-					{
-						DrawHudSprite(pd3dDevice, m_pTexUiEmblem, embCx - 31.0f, embCy - 31.0f, 62.0f, 62.0f, D3DCOLOR_ARGB(masterA, 255, 255, 255));
-					}
+					// Left real 35x35 caught-item icon slot
+					const float icX = bx + 9.0f;
+					const float icY = by + 7.0f;
+					DrawRanSlotFrame(pd3dDevice, icX, icY, 37.0f,
+						st.bLastRare ? D3DCOLOR_ARGB(masterA, 178, 144, 72) : D3DCOLOR_ARGB(masterA, 82, 92, 108));
+					LPDIRECT3DTEXTUREQ pCatchTex = GetCaughtRewardIcon(st.sLastRewardID);
+					if (pCatchTex)
+						DrawHudSprite(pd3dDevice, pCatchTex, icX + 1.0f, icY + 1.0f, 35.0f, 35.0f, D3DCOLOR_ARGB(masterA, 255, 255, 255));
 
-					// Sparkle starlight glints twinkling on rare banner
-					if (st.bLastRare && m_pTexVfxGlow)
-					{
-						pd3dDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
-						for (int s = 0; s < 5; ++s)
-						{
-							const float sp = 0.5f + 0.5f * sinf(elapsed * 6.5f + s * 1.35f);
-							const float sx = bx + 95.0f + s * 78.0f;
-							const float sy = by + 14.0f + (s % 2) * 44.0f;
-							DrawHudSprite(pd3dDevice, m_pTexVfxGlow, sx - 12.0f * sp, sy - 12.0f * sp, 24.0f * sp, 24.0f * sp,
-								D3DCOLOR_ARGB(static_cast<BYTE>(masterA * sp * 0.9f), 255, 232, 128));
-						}
-						pd3dDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-					}
-
-					// Banner text content
+					// Clean 2-line native typography (no broken Unicode stars or floating sparkles)
 					if (pFont && pFontBig)
 					{
-						const float tx = bx + 84.0f;
+						const float tx = bx + 56.0f;
 						std::string titleStr = st.bLastRare
-							? Thai(L"\u2605 \u0e23\u0e32\u0e07\u0e27\u0e31\u0e25\u0e41\u0e23\u0e23\u0e4c\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e15\u0e33\u0e19\u0e32\u0e19! \u2605")
-							: Thai(L"\u0e15\u0e01\u0e1b\u0e25\u0e32\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08!");
-						if (st.bLastPerfectHit)
-							titleStr += Thai(L"   [PERFECT!]");
+							? Thai(L"\u0e41\u0e23\u0e23\u0e4c\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e15\u0e33\u0e19\u0e32\u0e19")
+							: Thai(L"\u0e15\u0e01\u0e1b\u0e25\u0e32\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08");
+						if (st.bLastAutoReel)
+							titleStr += Thai(L"  [\u0e16\u0e38\u0e07\u0e21\u0e37\u0e2d\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34]");
+						else if (st.bLastPerfectHit)
+							titleStr += "  [PERFECT]";
 						else if (st.bLastActiveBonus)
-							titleStr += Thai(L"   [\u0e42\u0e1a\u0e19\u0e31\u0e2a\u0e14\u0e36\u0e07\u0e40\u0e2d\u0e07!]");
+							titleStr += Thai(L"  [\u0e14\u0e36\u0e07\u0e40\u0e2d\u0e07]");
 
 						const DWORD titleCol = st.bLastRare
-							? D3DCOLOR_ARGB(masterA, 255, 224, 92)
-							: D3DCOLOR_ARGB(masterA, 130, 232, 255);
-						pFont->DrawText(tx, by + 6.0f, titleCol, titleStr.c_str(), 0L, TRUE);
+							? D3DCOLOR_ARGB(masterA, 232, 198, 108)
+							: D3DCOLOR_ARGB(masterA, 168, 192, 214);
+						pFont->DrawText(tx, by + 7.0f, titleCol, titleStr.c_str(), 0L, TRUE);
 
 						std::string rewardLine = st.szLastReward;
 						if (st.wLastRewardCount > 1)
@@ -1957,173 +1988,185 @@ namespace gsfeature
 							_snprintf_s(cbuf, sizeof(cbuf), _TRUNCATE, " x%u", static_cast<unsigned>(st.wLastRewardCount));
 							rewardLine += cbuf;
 						}
-						pFontBig->DrawText(tx, by + 26.0f,
-							st.bLastRare ? D3DCOLOR_ARGB(masterA, 255, 248, 200) : D3DCOLOR_ARGB(masterA, 245, 252, 255),
-							rewardLine.c_str(), 0L, TRUE);
-
 						if (st.dwLastBonusGold > 0)
 						{
-							char gbuf[64] = { 0 };
-							_snprintf_s(gbuf, sizeof(gbuf), _TRUNCATE, "+%s Gold", FormatGoldCompact(st.dwLastBonusGold).c_str());
-							pFont->DrawText(tx, by + 51.0f, D3DCOLOR_ARGB(masterA, 255, 212, 96), gbuf, 0L, TRUE);
+							char gbuf[48] = { 0 };
+							_snprintf_s(gbuf, sizeof(gbuf), _TRUNCATE, "  (+%s G)", FormatGoldCompact(st.dwLastBonusGold).c_str());
+							rewardLine += gbuf;
 						}
+						pFontBig->DrawText(tx, by + 24.0f,
+							st.bLastRare ? D3DCOLOR_ARGB(masterA, 250, 240, 204) : D3DCOLOR_ARGB(masterA, 236, 240, 245),
+							rewardLine.c_str(), 0L, TRUE);
 					}
 				}
 
-				// 7) PRO INTERACTIVE FISHING COMMAND CONSOLE (Bottom-Center)
+				// 7) CLASSIC NATIVE RAN FISHING PANEL (Positioned cleanly above bottom-center dock!)
 				if (st.bActive)
 				{
-					const float panelW = 524.0f;
-					const float panelH = 132.0f;
+					const float panelW = 500.0f;
+					const float panelH = 104.0f;
 					const float px = (static_cast<float>(vp.Width) - panelW) * 0.5f;
-					const float py = static_cast<float>(vp.Height) - 224.0f;
+					// Bottom edge at vp.Height - 134px -> clears bottom-center shortcut bar cleanly!
+					const float py = static_cast<float>(vp.Height) - 238.0f;
 
 					const int tier = (std::max)(0, (std::min)(3, static_cast<int>(st.byRodTier)));
 					const DWORD tierCol = GetTierColor(tier);
 					const bool bBite = (st.byPhase == FISHING_PHASE_BITING);
 					const bool bReel = (st.byPhase == FISHING_PHASE_REELING);
-					const float pulse = 0.5f + 0.5f * sinf(st.fTotalElapsed * 12.0f);
+					const bool bHasBait = (st.wBaitCount > 0 && st.byBaitTier > 0);
+					const bool bHasGlove = (st.byGloveTier >= 1 && st.byGloveTier <= 3);
+					const float pulse = 0.5f + 0.5f * sinf(st.fTotalElapsed * 10.0f);
 
-					// Drop shadow
-					DrawHudRect(pd3dDevice, px + 5.0f, py + 6.0f, panelW, panelH, D3DCOLOR_ARGB(140, 0, 0, 0));
+					// Subtle window shadow
+					DrawHudRect(pd3dDevice, px + 3.0f, py + 4.0f, panelW, panelH, D3DCOLOR_ARGB(120, 0, 0, 0));
 
-					// Main Obsidian-Navy Glass Body
-					const DWORD bgTop = bBite ? D3DCOLOR_ARGB(236, 36, 26, 12) : D3DCOLOR_ARGB(232, 14, 24, 38);
-					const DWORD bgBot = bBite ? D3DCOLOR_ARGB(242, 16, 12, 8)  : D3DCOLOR_ARGB(240, 7, 12, 22);
-					DrawHudGradV(pd3dDevice, px, py, panelW, panelH, bgTop, bgBot);
+					// Classic RAN dark-charcoal steel body
+					const DWORD bgTop = D3DCOLOR_ARGB(228, 22, 25, 31);
+					const DWORD bgBot = D3DCOLOR_ARGB(236, 14, 16, 20);
+					const DWORD frameHi = bBite
+						? D3DCOLOR_ARGB(245, 206, 166, 78)
+						: D3DCOLOR_ARGB(220, 92, 102, 118);
+					const DWORD frameLo = D3DCOLOR_ARGB(235, 30, 34, 42);
+					DrawRanBevelBox(pd3dDevice, px, py, panelW, panelH, bgTop, bgBot, frameHi, frameLo, 240);
 
-					// Top Header Ribbon + Specular Hairline
-					DrawHudGradH(pd3dDevice, px + 2.0f, py + 2.0f, panelW - 4.0f, 28.0f,
-						bBite ? D3DCOLOR_ARGB(210, 96, 60, 14) : D3DCOLOR_ARGB(210, 22, 38, 60),
-						D3DCOLOR_ARGB(180, 12, 20, 34));
-					DrawHudRect(pd3dDevice, px + 2.0f, py + 2.0f, panelW - 4.0f, 1.5f, D3DCOLOR_ARGB(160, 255, 228, 145));
-					DrawHudRect(pd3dDevice, px + 2.0f, py + 30.0f, panelW - 4.0f, 1.0f, D3DCOLOR_ARGB(140, 198, 162, 76));
-
-					// Ornate Double Imperial-Gold Border + Corner Studs
-					const DWORD outerBorder = bBite
-						? D3DCOLOR_ARGB(255, 255, static_cast<BYTE>(192 + 60 * pulse), 64)
-						: D3DCOLOR_ARGB(245, 202, 166, 82);
-					DrawHudBorder(pd3dDevice, px, py, panelW, panelH, 1.8f, outerBorder);
-					DrawHudBorder(pd3dDevice, px + 3.0f, py + 3.0f, panelW - 6.0f, panelH - 6.0f, 1.0f, D3DCOLOR_ARGB(70, 130, 175, 215));
-					DrawHudCornerStuds(pd3dDevice, px, py, panelW, panelH, 5.0f, D3DCOLOR_ARGB(255, 248, 220, 132));
-
-					// Header Crest + Rod Name + Mode Pill + Live Session Stats
-					if (m_pTexUiEmblem)
-						DrawHudSprite(pd3dDevice, m_pTexUiEmblem, px + 8.0f, py + 3.0f, 24.0f, 24.0f, 0xFFFFFFFF);
+					// Classic 22px title strip + thin 1px separator
+					DrawHudGradV(pd3dDevice, px + 1.0f, py + 1.0f, panelW - 2.0f, 22.0f,
+						bBite ? D3DCOLOR_ARGB(235, 58, 44, 22) : D3DCOLOR_ARGB(235, 34, 39, 48),
+						bBite ? D3DCOLOR_ARGB(235, 38, 29, 16) : D3DCOLOR_ARGB(235, 24, 28, 35));
+					DrawHudRect(pd3dDevice, px + 1.0f, py + 23.0f, panelW - 2.0f, 1.0f, D3DCOLOR_ARGB(215, 62, 69, 82));
 
 					if (pFont)
 					{
 						const char* rodName = st.szRodName[0] ? st.szRodName : Thai(L"\u0e04\u0e31\u0e19\u0e40\u0e1a\u0e47\u0e14\u0e15\u0e01\u0e1b\u0e25\u0e32").c_str();
-						pFont->DrawText(px + 36.0f, py + 8.0f, tierCol, rodName, 0L, TRUE);
+						pFont->DrawText(px + 10.0f, py + 5.0f, tierCol, rodName, 0L, TRUE);
 
-						// Mode Pill Badge
-						const char* modeLabel = (st.byMode == FISHING_MODE_AFK) ? "AFK"
-							: (st.byMode == FISHING_MODE_MINIGAME ? "MINI" : "HYBRID");
-						const float pillX = px + 210.0f;
-						DrawHudRect(pd3dDevice, pillX, py + 7.0f, 48.0f, 16.0f, D3DCOLOR_ARGB(200, 18, 52, 76));
-						DrawHudBorder(pd3dDevice, pillX, py + 7.0f, 48.0f, 16.0f, 1.0f, D3DCOLOR_ARGB(200, 92, 198, 238));
-						pFont->DrawText(pillX + 6.0f, py + 8.0f, D3DCOLOR_ARGB(255, 165, 238, 255), modeLabel, 0L, TRUE);
-
-						// Right-aligned live stats strip
+						// Clean right-side session stats (fixed space before 'G'!)
 						char statsBuf[128] = { 0 };
-						_snprintf_s(statsBuf, sizeof(statsBuf), _TRUNCATE, "%s:%u  %s:%u  +%sG",
+						_snprintf_s(statsBuf, sizeof(statsBuf), _TRUNCATE, "%s: %u  |  %s: %u  |  +%s G",
 							Thai(L"\u0e1b\u0e25\u0e32").c_str(), static_cast<unsigned>(st.dwSessionCatches),
 							Thai(L"\u0e41\u0e23\u0e23\u0e4c").c_str(), static_cast<unsigned>(st.dwSessionRareCatches),
 							FormatGoldCompact(st.ullSessionGold).c_str());
-						pFont->DrawText(px + 268.0f, py + 8.0f, D3DCOLOR_ARGB(255, 245, 224, 148), statsBuf, 0L, TRUE);
+						pFont->DrawText(px + 258.0f, py + 5.0f, D3DCOLOR_ARGB(240, 214, 206, 178), statsBuf, 0L, TRUE);
 					}
 
-					// ---- LEFT EQUIPMENT RACK: Rod Slot + Bait Slot ----
-					const float slotY = py + 40.0f;
-					const float slotSz = 44.0f;
-					const float rodSlotX = px + 12.0f;
-					const float baitSlotX = px + 62.0f;
+					// ---- LEFT EQUIPMENT SLOTS: Rod + Bait + Auto-Reel Glove (3 native 35x35 recessed slots) ----
+					const float slotY = py + 32.0f;
+					const float slotSz = 39.0f; // 1px bevel + 35px icon + 1px bevel + 1px pad
+					const float rodSlotX   = px + 10.0f;
+					const float baitSlotX  = px + 54.0f;
+					const float gloveSlotX = px + 98.0f;
 
-					// Rod Slot
-					DrawHudGradV(pd3dDevice, rodSlotX, slotY, slotSz, slotSz, D3DCOLOR_ARGB(230, 16, 26, 40), D3DCOLOR_ARGB(235, 8, 12, 22));
+					// 1) Rod Slot
+					DrawRanSlotFrame(pd3dDevice, rodSlotX, slotY, slotSz, D3DCOLOR_ARGB(210, 108, 118, 134));
 					if (m_pTexRodIcons[tier])
-						DrawHudSprite(pd3dDevice, m_pTexRodIcons[tier], rodSlotX + 4.0f, slotY + 4.0f, 36.0f, 36.0f, 0xFFFFFFFF);
-					DrawHudBorder(pd3dDevice, rodSlotX, slotY, slotSz, slotSz, 1.5f, tierCol);
+						DrawHudSprite(pd3dDevice, m_pTexRodIcons[tier], rodSlotX + 2.0f, slotY + 2.0f, 35.0f, 35.0f, 0xFFFFFFFF);
 					if (pFont)
 					{
 						char tBuf[8] = { 0 };
 						_snprintf_s(tBuf, sizeof(tBuf), _TRUNCATE, "T%d", tier);
-						DrawHudRect(pd3dDevice, rodSlotX + 2.0f, slotY + 2.0f, 18.0f, 13.0f, D3DCOLOR_ARGB(200, 8, 12, 20));
-						pFont->DrawText(rodSlotX + 4.0f, slotY + 2.0f, tierCol, tBuf, 0L, TRUE);
+						DrawHudRect(pd3dDevice, rodSlotX + 2.0f, slotY + 2.0f, 16.0f, 12.0f, D3DCOLOR_ARGB(195, 10, 12, 16));
+						pFont->DrawText(rodSlotX + 3.0f, slotY + 1.0f, tierCol, tBuf, 0L, TRUE);
 					}
 
-					// Bait Slot
-					DrawHudGradV(pd3dDevice, baitSlotX, slotY, slotSz, slotSz, D3DCOLOR_ARGB(230, 16, 26, 40), D3DCOLOR_ARGB(235, 8, 12, 22));
-					const bool bHasBait = (st.wBaitCount > 0 && st.byBaitTier > 0);
+					// 2) Bait Slot
+					DrawRanSlotFrame(pd3dDevice, baitSlotX, slotY, slotSz,
+						bHasBait ? D3DCOLOR_ARGB(210, 108, 148, 136) : D3DCOLOR_ARGB(160, 68, 74, 86));
 					LPDIRECT3DTEXTUREQ pBaitTex = (st.byBaitTier >= 2) ? m_pTexBaitIcons[1] : m_pTexBaitIcons[0];
 					if (pBaitTex)
 					{
-						const DWORD baitTint = bHasBait ? 0xFFFFFFFF : D3DCOLOR_ARGB(95, 140, 150, 165);
-						DrawHudSprite(pd3dDevice, pBaitTex, baitSlotX + 4.0f, slotY + 4.0f, 36.0f, 36.0f, baitTint);
+						const DWORD baitTint = bHasBait ? 0xFFFFFFFF : D3DCOLOR_ARGB(70, 140, 145, 155);
+						DrawHudSprite(pd3dDevice, pBaitTex, baitSlotX + 2.0f, slotY + 2.0f, 35.0f, 35.0f, baitTint);
 					}
-					const DWORD baitBorder = bHasBait
-						? (st.byBaitTier >= 2 ? D3DCOLOR_ARGB(245, 255, 208, 80) : D3DCOLOR_ARGB(235, 92, 212, 180))
-						: D3DCOLOR_ARGB(140, 95, 110, 128);
-					DrawHudBorder(pd3dDevice, baitSlotX, slotY, slotSz, slotSz, 1.5f, baitBorder);
 					if (pFont)
 					{
 						char bBuf[16] = { 0 };
-						if (bHasBait) _snprintf_s(bBuf, sizeof(bBuf), _TRUNCATE, "x%u", static_cast<unsigned>(st.wBaitCount));
+						if (bHasBait) _snprintf_s(bBuf, sizeof(bBuf), _TRUNCATE, "%u", static_cast<unsigned>(st.wBaitCount));
 						else _snprintf_s(bBuf, sizeof(bBuf), _TRUNCATE, "0");
-						DrawHudRect(pd3dDevice, baitSlotX + 12.0f, slotY + 29.0f, 30.0f, 13.0f, D3DCOLOR_ARGB(210, 8, 12, 20));
-						pFont->DrawText(baitSlotX + 14.0f, slotY + 29.0f,
-							bHasBait ? D3DCOLOR_ARGB(255, 240, 252, 210) : D3DCOLOR_ARGB(180, 170, 175, 185), bBuf, 0L, TRUE);
+						DrawHudRect(pd3dDevice, baitSlotX + 13.0f, slotY + 25.0f, 24.0f, 12.0f, D3DCOLOR_ARGB(205, 10, 12, 16));
+						pFont->DrawText(baitSlotX + 15.0f, slotY + 24.0f,
+							bHasBait ? D3DCOLOR_ARGB(255, 232, 238, 222) : D3DCOLOR_ARGB(165, 145, 150, 160), bBuf, 0L, TRUE);
 					}
 
-					// Under-slot caption
+					// 3) Auto-Reel Glove Slot (SLOT_HAND live readout)
+					const DWORD gloveRim = bHasGlove
+						? (st.byGloveTier >= 3 ? D3DCOLOR_ARGB(235, 212, 174, 88) : (st.byGloveTier == 2 ? D3DCOLOR_ARGB(230, 124, 166, 206) : D3DCOLOR_ARGB(225, 164, 128, 92)))
+						: D3DCOLOR_ARGB(150, 68, 74, 86);
+					DrawRanSlotFrame(pd3dDevice, gloveSlotX, slotY, slotSz, gloveRim);
+					if (bHasGlove && m_pTexGloveIcons[st.byGloveTier - 1])
+					{
+						DrawHudSprite(pd3dDevice, m_pTexGloveIcons[st.byGloveTier - 1], gloveSlotX + 2.0f, slotY + 2.0f, 35.0f, 35.0f, 0xFFFFFFFF);
+						if (pFont)
+						{
+							DrawHudRect(pd3dDevice, gloveSlotX + 2.0f, slotY + 25.0f, 35.0f, 12.0f, D3DCOLOR_ARGB(210, 18, 22, 14));
+							pFont->DrawText(gloveSlotX + 5.0f, slotY + 24.0f, D3DCOLOR_ARGB(255, 186, 238, 140), "AUTO", 0L, TRUE);
+						}
+					}
+					else if (m_pTexGloveIcons[0])
+					{
+						DrawHudSprite(pd3dDevice, m_pTexGloveIcons[0], gloveSlotX + 2.0f, slotY + 2.0f, 35.0f, 35.0f, D3DCOLOR_ARGB(52, 130, 135, 145));
+					}
+
+					// Clean under-slot labels
 					if (pFont)
 					{
-						pFont->DrawText(rodSlotX + 4.0f, slotY + 47.0f, D3DCOLOR_ARGB(200, 180, 198, 220),
+						pFont->DrawText(rodSlotX + 2.0f, slotY + 42.0f, D3DCOLOR_ARGB(200, 176, 182, 194),
 							Thai(L"\u0e04\u0e31\u0e19\u0e40\u0e1a\u0e47\u0e14").c_str(), 0L, TRUE);
-						pFont->DrawText(baitSlotX + 6.0f, slotY + 47.0f,
-							bHasBait ? D3DCOLOR_ARGB(230, 138, 240, 205) : D3DCOLOR_ARGB(165, 150, 165, 180),
+						pFont->DrawText(baitSlotX + 7.0f, slotY + 42.0f,
+							bHasBait ? D3DCOLOR_ARGB(215, 184, 212, 202) : D3DCOLOR_ARGB(155, 135, 142, 154),
 							Thai(L"\u0e40\u0e2b\u0e22\u0e37\u0e48\u0e2d").c_str(), 0L, TRUE);
+						pFont->DrawText(gloveSlotX + 3.0f, slotY + 42.0f,
+							bHasGlove ? D3DCOLOR_ARGB(235, 212, 232, 168) : D3DCOLOR_ARGB(155, 135, 142, 154),
+							Thai(L"\u0e16\u0e38\u0e07\u0e21\u0e37\u0e2d").c_str(), 0L, TRUE);
 					}
 
-					// ---- CENTER PANEL: Status + Pro Tension / Sweet-Spot Bar + Recent Catch Log ----
-					const float midX = px + 118.0f;
-					const float midW = 282.0f;
+					// ---- CENTER PANEL: Status + Classic Recessed Progress Bar + Single Info Line ----
+					const float midX = px + 148.0f;
+					const float midW = 242.0f;
 
 					if (pFont)
 					{
 						std::string statusTxt;
-						DWORD statusCol = D3DCOLOR_ARGB(255, 222, 242, 255);
+						DWORD statusCol = D3DCOLOR_ARGB(245, 214, 222, 232);
 						if (st.byPhase == FISHING_PHASE_CASTING)
 						{
-							statusTxt = Thai(L"\u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e2b\u0e27\u0e35\u0e48\u0e22\u0e07\u0e40\u0e1a\u0e47\u0e14\u0e25\u0e07\u0e19\u0e49\u0e33...");
+							statusTxt = Thai(L"\u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e2b\u0e27\u0e35\u0e48\u0e22\u0e07\u0e40\u0e1a\u0e47\u0e14...");
 						}
 						else if (st.byPhase == FISHING_PHASE_WAITING)
 						{
-							statusTxt = (st.byMode == FISHING_MODE_AFK)
-								? Thai(L"\u0e23\u0e2d\u0e1b\u0e25\u0e32\u0e01\u0e34\u0e19\u0e40\u0e1a\u0e47\u0e14... (AFK \u0e2d\u0e2d\u0e42\u0e15\u0e49)")
-								: Thai(L"\u0e23\u0e2d\u0e1b\u0e25\u0e32\u0e01\u0e34\u0e19\u0e40\u0e1a\u0e47\u0e14... (\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e01\u0e14 SPACE!)");
+							if (bHasGlove)
+								statusTxt = Thai(L"\u0e23\u0e2d\u0e1b\u0e25\u0e32\u0e01\u0e34\u0e19\u0e40\u0e1a\u0e47\u0e14... (\u0e16\u0e38\u0e07\u0e21\u0e37\u0e2d\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34)");
+							else if (st.byMode == FISHING_MODE_AFK)
+								statusTxt = Thai(L"\u0e23\u0e2d\u0e1b\u0e25\u0e32\u0e01\u0e34\u0e19\u0e40\u0e1a\u0e47\u0e14... (\u0e2d\u0e2d\u0e42\u0e15\u0e49)");
+							else
+								statusTxt = Thai(L"\u0e23\u0e2d\u0e1b\u0e25\u0e32\u0e01\u0e34\u0e19\u0e40\u0e1a\u0e47\u0e14... (\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e01\u0e14 SPACE)");
 						}
 						else if (st.byPhase == FISHING_PHASE_BITING)
 						{
-							statusTxt = Thai(L"!! \u0e1b\u0e25\u0e32\u0e01\u0e34\u0e19\u0e40\u0e1a\u0e47\u0e14\u0e41\u0e25\u0e49\u0e27 !! \u0e40\u0e25\u0e47\u0e07\u0e42\u0e0b\u0e19\u0e17\u0e2d\u0e07\u0e41\u0e25\u0e49\u0e27\u0e01\u0e14 SPACE!");
-							statusCol = D3DCOLOR_ARGB(255, 255, static_cast<BYTE>(210 + 42 * pulse), 76);
+							statusTxt = bHasGlove
+								? Thai(L"\u0e1b\u0e25\u0e32\u0e01\u0e34\u0e19\u0e40\u0e1a\u0e47\u0e14! \u0e16\u0e38\u0e07\u0e21\u0e37\u0e2d\u0e01\u0e33\u0e25\u0e31\u0e07\u0e14\u0e36\u0e07...")
+								: Thai(L"\u0e1b\u0e25\u0e32\u0e01\u0e34\u0e19\u0e40\u0e1a\u0e47\u0e14\u0e41\u0e25\u0e49\u0e27! \u0e01\u0e14 [SPACE]");
+							statusCol = D3DCOLOR_ARGB(255, 244, static_cast<BYTE>(198 + 38 * pulse), 86);
 						}
 						else if (st.byPhase == FISHING_PHASE_REELING)
 						{
 							statusTxt = st.szLastReward[0]
 								? (Thai(L"\u0e14\u0e36\u0e07\u0e02\u0e36\u0e49\u0e19\u0e21\u0e32\u0e41\u0e25\u0e49\u0e27: ") + st.szLastReward)
-								: Thai(L"\u0e01\u0e33\u0e25\u0e31\u0e07\u0e2b\u0e21\u0e38\u0e19\u0e23\u0e2d\u0e01\u0e14\u0e36\u0e07\u0e1b\u0e25\u0e32\u0e02\u0e36\u0e49\u0e19\u0e1d\u0e31\u0e48\u0e07...");
-							statusCol = st.bLastRare ? D3DCOLOR_ARGB(255, 255, 218, 72) : D3DCOLOR_ARGB(255, 118, 255, 175);
+								: Thai(L"\u0e01\u0e33\u0e25\u0e31\u0e07\u0e14\u0e36\u0e07\u0e40\u0e1a\u0e47\u0e14...");
+							statusCol = st.bLastRare ? D3DCOLOR_ARGB(255, 238, 206, 108) : D3DCOLOR_ARGB(255, 162, 224, 182);
 						}
-						pFont->DrawText(midX, py + 38.0f, statusCol, statusTxt.c_str(), 0L, TRUE);
+						pFont->DrawText(midX, py + 31.0f, statusCol, statusTxt.c_str(), 0L, TRUE);
 					}
 
-					// Pro Timing / Tension Gauge Bar
+					// Classic Recessed Progress / Timing Bar (18px tall)
 					const float barX = midX;
-					const float barY = py + 57.0f;
+					const float barY = py + 49.0f;
 					const float barW = midW;
-					const float barH = 22.0f;
-					DrawHudGradV(pd3dDevice, barX, barY, barW, barH, D3DCOLOR_ARGB(235, 6, 10, 18), D3DCOLOR_ARGB(235, 12, 18, 28));
+					const float barH = 18.0f;
+					DrawHudRect(pd3dDevice, barX, barY, barW, barH, D3DCOLOR_ARGB(240, 9, 11, 15));
+					DrawHudRect(pd3dDevice, barX, barY, barW, 1.0f, D3DCOLOR_ARGB(245, 4, 5, 8));
+					DrawHudRect(pd3dDevice, barX, barY, 1.0f, barH, D3DCOLOR_ARGB(245, 4, 5, 8));
+					DrawHudRect(pd3dDevice, barX, barY + barH - 1.0f, barW, 1.0f, D3DCOLOR_ARGB(200, 70, 78, 92));
+					DrawHudRect(pd3dDevice, barX + barW - 1.0f, barY, 1.0f, barH, D3DCOLOR_ARGB(200, 70, 78, 92));
 
 					const float innerX = barX + 2.0f;
 					const float innerY = barY + 2.0f;
@@ -2133,137 +2176,117 @@ namespace gsfeature
 					if (st.byPhase == FISHING_PHASE_CASTING)
 					{
 						const float p = (st.fPhaseDuration > 0.01f) ? (std::min)(1.0f, st.fPhaseElapsed / st.fPhaseDuration) : 0.5f;
-						DrawHudGradH(pd3dDevice, innerX, innerY, innerW * p, innerH, D3DCOLOR_ARGB(225, 42, 145, 220), D3DCOLOR_ARGB(245, 120, 232, 255));
+						DrawHudGradV(pd3dDevice, innerX, innerY, innerW * p, innerH,
+							D3DCOLOR_ARGB(235, 92, 146, 196), D3DCOLOR_ARGB(235, 56, 98, 144));
 					}
 					else if (st.byPhase == FISHING_PHASE_WAITING)
 					{
-						// Calm scanning ocean-sonar glow wave
-						const float scan = 0.5f + 0.5f * sinf(st.fTotalElapsed * 2.1f);
-						const float segW = innerW * 0.32f;
+						const float scan = 0.5f + 0.5f * sinf(st.fTotalElapsed * 2.0f);
+						const float segW = innerW * 0.28f;
 						const float segX = innerX + (innerW - segW) * scan;
-						DrawHudGradH(pd3dDevice, innerX, innerY, innerW, innerH, D3DCOLOR_ARGB(80, 18, 62, 105), D3DCOLOR_ARGB(80, 12, 42, 74));
-						DrawHudGradH(pd3dDevice, segX, innerY, segW * 0.5f, innerH, D3DCOLOR_ARGB(30, 56, 182, 245), D3DCOLOR_ARGB(225, 88, 224, 255));
-						DrawHudGradH(pd3dDevice, segX + segW * 0.5f, innerY, segW * 0.5f, innerH, D3DCOLOR_ARGB(225, 88, 224, 255), D3DCOLOR_ARGB(30, 56, 182, 245));
+						DrawHudRect(pd3dDevice, innerX, innerY, innerW, innerH, D3DCOLOR_ARGB(90, 24, 38, 56));
+						DrawHudGradH(pd3dDevice, segX, innerY, segW * 0.5f, innerH, D3DCOLOR_ARGB(25, 82, 138, 186), D3DCOLOR_ARGB(210, 108, 166, 214));
+						DrawHudGradH(pd3dDevice, segX + segW * 0.5f, innerY, segW * 0.5f, innerH, D3DCOLOR_ARGB(210, 108, 166, 214), D3DCOLOR_ARGB(25, 82, 138, 186));
 					}
 					else if (st.byPhase == FISHING_PHASE_BITING)
 					{
-						// Countdown urgency bar background
 						const float rem = (st.fPhaseDuration > 0.01f) ? (std::max)(0.0f, 1.0f - (st.fPhaseElapsed / st.fPhaseDuration)) : 0.5f;
-						DrawHudGradH(pd3dDevice, innerX, innerY, innerW * rem, innerH, D3DCOLOR_ARGB(140, 180, 68, 18), D3DCOLOR_ARGB(165, 245, 145, 28));
+						DrawHudGradV(pd3dDevice, innerX, innerY, innerW * rem, innerH,
+							D3DCOLOR_ARGB(175, 198, 128, 46), D3DCOLOR_ARGB(175, 138, 78, 24));
 
-						// Glowing Golden Sweet-Spot Target Zone!
+						// Target Sweet-Spot Zone (clean muted gold)
 						const float zStart = (std::max)(0.0f, st.fSweetSpotCenter - st.fSweetSpotWidth * 0.5f);
 						const float zEnd = (std::min)(1.0f, st.fSweetSpotCenter + st.fSweetSpotWidth * 0.5f);
 						const float zx = innerX + innerW * zStart;
 						const float zw = innerW * (zEnd - zStart);
 						DrawHudGradV(pd3dDevice, zx, innerY, zw, innerH,
-							D3DCOLOR_ARGB(220, 255, 232, 92), D3DCOLOR_ARGB(220, 228, 160, 22));
-						DrawHudBorder(pd3dDevice, zx, innerY, zw, innerH, 1.2f, D3DCOLOR_ARGB(255, 255, 252, 200));
+							D3DCOLOR_ARGB(220, 232, 196, 86), D3DCOLOR_ARGB(220, 182, 136, 40));
 
-						// Crisp Moving Timing Needle!
+						// Timing Needle
 						const float nx = innerX + innerW * (std::max)(0.0f, (std::min)(1.0f, st.fCursorPos));
 						const bool bInSweet = fabsf(st.fCursorPos - st.fSweetSpotCenter) <= (st.fSweetSpotWidth * 0.52f);
-						DrawHudRect(pd3dDevice, nx - 3.0f, barY - 2.0f, 6.0f, barH + 4.0f,
-							bInSweet ? D3DCOLOR_ARGB(255, 120, 255, 165) : D3DCOLOR_ARGB(255, 255, 255, 255));
-						DrawHudBorder(pd3dDevice, nx - 3.0f, barY - 2.0f, 6.0f, barH + 4.0f, 1.0f, D3DCOLOR_ARGB(255, 20, 28, 42));
+						DrawHudRect(pd3dDevice, nx - 2.0f, barY - 1.0f, 4.0f, barH + 2.0f,
+							bInSweet ? D3DCOLOR_ARGB(255, 162, 242, 168) : D3DCOLOR_ARGB(255, 238, 240, 244));
 					}
 					else if (st.byPhase == FISHING_PHASE_REELING)
 					{
-						DrawHudGradH(pd3dDevice, innerX, innerY, innerW, innerH,
-							st.bLastRare ? D3DCOLOR_ARGB(245, 245, 175, 28) : D3DCOLOR_ARGB(240, 42, 198, 138),
-							st.bLastRare ? D3DCOLOR_ARGB(255, 255, 240, 120) : D3DCOLOR_ARGB(250, 118, 255, 195));
+						DrawHudGradV(pd3dDevice, innerX, innerY, innerW, innerH,
+							st.bLastRare ? D3DCOLOR_ARGB(235, 214, 174, 72) : D3DCOLOR_ARGB(235, 76, 166, 122),
+							st.bLastRare ? D3DCOLOR_ARGB(235, 152, 114, 38) : D3DCOLOR_ARGB(235, 48, 114, 82));
 					}
 
-					// Subtle gauge tick marks + metallic bar border
-					for (int tk = 1; tk < 4; ++tk)
-					{
-						const float tx = innerX + innerW * (static_cast<float>(tk) * 0.25f);
-						DrawHudRect(pd3dDevice, tx, innerY, 1.0f, 4.0f, D3DCOLOR_ARGB(110, 220, 235, 255));
-						DrawHudRect(pd3dDevice, tx, innerY + innerH - 4.0f, 1.0f, 4.0f, D3DCOLOR_ARGB(110, 220, 235, 255));
-					}
-					DrawHudBorder(pd3dDevice, barX, barY, barW, barH, 1.2f,
-						bBite ? D3DCOLOR_ARGB(255, 255, 214, 88) : D3DCOLOR_ARGB(195, 118, 152, 192));
-
-					// Bottom Strip: Active Bonuses + Recent Catch Ticker
+					// Clean single bottom info line (never cluttered or colliding)
 					if (pFont)
 					{
-						char subBuf[160] = { 0 };
+						std::string footStr;
+						DWORD footCol = D3DCOLOR_ARGB(215, 168, 178, 192);
 						if (st.nRecentCount > 0 && st.szRecentName[0][0])
 						{
-							_snprintf_s(subBuf, sizeof(subBuf), _TRUNCATE, "%s: %s%s",
-								Thai(L"\u0e25\u0e48\u0e32\u0e2a\u0e38\u0e14").c_str(),
-								st.szRecentName[0],
-								st.dwActiveStreak >= 2 ? (std::string("  |  Streak x") + std::to_string(static_cast<unsigned long long>(st.dwActiveStreak))).c_str() : "");
-							pFont->DrawText(midX, py + 85.0f,
-								st.bRecentRare[0] ? D3DCOLOR_ARGB(255, 255, 215, 88) : D3DCOLOR_ARGB(235, 168, 236, 205),
-								subBuf, 0L, TRUE);
+							footStr = Thai(L"\u0e25\u0e48\u0e32\u0e2a\u0e38\u0e14: ") + st.szRecentName[0];
+							if (bHasGlove)
+								footStr += Thai(L"  |  \u0e16\u0e38\u0e07\u0e21\u0e37\u0e2d: \u0e17\u0e33\u0e07\u0e32\u0e19");
+							footCol = st.bRecentRare[0] ? D3DCOLOR_ARGB(240, 224, 194, 114) : D3DCOLOR_ARGB(215, 176, 194, 186);
+						}
+						else if (bHasGlove)
+						{
+							const int gRare = (st.byGloveTier == 3) ? 15 : (st.byGloveTier == 2 ? 10 : 5);
+							char gbuf[96] = { 0 };
+							_snprintf_s(gbuf, sizeof(gbuf), _TRUNCATE, "%s (+%d%% %s)",
+								Thai(L"\u0e16\u0e38\u0e07\u0e21\u0e37\u0e2d\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34\u0e17\u0e33\u0e07\u0e32\u0e19").c_str(),
+								gRare, Thai(L"\u0e41\u0e23\u0e23\u0e4c").c_str());
+							footStr = gbuf;
+							footCol = D3DCOLOR_ARGB(235, 186, 226, 152);
 						}
 						else
 						{
-							pFont->DrawText(midX, py + 85.0f, D3DCOLOR_ARGB(200, 156, 184, 214),
-								Thai(L"\u0e01\u0e14 SPACE \u0e2b\u0e23\u0e37\u0e2d\u0e04\u0e25\u0e34\u0e01\u0e1b\u0e38\u0e48\u0e21 [\u0e14\u0e36\u0e07\u0e40\u0e1a\u0e47\u0e14] \u0e23\u0e31\u0e1a\u0e42\u0e1a\u0e19\u0e31\u0e2a\u0e41\u0e23\u0e23\u0e4c +25%").c_str(), 0L, TRUE);
+							footStr = (st.byMode == FISHING_MODE_MINIGAME)
+								? Thai(L"\u0e2a\u0e27\u0e21\u0e16\u0e38\u0e07\u0e21\u0e37\u0e2d\u0e15\u0e01\u0e1b\u0e25\u0e32 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e14\u0e36\u0e07\u0e40\u0e1a\u0e47\u0e14\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34")
+								: Thai(L"\u0e01\u0e14 SPACE \u0e15\u0e2d\u0e19\u0e1b\u0e25\u0e32\u0e01\u0e34\u0e19\u0e40\u0e1a\u0e47\u0e14 \u0e23\u0e31\u0e1a\u0e42\u0e1a\u0e19\u0e31\u0e2a\u0e41\u0e23\u0e23\u0e4c +25%");
 						}
-
-						// Bonus readout line
-						std::string bonusLine = bHasBait
-							? (st.byBaitTier >= 2
-								? Thai(L"\u0e40\u0e2b\u0e22\u0e37\u0e48\u0e2d\u0e40\u0e17\u0e1e: \u0e41\u0e23\u0e23\u0e4c +40% \u0e40\u0e23\u0e47\u0e27 +15%")
-								: Thai(L"\u0e40\u0e2b\u0e22\u0e37\u0e48\u0e2d\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b: \u0e41\u0e23\u0e23\u0e4c +15% \u0e40\u0e23\u0e47\u0e27 +5%"))
-							: Thai(L"\u0e1e\u0e01\u0e40\u0e2b\u0e22\u0e37\u0e48\u0e2d\u0e15\u0e01\u0e1b\u0e25\u0e32\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e42\u0e2d\u0e01\u0e32\u0e2a\u0e2d\u0e2d\u0e01\u0e02\u0e2d\u0e07\u0e41\u0e23\u0e23\u0e4c!");
-						pFont->DrawText(midX, py + 104.0f,
-							bHasBait ? D3DCOLOR_ARGB(235, 130, 224, 255) : D3DCOLOR_ARGB(175, 150, 170, 195),
-							bonusLine.c_str(), 0L, TRUE);
+						pFont->DrawText(midX, py + 74.0f, footCol, footStr.c_str(), 0L, TRUE);
 					}
 
-					// ---- RIGHT INTERACTIVE BUTTONS (Mouse-Clickable!) ----
-					const float btnX = px + 410.0f;
-					const float btnW = 102.0f;
+					// ---- RIGHT CLASSIC RAN GUNMETAL BEVELED BUTTONS ----
+					const float btnX = px + 400.0f;
+					const float btnW = 90.0f;
 
-					// 1) [ดึงเบ็ด!] Button
-					const float reelY = py + 40.0f;
-					const float reelH = 40.0f;
+					// 1) [ดึงเบ็ด] Button
+					const float reelY = py + 32.0f;
+					const float reelH = 31.0f;
 					st.rcReelBtn[0] = btnX; st.rcReelBtn[1] = reelY; st.rcReelBtn[2] = btnW; st.rcReelBtn[3] = reelH;
 					if (bBite)
 					{
-						const DWORD rTop = st.bHoverReel
-							? D3DCOLOR_ARGB(255, 255, 228, 92)
-							: D3DCOLOR_ARGB(255, 245, static_cast<BYTE>(178 + 48 * pulse), 38);
-						const DWORD rBot = st.bHoverReel
-							? D3DCOLOR_ARGB(255, 210, 140, 18)
-							: D3DCOLOR_ARGB(255, 176, 98, 12);
-						DrawHudGradV(pd3dDevice, btnX, reelY, btnW, reelH, rTop, rBot);
-						DrawHudBorder(pd3dDevice, btnX, reelY, btnW, reelH, 2.0f, D3DCOLOR_ARGB(255, 255, 248, 188));
+						DrawRanBevelBox(pd3dDevice, btnX, reelY, btnW, reelH,
+							st.bHoverReel ? D3DCOLOR_ARGB(245, 204, 158, 56) : D3DCOLOR_ARGB(240, 178, 132, 42),
+							st.bHoverReel ? D3DCOLOR_ARGB(245, 146, 102, 26) : D3DCOLOR_ARGB(240, 124, 86, 22),
+							D3DCOLOR_ARGB(250, 246, 218, 128), D3DCOLOR_ARGB(240, 92, 62, 16));
 					}
 					else
 					{
-						const DWORD rTop = st.bHoverReel ? D3DCOLOR_ARGB(225, 36, 58, 86) : D3DCOLOR_ARGB(215, 24, 40, 62);
-						const DWORD rBot = D3DCOLOR_ARGB(225, 14, 24, 38);
-						DrawHudGradV(pd3dDevice, btnX, reelY, btnW, reelH, rTop, rBot);
-						DrawHudBorder(pd3dDevice, btnX, reelY, btnW, reelH, 1.2f,
-							bReel ? D3DCOLOR_ARGB(235, 92, 232, 165) : D3DCOLOR_ARGB(175, 110, 142, 178));
+						DrawRanBevelBox(pd3dDevice, btnX, reelY, btnW, reelH,
+							st.bHoverReel ? D3DCOLOR_ARGB(235, 52, 59, 72) : D3DCOLOR_ARGB(230, 40, 46, 56),
+							st.bHoverReel ? D3DCOLOR_ARGB(235, 34, 39, 48) : D3DCOLOR_ARGB(235, 26, 30, 38),
+							D3DCOLOR_ARGB(220, 96, 106, 122), D3DCOLOR_ARGB(235, 20, 24, 30));
 					}
-					if (pFont && pFontBig)
+					if (pFont)
 					{
-						pFontBig->DrawText(btnX + 18.0f, reelY + 6.0f,
-							bBite ? D3DCOLOR_ARGB(255, 28, 16, 4) : D3DCOLOR_ARGB(210, 175, 202, 228),
-							Thai(L"\u0e14\u0e36\u0e07\u0e40\u0e1a\u0e47\u0e14!").c_str(), 0L, !bBite);
-						pFont->DrawText(btnX + 24.0f, reelY + 23.0f,
-							bBite ? D3DCOLOR_ARGB(255, 65, 34, 6) : D3DCOLOR_ARGB(170, 140, 166, 194),
-							"[SPACE]", 0L, !bBite);
+						pFont->DrawText(btnX + 8.0f, reelY + 8.0f,
+							bBite ? D3DCOLOR_ARGB(255, 252, 246, 224) : D3DCOLOR_ARGB(220, 198, 206, 218),
+							Thai(L"\u0e14\u0e36\u0e07\u0e40\u0e1a\u0e47\u0e14 [SPC]").c_str(), 0L, TRUE);
 					}
 
 					// 2) [หยุดตก] Button
-					const float stopY = py + 88.0f;
-					const float stopH = 30.0f;
+					const float stopY = py + 68.0f;
+					const float stopH = 26.0f;
 					st.rcStopBtn[0] = btnX; st.rcStopBtn[1] = stopY; st.rcStopBtn[2] = btnW; st.rcStopBtn[3] = stopH;
-					DrawHudGradV(pd3dDevice, btnX, stopY, btnW, stopH,
-						st.bHoverStop ? D3DCOLOR_ARGB(245, 148, 38, 44) : D3DCOLOR_ARGB(225, 86, 24, 30),
-						st.bHoverStop ? D3DCOLOR_ARGB(245, 96, 18, 24) : D3DCOLOR_ARGB(235, 52, 14, 18));
-					DrawHudBorder(pd3dDevice, btnX, stopY, btnW, stopH, 1.2f,
-						st.bHoverStop ? D3DCOLOR_ARGB(255, 255, 138, 138) : D3DCOLOR_ARGB(210, 198, 92, 92));
+					DrawRanBevelBox(pd3dDevice, btnX, stopY, btnW, stopH,
+						st.bHoverStop ? D3DCOLOR_ARGB(240, 98, 44, 48) : D3DCOLOR_ARGB(232, 64, 34, 38),
+						st.bHoverStop ? D3DCOLOR_ARGB(240, 68, 28, 32) : D3DCOLOR_ARGB(238, 42, 22, 25),
+						st.bHoverStop ? D3DCOLOR_ARGB(235, 164, 96, 100) : D3DCOLOR_ARGB(210, 118, 72, 76),
+						D3DCOLOR_ARGB(235, 28, 14, 16));
 					if (pFont)
 					{
-						pFont->DrawText(btnX + 12.0f, stopY + 8.0f, D3DCOLOR_ARGB(255, 252, 224, 224),
+						pFont->DrawText(btnX + 8.0f, stopY + 6.0f, D3DCOLOR_ARGB(235, 234, 212, 214),
 							Thai(L"\u0e2b\u0e22\u0e38\u0e14\u0e15\u0e01 [ESC]").c_str(), 0L, TRUE);
 					}
 				}

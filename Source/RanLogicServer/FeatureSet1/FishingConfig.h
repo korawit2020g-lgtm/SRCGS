@@ -67,6 +67,26 @@ namespace gsfeature
 		{}
 	};
 
+	struct SFishingGloveDef
+	{
+		std::string strName;
+		BYTE        byTier;             // 1 = 1-Day, 2 = 7-Day, 3 = 30-Day
+		float       fDelaySec;          // Auto-reel reaction delay after bite starts
+		bool        bGrantActiveBonus;  // Grants ActiveReelBonusPct as if player pressed SPACE
+		int         nExtraRareBonusPct; // Additional rare weight bonus from the glove
+		int         nSpeedBonusPct;     // Additional cast-wait speed bonus from the glove
+		bool        bRequireEquip;      // true = must be equipped in SLOT_HAND; false = inventory also allowed
+
+		SFishingGloveDef()
+			: byTier(1)
+			, fDelaySec(0.65f)
+			, bGrantActiveBonus(true)
+			, nExtraRareBonusPct(5)
+			, nSpeedBonusPct(0)
+			, bRequireEquip(true)
+		{}
+	};
+
 	struct SFishingZoneDef
 	{
 		bool  bEnabled;
@@ -158,6 +178,7 @@ namespace gsfeature
 		std::map<DWORD, SFishingZoneDef>             mapZones;
 		std::map<DWORD, SFishingRodDef>              mapRods;
 		std::map<DWORD, SFishingBaitDef>             mapBaits;
+		std::map<DWORD, SFishingGloveDef>            mapGloves;
 		std::map<std::string, std::vector<SFishingDropEntry>> mapDropTables;
 		SFishingRodDef                               sDefaultRod;
 
@@ -170,6 +191,7 @@ namespace gsfeature
 		FishingConfig()
 			: m_ullLastCheckTick(0)
 			, m_bInitialized(false)
+			, m_bParsedWoodDrop(false)
 		{
 			m_ftLastWrite.dwLowDateTime = 0;
 			m_ftLastWrite.dwHighDateTime = 0;
@@ -251,7 +273,26 @@ namespace gsfeature
 			mapZones.clear();
 			mapRods.clear();
 			mapBaits.clear();
+			mapGloves.clear();
 			mapDropTables.clear();
+
+			// Built-in default Auto-Reel Gloves (SLOT_HAND)
+			{
+				SFishingGloveDef g1;
+				g1.strName = Thai(L"\u0e16\u0e38\u0e07\u0e21\u0e37\u0e2d\u0e15\u0e01\u0e1b\u0e25\u0e32\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34 (1 \u0e27\u0e31\u0e19)");
+				g1.byTier = 1; g1.fDelaySec = 0.70f; g1.bGrantActiveBonus = true; g1.nExtraRareBonusPct = 5; g1.nSpeedBonusPct = 5; g1.bRequireEquip = true;
+				mapGloves[MakeKey(130, 124)] = g1;
+
+				SFishingGloveDef g2;
+				g2.strName = Thai(L"\u0e16\u0e38\u0e07\u0e21\u0e37\u0e2d\u0e15\u0e01\u0e1b\u0e25\u0e32\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34 (7 \u0e27\u0e31\u0e19)");
+				g2.byTier = 2; g2.fDelaySec = 0.60f; g2.bGrantActiveBonus = true; g2.nExtraRareBonusPct = 10; g2.nSpeedBonusPct = 10; g2.bRequireEquip = true;
+				mapGloves[MakeKey(130, 125)] = g2;
+
+				SFishingGloveDef g3;
+				g3.strName = Thai(L"\u0e16\u0e38\u0e07\u0e21\u0e37\u0e2d\u0e15\u0e01\u0e1b\u0e25\u0e32\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34 (30 \u0e27\u0e31\u0e19)");
+				g3.byTier = 3; g3.fDelaySec = 0.50f; g3.bGrantActiveBonus = true; g3.nExtraRareBonusPct = 15; g3.nSpeedBonusPct = 15; g3.bRequireEquip = true;
+				mapGloves[MakeKey(130, 126)] = g3;
+			}
 
 			sDefaultRod = SFishingRodDef();
 			sDefaultRod.strName = Thai(L"\u0e04\u0e31\u0e19\u0e40\u0e1a\u0e47\u0e14\u0e15\u0e01\u0e1b\u0e25\u0e32");
@@ -436,6 +477,21 @@ namespace gsfeature
 						else if (key == "speedbonuspct") b.nSpeedBonusPct = (std::max)(0, (std::min)(100, atoi(val.c_str())));
 					}
 				}
+				else if (curSection.compare(0, 9, "autoreel_") == 0)
+				{
+					unsigned mid = 0, sid = 0;
+					if (sscanf_s(curSection.c_str() + 9, "%u_%u", &mid, &sid) >= 2)
+					{
+						SFishingGloveDef& g = mapGloves[MakeKey(static_cast<WORD>(mid), static_cast<WORD>(sid))];
+						if (key == "name") g.strName = ToGameAnsi(val);
+						else if (key == "tier") g.byTier = static_cast<BYTE>((std::max)(1, (std::min)(3, atoi(val.c_str()))));
+						else if (key == "delaysec") g.fDelaySec = (std::max)(0.20f, (std::min)(3.50f, static_cast<float>(atof(val.c_str()))));
+						else if (key == "grantactivebonus") g.bGrantActiveBonus = ParseBool(val);
+						else if (key == "extrararebonuspct" || key == "rarebonuspct") g.nExtraRareBonusPct = (std::max)(0, (std::min)(500, atoi(val.c_str())));
+						else if (key == "speedbonuspct") g.nSpeedBonusPct = (std::max)(0, (std::min)(100, atoi(val.c_str())));
+						else if (key == "requireequip") g.bRequireEquip = ParseBool(val);
+					}
+				}
 				else if (curSection.compare(0, 5, "drop_") == 0 && key == "drop")
 				{
 					// Format: ItemMID/ItemSID, MinCount, MaxCount, Weight, RareAnnounce(0|1), BonusGold, DisplayName
@@ -605,6 +661,17 @@ namespace gsfeature
 			def.nRareBonusPct = nDefaultBaitRareBonusPct;
 			def.nSpeedBonusPct = 0;
 			return def;
+		}
+
+		bool GetGloveDef(SNATIVEID sGloveID, SFishingGloveDef& outDef) const
+		{
+			std::map<DWORD, SFishingGloveDef>::const_iterator it = mapGloves.find(sGloveID.dwID);
+			if (it != mapGloves.end())
+			{
+				outDef = it->second;
+				return true;
+			}
+			return false;
 		}
 
 		const std::vector<SFishingDropEntry>* GetDropTable(const std::string& tableName) const
