@@ -68,39 +68,7 @@ public:
         const double left=m_badge.left+2,right=m_badge.right-2,top=m_badge.top+1,bottom=m_badge.bottom-1;
         const double mid=(left+right)*0.5;
 
-        // 1) Ground Aura Rings under character feet (3D world space, rotating + glowing).
-        char specificRing[48];
-        _snprintf_s(specificRing,sizeof(specificRing),_TRUNCATE,"rebirth_ring_%u",style.rank);
-        LPDIRECT3DTEXTUREQ customRing=gscustomefx::GetTexture(device,specificRing);
-        LPDIRECT3DTEXTUREQ baseRing=customRing ? customRing : gscustomefx::GetTexture(device,"rebirth_ring");
-        if(baseRing && style.rings>0) {
-            const unsigned ringRgb=customRing ? 0xFFFFFFu : style.rgb;
-            const unsigned innerAlpha=155u+static_cast<unsigned>(65.0*pulse);
-            const float innerRadius=5.4f+style.rank*0.24f;
-            const float angle=(float)(phase*6.283185307179586);
-            HRESULT hr=gscustomefx::DrawGroundQuad(device,baseRing,m_feet,innerRadius,angle,(innerAlpha<<24)|ringRgb,true);
-            if(FAILED(hr))return hr;
-            if(style.rings>=2) {
-                LPDIRECT3DTEXTUREQ outerTex=gscustomefx::GetTexture(device,"rebirth_ring_outer");
-                if(!outerTex)outerTex=baseRing;
-                const unsigned outerRgb=(outerTex==customRing) ? 0xFFFFFFu : style.rgb;
-                const unsigned outerAlpha=125u+static_cast<unsigned>(55.0*(1.0-pulse));
-                hr=gscustomefx::DrawGroundQuad(device,outerTex,m_feet,innerRadius*1.32f,-angle*0.75f,(outerAlpha<<24)|outerRgb,true);
-                if(FAILED(hr))return hr;
-            }
-        } else {
-            for(unsigned ring=0;ring<style.rings;++ring){
-                const double radius=4.0+ring*1.4;
-                for(int i=0;i<32;++i){
-                    const double a=i*6.283185307179586/32+phase*6.283185307179586;
-                    const double b=(i+1)*6.283185307179586/32+phase*6.283185307179586;
-                    if(ring && i%4==3)continue;
-                    const D3DXVECTOR3 p(m_feet.x+(float)(std::cos(a)*radius),m_feet.y+0.12f,m_feet.z+(float)(std::sin(a)*radius));
-                    const D3DXVECTOR3 q(m_feet.x+(float)(std::cos(b)*radius),m_feet.y+0.12f,m_feet.z+(float)(std::sin(b)*radius));
-                    Stroke(Project(p),Project(q),0.7f,color);
-                }
-            }
-        }
+        // 1) Legacy flat ground aura ring removed — replaced by 3D floating Tang San Spirit Rings (SpiritRingRenderer.h).
 
         // 2) Nameplate Badge under/around Rebirth rank label.
         char specificBadge[48];
