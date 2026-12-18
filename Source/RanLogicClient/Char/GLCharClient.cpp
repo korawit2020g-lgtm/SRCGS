@@ -14,6 +14,7 @@
 #include "../../EngineLib/DxMeshs/SkinMesh/DxSkinAnimation.h"
 #include "../../EngineLib/DxMeshs/SkinMesh/SANIMCONINFO.h"
 #include "FishingVisualRenderer.h"
+#include "SpiritRingRenderer.h"
 #include "../../Enginelib/DxMeshs/SkinMesh/DxVehicleData.h"
 #include "../../Enginelib/DxMeshs/SkinMesh/DxVehicle.h"
 #include "../../EngineLib/DxTools/IrradianceVolume/NSLightMapAmbientColor.h"
@@ -3466,6 +3467,9 @@ HRESULT GLCharClient::RenderSoftAlpha( LPDIRECT3DDEVICEQ pd3dDevice )
 	//	}
 	//	UpdateCharPos_RenderChar_SoftAlpha( pd3dDevice, bHALF_VISIBLE );
 	//}
+
+	gsfeature::SpiritRingRenderer::Instance().Render(
+		pd3dDevice, GetPosition(), static_cast<unsigned>( GetGSRebirthRound() ), false, bHALF_VISIBLE || isAction( GLAT_DIE ) );
 
 	if ( m_sFishing.bActive )
 	{

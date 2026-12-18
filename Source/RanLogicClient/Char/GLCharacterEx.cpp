@@ -44,6 +44,7 @@
 #include "../../RanLogic/Product/GLProductRecipeMan.h"
 #include "../../RanLogic/Activity/ActivityBase.h"
 #include "FishingVisualRenderer.h"
+#include "SpiritRingRenderer.h"
 #include "../../EngineLib/DxSound/DxSoundLib.h"
 #include "../../RanLogic/Msg/TraceMsg.h"
 #include "../../RanLogic/RANPARAM.h"
@@ -2150,6 +2151,9 @@ HRESULT GLCharacter::RenderSoftAlpha( LPDIRECT3DDEVICEQ pd3dDevice )
 	bool bHALF_VISIBLE = IsCheckedSkillFlagSpecial(EMSPECA_INVISIBLE) || IsActState(EM_REQ_VISIBLEOFF + EM_ACT_OBSERVE);
 
 	UpdateCharPos_RenderChar_SoftAlpha( pd3dDevice, bHALF_VISIBLE );
+
+	gsfeature::SpiritRingRenderer::Instance().Render(
+		pd3dDevice, GetPosition(), static_cast<unsigned>( m_wRebornNum ), true, bHALF_VISIBLE || isAction( GLAT_DIE ) );
 
 	if ( m_sFishing.bActive || m_sFishing.fLastMsgTimer > 0.0f )
 	{
