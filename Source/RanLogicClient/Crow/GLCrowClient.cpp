@@ -29,6 +29,7 @@
 #include "../../RanGfxUI/InnerInterface.h"
 
 #include "../Char/GLCharacter.h"
+#include "../Char/FishingNpcDioramaRenderer.h"
 #include "../Land/GLLandManClient.h"
 #include "../Effect/GLFactEffect.h"
 #include "../GLGaeaClient.h"
@@ -2285,6 +2286,11 @@ HRESULT GLCrowClient::Render ( LPDIRECT3DDEVICEQ pd3dDevice, CLIPVOLUME &cv, BOO
 		}
 	}
 
+	if ( m_pCrowData && m_pCrowData->m_sBasic.sNativeID == SNATIVEID( 106, 0 ) )
+	{
+		gsfeature::FishingNpcDioramaRenderer::Instance().RenderOpaque( pd3dDevice, vPosition, vDirect, pRenderChar );
+	}
+
 	if(m_pCrowData->IsBarrier())
 	{
 		EDITMESHS::RENDERSPHERE(
@@ -2341,6 +2347,11 @@ HRESULT GLCrowClient::RenderSoftAlpha( LPDIRECT3DDEVICEQ pd3dDevice, CLIPVOLUME 
 	if ( pRenderChar )
 	{
 		RenderMyChar( pd3dDevice, pRenderChar, FALSE, bHALF_VISIBLE );
+	}
+
+	if ( m_pCrowData && m_pCrowData->m_sBasic.sNativeID == SNATIVEID( 106, 0 ) )
+	{
+		gsfeature::FishingNpcDioramaRenderer::Instance().RenderGlow( pd3dDevice, vPosition, vDirect );
 	}
 
 	return S_OK;

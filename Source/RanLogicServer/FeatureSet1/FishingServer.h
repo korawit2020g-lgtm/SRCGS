@@ -159,7 +159,24 @@ namespace gsfeature
 			pChar->m_sFishing.Reset();
 		}
 
-		static bool BeginCastCycle(GLChar* pChar, bool bInitialStart)
+		static int CountActiveFishersOnIP(GLChar* pSelf, GLGaeaServer* pServer, const std::string& targetIP)
+		{
+			if (!pServer || targetIP.empty())
+				return 0;
+			int count = 0;
+			const std::map<DWORD, DWORD>& charMap = pServer->GetCharIDMap();
+			for (std::map<DWORD, DWORD>::const_iterator it = charMap.begin(); it != charMap.end(); ++it)
+			{
+				GLChar* pOther = pServer->GetCharByDbNum(it->first);
+				if (!pOther || pOther == pSelf || !pOther->m_sFishing.bActive)
+					continue;
+				if (pServer->GetClientIP(pOther->GETCLIENTID()) == targetIP)
+					++count;
+			}
+			return count;
+		}
+
+		static bool BeginCastCycle(GLChar* pChar, GLGaeaServer* pServer, bool bInitialStart)
 		{
 			if (!pChar) return false;
 			FishingConfig& cfg = FishingConfig::Instance();
@@ -169,6 +186,16 @@ namespace gsfeature
 			{
 				Stop(pChar, true, FISHING_FB_DISABLED);
 				return false;
+			}
+
+			if (bInitialStart && cfg.nMaxAccountsPerIP > 0 && pServer)
+			{
+				const std::string myIP = pServer->GetClientIP(pChar->GETCLIENTID());
+				if (!myIP.empty() && CountActiveFishersOnIP(pChar, pServer, myIP) >= cfg.nMaxAccountsPerIP)
+				{
+					Stop(pChar, true, FISHING_FB_IP_LIMIT);
+					return false;
+				}
 			}
 
 			GLLandMan* pLand = pChar->GetLandMan();
@@ -352,12 +379,6 @@ namespace gsfeature
 
 						if (pItemData->ISPILE())
 						{
-							WORD wInsertX = 0, wInsertY = 0;
-							if (!pChar->m_cInventory.FindInsertable(wInsertX, wInsertY))
-							{
-								Stop(pChar, true, FISHING_FB_INVEN_FULL);
-								return;
-							}
 							SITEMCUSTOM sNew(pChosen->sItemID);
 							sNew.tBORNTIME = CTime::GetCurrentTime().GetTime();
 							WORD wPileMax = (pItemData->sDrugOp.wPileNum > 0) ? pItemData->sDrugOp.wPileNum : 1;
@@ -371,13 +392,22 @@ namespace gsfeature
 							sNew.cDEFENSE = static_cast<BYTE>(pItemData->sBasicOp.wGradeDefense);
 							sNew.GENERATE_RANDOM_OPT(false);
 
-							if (pChar->InvenInsertItem(sNew, wInsertX, wInsertY, false, 1, true, false, true))
+							CItemDrop cDropItem;
+							cDropItem.sItemCustom = sNew;
+							if (!pChar->IsInsertToInven(&cDropItem))
 							{
-								SINVENITEM* pInserted = pChar->m_cInventory.GetItem(wInsertX, wInsertY);
-								if (pInserted)
-									pChar->InvenInsertSend(pInserted, FALSE, false, true);
+								Stop(pChar, true, FISHING_FB_INVEN_FULL);
+								return;
+							}
+							if (pChar->InsertToInven(&cDropItem, false, false, false, false, true))
+							{
 								sRewardID = pChosen->sItemID;
 								wRewardCount = sNew.wTurnNum;
+							}
+							else
+							{
+								Stop(pChar, true, FISHING_FB_INVEN_FULL);
+								return;
 							}
 						}
 						else
@@ -470,10 +500,9 @@ namespace gsfeature
 				break;
 			}
 
-			// Toggle off if already fishing and user right-clicks the rod again
+			// Ignore accidental right-click while already fishing (explicit STOP required via HUD button or ESC)
 			if (pChar->m_sFishing.bActive)
 			{
-				Stop(pChar, true, FISHING_FB_STOPPED);
 				return;
 			}
 
@@ -495,7 +524,7 @@ namespace gsfeature
 			pChar->m_sFishing.fDirX = dx;
 			pChar->m_sFishing.fDirZ = dz;
 
-			BeginCastCycle(pChar, true);
+			BeginCastCycle(pChar, pServer, true);
 		}
 
 		static void FrameMove(GLChar* pChar, GLGaeaServer* pServer, float fElapsedTime)
@@ -598,7 +627,7 @@ namespace gsfeature
 				{
 					if (cfg.bAutoRecast)
 					{
-						BeginCastCycle(pChar, false);
+						BeginCastCycle(pChar, pServer, false);
 					}
 					else
 					{

@@ -1327,6 +1327,8 @@ public:
     void ReqUseFishingRod( WORD wPosX, WORD wPosY );
     void ReqFishingStop();
     void ReqFishingReel();
+    void NotifyFishingMoveBlocked();
+    bool IsFishing() const { return m_sFishing.bActive; }
     void FrameMoveFishing( float fElapsedTime );
     gsfeature::SFishingVisualState m_sFishing;
     ESlotHold ReqInvenDrugHoldItem( const SITEM* pHold, const SITEM* pItem, WORD wPosX, WORD wPosY );

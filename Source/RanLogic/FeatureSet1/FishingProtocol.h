@@ -53,6 +53,7 @@ namespace gsfeature
 		FISHING_FB_BUSY         = 11,
 		FISHING_FB_DISABLED     = 12,
 		FISHING_FB_OUT_OF_ZONE  = 13,
+		FISHING_FB_IP_LIMIT     = 14,
 	};
 
 	// Client -> FieldServer: Start fishing with rod slot, Stop, or Reel on bite.
@@ -200,6 +201,7 @@ namespace gsfeature
 		mutable float rcStopBtn[4];      // x, y, w, h
 		mutable bool  bHoverReel;
 		mutable bool  bHoverStop;
+		float         fMoveWarnCooldown;
 
 		mutable const void* pLastPosedSkel;
 		mutable float       fLastPoseTotalElapsed;
@@ -248,6 +250,7 @@ namespace gsfeature
 			memset(rcStopBtn, 0, sizeof(rcStopBtn));
 			bHoverReel = false;
 			bHoverStop = false;
+			fMoveWarnCooldown = 0.0f;
 			pLastPosedSkel = NULL;
 			fLastPoseTotalElapsed = -1.0f;
 		}

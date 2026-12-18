@@ -479,6 +479,17 @@ BOOL GLGaeaServer::RequestBus( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC
 		}
 	}
 
+    bool bFreeAnglerWarp = false;
+    if ( pNetMsg->emCrow != CROW_SUMMON && pLand != NULL )
+    {
+        PGLCROW pCrowChk = pLand->GetCrow( pNetMsg->dwNpcGlobID );
+        if ( pCrowChk && pCrowChk->GetNativeId() == SNATIVEID(106, 0) )
+            bFreeAnglerWarp = true;
+    }
+
+    if ( !bFreeAnglerWarp )
+    {
+
     //	인벤의 아이템 확인.
     SINVENITEM *pINVENITEM = pChar->InvenFindPosItem( pNetMsg->wPosX, pNetMsg->wPosY );
     if ( !pINVENITEM )
@@ -497,6 +508,7 @@ BOOL GLGaeaServer::RequestBus( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC
         NetMsgFB.emFB = EMBUS_TAKE_TICKET;
         SENDTOCLIENT( dwClientID, &NetMsgFB );
         return FALSE;
+    }
     }
 
     SNATIVEID sMAPID( false );
@@ -550,7 +562,8 @@ BOOL GLGaeaServer::RequestBus( DWORD dwClientID, DWORD dwGaeaID, NET_MSG_GENERIC
     }
 
     //	[자신에게] 인밴 아이탬 소모시킴.
-    pChar->ConsumeInvenItem( pNetMsg->wPosX, pNetMsg->wPosY, true );
+    if ( !bFreeAnglerWarp )
+        pChar->ConsumeInvenItem( pNetMsg->wPosX, pNetMsg->wPosY, true );
 
     //	Note : 탑승 성공 알림.
     NetMsgFB.emFB = EMBUS_TAKE_OK;

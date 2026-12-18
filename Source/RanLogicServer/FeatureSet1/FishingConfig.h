@@ -152,6 +152,7 @@ namespace gsfeature
 		bool  bAutoRecast;
 		float fCastDistance;
 		bool  bAnnounceRare;
+		int   nMaxAccountsPerIP;
 
 		std::set<DWORD>                              setAllowedMaps;
 		std::map<DWORD, SFishingZoneDef>             mapZones;
@@ -241,6 +242,7 @@ namespace gsfeature
 			bAutoRecast = true;
 			fCastDistance = 26.0f;
 			bAnnounceRare = true;
+			nMaxAccountsPerIP = 0;
 
 			setAllowedMaps.clear();
 			setAllowedMaps.insert(MakeKey(312, 0)); // Summer_event_2016.wld
@@ -396,6 +398,7 @@ namespace gsfeature
 					else if (key == "autorecast") bAutoRecast = ParseBool(val);
 					else if (key == "castdistance") fCastDistance = (std::max)(8.0f, (std::min)(60.0f, static_cast<float>(atof(val.c_str()))));
 					else if (key == "announcerare") bAnnounceRare = ParseBool(val);
+					else if (key == "maxaccountsperip") nMaxAccountsPerIP = (std::max)(0, (std::min)(100, atoi(val.c_str())));
 				}
 				else if (curSection.compare(0, 5, "zone_") == 0)
 				{
@@ -479,12 +482,13 @@ namespace gsfeature
 				fMaxWaitSec = fMinWaitSec + 1.0f;
 
 			sc::writeLogInfo(sc::string::format(
-				"[GS_FISHING] Loaded %1% (enabled=%2% mode=%3% maps=%4% rods=%5% tables=%6% suppressMobs=%7%)",
+				"[GS_FISHING] Loaded %1% (enabled=%2% mode=%3% maps=%4% rods=%5% tables=%6% suppressMobs=%7% maxPerIP=%8%)",
 				path, bEnabled ? 1 : 0, static_cast<int>(byMode),
 				bAllowAllMaps ? -1 : static_cast<int>(setAllowedMaps.size()),
 				static_cast<int>(mapRods.size()),
 				static_cast<int>(mapDropTables.size()),
-				bSuppressMonsters ? 1 : 0));
+				bSuppressMonsters ? 1 : 0,
+				nMaxAccountsPerIP));
 		}
 
 		bool m_bParsedWoodDrop;

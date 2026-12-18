@@ -108,7 +108,7 @@ HRESULT GLCharacter::PlayerUpdate ( float fTime, float fElapsedTime )
 	//}
 
     // TODO : 불법 프로그램 감지 테스트..
-	if ( !m_sPMarket.IsOpen() ) 
+	if ( !m_sPMarket.IsOpen() && !m_sFishing.bActive ) 
 	{
 		if( dxInputDev.IsUpdatInputState() )
 		{
@@ -5133,12 +5133,22 @@ const BOOL GLCharacter::IsReActionableOver( const STARGETID &sTargetID, const EM
     return IsReActionableNonFaction(sTargetID, emTargetSide, _bForceAction);
 }
 
+void GLCharacter::NotifyFishingMoveBlocked()
+{
+	if ( !m_pGaeaClient || !m_sFishing.bActive ) return;
+	if ( m_sFishing.bHoverReel || m_sFishing.bHoverStop ) return;
+	if ( m_sFishing.fMoveWarnCooldown > 0.0f ) return;
+	m_sFishing.fMoveWarnCooldown = 1.6f;
+	m_pGaeaClient->PrintMsgText( NS_UITEXTCOLOR::GOLD,
+		gsfeature::Thai(L"[\u0e15\u0e01\u0e1b\u0e25\u0e32] \u0e25\u0e47\u0e2d\u0e01\u0e01\u0e32\u0e23\u0e40\u0e14\u0e34\u0e19\u0e02\u0e13\u0e30\u0e15\u0e01\u0e1b\u0e25\u0e32 \u2014 \u0e01\u0e14\u0e1b\u0e38\u0e48\u0e21 [\u0e2b\u0e22\u0e38\u0e14\u0e15\u0e01] \u0e2b\u0e23\u0e37\u0e2d [ESC] \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01").c_str() );
+}
+
 void GLCharacter::ReqUseFishingRod( WORD wPosX, WORD wPosY )
 {
 	if ( !m_pGaeaClient ) return;
 	if ( m_sFishing.bActive )
 	{
-		ReqFishingStop();
+		NotifyFishingMoveBlocked();
 		return;
 	}
 	if ( m_emVehicle != EMVEHICLE_OFF )
@@ -5194,6 +5204,8 @@ void GLCharacter::FrameMoveFishing( float fElapsedTime )
 		m_sFishing.fLastMsgTimer = (std::max)( 0.0f, m_sFishing.fLastMsgTimer - fElapsedTime );
 	if ( m_sFishing.fLastRareBurstTimer > 0.0f )
 		m_sFishing.fLastRareBurstTimer = (std::max)( 0.0f, m_sFishing.fLastRareBurstTimer - fElapsedTime );
+	if ( m_sFishing.fMoveWarnCooldown > 0.0f )
+		m_sFishing.fMoveWarnCooldown = (std::max)( 0.0f, m_sFishing.fMoveWarnCooldown - fElapsedTime );
 
 	if ( !m_sFishing.bActive )
 	{
@@ -5283,11 +5295,6 @@ void GLCharacter::FrameMoveFishing( float fElapsedTime )
 			{
 				bTriggerReel = true;
 			}
-		}
-		if ( ( input.GetKeyState( DIK_ESCAPE ) & DXKEY_DOWN ) != 0 )
-		{
-			ReqFishingStop();
-			return;
 		}
 	}
 
@@ -5468,6 +5475,11 @@ void GLCharacter::MsgGsFishingFb( NET_MSG_GENERIC* pMsg )
 	case gsfeature::FISHING_FB_DISABLED:
 		m_pGaeaClient->PrintMsgText( NS_UITEXTCOLOR::NEGATIVE,
 			gsfeature::Thai(L"[\u0e15\u0e01\u0e1b\u0e25\u0e32] \u0e23\u0e30\u0e1a\u0e1a\u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21\u0e15\u0e01\u0e1b\u0e25\u0e32\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23\u0e0a\u0e31\u0e48\u0e27\u0e04\u0e23\u0e32\u0e27").c_str() );
+		break;
+
+	case gsfeature::FISHING_FB_IP_LIMIT:
+		m_pGaeaClient->PrintMsgText( NS_UITEXTCOLOR::NEGATIVE,
+			gsfeature::Thai(L"[\u0e15\u0e01\u0e1b\u0e25\u0e32] \u0e40\u0e01\u0e34\u0e19\u0e08\u0e33\u0e19\u0e27\u0e19\u0e15\u0e31\u0e27\u0e25\u0e30\u0e04\u0e23\u0e17\u0e35\u0e48\u0e15\u0e01\u0e1b\u0e25\u0e32\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e01\u0e31\u0e19\u0e15\u0e48\u0e2d 1 IP \u0e41\u0e25\u0e49\u0e27!").c_str() );
 		break;
 
 	default:

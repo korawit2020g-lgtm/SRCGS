@@ -8295,6 +8295,7 @@ HRESULT GLCharacter::ReqQuestComplete ( DWORD dwQUESTID )
 HRESULT GLCharacter::ReqBusStation ( DWORD dwNpcGlobID, DWORD dwSTATION, EMCROW eCrow )
 {
 	PLANDMANCLIENT pLandMan = m_pGaeaClient->GetActiveMap ();
+	bool bFreeAnglerWarp = false;
 
 	if( eCrow == CROW_SUMMON )
 	{
@@ -8320,6 +8321,8 @@ HRESULT GLCharacter::ReqBusStation ( DWORD dwNpcGlobID, DWORD dwSTATION, EMCROW 
 		// NPC 유효성 체크
 		if (!spCrow || !spCrow->IsNpcActionable(GetPosition(), GETBODYRADIUS()))
 			return S_OK;
+		if ( spCrow->GetNativeId() == SNATIVEID(106, 0) )
+			bFreeAnglerWarp = true;
 	}
 
 	//! 정류장 id가 정확한지 검사.
@@ -8493,8 +8496,8 @@ HRESULT GLCharacter::ReqBusStation ( DWORD dwNpcGlobID, DWORD dwSTATION, EMCROW 
 
 	//! 버스 티켓이 있는지 검사.
 	//
-	SINVENITEM* pITEM_TICKET = m_cInventory.FindItem ( ITEM_TICKET );
-	if ( !pITEM_TICKET )
+	SINVENITEM* pITEM_TICKET = bFreeAnglerWarp ? NULL : m_cInventory.FindItem ( ITEM_TICKET );
+	if ( !bFreeAnglerWarp && !pITEM_TICKET )
 	{
 		m_pGaeaClient->PrintMsgText ( NS_UITEXTCOLOR::DISABLE, ID2GAMEINTEXT("EMBUS_TAKE_TICKET") );
 		return S_OK;
@@ -8503,8 +8506,8 @@ HRESULT GLCharacter::ReqBusStation ( DWORD dwNpcGlobID, DWORD dwSTATION, EMCROW 
 	//! 버스 승차.
 	//
 	GLMSG::SNETPC_REQ_BUS NetMsg;
-	NetMsg.wPosX = pITEM_TICKET->wPosX;
-	NetMsg.wPosY = pITEM_TICKET->wPosY;
+	NetMsg.wPosX = pITEM_TICKET ? pITEM_TICKET->wPosX : 0xFFFF;
+	NetMsg.wPosY = pITEM_TICKET ? pITEM_TICKET->wPosY : 0xFFFF;
 	NetMsg.dwNpcGlobID = dwNpcGlobID;
 	NetMsg.dwSTATION_ID = dwSTATION;
 	NetMsg.emCrow = eCrow;

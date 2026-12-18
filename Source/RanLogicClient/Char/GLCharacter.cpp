@@ -2205,6 +2205,7 @@ BOOL GLCharacter::ActionMoveTo ( float fTime, D3DXVECTOR3 vFromPt, D3DXVECTOR3 v
 {
 	// 상점이 개설된 상태에서 이동할 수 없다.
 	if ( m_sPMarket.IsOpen() ) { gsmovediag::Record("action","private_market_open"); return FALSE; }
+	if ( m_sFishing.bActive ) { NotifyFishingMoveBlocked(); gsmovediag::Record("action","fishing_locked"); return FALSE; }
 
 	if ( m_bSTATE_STUN ) { gsmovediag::Record("action","stunned"); return FALSE; }
 	
@@ -2290,7 +2291,7 @@ BOOL GLCharacter::ActionMoveTo ( float fTime, D3DXVECTOR3 vFromPt, D3DXVECTOR3 v
 
 BOOL GLCharacter::DominationMoveTo(float fTime, D3DXVECTOR3 vFromPt, D3DXVECTOR3 vTargetPt, BOOL bContinue)
 {	
-	if ( m_sPMarket.IsOpen() )
+	if ( m_sPMarket.IsOpen() || m_sFishing.bActive )
 		return FALSE;
 
 	if ( m_bSTATE_STUN )
@@ -2323,7 +2324,12 @@ BOOL GLCharacter::LargeMapMoveTo( D3DXVECTOR3* pPos, BOOL bContinue )
  		|| NSGUI::IsCharMoveAllBlock() )
  	{
 	   return FALSE;
- 	}	
+ 	}
+	if ( m_sFishing.bActive )
+	{
+		NotifyFishingMoveBlocked();
+		return FALSE;
+	}
 
 	D3DXVECTOR3 vMax,vMin;
 	if ( !ClientActor::GetAABB(vMax, vMin) )
@@ -2593,7 +2599,17 @@ void GLCharacter::TurnAction( EMACTIONTYPE toAction )
 {
 	if ( m_sFishing.bActive && toAction != GLAT_IDLE )
 	{
-		ReqFishingStop();
+		if ( toAction == GLAT_DIE || toAction == GLAT_FALLING ||
+			 toAction == GLAT_FEIGN_DIE || toAction == GLAT_FEIGN_FALLING ||
+			 toAction == GLAT_SHOCK || toAction == GLAT_PUSHPULL )
+		{
+			ReqFishingStop();
+		}
+		else
+		{
+			NotifyFishingMoveBlocked();
+			return;
+		}
 	}
 	// FALLING 이나 DIE 액션에서 IDLE 액션으로 이동하는 것은 부활처리중에만 이루어질 수 있다;
 	if ( ( GetAction() == GLAT_FALLING || GetAction() == GLAT_DIE ) &&
@@ -3757,8 +3773,13 @@ void GLCharacter::PreservedReaction( IN const GLREACTION& InReaction )
 
 void GLCharacter::DoReaction( float fTime, IN OUT GLREACTION& sReaction )
 {
-	if ( sReaction.ISNULL() || (m_bLockMoveMent == true) )
+	if ( sReaction.ISNULL() || (m_bLockMoveMent == true) || m_sFishing.bActive )
 	{
+		if ( m_sFishing.bActive && !sReaction.ISNULL() )
+		{
+			sReaction.SETPRESERVATION(false);
+			NotifyFishingMoveBlocked();
+		}
 		return;
 	}
 
@@ -8197,6 +8218,11 @@ void GLCharacter::FillMacroTime(float fTime)
 
 bool GLCharacter::PlayerGotoLocation(D3DXVECTOR3& vPosition)
 {
+	if ( m_sFishing.bActive )
+	{
+		NotifyFishingMoveBlocked();
+		return false;
+	}
 	const BOOL bGoto = ClientActor::GotoLocation(vPosition, 10.0f);
 
 	if ( bGoto )
