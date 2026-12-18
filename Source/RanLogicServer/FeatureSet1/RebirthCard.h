@@ -21,7 +21,7 @@ inline HRESULT GLChar::MsgReqRebirthCard(WORD x, WORD y) {
     const unsigned stats=extreme?GLCONST_CHAR::wLVL_2ndSTATS_P:GLCONST_CHAR::wLVL_STATS_P;
     const unsigned skills=extreme?GLCONST_CHAR::wLVL_2ndSKILL_P:GLCONST_CHAR::wLVL_SKILL_P;
     GLLandMan* land=player->GetLandMan();
-    const bool safe=player->IsValidBody() && land && land->IsPeaceZone() &&
+    const bool safe=player->IsValidBody() && land &&
         !player->m_bInventoryLock && !player->m_sCONFTING.IsFIGHTING() &&
         !player->m_sTrade.Valid() && !player->IsPrivateMarketOpen();
     const bool correct=card && IsRebirthCard(card->sItemCustom.GetNativeID().wMainID,
@@ -30,7 +30,7 @@ inline HRESULT GLChar::MsgReqRebirthCard(WORD x, WORD y) {
         config.resetLevel,player->m_wRebornNum,correct,safe,player->m_wStatsPoint,
         player->m_dwSkillPoint,stats,skills);
     if(result!=RebirthOK) {
-        RebirthMessage(player,sc::string::format(Thai(L"\u0e08\u0e38\u0e15\u0e34\u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08: code=%1% / Max Level=%2% / \u0e23\u0e2d\u0e1a=%3%/%4% (\u0e43\u0e0a\u0e49\u0e43\u0e19\u0e40\u0e02\u0e15\u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22)"),result,player->GetMaxLevel(),player->m_wRebornNum,REBIRTH_LIMIT));
+        RebirthMessage(player,sc::string::format(Thai(L"\u0e08\u0e38\u0e15\u0e34\u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08: code=%1% / Max Level=%2% / \u0e23\u0e2d\u0e1a=%3%/%4%"),result,player->GetMaxLevel(),player->m_wRebornNum,REBIRTH_LIMIT));
         return E_FAIL;
     }
     if(!player->SIMPLE_CHECK_ITEM(card->sItemCustom)) return E_FAIL;

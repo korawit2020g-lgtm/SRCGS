@@ -17,7 +17,7 @@ HRESULT GLChar::MsgGSRebirth(NET_MSG_GENERIC* message) {
         card->sItemCustom.GetNativeID().wSubID) && card->sItemCustom.wTurnNum==1 &&
         SameRebirthGuid(card->sItemCustom.GetGuid(),request.card);
     GLLandMan* land=GetLandMan();
-    const bool safe=IsValidBody() && land && land->IsPeaceZone() && !m_bInventoryLock &&
+    const bool safe=IsValidBody() && land && !m_bInventoryLock &&
         !m_sCONFTING.IsFIGHTING() && !m_sTrade.Valid() && !IsPrivateMarketOpen();
     const bool extreme=(m_emClass & (GLCC_EXTREME_M|GLCC_EXTREME_W))!=0;
     reply.result=CheckRebirth(config.enabled,m_wLevel,GetMaxLevel(),config.resetLevel,m_wRebornNum,

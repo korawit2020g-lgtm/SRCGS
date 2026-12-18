@@ -7361,6 +7361,14 @@ void GLChar::FrameMoveForcedExitMap()
 	if ( pLand == NULL )
 		return;
 
+	// Never force-exit players out of permanent Fishing Maps.
+	{
+		gsfeature::FishingConfig& fishCfg = gsfeature::FishingConfig::Instance();
+		fishCfg.ReloadIfChanged();
+		if ( fishCfg.bEnabled && !fishCfg.bAllowAllMaps && fishCfg.setAllowedMaps.find( pLand->GetBaseMapID().dwID ) != fishCfg.setAllowedMaps.end() )
+			return;
+	}
+
 	// 강제 퇴장되는 맵인지 확인
 	const SLEVEL_REQUIRE* pRequire = pLand->GetLevelRequire();	
 	if( NULL != pRequire && true == pRequire->m_bForceExit && pRequire->IsCheckItem() )

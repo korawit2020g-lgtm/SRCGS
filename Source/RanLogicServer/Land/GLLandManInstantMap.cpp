@@ -30,6 +30,14 @@ void GLLandMan::ExtraFrameMoveInstantMap( float fElapsedTime )
 	if( GetInstantType() != SMAPNODE::EMINSTANCE_OLD_INSTANCE )
 		return; 
 
+	// Never timeout-kick players out of permanent Fishing Maps.
+	{
+		gsfeature::FishingConfig& fishCfg = gsfeature::FishingConfig::Instance();
+		fishCfg.ReloadIfChanged();
+		if ( fishCfg.bEnabled && !fishCfg.bAllowAllMaps && fishCfg.setAllowedMaps.find( GetBaseMapID().dwID ) != fishCfg.setAllowedMaps.end() )
+			return;
+	}
+
 	if(m_GlobPCList.m_dwAmount == 0)
 		return;
 

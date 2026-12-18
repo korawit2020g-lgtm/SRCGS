@@ -6415,6 +6415,14 @@ BOOL GLGaeaServer::ServerLevelEventEnd ( DWORD dwClientID, DWORD dwGaeaID, NET_M
 	GLLandMan* pLandMan = GetLand( pNetMsg->dwMapID );
 	if ( pLandMan )
 	{
+		// Never kick players out of permanent Fishing Maps when legacy AutoLevel event timers end.
+		{
+			gsfeature::FishingConfig& fishCfg = gsfeature::FishingConfig::Instance();
+			fishCfg.ReloadIfChanged();
+			if ( fishCfg.bEnabled && !fishCfg.bAllowAllMaps && fishCfg.setAllowedMaps.find( pLandMan->GetBaseMapID().dwID ) != fishCfg.setAllowedMaps.end() )
+				return TRUE;
+		}
+
 		SNATIVEID sMapID( pNetMsg->dwHallMapID );
 
 		const SMAPNODE* pMapNode = FindMapNode( sMapID.dwID );

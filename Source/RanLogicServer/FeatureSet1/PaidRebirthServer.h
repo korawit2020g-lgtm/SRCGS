@@ -79,7 +79,7 @@ HRESULT GLChar::MsgGSPaidRebirth(NET_MSG_GENERIC* message) {
     const unsigned statsPerLevel=extreme?GLCONST_CHAR::wLVL_2ndSTATS_P:GLCONST_CHAR::wLVL_STATS_P;
     const unsigned skillPerLevel=extreme?GLCONST_CHAR::wLVL_2ndSKILL_P:GLCONST_CHAR::wLVL_SKILL_P;
     GLLandMan* land=GetLandMan();
-    const bool safe=!GetGaeaServer()->IsInstance() && IsValidBody() && land && land->IsPeaceZone() &&
+    const bool safe=!GetGaeaServer()->IsInstance() && IsValidBody() && land &&
         !m_bInventoryLock && !m_sCONFTING.IsFIGHTING() && !m_sTrade.Valid() && !IsPrivateMarketOpen();
     reply.result=CheckPaidRebirth(config.enabled,m_wLevel,GetMaxLevel(),config.resetLevel,m_wRebornNum,
         safe,m_wStatsPoint,m_dwSkillPoint,statsPerLevel,skillPerLevel);
