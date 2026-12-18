@@ -141,6 +141,10 @@ namespace gsfeature
 		float              m_fRotSpeed;          // Base rotation speed (rad/s)
 		float              m_fTiltDeg;           // Subtle 3D precession tilt in degrees
 		float              m_fAlphaScale;        // Global opacity multiplier (0.2..1.5)
+		float              m_fCycleSec;          // Full tiered <-> concentric planar cycle duration (0 = stay tiered)
+		float              m_fPlanarHeight;      // Base height when all rings descend onto the lowest plane
+		float              m_fPlanarInnerRadius; // Innermost ring radius (topmost ring) when stacked on plane
+		float              m_fPlanarRingGap;     // Radial step outward for each lower ring cradling upper rings
 		unsigned           m_uMaxOtherActors;    // Performance cap for nearby players per 16ms frame
 		std::vector<SRingSpec> m_RankRings[11];  // Rank 1..10 ring arrays (each up to 9 rings)
 
@@ -311,6 +315,10 @@ namespace gsfeature
 			m_fRotSpeed = 0.85f;
 			m_fTiltDeg = 3.5f;
 			m_fAlphaScale = 1.0f;
+			m_fCycleSec = 10.5f;
+			m_fPlanarHeight = 1.6f;
+			m_fPlanarInnerRadius = 7.2f;
+			m_fPlanarRingGap = 1.65f;
 			m_uMaxOtherActors = 24;
 
 			for (int i = 0; i <= 10; ++i) m_RankRings[i].clear();
@@ -401,6 +409,10 @@ namespace gsfeature
 					else if (key == "rotspeed") m_fRotSpeed = (std::max)(0.0f, (std::min)(6.0f, static_cast<float>(atof(val.c_str()))));
 					else if (key == "tiltdeg") m_fTiltDeg = (std::max)(0.0f, (std::min)(18.0f, static_cast<float>(atof(val.c_str()))));
 					else if (key == "alphascale") m_fAlphaScale = (std::max)(0.2f, (std::min)(1.5f, static_cast<float>(atof(val.c_str()))));
+					else if (key == "cyclesec") m_fCycleSec = (std::max)(0.0f, (std::min)(60.0f, static_cast<float>(atof(val.c_str()))));
+					else if (key == "planarheight") m_fPlanarHeight = (std::max)(0.3f, (std::min)(10.0f, static_cast<float>(atof(val.c_str()))));
+					else if (key == "planarinnerradius") m_fPlanarInnerRadius = (std::max)(4.0f, (std::min)(16.0f, static_cast<float>(atof(val.c_str()))));
+					else if (key == "planarringgap") m_fPlanarRingGap = (std::max)(0.5f, (std::min)(4.0f, static_cast<float>(atof(val.c_str()))));
 					else if (key == "maxotheractors") m_uMaxOtherActors = static_cast<unsigned>((std::max)(0, (std::min)(64, atoi(val.c_str()))));
 				}
 				else if (section == "ranks" && key.compare(0, 4, "rank") == 0)
@@ -468,6 +480,13 @@ namespace gsfeature
 			if (style == STYLE_GOD && m_pTexGod) return m_pTexGod;
 			if (style == STYLE_SPIKED && m_pTexSpiked) return m_pTexSpiked;
 			return m_pTexStandard ? m_pTexStandard : (m_pTexSpiked ? m_pTexSpiked : m_pTexGod);
+		}
+
+		static float SmoothStep01(float x)
+		{
+			if (x <= 0.0f) return 0.0f;
+			if (x >= 1.0f) return 1.0f;
+			return x * x * (3.0f - 2.0f * x);
 		}
 
 		static void DrawRingQuad(
@@ -586,28 +605,70 @@ namespace gsfeature
 			const float tiltMaxRad = m_fTiltDeg * (3.14159265f / 180.0f);
 			const float heightSpan = (count > 1) ? (m_fMaxHeight - m_fMinHeight) : 0.0f;
 
+			// Normalized cycle phase [0..1]:
+			//  0.00..0.30 : Hold vertical tiered stack around character
+			//  0.30..0.52 : Smoothly descend onto lowest plane while lower rings expand outward to cradle upper rings
+			//  0.52..0.78 : Hold concentric planar stack on lowest plane
+			//  0.78..1.00 : Smoothly ascend & contract back into vertical tiered stack
+			const float cycleNorm = (m_fCycleSec > 0.5f) ? fmodf(t / m_fCycleSec, 1.0f) : 0.0f;
+
 			for (size_t i = 0; i < count; ++i)
 			{
 				const SRingSpec& sp = rings[i];
 				const float frac = (count > 1) ? (static_cast<float>(i) / static_cast<float>(count - 1)) : 0.35f;
 
-				// Signature Tang San harmonic vertical wave (cascading smoothly from feet to shoulders)
+				// Per-ring staggered collapse factor [0 = tiered vertical, 1 = nested concentric plane]
+				// Lower rings expand slightly earlier on descent to cradle upper rings dropping inside!
+				float ringCollapse = 0.0f;
+				if (m_fCycleSec > 0.5f)
+				{
+					const float lag = frac * 0.24f;
+					if (cycleNorm < 0.30f)
+					{
+						ringCollapse = 0.0f;
+					}
+					else if (cycleNorm < 0.52f)
+					{
+						const float u = (cycleNorm - 0.30f) / 0.22f;
+						ringCollapse = SmoothStep01((u - lag) / (1.0f - 0.24f));
+					}
+					else if (cycleNorm < 0.78f)
+					{
+						ringCollapse = 1.0f;
+					}
+					else
+					{
+						const float u = (cycleNorm - 0.78f) / 0.22f;
+						const float riseLag = (1.0f - frac) * 0.24f; // Top rings lift first, lower rings contract smoothly after
+						ringCollapse = 1.0f - SmoothStep01((u - riseLag) / (1.0f - 0.24f));
+					}
+				}
+
+				// 1) Height: smoothly interpolate from tiered vertical column -> unified lowest plane
 				const float phase = t * m_fWaveSpeed - static_cast<float>(i) * 0.62f;
-				const float waveY = sinf(phase) * m_fWaveAmp;
-				const float yOffset = (std::max)(1.0f, m_fMinHeight + heightSpan * frac + waveY + burstLift * (0.4f + 0.6f * frac));
+				const float waveY = sinf(phase) * m_fWaveAmp * (1.0f - ringCollapse * 0.85f);
+				const float tieredY = m_fMinHeight + heightSpan * frac + waveY;
+				// Micro 0.14-unit step prevents Z-fighting while looking razor-flat on one horizontal plane
+				const float planarY = m_fPlanarHeight + static_cast<float>(i) * 0.14f;
+				const float yOffset = (std::max)(0.6f, tieredY + (planarY - tieredY) * ringCollapse + burstLift * (0.4f + 0.6f * frac));
 
-				// Gentle waist-to-shoulder silhouette taper + slight breathing pulse
-				const float breathe = 1.0f + 0.032f * sinf(phase * 1.15f + 0.7f);
-				const float radius = (m_fBaseRadius + m_fRadiusStep * static_cast<float>(i)) * breathe * burstScale;
+				// 2) Radius: lower rings EXPAND outward to cradle upper rings nested inside concentrically!
+				//    i = 0 (bottom ring) -> widest outer ring; i = count-1 (top ring) -> innermost ring around character
+				const float tieredR = m_fBaseRadius + m_fRadiusStep * static_cast<float>(i);
+				const size_t rankFromTop = (count > 0) ? ((count - 1) - i) : 0;
+				const float planarR = m_fPlanarInnerRadius + static_cast<float>(rankFromTop) * m_fPlanarRingGap;
+				const float breathe = 1.0f + 0.028f * sinf(phase * 1.15f + 0.7f);
+				const float radius = (tieredR + (planarR - tieredR) * ringCollapse) * breathe * burstScale;
 
-				// Alternating clockwise / counter-clockwise rotation
+				// 3) Rotation: alternating clockwise / counter-clockwise
 				const float dir = (i % 2 == 0) ? 1.0f : -1.0f;
 				const float speedFactor = 0.80f + 0.10f * static_cast<float>(i % 4);
 				const float yaw = t * m_fRotSpeed * speedFactor * dir + static_cast<float>(i) * 0.85f;
 
-				// Subtle organic 3D precession wobble
-				const float tiltX = sinf(t * 0.95f + static_cast<float>(i) * 1.1f) * tiltMaxRad;
-				const float tiltZ = cosf(t * 0.82f + static_cast<float>(i) * 1.4f) * tiltMaxRad;
+				// 4) Tilt: organic 3D wobble while tiered, flattens cleanly to 0 deg when nested on plane!
+				const float tiltScale = 1.0f - ringCollapse;
+				const float tiltX = sinf(t * 0.95f + static_cast<float>(i) * 1.1f) * tiltMaxRad * tiltScale;
+				const float tiltZ = cosf(t * 0.82f + static_cast<float>(i) * 1.4f) * tiltMaxRad * tiltScale;
 
 				const float pulseA = 0.84f + 0.16f * (0.5f + 0.5f * sinf(phase * 1.5f));
 				const D3DXVECTOR3 ringCenter(vFeetPos.x, vFeetPos.y + yOffset, vFeetPos.z);
