@@ -66,8 +66,8 @@ GameCommand::GameCommand(GLGaeaClient* pGaeaClient)
 	m_GmCommandData.insert(COMMAND_DATA_VALUE("/event_ex_begin", boost::bind(&GameCommand::EventExBegin, this, _1)));
 	m_GmCommandData.insert(COMMAND_DATA_VALUE("/event_ex_end",   boost::bind(&GameCommand::EventExEnd, this, _1)));
 
-	m_GmCommandData.insert(COMMAND_DATA_VALUE("/eventexp_begin", boost::bind(&GameCommand::EventExpBegin, this, _1)));
-	m_GmCommandData.insert(COMMAND_DATA_VALUE("/eventexp_end",   boost::bind(&GameCommand::EventExpEnd, this, _1)));
+	m_GmCommandData.insert(COMMAND_DATA_VALUE("/bonus", boost::bind(&GameCommand::EventExpBegin, this, _1)));
+	m_GmCommandData.insert(COMMAND_DATA_VALUE("/bonus_end",   boost::bind(&GameCommand::EventExpEnd, this, _1)));
 
 	m_GmCommandData.insert(COMMAND_DATA_VALUE("/eventgrade_begin", boost::bind(&GameCommand::EventGradeBegin, this, _1)));
 	m_GmCommandData.insert(COMMAND_DATA_VALUE("/eventgrade_end",   boost::bind(&GameCommand::EventGradeEnd, this, _1)));
@@ -283,15 +283,15 @@ GameCommand::GameCommand(GLGaeaClient* pGaeaClient)
 	m_GmCommandData.insert(COMMAND_DATA_VALUE("/queststart", boost::bind(&GameCommand::QuestSelfStart, this, _1)));
 
     /*
-     * redmine : #1161 Randombox È®·üÁ¦¾î ½Ã½ºÅÛ Ã³¸®
-     * created : sckim, 2015.12.14, ½Å±Ôµî·Ï
+     * redmine : #1161 Randombox í™•ë¥ ì œì–´ ì‹œìŠ¤í…œ ì²˜ë¦¬
+     * created : sckim, 2015.12.14, ì‹ ê·œë“±ë¡
      * modified : 
      */
     m_GmCommandData.insert(COMMAND_DATA_VALUE("/setrandomchance", boost::bind(&GameCommand::SetRandomboxChance, this, _1)));
     m_GmCommandData.insert(COMMAND_DATA_VALUE("/getrandomchance", boost::bind(&GameCommand::GetRandomboxChance, this, _1)));
     m_GmCommandData.insert(COMMAND_DATA_VALUE("/delrandomchance", boost::bind(&GameCommand::DelRandomboxChance, this, _1)));
 
-	// ¶õ¸ð¹ÙÀÏ
+	// ëž€ëª¨ë°”ì¼
 	m_GmCommandData.insert(COMMAND_DATA_VALUE("/ranmobile", boost::bind(&GameCommand::RanMobileCommand, this, _1)));
 	m_GmCommandData.insert(COMMAND_DATA_VALUE("/rm", boost::bind(&GameCommand::RanMobileCommandEx, this, _1)));
 
@@ -302,9 +302,9 @@ GameCommand::GameCommand(GLGaeaClient* pGaeaClient)
 	m_GmCommandData.insert( COMMAND_DATA_VALUE( "/charslot", boost::bind( &GameCommand::CharSlotCommand, this, _1 ) ) );
 
 	///////////////////////////////////////////////////////////////
-	// User GMÀÌ »ç¿ë°¡´ÉÇÑ ¸í·É¾î
+	// User GMì´ ì‚¬ìš©ê°€ëŠ¥í•œ ëª…ë ¹ì–´
 
-	// À¯Àú GM Master µî±ÞÀÌ ³ª¿À±â Àü±îÁö´Â ÇØ´ç ±â´ÉÀ» ¸·À½
+	// ìœ ì € GM Master ë“±ê¸‰ì´ ë‚˜ì˜¤ê¸° ì „ê¹Œì§€ëŠ” í•´ë‹¹ ê¸°ëŠ¥ì„ ë§‰ìŒ
 	//m_UserGmCommandData.insert(COMMAND_DATA_VALUE("/where_npc",     boost::bind(&GameCommand::WhereNpc, this, _1)));
  //   m_UserGmCommandData.insert(COMMAND_DATA_VALUE("/where_npc_all", boost::bind(&GameCommand::WhereNpcAll, this, _1)));
 	m_UserGmCommandData.insert(COMMAND_DATA_VALUE("/visible", boost::bind(&GameCommand::Visible, this, _1)));
@@ -334,7 +334,7 @@ GameCommand::GameCommand(GLGaeaClient* pGaeaClient)
 
 	m_GmCommandData.insert( COMMAND_DATA_VALUE( "/jackpot", boost::bind( &GameCommand::Jackpot, this, _1 ) ) );
 
-    //! È®·ü/¾ÆÀÌÅÛ ¸®½ºÆ® Á¦¾î ±â´É : sckim, Redmine #4544
+    //! í™•ë¥ /ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸ ì œì–´ ê¸°ëŠ¥ : sckim, Redmine #4544
 	m_GmCommandData.insert( COMMAND_DATA_VALUE( "/rc_reload", boost::bind( &GameCommand::RandomboxRCReload, this, _1 ) ) );
 }
 
@@ -368,7 +368,7 @@ bool GameCommand::command( const std::string& Command )
 
     std::string strCommandOriginal( Command );
     splitVector SplitVec;
-    // \t ' ' ',' ÅäÅ«ºÐ¸®
+    // \t ' ' ',' í† í°ë¶„ë¦¬
     boost::split( SplitVec, strCommandOriginal, boost::algorithm::is_any_of( "\t ," ), boost::algorithm::token_compress_on );
     if ( SplitVec.size() == 0 )
         return true;
@@ -377,7 +377,7 @@ bool GameCommand::command( const std::string& Command )
 
     std::string strCommand = SplitVec[0];
 
-	//	Note : Á¦½ºÃÄ.
+	//	Note : ì œìŠ¤ì³.
 	int nMOTION = CEmoticon::GetInstance().GetEmoticonOfMotion( strCommand );
 	if ( nMOTION != UINT_MAX )
 	{
@@ -462,7 +462,7 @@ bool GameCommand::command( const std::string& Command )
 		return true;
 	}
 
-	// GM ¸í·É.
+	// GM ëª…ë ¹.
 	if ( m_pGaeaClient )
 	{
 		DWORD dwUSERLVL = m_pGaeaClient->GetCharacter()->UserLevel();
@@ -488,7 +488,7 @@ bool GameCommand::command( const std::string& Command )
 		}
 		else if( dwUSERLVL >= USER_USER_GM && dwUSERLVL < USER_GM3 )
 		{
-			// ÇÔ¼öÈ­ ÇØ¾ßÇÏ´Âµ¥ ±ÍÂ÷´ÏÁòÀÌ¶õ...
+			// í•¨ìˆ˜í™” í•´ì•¼í•˜ëŠ”ë° ê·€ì°¨ë‹ˆì¦˜ì´ëž€...
 			sc::string::lowerString( strCommand );
 			COMMAND_DATA_ITER iter = m_UserGmCommandData.find( strCommand );
 			if ( iter == m_UserGmCommandData.end() )
