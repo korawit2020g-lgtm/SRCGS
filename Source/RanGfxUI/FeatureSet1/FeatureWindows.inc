@@ -184,43 +184,73 @@ public:
         m_scanMap=NATIVEID_NULL();m_scanRequest=0;m_scanIndex=0;m_scanTimeouts=0;m_scanElapsed=0;m_scanWaiting=false;
         ZeroMemory(m_icons,sizeof(m_icons));}
     void CreateSubControl() {
-        gsfeature::Shell(this,m_pEngineDevice,780,540);
+        gsfeature::Shell(this,m_pEngineDevice,820,560);
         const gsfeature::WindowRect panels[]={gsfeature::BossMaps(),gsfeature::BossList(),
             gsfeature::BossStatusBar(),gsfeature::BossDropsPanel(),gsfeature::BossStats(),gsfeature::BossPreview()};
         for(int i=0;i<6;++i)gsfeature::Panel(this,m_pEngineDevice,panels[i]);
-        gsfeature::Heading(this,m_pEngineDevice,panels[0],gsfeature::Thai(L"\u0e41\u0e1c\u0e19\u0e17\u0e35\u0e48"));
-        gsfeature::Heading(this,m_pEngineDevice,panels[1],gsfeature::Thai(L"\u0e23\u0e32\u0e22\u0e0a\u0e37\u0e48\u0e2d\u0e1a\u0e2d\u0e2a / \u0e2a\u0e16\u0e32\u0e19\u0e30"));
+        gsfeature::Heading(this,m_pEngineDevice,panels[0],gsfeature::Thai(L"\u0e41\u0e1c\u0e19\u0e17\u0e35\u0e48\u0e17\u0e35\u0e48\u0e21\u0e35\u0e1a\u0e2d\u0e2a"));
+        gsfeature::Heading(this,m_pEngineDevice,panels[1],gsfeature::Thai(L"\u0e23\u0e32\u0e22\u0e0a\u0e37\u0e48\u0e2d\u0e1a\u0e2d\u0e2a\u0e41\u0e25\u0e30\u0e40\u0e27\u0e25\u0e32\u0e40\u0e01\u0e34\u0e14"));
         gsfeature::Heading(this,m_pEngineDevice,panels[3],gsfeature::Thai(L"\u0e44\u0e2d\u0e40\u0e17\u0e47\u0e21\u0e14\u0e23\u0e2d\u0e1b"));
         gsfeature::Heading(this,m_pEngineDevice,panels[4],gsfeature::Thai(L"\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e1a\u0e2d\u0e2a"));
-        gsfeature::Heading(this,m_pEngineDevice,panels[5],gsfeature::Thai(L"\u0e23\u0e39\u0e1b\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c"));
-        m_mapsText=gsfeature::Text(this,m_pEngineDevice,MAPS,22,68,136,402,true);
-        m_bossText=gsfeature::Text(this,m_pEngineDevice,BOSSES,186,68,222,152,true);
-        m_bossStatesText=gsfeature::Text(this,m_pEngineDevice,BOSS_STATES,416,68,104,152,true);
-        m_info=gsfeature::Text(this,m_pEngineDevice,INFO,416,348,104,148);
-        m_status=gsfeature::Text(this,m_pEngineDevice,STATUS,186,276,334,26);
+        gsfeature::Heading(this,m_pEngineDevice,panels[5],gsfeature::Thai(L"\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07 3D"));
+
+        // Boss table sub-header bar + vertical column divider
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(199,61,364,20),D3DCOLOR_ARGB(255,39,45,55));
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(199,81,364,1),D3DCOLOR_ARGB(255,120,100,58));
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(434,63,1,176),D3DCOLOR_ARGB(255,62,70,82));
+        gsfeature::Text(this,m_pEngineDevice,NO_ID,208,63,220,16)->SetText(gsfeature::Thai(L"\u0e0a\u0e37\u0e48\u0e2d\u0e1a\u0e2d\u0e2a").c_str(),D3DCOLOR_ARGB(255,215,190,128));
+        auto* hdrState=gsfeature::Text(this,m_pEngineDevice,NO_ID,438,63,118,16);
+        hdrState->SetTextAlign(TEXT_ALIGN_CENTER_X);
+        hdrState->SetText(gsfeature::Thai(L"\u0e2a\u0e16\u0e32\u0e19\u0e30 / \u0e40\u0e27\u0e25\u0e32").c_str(),D3DCOLOR_ARGB(255,215,190,128));
+
+        // Clean footer strips on Maps, Bosses, Drops, and Preview panels
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(13,485,176,30),D3DCOLOR_ARGB(255,27,31,38));
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(13,485,176,1),D3DCOLOR_ARGB(255,58,66,78));
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(199,240,364,31),D3DCOLOR_ARGB(255,27,31,38));
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(199,240,364,1),D3DCOLOR_ARGB(255,58,66,78));
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(199,487,226,28),D3DCOLOR_ARGB(255,27,31,38));
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(199,487,226,1),D3DCOLOR_ARGB(255,58,66,78));
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(573,477,234,38),D3DCOLOR_ARGB(255,27,31,38));
+        gsfeature::Fill(this,m_pEngineDevice,UIRECT(573,477,234,1),D3DCOLOR_ARGB(255,58,66,78));
+
+        m_mapsText=gsfeature::Text(this,m_pEngineDevice,MAPS,20,66,162,412,true);
+        m_bossText=gsfeature::Text(this,m_pEngineDevice,BOSSES,206,86,222,150,true);
+        m_bossStatesText=gsfeature::Text(this,m_pEngineDevice,BOSS_STATES,438,86,118,150,true);
+        m_bossStatesText->SetTextAlign(TEXT_ALIGN_CENTER_X);
+        m_info=gsfeature::Text(this,m_pEngineDevice,INFO,442,346,114,160);
+        m_status=gsfeature::Text(this,m_pEngineDevice,STATUS,206,285,350,18);
+        m_status->SetTextAlign(TEXT_ALIGN_CENTER_X);
         for(int i=0;i<24;++i){const gsfeature::WindowRect rect=gsfeature::BossDropIcon(i);
             gsfeature::Panel(this,m_pEngineDevice,rect.x-1,rect.y-1,rect.w+2,rect.h+2);
             CGsBossDropImage* image=new CGsBossDropImage(m_client,m_pEngineDevice);
             image->CreateSub(this,"ITEM_IMAGE",UI_FLAG_DEFAULT,ICONS+i);
             image->CreateGridControl(rect);m_icons[i]=image;RegisterControl(image);}
+        gsfeature::Panel(this,m_pEngineDevice,579,66,222,404);
         m_mesh=new CUIMeshRender(m_pEngineDevice);m_mesh->CreateSub(this,"ITEMPREVIEW_WINDOW_MESHRENDER",UI_FLAG_DEFAULT,MESH);
-        m_mesh->SetLocalPos(UIRECT(546,66,214,382));RegisterControl(m_mesh);
-        m_modelHint=gsfeature::Text(this,m_pEngineDevice,NO_ID,554,224,198,60);
+        m_mesh->SetLocalPos(UIRECT(582,69,216,398));RegisterControl(m_mesh);
+        m_modelHint=gsfeature::Text(this,m_pEngineDevice,NO_ID,586,244,208,60);
         m_modelHint->SetTextAlign(TEXT_ALIGN_CENTER_X);
-        m_mapPageText=gsfeature::Text(this,m_pEngineDevice,NO_ID,65,482,50,18);
-        m_bossPageText=gsfeature::Text(this,m_pEngineDevice,NO_ID,236,230,230,18);
-        m_dropPageText=gsfeature::Text(this,m_pEngineDevice,NO_ID,230,484,110,18);
+        auto* zoomHint=gsfeature::Text(this,m_pEngineDevice,NO_ID,640,488,100,16);
+        zoomHint->SetTextAlign(TEXT_ALIGN_CENTER_X);
+        zoomHint->SetText(gsfeature::Thai(L"\u0e2b\u0e21\u0e38\u0e19 / \u0e25\u0e39\u0e01\u0e25\u0e49\u0e2d\u0e0b\u0e39\u0e21").c_str(),D3DCOLOR_ARGB(255,155,168,185));
+
+        m_mapPageText=gsfeature::Text(this,m_pEngineDevice,NO_ID,66,492,70,16);
+        m_bossPageText=gsfeature::Text(this,m_pEngineDevice,NO_ID,266,248,230,16);
+        m_dropPageText=gsfeature::Text(this,m_pEngineDevice,NO_ID,258,493,108,16);
         m_mapPageText->SetTextAlign(TEXT_ALIGN_CENTER_X);m_bossPageText->SetTextAlign(TEXT_ALIGN_CENTER_X);m_dropPageText->SetTextAlign(TEXT_ALIGN_CENTER_X);
-        gsfeature::Button(this,m_pEngineDevice,MAP_PREV,20,480,40,"<");
-        gsfeature::Button(this,m_pEngineDevice,MAP_NEXT,118,480,40,">");
-        gsfeature::Button(this,m_pEngineDevice,BOSS_PREV,186,228,40,"<");
-        gsfeature::Button(this,m_pEngineDevice,BOSS_NEXT,478,228,40,">");
-        gsfeature::Button(this,m_pEngineDevice,DROP_PREV,186,482,40,"<");
-        gsfeature::Button(this,m_pEngineDevice,DROP_NEXT,348,482,40,">");
-        gsfeature::Button(this,m_pEngineDevice,REFRESH,176,512,90,gsfeature::Thai(L"\u0e23\u0e35\u0e40\u0e1f\u0e23\u0e0a"));
-        gsfeature::Button(this,m_pEngineDevice,RESET,274,512,90,gsfeature::Thai(L"\u0e23\u0e35\u0e40\u0e0b\u0e47\u0e17"));
-        gsfeature::Button(this,m_pEngineDevice,TURN_LEFT,550,470,60,"<");
-        gsfeature::Button(this,m_pEngineDevice,TURN_RIGHT,698,470,60,">");
+        gsfeature::Button(this,m_pEngineDevice,MAP_PREV,20,489,40,"<");
+        gsfeature::Button(this,m_pEngineDevice,MAP_NEXT,142,489,40,">");
+        gsfeature::Button(this,m_pEngineDevice,BOSS_PREV,206,244,44,"<");
+        gsfeature::Button(this,m_pEngineDevice,BOSS_NEXT,512,244,44,">");
+        gsfeature::Button(this,m_pEngineDevice,DROP_PREV,206,490,44,"<");
+        gsfeature::Button(this,m_pEngineDevice,DROP_NEXT,374,490,44,">");
+        gsfeature::Button(this,m_pEngineDevice,REFRESH,12,524,116,gsfeature::Thai(L"\u0e23\u0e35\u0e40\u0e1f\u0e23\u0e0a\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25"));
+        gsfeature::Button(this,m_pEngineDevice,RESET,136,524,116,gsfeature::Thai(L"\u0e23\u0e35\u0e40\u0e0b\u0e47\u0e17\u0e41\u0e1c\u0e19\u0e17\u0e35\u0e48"));
+        auto* autoHint=gsfeature::Text(this,m_pEngineDevice,NO_ID,572,528,236,16);
+        autoHint->SetTextAlign(TEXT_ALIGN_RIGHT);
+        autoHint->SetText(gsfeature::Thai(L"\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34\u0e17\u0e38\u0e01 5 \u0e27\u0e34\u0e19\u0e32\u0e17\u0e35").c_str(),D3DCOLOR_ARGB(255,155,168,185));
+        gsfeature::Button(this,m_pEngineDevice,TURN_LEFT,582,485,54,"<");
+        gsfeature::Button(this,m_pEngineDevice,TURN_RIGHT,744,485,54,">");
         ClearSelection();
     }
     void PageText(CBasicTextBoxEx* text,int page,size_t count,int perPage){
@@ -337,7 +367,9 @@ public:
     void Select(int index) {
         ClearSelection();if(index<0 || index>=(int)m_rows.size()){DrawBosses();return;}
         m_selected=index;const gsfeature::BossRow& row=m_rows[index];m_layer=row.layer;m_slot=row.slot;
-        char data[256];sprintf_s(data,"Lv: %lu\r\nHP: %lu\r\nATK: %lu-%lu\r\nDEF: %lu\r\nMoney:\r\n%lu-%lu",row.level,row.hp,row.damageMin,row.damageMax,row.defense,row.moneyMin,row.moneyMax);
+        char data[256];
+        sprintf_s(data,"Lv: %lu\r\nHP: %lu\r\nATK: %lu-%lu\r\nDEF: %lu\r\nGold:\r\n%lu-%lu",
+            row.level,row.hp,row.damageMin,row.damageMax,row.defense,row.moneyMin,row.moneyMax);
         m_info->ClearText();m_info->AddTextWithCRLF(data,NS_UITEXTCOLOR::LIGHTYELLOW);
         if(row.skin[0]){m_skin=m_mesh->LoadSkinChar(CUIMeshRender::MESH_ID_CHARACTER,row.skin);
             if(m_skin){m_skin->SelectAni(AN_GUARD_N,AN_SUB_NONE);m_distance=(std::max)(30.0f,m_skin->GetHeight()*1.6f);}}
@@ -389,7 +421,7 @@ public:
         DrawBosses();
         if(m_skin){D3DXMATRIX world,view,projection;D3DXMatrixRotationY(&world,m_angle);world._42=-m_skin->GetHeight()/2;
             D3DXVECTOR3 eye(0,0,-m_distance),target(0,0,0),up(0,1,0);D3DXMatrixLookAtLH(&view,&eye,&target,&up);
-            D3DXMatrixPerspectiveFovLH(&projection,D3DX_PI/4,214.0f/382.0f,1,2000);
+            D3DXMatrixPerspectiveFovLH(&projection,D3DX_PI/4,216.0f/398.0f,1,2000);
             m_skin->SetWorldMatrix(world);m_skin->SetViewMatrix(view,eye);m_skin->SetProjMatrix(projection);}
         if(scroll && CHECK_MOUSE_IN(m_mesh->GetMessageEx()))m_distance=(std::max)(10.0f,(std::min)(1000.0f,m_distance-scroll*4.0f));
     }
@@ -443,7 +475,7 @@ void CInnerInterface::CreateGsFeatureWindows(CPointShopWindow* shop) {
     if(!m_pGsBossWindow){m_pGsBossWindow=new CGsBossWindow(m_pGaeaClient,this,m_pEngineDevice);
         m_pGsBossWindow->Create(gsfeature::BOSS_WINDOW_ID,"BASIC_WINDOW",UI_FLAG_XSIZE|UI_FLAG_YSIZE);
         m_pGsBossWindow->CreateBaseWindowLightGray("FRIEND_WINDOW","Boss View");
-        gsfeature::Place(m_pGsBossWindow,UIRECT(10,30,780,540));m_pGsBossWindow->CreateSubControl();m_pGsBossWindow->SetGlobalPos(m_pGsBossWindow->GetLocalPos());UiRegisterControl(m_pGsBossWindow,true);UiHideGroup(gsfeature::BOSS_WINDOW_ID);}
+        gsfeature::Place(m_pGsBossWindow,UIRECT(10,30,820,560));m_pGsBossWindow->CreateSubControl();m_pGsBossWindow->SetGlobalPos(m_pGsBossWindow->GetLocalPos());UiRegisterControl(m_pGsBossWindow,true);UiHideGroup(gsfeature::BOSS_WINDOW_ID);}
 }
 void CInnerInterface::CreateGsBossHudButton() {
     // AutoPotion is independent of PointShop creation and availability.

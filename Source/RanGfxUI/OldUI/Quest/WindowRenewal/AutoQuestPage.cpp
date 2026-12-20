@@ -33,22 +33,46 @@ CGsAutoHuntChoice* CQuestAutoPage::CreateChoice(UIGUID id, float x, float y, flo
 
 void CQuestAutoPage::CreateSubControl()
 {
+    // Outer steel shell matching Boss View, Bot, and ItemShop
     gsfeature::Panel(this, m_pEngineDevice, 0, 0, 620, 460);
-    gsfeature::Heading(this, m_pEngineDevice, gsfeature::WindowRect(6, 6, 608, 28),
-        gsfeature::Thai(L"\u0e23\u0e30\u0e1a\u0e1a\u0e2d\u0e2d\u0e42\u0e15\u0e49\u0e40\u0e04\u0e27\u0e2a"));
+    gsfeature::Fill(this, m_pEngineDevice, UIRECT(1, 1, 618, 458), D3DCOLOR_ARGB(255, 20, 23, 28));
+    gsfeature::Fill(this, m_pEngineDevice, UIRECT(1, 1, 618, 1), D3DCOLOR_ARGB(255, 168, 132, 69));
+    gsfeature::Heading(this, m_pEngineDevice, gsfeature::WindowRect(8, 6, 604, 28),
+        gsfeature::Thai(L"\u0e23\u0e30\u0e1a\u0e1a\u0e2d\u0e2d\u0e42\u0e15\u0e49\u0e40\u0e04\u0e27\u0e2a\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34"));
+
+    // Card 1: Quest Selection List
+    const gsfeature::WindowRect listCard(8, 40, 604, 250);
+    gsfeature::Panel(this, m_pEngineDevice, listCard);
+    gsfeature::Fill(this, m_pEngineDevice, UIRECT(listCard.x + 1, listCard.y + 1, listCard.w - 2, 22), D3DCOLOR_ARGB(255, 38, 44, 53));
+    gsfeature::Fill(this, m_pEngineDevice, UIRECT(listCard.x + 1, listCard.y + 23, listCard.w - 2, 1), D3DCOLOR_ARGB(255, 120, 100, 58));
+    gsfeature::Text(this, m_pEngineDevice, NO_ID, 18, 44, 400, 16)->SetText(
+        gsfeature::Thai(L"\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e40\u0e04\u0e27\u0e2a\u0e17\u0e35\u0e48\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e44\u0e14\u0e49").c_str(),
+        D3DCOLOR_ARGB(255, 230, 192, 115));
 
     for (int i = 0; i < 8; ++i)
-        m_pRows[i] = CreateChoice(AUTO_QUEST_ROW0 + i, 14, 42.0f + i * 29.0f, 592, "");
+        m_pRows[i] = CreateChoice(AUTO_QUEST_ROW0 + i, 18, 70.0f + i * 26.5f, 584, "");
 
-    m_pHelp = gsfeature::Text(this, m_pEngineDevice, NO_ID, 14, 278, 592, 42);
-    m_pStatus = gsfeature::Text(this, m_pEngineDevice, NO_ID, 14, 328, 592, 76);
+    // Card 2: Status & Guide
+    const gsfeature::WindowRect infoCard(8, 298, 604, 116);
+    gsfeature::Panel(this, m_pEngineDevice, infoCard);
+    gsfeature::Fill(this, m_pEngineDevice, UIRECT(infoCard.x + 1, infoCard.y + 1, infoCard.w - 2, 22), D3DCOLOR_ARGB(255, 38, 44, 53));
+    gsfeature::Fill(this, m_pEngineDevice, UIRECT(infoCard.x + 1, infoCard.y + 23, infoCard.w - 2, 1), D3DCOLOR_ARGB(255, 120, 100, 58));
+    gsfeature::Text(this, m_pEngineDevice, NO_ID, 18, 302, 300, 16)->SetText(
+        gsfeature::Thai(L"\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e41\u0e25\u0e30\u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e33").c_str(),
+        D3DCOLOR_ARGB(255, 230, 192, 115));
+    m_pStatus = gsfeature::Text(this, m_pEngineDevice, NO_ID, 18, 328, 584, 38);
+    gsfeature::Fill(this, m_pEngineDevice, UIRECT(18, 368, 584, 1), D3DCOLOR_ARGB(255, 52, 60, 72));
+    m_pHelp = gsfeature::Text(this, m_pEngineDevice, NO_ID, 18, 374, 584, 36);
 
+    // Balanced Bottom Action Bar
     const std::string labels[] = {
-        gsfeature::Thai(L"\u0e40\u0e04\u0e27\u0e2a\u0e16\u0e31\u0e14\u0e44\u0e1b"), gsfeature::Thai(L"\u0e40\u0e23\u0e34\u0e48\u0e21\u0e17\u0e33\u0e40\u0e04\u0e27\u0e2a"),
-        gsfeature::Thai(L"\u0e1e\u0e31\u0e01"), gsfeature::Thai(L"\u0e2b\u0e22\u0e38\u0e14")
+        gsfeature::Thai(L"\u0e40\u0e04\u0e27\u0e2a\u0e16\u0e31\u0e14\u0e44\u0e1b"),
+        gsfeature::Thai(L"\u0e40\u0e23\u0e34\u0e48\u0e21\u0e17\u0e33\u0e40\u0e04\u0e27\u0e2a"),
+        gsfeature::Thai(L"\u0e1e\u0e31\u0e01"),
+        gsfeature::Thai(L"\u0e2b\u0e22\u0e38\u0e14")
     };
     for (int i = 0; i < 4; ++i)
-        m_pActions[i] = CreateChoice(AUTO_QUEST_NEXT + i, 14.0f + i * 149.0f, 424, 145, labels[i]);
+        m_pActions[i] = CreateChoice(AUTO_QUEST_NEXT + i, 8.0f + i * 153.0f, 424, 145, labels[i]);
 
     m_pActions[0]->Tone(0xFF61BFE9);
     m_pActions[1]->Tone(0xFF56DFA0);
@@ -93,7 +117,7 @@ void CQuestAutoPage::Refresh()
 
     m_pHelp->ClearText();
     m_pHelp->AddText(gsfeature::Thai(L"\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e40\u0e04\u0e27\u0e2a\u0e41\u0e25\u0e49\u0e27\u0e01\u0e14\u0e40\u0e23\u0e34\u0e48\u0e21 \u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e30\u0e23\u0e31\u0e1a\u0e40\u0e04\u0e27\u0e2a\u0e1f\u0e23\u0e35 \u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07 \u0e15\u0e35\u0e21\u0e2d\u0e19 \u0e40\u0e01\u0e47\u0e1a\u0e02\u0e2d\u0e07 \u0e41\u0e25\u0e30\u0e04\u0e38\u0e22 NPC \u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34").c_str(), NS_UITEXTCOLOR::LIGHTGREY);
-    m_pHelp->AddText(gsfeature::Thai(L"\u0e04\u0e27\u0e32\u0e21\u0e04\u0e37\u0e1a\u0e2b\u0e19\u0e49\u0e32\u0e41\u0e25\u0e30\u0e23\u0e32\u0e07\u0e27\u0e31\u0e25\u0e22\u0e31\u0e07\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e42\u0e14\u0e22 Server").c_str(), NS_UITEXTCOLOR::LIGHTYELLOW);
+    m_pHelp->AddText(gsfeature::Thai(L"\u0e04\u0e27\u0e32\u0e21\u0e04\u0e37\u0e1a\u0e2b\u0e19\u0e49\u0e32\u0e41\u0e25\u0e30\u0e23\u0e32\u0e07\u0e27\u0e31\u0e25\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e42\u0e14\u0e22 Server").c_str(), D3DCOLOR_ARGB(255, 215, 190, 128));
 
     m_pStatus->ClearText();
     m_pStatus->AddText((gsfeature::Thai(L"\u0e2a\u0e16\u0e32\u0e19\u0e30: ") + UiStatus(runtime.Status())).c_str(),

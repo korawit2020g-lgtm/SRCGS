@@ -288,7 +288,7 @@ inline Rect ButtonPosition(float width,float height){
         (std::max)(margin,(std::min)(height-108,(std::max)(margin,height-size-margin))),size,size);
 }
 inline Rect WindowPosition(float width,float height){
-    return Rect((std::max)(4.0f,(std::min)(width-454,32.0f)),
-        (std::max)(4.0f,(std::min)(height-516,80.0f)),450,506);
+    return Rect((std::max)(4.0f,(std::min)(width-464,32.0f)),
+        (std::max)(4.0f,(std::min)(height-534,64.0f)),460,526);
 }
 }

@@ -11,14 +11,14 @@ inline bool Inside(const WindowRect& inner,const WindowRect& outer) {
 inline bool Overlaps(const WindowRect& a,const WindowRect& b) {
     return a.x<b.x+b.w && b.x<a.x+a.w && a.y<b.y+b.h && b.y<a.y+a.h;
 }
-inline WindowRect BossBounds(){return WindowRect(0,0,780,540);}
-inline WindowRect BossMaps(){return WindowRect(12,34,156,472);}
-inline WindowRect BossList(){return WindowRect(176,34,354,226);}
-inline WindowRect BossStatusBar(){return WindowRect(176,266,354,42);}
-inline WindowRect BossDropsPanel(){return WindowRect(176,314,222,192);}
-inline WindowRect BossStats(){return WindowRect(406,314,124,192);}
-inline WindowRect BossPreview(){return WindowRect(538,34,230,472);}
-inline WindowRect BossDropIcon(int index){return WindowRect(188.0f+34.0f*(index%6),346.0f+34.0f*(index/6),32,32);}
+inline WindowRect BossBounds(){return WindowRect(0,0,820,560);}
+inline WindowRect BossMaps(){return WindowRect(12,34,178,482);}
+inline WindowRect BossList(){return WindowRect(198,34,366,238);}
+inline WindowRect BossStatusBar(){return WindowRect(198,278,366,30);}
+inline WindowRect BossDropsPanel(){return WindowRect(198,314,228,202);}
+inline WindowRect BossStats(){return WindowRect(434,314,130,202);}
+inline WindowRect BossPreview(){return WindowRect(572,34,236,482);}
+inline WindowRect BossDropIcon(int index){return WindowRect(206.0f+36.0f*(index%6),344.0f+34.0f*(index/6),32,32);}
 inline WindowRect ShopBounds(){return WindowRect(0,0,820,600);}
 inline WindowRect ShopFilters(){return WindowRect(12,58,188,442);}
 inline WindowRect ShopCatalog(){return WindowRect(208,58,600,442);}
