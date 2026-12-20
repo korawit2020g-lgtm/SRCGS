@@ -26,15 +26,18 @@ inline bool EditableUiRow(int tab,int row){
     return tab==0&&row>=0&&row<7;
 }
 enum { UI_PAGE_COUNT=1, UI_SLIDER_COUNT=2 };
-inline Rect TrayRect(int index){return Rect(122.f+(index%4)*80.f,236.f+(index/4)*26.f,76,22);}
+inline Rect TrayRect(int index){return Rect(86.f+(index%4)*66.f,148.f+(index/4)*26.f,62,22);}
 inline Rect CompactRowRect(int page,int row){
     if(page!=0)return Rect(0,0,0,0);
-    if(row<4)return Rect(row%2?234.f:18.f,112.f+(row/2)*28.f,208,22);
-    if(row==4)return Rect(18.f,168.f,424,22);
-    return row==5?Rect(18,348,100,22):Rect(126,348,316,22);
+    if(row==0)return Rect(16,86,106,22);
+    if(row==1)return Rect(128,86,106,22);
+    if(row==2)return Rect(240,86,106,22);
+    if(row==5)return Rect(16,204,88,22);
+    if(row==6)return Rect(108,204,146,22);
+    return Rect(0,0,0,0);
 }
 inline Rect CompactSliderRect(int slider){
-    return slider==0?Rect(240,82,202,24):Rect(334,372,108,24);
+    return slider==0?Rect(160,56,186,24):Rect(258,202,88,24);
 }
 inline bool SliderOnPage(int page,int slider){return page==0&&slider>=0&&slider<UI_SLIDER_COUNT;}
 struct UiSliderRange { int low,high,value; };
