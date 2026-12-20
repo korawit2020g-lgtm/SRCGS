@@ -24,7 +24,7 @@ class CPointShopTooltip;
 
 const int NUM_POINT_SHOP_TAB = 2;
 const int NUM_POINT_SHOP_CATEGORY = 14;
-const int NUM_POINT_SHOP_ITEM_LIST_ONE_PAGE = 14;
+const int NUM_POINT_SHOP_ITEM_LIST_ONE_PAGE = 10;
 const int NUM_POINT_SHOP_ORDER_BUTTON = 2;
 const int MAX_ROLLOVER_TEXT = 10;
 const int NUM_CART_LIST_ITEM = 10;
@@ -84,6 +84,7 @@ private:
         POINT_SHOP_EMPTY_CART_ICON = POINT_SHOP_ORDER_BUTTON + 16,
         GS_BUY_SELECTED, GS_RESET_CART, GS_SEND_GIFT,
         GS_CURRENCY_ALL, GS_CURRENCY_TOPUP, GS_CURRENCY_ONLINE,
+        GS_HEADER_PRICE_SORT,
     };
 
     enum
@@ -198,6 +199,8 @@ private:
     SNATIVEID m_gsDirectItemId;
     CBasicTextBox* m_gsCatalogEmpty;
     CBasicTextBox* m_gsCartSummary;
+    CBasicTextBox* m_gsPageInfo;
+    CUIControl* m_gsSelectEdges[4];
     CBasicTextButton* m_gsActions[3];
     int m_gsLastCartCount,m_gsLastState;
 
@@ -248,6 +251,9 @@ public:
     bool IsForceCloseWindow();
 
 private:
+    void UpdateGsSortText();
+    void UpdateGsSelectFrame(const UIRECT& rowLocal, const UIRECT& rowGlobal, bool visible);
+    void CyclePriceSort();
     void UpdateGsPresentation();
     void ReLoadCategory();
 

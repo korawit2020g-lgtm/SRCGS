@@ -114,10 +114,13 @@ CPointShopWindow::CPointShopWindow( GLGaeaClient* pGaeaClient, CInnerInterface* 
     , m_gsDirectItemId(NATIVEID_NULL())
     , m_gsCatalogEmpty(NULL)
     , m_gsCartSummary(NULL)
+    , m_gsPageInfo(NULL)
     , m_gsLastCartCount(-1)
     , m_gsLastState(-1)
 {
     ZeroMemory(m_gsActions,sizeof(m_gsActions));
+    ZeroMemory(m_gsCurrencyButtons,sizeof(m_gsCurrencyButtons));
+    ZeroMemory(m_gsSelectEdges,sizeof(m_gsSelectEdges));
     for ( int i = 0; i < NUM_POINT_SHOP_TAB; i++ )
     {
         m_pActiveTab[ i ] = NULL;
@@ -159,9 +162,57 @@ void CPointShopWindow::CreateSubControl()
     const UIRECT original=GetLocalPos();const gsfeature::WindowRect layout=gsfeature::ShopBounds();
     gsfeature::Place(this,UIRECT(original.left,original.top,layout.w,layout.h));
     gsfeature::CompetitionPanel(this,m_pEngineDevice,gsfeature::WindowRect(3,23,layout.w-6,layout.h-26),true);
-    gsfeature::CompetitionPanel(this,m_pEngineDevice,gsfeature::ShopCatalog());
-    gsfeature::CompetitionPanel(this,m_pEngineDevice,gsfeature::ShopFilters());
-    gsfeature::CompetitionPanel(this,m_pEngineDevice,gsfeature::ShopCart());
+    // Subtle dark inner shell + gold hairline under title bar
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(5,25,layout.w-10,layout.h-30),D3DCOLOR_ARGB(255,20,23,28));
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(5,25,layout.w-10,1),D3DCOLOR_ARGB(255,168,132,69));
+    // Cleanly separated panels: Left Category Sidebar | Right Item Table | Bottom Cart | Bottom Wallet
+    const gsfeature::WindowRect filtersRect = gsfeature::ShopFilters();
+    const gsfeature::WindowRect catalogRect = gsfeature::ShopCatalog();
+    const gsfeature::WindowRect cartRect    = gsfeature::ShopCart();
+    const gsfeature::WindowRect walletRect  = gsfeature::ShopWallet();
+    gsfeature::CompetitionPanel(this,m_pEngineDevice,filtersRect);
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(filtersRect.x+1,filtersRect.y+1,filtersRect.w-2,filtersRect.h-2),D3DCOLOR_ARGB(255,25,29,35));
+    gsfeature::Heading(this,m_pEngineDevice,filtersRect,gsfeature::Thai(L"\u0e2b\u0e21\u0e27\u0e14\u0e2b\u0e21\u0e39\u0e48\u0e2a\u0e34\u0e19\u0e04\u0e49\u0e32"));
+    // Category dividers (below "All", above "Include text search")
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(18,111,176,1),D3DCOLOR_ARGB(255,66,74,86));
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(18,444,176,1),D3DCOLOR_ARGB(255,66,74,86));
+    // Sort button backing inside sidebar bottom
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(18,472,176,22),D3DCOLOR_ARGB(255,34,40,48));
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(18,472,176,1),D3DCOLOR_ARGB(255,66,74,86));
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(18,493,176,1),D3DCOLOR_ARGB(255,66,74,86));
+
+    gsfeature::CompetitionPanel(this,m_pEngineDevice,catalogRect);
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(catalogRect.x+1,catalogRect.y+1,catalogRect.w-2,catalogRect.h-2),D3DCOLOR_ARGB(255,23,27,33));
+    // Table column header bar (y=59..83)
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(209,59,598,24),D3DCOLOR_ARGB(255,40,46,56));
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(209,83,598,1),D3DCOLOR_ARGB(255,150,122,68));
+    // Header vertical column separators matching CPointShopNode (x=527, 603, 699)
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(527,61,1,20),D3DCOLOR_ARGB(255,78,86,100));
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(603,61,1,20),D3DCOLOR_ARGB(255,78,86,100));
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(699,61,1,20),D3DCOLOR_ARGB(255,78,86,100));
+    // Table footer / pagination strip (y=475..499)
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(209,475,598,24),D3DCOLOR_ARGB(255,30,35,43));
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(209,475,598,1),D3DCOLOR_ARGB(255,62,70,82));
+    // Header labels
+    auto* hdrItem = gsfeature::Text(this,m_pEngineDevice,NO_ID,218,63,300,16);
+    hdrItem->SetText(gsfeature::Thai(L"\u0e44\u0e2d\u0e40\u0e17\u0e47\u0e21").c_str(),D3DCOLOR_ARGB(255,230,192,115));
+    auto* hdrType = gsfeature::Text(this,m_pEngineDevice,NO_ID,528,63,74,16);
+    hdrType->SetTextAlign(TEXT_ALIGN_CENTER_X);
+    hdrType->SetText(gsfeature::Thai(L"\u0e1b\u0e23\u0e30\u0e40\u0e20\u0e17").c_str(),D3DCOLOR_ARGB(255,230,192,115));
+    auto* hdrPrice = gsfeature::Text(this,m_pEngineDevice,GS_HEADER_PRICE_SORT,604,63,94,16,true);
+    hdrPrice->SetTextAlign(TEXT_ALIGN_CENTER_X);
+    hdrPrice->SetText(gsfeature::Thai(L"\u0e23\u0e32\u0e04\u0e32").c_str(),D3DCOLOR_ARGB(255,230,192,115));
+    auto* hdrAct = gsfeature::Text(this,m_pEngineDevice,NO_ID,700,63,104,16);
+    hdrAct->SetTextAlign(TEXT_ALIGN_CENTER_X);
+    hdrAct->SetText(gsfeature::Thai(L"\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23").c_str(),D3DCOLOR_ARGB(255,230,192,115));
+
+    // Bottom cart & wallet panels
+    gsfeature::CompetitionPanel(this,m_pEngineDevice,cartRect);
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(cartRect.x+1,cartRect.y+1,cartRect.w-2,cartRect.h-2),D3DCOLOR_ARGB(255,25,29,35));
+    gsfeature::CompetitionPanel(this,m_pEngineDevice,walletRect);
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(walletRect.x+1,walletRect.y+1,walletRect.w-2,walletRect.h-2),D3DCOLOR_ARGB(255,25,29,35));
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(684,513,1,42),D3DCOLOR_ARGB(255,66,74,86));
+    gsfeature::Fill(this,m_pEngineDevice,UIRECT(476,533,324,1),D3DCOLOR_ARGB(255,44,50,60));
     {
         CBasicLineBoxSmart* pLinBoxSmart = new CBasicLineBoxSmart(m_pEngineDevice);
         pLinBoxSmart->CreateSub( this, "BASIC_WINDOW_BODY_MAIN_BACK", UI_FLAG_XSIZE | UI_FLAG_YSIZE );
@@ -326,6 +377,7 @@ void CPointShopWindow::CreateSubControl()
     {
         CUIControl* pControl = new CUIControl(m_pEngineDevice);
         pControl->CreateSub( this, "POINT_SHOP_CATEGORY_LINE" );
+        pControl->SetVisibleSingle( FALSE );
         RegisterControl( pControl );
     }
 
@@ -515,6 +567,7 @@ void CPointShopWindow::CreateSubControl()
     {
         CUIControl* pControl = new CUIControl(m_pEngineDevice);
         pControl->CreateSub( this, "POINT_SHOP_UNDER_LINE" );
+        pControl->SetVisibleSingle( FALSE );
         RegisterControl( pControl );
     }
 
@@ -762,41 +815,144 @@ void CPointShopWindow::CreateSubControl()
         vPos.y = rcWindowGP.top - fTooltipSizeY - fOffset;
         m_pBuyButtonTooltip->SetGlobalPos( vPos );
     }
-    // Retain native catalog/filter behavior, but replace the oversized gradients with solid cards.
-    m_pMainBack->SetVisibleSingle(FALSE);m_pMain->SetVisibleSingle(FALSE);
-    m_pCategoryBack->SetVisibleSingle(FALSE);m_pCartListBack->SetVisibleSingle(FALSE);
-    for(int i=0;i<NUM_POINT_SHOP_TAB;++i){m_pActiveTab[i]->SetVisibleSingle(FALSE);m_pInActiveTab[i]->SetVisibleSingle(FALSE);}
-    m_pTabText[0]->SetLocalPos(UIRECT(16,29,100,20));m_pTabText[0]->SetTextAlign(TEXT_ALIGN_LEFT);
-    m_pTabText[0]->SetText(gsfeature::Thai(L"\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e2a\u0e34\u0e19\u0e04\u0e49\u0e32").c_str(),NS_UITEXTCOLOR::LIGHTYELLOW);
+    // Hide legacy overlapping template chrome and apply clean widescreen 820x600 layout
+    m_pMainBack->SetVisibleSingle(FALSE);
+    m_pMain->SetVisibleSingle(FALSE);
+    m_pCategoryBack->SetVisibleSingle(FALSE);
+    m_pCartListBack->SetVisibleSingle(FALSE);
+    m_pSelectItem->SetVisibleSingle(FALSE);
+    for(int i=0;i<NUM_POINT_SHOP_TAB;++i){
+        m_pActiveTab[i]->SetVisibleSingle(FALSE);
+        m_pInActiveTab[i]->SetVisibleSingle(FALSE);
+        m_pTabText[i]->SetVisibleSingle(FALSE);
+    }
+
+    // Top toolbar: currency filter buttons (left)
     const std::string currencies[]={gsfeature::Thai(L"\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14"),gsfeature::TopupPointName(),gsfeature::OnlinePointName()};
-    for(int i=0;i<3;++i)m_gsCurrencyButtons[i]=gsfeature::CompetitionButton(this,m_pEngineDevice,GS_CURRENCY_ALL+i,150.f+i*144,29,136,currencies[i]);
-    m_gsCatalogEmpty=gsfeature::Text(this,m_pEngineDevice,NO_ID,32,230,348,64);
+    const float curX[3] = { 12.f, 102.f, 216.f };
+    const float curW[3] = { 86.f, 110.f, 110.f };
+    for(int i=0;i<3;++i){
+        m_gsCurrencyButtons[i]=gsfeature::CompetitionButton(this,m_pEngineDevice,GS_CURRENCY_ALL+i,curX[i],29,curW[i],currencies[i]);
+        m_gsCurrencyButtons[i]->SetDiffuse(i==0?D3DCOLOR_XRGB(90,220,255):D3DCOLOR_XRGB(190,196,206));
+    }
+
+    // Top toolbar: search box + history dropdown + search button + reload + help (right, zero overlap)
+    gsfeature::Place(m_pItemSearchBack, UIRECT(472,29,206,22));
+    m_pItemNameEdit->SetLocalPos(UIRECT(476,31,180,18));
+    m_pItemNameEdit->SetGlobalPos(UIRECT(GetGlobalPos().left+476,GetGlobalPos().top+31,180,18));
+    if(CUIControl* edit = m_pItemNameEdit->GetEditBox(POINT_SHOP_ITEM_SEARCH_EDIT)){
+        edit->SetLocalPos(UIRECT(2,1,176,17));
+        edit->SetGlobalPos(UIRECT(GetGlobalPos().left+478,GetGlobalPos().top+32,176,17));
+    }
+    gsfeature::Place(m_pItemSearchButton, UIRECT(682,29,62,22));
+    m_pItemSearchButton->SetOneLineText(gsfeature::Thai(L"\u0e04\u0e49\u0e19\u0e2b\u0e32").c_str());
+    m_pViewSearchWordButton->SetLocalPos(UIRECT(659,33,14,14));
+    m_pUnViewSearchWordButton->SetLocalPos(UIRECT(659,33,14,14));
+    // Move clickable hit area for search word dropdown too
+    for(auto* child : m_ControlContainer.GetControl()){
+        if(child->GetWndID()==POINT_SHOP_VIEW_SEARCH_WORD_BUTTON)
+            child->SetLocalPos(UIRECT(658,31,18,18));
+        else if(child->GetWndID()==POINT_SHOP_INCLUDE_TEXT_CHECK)
+            child->SetLocalPos(UIRECT(18,449,174,18));
+        else if(child->GetWndID()==POINT_SHOP_ORDER_BUTTON)
+            child->SetLocalPos(UIRECT(18,472,176,22));
+    }
+    m_pComboRollSearchOver->SetLocalPos(UIRECT(472,52,206,143));
+    m_pSearchWordRollOver->SetLocalPos(UIRECT(472,52,206,100));
+    m_pCategoryReloadButton->SetLocalPos(UIRECT(762,32,16,16));
+    m_pCategoryReloadButtonOver->SetLocalPos(UIRECT(762,32,16,16));
+    m_pHelpButton->SetLocalPos(UIRECT(786,32,16,16));
+    m_pHelpButtonOver->SetLocalPos(UIRECT(786,32,16,16));
+
+    // Left sidebar: include-text search checkbox & sort control
+    m_pCheckResearch->SetLocalPos(UIRECT(22,451,14,14));
+    m_pUnCheckResearch->SetLocalPos(UIRECT(22,451,14,14));
+    m_pResearchText->SetLocalPos(UIRECT(42,451,148,14));
+    m_pResearchText->SetAutoChangeFontSize(false);
+    m_pResearchText->SetText(gsfeature::Thai(L"\u0e04\u0e49\u0e19\u0e2b\u0e32\u0e08\u0e32\u0e01\u0e0a\u0e37\u0e48\u0e2d").c_str(),NS_UITEXTCOLOR::WHITE);
+
+    m_pNone_Image[0]->SetLocalPos(UIRECT(22,476,14,14));
+    m_pASC_Image[0]->SetLocalPos(UIRECT(22,476,14,14));
+    m_pDESC_Image[0]->SetLocalPos(UIRECT(22,476,14,14));
+    m_pOrderText[0]->SetLocalPos(UIRECT(42,474,148,18));
+    m_pOrderText[0]->SetAutoChangeFontSize(false);
+    UpdateGsSortText();
+
+    // Category positions (All row + dynamic rows)
+    m_pCategoryAll->SetLocalPos(UIRECT(18,88,(float)CPointShopCategory::ROW_WIDTH,(float)CPointShopCategory::ROW_HEIGHT));
+    m_pCategoryStart->SetLocalPos(UIRECT(18,116,(float)CPointShopCategory::ROW_WIDTH,(float)CPointShopCategory::ROW_HEIGHT));
+
+    // Table empty state centered inside right table panel
+    m_gsCatalogEmpty=gsfeature::Text(this,m_pEngineDevice,NO_ID,230,235,556,64);
     m_gsCatalogEmpty->SetTextAlign(TEXT_ALIGN_CENTER_X);
     m_gsCatalogEmpty->AddTextWithCRLF(gsfeature::Thai(L"\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e2a\u0e34\u0e19\u0e04\u0e49\u0e32\u0e43\u0e19\u0e2b\u0e21\u0e27\u0e14\u0e19\u0e35\u0e49\r\n\u0e25\u0e2d\u0e07\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e2b\u0e21\u0e27\u0e14\u0e2b\u0e23\u0e37\u0e2d\u0e23\u0e35\u0e40\u0e1f\u0e23\u0e0a\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23").c_str(),NS_UITEXTCOLOR::WHITE);
-    m_pPrePageButton->SetLocalPos(D3DXVECTOR2(166,486));m_pPrePageButtonOver->SetLocalPos(D3DXVECTOR2(166,486));
-    m_pNextPageButton->SetLocalPos(D3DXVECTOR2(230,486));m_pNextPageButtonOver->SetLocalPos(D3DXVECTOR2(230,486));
-    m_pCurPageText->SetLocalPos(UIRECT(190,485,36,18));
-    m_pPointText->SetLocalPos(UIRECT(414,486,100,16));m_pPointText->SetTextAlign(TEXT_ALIGN_LEFT);
-    m_pPointText->SetText(gsfeature::TopupPointName().c_str(),NS_UITEXTCOLOR::WHITE);
-    m_pCurPointText->SetLocalPos(UIRECT(514,486,70,16));m_pCurPointText->SetTextAlign(TEXT_ALIGN_RIGHT);
-    m_pBattlePointText->SetLocalPos(UIRECT(414,504,100,16));m_pBattlePointText->SetTextAlign(TEXT_ALIGN_LEFT);
-    m_pBattlePointText->SetText(gsfeature::OnlinePointName().c_str(),NS_UITEXTCOLOR::WHITE);
-    m_pCurBattlePointText->SetLocalPos(UIRECT(514,504,70,16));m_pCurBattlePointText->SetTextAlign(TEXT_ALIGN_RIGHT);
-    m_gsCartSummary=gsfeature::Text(this,m_pEngineDevice,NO_ID,16,502,390,16);
-    m_pCartIconButton->SetLocalPos(D3DXVECTOR2(16,520));m_pCartItemSlot->SetLocalPos(D3DXVECTOR2(52,520));
-    m_pBuyButtonPointText->SetLocalPos(UIRECT(420,520,166,34));m_pBuyButtonPointText->SetTextAlign(TEXT_ALIGN_RIGHT);
+
+    // Table footer: item range summary (left) + pagination (right)
+    m_gsPageInfo=gsfeature::Text(this,m_pEngineDevice,NO_ID,218,479,320,16);
+    m_pPrePageButton->SetLocalPos(D3DXVECTOR2(698,479));
+    m_pPrePageButtonOver->SetLocalPos(D3DXVECTOR2(698,479));
+    m_pCurPageText->SetLocalPos(UIRECT(720,478,56,18));
+    m_pNextPageButton->SetLocalPos(D3DXVECTOR2(779,479));
+    m_pNextPageButtonOver->SetLocalPos(D3DXVECTOR2(779,479));
+
+    // Bottom Cart panel (left)
+    m_gsCartSummary=gsfeature::Text(this,m_pEngineDevice,NO_ID,20,509,432,16);
+    m_pCartIconButton->SetLocalPos(D3DXVECTOR2(20,529));
+    m_pCartItemSlot->SetLocalPos(D3DXVECTOR2(56,525));
+
+    // Bottom Wallet & Cart Total panel (right)
+    m_pPointText->SetLocalPos(UIRECT(476,513,94,18));
+    m_pPointText->SetTextAlign(TEXT_ALIGN_LEFT|TEXT_ALIGN_CENTER_Y);
+    m_pPointText->SetText(gsfeature::TopupPointName().c_str(),D3DCOLOR_ARGB(255,140,225,255));
+    m_pCurPointText->SetLocalPos(UIRECT(570,513,106,18));
+    m_pCurPointText->SetTextAlign(TEXT_ALIGN_RIGHT|TEXT_ALIGN_CENTER_Y);
+
+    m_pBattlePointText->SetLocalPos(UIRECT(476,535,94,18));
+    m_pBattlePointText->SetTextAlign(TEXT_ALIGN_LEFT|TEXT_ALIGN_CENTER_Y);
+    m_pBattlePointText->SetText(gsfeature::OnlinePointName().c_str(),D3DCOLOR_ARGB(255,255,214,120));
+    m_pCurBattlePointText->SetLocalPos(UIRECT(570,535,106,18));
+    m_pCurBattlePointText->SetTextAlign(TEXT_ALIGN_RIGHT|TEXT_ALIGN_CENTER_Y);
+
+    m_pBuyButtonPointText->SetLocalPos(UIRECT(690,513,110,40));
+    m_pBuyButtonPointText->SetTextAlign(TEXT_ALIGN_RIGHT|TEXT_ALIGN_CENTER_Y);
+
+    // Action buttons bar
     const gsfeature::WindowRect buyRect=gsfeature::ShopAction(0);
     gsfeature::Place(m_pBuyButton,gsfeature::UiRect(buyRect));
-    m_pBuyButtonBuyText->SetLocalPos(gsfeature::UiRect(buyRect));m_pBuyButtonBuyText->SetTextAlign(TEXT_ALIGN_CENTER_X|TEXT_ALIGN_CENTER_Y);
-    m_pBuyButtonBuyText->SetText(gsfeature::Thai(L"\u0e0b\u0e37\u0e49\u0e2d\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14").c_str(),NS_UITEXTCOLOR::LIGHTYELLOW);
-    const UIRECT buyTooltip=m_pBuyButtonTooltip->GetLocalPos();
-    m_pBuyButtonTooltip->SetLocalPos(D3DXVECTOR2(buyRect.x,buyRect.y-buyTooltip.sizeY-2));
-    std::string labels[3]={gsfeature::Thai(L"\u0e0b\u0e37\u0e49\u0e2d"),
+    m_pBuyButtonBuyText->SetLocalPos(gsfeature::UiRect(buyRect));
+    m_pBuyButtonBuyText->SetTextAlign(TEXT_ALIGN_CENTER_X|TEXT_ALIGN_CENTER_Y);
+    m_pBuyButtonBuyText->SetText(gsfeature::Thai(L"\u0e0b\u0e37\u0e49\u0e2d\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e43\u0e19\u0e15\u0e30\u0e01\u0e23\u0e49\u0e32").c_str(),NS_UITEXTCOLOR::LIGHTYELLOW);
+
+    std::string labels[3]={gsfeature::Thai(L"\u0e0b\u0e37\u0e49\u0e2d\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e17\u0e35\u0e48\u0e40\u0e25\u0e37\u0e2d\u0e01"),
         gsfeature::Thai(L"\u0e25\u0e49\u0e32\u0e07\u0e15\u0e30\u0e01\u0e23\u0e49\u0e32"),gsfeature::Thai(L"\u0e2a\u0e48\u0e07\u0e02\u0e2d\u0e07\u0e02\u0e27\u0e31\u0e0d")};
     for(int i=0;i<3;++i){const gsfeature::WindowRect rect=gsfeature::ShopAction(i+1);
         m_gsActions[i]=gsfeature::CompetitionButton(this,m_pEngineDevice,GS_BUY_SELECTED+i,rect.x,rect.y,rect.w,labels[i]);}
-    // The selection frame follows the taller item rows as well.
-    gsfeature::Place(m_pSelectItem,UIRECT(0,0,190,CPointShopNode::NODE_HEIGHT));
+
+    // Crisp 4-edge golden outline for selected row (never obscures item icon/text/buttons)
+    for(int i=0;i<4;++i){
+        CUIControl* edge = new CUIControl(m_pEngineDevice);
+        edge->CreateSub(this,"FRIEND_LIST_TEXTBOX",UI_FLAG_DEFAULT);
+        edge->SetUseRender(TRUE);
+        edge->SetDiffuse(D3DCOLOR_ARGB(255,240,198,96));
+        edge->SetNoMessage(TRUE);
+        edge->SetVisibleSingle(FALSE);
+        RegisterControl(edge);
+        m_gsSelectEdges[i] = edge;
+    }
+
+    // Keep popups/tooltips cleanly inside the 820x600 window
+    const UIRECT helpTip = m_pHelpButtonTooltip->GetLocalPos();
+    m_pHelpButtonTooltip->SetLocalPos(D3DXVECTOR2(806.f - helpTip.sizeX, 54.f));
+    const UIRECT buyTooltip=m_pBuyButtonTooltip->GetLocalPos();
+    m_pBuyButtonTooltip->SetLocalPos(D3DXVECTOR2(buyRect.x+buyRect.w-buyTooltip.sizeX,buyRect.y-buyTooltip.sizeY-6));
+    m_pNotifyFullCartBack->SetLocalPos(D3DXVECTOR2(270,410));
+    m_pNotifyFullCartText->SetLocalPos(D3DXVECTOR2(272,412));
+    m_pEmptyCartHelpBack->SetLocalPos(D3DXVECTOR2(20,450));
+    m_pEmptyCartHelpText->SetLocalPos(D3DXVECTOR2(30,455));
+
+    // Synchronize all child global coordinates after moving local rects
+    SetGlobalPos(GetGlobalPos());
+    PrintPage();
     UpdateGsPresentation();ReLoadCartList();
     m_pInterface->CreateGsFeatureWindows(this);
     CreateMessageBox();
@@ -806,9 +962,15 @@ void CPointShopWindow::TranslateUIMessage( UIGUID ControlID, DWORD dwMsg )
 {
     if(ControlID>=GS_CURRENCY_ALL&&ControlID<=GS_CURRENCY_ONLINE){
         if(CHECK_MOUSE_IN(dwMsg)&&CHECK_LB_UP_LIKE(dwMsg)&&m_gsCurrencyButtons[ControlID-GS_CURRENCY_ALL]->IsEnable()){
-            m_gsCurrencyFilter=ControlID-GS_CURRENCY_ALL;ReLoadSellItemList();ReLoadSellItemNodes();
-            for(int i=0;i<3;++i)m_gsCurrencyButtons[i]->SetDiffuse(i==m_gsCurrencyFilter?D3DCOLOR_XRGB(90,220,255):D3DCOLOR_XRGB(255,255,255));
+            m_gsCurrencyFilter=ControlID-GS_CURRENCY_ALL;ReLoadSellItemList();ReLoadSellItemNodes();ReLoadCategory();
+            for(int i=0;i<3;++i)m_gsCurrencyButtons[i]->SetDiffuse(i==m_gsCurrencyFilter?D3DCOLOR_XRGB(90,220,255):D3DCOLOR_XRGB(190,196,206));
         }return;
+    }
+    if(ControlID==GS_HEADER_PRICE_SORT){
+        if(CHECK_MOUSEIN_LBUPLIKE(dwMsg)){
+            CyclePriceSort();
+        }
+        return;
     }
     if(ControlID>=GS_BUY_SELECTED && ControlID<=GS_SEND_GIFT && CHECK_MOUSEIN_LBUPLIKE(dwMsg)){
         if(m_pInterface->GsGiftPending())return;
@@ -870,20 +1032,8 @@ void CPointShopWindow::TranslateUIMessage( UIGUID ControlID, DWORD dwMsg )
 					}
 				}
 
-				// 선택 활성화.
-				const UIRECT& rcWindowLP = m_pItemList[ nIndex ]->GetLocalPos();
-				D3DXVECTOR2 vPos;
-
-				vPos.x = rcWindowLP.left;
-				vPos.y = rcWindowLP.top;
-				m_pSelectItem->SetLocalPos( vPos );
-
-				const UIRECT& rcWindowGP = m_pItemList[ nIndex ]->GetGlobalPos();
-				vPos.x = rcWindowGP.left;
-				vPos.y = rcWindowGP.top;
-				m_pSelectItem->SetGlobalPos( vPos );
-
-				m_pSelectItem->SetVisibleSingle( TRUE );
+				// Crisp 4-edge golden highlight is handled by SelectCatalogItem(nIndex).
+				m_pSelectItem->SetVisibleSingle( FALSE );
 			}
 			else if ( CHECK_MOUSEIN_RBUPLIKE( dwMsg ) )
 			{
@@ -891,20 +1041,7 @@ void CPointShopWindow::TranslateUIMessage( UIGUID ControlID, DWORD dwMsg )
 				AddCartList( m_pItemList[ nIndex ]->GetItemID(),
 					m_pItemList[ nIndex ]->GetItemPrice(), m_pItemList[ nIndex ]->GetItemCurrency() );
 
-				// 선택 활성화.
-				const UIRECT& rcWindowLP = m_pItemList[ nIndex ]->GetLocalPos();
-				D3DXVECTOR2 vPos;
-
-				vPos.x = rcWindowLP.left;
-				vPos.y = rcWindowLP.top;
-				m_pSelectItem->SetLocalPos( vPos );
-
-				const UIRECT& rcWindowGP = m_pItemList[ nIndex ]->GetGlobalPos();
-				vPos.x = rcWindowGP.left;
-				vPos.y = rcWindowGP.top;
-				m_pSelectItem->SetGlobalPos( vPos );
-
-				m_pSelectItem->SetVisibleSingle( TRUE );
+				m_pSelectItem->SetVisibleSingle( FALSE );
 			}
 		}
     }
@@ -1159,33 +1296,7 @@ void CPointShopWindow::TranslateUIMessage( UIGUID ControlID, DWORD dwMsg )
         {
             if ( CHECK_MOUSEIN_LBUPLIKE( dwMsg ) )
             {
-                if ( m_nOrderButtonState == ORDER_BUTTON_NONE_STATE )
-                {
-                    m_nOrderButtonState= ORDER_BUTTON_DESC_STATE;
-
-                    m_pNone_Image[ 0 ]->SetVisibleSingle( FALSE );
-                    m_pDESC_Image[ 0 ]->SetVisibleSingle( TRUE );
-                    m_pASC_Image[ 0 ]->SetVisibleSingle( FALSE );
-                }
-                else if ( m_nOrderButtonState == ORDER_BUTTON_DESC_STATE )
-                {
-                    m_nOrderButtonState= ORDER_BUTTON_ASC_STATE;
-
-                    m_pNone_Image[ 0 ]->SetVisibleSingle( FALSE );
-                    m_pDESC_Image[ 0 ]->SetVisibleSingle( FALSE );
-                    m_pASC_Image[ 0 ]->SetVisibleSingle( TRUE );
-                }
-                else if ( m_nOrderButtonState == ORDER_BUTTON_ASC_STATE )
-                {
-                    m_nOrderButtonState= ORDER_BUTTON_NONE_STATE;
-
-                    m_pNone_Image[ 0 ]->SetVisibleSingle( TRUE );
-                    m_pDESC_Image[ 0 ]->SetVisibleSingle( FALSE );
-                    m_pASC_Image[ 0 ]->SetVisibleSingle( FALSE );
-                }
-
-                ReLoadSellItemList();
-                ReLoadSellItemNodes();
+                CyclePriceSort();
             }
         }
         break;
@@ -1583,6 +1694,7 @@ void CPointShopWindow::GetOrderState( std::vector<pointshop::SEARCH_ORDER>& Orde
 void CPointShopWindow::ReLoadSellItemNodes()
 {
     m_pSelectItem->SetVisibleSingle( FALSE );
+    UpdateGsSelectFrame(UIRECT(0,0,0,0), UIRECT(0,0,0,0), false);
     m_gsSelectedItemId=NATIVEID_NULL();
     m_gsSelectedItemPrice=0;
     m_gsSelectedItemCurrency=pointshop::POINT_SHOP_PREMIUM_POINT;
@@ -1594,52 +1706,25 @@ void CPointShopWindow::ReLoadSellItemNodes()
     int nItemListSize = static_cast<int>(m_SellItemList.size());
     if ( nStartIndex >= nItemListSize ) nStartIndex = 0;
 
+    const UIRECT rcWinGP = GetGlobalPos();
+    const float fRowX = 211.0f;
+    const float fRowY = 85.0f;
+    const float fRowPitch = static_cast<float>(CPointShopNode::NODE_HEIGHT + 1);
+
     for ( int i = 0; i < NUM_POINT_SHOP_ITEM_LIST_ONE_PAGE; i++ )
     {
         if ( nStartIndex >= nItemListSize ) break;
 
-        // 리스트 노드의 정보 설정.
         pointshop::SellItemClient& SellItem = m_SellItemList[ nStartIndex++ ];
+        const UIRECT rowLocal( fRowX, fRowY + fRowPitch * i, (float)CPointShopNode::NODE_WIDTH, (float)CPointShopNode::NODE_HEIGHT );
+        const UIRECT rowGlobal( rcWinGP.left + rowLocal.left, rcWinGP.top + rowLocal.top, rowLocal.sizeX, rowLocal.sizeY );
+        m_pItemList[ i ]->SetLocalPos( rowLocal );
+        m_pItemList[ i ]->SetGlobalPos( rowGlobal );
+        m_pItemList[ i ]->SetRowIndex( i );
         m_pItemList[ i ]->SetItem( SellItem.ItemId(), SellItem.m_ItemName, SellItem.Price(), SellItem.Currency() );
-
-        // 리스트 노드의 위치 설정.
-        int nLineSpace = 2;
-
-        if ( i % 2 == 0 )
-        {   // 왼쪽 열.
-            const UIRECT& rcWindowLP = m_pItemListLeftTemp->GetLocalPos();
-            D3DXVECTOR2 vPos;
-
-            int nIndex = static_cast<int>( floor( i / 2.0 ) );
-
-            vPos.x = rcWindowLP.left;
-            vPos.y = rcWindowLP.top + ( ( rcWindowLP.sizeY + nLineSpace ) * nIndex );
-            m_pItemList[ i ]->SetLocalPos( vPos );
-
-            const UIRECT& rcWindowGP = m_pItemListLeftTemp->GetGlobalPos();
-            vPos.x = rcWindowGP.left;
-            vPos.y = rcWindowGP.top + ( ( rcWindowGP.sizeY + nLineSpace ) * nIndex );
-            m_pItemList[ i ]->SetGlobalPos( vPos );
-        }
-        else
-        {   // 오른쪽 열.
-            const UIRECT& rcWindowLP = m_pItemListRightTemp->GetLocalPos();
-            D3DXVECTOR2 vPos;
-
-            int nIndex = static_cast<int>( floor( i / 2.0 ) );
-
-            vPos.x = rcWindowLP.left;
-            vPos.y = rcWindowLP.top + ( ( rcWindowLP.sizeY + nLineSpace ) * nIndex );
-            m_pItemList[ i ]->SetLocalPos( vPos );
-
-            const UIRECT& rcWindowGP = m_pItemListRightTemp->GetGlobalPos();
-            vPos.x = rcWindowGP.left;
-            vPos.y = rcWindowGP.top + ( ( rcWindowGP.sizeY + nLineSpace ) * nIndex );
-            m_pItemList[ i ]->SetGlobalPos( vPos );
-        }
-
         m_pItemList[ i ]->SetVisibleSingle( TRUE );
     }
+    PrintPage();
 }
 
 void CPointShopWindow::ReLoadCategory()
@@ -1652,9 +1737,24 @@ void CPointShopWindow::ReLoadCategory()
 
     const std::vector<pointshop::UI_OPTION> vecUI_Option = m_pGaeaClient->GetPointShopClient()->GetUiOption();
 
-    const UIRECT& rcWindowLP = m_pCategoryStart->GetLocalPos();
-    const UIRECT& rcWindowGP = m_pCategoryStart->GetGlobalPos();
-    D3DXVECTOR2 vPos;
+    const UIRECT& rcWinGP = GetGlobalPos();
+    const float fCatX = 18.0f;
+    const float fCatY = 116.0f;
+    const float fCatPitch = static_cast<float>(CPointShopCategory::ROW_HEIGHT + 1);
+
+    // Update "All" row count matching active currency filter
+    {
+        std::vector<pointshop::SellItemClient> vecAllItems;
+        std::string SearchName("");
+        std::vector<EMITEM_TYPE> EmptyTypes;
+        std::vector<pointshop::SEARCH_ORDER> OrderList;
+        m_pGaeaClient->GetPointShopClient()->GetList( vecAllItems, SearchName, EmptyTypes, OrderList );
+        int nAllCount = 0;
+        for ( size_t k = 0; k < vecAllItems.size(); ++k )
+            if ( gsfeature::PointCurrencyMatches( m_gsCurrencyFilter, vecAllItems[k].Currency() ) )
+                ++nAllCount;
+        m_pCategoryAll->SetAllCount( nAllCount );
+    }
 
     int nUI_OptionSize = static_cast<int>( vecUI_Option.size() );
 
@@ -1665,17 +1765,10 @@ void CPointShopWindow::ReLoadCategory()
     {
         if ( nCategoryIndex >= nUI_OptionSize ) break;
 
-        // 카테고리 위치 설정.
-        int nLineSpace = 7;
-
-        vPos.x = rcWindowLP.left;
-        vPos.y = rcWindowLP.top + ( ( rcWindowLP.sizeY + nLineSpace ) * nCategoryIndex );
-        m_pCategory[ nCategoryIndex ]->SetLocalPos( vPos );
-
-        vPos.x = rcWindowGP.left;
-        vPos.y = rcWindowGP.top + ( ( rcWindowGP.sizeY + nLineSpace ) * nCategoryIndex );
-        m_pCategory[ nCategoryIndex ]->SetGlobalPos( vPos );
-
+        const UIRECT catLocal( fCatX, fCatY + fCatPitch * nCategoryIndex, (float)CPointShopCategory::ROW_WIDTH, (float)CPointShopCategory::ROW_HEIGHT );
+        const UIRECT catGlobal( rcWinGP.left + catLocal.left, rcWinGP.top + catLocal.top, catLocal.sizeX, catLocal.sizeY );
+        m_pCategory[ nCategoryIndex ]->SetLocalPos( catLocal );
+        m_pCategory[ nCategoryIndex ]->SetGlobalPos( catGlobal );
         m_pCategory[ nCategoryIndex ]->SetVisibleSingle( TRUE );
 
         std::vector<pointshop::SellItemClient> vecFindItemList;
@@ -1687,10 +1780,12 @@ void CPointShopWindow::ReLoadCategory()
         m_pGaeaClient->GetPointShopClient()->GetList( vecFindItemList, SearchName,
             sUI_Option.TypeVec(), OrderList );
 
-        int nCount = static_cast<int>( vecFindItemList.size() );
+        int nCount = 0;
+        for ( size_t k = 0; k < vecFindItemList.size(); ++k )
+            if ( gsfeature::PointCurrencyMatches( m_gsCurrencyFilter, vecFindItemList[k].Currency() ) )
+                ++nCount;
         m_pCategory[ nCategoryIndex ]->SetCategoryData( sUI_Option.OptionName(), nCount );
 
-        // ui option category vector에 있는 item type 체크.
         int nTypeVecSize = static_cast<int>( sUI_Option.m_TypeVec.size() );
         for ( int i = 0; i < nTypeVecSize; i++ )
             if(sUI_Option.m_TypeVec[i]>=0&&sUI_Option.m_TypeVec[i]<ITEM_NSIZE)bTypeInCategory[ sUI_Option.m_TypeVec[ i ] ] = true;
@@ -1705,17 +1800,10 @@ void CPointShopWindow::ReLoadCategory()
                 m_sETC_UI_Option.m_TypeVec.push_back( static_cast<EMITEM_TYPE>( i ) );
         }
 
-        // 그 외 항목 카테고리.
-        int nLineSpace = 7;
-
-        vPos.x = rcWindowLP.left;
-        vPos.y = rcWindowLP.top + ( ( rcWindowLP.sizeY + nLineSpace ) * nCategoryIndex );
-        m_pCategoryETC->SetLocalPos( vPos );
-
-        vPos.x = rcWindowGP.left;
-        vPos.y = rcWindowGP.top + ( ( rcWindowGP.sizeY + nLineSpace ) * nCategoryIndex );
-        m_pCategoryETC->SetGlobalPos( vPos );
-
+        const UIRECT catLocal( fCatX, fCatY + fCatPitch * nCategoryIndex, (float)CPointShopCategory::ROW_WIDTH, (float)CPointShopCategory::ROW_HEIGHT );
+        const UIRECT catGlobal( rcWinGP.left + catLocal.left, rcWinGP.top + catLocal.top, catLocal.sizeX, catLocal.sizeY );
+        m_pCategoryETC->SetLocalPos( catLocal );
+        m_pCategoryETC->SetGlobalPos( catGlobal );
         m_pCategoryETC->SetVisibleSingle( TRUE );
 
         std::vector<pointshop::SellItemClient> vecFindItemList;
@@ -1726,7 +1814,10 @@ void CPointShopWindow::ReLoadCategory()
         m_pGaeaClient->GetPointShopClient()->GetList( vecFindItemList, SearchName,
             m_sETC_UI_Option.TypeVec(), OrderList );
 
-        int nCount = static_cast<int>( vecFindItemList.size() );
+        int nCount = 0;
+        for ( size_t k = 0; k < vecFindItemList.size(); ++k )
+            if ( gsfeature::PointCurrencyMatches( m_gsCurrencyFilter, vecFindItemList[k].Currency() ) )
+                ++nCount;
         m_pCategoryETC->SetCategoryData( m_sETC_UI_Option.OptionName(), nCount );
     }
 }
@@ -1759,8 +1850,100 @@ void CPointShopWindow::NextItemListPage()
 
 void CPointShopWindow::PrintPage()
 {
-    std::string strCurPage = sc::string::format( "%d", m_nCurPage + 1 );
-    m_pCurPageText->SetText( strCurPage.c_str(), NS_UITEXTCOLOR::WHITE );
+    const int totalItems = static_cast<int>(m_SellItemList.size());
+    const int totalPages = totalItems > 0 ? ((totalItems - 1) / NUM_POINT_SHOP_ITEM_LIST_ONE_PAGE) + 1 : 1;
+    std::string strCurPage = sc::string::format( "%d / %d", m_nCurPage + 1, totalPages );
+    m_pCurPageText->SetText( strCurPage.c_str(), D3DCOLOR_ARGB(255, 230, 192, 115) );
+    if (m_gsPageInfo)
+    {
+        if (totalItems <= 0)
+        {
+            m_gsPageInfo->SetText(gsfeature::Thai(L"\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e2a\u0e34\u0e19\u0e04\u0e49\u0e32").c_str(), D3DCOLOR_ARGB(255, 160, 168, 180));
+        }
+        else
+        {
+            const int fromIdx = m_nCurPage * NUM_POINT_SHOP_ITEM_LIST_ONE_PAGE + 1;
+            int toIdx = (m_nCurPage + 1) * NUM_POINT_SHOP_ITEM_LIST_ONE_PAGE;
+            if (toIdx > totalItems) toIdx = totalItems;
+            std::string info = gsfeature::Thai(L"\u0e41\u0e2a\u0e14\u0e07 ") +
+                sc::string::format("%d-%d", fromIdx, toIdx) +
+                gsfeature::Thai(L" \u0e08\u0e32\u0e01 ") +
+                sc::string::format("%d", totalItems) +
+                gsfeature::Thai(L" \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23");
+            m_gsPageInfo->SetText(info.c_str(), D3DCOLOR_ARGB(255, 190, 200, 214));
+        }
+    }
+}
+
+void CPointShopWindow::UpdateGsSortText()
+{
+    if (!m_pOrderText[0]) return;
+    std::string label;
+    if (m_nOrderButtonState == ORDER_BUTTON_DESC_STATE)
+        label = gsfeature::Thai(L"\u0e40\u0e23\u0e35\u0e22\u0e07: \u0e41\u0e1e\u0e07 -> \u0e16\u0e39\u0e01");
+    else if (m_nOrderButtonState == ORDER_BUTTON_ASC_STATE)
+        label = gsfeature::Thai(L"\u0e40\u0e23\u0e35\u0e22\u0e07: \u0e16\u0e39\u0e01 -> \u0e41\u0e1e\u0e07");
+    else
+        label = gsfeature::Thai(L"\u0e40\u0e23\u0e35\u0e22\u0e07: \u0e0a\u0e37\u0e48\u0e2d (A-Z)");
+    m_pOrderText[0]->ClearText();
+    m_pOrderText[0]->AddOneLineText(label.c_str(), false, D3DCOLOR_ARGB(255, 230, 192, 115));
+}
+
+void CPointShopWindow::CyclePriceSort()
+{
+    if ( m_nOrderButtonState == ORDER_BUTTON_NONE_STATE )
+    {
+        m_nOrderButtonState = ORDER_BUTTON_DESC_STATE;
+        m_pNone_Image[ 0 ]->SetVisibleSingle( FALSE );
+        m_pDESC_Image[ 0 ]->SetVisibleSingle( TRUE );
+        m_pASC_Image[ 0 ]->SetVisibleSingle( FALSE );
+    }
+    else if ( m_nOrderButtonState == ORDER_BUTTON_DESC_STATE )
+    {
+        m_nOrderButtonState = ORDER_BUTTON_ASC_STATE;
+        m_pNone_Image[ 0 ]->SetVisibleSingle( FALSE );
+        m_pDESC_Image[ 0 ]->SetVisibleSingle( FALSE );
+        m_pASC_Image[ 0 ]->SetVisibleSingle( TRUE );
+    }
+    else
+    {
+        m_nOrderButtonState = ORDER_BUTTON_NONE_STATE;
+        m_pNone_Image[ 0 ]->SetVisibleSingle( TRUE );
+        m_pDESC_Image[ 0 ]->SetVisibleSingle( FALSE );
+        m_pASC_Image[ 0 ]->SetVisibleSingle( FALSE );
+    }
+    UpdateGsSortText();
+    ReLoadSellItemList();
+    ReLoadSellItemNodes();
+}
+
+void CPointShopWindow::UpdateGsSelectFrame(const UIRECT& rowLocal, const UIRECT& rowGlobal, bool visible)
+{
+    if (!m_gsSelectEdges[0]) return;
+    if (!visible)
+    {
+        for (int i = 0; i < 4; ++i)
+            m_gsSelectEdges[i]->SetVisibleSingle(FALSE);
+        return;
+    }
+    const UIRECT locals[4] = {
+        UIRECT(rowLocal.left, rowLocal.top, rowLocal.sizeX, 1.f),
+        UIRECT(rowLocal.left, rowLocal.top + rowLocal.sizeY - 1.f, rowLocal.sizeX, 1.f),
+        UIRECT(rowLocal.left, rowLocal.top, 2.f, rowLocal.sizeY),
+        UIRECT(rowLocal.left + rowLocal.sizeX - 2.f, rowLocal.top, 2.f, rowLocal.sizeY),
+    };
+    const UIRECT globals[4] = {
+        UIRECT(rowGlobal.left, rowGlobal.top, rowGlobal.sizeX, 1.f),
+        UIRECT(rowGlobal.left, rowGlobal.top + rowGlobal.sizeY - 1.f, rowGlobal.sizeX, 1.f),
+        UIRECT(rowGlobal.left, rowGlobal.top, 2.f, rowGlobal.sizeY),
+        UIRECT(rowGlobal.left + rowGlobal.sizeX - 2.f, rowGlobal.top, 2.f, rowGlobal.sizeY),
+    };
+    for (int i = 0; i < 4; ++i)
+    {
+        m_gsSelectEdges[i]->SetLocalPos(locals[i]);
+        m_gsSelectEdges[i]->SetGlobalPos(globals[i]);
+        m_gsSelectEdges[i]->SetVisibleSingle(TRUE);
+    }
 }
 void CPointShopWindow::ComboInit()
 {
@@ -2089,9 +2272,8 @@ void CPointShopWindow::SelectCatalogItem(int nIndex)
     m_gsSelectedItemPrice = m_pItemList[nIndex]->GetItemPrice();
     m_gsSelectedItemCurrency = m_pItemList[nIndex]->GetItemCurrency();
     const UIRECT local=m_pItemList[nIndex]->GetLocalPos(),global=m_pItemList[nIndex]->GetGlobalPos();
-    m_pSelectItem->SetLocalPos(D3DXVECTOR2(local.left,local.top));
-    m_pSelectItem->SetGlobalPos(D3DXVECTOR2(global.left,global.top));
-    m_pSelectItem->SetVisibleSingle(TRUE);
+    m_pSelectItem->SetVisibleSingle(FALSE);
+    UpdateGsSelectFrame(local, global, true);
     UpdateGsPresentation();
 }
 
@@ -2422,7 +2604,7 @@ void MyPointShopWindow::CreateUIWindowAndRegisterOwnership()
     CPointShopWindow::Create( POINT_SHOP_WINDOW, "BASIC_WINDOW", UI_FLAG_XSIZE | UI_FLAG_YSIZE );
     CPointShopWindow::CreateBaseWindowLightGray( "POINT_SHOP_WINDOW", (char*)ID2GAMEINTEXT("POINT_SHOP_TITLE_TEXT") );
     CPointShopWindow::CreateSubControl();
-    CPointShopWindow::SetAlignFlag( UI_FLAG_CENTER_Y | UI_FLAG_RIGHT );
+    CPointShopWindow::SetAlignFlag( UI_FLAG_CENTER_Y | UI_FLAG_CENTER_X );
     CPointShopWindow::m_pInterface->UiRegisterControl( this, true );
     CPointShopWindow::m_pInterface->UiHideGroup( POINT_SHOP_WINDOW );
 }

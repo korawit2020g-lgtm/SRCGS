@@ -24,7 +24,7 @@ private:
 
 public:
     enum ACTION { ACTION_NONE, ACTION_BUY, ACTION_SEND };
-    enum { NODE_HEIGHT = 59 };
+    enum { NODE_WIDTH = 594, NODE_HEIGHT = 38 };
 
     CPointShopNode(GLGaeaClient* pGaeaClient, CInnerInterface* pInterface, EngineDeviceMan* pEngineDevice);
     virtual	~CPointShopNode();
@@ -35,12 +35,17 @@ protected:
 
 private:
     CBasicLineBoxSmart* m_pBack;
+    CUIControl* m_pRowFill;
+    CUIControl* m_pRowRule;
+    CUIControl* m_pCurrencyFill;
+    CBasicTextBox* m_pCurrencyText;
     CItemImage* m_pImage;
     CBasicTextBox* m_pName;
     CBasicTextBox* m_pPrice;
     CBasicTextButton* m_pBuy;
     CBasicTextButton* m_pSend;
     ACTION m_Action;
+    int m_nRowIndex;
 
 private:
     SNATIVEID m_sID;
@@ -51,6 +56,7 @@ private:
 public:
     void CreateSubControl ();
 
+    void SetRowIndex( int idx );
     void SetItem( SNATIVEID _sID, std::string _strName, __int64 _Price, WORD _Currency );
     void ResetItem();
     void SetActionsEnabled(bool enabled);

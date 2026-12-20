@@ -19,9 +19,15 @@ inline WindowRect BossDropsPanel(){return WindowRect(176,314,222,192);}
 inline WindowRect BossStats(){return WindowRect(406,314,124,192);}
 inline WindowRect BossPreview(){return WindowRect(538,34,230,472);}
 inline WindowRect BossDropIcon(int index){return WindowRect(188.0f+34.0f*(index%6),346.0f+34.0f*(index/6),32,32);}
-inline WindowRect ShopBounds(){return WindowRect(0,0,600,595);}
-inline WindowRect ShopCatalog(){return WindowRect(12,50,390,434);}
-inline WindowRect ShopFilters(){return WindowRect(406,50,182,430);}
-inline WindowRect ShopCart(){return WindowRect(12,518,576,38);}
-inline WindowRect ShopAction(int index){return WindowRect(16.0f+142.0f*index,562,134,22);}
+inline WindowRect ShopBounds(){return WindowRect(0,0,820,600);}
+inline WindowRect ShopFilters(){return WindowRect(12,58,188,442);}
+inline WindowRect ShopCatalog(){return WindowRect(208,58,600,442);}
+inline WindowRect ShopCart(){return WindowRect(12,506,448,56);}
+inline WindowRect ShopWallet(){return WindowRect(468,506,340,56);}
+inline WindowRect ShopAction(int index){
+    if(index==0) return WindowRect(624,568,184,22);
+    if(index==1) return WindowRect(12,568,146,22);
+    if(index==2) return WindowRect(166,568,116,22);
+    return WindowRect(290,568,126,22);
+}
 }

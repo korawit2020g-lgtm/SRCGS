@@ -25,9 +25,13 @@ protected:
     CInnerInterface* m_pInterface;
 
 private:
+    CUIControl* m_pRowBack;
+    CUIControl* m_pRowAccent;
+    CUIControl* m_pCheckBack;
     CUIControl* m_pCategoryCheck;
     CUIControl* m_pCategoryUnCheck;
     CBasicTextBox* m_pText;
+    CBasicTextBox* m_pCountText;
 
 private:
     bool m_bCheck;
@@ -37,7 +41,10 @@ private:
 public:
     void CreateSubControl ();
 
+    enum { ROW_WIDTH = 176, ROW_HEIGHT = 20 };
     void SetCategoryData( std::string& strName, int nCount );
+    void SetAllCount( int nCount );
+    void RefreshVisual();
     bool IsCheck() { return m_bCheck; }
 
     void SetEnableCategoryAll( bool _bEnable );
