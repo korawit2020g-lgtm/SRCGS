@@ -22,11 +22,11 @@ namespace GSLauncher
     {
         public string serverName = "RAN REBIRTH";
         public string subtitle = "OFFICIAL · GS";
-        public string patchBaseUrl = "http://192.168.1.13/patch/";
-        public string manifestUrl = "http://192.168.1.13/patch/manifest.json";
+        public string patchBaseUrl = "http://140.99.98.179/patch/";
+        public string manifestUrl = "http://140.99.98.179/patch/manifest.json";
         public string gameExe = "Game.exe";
         public string gameArgs = "/app_run";
-        public string loginHost = "192.168.1.13";
+        public string loginHost = "140.99.98.179";
         public int loginPort = 5101;
         public string websiteUrl = "";
         public string guideUrl = "";
@@ -1431,27 +1431,8 @@ namespace GSLauncher
             Application.SetCompatibleTextRenderingDefault(false);
 
             string appDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
-            string cfgPath = Path.Combine(appDir, "launcher.json");
+            // Server endpoints are embedded directly in Launcher.exe to prevent client-side patch bypass via launcher.json.
             var cfg = new LauncherConfig();
-            if (File.Exists(cfgPath))
-            {
-                try
-                {
-                    var js = new JavaScriptSerializer();
-                    var loaded = js.Deserialize<LauncherConfig>(File.ReadAllText(cfgPath, Encoding.UTF8));
-                    if (loaded != null) cfg = loaded;
-                }
-                catch { }
-            }
-            else
-            {
-                try
-                {
-                    var js = new JavaScriptSerializer();
-                    File.WriteAllText(cfgPath, js.Serialize(cfg), new UTF8Encoding(false));
-                }
-                catch { }
-            }
 
             if (args.Length > 0 && args[0] == "--selftest")
             {
